@@ -1,0 +1,19 @@
+{% extends "studio/base.html" %}
+{% load i18n studio %}
+{% block title %}{{ image.name|default:image.original_filename }}{% endblock %}
+{% block content %}
+{% url 'studio:media' as back_url %}
+{% firstof image.name image.original_filename as heading %}
+{% include "studio/partials/page_head.html" with back_label=_("Images") %}
+<div class="grid gap-6 lg:grid-cols-2">
+    <div class="studio-panel"><img src="{{ image.url }}" alt="{{ image.default_alt_text|default:'' }}" class="max-h-[28rem] mx-auto rounded-field"><p class="studio-row-meta mt-3"><span>{{ image.width|floatformat:"0" }} × {{ image.height|floatformat:"0" }} px</span><span>{{ image.size|filesizeformat }}</span><span>{{ image.uploaded_at|date:"SHORT_DATE_FORMAT" }}</span><span>{{ image.owner|person }}</span></p></div>
+    <div class="space-y-6">
+        <form id="image-form" method="post" class="space-y-5">{% csrf_token %}<fieldset class="space-y-5"{% if not may_change %} disabled{% endif %}>{% for field in form %}{% studio_field field %}{% endfor %}{% if may_change %}<button class="btn btn-primary">{% trans "Save" %}</button>{% endif %}</fieldset></form>
+        {% if may_delete %}<div class="border-t border-base-300 pt-4">
+            {% if usages %}<p class="font-medium">{% trans "Used in" %}</p><ul class="list-disc ml-5 mt-1 text-sm">{% for title in usages %}<li>{{ title }}</li>{% endfor %}</ul><p class="studio-help">{% trans "The image can be deleted once nothing uses it any more." %}</p>
+            {% else %}<form method="post" action="{% url 'studio:media_delete' image.pk %}">{% csrf_token %}<button class="btn" data-confirm="{% trans "Delete this image?" %}" data-confirm-text="{% trans "This cannot be undone. No content uses it, but older versions in the history may still show it." %}" data-confirm-ok="{% trans "Delete" %}">{% heroicon_outline "trash" size=18 aria_hidden="true" %}{% trans "Delete" %}</button></form>{% endif %}
+        </div>{% endif %}
+    </div>
+</div>
+{% include "studio/partials/dialogs.html" %}
+{% endblock %}

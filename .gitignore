@@ -42,7 +42,7 @@ db.sqlite3
 
 # Static & Media (werden im Deployment generiert)
 staticfiles/
-media/
+/media/
 
 # Build / Compiled assets
 *.mo
@@ -129,7 +129,7 @@ logs/
 # Custom project paths
 media_backup/
 static_backup/
-media/tinymce/
+/media/tinymce/
 migrations_backup/
 
 node_modules/
