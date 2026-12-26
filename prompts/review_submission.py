@@ -124,6 +124,7 @@ class PromptReviewSubmissionErrorCode(StrEnum):
     OBJECT_NOT_FOUND = "object_not_found"
     INVALID_ACTOR = "invalid_actor"
     ACTOR_DATABASE_ALIAS_MISMATCH = "actor_database_alias_mismatch"
+    PERMISSION_DENIED = "permission_denied"
     ACTIVE_REVERSION_CONTEXT = "active_reversion_context"
     STATUS_NOT_SUBMITTABLE = "status_not_submittable"
     REVISION_NOT_CAPTURED = "revision_not_captured"
@@ -293,6 +294,14 @@ def submit_prompt_for_review(
                 PromptReviewSubmissionErrorCode.OBJECT_NOT_FOUND,
                 f"prompts.Prompt #{prompt.pk} no longer exists",
             ) from None
+
+        # Permission, on the locked row: the primitive is the boundary. A call
+        # without an actor is a system call and never reachable from a request.
+        if actor is not None and not actor.has_perm("content.submit_for_review", locked):
+            raise PromptReviewSubmissionError(
+                PromptReviewSubmissionErrorCode.PERMISSION_DENIED,
+                f"actor #{actor.pk} may not submit prompt #{locked.pk}",
+            )
 
         # 8. Submittability decided on the locked database row, never the caller.
         previous_status = locked.status

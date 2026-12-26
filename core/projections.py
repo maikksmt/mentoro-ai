@@ -202,5 +202,5 @@ def project_public_content(
         body=public_content_value(obj, "body", language_code=language_code),
         url=public_content_url(obj, language_code=language_code),
         published_at=getattr(obj, "published_at", None),
-        updated_at=getattr(obj, "updated_at", None),
+        updated_at=getattr(obj, "public_updated_at", None),
     )

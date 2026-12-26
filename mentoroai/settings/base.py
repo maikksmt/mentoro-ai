@@ -103,6 +103,7 @@ INSTALLED_APPS = [
     "reversion",
     "rules",
     # Projekt-Apps
+    "studio",
     "accounts",
     "catalog",
     "content",
@@ -412,7 +413,8 @@ ACCOUNT_ADAPTER = "accounts.adapters.ToggleSignupAccountAdapter"
 
 # Editorial
 AUTHOR_GROUP_NAMES = ["Author"]
-EDITOR_GROUP_NAMES = ["Editor", "Admin"]
+EDITOR_GROUP_NAMES = ["Editor"]
+ADMIN_GROUP_NAMES = ["Admin"]
 
 # E-Mail
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"

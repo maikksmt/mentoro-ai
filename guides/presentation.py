@@ -33,11 +33,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from django.urls import reverse
+from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 
 from core.editorial_preview import build_preview_seo_meta, has_saved_translation
 from core.seo.utils import seo_text
 from core.services import related_guides, to_teaser_item
+
+from .models import GuideItem
 
 
 @dataclass(frozen=True)
@@ -63,6 +66,9 @@ def public_display_sections(guide) -> list[GuideSectionView]:
     """
     Published/live sections for the public detail page.
 
+    A guide published since ``live_structure`` exists is served from that
+    snapshot. The rest of this docstring describes the fallback for older ones.
+
     Deliberately a 1:1 lift of what ``guide_detail.html`` evaluated inline
     before Beta 11.4: the same ``guide.sections.all()`` /
     ``section.items.all()`` prefetch caches (so no extra queries and the same
@@ -75,6 +81,10 @@ def public_display_sections(guide) -> list[GuideSectionView]:
     Must be called with the request's language active, exactly as the
     template rendering is; the model methods below read ``get_language()``.
     """
+    snapshot = (guide.live_structure or {}).get("sections")
+    if snapshot is not None:
+        return _sections_from_snapshot(snapshot, get_language())
+
     sections: list[GuideSectionView] = []
     for section in guide.sections.all():
         items = tuple(
@@ -93,6 +103,45 @@ def public_display_sections(guide) -> list[GuideSectionView]:
                 body=section.display_body,
                 items=items,
             )
+        )
+    return sections
+
+
+def _sections_from_snapshot(snapshot: list, language_code: str) -> list[GuideSectionView]:
+    """
+    Published sections in published order (see :mod:`core.live_structure`).
+
+    Same rule as everywhere else on the public site: what has no published text
+    in this language is left out, never shown in another language. Only the
+    link target is resolved at render time, because the linked page keeps its
+    own public URL.
+    """
+    sections: list[GuideSectionView] = []
+    for entry in snapshot:
+        text = entry["i18n"].get(language_code)
+        if text is None:
+            continue
+        items = []
+        for data in entry["items"]:
+            item_text = data["i18n"].get(language_code)
+            if item_text is None:
+                continue
+            target = GuideItem(
+                kind=data["kind"],
+                content_type_id=data["content_type"],
+                object_id=data["object_id"],
+                url=data["url"],
+            )
+            items.append(
+                GuideItemView(
+                    url=target.get_url(),
+                    title=item_text["title"],
+                    kind=data["kind"],
+                    teaser=item_text["teaser"],
+                )
+            )
+        sections.append(
+            GuideSectionView(title=text["title"], body=text["body"], items=tuple(items))
         )
     return sections
 

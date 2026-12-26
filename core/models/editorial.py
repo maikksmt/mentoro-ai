@@ -4,10 +4,13 @@ from django.conf import settings
 from django.db import models
 from django.db.models import Q
 from django.utils import timezone
+from django.utils.dateparse import parse_datetime
 from django.utils.translation import get_language
 from django_fsm import FSMField, transition
 from parler.managers import TranslatableManager, TranslatableQuerySet
 from parler.utils.context import switch_language
+
+from core.live_structure import build_live_structure
 
 logger = logging.getLogger(__name__)
 
@@ -300,8 +303,26 @@ class EditorialWorkflowMixin(models.Model):
         editable=False,
     )
 
+    #: What was published *around* the translated text: tool, category and tag
+    #: membership and, for a guide, its ordered sections and items. ``None``
+    #: means "published before this snapshot existed" and makes the public page
+    #: fall back to the current rows, exactly as it always did. Text itself
+    #: stays in ``live_i18n``; comparison entries stay in ``live_entries``.
+    #: See :mod:`core.live_structure`.
+    live_structure = models.JSONField(null=True, blank=True, default=None, editable=False)
+
     class Meta:
         abstract = True
+
+    @property
+    def public_updated_at(self):
+        """When the *published* version last changed.
+
+        ``updated_at`` moves on every draft save, so showing it publicly would
+        announce unpublished work. Content without a snapshot keeps showing it.
+        """
+        stamp = (self.live_structure or {}).get("updated_at")
+        return (parse_datetime(stamp) if stamp else None) or self.updated_at
 
     def _update_live_snapshot(self) -> None:
         if not hasattr(self, "live_i18n"):
@@ -372,6 +393,7 @@ class EditorialWorkflowMixin(models.Model):
         if note:
             self.review_note = note
         self._update_live_snapshot()
+        self.live_structure = build_live_structure(self, updated_at=now)
         try:
             self.on_after_publish()
         except Exception:
@@ -442,6 +464,17 @@ class EditorialWorkflowMixin(models.Model):
     # `reviewed_by`/`reviewed_at`/`submitted_for_review_at` and persisting the
     # result happens once, in the caller - keeping "what changes" in exactly
     # one place.
+
+    # --- Internal "a published object is being edited" transition ---
+    #
+    # Same contract as `_invalidate_review_to_draft` below: a state change and
+    # nothing else, called only by `core.editorial_content.reopen_for_editing()`
+    # on a locked row. The public page keeps serving the live snapshot, see
+    # `EditorialQuerySet.visible_on_site()`.
+
+    @transition(field=status, source=STATUS_PUBLISHED, target=STATUS_DRAFT)
+    def _reopen_published_as_draft(self):
+        """FSM-only state change; the live version stays online."""
 
     @transition(field=status, source=[STATUS_REVIEW, STATUS_APPROVED], target=STATUS_DRAFT)
     def _invalidate_review_to_draft(self):

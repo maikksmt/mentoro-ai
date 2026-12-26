@@ -18,9 +18,9 @@
                         <time datetime="{{ object.published_at|date:'c' }}" class="inline-flex items-center gap-1 whitespace-nowrap">
                             {% heroicon_outline "calendar-days" size=16 %}{% trans "Published: " %} {{ object.published_at|date:"d.m.Y" }}
                         </time>
-                        {% if object.updated_at %}
-                            <time datetime="{{ object.updated_at|date:'c' }}" class="inline-flex items-center gap-1 whitespace-nowrap">
-                                {% trans "Last Updated: " %} {{ object.updated_at|date:"d.m.Y" }}
+                        {% if object.public_updated_at %}
+                            <time datetime="{{ object.public_updated_at|date:'c' }}" class="inline-flex items-center gap-1 whitespace-nowrap">
+                                {% trans "Last Updated: " %} {{ object.public_updated_at|date:"d.m.Y" }}
                             </time>
                         {% endif %}
                     {% endif %}

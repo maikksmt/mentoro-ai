@@ -1,10 +1,6 @@
 from __future__ import annotations
 
-import difflib
 import logging
-import re
-from collections.abc import Iterable
-from html import escape
 from typing import Any
 
 from django.conf import settings
@@ -13,12 +9,11 @@ from django.db.models import Case, Count, IntegerField, Q, QuerySet, Value, When
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import get_language, override
-from parler.utils.context import switch_language
-from reversion.models import Version
 
 from catalog.models import Category, Tool
 from compare.models import Comparison
 from compare.presentation import live_tool_ids_for_comparisons
+from core.live_structure import live_relation_ids
 from core.projections import public_content_url, public_content_value
 from core.text import visible_text
 from guides.models import Guide
@@ -124,10 +119,8 @@ def related_guides(guide, limit=6, language_code: str | None = None):
     if guide is None:
         return Guide.objects.none()
     lang = language_code or get_language()
-    cat_ids = _ids(guide.categories.all()) if hasattr(guide, "categories") else []
-    tool_ids = (
-        _ids(guide.tools.all()) if hasattr(guide, "tools") else []
-    )
+    cat_ids = live_relation_ids(guide, "categories")
+    tool_ids = live_relation_ids(guide, "tools")
 
     qs = Guide.objects.visible_in_language(lang).exclude(pk=guide.pk).prefetch_related(
         "categories", "tools__translations"
@@ -170,7 +163,7 @@ def related_prompts(prompt, limit=6, language_code: str | None = None):
     """
     lang = language_code or get_language()
     tag_ids = _ids(prompt.tags.all()) if hasattr(prompt, "tags") else []
-    tool_ids = _ids(prompt.tools.all()) if hasattr(prompt, "tools") else []
+    tool_ids = live_relation_ids(prompt, "tools")
 
     qs = Prompt.objects.visible_in_language(lang).exclude(pk=prompt.pk).prefetch_related("tags", "tools__translations")
 
@@ -306,7 +299,7 @@ def related_usecases(usecase, limit=6, language_code: str | None = None):
     """
     lang = language_code or get_language() or "en"
     persona = _live_usecase_persona(usecase, lang)
-    tool_ids = _ids(usecase.tools.all()) if hasattr(usecase, "tools") else []
+    tool_ids = live_relation_ids(usecase, "tools")
 
     qs = UseCase.objects.visible_in_language(lang).exclude(pk=usecase.pk).prefetch_related("tools")
 
@@ -753,7 +746,7 @@ def to_teaser_item(obj, kind: str, language_code: str | None = None) -> dict[str
             "title": _public_teaser_value(obj, "title", language_code),
             "teaser": teaser_for_guide(obj, language_code=language_code),
             "url": _public_teaser_url(obj, kind, language_code),
-            "date": getattr(obj, "updated_at", None),
+            "date": obj.public_updated_at,
             "badge": "Guide",
         }
     if kind == "prompt":
@@ -761,7 +754,7 @@ def to_teaser_item(obj, kind: str, language_code: str | None = None) -> dict[str
             "title": _public_teaser_value(obj, "title", language_code),
             "teaser": teaser_for_prompt(obj, language_code=language_code),
             "url": _public_teaser_url(obj, kind, language_code),
-            "date": getattr(obj, "updated_at", None),
+            "date": obj.public_updated_at,
             "badge": "Prompt",
         }
     if kind == "usecase":
@@ -769,7 +762,7 @@ def to_teaser_item(obj, kind: str, language_code: str | None = None) -> dict[str
             "title": _public_teaser_value(obj, "title", language_code),
             "teaser": teaser_for_usecase(obj, language_code=language_code),
             "url": _public_teaser_url(obj, kind, language_code),
-            "date": getattr(obj, "updated_at", None),
+            "date": obj.public_updated_at,
             "badge": "Usecase",
         }
     if kind == "comparison":
@@ -777,7 +770,7 @@ def to_teaser_item(obj, kind: str, language_code: str | None = None) -> dict[str
             "title": _public_teaser_value(obj, "title", language_code),
             "teaser": teaser_for_comparison(obj, language_code=language_code),
             "url": _public_teaser_url(obj, kind, language_code),
-            "date": getattr(obj, "updated_at", None),
+            "date": obj.public_updated_at,
             "badge": "Comparison",
         }
     return {
@@ -791,232 +784,3 @@ def to_teaser_item(obj, kind: str, language_code: str | None = None) -> dict[str
 
 def _ids(qs, field="id"):
     return list(qs.values_list(field, flat=True))
-
-
-TEXT_FIELDS = ("title", "intro", "body")
-LIVE_FIELDS = ("slug", "public_slug", "title", "intro", "body")
-
-
-def get_live_version_instance(obj):
-    """
-    Fetches the latest reversion Version marked as “live” to compare against the working copy;
-    returns None if no live version exists.
-    """
-    rev_id = getattr(obj, "last_published_revision_id", None)
-    if not rev_id:
-        return None
-    try:
-        v = Version.objects.get(id=rev_id)
-        live = v._object_version.object
-        if hasattr(live, "set_current_language") and hasattr(obj, "get_current_language"):
-            live.set_current_language(obj.get_current_language())
-        return live
-    except Version.DoesNotExist:
-        return None
-
-
-class _LiveSnapshotProxy:
-    """
-    Lightweight proxy that exposes translated “live” values (from live_i18n[lang])
-    of a content object with safe fallbacks;
-    used to render historical/live variants without mutating the real instance.
-    """
-
-    def __init__(self, obj, lang: str):
-        self._obj = obj
-        self._lang = lang
-        self._data = (obj.live_i18n or {}).get(lang, {}) if hasattr(obj, "live_i18n") else {}
-
-    def __getattr__(self, name):
-        if name in LIVE_FIELDS:
-            val = self._data.get(name)
-            if val:
-                return val
-            with switch_language(self._obj, self._lang):
-                return self._obj.safe_translation_getter(name)
-        return getattr(self._obj, name)
-
-    @property
-    def title(self):
-        return self.__getattr__("title")
-
-    @property
-    def intro(self):
-        return self.__getattr__("intro")
-
-    @property
-    def body(self):
-        return self.__getattr__("body")
-
-    @property
-    def slug(self):
-        return self.__getattr__("slug")
-
-    @property
-    def public_slug(self):
-        return self.__getattr__("public_slug")
-
-
-def get_live_display_instance(obj, language: str | None = None):
-    """
-    Builds a display-only proxy for the live snapshot in the requested (or current) language;
-    safe to pass into templates/serializers.
-    """
-    lang = language or get_language()
-
-    if hasattr(obj, "live_i18n") and (obj.live_i18n or {}).get(lang):
-        return _LiveSnapshotProxy(obj, lang)
-
-    try:
-        live = get_live_version_instance(obj)
-        if live:
-            return live
-    except Exception:
-        logger.exception("Failed to resolve live version instance for %r", obj)
-
-    return obj
-
-
-_DIFF_HTML_FIELDS = ("intro", "body")
-_SECTION_FIELDS = ("title", "body")
-_TAG_RE = re.compile(r"<[^>]+>")
-
-
-def _strip_html(s: str | None) -> str:
-    """
-    Removes HTML tags and collapses whitespace to make diffs and teasers readable;
-    prevents script/style leakage into comparisons.
-    """
-    return _TAG_RE.sub("", s or "")
-
-
-def _inline_diff(a: str, b: str) -> tuple[str, str]:
-    """
-    Creates a compact inline word-level diff (using difflib) with HTML escapes;
-    truncates long outputs for UI friendliness.
-    """
-    sm = difflib.SequenceMatcher(a=a or "", b=b or "")
-    out_a, out_b = [], []
-    for tag, i1, i2, j1, j2 in sm.get_opcodes():
-        if tag == "equal":
-            eq_a = escape((a or "")[i1:i2])
-            eq_b = escape((b or "")[j1:j2])
-            out_a.append(eq_a)
-            out_b.append(eq_b)
-        elif tag == "replace":
-            out_a.append(f"<del class='diff-ins'>{escape((a or '')[i1:i2])}</del>")
-            out_b.append(f"<ins class='diff-del'>{escape((b or '')[j1:j2])}</ins>")
-        elif tag == "delete":
-            out_b.append(f"<del class='diff-del'>{escape((a or '')[i1:i2])}</del>")
-        elif tag == "insert":
-            out_a.append(f"<ins class='diff-ins'>{escape((b or '')[j1:j2])}</ins>")
-    return ("".join(out_a), "".join(out_b))
-
-
-def build_field_diffs(left: dict, right: dict) -> list[dict]:
-    """
-    Generates human-readable diffs for selected scalar/text fields between the working copy and the live snapshot;
-    returns a dict keyed by field name.
-    """
-    diffs = []
-    keys = {"slug", "public_slug", "title", "intro", "body"}
-    for field in keys:
-        lv = left.get(field) or ""
-        rv = right.get(field) or ""
-        if lv == rv:
-            continue
-
-        if field in _DIFF_HTML_FIELDS:
-            la, rb = _inline_diff(_strip_html(lv), _strip_html(rv))
-        else:
-            la, rb = _inline_diff(str(lv), str(rv))
-
-        diffs.append({"field": field, "left": la, "right": rb})
-    return diffs
-
-
-def _section_current_values(section, lang: str) -> dict:
-    """
-    Extracts the “current” values of a Guide/Prompt/UseCase section (title/body/items) in the active language;
-    used for structured diffs.
-    """
-    if switch_language:
-        with switch_language(section, lang):
-            get = getattr(section, "safe_translation_getter", lambda n: None)
-            return {f: get(f) for f in _SECTION_FIELDS}
-    # Fallback ohne parler
-    get = getattr(section, "safe_translation_getter", lambda n: None)
-    return {f: get(f) for f in _SECTION_FIELDS}
-
-
-def _section_live_values(section, lang: str) -> dict:
-    """
-    Reads the “live” values for the same section via the snapshot proxy;
-    mirrors _section_current_values for apples-to-apples comparison.
-    """
-    data = (getattr(section, "live_i18n", None) or {}).get(lang, {})
-    return {f: data.get(f) for f in _SECTION_FIELDS}
-
-
-def build_section_diffs(guide, lang: str) -> list[dict]:
-    """
-    Produces per-field diffs for a section (title/body/items) using _inline_diff;
-    enables precise review in editorial UIs.
-    """
-    diffs: list[dict] = []
-
-    # actual Sections (Draft) – keep order
-    sections: Iterable = getattr(guide, "sections", None)
-    if hasattr(sections, "all"):
-        sections = sections.all()
-    if not sections:
-        return diffs
-
-    def _label(sec) -> str:
-        left = _section_current_values(sec, lang).get("title")
-        if left:
-            return left
-        right = _section_live_values(sec, lang).get("title")
-        if right:
-            return right
-        return f"Section #{getattr(sec, 'pk', '—')}"
-
-    for sec in sections:
-        left_vals = _section_current_values(sec, lang)
-        right_vals = _section_live_values(sec, lang)
-        has_live = any(bool(v) for v in right_vals.values())
-        has_draft = any(bool(v) for v in left_vals.values())
-        if not has_live and not has_draft:
-            continue
-        if has_draft and not has_live:
-            fields = []
-            for f in _SECTION_FIELDS:
-                lv = left_vals.get(f) or ""
-                la, rb = _inline_diff(_strip_html(lv), "")
-                fields.append({"field": f, "left": la, "right": rb})
-            diffs.append({
-                "id": getattr(sec, "pk", None),
-                "label": _label(sec),
-                "kind": "added",
-                "fields": fields,
-            })
-            continue
-
-        changed_fields: list[dict] = []
-        for f in _SECTION_FIELDS:
-            lv = left_vals.get(f) or ""
-            rv = right_vals.get(f) or ""
-            if lv == rv:
-                continue
-            la, rb = _inline_diff(_strip_html(lv), _strip_html(rv))
-            changed_fields.append({"field": f, "left": la, "right": rb})
-
-        if changed_fields:
-            diffs.append({
-                "id": getattr(sec, "pk", None),
-                "label": _label(sec),
-                "kind": "changed",
-                "fields": changed_fields,
-            })
-
-    return diffs

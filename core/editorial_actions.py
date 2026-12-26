@@ -1,8 +1,12 @@
 """
-Beta 11.13D1B: the one place an editorial workflow action is actually executed.
+The one place an editorial workflow action is actually executed.
 
-Why this module exists
-----------------------
+The history below mentions the Django Admin and the former Editorial Workspace.
+Both are gone: MentoroAI Studio is the only editorial surface and reaches this
+module through ``core.editorial_workflow``.
+
+Why this module exists (Beta 11.13D1B)
+--------------------------------------
 Until D1B the same business action ran through two different implementations.
 ``core.admin.EditorialWorkflowAdminMixin.action_*`` wrapped the FSM transition
 in a ``reversion.create_revision()`` with a user and an audit comment, while
@@ -20,13 +24,12 @@ that happen to agree on a status string.
 
 What stays outside this module
 ------------------------------
-Permissions, messages, redirects, templates, request parsing and URL handling
-all remain the responsibility of the calling surface, exactly as they are
-today. This function assumes the caller has already established that the actor
-may perform this action on this object - both call sites check the ``content.*``
-``rules`` permission first, and neither the admin's nor the workspace's
-permission model is touched by this slice. It is not a permission boundary and
-must never be exposed directly to a request.
+Messages, redirects, templates, request parsing and URL handling remain the
+responsibility of the calling surface. Row locking is the caller's job too, see
+``core.editorial_workflow``.
+
+Permission is *not*: since Beta 12 every action re-checks its ``content.*`` rule
+here, so a caller that forgets cannot open a hole.
 
 What it does guarantee, regardless of caller
 --------------------------------------------
@@ -89,9 +92,12 @@ from django.apps import apps
 from django.contrib.contenttypes.models import ContentType
 from django.db import DEFAULT_DB_ALIAS, transaction
 from django_fsm import can_proceed
+from parler.utils.context import switch_language
 from reversion.models import Version
 from reversion.signals import post_revision_commit
 
+from core.editorial_notifications import notify_review_result
+from core.editorial_payload import editorial_fingerprint
 from core.models.editorial import EditorialWorkflowMixin
 
 
@@ -119,6 +125,8 @@ class EditorialActionErrorCode(StrEnum):
     MARKER_SCOPE_MISSING = "marker_scope_missing"
     ROOT_VERSION_MISSING = "root_version_missing"
     ROOT_VERSION_AMBIGUOUS = "root_version_ambiguous"
+    PERMISSION_DENIED = "permission_denied"
+    CONTENT_CHANGED = "content_changed"
 
 
 class EditorialActionError(ValueError):
@@ -165,7 +173,9 @@ _ACTION_SPECS: dict[EditorialAction, _ActionSpec] = {
         # the transition but never persisted it, so the note above stays an
         # in-memory no-op. Reproduced rather than "cleaned up", because
         # persisting it now would start overwriting real editorial notes.
-        save_fields=("status", "submitted_for_review_at", "updated_at"),
+        save_fields=(
+            "status", "submitted_for_review_at", "review_payload_fingerprint", "updated_at",
+        ),
         clears_is_published=False,
         writes_publish_marker=False,
     ),
@@ -209,6 +219,17 @@ _ACTION_SPECS: dict[EditorialAction, _ActionSpec] = {
         clears_is_published=True,
         writes_publish_marker=False,
     ),
+}
+
+#: The ``content.*`` rule each action needs. Checked by the primitive itself:
+#: it is the boundary, the calling view only decides what to offer.
+ACTION_PERMISSIONS: dict[EditorialAction, str] = {
+    EditorialAction.SUBMIT_FOR_REVIEW: "content.submit_for_review",
+    EditorialAction.REQUEST_REWORK: "content.request_rework",
+    EditorialAction.APPROVE: "content.approve",
+    EditorialAction.PUBLISH: "content.publish",
+    EditorialAction.ARCHIVE: "content.archive",
+    EditorialAction.RESTORE_TO_DRAFT: "content.restore",
 }
 
 #: Prompt owns dedicated, fail-closed primitives for these three actions
@@ -418,7 +439,48 @@ def _validate(obj, action: EditorialAction, actor) -> _ActionSpec:
             f"prompt #{obj.pk}: {action.value} must go through the sanctioned "
             f"prompts.review_* primitive, not the generic editorial action",
         )
+    if not actor.has_perm(ACTION_PERMISSIONS[action], obj):
+        raise EditorialActionError(
+            EditorialActionErrorCode.PERMISSION_DENIED,
+            f"actor #{actor.pk} may not {action.value} {obj._meta.label} #{obj.pk}",
+        )
     return spec
+
+
+def _require_reviewed_content(obj, action: EditorialAction) -> None:
+    """
+    Approve and publish only what was actually submitted.
+
+    Submitting stores a fingerprint of the whole content graph
+    (:func:`core.editorial_payload.editorial_fingerprint`). If the stored
+    content no longer matches it, whoever decides would be deciding about
+    something they never saw. Rows submitted before this check existed carry no
+    fingerprint and keep their previous behaviour.
+
+    Prompt is absent here for approve/publish (its own primitives do the same
+    against their stricter payload contract).
+    """
+    if action not in (EditorialAction.APPROVE, EditorialAction.PUBLISH):
+        return
+    stored = obj.review_payload_fingerprint
+    if stored and stored != editorial_fingerprint(obj):
+        raise EditorialActionError(
+            EditorialActionErrorCode.CONTENT_CHANGED,
+            f"{obj._meta.label} #{obj.pk} changed since it was submitted for review",
+        )
+
+
+def _apply_public_slugs(obj) -> None:
+    """
+    ``public_slug`` mirrors ``slug`` - applied *before* the live snapshot is
+    built, as ``prompts.review_publish`` does. ``publish()`` freezes the
+    snapshot before ``on_after_publish()`` runs, so without this the snapshot
+    kept the previous public slug on every republish that changed it.
+    """
+    for language_code in obj.get_available_languages():
+        with switch_language(obj, language_code):
+            if obj.slug and obj.public_slug != obj.slug:
+                obj.public_slug = obj.slug
 
 
 def apply_editorial_action(obj, action: EditorialAction, *, actor, note: str | None = None) -> None:
@@ -468,6 +530,8 @@ def apply_editorial_action(obj, action: EditorialAction, *, actor, note: str | N
             db_alias=db_alias,
         )
 
+    _require_reviewed_content(obj, action)
+
     if entry is not None and not reversion.is_active():
         # No revision is open, so this call owns the outermost one and must own
         # the marker scope around it too - the signal that consumes the entry
@@ -495,10 +559,16 @@ def _execute(obj, spec: _ActionSpec, transition, *, actor, note, db_alias, entry
                 reversion.set_user(actor)
                 reversion.set_comment(spec.comment)
 
+                if spec.writes_publish_marker:
+                    _apply_public_slugs(obj)
+                if spec.transition == "move_to_review":
+                    # Bind the submission to exactly this content.
+                    obj.review_payload_fingerprint = editorial_fingerprint(obj)
                 transition(by=actor, note=note if note is not None else spec.default_note)
                 if spec.clears_is_published:
                     obj.is_published = False
                 _persist(obj, spec.save_fields)
+                notify_review_result(obj, transition=spec.transition, actor=actor)
 
             outermost = not reversion.is_active()
             mutated = True

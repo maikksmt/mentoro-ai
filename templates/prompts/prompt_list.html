@@ -10,7 +10,7 @@
     </header>
     <div class="grid gap-4 lg:gap-6 md:grid-cols-2 lg:grid-cols-3">
         {% for obj in object_list %}
-            {% include "partials/_editorial_card.html" with url=obj.get_absolute_url title=obj.display_title kind="prompt" date=obj.updated_at author_uses_snapshot=True author_display_name=obj|resolve_prompt_author intro=obj.display_intro|default:obj.display_body %}
+            {% include "partials/_editorial_card.html" with url=obj.get_absolute_url title=obj.display_title kind="prompt" date=obj.public_updated_at author_uses_snapshot=True author_display_name=obj|resolve_prompt_author intro=obj.display_intro|default:obj.display_body %}
         {% empty %}
             <div class="col-span-full alert">
                 <span>{% trans "No published prompts found." %}</span>

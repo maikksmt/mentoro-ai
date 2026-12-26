@@ -406,7 +406,7 @@ class ComparisonDetailView(SeoMixin, DetailView):
             request,
             title=title,
             description=description,
-            date=obj.updated_at,
+            date=obj.public_updated_at,
             author=author_name,
             canonical=canonical,
             og_type="article",

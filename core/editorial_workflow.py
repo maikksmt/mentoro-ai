@@ -1,0 +1,180 @@
+"""
+One entry point for workflow actions requested by a person.
+
+The primitives (``core.editorial_actions`` for all types, ``prompts.review_*``
+for a prompt's submit/approve/publish) know how an action is executed. This
+module adds what every request needs around them: the row lock, the check that
+the page the person decided on is still current, and one vocabulary of refusal
+reasons (:class:`Refusal`) instead of a dozen internal error codes.
+"""
+from __future__ import annotations
+
+import hashlib
+from enum import StrEnum
+
+from django.db import IntegrityError, transaction
+
+from core.authz import EditorialActor
+from core.editorial_actions import (
+    ACTION_PERMISSIONS,
+    EditorialAction,
+    EditorialActionError,
+    apply_editorial_action,
+)
+from core.editorial_content import lock_content
+from core.editorial_payload import editorial_fingerprint
+from prompts.models import Prompt
+from prompts.review_approval import PromptReviewApprovalError, approve_prompt_review
+from prompts.review_publish import PromptReviewPublishError, publish_prompt_review
+from prompts.review_submission import PromptReviewSubmissionError, submit_prompt_for_review
+
+
+class Refusal(StrEnum):
+    PERMISSION = "permission"
+    STALE = "stale"
+    STATUS = "status"
+    CONTENT_CHANGED = "content_changed"
+    NOTE_REQUIRED = "note_required"
+    INCOMPLETE = "incomplete"
+    STARTER_CONFLICT = "starter_conflict"
+    SLUG_CONFLICT = "slug_conflict"
+
+
+class WorkflowRefused(Exception):
+    """An ordinary "no", to be explained to the person. Faults propagate as
+    their original exception instead."""
+
+    def __init__(self, reason: Refusal):
+        self.reason = reason
+        super().__init__(reason.value)
+
+
+#: Which actions make sense from which status. The state machine allows a few
+#: more (submitting a published, unchanged version again, say); they are not
+#: offered because they would only confuse.
+_OFFERED = {
+    "draft": (EditorialAction.SUBMIT_FOR_REVIEW, EditorialAction.ARCHIVE),
+    "rework": (EditorialAction.SUBMIT_FOR_REVIEW, EditorialAction.ARCHIVE),
+    "review": (EditorialAction.APPROVE, EditorialAction.REQUEST_REWORK),
+    "approved": (EditorialAction.PUBLISH, EditorialAction.ARCHIVE),
+    "published": (EditorialAction.ARCHIVE,),
+    "archived": (EditorialAction.RESTORE_TO_DRAFT,),
+}
+
+_REFUSALS = {
+    "permission_denied": Refusal.PERMISSION,
+    "status_not_eligible": Refusal.STATUS,
+    "status_not_submittable": Refusal.STATUS,
+    "status_not_approvable": Refusal.STATUS,
+    "status_not_publishable": Refusal.STATUS,
+    "content_changed": Refusal.CONTENT_CHANGED,
+    "review_payload_changed": Refusal.CONTENT_CHANGED,
+    "payload_changed_during_submission": Refusal.CONTENT_CHANGED,
+    "payload_changed_during_approval": Refusal.CONTENT_CHANGED,
+    # A binding that cannot be proven any more (e.g. its revision was purged)
+    # has the same remedy: submit again.
+    "review_binding_invalid": Refusal.CONTENT_CHANGED,
+    "approved_binding_invalid": Refusal.CONTENT_CHANGED,
+    "no_publishable_translation": Refusal.INCOMPLETE,
+    "incomplete_translation": Refusal.INCOMPLETE,
+}
+
+_PROMPT_PRIMITIVES = {
+    EditorialAction.SUBMIT_FOR_REVIEW: submit_prompt_for_review,
+    EditorialAction.APPROVE: approve_prompt_review,
+    EditorialAction.PUBLISH: publish_prompt_review,
+}
+
+
+def available_actions(actor: EditorialActor, obj) -> tuple[EditorialAction, ...]:
+    """What ``actor`` may do with ``obj`` right now. The primitives check
+    again; this only decides which buttons exist."""
+    return tuple(
+        action
+        for action in _OFFERED.get(obj.status, ())
+        if actor.user.has_perm(ACTION_PERMISSIONS[action], obj)
+    )
+
+
+def workflow_token(obj) -> str:
+    """Identifies status *and* content a decision was based on. Repeating a
+    submitted form, or deciding on an outdated page, no longer matches."""
+    submitted = obj.submitted_for_review_at.isoformat() if obj.submitted_for_review_at else ""
+    basis = "|".join((obj.status, submitted, editorial_fingerprint(obj)))
+    return hashlib.sha256(basis.encode()).hexdigest()
+
+
+def perform(obj, action: EditorialAction, *, actor, token: str, note: str = ""):
+    """Run ``action`` and return the updated object, or raise
+    :class:`WorkflowRefused`."""
+    model = obj._meta.concrete_model
+    note = note.strip()
+    try:
+        with transaction.atomic():
+            locked = lock_content(model, obj.pk)
+            if not actor.has_perm(ACTION_PERMISSIONS[action], locked):
+                raise WorkflowRefused(Refusal.PERMISSION)
+            if token != workflow_token(locked):
+                raise WorkflowRefused(Refusal.STALE)
+            if action == EditorialAction.REQUEST_REWORK and not note:
+                raise WorkflowRefused(Refusal.NOTE_REQUIRED)
+            if action == EditorialAction.SUBMIT_FOR_REVIEW and incomplete_languages(locked):
+                raise WorkflowRefused(Refusal.INCOMPLETE)
+            if action == EditorialAction.PUBLISH and _starter_conflict(locked):
+                raise WorkflowRefused(Refusal.STARTER_CONFLICT)
+
+            primitive = _PROMPT_PRIMITIVES.get(action) if model is Prompt else None
+            if primitive is not None:
+                primitive(locked, actor=actor)
+            else:
+                # Without a note the previous feedback stays on record.
+                apply_editorial_action(locked, action, actor=actor, note=note)
+    except (
+        EditorialActionError,
+        PromptReviewSubmissionError,
+        PromptReviewApprovalError,
+        PromptReviewPublishError,
+    ) as error:
+        reason = _REFUSALS.get(str(error.code))
+        if reason is None:
+            raise
+        raise WorkflowRefused(reason) from error
+    except IntegrityError as error:
+        if action != EditorialAction.PUBLISH:
+            raise
+        # Two constraints can still refuse a publish that raced another one.
+        starter = "guide_single_published_starter" in str(error)
+        raise WorkflowRefused(
+            Refusal.STARTER_CONFLICT if starter else Refusal.SLUG_CONFLICT
+        ) from error
+    return model._default_manager.get(pk=obj.pk)
+
+
+#: Without these a language version cannot be published in a usable way.
+_REQUIRED_TEXT = ("title", "slug")
+
+
+def incomplete_languages(obj) -> list[str]:
+    """Existing language versions that lack a required field - publishing
+    always publishes every stored language."""
+    required = [
+        name
+        for name in (*_REQUIRED_TEXT, "persona")
+        if name in obj._parler_meta.get_translated_fields()
+    ]
+    rows = obj.translations.order_by("language_code").values("language_code", *required)
+    if not rows:
+        return [""]
+    return [
+        row["language_code"] for row in rows if any(not (row[name] or "").strip() for name in required)
+    ]
+
+
+def _starter_conflict(obj) -> bool:
+    if not getattr(obj, "is_starter", False):
+        return False
+    return (
+        type(obj)._default_manager.filter(is_starter=True, status="published")
+        .exclude(pk=obj.pk)
+        .exists()
+    )

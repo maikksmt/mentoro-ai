@@ -8,6 +8,7 @@ from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django.views.generic import DetailView, ListView
 
+from core.live_structure import public_tools
 from core.models.editorial import EditorialWorkflowMixin
 from core.seo.utils import absolute_url, get_og_image, localized_alternates, seo_text
 from core.services import related_usecases, to_teaser_item
@@ -178,9 +179,9 @@ class UseCaseDetailView(SeoMixin, DetailView):
         # gated since Beta 8.14a) was advertised in structured data with an
         # absolute URL and linked on the page. Resolved through the same
         # canonical `Tool.objects.public()` query every other public surface
-        # uses, in one JOIN, keeping the M2M's own ordering. Membership stays
-        # the M2M - UseCase has no tool snapshot to consult.
-        tools = list(obj.tools.public()) if hasattr(obj, "tools") else []
+        # uses, in one JOIN, keeping the M2M's own ordering. Membership is
+        # the published one, see core.live_structure.
+        tools = public_tools(obj)
         if tools:
             json_ld["about"] = [
                 {
@@ -197,7 +198,7 @@ class UseCaseDetailView(SeoMixin, DetailView):
             self.request,
             title=title,
             description=desc,
-            date=obj.updated_at,
+            date=obj.public_updated_at,
             author=author_name or None,
             og_type="article",
             canonical=canonical,
@@ -220,7 +221,7 @@ class UseCaseDetailView(SeoMixin, DetailView):
             (_("Usecases"), reverse("usecases:list")),
             (obj.display_title or _("Use case"), self.request.path),
         ]
-        ctx["lastmod"] = getattr(obj, "updated_at", None) or getattr(obj, "published_at", None) or getattr(obj,
+        ctx["lastmod"] = getattr(obj, "public_updated_at", None) or getattr(obj, "published_at", None) or getattr(obj,
                                                                                                            "created_at",
                                                                                                            None)
         return ctx

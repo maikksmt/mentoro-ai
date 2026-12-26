@@ -92,6 +92,7 @@ import reversion
 from django.contrib.auth import get_user_model
 from django.db import DEFAULT_DB_ALIAS, connections, transaction
 
+from core.editorial_notifications import notify_review_result
 from core.review_binding import (
     BindingFailureReason,
     fingerprint_review_payload,
@@ -127,6 +128,7 @@ class PromptReviewApprovalErrorCode(StrEnum):
     OBJECT_NOT_FOUND = "object_not_found"
     INVALID_ACTOR = "invalid_actor"
     ACTOR_DATABASE_ALIAS_MISMATCH = "actor_database_alias_mismatch"
+    PERMISSION_DENIED = "permission_denied"
     ACTIVE_REVERSION_CONTEXT = "active_reversion_context"
     STATUS_NOT_APPROVABLE = "status_not_approvable"
     REVIEW_BINDING_INVALID = "review_binding_invalid"
@@ -301,6 +303,13 @@ def approve_prompt_review(
                 f"prompts.Prompt #{prompt.pk} no longer exists",
             ) from None
 
+        # Permission, on the locked row: the primitive is the boundary.
+        if not actor.has_perm("content.approve", locked):
+            raise PromptReviewApprovalError(
+                PromptReviewApprovalErrorCode.PERMISSION_DENIED,
+                f"actor #{actor.pk} may not approve prompt #{locked.pk}",
+            )
+
         # 10. Approvability decided on the locked database row, never the
         # caller - and deliberately narrower than the FSM's own source list
         # would technically allow.
@@ -376,6 +385,9 @@ def approve_prompt_review(
                     "updated_at",
                 ]
             )
+
+        # Same transaction as the approval itself: no result, no notification.
+        notify_review_result(locked, transition="approve", actor=actor)
 
         # 23-25. Re-verify the payload fingerprint against the state now on
         # record. Excluded workflow fields (status, fingerprint, bindings,
