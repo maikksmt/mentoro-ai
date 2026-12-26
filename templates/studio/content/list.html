@@ -1,0 +1,75 @@
+{% extends "studio/base.html" %}
+{% load i18n studio %}
+{% block title %}{% if spec %}{{ spec.label_plural }}{% else %}{% trans "My content" %}{% endif %}{% endblock %}
+{% block content %}
+{% if spec %}
+    {% url 'studio:content_new' spec.key as new_url %}
+    {% include "studio/partials/page_head.html" with heading=spec.label_plural action_url=new_url action_label=spec.new_label %}
+{% else %}
+    {% include "studio/partials/page_head.html" with heading=_("My content") %}
+{% endif %}
+
+<form method="get" class="studio-filters" role="search" aria-label="{% trans "Filter content" %}" data-autosubmit>
+    <div class="grow min-w-48">
+        <label class="studio-filter-label" for="f-q">{% trans "Search" %}</label>
+        <input id="f-q" type="search" name="q" value="{{ filters.q }}" class="input w-full" placeholder="{% trans "Title or introduction" %}">
+    </div>
+    <div>
+        <label class="studio-filter-label" for="f-status">{% trans "Status" %}</label>
+        <select id="f-status" name="status" class="select">
+            <option value="">{% trans "All" %}</option>
+            {% for status in statuses %}<option value="{{ status }}"{% if filters.status == status %} selected{% endif %}>{{ status|status_label }}</option>{% endfor %}
+        </select>
+    </div>
+    <details class="studio-more-filters"{% if filters.type_key and not spec or filters.language or filters.online or filters.author or filters.sort != "updated" %} open{% endif %}>
+        <summary class="btn">{% heroicon_outline "adjustments-horizontal" size=18 aria_hidden="true" %}{% trans "More filters" %}</summary>
+        <div class="studio-more-filters-body">
+            {% if not spec %}<div><label class="studio-filter-label" for="f-type">{% trans "Type" %}</label>
+                <select id="f-type" name="type" class="select w-full"><option value="">{% trans "All" %}</option>{% for type in content_types %}<option value="{{ type.key }}"{% if filters.type_key == type.key %} selected{% endif %}>{{ type.label_plural }}</option>{% endfor %}</select></div>{% endif %}
+            <div><label class="studio-filter-label" for="f-online">{% trans "On the website" %}</label>
+                <select id="f-online" name="online" class="select w-full">
+                    <option value="">{% trans "All" %}</option>
+                    <option value="yes"{% if filters.online == "yes" %} selected{% endif %}>{% trans "Online" %}</option>
+                    <option value="changes"{% if filters.online == "changes" %} selected{% endif %}>{% trans "Online, with unpublished changes" %}</option>
+                    <option value="no"{% if filters.online == "no" %} selected{% endif %}>{% trans "Not online" %}</option>
+                </select></div>
+            <div><label class="studio-filter-label" for="f-language">{% trans "Translation" %}</label>
+                <select id="f-language" name="language" class="select w-full"><option value="">{% trans "All" %}</option>{% for code in languages %}{% with value="no-"|add:code %}<option value="{{ value }}"{% if filters.language == value %} selected{% endif %}>{% blocktrans with language=code|language_label %}{{ language }} is missing{% endblocktrans %}</option>{% endwith %}{% endfor %}</select></div>
+            <div><label class="studio-filter-label" for="f-sort">{% trans "Sort by" %}</label>
+                <select id="f-sort" name="sort" class="select w-full">
+                    <option value="updated"{% if filters.sort == "updated" %} selected{% endif %}>{% trans "Last changed first" %}</option>
+                    <option value="oldest"{% if filters.sort == "oldest" %} selected{% endif %}>{% trans "Longest unchanged first" %}</option>
+                    <option value="title"{% if filters.sort == "title" %} selected{% endif %}>{% trans "Title" %}</option>
+                    <option value="published"{% if filters.sort == "published" %} selected{% endif %}>{% trans "Last published first" %}</option>
+                </select></div>
+            {% if actor.is_admin %}
+                <div><label class="studio-filter-label" for="f-author">{% trans "Author" %}</label>
+                    <select id="f-author" name="author" class="select w-full"><option value="">{% trans "All" %}</option>{% for author in authors %}<option value="{{ author.pk }}"{% if filters.author == author.pk|stringformat:"d" %} selected{% endif %}>{{ author|person }}</option>{% endfor %}</select></div>
+            {% endif %}
+        </div>
+    </details>
+    {% if filters.scope == "all" %}<input type="hidden" name="scope" value="all">{% endif %}
+    <button class="btn" data-autosubmit-button>{% trans "Apply" %}</button>
+</form>
+
+{% if actor.is_admin %}
+<div role="group" aria-label="{% trans "Whose content" %}" class="join mb-4">
+    <a class="btn btn-sm join-item{% if filters.scope == 'mine' and not filters.author %} btn-active{% endif %}"{% if filters.scope == 'mine' and not filters.author %} aria-current="true"{% endif %} href="{% query_with scope='' author='' %}">{% trans "Mine" %}</a>
+    <a class="btn btn-sm join-item{% if filters.scope == 'all' or filters.author %} btn-active{% endif %}"{% if filters.scope == 'all' or filters.author %} aria-current="true"{% endif %} href="{% query_with scope='all' author='' %}">{% trans "Everybody's" %}</a>
+</div>
+{% endif %}
+
+<p class="text-sm text-base-content/70 mb-2" role="status">{% blocktrans count total=page.paginator.count %}{{ total }} entry{% plural %}{{ total }} entries{% endblocktrans %}{% if filters.is_narrowed %} · <a class="link" href="?{% if filters.scope == 'all' %}scope=all{% endif %}">{% trans "Clear filters" %}</a>{% endif %}</p>
+{% if page.rows %}
+    <ul class="studio-list">{% for row in page.rows %}{% if filters.scope == "all" or filters.author %}{% include "studio/partials/content_row.html" with show_type=True show_author=True %}{% else %}{% include "studio/partials/content_row.html" with show_type=True %}{% endif %}{% endfor %}</ul>
+    {% include "studio/partials/pagination.html" %}
+{% elif filters.is_narrowed %}
+    <div class="studio-empty"><p>{% trans "Nothing matches these filters." %}</p></div>
+{% else %}
+    <div class="studio-empty">
+        <p class="font-heading font-semibold text-lg text-base-content">{% trans "Nothing here yet" %}</p>
+        <p class="mt-1">{% if spec %}{{ spec.description }}{% else %}{% trans "Everything you write appears in this list." %}{% endif %}</p>
+        <a class="btn btn-primary mt-4" href="{% if spec %}{% url 'studio:content_new' spec.key %}{% else %}{% url 'studio:content_choose' %}{% endif %}">{% if spec %}{{ spec.new_label }}{% else %}{% trans "Create content" %}{% endif %}</a>
+    </div>
+{% endif %}
+{% endblock %}

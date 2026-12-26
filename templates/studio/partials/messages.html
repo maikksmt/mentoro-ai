@@ -1,0 +1,8 @@
+{% load i18n %}
+<div class="space-y-2 empty:hidden mb-4" data-messages>{% for message in messages %}
+    <div class="alert alert-soft {% if message.level_tag == 'success' %}alert-success{% elif message.level_tag == 'error' %}alert-error{% elif message.level_tag == 'warning' %}alert-warning{% else %}alert-info{% endif %}"
+         role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}">
+        {% if message.level_tag == 'success' %}{% heroicon_outline "check-circle" size=20 aria_hidden="true" %}{% elif message.level_tag == 'error' %}{% heroicon_outline "exclamation-triangle" size=20 aria_hidden="true" %}{% else %}{% heroicon_outline "information-circle" size=20 aria_hidden="true" %}{% endif %}
+        <span class="text-base-content">{{ message }}</span>
+    </div>
+{% endfor %}</div>

@@ -107,9 +107,9 @@ def editing(obj, *, actor, comment: str, expected_token: str | None = None):
                     raise PermissionDenied("the author of existing content cannot be changed")
                 session.changed = True
                 _return_to_draft(locked)
-                locked.refresh_from_db()
-                reversion.add_to_revision(locked)
-            session.obj = locked
+                # Fresh instance: the invalidation works on its own one.
+                session.obj = lock_content(type(locked), locked.pk)
+                reversion.add_to_revision(session.obj)
     except _Discarded:
         session.changed = False
 

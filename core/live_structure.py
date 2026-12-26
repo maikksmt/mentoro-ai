@@ -12,13 +12,16 @@ Shape::
 
     {"updated_at": "2026-01-31T12:00:00+00:00",
      "tools": [3, 7], "categories": [1], "tags": ["Marketing"],
-     "sections": [{"i18n": {"en": {"title": ..., "body": ...}},
-                   "items": [{"kind": "tool", "content_type": 12, "object_id": 3,
+     "sections": [{"id": 5, "i18n": {"en": {"title": ..., "body": ...}},
+                   "items": [{"id": 9, "kind": "tool", "content_type": 12, "object_id": 3,
                               "url": "", "i18n": {"en": {"title": ..., "teaser": ...}}}]}]}
 
 Tools and link targets are stored by id and resolved when the page is rendered:
 they have their own public lifecycle, and freezing their names here would make
 published pages drift away from the tool's own page.
+
+The ids of sections and items are only there to line up published and draft
+version for comparison; the public page does not look at them.
 
 This module knows no concrete model and imports none, so ``core.models`` can
 use it without a cycle.
@@ -45,9 +48,11 @@ def _section_text(section, *, keep_published_text: bool) -> dict:
 
 def _section_snapshot(section, *, keep_published_text: bool) -> dict:
     return {
+        "id": section.pk,
         "i18n": _section_text(section, keep_published_text=keep_published_text),
         "items": [
             {
+                "id": item.pk,
                 "kind": item.kind,
                 "content_type": item.content_type_id,
                 "object_id": item.object_id,

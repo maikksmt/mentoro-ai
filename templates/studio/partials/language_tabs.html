@@ -1,0 +1,9 @@
+{% load i18n studio %}
+<nav class="studio-tabs" aria-label="{% trans "Language of the content" %}">
+    {% for state in states %}
+        <a href="?content={{ state.code }}" class="studio-tab{% if state.code == language %} is-active{% endif %}"{% if state.code == language %} aria-current="page"{% endif %}>
+            <span class="font-medium">{{ state.name }}</span>
+            <span class="text-xs {% if not state.exists or not state.complete %}studio-warn{% else %}text-base-content/70{% endif %}">{{ state.summary }}</span>
+        </a>
+    {% endfor %}
+</nav>

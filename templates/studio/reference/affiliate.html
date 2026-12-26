@@ -1,0 +1,4 @@
+{% load i18n studio %}
+<div class="studio-rowcard" data-row="affiliate" data-key="{{ affiliate.key }}"><input type="hidden" name="affiliate" value="{{ affiliate.key }}">
+    <div class="studio-rowcard-head"><span class="font-medium grow min-w-0 truncate" data-row-title data-empty="{% trans "Affiliate programme" %}">{{ affiliate.form.network.value|default:_("Affiliate programme") }}</span><button type="button" class="btn btn-ghost btn-square btn-sm" data-remove-row aria-label="{% trans "Remove" %}">{% heroicon_outline "trash" size=18 aria_hidden="true" %}</button></div>
+    <div class="studio-rowcard-body grid gap-4 sm:grid-cols-2">{% for field in affiliate.form %}{% studio_field field %}{% endfor %}</div></div>

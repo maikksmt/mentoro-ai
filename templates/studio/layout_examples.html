@@ -1,10 +1,11 @@
-{% extends "base.html" %}
+{% extends "studio/base.html" %}
 {% load i18n %}
-{% block seo_title %}<title>{% blocktrans %}Layout templates for rich text{% endblocktrans %} - MentoroAI</title>{% endblock %}
+{% block title %}{% blocktrans %}Layout templates for rich text{% endblocktrans %}{% endblock %}
 {% block content %}
     <div class="container mx-auto space-y-8">
         <header class="space-y-3">
-            <h1 class="text-3xl font-bold">{% blocktrans %}Rich text layout templates{% endblocktrans %}</h1>
+            <p><a href="{% url 'studio:help' %}" class="studio-back">{% trans "Help and style guide" %}</a></p>
+            <h1 class="studio-h1">{% blocktrans %}Rich text layout templates{% endblocktrans %}</h1>
             <p>
                 {% blocktrans %}Use these examples as copy & paste templates in TinyMCE HTML mode.{% endblocktrans %}
             </p>

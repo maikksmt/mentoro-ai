@@ -1,0 +1,29 @@
+{% extends "studio/base.html" %}
+{% load i18n studio %}
+{% block title %}{% blocktrans with title=row.title %}Review: {{ title }}{% endblocktrans %}{% endblock %}
+{% block content %}
+{% url 'studio:reviews' as back_url %}
+{% include "studio/partials/page_head.html" with heading=row.title back_label=_("Reviews") %}
+<p class="studio-row-meta -mt-4 mb-4"><span>{{ spec.label }}</span><span>{% blocktrans with name=obj.author|person %}by {{ name }}{% endblocktrans %}</span>{% if obj.submitted_for_review_at %}<span>{% blocktrans with date=obj.submitted_for_review_at|date:"SHORT_DATETIME_FORMAT" %}submitted {{ date }}{% endblocktrans %}</span>{% endif %}<span>{% if row.is_public %}{% trans "An earlier version is online" %}{% else %}{% trans "First publication" %}{% endif %}</span></p>
+<nav class="studio-tabs" aria-label="{% trans "Language of the content" %}">{% for state in row.languages %}{% if state.exists %}<a href="?content={{ state.code }}" class="studio-tab{% if state.code == language %} is-active{% endif %}"{% if state.code == language %} aria-current="page"{% endif %}><span class="font-medium">{{ state.name }}</span>{% if not state.complete %}<span class="text-xs studio-warn">{% trans "incomplete" %}</span>{% endif %}</a>{% else %}<span class="studio-tab is-disabled"><span class="font-medium">{{ state.name }}</span><span class="text-xs">{% trans "missing" %}</span></span>{% endif %}{% endfor %}</nav>
+<div class="studio-editor-grid">
+    <div class="min-w-0 space-y-8">
+        {% if changes is not None %}<section aria-labelledby="changes-heading"><h2 id="changes-heading" class="studio-h2 mb-3">{% trans "Changes since the last publication" %}</h2>{% include "studio/partials/changes.html" %}</section>{% endif %}
+        <section aria-labelledby="content-heading"><h2 id="content-heading" class="studio-h2 mb-3">{% trans "Submitted content" %}</h2><div class="studio-panel" lang="{{ language }}">{% include "studio/partials/blocks.html" with blocks=document %}</div></section>
+    </div>
+    <aside><form method="post" class="studio-panel lg:sticky lg:top-4" id="decision">
+        {% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="content_language" value="{{ language }}">
+        <h2 class="studio-h3">{% trans "Your decision" %}</h2>
+        <p class="studio-help mt-1">{% if row.languages|length > 1 %}{% trans "Applies to all language versions." %} {% endif %}{% trans "After approval, the author publishes." %}</p>
+        {% if obj.review_note %}<details class="studio-details mt-3"><summary>{% trans "Previous feedback" %}</summary><p class="studio-details-body whitespace-pre-line">{{ obj.review_note }}</p></details>{% endif %}
+        <div class="studio-field mt-4">
+            <label class="studio-label" for="note">{% trans "Feedback for the author" %}</label>
+            <textarea id="note" name="note" rows="6" maxlength="5000" class="textarea w-full{% if note_error %} studio-invalid{% endif %}" aria-describedby="note_help{% if note_error %} note_error{% endif %}"{% if note_error %} aria-invalid="true"{% endif %}>{{ note }}</textarea>
+            {% if note_error %}<p id="note_error" class="studio-error" role="alert">{{ note_error }}</p>{% endif %}
+            <p id="note_help" class="studio-help">{% trans "Required when you ask for changes: what should be different, and why?" %}</p>
+        </div>
+        <button class="btn btn-primary btn-block mt-4" name="decision" value="approve">{% heroicon_outline "check" size=18 aria_hidden="true" %}{% trans "Approve" %}</button>
+        <button class="btn btn-block mt-2" name="decision" value="rework">{% heroicon_outline "arrow-uturn-left" size=18 aria_hidden="true" %}{% trans "Request changes" %}</button>
+    </form></aside>
+</div>
+{% endblock %}

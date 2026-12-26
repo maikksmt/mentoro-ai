@@ -115,11 +115,11 @@ def payload_from_live(obj) -> dict:
     if "sections" in structure:
         payload["sections"] = [
             {
-                "id": None,
+                "id": section.get("id"),
                 "translations": _i18n_rows(section["i18n"]),
                 "items": [
                     {
-                        "id": None,
+                        "id": item.get("id"),
                         "kind": item["kind"],
                         "content_type": item["content_type"],
                         "object_id": item["object_id"],

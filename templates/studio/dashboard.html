@@ -1,0 +1,71 @@
+{% extends "studio/base.html" %}
+{% load i18n studio %}
+{% block content %}
+<div class="mb-6">
+    <h1 class="studio-h1">{% blocktrans with name=request.user|person %}Hello {{ name }}{% endblocktrans %}</h1>
+    {% if is_newcomer %}<p class="text-base-content/70 mt-1 max-w-prose">{% trans "This is where you write for MentoroAI. Choose what you want to start with." %}</p>{% endif %}
+</div>
+
+{% if feedback %}
+<section class="studio-panel mb-6" aria-labelledby="feedback-heading">
+    <form method="post" action="{% url 'studio:feedback_read' %}">
+        {% csrf_token %}
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 id="feedback-heading" class="studio-h2">{% trans "New review results" %}</h2>
+            <button class="btn btn-sm">{% trans "Mark as read" %}</button>
+        </div>
+        <ul class="studio-list">
+            {% for entry in feedback %}
+                <li class="studio-row">
+                    <input type="hidden" name="id" value="{{ entry.pk }}">
+                    <div class="min-w-0 grow">
+                        {% if entry.exists %}<a class="studio-row-title" href="{% url 'studio:content_edit' entry.spec.key entry.object_id %}">{{ entry.content_label }}</a>{% else %}<span class="font-medium">{{ entry.content_label }}</span>{% endif %}
+                        <p class="studio-row-meta"><span>{{ entry.spec.label }}</span><span>{{ entry.created_at|date:"SHORT_DATETIME_FORMAT" }}</span></p>
+                        {% if entry.note %}<p class="studio-row-note whitespace-pre-line">{{ entry.note }}</p>{% endif %}
+                    </div>
+                    <span class="badge badge-soft {% if entry.is_rework %}badge-warning{% else %}badge-success{% endif %}">{{ entry.get_event_type_display }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    </form>
+</section>
+{% endif %}
+
+{% if is_newcomer %}
+    {% include "studio/partials/type_choice.html" %}
+    <p class="mt-6">{% trans "New here?" %} <a class="link link-primary" href="{% url 'studio:help' %}">{% trans "Read how writing, reviewing and publishing work." %}</a></p>
+{% else %}
+    <section aria-labelledby="status-heading" class="mb-8">
+        <h2 id="status-heading" class="sr-only">{% trans "Your content by status" %}</h2>
+        <ul class="studio-stats">
+            {% include "studio/partials/stat.html" with status="rework" count=counts.rework label=_("Need rework") %}
+            {% include "studio/partials/stat.html" with status="draft" count=counts.draft label=_("Drafts") %}
+            {% include "studio/partials/stat.html" with status="review" count=counts.review label=_("In review") %}
+            {% include "studio/partials/stat.html" with status="approved" count=counts.approved label=_("Ready to publish") %}
+            <li><a class="studio-stat" href="{% url 'studio:content' %}?online=yes"><span class="studio-stat-number">{{ counts.online }}</span><span>{% trans "Online" %}</span></a></li>
+        </ul>
+    </section>
+{% endif %}
+
+<div class="grid gap-8 {% if studio_nav.is_editor and recent %}xl:grid-cols-2{% endif %}">
+    {% if recent %}
+    <section aria-labelledby="recent-heading">
+        <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 id="recent-heading" class="studio-h2">{% trans "Continue writing" %}</h2>
+            <a class="link link-hover text-sm" href="{% url 'studio:content' %}">{% trans "All my content" %}</a>
+        </div>
+        <ul class="studio-list">{% for row in recent %}{% include "studio/partials/content_row.html" with show_type=True %}{% endfor %}</ul>
+    </section>
+    {% endif %}
+    {% if studio_nav.is_editor %}
+    <section aria-labelledby="reviews-heading">
+        <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 id="reviews-heading" class="studio-h2">{% trans "Waiting for your review" %}</h2>
+            {% if review_total > 5 %}<a class="link link-hover text-sm" href="{% url 'studio:reviews' %}">{% blocktrans with count=review_total %}All {{ count }}{% endblocktrans %}</a>{% endif %}
+        </div>
+        {% if reviews %}<ul class="studio-list">{% for row in reviews %}{% include "studio/partials/review_row.html" %}{% endfor %}</ul>
+        {% else %}<p class="studio-empty">{% trans "Nothing to review right now." %}</p>{% endif %}
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+from __future__ import annotations
+
+from django.contrib import messages
+from django.db.models import Q
+from django.shortcuts import redirect
+from django.utils.translation import gettext as _
+
+from core.editorial_notifications import acknowledge, unread_notifications
+from core.models import EditorialWorkflowNotification
+from studio.access import EditorialView, StudioView
+from studio.content_types import CONTENT_TYPES, content_type_for
+from studio.queries import recent_rows, review_count, review_rows, status_counts
+
+
+def feedback_entries(user, limit: int = 10):
+    """Unread review results, each with a link if the content still exists."""
+    entries = list(unread_notifications(user).select_related("actor", "content_type")[:limit])
+    for entry in entries:
+        model = entry.content_type.model_class()
+        entry.spec = content_type_for(model)
+        entry.exists = model._default_manager.filter(pk=entry.object_id, author=user).exists()
+        entry.is_rework = entry.event_type == EditorialWorkflowNotification.REWORK_REQUESTED
+    return entries
+
+
+class DashboardView(StudioView):
+    nav = "dashboard"
+
+    def get(self, request):
+        if not self.actor.has_role:
+            # Catalogue-only access: there is no personal content to show.
+            return redirect("studio:tools")
+        counts = status_counts(self.actor)
+        reviews = review_rows(self.actor)[:5] if self.actor.is_editor else []
+        return self.render(
+            "dashboard.html",
+            {
+                "counts": counts,
+                "is_newcomer": counts["total"] == 0,
+                "recent": recent_rows(self.actor),
+                "reviews": reviews,
+                "review_total": review_count(self.actor),
+                "feedback": feedback_entries(request.user),
+                "content_types": CONTENT_TYPES,
+            },
+        )
+
+
+class AcknowledgeNotificationsView(EditorialView):
+    """Marks what was shown as read. A plain page view never does."""
+
+    http_method_names = ("post",)
+
+    def post(self, request):
+        ids = [int(pk) for pk in request.POST.getlist("id")[:100] if pk.isascii() and pk.isdigit() and len(pk) < 19]
+        if acknowledge(request.user, ids):
+            messages.success(request, _("Feedback marked as read."))
+        return redirect("studio:dashboard")
+
+
+class HelpView(StudioView):
+    nav = "help"
+
+    def get(self, request):
+        return self.render("help.html")
+
+
+class LayoutExamplesView(StudioView):
+    nav = "help"
+
+    def get(self, request):
+        return self.render("layout_examples.html")
+
+
+def authors():
+    """Everybody who owns content, for the admin's author filter."""
+    from django.contrib.auth import get_user_model
+
+    owns = Q()
+    for spec in CONTENT_TYPES:
+        owns |= Q(**{f"{spec.model._meta.model_name}_author__isnull": False})
+    return get_user_model().objects.filter(owns).distinct().order_by("first_name", "last_name", "username")

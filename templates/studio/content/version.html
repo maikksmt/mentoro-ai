@@ -1,0 +1,23 @@
+{% extends "studio/base.html" %}
+{% load i18n studio %}
+{% block title %}{% trans "Earlier version" %}{% endblock %}
+{% block content %}
+{% url 'studio:content_history' spec.key obj.pk as back_url %}
+{% blocktrans asvar heading with date=version.revision.date_created|date:"DATETIME_FORMAT" %}Version of {{ date }}{% endblocktrans %}
+{% include "studio/partials/page_head.html" with back_label=_("Version history") %}
+<p class="studio-row-meta -mt-4 mb-4"><span>{{ version.event }}</span>{% if version.revision.user %}<span>{{ version.revision.user|person }}</span>{% endif %}</p>
+{% if languages|length > 1 %}<nav class="studio-tabs" aria-label="{% trans "Language of the content" %}">{% for code in languages %}<a href="?content={{ code }}" class="studio-tab{% if code == language %} is-active{% endif %}"{% if code == language %} aria-current="page"{% endif %}><span class="font-medium">{{ code|language_label }}</span></a>{% endfor %}</nav>{% endif %}
+<div class="studio-editor-grid">
+    <div class="min-w-0 space-y-8">
+        <section aria-labelledby="diff-heading"><h2 id="diff-heading" class="studio-h2 mb-3">{% trans "What changed since then" %}</h2>{% include "studio/partials/changes.html" %}</section>
+        <details class="studio-details" {% if not changes %}open{% endif %}><summary>{% trans "Read this version" %}</summary><div class="studio-details-body" lang="{{ language }}">{% include "studio/partials/blocks.html" with blocks=document %}</div></details>
+    </div>
+    <aside><section class="studio-panel">
+        <h2 class="studio-h3">{% trans "Restore" %}</h2>
+        <p class="studio-help mt-1">{% trans "Brings the texts and settings of this version back as your current draft, in all its languages. Author, publication and the version that is online do not change. Tags stay as they are." %}</p>
+        {% if unrecorded %}<p class="studio-help mt-2">{% trans "This old version did not record sections or compared tools. The current ones are kept." %}</p>{% endif %}
+        <form method="post" class="mt-3">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><button class="btn btn-primary btn-block" data-confirm="{% trans "Restore this version?" %}" data-confirm-text="{% trans "The current draft is replaced. It stays available in the version history." %}" data-confirm-ok="{% trans "Restore" %}">{% trans "Restore this version" %}</button></form>
+    </section></aside>
+</div>
+{% include "studio/partials/dialogs.html" %}
+{% endblock %}

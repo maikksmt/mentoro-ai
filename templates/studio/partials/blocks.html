@@ -1,0 +1,12 @@
+{% load i18n studio %}
+{% for block in blocks %}
+    {% ifchanged block.group %}{% if block.group %}<h3 class="studio-block-group">{{ block.group }}</h3>{% endif %}{% endifchanged %}
+    <div class="studio-block">
+        <p class="studio-block-label">{{ block.label }}</p>
+        {% if block.kind == "title" %}<p class="font-heading font-semibold text-xl">{{ block.value }}</p>
+        {% elif block.kind == "html" %}<div class="prose max-w-none">{{ block.value|public_html }}</div>
+        {% elif block.kind == "list" %}{% if block.value %}<ul class="flex flex-wrap gap-1.5">{% for value in block.value %}<li class="badge badge-soft h-auto py-0.5">{{ value }}</li>{% endfor %}</ul>{% else %}<p class="text-base-content/70">{% trans "none" %}</p>{% endif %}
+        {% else %}<p class="break-words">{{ block.value }}</p>{% endif %}
+    </div>
+{% empty %}<p class="text-base-content/70">{% trans "There is no text yet." %}</p>
+{% endfor %}

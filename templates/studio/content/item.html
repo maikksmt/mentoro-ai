@@ -1,0 +1,25 @@
+{% load i18n studio %}
+<div class="studio-rowcard is-nested" data-row="item" data-key="{{ item.key }}">
+    <input type="hidden" name="{{ section_prefix }}-item" value="{{ item.key }}">
+    <div class="studio-rowcard-head">
+        <span class="text-sm font-medium grow min-w-0 truncate"><span data-row-title data-empty="{% trans "Link" %}">{{ item.form.title.value|default:item.reference|default:_("Link") }}</span></span>
+        {% include "studio/partials/row_tools.html" %}
+    </div>
+    <div class="studio-rowcard-body space-y-4">
+        <div data-link-picker>
+            {{ item.form.target }}
+            <label class="studio-label" for="{{ item.form.target.auto_id }}_search">{% trans "Page on MentoroAI" %}</label>
+            <div data-link-chosen class="flex items-center gap-2 rounded-field border border-base-300 px-3 py-2"{% if not item.form.target_label %} hidden{% endif %}><span class="grow min-w-0 truncate" data-link-label>{{ item.form.target_label }}</span><button type="button" class="btn btn-xs" data-link-clear>{% trans "Change" %}</button></div>
+            <div data-link-search{% if item.form.target_label %} hidden{% endif %}>
+                <input type="search" id="{{ item.form.target.auto_id }}_search" class="input w-full" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="{{ item.form.target.auto_id }}_results" aria-autocomplete="list" placeholder="{% trans "Search guides, prompts, tools …" %}">
+                <ul id="{{ item.form.target.auto_id }}_results" role="listbox" class="studio-results" hidden></ul>
+                <p class="studio-help" data-link-status aria-live="polite"></p>
+            </div>
+            {% if item.form.target.errors %}<p class="studio-error" data-field-error>{{ item.form.target.errors|join:" " }}</p>{% endif %}
+        </div>
+        {% studio_field item.form.url %}
+        {% studio_field item.form.title %}
+        {% studio_field item.form.teaser %}
+        {% studio_field item.form.is_published %}
+    </div>
+</div>

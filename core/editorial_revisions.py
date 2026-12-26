@@ -182,7 +182,7 @@ def _apply_sections(guide, sections: list[dict]) -> None:
     kept = [entry["id"] for entry in sections if entry["id"] in existing]
     guide.sections.exclude(pk__in=kept).delete()
     # (guide, order) is unique, so free the target range first.
-    _shift(guide.sections, "order", len(sections))
+    free_positions(guide.sections, "order", len(sections))
     for order, entry in enumerate(sections):
         section = existing.get(entry["id"]) or model(guide=guide)
         section.order = order
@@ -222,7 +222,7 @@ def _apply_entries(comparison, entries: list[dict]) -> None:
         _apply_translations(entry, data["translations"])
 
 
-def _shift(queryset, field: str, count: int) -> None:
+def free_positions(queryset, field: str, count: int) -> None:
     """Move every row out of ``0..count`` without two ever colliding."""
     start = max([count, *queryset.values_list(field, flat=True)]) + 1
     for offset, pk in enumerate(queryset.order_by("pk").values_list("pk", flat=True)):

@@ -1,0 +1,10 @@
+{% extends "studio/base.html" %}
+{% load i18n studio %}
+{% block title %}{% trans "Draft and published version" %}{% endblock %}
+{% block content %}
+{% url 'studio:content_edit' spec.key obj.pk as back_url %}
+{% include "studio/partials/page_head.html" with heading=_("Draft and published version") back_label=row.title lead=_("What visitors will see differently after the next publication.") %}
+{% for code, changes in comparisons %}
+    <section class="mb-8"><h2 class="studio-h2 mb-3">{{ code|language_label }}</h2>{% include "studio/partials/changes.html" %}</section>
+{% endfor %}
+{% endblock %}

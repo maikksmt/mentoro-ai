@@ -1,0 +1,10 @@
+{% load i18n %}
+<div class="studio-checks" data-check-list id="{{ widget.attrs.id }}">
+    <input type="search" class="input input-sm w-full" data-check-filter placeholder="{% trans "Filter list" %}" aria-label="{% trans "Filter list" %}" autocomplete="off">
+    <p class="studio-help" data-check-summary aria-live="polite"></p>
+    <ul>
+        {% for group, options, index in widget.optgroups %}{% for option in options %}
+            <li data-check-item><label><input type="checkbox" class="checkbox checkbox-sm checkbox-primary" name="{{ option.name }}" value="{{ option.value }}"{% if option.selected %} checked{% endif %} id="{{ option.attrs.id }}"><span>{{ option.label }}</span></label></li>
+        {% endfor %}{% empty %}<li class="studio-help">{% trans "There is nothing to choose from yet." %}</li>{% endfor %}
+    </ul>
+</div>

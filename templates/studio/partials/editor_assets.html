@@ -1,0 +1,24 @@
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<script src="{% static 'tinymce/tinymce.min.js' %}" defer></script>
+<script src="{% static 'js/studio-editor.js' %}" defer
+        data-language="{{ LANGUAGE_CODE }}"
+        data-language-url="{% if LANGUAGE_CODE == 'de' %}{% static 'tinymce/langs/de.js' %}{% endif %}"
+        data-content-css="{% static 'css/output.css' %},{% static 'css/tinymce-editor.css' %}"
+        data-upload-url="{% url 'studio:media_upload' %}"
+        data-picker-url="{% url 'studio:media_picker' %}"
+        data-links-url="{% url 'studio:link_targets' %}?content={{ language }}"></script>
+<script id="studio-strings" type="application/json">{
+    "uploadFailed": "{% filter escapejs %}{% trans "The image could not be uploaded." %}{% endfilter %}",
+    "loadFailed": "{% filter escapejs %}{% trans "That did not work. Please try again." %}{% endfilter %}",
+    "noResults": "{% filter escapejs %}{% trans "Nothing found. Only pages that are online can be linked." %}{% endfilter %}",
+    "results": "{% filter escapejs %}{% trans "Results: " %}{% endfilter %}",
+    "removed": "{% filter escapejs %}{% trans "Removed. It is deleted when you save." %}{% endfilter %}",
+    "undo": "{% filter escapejs %}{% trans "Undo" %}{% endfilter %}",
+    "saveFirst": "{% filter escapejs %}{% trans "Please save your changes first." %}{% endfilter %}",
+    "headings": "{% filter escapejs %}{% trans "Headings" %}{% endfilter %}",
+    "heading": "{% filter escapejs %}{% trans "Heading" %}{% endfilter %}",
+    "paragraph": "{% filter escapejs %}{% trans "Paragraph" %}{% endfilter %}",
+    "blocks": "{% filter escapejs %}{% trans "Blocks" %}{% endfilter %}",
+    "inline": "{% filter escapejs %}{% trans "Text" %}{% endfilter %}"
+}</script>

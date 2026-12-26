@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /de/studio/
+Disallow: /en/studio/
 Sitemap: {{ SITE_URL }}/de/sitemap.xml
 Sitemap: {{ SITE_URL }}/en/sitemap.xml

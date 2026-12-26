@@ -1,0 +1,22 @@
+{% extends "studio/base.html" %}
+{% load i18n studio %}
+{% block title %}{{ title }}{% endblock %}
+{% block extra_head %}{% include "studio/partials/editor_assets.html" %}{% endblock %}
+{% block content %}
+<form id="editor-form" method="post" action="?content={{ language }}" enctype="multipart/form-data" data-editor-form{% if form_error %} data-dirty-start{% endif %} novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="content_language" value="{{ language }}"><input type="hidden" name="token" value="{{ token }}">
+    <div class="studio-editor-bar">
+        <a href="{{ list_url }}" class="btn btn-ghost btn-square btn-sm" aria-label="{% blocktrans with name=section_title %}Back to {{ name }}{% endblocktrans %}">{% heroicon_outline "arrow-left" size=20 aria_hidden="true" %}</a>
+        <div class="min-w-0 grow"><h1 class="font-medium truncate">{{ title }}</h1><p class="text-xs text-base-content/70" data-save-state role="status" data-text-dirty="{% trans "Unsaved changes" %}" data-text-saving="{% trans "Saving…" %}">{{ section_title }}</p></div>
+        {% if can_save %}<button class="btn btn-sm btn-primary" data-save-button>{% trans "Save" %}</button>{% endif %}
+    </div>
+    {% if form_error %}<div class="alert alert-error alert-soft mb-4" role="alert" tabindex="-1" data-form-error>{% heroicon_outline "exclamation-triangle" size=22 aria_hidden="true" %}<span class="text-base-content">{{ form_error }}</span></div>{% endif %}
+    {% if languages %}<nav class="studio-tabs" aria-label="{% trans "Language of the content" %}">{% for code, exists in languages %}<a href="?content={{ code }}" class="studio-tab{% if code == language %} is-active{% endif %}"{% if code == language %} aria-current="page"{% endif %}><span class="font-medium">{{ code|language_label }}</span>{% if obj.pk or link_choices %}{% if not exists %}<span class="text-xs studio-warn">{% trans "missing" %}</span>{% endif %}{% endif %}</a>{% endfor %}</nav>{% endif %}
+    <fieldset{% if not can_save %} disabled{% endif %}>{% block fields %}{% endblock %}</fieldset>
+    <input type="hidden" name="form-complete" value="1">
+</form>
+{% if rights.delete and delete_url %}<p class="mt-8"><a class="studio-side-link inline-flex" href="{{ delete_url }}">{% heroicon_outline "trash" size=18 aria_hidden="true" %}{% trans "Delete" %}</a></p>{% endif %}
+{% block after_form %}{% endblock %}
+{% include "studio/partials/dialogs.html" %}
+{% endblock %}
