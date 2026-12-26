@@ -306,7 +306,7 @@ class RecencyTests(SimpleTestCase):
         )
 
     def test_naive_and_aware_datetimes_are_comparable(self):
-        naive_newer = build(object_id=1, published_at=datetime(2026, 1, 2))
+        naive_newer = build(object_id=1, published_at=datetime(2026, 1, 2))  # noqa: DTZ001 - naive on purpose
         aware_older = build(
             object_id=2, published_at=datetime(2026, 1, 1, tzinfo=UTC))
         self.assertEqual(
