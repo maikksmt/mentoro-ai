@@ -16,7 +16,7 @@
         <h2 class="studio-h3">{% trans "Restore" %}</h2>
         <p class="studio-help mt-1">{% trans "Brings the texts and settings of this version back as your current draft, in all its languages. Author, publication and the version that is online do not change. Tags stay as they are." %}</p>
         {% if unrecorded %}<p class="studio-help mt-2">{% trans "This old version did not record sections or compared tools. The current ones are kept." %}</p>{% endif %}
-        <form method="post" class="mt-3">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><button class="btn btn-primary btn-block" data-confirm="{% trans "Restore this version?" %}" data-confirm-text="{% trans "The current draft is replaced. It stays available in the version history." %}" data-confirm-ok="{% trans "Restore" %}">{% trans "Restore this version" %}</button></form>
+        <form id="restore-form" method="post" class="mt-3">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><button class="btn btn-primary btn-block" data-confirm="{% trans "Restore this version?" %}" data-confirm-text="{% trans "The current draft is replaced. It stays available in the version history." %}" data-confirm-ok="{% trans "Restore" %}">{% trans "Restore this version" %}</button></form>
     </section></aside>
 </div>
 {% include "studio/partials/dialogs.html" %}

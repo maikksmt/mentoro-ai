@@ -1,0 +1,224 @@
+"""Catalogue, glossary, categories and tags."""
+from django.contrib.auth.models import Permission
+from django.test import TestCase
+from django.urls import reverse
+from django.utils import translation
+from reversion.models import Version
+from taggit.models import Tag
+
+from catalog.models import AffiliateProgram, Category, PricingTier, Tool
+from compare.models import ComparisonToolEntry
+from glossary.models import GlossaryTerm
+from studio.tests.helpers import (
+    form_data,
+    make_content,
+    make_people,
+    make_tool,
+    make_user,
+    signed_in,
+    text_of,
+)
+
+NAMES = ("tools", "categories", "glossary", "tags")
+
+
+class ReferenceTestCase(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        make_people(cls)
+
+    def setUp(self):
+        translation.activate("en")
+        self.client.force_login(self.admin)
+
+    def save(self, url, **changes):
+        data = form_data(self.client.get(url))
+        return self.client.post(url, {**data, **{name.replace("__", "-"): value for name, value in changes.items()}})
+
+
+class AccessTests(ReferenceTestCase):
+    def objects(self):
+        category = Category.objects.create()
+        category.create_translation("en", name="C", slug="c")
+        return {
+            "tools": make_tool(), "categories": category, "tags": Tag.objects.create(name="t"),
+            "glossary": GlossaryTerm.objects.create(term="T", slug="t", language="en", short_definition="d"),
+        }
+
+    def test_authors_and_editors_gain_nothing(self):
+        for name, obj in self.objects().items():
+            urls = [reverse(f"studio:{name}"), reverse(f"studio:{name}_new"),
+                    reverse(f"studio:{name}_edit", args=(obj.pk,)), reverse(f"studio:{name}_delete", args=(obj.pk,))]
+            for person in (self.author, self.editor):
+                client = signed_in(person)
+                for url in urls:
+                    for method in ("get", "post"):
+                        with self.subTest(person=person.username, url=url, method=method):
+                            self.assertEqual(getattr(client, method)(url).status_code, 403)
+            self.assertTrue(type(obj).objects.filter(pk=obj.pk).exists())
+
+    def test_model_permissions_decide_as_they_did_in_the_admin(self):
+        tool = make_tool()
+        person = make_user("catalogue")
+        client = signed_in(person)
+        edit_url, new, delete = (
+            reverse("studio:tools_edit", args=(tool.pk,)), reverse("studio:tools_new"),
+            reverse("studio:tools_delete", args=(tool.pk,)),
+        )
+
+        def grant(codename):
+            person.user_permissions.add(Permission.objects.get(codename=codename, content_type__app_label="catalog"))
+
+        self.assertEqual(client.get(edit_url).status_code, 403)
+        grant("view_tool")
+        self.assertEqual([client.get(url).status_code for url in (edit_url, new, delete)], [200, 403, 403])
+        self.assertEqual(client.post(edit_url, {}).status_code, 403)
+        grant("change_tool")
+        data = form_data(client.get(edit_url))
+        self.assertEqual(client.post(edit_url, {**data, "text-name": "Renamed"}).status_code, 302)
+        self.assertEqual([client.get(url).status_code for url in (new, delete)], [403, 403])
+        self.assertEqual(client.get(reverse("studio:categories")).status_code, 403)
+        self.assertEqual(client.get(reverse("studio:content")).status_code, 403)
+        self.assertRedirects(client.get(reverse("studio:dashboard")), reverse("studio:tools"))
+
+
+class ToolTests(ReferenceTestCase):
+    def test_create_with_plans_and_affiliate_data(self):
+        url = reverse("studio:tools_new") + "?content=en"
+        response = self.save(url, **{
+            "text-name": "New Tool", "settings-languages": "en, de, +", "settings-rating": "4.5",
+            "settings-pricing_model": "freemium", "settings-tags": "Text, Chat",
+            "tier": ["new-a"], "tier-new-a-name": "Pro", "tier-new-a-price_month": "20",
+            "tier-new-a-feature_lines": "Fast\n\nMore", "affiliate": ["new-b"], "affiliate-new-b-network": "Net",
+            "affiliate-new-b-commission_type": "flat", "affiliate-new-b-cookie_days": "30", "affiliate-new-b-program_url": "https://example.com/", "affiliate-new-b-tracking_note": "internal",
+        })
+        self.assertEqual(response.status_code, 302)
+        tool = Tool.objects.get()
+        self.assertEqual((tool.slug, tool.language_support, set(tool.tags.names())), ("new-tool", ["en", "de", "+"], {"Text", "Chat"}))
+        self.assertEqual(text_of(tool.pricing.get()).features, ["Fast", "More"])
+        self.assertEqual(tool.affiliates.get().network, "Net")
+        self.assertNotContains(self.client_class().get(tool.get_absolute_url()), "internal")
+        self.assertEqual(Version.objects.get_for_object(tool).count(), 1)
+
+    def test_editing_one_language_keeps_the_other(self):
+        tool = make_tool("Both")
+        tier = PricingTier.objects.create(tool=tool)
+        tier.create_translation("en", name="Pro", features=["a"])
+        url = reverse("studio:tools_edit", args=(tool.pk,))
+        self.assertEqual(self.save(url + "?content=de", **{"text-name": "Beide"}).status_code, 302)
+        tool, tier = Tool.objects.get(pk=tool.pk), PricingTier.objects.get(pk=tier.pk)
+        self.assertEqual((text_of(tool).name, text_of(tool, "de").name), ("Both", "Beide"))
+        self.assertEqual(list(tier.get_available_languages()), ["en"])
+
+    def test_foreign_plans_are_refused(self):
+        mine, other = make_tool(), make_tool()
+        tier = PricingTier.objects.create(tool=other)
+        response = self.save(reverse("studio:tools_edit", args=(mine.pk,)), tier=[str(tier.pk)])
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(PricingTier.objects.get().tool, other)
+
+    def test_conflict_keeps_input_and_can_be_overruled(self):
+        tool = make_tool()
+        url = reverse("studio:tools_edit", args=(tool.pk,)) + "?content=en"
+        old = form_data(self.client.get(url))
+        self.save(url, **{"text-name": "First"})
+        response = self.client.post(url, {**old, "text-name": "Second"})
+        self.assertEqual(response.status_code, 409)
+        self.assertEqual(text_of(tool).name, "First")
+        self.client.post(url, form_data(response))
+        self.assertEqual(text_of(tool).name, "Second")
+
+    def test_tool_used_in_a_comparison_cannot_be_deleted(self):
+        tool = make_tool()
+        make_content("comparisons", self.author, tools=[tool], title="Uses it")
+        url = reverse("studio:tools_delete", args=(tool.pk,))
+        self.assertContains(self.client.get(url), "Uses it")
+        self.assertRedirects(self.client.post(url), url)
+        self.assertTrue(Tool.objects.filter(pk=tool.pk).exists())
+        self.assertEqual(ComparisonToolEntry.objects.count(), 1)
+
+    def test_unused_tool_goes_with_its_plans_and_content_stays(self):
+        tool = make_tool()
+        PricingTier.objects.create(tool=tool)
+        AffiliateProgram.objects.create(tool=tool, network="n", program_url="https://example.com/")
+        prompt = make_content("prompts", self.author, tools=[tool])
+        self.client.post(reverse("studio:tools_delete", args=(tool.pk,)))
+        self.assertFalse(Tool.objects.exists() or PricingTier.objects.exists() or AffiliateProgram.objects.exists())
+        self.assertTrue(type(prompt).objects.filter(pk=prompt.pk).exists())
+        self.assertTrue(Version.objects.get_deleted(Tool).exists())
+
+
+class GlossaryTests(ReferenceTestCase):
+    def term(self, language, text, **extra):
+        return GlossaryTerm.objects.create(term=text, slug=text.lower(), language=language, short_definition="d", **extra)
+
+    def test_missing_language_joins_the_same_group(self):
+        term = self.term("en", "Prompt")
+        url = reverse("studio:glossary_edit", args=(term.pk,)) + "?content=de"
+        self.assertEqual(self.save(url, **{"settings-term": "Eingabe", "settings-short_definition": "x"}).status_code, 302)
+        german = GlossaryTerm.objects.get(language="de")
+        self.assertEqual((german.translation_group, german.slug), (term.translation_group, "eingabe"))
+
+    def test_existing_terms_can_be_linked_and_unlinked(self):
+        english, german = self.term("en", "Model"), self.term("de", "Modell")
+        url = reverse("studio:glossary_edit", args=(german.pk,)) + "?content=de"
+        self.save(url, **{"settings-translation_of": str(english.pk)})
+        german.refresh_from_db()
+        self.assertEqual(german.translation_group, english.translation_group)
+        self.save(url, **{"settings-translation_of": ""})
+        german.refresh_from_db()
+        self.assertNotEqual(german.translation_group, english.translation_group)
+
+    def test_term_already_linked_elsewhere_is_not_offered(self):
+        english, german = self.term("en", "Model"), self.term("de", "Modell")
+        self.term("de", "Vorbild", translation_group=english.translation_group)
+        url = reverse("studio:glossary_edit", args=(german.pk,)) + "?content=de"
+        self.assertEqual(self.save(url, **{"settings-translation_of": str(english.pk)}).status_code, 422)
+
+    def test_same_address_in_one_language_is_refused(self):
+        self.term("en", "Prompt")
+        response = self.save(reverse("studio:glossary_new") + "?content=en", **{
+            "settings-term": "Prompt", "settings-slug": "prompt", "settings-short_definition": "x"})
+        self.assertEqual(response.status_code, 422)
+
+    def test_adding_a_language_needs_the_right_to_add(self):
+        term = self.term("en", "Prompt")
+        person = make_user("terms")
+        person.user_permissions.add(Permission.objects.get(codename="change_glossaryterm"))
+        client = signed_in(person)
+        url = reverse("studio:glossary_edit", args=(term.pk,)) + "?content=de"
+        data = form_data(client.get(reverse("studio:glossary_edit", args=(term.pk,)) + "?content=en"))
+        self.assertEqual(client.post(url, {**data, "content_language": "de"}).status_code, 403)
+        self.assertEqual(GlossaryTerm.objects.count(), 1)
+
+
+class CategoryAndTagTests(ReferenceTestCase):
+    def test_category_life_cycle(self):
+        self.save(reverse("studio:categories_new") + "?content=en", **{"settings-name": "Images"})
+        category = Category.objects.get()
+        self.assertEqual(text_of(category).slug, "images")
+        url = reverse("studio:categories_edit", args=(category.pk,))
+        self.save(url + "?content=de", **{"settings-name": "Bilder"})
+        self.assertEqual({row.name for row in category.translations.all()}, {"Images", "Bilder"})
+        tool = make_tool()
+        tool.categories.add(category)
+        self.client.post(reverse("studio:categories_delete", args=(category.pk,)))
+        self.assertFalse(Category.objects.exists())
+        self.assertTrue(Tool.objects.filter(pk=tool.pk).exists())
+
+    def test_tag_rename_and_delete(self):
+        prompt = make_content("prompts", self.author)
+        prompt.tags.add("Mail")
+        tag = Tag.objects.get()
+        self.save(reverse("studio:tags_edit", args=(tag.pk,)), **{"settings-name": "E-mail"})
+        self.assertEqual(list(prompt.tags.names()), ["E-mail"])
+        self.client.post(reverse("studio:tags_delete", args=(tag.pk,)))
+        self.assertFalse(Tag.objects.exists())
+
+    def test_lists_search_and_survive_odd_input(self):
+        make_tool("Findable")
+        for name in NAMES:
+            for params in ({}, {"q": "Findable"}, {"q": "\x00%"}, {"page": "zzz"}):
+                with self.subTest(name=name, params=params):
+                    self.assertEqual(self.client.get(reverse(f"studio:{name}"), params).status_code, 200)
+        self.assertContains(self.client.get(reverse("studio:tools"), {"q": "Findable"}), "Findable")

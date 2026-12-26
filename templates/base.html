@@ -321,8 +321,8 @@
                     <li><a href="{% url 'legal:legal-notice' %}" class="link link-hover">{% trans "Legal notice" %}</a></li>
                     <li><a href="{% url 'legal:privacy' %}" class="link link-hover">{% trans "Privacy policy" %}</a></li>
                     <li><a href="{% url 'legal:cookies' %}" class="link link-hover">Cookies</a></li>
-                    <li><a href="#" class="link link-hover"
-                           onclick="klaro.show(klaroConfig, true); return false;">{% trans "Cookie-Settings" %}</a></li>
+                    {% if not is_preview %}<li><a href="#" class="link link-hover"
+                           onclick="klaro.show(klaroConfig, true); return false;">{% trans "Cookie-Settings" %}</a></li>{% endif %}
                     <li><a href="{% url 'legal:terms-of-use' %}" class="link link-hover">{% trans "Terms of Use" %}</a></li>
                     <li><a href="{% url 'legal:copyright' %}" class="link link-hover">{% trans "Copyright" %}</a></li>
                 </ul>

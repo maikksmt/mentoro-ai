@@ -110,6 +110,7 @@ def workflow_token(obj) -> str:
 def perform(obj, action: EditorialAction, *, actor, token: str, note: str = ""):
     """Run ``action`` and return the updated object, or raise
     :class:`WorkflowRefused`."""
+    action = EditorialAction(action)
     model = obj._meta.concrete_model
     note = note.strip()
     try:

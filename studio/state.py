@@ -59,6 +59,15 @@ class LanguageState:
         return _("online") if self.public else _("saved, not online")
 
 
+def preferred_language(codes, wanted: str | None = None) -> str:
+    """The requested language if there is a text in it, else the interface
+    language, else any. ``""`` if there is no text at all."""
+    for code in (wanted, get_language()):
+        if code in codes:
+            return code
+    return min(codes, default="")
+
+
 def language_states(obj, *, is_public: bool) -> list[LanguageState]:
     """Reads stored translation rows only, so a fallback language can never
     make a missing version look finished."""

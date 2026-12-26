@@ -15,7 +15,7 @@ from compare.tests.draft_preview_fixtures import make_draft_comparison, make_use
 
 
 def preview_url(comparison_pk, language_code):
-    return reverse("admin:compare_comparison_draft_preview", args=[comparison_pk, language_code])
+    return reverse("studio:content_preview", args=["comparisons", comparison_pk, language_code])
 
 
 class PreviewLanguageIsolationTests(TestCase):

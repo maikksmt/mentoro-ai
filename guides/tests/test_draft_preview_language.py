@@ -20,7 +20,7 @@ from guides.tests.draft_preview_fixtures import (
 
 
 def preview_url(guide_pk, language_code):
-    return reverse("admin:guides_guide_draft_preview", args=[guide_pk, language_code])
+    return reverse("studio:content_preview", args=["guides", guide_pk, language_code])
 
 
 class PreviewLanguageIsolationTests(TestCase):

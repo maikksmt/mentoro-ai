@@ -23,7 +23,7 @@ from studio.access import ContentObjectView, EditorialView
 from studio.content_types import CONTENT_TYPES, get_content_type
 from studio.documents import build_document, compare, languages_of
 from studio.queries import build_row
-from studio.state import CONTENT_LANGUAGES
+from studio.state import CONTENT_LANGUAGES, preferred_language
 from studio.views.content import editor_url
 
 #: Revision comments are stable technical strings; this is how they read.
@@ -79,9 +79,7 @@ class VersionView(ContentObjectView):
         for name in unrecorded:
             current.pop(name)
         codes = languages_of(payload)
-        language = request.GET.get("content")
-        if language not in codes:
-            language = codes[0] if codes else CONTENT_LANGUAGES[0]
+        language = preferred_language(codes, request.GET.get("content")) or CONTENT_LANGUAGES[0]
         document = build_document(payload, language)
         return self.render(
             "content/version.html",
@@ -112,8 +110,8 @@ class VersionView(ContentObjectView):
             messages.success(request, _("The earlier version is your current draft now."))
         else:
             messages.info(request, _("This version is identical to the current draft."))
-        languages = sorted(session.obj.get_available_languages())
-        return redirect(editor_url(self.spec, self.obj, languages[0]))
+        language = preferred_language(session.obj.get_available_languages())
+        return redirect(editor_url(self.spec, self.obj, language or CONTENT_LANGUAGES[0]))
 
 
 class DeletedView(EditorialView):
@@ -146,5 +144,5 @@ class RecoverView(EditorialView):
             raise Http404
         obj = recover_deleted(version, actor=request.user)
         messages.success(request, _("Recovered as a draft."))
-        languages = sorted(obj.get_available_languages()) or [CONTENT_LANGUAGES[0]]
-        return redirect(editor_url(spec, obj, languages[0]))
+        language = preferred_language(obj.get_available_languages())
+        return redirect(editor_url(spec, obj, language or CONTENT_LANGUAGES[0]))

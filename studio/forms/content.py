@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 from django import forms
 from django.contrib.contenttypes.models import ContentType as DjangoContentType
 from django.core.exceptions import BadRequest
+from django.core.validators import URLValidator
 from django.utils.translation import gettext_lazy as _
 
 from catalog.models import Category, Tool
@@ -246,7 +247,8 @@ class ItemForm(_ItemTextForm):
 
     target = forms.CharField(required=False, widget=forms.HiddenInput)
     url = forms.URLField(
-        required=False, label=_("Address of another website"), assume_scheme="https"
+        required=False, label=_("Address of another website"), assume_scheme="https",
+        validators=[URLValidator(schemes=["http", "https"])],
     )
     is_published = forms.BooleanField(required=False, label=_("Show on the page"))
 
@@ -268,7 +270,11 @@ class ItemForm(_ItemTextForm):
         kind, pk = self._split(self["target"].value() or "")
         if kind is None:
             return ""
-        obj = LINK_MODELS[kind].objects.filter(pk=pk).first()
+        # A saved link keeps its name when the page goes offline. Any other id
+        # is just input: naming it would tell drafts of other people apart.
+        saved = (self.item.kind, self.item.object_id) == (kind, pk)
+        candidates = LINK_MODELS[kind].objects.all() if saved else public_link_targets(kind, self.language)
+        obj = candidates.filter(pk=pk).first()
         return str(obj) if obj is not None else ""
 
     @staticmethod

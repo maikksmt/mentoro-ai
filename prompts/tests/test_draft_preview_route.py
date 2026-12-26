@@ -12,7 +12,7 @@ from prompts.tests.draft_preview_fixtures import make_draft_prompt, make_user
 
 
 def preview_url(prompt_pk, language_code):
-    return reverse("admin:prompts_prompt_draft_preview", args=[prompt_pk, language_code])
+    return reverse("studio:content_preview", args=["prompts", prompt_pk, language_code])
 
 
 class DraftPreviewRouteTests(TestCase):
@@ -53,9 +53,7 @@ class DraftPreviewRouteTests(TestCase):
         self.assertEqual(resp.status_code, 404)
 
     def test_non_numeric_object_id_is_404(self):
-        resp = self.client.get(
-            reverse("admin:prompts_prompt_draft_preview", args=["not-a-pk", "en"])
-        )
+        resp = self.client.get("/en/studio/content/prompts/not-a-pk/preview/en/")
         self.assertEqual(resp.status_code, 404)
 
     def test_unsupported_language_is_404(self):

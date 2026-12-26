@@ -14,7 +14,7 @@ from compare.tests.draft_preview_fixtures import make_draft_comparison, make_use
 
 
 def preview_url(comparison_pk, language_code):
-    return reverse("admin:compare_comparison_draft_preview", args=[comparison_pk, language_code])
+    return reverse("studio:content_preview", args=["comparisons", comparison_pk, language_code])
 
 
 class DraftPreviewRouteTests(TestCase):
@@ -55,9 +55,7 @@ class DraftPreviewRouteTests(TestCase):
         self.assertEqual(resp.status_code, 404)
 
     def test_non_numeric_object_id_is_404(self):
-        resp = self.client.get(
-            reverse("admin:compare_comparison_draft_preview", args=["not-a-pk", "en"])
-        )
+        resp = self.client.get("/en/studio/content/comparisons/not-a-pk/preview/en/")
         self.assertEqual(resp.status_code, 404)
 
     def test_unsupported_language_is_404(self):

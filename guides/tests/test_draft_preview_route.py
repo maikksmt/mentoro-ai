@@ -13,7 +13,7 @@ from guides.tests.draft_preview_fixtures import make_draft_guide, make_user
 
 
 def preview_url(guide_pk, language_code):
-    return reverse("admin:guides_guide_draft_preview", args=[guide_pk, language_code])
+    return reverse("studio:content_preview", args=["guides", guide_pk, language_code])
 
 
 class DraftPreviewRouteTests(TestCase):
@@ -50,9 +50,7 @@ class DraftPreviewRouteTests(TestCase):
         self.assertEqual(resp.status_code, 404)
 
     def test_non_numeric_object_id_is_404(self):
-        resp = self.client.get(
-            reverse("admin:guides_guide_draft_preview", args=["not-a-pk", "en"])
-        )
+        resp = self.client.get("/en/studio/content/guides/not-a-pk/preview/en/")
         self.assertEqual(resp.status_code, 404)
 
     def test_unsupported_language_is_404(self):

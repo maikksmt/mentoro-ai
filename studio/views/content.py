@@ -34,7 +34,7 @@ from studio.documents import build_document, compare, languages_of
 from studio.forms.content import LINK_MODELS, ContentEditor, public_link_targets
 from studio.messages import DONE, REFUSED
 from studio.queries import STATUSES, ContentFilter, build_row, content_page
-from studio.state import CONTENT_LANGUAGES, language_name
+from studio.state import CONTENT_LANGUAGES, language_name, preferred_language
 from studio.views.dashboard import authors
 
 
@@ -164,9 +164,7 @@ class ContentCreateView(EditorMixin, EditorialView):
 
 class ContentEditView(EditorMixin, ContentObjectView):
     def default_language(self) -> str:
-        stored = self.obj.get_available_languages()
-        current = get_language()
-        return current if current in stored or not stored else min(stored)
+        return preferred_language(self.obj.get_available_languages()) or get_language()
 
     def get(self, request, type_key, pk):
         return self.render_editor(ContentEditor(self.obj, edited_language(request, self.default_language())))
@@ -250,7 +248,7 @@ class ContentActionView(ContentObjectView):
     def back(self, request):
         language = request.POST.get("content_language", "")
         if language not in CONTENT_LANGUAGES:
-            language = min(self.obj.get_available_languages() or [get_language()])
+            language = preferred_language(self.obj.get_available_languages()) or get_language()
         return editor_url(self.spec, self.obj, language)
 
 
@@ -358,11 +356,13 @@ class TranslationDeleteView(ContentObjectView):
             messages.error(request, _("Something changed since you opened this page. Please check the current state and try again."))
             return redirect(editor_url(self.spec, self.obj, language))
         messages.success(request, _("Language version removed."))
-        remaining = min(code for code in stored if code != language)
+        remaining = preferred_language([code for code in stored if code != language])
         return redirect(editor_url(self.spec, self.obj, remaining))
 
 
 def _delete_language(obj, language: str) -> None:
+    """The one edit that also changes the public site: a removed language goes
+    offline at once, and adding it again later needs a new publication."""
     targets = [obj]
     for section in obj.sections.all() if hasattr(obj, "sections") else ():
         targets += [section, *section.items.all()]
@@ -372,6 +372,9 @@ def _delete_language(obj, language: str) -> None:
         for row in target.translations.filter(language_code=language):
             row.delete()
         target._translations_cache.clear()
+    if language in (obj.live_i18n or {}):
+        del obj.live_i18n[language]
+        type(obj)._default_manager.filter(pk=obj.pk).update(live_i18n=obj.live_i18n)
 
 
 class LinkLookupView(EditorialView):

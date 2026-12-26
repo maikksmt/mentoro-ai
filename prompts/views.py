@@ -139,7 +139,8 @@ class PromptDetailView(SeoMixin, DetailView):
         lang = get_language()
         obj: Prompt = ctx["object"]
         title = obj.display_title or obj.title
-        desc_source = obj.intro or obj.body or title
+        # Live values: the raw fields would show an unpublished draft here.
+        desc_source = obj.display_intro or obj.display_body or title
         desc = seo_text(desc_source)[:155]
         canonical = absolute_url(self.request.path)
         og_img = getattr(obj, "hero_image_url", None)

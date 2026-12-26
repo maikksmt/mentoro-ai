@@ -13,6 +13,7 @@ from studio.content_types import CONTENT_TYPES, get_content_type
 from studio.documents import build_document, compare, languages_of
 from studio.messages import DONE, REFUSED
 from studio.queries import build_row, review_queue, review_rows
+from studio.state import preferred_language
 
 
 class ReviewView(EditorialView):
@@ -58,9 +59,9 @@ class ReviewDetailView(ReviewView):
         payload = build_editorial_payload(obj)
         row = build_row(self.spec, obj)
         codes = languages_of(payload)
-        language = request.GET.get("content") or request.POST.get("content_language")
-        if language not in codes:
-            language = codes[0] if codes else ""
+        language = preferred_language(
+            codes, request.GET.get("content") or request.POST.get("content_language")
+        )
         changes = None
         if row.is_public and obj.live_i18n:
             live = payload_from_live(obj)
