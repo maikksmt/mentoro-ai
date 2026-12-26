@@ -343,7 +343,7 @@ class DeleteAndRecoverTests(RevisionTestCase):
             obj = make_published(key, self.author, self.editor, languages=("en", "de"))
             public = public_url(obj)
             with self.subTest(type=key):
-                admin.post(url_for("content_delete", obj))
+                admin.post(url_for("content_delete", obj), form_data(admin.get(url_for("content_delete", obj)), "delete-form"))
                 self.assertFalse(model.objects.filter(pk=obj.pk).exists())
                 self.assertEqual(self.client_class().get(public).status_code, 404)
 

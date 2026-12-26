@@ -26,6 +26,7 @@ from core.editorial_workflow import (
     WorkflowRefused,
     available_actions,
     incomplete_languages,
+    needs_new_review,
     perform,
     workflow_token,
 )
@@ -112,6 +113,7 @@ class EditorMixin:
                 "token": token or (content_token(obj) if saved else ""),
                 "workflow_token": workflow_token(obj) if saved else "",
                 "actions": available_actions(self.actor, obj) if saved else (),
+                "needs_new_review": saved and needs_new_review(obj),
                 "incomplete": [language_name(code) for code in incomplete_languages(obj) if code] if saved else [],
                 "can_delete": saved and self.actor.can_delete(obj),
                 **extra,
@@ -337,12 +339,17 @@ class ContentDeleteView(ContentObjectView):
 
     def get(self, request, type_key, pk):
         return self.render(
-            "content/delete.html", {"spec": self.spec, "obj": self.obj, "row": build_row(self.spec, self.obj)}
+            "content/delete.html",
+            {"obj": self.obj, "spec": self.spec, "row": build_row(self.spec, self.obj), "token": workflow_token(self.obj)},
         )
 
     def post(self, request, type_key, pk):
         title = build_row(self.spec, self.obj).title
-        delete_content(self.obj, actor=request.user)
+        try:
+            delete_content(self.obj, actor=request.user, expected_token=request.POST.get("token", ""))
+        except ContentConflict:
+            messages.error(request, REFUSED[Refusal.STALE])
+            return redirect("studio:content_delete", type_key, pk)
         forget_public_inventory()
         messages.success(request, _("“%(title)s” was deleted.") % {"title": title})
         return redirect("studio:content_type", self.spec.key)

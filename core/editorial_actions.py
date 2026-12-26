@@ -127,6 +127,7 @@ class EditorialActionErrorCode(StrEnum):
     ROOT_VERSION_AMBIGUOUS = "root_version_ambiguous"
     PERMISSION_DENIED = "permission_denied"
     CONTENT_CHANGED = "content_changed"
+    REVIEW_UNPROVEN = "review_unproven"
 
 
 class EditorialActionError(ValueError):
@@ -191,7 +192,9 @@ _ACTION_SPECS: dict[EditorialAction, _ActionSpec] = {
         transition="approve",
         comment="approve",
         default_note="",
-        save_fields=("status", "review_note", "reviewed_at", "reviewed_by", "updated_at"),
+        save_fields=(
+            "status", "review_note", "reviewed_at", "reviewed_by", "review_payload_fingerprint", "updated_at",
+        ),
         clears_is_published=False,
         writes_publish_marker=False,
     ),
@@ -449,16 +452,29 @@ def _require_reviewed_content(obj, action: EditorialAction) -> None:
     Submitting stores a fingerprint of the whole content graph
     (:func:`core.editorial_payload.editorial_fingerprint`). If the stored
     content no longer matches it, whoever decides would be deciding about
-    something they never saw. Rows submitted before this check existed carry no
-    fingerprint and keep their previous behaviour.
+    something they never saw.
+
+    Rows from before this check existed carry no fingerprint:
+
+    * *in review*: the decision is made now, on content the reviewer has on
+      screen (the caller compares the page's token), so approving binds it;
+    * *approved*: nobody can tell any more what was approved. Publishing is
+      refused, the content has to be reviewed again.
 
     Prompt is absent here for approve/publish (its own primitives do the same
     against their stricter payload contract).
     """
     if action not in (EditorialAction.APPROVE, EditorialAction.PUBLISH):
         return
-    stored = obj.review_payload_fingerprint
-    if stored and stored != editorial_fingerprint(obj):
+    current = editorial_fingerprint(obj)
+    if not obj.review_payload_fingerprint:
+        if action == EditorialAction.PUBLISH:
+            raise EditorialActionError(
+                EditorialActionErrorCode.REVIEW_UNPROVEN,
+                f"{obj._meta.label} #{obj.pk} was approved without a record of its content",
+            )
+        obj.review_payload_fingerprint = current
+    elif obj.review_payload_fingerprint != current:
         raise EditorialActionError(
             EditorialActionErrorCode.CONTENT_CHANGED,
             f"{obj._meta.label} #{obj.pk} changed since it was submitted for review",

@@ -1,12 +1,16 @@
 """Who gets in where. The role contract is docs/BETA12_EDITORIAL_SECURITY_PLAN.md
 section 2; the matrix below is its executable form."""
+from itertools import chain, combinations
+
 from django.contrib import admin
+from django.contrib.auth.models import Permission
 from django.test import Client, TestCase
 from django.urls import URLPattern, URLResolver, get_resolver, reverse
 from django.utils import translation
 
 from core.authz import EditorialActor
 from core.editorial_revisions import history
+from prompts.models import Prompt
 from studio.tests.helpers import (
     APPROVE,
     MODELS,
@@ -17,6 +21,7 @@ from studio.tests.helpers import (
     make_people,
     make_published,
     make_submitted,
+    make_user,
     signed_in,
     url_for,
 )
@@ -292,3 +297,88 @@ class DjangoAdminTests(TestCase):
         for url in ("/admin/", "/admin/auth/user/", "/admin/newsletter/subscriber/", "/admin/sites/site/"):
             with self.subTest(url=url):
                 self.assertEqual(client.get(url).status_code, 200)
+
+
+class PermissionCombinationTests(TestCase):
+    """
+    Every combination of groups, direct permissions, staff and superuser flag.
+
+    Only the groups and the superuser flag count for editorial content. Django
+    permissions on its models - direct or through the group - and staff status
+    must neither add nor remove anything.
+    """
+
+    CONTENT_APPS = ("guides", "prompts", "usecases", "compare", "core", "reversion", "filer", "taggit")
+    CATALOGUE = ("view_tool", "change_tool", "view_category", "view_glossaryterm")
+
+    @classmethod
+    def setUpTestData(cls):
+        make_people(cls)
+        cls.foreign = {key: make_submitted(key, cls.author) for key in MODELS}
+        cls.content_permissions = list(Permission.objects.filter(content_type__app_label__in=cls.CONTENT_APPS))
+        cls.catalogue_permissions = list(Permission.objects.filter(codename__in=cls.CATALOGUE))
+
+    def people(self):
+        number = 0
+        for groups in chain.from_iterable(combinations(("Author", "Editor", "Admin"), size) for size in range(4)):
+            for permissions in ("", "content", "catalogue"):
+                for is_staff in (False, True):
+                    for is_superuser in (False, True):
+                        number += 1
+                        person = make_user(f"combination{number}", *groups, is_staff=is_staff, is_superuser=is_superuser)
+                        person.user_permissions.set({
+                            "": [], "content": self.content_permissions, "catalogue": self.catalogue_permissions,
+                        }[permissions])
+                        yield person, set(groups), permissions, is_staff, is_superuser
+
+    def test_rights_follow_from_groups_and_superuser_alone(self):
+        for person, groups, permissions, is_staff, is_superuser in self.people():
+            admin_role = is_superuser or "Admin" in groups
+            editor_role = admin_role or "Editor" in groups
+            any_role = editor_role or "Author" in groups
+            own = Prompt.objects.create(author=person, status="review")
+            allowed = {
+                ("own", "manage"): any_role, ("own", "publish"): any_role, ("own", "archive"): any_role,
+                ("own", "approve"): admin_role, ("own", "request_rework"): admin_role, ("own", "delete"): admin_role,
+                ("foreign", "manage"): admin_role, ("foreign", "publish"): admin_role, ("foreign", "archive"): admin_role,
+                ("foreign", "submit_for_review"): admin_role, ("foreign", "restore"): admin_role,
+                ("foreign", "approve"): editor_role, ("foreign", "request_rework"): editor_role,
+                ("foreign", "delete"): admin_role,
+            }
+            targets = {"own": [own], "foreign": list(self.foreign.values())}
+            for (whose, action), expected in allowed.items():
+                for obj in targets[whose]:
+                    with self.subTest(groups=groups, permissions=permissions, staff=is_staff, superuser=is_superuser,
+                                      whose=whose, action=action):
+                        self.assertEqual(person.has_perm(f"content.{action}", obj), expected)
+            actor = EditorialActor(person)
+            self.assertEqual(actor.has_role, any_role)
+            # The catalogue is where direct permissions do decide.
+            self.assertEqual(actor.can_reference("change", "catalog", "tool"), admin_role or permissions == "catalogue")
+            self.assertEqual(actor.can_reference("delete", "catalog", "tool"), admin_role)
+
+    def test_pages_agree_with_the_rights(self):
+        obj = self.foreign["guides"]
+        pages = {
+            "edit": url_for("content_edit", obj), "review": url_for("review", obj), "delete": url_for("content_delete", obj),
+            "tools": reverse("studio:tools"), "content": reverse("studio:content"),
+        }
+        for person, groups, permissions, is_staff, is_superuser in self.people():
+            admin_role = is_superuser or "Admin" in groups
+            editor_role = admin_role or "Editor" in groups
+            any_role = editor_role or "Author" in groups
+            catalogue = admin_role or permissions == "catalogue"
+            expected = {
+                "edit": 200 if admin_role else 404 if any_role else 403,
+                "review": 200 if editor_role else 403,
+                "delete": 200 if admin_role else 404 if any_role else 403,
+                "tools": 200 if catalogue else 403,
+                "content": 200 if any_role else 403,
+            }
+            client = signed_in(person)
+            found = {name: client.get(url).status_code for name, url in pages.items()}
+            with self.subTest(groups=groups, permissions=permissions, staff=is_staff, superuser=is_superuser):
+                self.assertEqual(found, expected)
+                # Content and catalogue permissions are no technical task.
+                self.assertEqual(client.get("/admin/").status_code, 200 if is_staff and admin_role else 302)
+                self.assertEqual(client.get("/ops/seo-check/").status_code, 200 if is_staff and admin_role else 302)

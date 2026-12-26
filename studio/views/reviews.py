@@ -7,7 +7,13 @@ from django.shortcuts import redirect
 
 from core.editorial_actions import EditorialAction
 from core.editorial_payload import build_editorial_payload, payload_from_live
-from core.editorial_workflow import Refusal, WorkflowRefused, perform, workflow_token
+from core.editorial_workflow import (
+    Refusal,
+    WorkflowRefused,
+    needs_new_review,
+    perform,
+    workflow_token,
+)
 from studio.access import EditorialView
 from studio.content_types import CONTENT_TYPES, get_content_type
 from studio.documents import build_document, compare, languages_of
@@ -81,6 +87,7 @@ class ReviewDetailView(ReviewView):
                 "document": build_document(payload, language),
                 "changes": changes,
                 "token": workflow_token(obj),
+                "needs_new_review": needs_new_review(obj),
                 "note": note,
                 "note_error": note_error,
             },

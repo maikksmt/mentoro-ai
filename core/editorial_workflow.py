@@ -22,6 +22,11 @@ from core.editorial_actions import (
     apply_editorial_action,
 )
 from core.editorial_content import lock_content, workflow_token
+from core.review_binding import (
+    invalidate_editorial_review_state,
+    validate_approved_binding,
+    validate_review_binding,
+)
 from core.services import forget_public_inventory
 from prompts.models import Prompt
 from prompts.review_approval import PromptReviewApprovalError, approve_prompt_review
@@ -37,6 +42,7 @@ class Refusal(StrEnum):
     STALE = "stale"
     STATUS = "status"
     CONTENT_CHANGED = "content_changed"
+    REVIEW_UNPROVEN = "review_unproven"
     NOTE_REQUIRED = "note_required"
     INCOMPLETE = "incomplete"
     STARTER_CONFLICT = "starter_conflict"
@@ -74,10 +80,10 @@ _REFUSALS = {
     "review_payload_changed": Refusal.CONTENT_CHANGED,
     "payload_changed_during_submission": Refusal.CONTENT_CHANGED,
     "payload_changed_during_approval": Refusal.CONTENT_CHANGED,
-    # A binding that cannot be proven any more (e.g. its revision was purged)
-    # has the same remedy: submit again.
-    "review_binding_invalid": Refusal.CONTENT_CHANGED,
-    "approved_binding_invalid": Refusal.CONTENT_CHANGED,
+    # From before the binding existed, or its revision was purged.
+    "review_unproven": Refusal.REVIEW_UNPROVEN,
+    "review_binding_invalid": Refusal.REVIEW_UNPROVEN,
+    "approved_binding_invalid": Refusal.REVIEW_UNPROVEN,
     "no_publishable_translation": Refusal.INCOMPLETE,
     "incomplete_translation": Refusal.INCOMPLETE,
 }
@@ -89,12 +95,36 @@ _PROMPT_PRIMITIVES = {
 }
 
 
+def needs_new_review(obj) -> bool:
+    """
+    In review or approved, but without proof of which content that refers to.
+
+    Such rows come from before the bindings existed. They are not converted:
+    that would invent an approval. The way on is to submit them again (author)
+    or to request rework (reviewer). :func:`unproven_reviews` lists them.
+    """
+    if obj._meta.concrete_model is Prompt:
+        if obj.status == "review":
+            return not validate_review_binding(obj).is_valid
+        return obj.status == "approved" and not validate_approved_binding(obj).is_valid
+    return obj.status == "approved" and not obj.review_payload_fingerprint
+
+
+def unproven_reviews(model) -> list:
+    rows = model._default_manager.filter(status__in=("review", "approved")).order_by("pk")
+    return [obj for obj in rows if needs_new_review(obj)]
+
+
 def available_actions(actor: EditorialActor, obj) -> tuple[EditorialAction, ...]:
     """What ``actor`` may do with ``obj`` right now. The primitives check
     again; this only decides which buttons exist."""
+    offered = _OFFERED.get(obj.status, ())
+    if needs_new_review(obj):
+        again = (EditorialAction.SUBMIT_FOR_REVIEW,) if obj.status == "approved" else ()
+        offered = (*again, *(a for a in offered if a not in (EditorialAction.PUBLISH, EditorialAction.APPROVE)))
     return tuple(
         action
-        for action in _OFFERED.get(obj.status, ())
+        for action in offered
         if actor.user.has_perm(ACTION_PERMISSIONS[action], obj)
     )
 
@@ -121,6 +151,16 @@ def perform(obj, action: EditorialAction, *, actor, token: str, note: str = ""):
                     raise WorkflowRefused(Refusal.STARTER_CONFLICT)
                 if _address_conflict(locked):
                     raise WorkflowRefused(Refusal.SLUG_CONFLICT)
+
+            if (
+                action == EditorialAction.SUBMIT_FOR_REVIEW
+                and locked.status == "approved"
+                and needs_new_review(locked)
+            ):
+                # Prompts are only submitted from draft. Part of the same
+                # transaction, so nobody ever sees the state in between.
+                invalidate_editorial_review_state(locked)
+                locked = lock_content(model, obj.pk)
 
             primitive = _PROMPT_PRIMITIVES.get(action) if model is Prompt else None
             if primitive is not None:

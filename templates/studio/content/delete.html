@@ -8,6 +8,6 @@
     <p>{% blocktrans with title=row.title %}“{{ title }}” is deleted in all languages, together with its sections and entries.{% endblocktrans %}</p>
     {% if row.is_public %}<p class="mt-2 font-semibold">{% trans "It is online at the moment and disappears from the website immediately." %}</p>{% endif %}
     <p class="mt-2 text-base-content/70">{% trans "Archiving is usually enough. Deleted content can be recovered as a draft under “Deleted content”." %}</p>
-    <form method="post" class="flex flex-wrap gap-2 mt-5">{% csrf_token %}<button class="btn btn-error">{% trans "Delete permanently" %}</button><a class="btn" href="{{ back_url }}">{% trans "Cancel" %}</a></form>
+    <form id="delete-form" method="post" class="flex flex-wrap gap-2 mt-5">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><button class="btn btn-error">{% trans "Delete permanently" %}</button><a class="btn" href="{{ back_url }}">{% trans "Cancel" %}</a></form>
 </div>
 {% endblock %}

@@ -1,8 +1,10 @@
 """Submit, review, publish, archive - and who is told about it."""
 import re
 import threading
+from io import StringIO
 
 from django.contrib.contenttypes.models import ContentType
+from django.core.management import call_command
 from django.db import connection
 from django.test import TestCase, TransactionTestCase
 from django.urls import reverse
@@ -337,3 +339,110 @@ class ConcurrentDecisionTests(TransactionTestCase):
             with self.subTest(type=key):
                 self.assertEqual(sorted(results), ["done", Refusal.STALE])
                 self.assertEqual(Notification.objects.filter(object_id=obj.pk, content_type=ContentType.objects.get_for_model(obj)).count(), 1)
+
+
+class OutdatedPageTests(WorkflowTestCase):
+    """Two people, or two tabs: whoever acts on an outdated page is told so."""
+
+    def test_every_action_refuses_the_token_of_an_older_state(self):
+        steps = {
+            SUBMIT: (), APPROVE: ((SUBMIT, self.author),), REWORK: ((SUBMIT, self.author),),
+            PUBLISH: ((SUBMIT, self.author), (APPROVE, self.editor)), ARCHIVE: (),
+            RESTORE: ((ARCHIVE, self.author),),
+        }
+        for key in MODELS:
+            for action, before in steps.items():
+                obj = make_content(key, self.author)
+                outdated = workflow_token(fresh(obj))
+                obj = act(obj, *before)
+                if not before:
+                    edit(self.as_author, obj, title="Changed in another tab")
+                for token in (outdated, "", "x"):
+                    with self.subTest(type=key, action=action, token=token[:3]):
+                        self.refused(Refusal.STALE, obj, action, self.admin, token=token, note="n")
+                self.assertEqual(fresh(obj).status, obj.status)
+
+    def test_taking_back_does_not_undo_an_approval_nobody_saw(self):
+        for key in MODELS:
+            obj = make_submitted(key, self.author)
+            data = form_data(self.as_author.get(url_for("content_edit", obj)), "workflow-form")
+            act(obj, (APPROVE, self.editor))
+            url = url_for("content_action", obj, "withdraw")
+            with self.subTest(type=key):
+                response = self.as_author.post(url, data, follow=True)
+                self.assertContains(response, "Something changed since you opened this page")
+                self.assertEqual(fresh(obj).status, "approved")
+                press(self.as_author, obj, "withdraw")
+                self.assertEqual(fresh(obj).status, "draft")
+
+    def test_deleting_and_removing_a_language_need_the_current_state(self):
+        as_admin = signed_in(self.admin)
+        for key in MODELS:
+            obj = make_content(key, self.author, languages=("en", "de"))
+            delete = form_data(as_admin.get(url_for("content_delete", obj)), "delete-form")
+            language = form_data(as_admin.get(url_for("content_edit", obj)), "translation-form")
+            edit(self.as_author, obj, title="Newer")
+            with self.subTest(type=key):
+                as_admin.post(url_for("content_delete", obj), delete)
+                as_admin.post(url_for("translation_delete", obj, "de"), language)
+                self.assertEqual(set(fresh(obj).get_available_languages()), {"en", "de"})
+
+
+class ReviewsFromBeforeTheStudioTests(WorkflowTestCase):
+    """Review and approved rows without a record of the reviewed content."""
+
+    def make_legacy(self, key, *steps):
+        obj = act(make_content(key, self.author), (SUBMIT, self.author), *steps)
+        MODELS[key].objects.filter(pk=obj.pk).update(
+            review_payload_fingerprint="", review_revision=None, approved_revision=None)
+        return fresh(obj)
+
+    def test_unproven_approval_cannot_be_published_and_leads_back_to_review(self):
+        for key in MODELS:
+            obj = self.make_legacy(key, (APPROVE, self.editor))
+            with self.subTest(type=key):
+                self.refused(Refusal.REVIEW_UNPROVEN, obj, PUBLISH, self.author)
+                page = self.as_author.get(url_for("content_edit", obj))
+                self.assertContains(page, "Please submit it once more")
+                self.assertNotContains(page, url_for("content_action", obj, PUBLISH))
+                url = f"{url_for('content_edit', obj)}?content=en"
+                self.as_author.post(url, {**form_data(self.as_author.get(url)), "then": "submit"})
+                self.assertEqual(fresh(obj).status, "review")
+                act(obj, (APPROVE, self.editor), (PUBLISH, self.author))
+                self.assertEqual(fresh(obj).status, "published")
+
+    def test_open_review_is_bound_to_what_the_reviewer_sees(self):
+        for key in ("guides", "usecases", "comparisons"):
+            obj = self.make_legacy(key)
+            with self.subTest(type=key):
+                decide(self.as_editor, obj, "approve")
+                self.assertEqual(len(fresh(obj).review_payload_fingerprint), 64)
+                obj.translations.update(title="Changed afterwards")
+                self.refused(Refusal.CONTENT_CHANGED, obj, PUBLISH, self.author)
+
+    def test_open_prompt_review_must_go_back_to_the_author(self):
+        """Prompts are bound to a stored revision, which cannot be added later."""
+        obj = self.make_legacy("prompts")
+        self.assertContains(self.as_editor.get(url_for("review", obj)), "it cannot be approved")
+        self.assertContains(decide(self.as_editor, obj, "approve"), "submitted for review again", status_code=422)
+        self.assertEqual(fresh(obj).status, "review")
+        decide(self.as_editor, obj, "rework", "Please submit again")
+        act(obj, (SUBMIT, self.author), (APPROVE, self.editor), (PUBLISH, self.author))
+
+    def test_what_is_online_stays_online(self):
+        for key in MODELS:
+            obj = make_published(key, self.author, self.editor)
+            edit(self.as_author, obj, title="Next version")
+            act(obj, (SUBMIT, self.author), (APPROVE, self.editor))
+            MODELS[key].objects.filter(pk=obj.pk).update(review_payload_fingerprint="", review_revision=None, approved_revision=None)
+            with self.subTest(type=key):
+                self.assertContains(self.client.get(public_url(obj)), "First title en")
+
+    def test_the_audit_lists_them_and_changes_nothing(self):
+        legacy = [self.make_legacy(key, (APPROVE, self.editor)) for key in MODELS]
+        act(make_submitted("guides", self.author), (APPROVE, self.editor))
+        before = [workflow_token(obj) for obj in legacy]
+        output = StringIO()
+        call_command("audit_review_bindings", stdout=output)
+        self.assertIn("4 to be submitted again", output.getvalue())
+        self.assertEqual([workflow_token(fresh(obj)) for obj in legacy], before)

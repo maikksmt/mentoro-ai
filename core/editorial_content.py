@@ -217,15 +217,17 @@ def withdraw_submission(obj, *, actor, expected_token: str) -> bool:
             return invalidate_editorial_review_state(locked).changed
 
 
-def delete_content(obj, *, actor) -> None:
+def delete_content(obj, *, actor, expected_token: str) -> None:
     """
-    Hard delete, admins only. A last complete revision is written first, so
+    Hard delete, admins only, and only of what the confirmation page showed. A last complete revision is written first, so
     that even content without any history can be recovered.
     """
     with transaction.atomic():
         locked = lock_content(obj._meta.concrete_model, obj.pk)
         if not (EditorialActor(actor).is_admin and actor.has_perm("content.delete", locked)):
             raise PermissionDenied
+        if expected_token != workflow_token(locked):
+            raise ContentConflict
         with reversion.create_revision(atomic=False):
             reversion.set_user(actor)
             reversion.set_comment("deleted")

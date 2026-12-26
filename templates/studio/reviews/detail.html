@@ -22,7 +22,8 @@
             {% if note_error %}<p id="note_error" class="studio-error" role="alert">{{ note_error }}</p>{% endif %}
             <p id="note_help" class="studio-help">{% trans "Required when you ask for changes: what should be different, and why?" %}</p>
         </div>
-        <button class="btn btn-primary btn-block mt-4" name="decision" value="approve">{% heroicon_outline "check" size=18 aria_hidden="true" %}{% trans "Approve" %}</button>
+        {% if needs_new_review %}<p class="studio-help mt-4">{% trans "This was submitted before reviews recorded their exact content, so it cannot be approved. Please request changes; the author then submits it again." %}</p>{% endif %}
+        <button class="btn btn-primary btn-block mt-4" name="decision" value="approve"{% if needs_new_review %} disabled{% endif %}>{% heroicon_outline "check" size=18 aria_hidden="true" %}{% trans "Approve" %}</button>
         <button class="btn btn-block mt-2" name="decision" value="rework">{% heroicon_outline "arrow-uturn-left" size=18 aria_hidden="true" %}{% trans "Request changes" %}</button>
     </form></aside>
 </div>

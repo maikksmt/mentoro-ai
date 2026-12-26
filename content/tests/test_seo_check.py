@@ -1,10 +1,10 @@
 """
 Coverage-Schritt 2: behavioral tests for content/views/seo_check.py - the
-internal, staff-only SEO smoke-test tool at /ops/seo-check/.
+internal SEO smoke-test tool for technical staff at /ops/seo-check/.
 
-Decorator order: `@login_required` wraps `@user_passes_test(lambda u: u.is_staff)`
+Decorator order: `@login_required` wraps `@user_passes_test(_is_technical)`
 (login_required is the outer/last-applied decorator here). login_required runs first and redirects
-anonymous users to the login page; for an authenticated-but-non-staff user
+anonymous users to the login page; for an authenticated user without technical access
 login_required passes them through and user_passes_test then performs its own
 redirect-to-login - so both anonymous and non-staff authenticated users end up
 with the same 302-to-login response, never a 403.
@@ -12,6 +12,7 @@ with the same 302-to-login response, never a 403.
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group, Permission
 from django.http import HttpResponse
 from django.test import TestCase
 from django.urls import reverse
@@ -19,10 +20,16 @@ from django.urls import reverse
 User = get_user_model()
 
 
+def make_technician(username):
+    user = User.objects.create_user(username=username, password="pass", is_staff=True)
+    user.user_permissions.add(Permission.objects.get(codename="view_site"))
+    return user
+
+
 class SeoCheckAccessTests(TestCase):
     @classmethod
     def setUpTestData(cls):
-        cls.staff = User.objects.create_user(username="seo-staff", password="pass", is_staff=True)
+        cls.staff = make_technician("seo-staff")
         cls.regular = User.objects.create_user(username="seo-regular", password="pass", is_staff=False)
         cls.superuser = User.objects.create_superuser(
             username="seo-super", password="pass", email="super@example.com",
@@ -45,6 +52,15 @@ class SeoCheckAccessTests(TestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertTemplateUsed(resp, "ops/seo_check.html")
 
+    def test_staff_status_without_a_technical_task_is_not_enough(self):
+        for group in (None, "Author", "Editor"):
+            user = User.objects.create_user(username=f"seo-{group}", password="pass", is_staff=True)
+            if group:
+                user.groups.add(Group.objects.get_or_create(name=group)[0])
+            self.client.force_login(user)
+            with self.subTest(group=group):
+                self.assertEqual(self.client.get(reverse("ops_seo_check")).status_code, 302)
+
     def test_superuser_can_access(self):
         self.client.login(username="seo-super", password="pass")
         resp = self.client.get(reverse("ops_seo_check"))
@@ -54,7 +70,7 @@ class SeoCheckAccessTests(TestCase):
 class SeoCheckGetContractTests(TestCase):
     @classmethod
     def setUpTestData(cls):
-        cls.staff = User.objects.create_user(username="get-staff", password="pass", is_staff=True)
+        cls.staff = make_technician("get-staff")
 
     def setUp(self):
         self.client.login(username="get-staff", password="pass")
@@ -75,7 +91,7 @@ class SeoCheckDiagnosticStateTests(TestCase):
 
     @classmethod
     def setUpTestData(cls):
-        cls.staff = User.objects.create_user(username="diag-staff", password="pass", is_staff=True)
+        cls.staff = make_technician("diag-staff")
 
     def setUp(self):
         self.client.login(username="diag-staff", password="pass")
@@ -141,7 +157,7 @@ class SeoCheckWarningHeuristicsTests(TestCase):
 
     @classmethod
     def setUpTestData(cls):
-        cls.staff = User.objects.create_user(username="warn-staff", password="pass", is_staff=True)
+        cls.staff = make_technician("warn-staff")
 
     def setUp(self):
         self.client.login(username="warn-staff", password="pass")
@@ -213,7 +229,7 @@ class SeoCheckDefensiveExceptionPathTests(TestCase):
 
     @classmethod
     def setUpTestData(cls):
-        cls.staff = User.objects.create_user(username="exc-staff", password="pass", is_staff=True)
+        cls.staff = make_technician("exc-staff")
 
     def setUp(self):
         self.client.login(username="exc-staff", password="pass")

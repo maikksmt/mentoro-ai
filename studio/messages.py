@@ -20,6 +20,7 @@ REFUSED = {
     Refusal.STALE: _("Something changed since you opened this page. Please check the current state and try again."),
     Refusal.STATUS: _("That is not possible in the current state."),
     Refusal.CONTENT_CHANGED: _("The content no longer matches what was reviewed. It has to be submitted for review again."),
+    Refusal.REVIEW_UNPROVEN: _("This was submitted before reviews recorded their exact content, so it has to be submitted for review again."),
     Refusal.NOTE_REQUIRED: _("Please explain what should be changed."),
     Refusal.INCOMPLETE: _("Every language version needs at least a title and all required details before it can be submitted."),
     Refusal.STARTER_CONFLICT: _("Another guide is already published as the starter guide. Remove the setting there first, or here."),

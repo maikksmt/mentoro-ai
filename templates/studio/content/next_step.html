@@ -3,8 +3,9 @@
     <p class="studio-help mt-1">{% trans "Save your text as a draft. Until you submit it for review, only you and the administrators can see it." %}</p>
 {% else %}
     <div class="md:hidden mt-2">{% include "studio/partials/row_status.html" %}</div>
+    {% if needs_new_review and obj.status == "review" %}<p class="studio-help mt-1">{% trans "This was submitted before reviews recorded their exact content. Please take it back and submit it again." %}</p>{% endif %}
     {% if "submit_for_review" in actions %}
-        <p class="studio-help mt-1">{% if obj.status == "rework" %}{% trans "When you have revised the text, submit it again." %}{% else %}{% trans "Finished? An editor reviews your text, then you publish it." %}{% endif %}</p>
+        <p class="studio-help mt-1">{% if needs_new_review %}{% trans "This was approved before approvals recorded their exact content. Please submit it once more, then you can publish it." %}{% elif obj.status == "rework" %}{% trans "When you have revised the text, submit it again." %}{% else %}{% trans "Finished? An editor reviews your text, then you publish it." %}{% endif %}</p>
         <button class="btn btn-primary btn-block mt-3" name="then" value="submit"
                 data-confirm="{% trans "Submit for review?" %}"
                 data-confirm-text="{% trans "Your changes are saved and submitted. All language versions are reviewed and later published together." %}{% for state in row.languages %}{% if not state.exists %} {% blocktrans with language=state.name %}There is no {{ language }} version.{% endblocktrans %}{% elif not state.complete %} {% blocktrans with language=state.name %}The {{ language }} version still looks incomplete.{% endblocktrans %}{% endif %}{% endfor %}"
@@ -23,7 +24,7 @@
             <p class="studio-help mt-1">{% trans "As an administrator you may approve your own content." %}</p>
             <button class="btn btn-primary btn-block mt-3" form="workflow-form" formaction="{% url 'studio:content_action' spec.key obj.pk 'approve' %}" data-needs-saved
                     data-confirm="{% trans "Approve your own content?" %}" data-confirm-text="{% trans "Nobody else has checked it." %}" data-confirm-ok="{% trans "Approve" %}">{% trans "Approve" %}</button>
-        {% else %}
+        {% elif not needs_new_review %}
             <p class="studio-help mt-1">{% trans "An editor will decide. The result appears on your overview." %}</p>
         {% endif %}
     {% endif %}
