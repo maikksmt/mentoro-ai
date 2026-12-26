@@ -1,16 +1,22 @@
 """Image upload and library."""
 import io
 import tempfile
+from io import StringIO
 from pathlib import Path
 from unittest import mock
 
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import translation
+from filer.models import Folder
 from filer.models import Image as FilerImage
 from PIL import Image
 
+from catalog.models import Tool
+from core.editorial_revisions import history
+from glossary.models import GlossaryTerm
 from studio.tests.helpers import (
     APPROVE,
     PUBLISH,
@@ -21,6 +27,8 @@ from studio.tests.helpers import (
     make_content,
     make_people,
     make_published,
+    make_tool,
+    public_url,
     signed_in,
 )
 
@@ -161,3 +169,127 @@ class LibraryTests(MediaTestCase):
         edit(self.client, obj, body="<p>Gone</p>")
         signed_in(self.admin).post(reverse("studio:media_delete", args=(image.pk,)))
         self.assertTrue(FilerImage.objects.filter(pk=image.pk).exists())
+
+
+class ExistingMediaTests(MediaTestCase):
+    """Images from before the Studio: Filer entries under their original names
+    and files of the old TinyMCE upload without any library entry."""
+
+    def filer_image(self, filename="Büro Foto (1).png", **extra):
+        image = FilerImage.objects.create(
+            owner=self.author, original_filename=filename, file=SimpleUploadedFile(filename, PNG), **extra
+        )
+        return FilerImage.objects.get(pk=image.pk)
+
+    def tinymce_file(self, name="0123456789abcdef0123456789abcdef.png", content=PNG):
+        path = self.folder / "tinymce" / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(content)
+        return f"/media/tinymce/{name}"
+
+    def delete(self, image, **data):
+        signed_in(self.admin).post(reverse("studio:media_delete", args=(image.pk,)), data)
+        return not FilerImage.objects.filter(pk=image.pk).exists()
+
+    def test_old_tinymce_images_survive_editing_publishing_and_restoring(self):
+        address = self.tinymce_file()
+        for key in ("guides", "prompts", "usecases", "comparisons"):
+            obj = make_content(key, self.author)
+            edit(self.client, obj, body=f'<p><img src="{address}" alt="Old"></p>')
+            old = history(obj).first()
+            act(obj, (SUBMIT, self.author), (APPROVE, self.editor), (PUBLISH, self.author))
+            with self.subTest(type=key):
+                self.assertContains(self.client_class().get(public_url(obj)), f'src="{address}"')
+                edit(self.client, obj, title="Newer", body="<p>None</p>")
+                self.assertContains(self.client_class().get(public_url(obj)), f'src="{address}"')
+                url = reverse("studio:content_version", args=(key, obj.pk, old.pk))
+                self.assertContains(self.client.get(url), address)
+                self.client.post(url, form_data(self.client.get(url), "restore-form"))
+                self.assertIn(address, obj.translations.get(language_code="en").body)
+        self.assertEqual(len(self.stored()), 1)
+
+    def test_every_form_of_an_address_counts_as_use(self):
+        image = self.filer_image()
+        thumbnail = f"/media/filer_public_thumbnails/{image.file.name}__480x480_q85.png"
+        obj = make_content("prompts", self.author)
+        rows = obj.translations.filter(language_code="en")
+        for address in (image.url, f"https://mentoroai.example{image.url}", thumbnail, image.canonical_url,
+                        image.canonical_url.replace("/en/", "/de/"), f"/media/{image.file.name}"):
+            rows.update(body=f'<img src="{address}">')
+            with self.subTest(address=address):
+                self.assertFalse(self.delete(image))
+        rows.update(body="")
+        self.assertTrue(self.delete(image))
+
+    def test_catalogue_glossary_and_old_section_snapshots_count_as_use(self):
+        image = self.filer_image("plain.png")
+        text = f'<img src="{image.url}">'
+        guide = make_content("guides", self.author)
+        tool = make_tool()
+        term = GlossaryTerm.objects.create(term="T", slug="t", language="en", short_definition="d")
+        section = guide.sections.first()
+
+        def set_section(value):
+            section.live_i18n = {"en": {"title": "", "body": value}}
+            section.save()
+
+        for name, change in (
+            ("tool", lambda value: tool.translations.update(long_description=value)),
+            ("glossary", lambda value: GlossaryTerm.objects.filter(pk=term.pk).update(long_definition=value)),
+            ("section", set_section),
+        ):
+            with self.subTest(place=name):
+                change(text)
+                self.assertFalse(self.delete(image))
+                change("")
+        self.assertTrue(Tool.objects.exists())
+        self.assertTrue(self.delete(image))
+
+    def test_image_in_old_versions_needs_a_confirmation(self):
+        image = self.filer_image("plain.png")
+        obj = make_content("prompts", self.author)
+        edit(self.client, obj, body=f'<p><img src="{image.url}" alt="a"></p>')
+        edit(self.client, obj, body="<p>Gone</p>")
+        page = signed_in(self.admin).get(reverse("studio:media_detail", args=(image.pk,)))
+        self.assertContains(page, "1 older version in the history")
+        self.assertFalse(self.delete(image))
+        self.assertTrue(self.delete(image, accept_history="1"))
+
+    def test_private_and_damaged_files_do_not_break_the_library(self):
+        self.filer_image("secretfile.png", name="secretfile", is_public=False)
+        damaged = self.filer_image("lost.png", name="lost")
+        Path(damaged.file.path).unlink()
+        page = self.client.get(reverse("studio:media"))
+        self.assertContains(page, "secretfile")
+        self.assertContains(page, "lost")
+        picker = self.client.get(reverse("studio:media_picker"))
+        self.assertNotContains(picker, "secretfile")
+        self.assertContains(self.client.get(reverse("studio:media_detail", args=(damaged.pk,))), "lost")
+
+    def adopt(self, *arguments):
+        output = StringIO()
+        call_command("adopt_tinymce_images", *arguments, stdout=output)
+        return output.getvalue()
+
+    def test_adopting_old_files_adds_entries_and_touches_no_file(self):
+        self.assertIn("no media/tinymce", self.adopt())
+        used, unused = self.tinymce_file("a" * 32 + ".png"), self.tinymce_file("b" * 32 + ".png")
+        self.tinymce_file("notes.txt", b"text")
+        obj = make_content("prompts", self.author)
+        edit(self.client, obj, body=f'<p><img src="{used}" alt="a"></p>')
+        before = {path: path.read_bytes() for path in self.stored()}
+        self.assertIn("2 to add", self.adopt())
+        self.assertFalse(FilerImage.objects.exists() or Folder.objects.exists())
+        self.assertIn("2 added", self.adopt("--apply"))
+        self.assertIn("0 added, 2 already listed", self.adopt("--apply"))
+        self.assertEqual({path: path.read_bytes() for path in self.stored()}, before)
+
+        images = {image.url: image for image in FilerImage.objects.all()}
+        self.assertEqual(set(images), {used, unused})
+        self.assertEqual((images[used].owner, images[unused].owner), (self.author, None))
+        # Nobody knows whose draft the second one belongs to.
+        page = self.client.get(reverse("studio:media_picker"))
+        self.assertContains(page, used)
+        self.assertNotContains(page, unused)
+        self.assertContains(signed_in(self.admin).get(reverse("studio:media_picker")), unused)
+        self.assertFalse(self.delete(images[used]))

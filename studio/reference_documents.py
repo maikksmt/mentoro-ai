@@ -8,7 +8,13 @@ from django.utils.translation import gettext as _
 
 from catalog.models import AffiliateProgram, Category, Tool
 from studio.documents import Block
-from studio.forms.reference import AffiliateForm, CategoryForm, GlossaryForm, ToolForm, ToolTextForm
+from studio.forms.reference import (
+    AffiliateForm,
+    CategoryForm,
+    GlossaryForm,
+    ToolForm,
+    ToolTextForm,
+)
 
 
 def build_reference_document(model, payload: dict, language: str) -> list[Block]:

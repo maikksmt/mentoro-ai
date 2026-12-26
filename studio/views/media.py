@@ -4,6 +4,10 @@ The image library.
 Everybody sees their own uploads plus the shared library - images an admin
 provided. Other people's uploads stay invisible: they may belong to drafts.
 Admins see everything.
+
+What the library shows is not what is reachable: every file has a public
+address below ``MEDIA_URL``, served by the web server without asking who wants
+it. New files therefore get a random name nobody can guess.
 """
 from __future__ import annotations
 
@@ -16,8 +20,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.paginator import Paginator
-from django.db.models import Q, TextField
-from django.db.models.functions import Cast
+from django.db.models import Q
 from django.http import Http404, JsonResponse
 from django.shortcuts import redirect
 from django.utils.translation import gettext as _
@@ -29,8 +32,8 @@ from PIL import Image
 
 from core.authz import admin_group_names
 from studio.access import EditorialView
-from studio.content_types import CONTENT_TYPES
 from studio.forms.fields import style_fields
+from studio.image_usage import usages, usages_in_history
 
 #: Raster formats a browser shows safely. SVG is not among them on purpose: it
 #: can contain scripts. The stored extension follows the decoded content, never
@@ -38,6 +41,10 @@ from studio.forms.fields import style_fields
 UPLOAD_FORMATS = {"JPEG": "jpg", "PNG": "png", "WEBP": "webp"}
 #: Decoding limit; far beyond anything useful on a page.
 MAX_PIXELS = 50_000_000
+#: Filer folder of images the old TinyMCE upload stored without a library
+#: entry; see the command ``adopt_tinymce_images``. Whose they are is not
+#: always known, so those without an owner are for admins only.
+LEGACY_FOLDER = "TinyMCE"
 
 
 def upload_limit() -> int:
@@ -49,7 +56,7 @@ def visible_images(actor):
     if actor.is_admin:
         return images
     shared = Q(is_public=True) & (
-        Q(owner=None)
+        (Q(owner=None) & ~Q(folder__name=LEGACY_FOLDER))
         | Q(owner__is_superuser=True)
         | Q(owner__groups__name__in=admin_group_names())
     )
@@ -98,9 +105,12 @@ def thumbnail_url(image) -> str:
         return image.url or ""
 
 
-def image_page(request, actor):
+def image_page(request, actor, *, embeddable_only=False):
     query = request.GET.get("q", "").replace("\x00", "").strip()[:100]
     images = visible_images(actor)
+    if embeddable_only:
+        # Filer can hold private files; visitors could not load those.
+        images = images.filter(is_public=True)
     if query:
         images = images.filter(
             Q(name__icontains=query) | Q(original_filename__icontains=query) | Q(default_alt_text__icontains=query)
@@ -149,7 +159,7 @@ class MediaPickerView(EditorialView):
     """The library as a fragment for the editor's image dialog."""
 
     def get(self, request):
-        page, query = image_page(request, self.actor)
+        page, query = image_page(request, self.actor, embeddable_only=True)
         return self.render("media/picker.html", {"page": page, "q": query})
 
 
@@ -198,6 +208,7 @@ class MediaDetailView(EditorialView):
             {
                 "image": image, "form": form, "may_change": may_change(self.actor, image),
                 "may_delete": self.actor.is_admin, "usages": usages(image) if self.actor.is_admin else [],
+                "history_usages": usages_in_history(image) if self.actor.is_admin else 0,
             },
             status=status,
         )
@@ -228,35 +239,9 @@ class MediaDeleteView(MediaDetailView):
         if usages(image):
             messages.error(request, _("This image is still used and was not deleted."))
             return redirect("studio:media_detail", pk)
+        if usages_in_history(image) and request.POST.get("accept_history") != "1":
+            messages.error(request, _("Older versions still show this image. Please confirm that it may be missing there."))
+            return redirect("studio:media_detail", pk)
         image.delete()
         messages.success(request, _("Deleted."))
         return redirect("studio:media")
-
-
-def usages(image) -> list[str]:
-    """Content whose draft or published version embeds ``image``."""
-    url = image.url
-    if not url:
-        return []
-    found = []
-    for spec in CONTENT_TYPES:
-        model = spec.model
-        condition = Q()
-        targets = [("", model)]
-        if hasattr(model, "sections"):
-            section = model._meta.get_field("sections").related_model
-            targets += [("sections__", section), ("sections__items__", section._meta.get_field("items").related_model)]
-        if hasattr(model, "tool_entries"):
-            targets.append(("tool_entries__", model._meta.get_field("tool_entries").related_model))
-        for path, target in targets:
-            for name in ("intro", "body", "outro", "teaser", "summary", "pros", "cons", "special"):
-                if name in target._parler_meta.get_translated_fields():
-                    condition |= Q(**{f"{path}translations__{name}__contains": url})
-        snapshots = ["live_i18n", "live_structure"] + (["live_entries"] if hasattr(model, "live_entries") else [])
-        queryset = model._default_manager.order_by().annotate(
-            **{f"{name}_text": Cast(name, TextField()) for name in snapshots}
-        )
-        for name in snapshots:
-            condition |= Q(**{f"{name}_text__contains": url})
-        found += [str(obj) for obj in queryset.filter(condition).distinct("pk").order_by("pk")]
-    return found
