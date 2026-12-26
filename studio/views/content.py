@@ -22,16 +22,24 @@ from core.editorial_payload import build_editorial_payload, payload_from_live
 from core.editorial_preview import apply_editorial_preview_headers
 from core.editorial_revisions import history
 from core.editorial_workflow import (
+    Refusal,
     WorkflowRefused,
     available_actions,
     incomplete_languages,
     perform,
     workflow_token,
 )
+from core.projections import public_content_value_expression
+from core.services import forget_public_inventory
 from studio.access import ContentObjectView, EditorialView
 from studio.content_types import CONTENT_TYPES, get_content_type
 from studio.documents import build_document, compare, languages_of
-from studio.forms.content import LINK_MODELS, ContentEditor, public_link_targets
+from studio.forms.content import (
+    LINK_MODELS,
+    ContentEditor,
+    link_title,
+    public_link_targets,
+)
 from studio.messages import DONE, REFUSED
 from studio.queries import STATUSES, ContentFilter, build_row, content_page
 from studio.state import CONTENT_LANGUAGES, language_name, preferred_language
@@ -228,8 +236,15 @@ class ContentActionView(ContentObjectView):
 
     def post(self, request, type_key, pk, action):
         if action == "withdraw":
-            if withdraw_submission(self.obj, actor=request.user):
-                messages.success(request, _("Taken back. You can continue editing."))
+            try:
+                withdrawn = withdraw_submission(
+                    self.obj, actor=request.user, expected_token=request.POST.get("token", "")
+                )
+            except ContentConflict:
+                messages.error(request, REFUSED[Refusal.STALE])
+            else:
+                if withdrawn:
+                    messages.success(request, _("Taken back. You can continue editing."))
             return redirect(self.back(request))
         if action not in self.allowed:
             raise Http404
@@ -328,6 +343,7 @@ class ContentDeleteView(ContentObjectView):
     def post(self, request, type_key, pk):
         title = build_row(self.spec, self.obj).title
         delete_content(self.obj, actor=request.user)
+        forget_public_inventory()
         messages.success(request, _("“%(title)s” was deleted.") % {"title": title})
         return redirect("studio:content_type", self.spec.key)
 
@@ -352,6 +368,7 @@ class TranslationDeleteView(ContentObjectView):
                 expected_token=request.POST.get("token", ""),
             ) as session:
                 _delete_language(session.obj, language)
+                forget_public_inventory()
         except ContentConflict:
             messages.error(request, _("Something changed since you opened this page. Please check the current state and try again."))
             return redirect(editor_url(self.spec, self.obj, language))
@@ -392,11 +409,16 @@ class LinkLookupView(EditorialView):
         results = []
         if len(query) >= 2:
             for kind in kinds:
-                field = "name" if kind == "tool" else "title"
-                queryset = public_link_targets(kind, language).filter(
-                    **{f"translations__{field}__icontains": query}
-                )
-                for obj in queryset.order_by("pk").distinct()[:8]:
-                    title = str(obj) if kind == "tool" else obj.get_display_value("title", language)
+                targets = public_link_targets(kind, language)
+                if kind == "tool":
+                    targets = targets.filter(translations__name__icontains=query)
+                else:
+                    targets = targets.annotate(
+                        public_title=public_content_value_expression(
+                            targets.model._parler_meta.root_model, "title", language_code=language
+                        )
+                    ).filter(public_title__icontains=query)
+                for obj in targets.order_by("pk").distinct()[:8]:
+                    title = link_title(kind, obj, language)
                     results.append({"value": f"{kind}:{obj.pk}", "title": title, "kind": labels[kind]})
         return JsonResponse({"results": results[:20]})

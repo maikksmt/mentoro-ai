@@ -13,6 +13,7 @@ revision, because one revision may contain several objects.
 """
 from __future__ import annotations
 
+import json
 from collections import defaultdict
 
 import reversion
@@ -21,11 +22,16 @@ from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.utils.text import slugify
 from reversion.models import Version
+from taggit.models import Tag, TaggedItem
 
 from catalog.models import Category, Tool
 from core.authz import EditorialActor
-from core.editorial_content import editing
-from core.editorial_payload import SCHEMA, translated_field_names
+from core.editorial_content import editing, lock_content
+from core.editorial_payload import (
+    SCHEMA,
+    build_editorial_payload,
+    translated_field_names,
+)
 
 
 def history(obj):
@@ -36,12 +42,15 @@ def history(obj):
 def payload_from_version(version) -> dict:
     """The content of ``version``'s object at that point in time.
 
-    ``sections``/``entries`` are missing (not empty) when the revision holds
-    no such rows: very old revisions did not record them at all.
+    A part is missing when the revision did not record it, and empty when it
+    recorded that there was none. Rows alone cannot tell the two apart, so the
+    stored root row is asked which generation it comes from, see
+    :func:`_recorded_parts`.
     """
     model = version.content_type.model_class()
     root = version.field_dict
     rows = _rows_by_model(version.revision)
+    recorded = _recorded_parts(version)
     root_pk = root[model._meta.pk.attname]
     payload = {
         "schema": SCHEMA,
@@ -56,7 +65,7 @@ def payload_from_version(version) -> dict:
         section_model = model._meta.get_field("sections").related_model
         item_model = section_model._meta.get_field("items").related_model
         sections = _children(rows, section_model, "guide_id", root_pk, "order")
-        if sections:
+        if sections or "sections" in recorded:
             payload["sections"] = [
                 {
                     "id": section["id"],
@@ -76,11 +85,13 @@ def payload_from_version(version) -> dict:
                 }
                 for section in sections
             ]
+            if "sections" not in recorded:
+                _drop_unrecorded(payload["sections"])
     if hasattr(model, "tool_entries"):
         payload.pop("tools", None)
         entry_model = model._meta.get_field("tool_entries").related_model
         entries = _children(rows, entry_model, "comparison_id", root_pk, "position")
-        if entries:
+        if entries or "entries" in recorded:
             payload["entries"] = [
                 {
                     "id": entry["id"],
@@ -89,7 +100,93 @@ def payload_from_version(version) -> dict:
                 }
                 for entry in entries
             ]
+            if "entries" not in recorded:
+                _drop_unrecorded(payload["entries"])
+    if hasattr(model, "tagged_items") and "tags" in recorded:
+        root_type = version.content_type_id
+        # A tag renamed since is still the same tag, a deleted one keeps the
+        # name it had.
+        tag_names = {row["id"]: row["name"] for row in rows.get(Tag, ())}
+        tag_names.update(Tag.objects.filter(pk__in=tag_names).values_list("pk", "name"))
+        payload["tags"] = sorted(
+            tag_names[row["tag_id"]]
+            for row in rows.get(TaggedItem, ())
+            if row["content_type_id"] == root_type and row["object_id"] == root_pk and row["tag_id"] in tag_names
+        )
     return payload
+
+
+#: Part of the content -> root field that every revision has which recorded it.
+#: ``review_payload_fingerprint`` came right after the complete child graph
+#: (Beta 11.11), ``live_structure`` together with the Studio and the tags.
+_GENERATION_MARKERS = {
+    "sections": "review_payload_fingerprint",
+    "entries": "review_payload_fingerprint",
+    "tags": "live_structure",
+}
+
+
+def _recorded_parts(version) -> set[str]:
+    """Parts whose absence from the revision means "there were none".
+
+    Reads the raw stored fields: ``field_dict`` fills in defaults for columns
+    that did not exist yet and would make every revision look recent. When in
+    doubt a part counts as unrecorded, which keeps the current rows.
+    """
+    try:
+        stored = json.loads(version.serialized_data)[0]["fields"]
+    except (ValueError, LookupError, TypeError):
+        return set()
+    return {part for part, marker in _GENERATION_MARKERS.items() if marker in stored}
+
+
+def _drop_unrecorded(children: list[dict]) -> None:
+    """The oldest revisions hold bare section and entry rows without their
+    texts and links. Nothing there means "unknown", not "none"."""
+    for child in children:
+        for name in ("translations", "items"):
+            if not child.get(name):
+                child.pop(name, None)
+
+
+def unrecorded_parts(payload: dict, current: dict) -> list[str]:
+    """Parts the content has now but the stored version knows nothing about."""
+    missing = [name for name in ("sections", "entries", "tags") if name in current and name not in payload]
+    children = [*payload.get("sections", ()), *payload.get("entries", ())]
+    if any("translations" not in child for child in children):
+        missing.append("child_texts")
+    if any("items" not in section for section in payload.get("sections", ())):
+        missing.append("items")
+    return missing
+
+
+def unavailable_references(payload: dict) -> dict[str, int]:
+    """How many of the things a stored version refers to no longer exist."""
+    missing = {
+        "tools": _count_missing(
+            Tool, {*payload.get("tools", ()), *(entry["tool"] for entry in payload.get("entries", ()))}
+        ),
+        "categories": _count_missing(Category, set(payload.get("categories", ()))),
+        "tags": len(
+            set(payload.get("tags", ()))
+            - set(Tag.objects.filter(name__in=payload.get("tags", ())).values_list("name", flat=True))
+        ),
+        "links": 0,
+    }
+    targets = defaultdict(set)
+    for section in payload.get("sections", ()):
+        for item in section.get("items", ()):
+            if not item["url"] and item["content_type"] and item["object_id"]:
+                targets[item["content_type"]].add(item["object_id"])
+    for content_type_id, pks in targets.items():
+        content_type = ContentType.objects.filter(pk=content_type_id).first()
+        model = content_type.model_class() if content_type else None
+        missing["links"] += _count_missing(model, pks) if model else len(pks)
+    return {name: count for name, count in missing.items() if count}
+
+
+def _count_missing(model, pks: set) -> int:
+    return len(pks) - model._default_manager.filter(pk__in=pks).count() if pks else 0
 
 
 def _rows_by_model(revision) -> dict:
@@ -124,24 +221,58 @@ def _translation_rows(rows, model, master_pk) -> list[dict]:
 
 
 def restore_version(obj, version, *, actor, expected_token: str | None):
-    """Make ``version``'s content the current draft. Returns the edit session."""
+    """
+    Make ``version``'s content the current draft, exactly: what was added later
+    - a language, a section, a link, a compared tool, a tag - is gone from the
+    draft again. Two things limit that:
+
+    * parts the version never recorded keep their current state;
+    * tools, categories and tags that were deleted since cannot come back.
+
+    Nothing is lost: if the current draft is not in the history yet, it is
+    written there first. The published version stays online unchanged, in every
+    language. Returns the edit session.
+    """
     payload = payload_from_version(version)
     comment = f"restored version {version.pk}"
-    with editing(obj, actor=actor, comment=comment, expected_token=expected_token) as session:
-        _apply_payload(session.obj, payload)
+    with transaction.atomic():
+        _keep_current_in_history(obj, actor=actor)
+        with editing(obj, actor=actor, comment=comment, expected_token=expected_token) as session:
+            _apply_payload(session.obj, payload)
+        if not session.changed:
+            # Nothing was replaced, so there is nothing to keep either.
+            transaction.set_rollback(True)
     return session
 
 
+def _keep_current_in_history(obj, *, actor) -> None:
+    """Content saved outside the Studio may be missing from the history."""
+    locked = lock_content(obj._meta.concrete_model, obj.pk)
+    current = build_editorial_payload(locked)
+    newest = history(locked).first()
+    if newest is not None:
+        stored = payload_from_version(newest)
+        if all(stored.get(name) == value for name, value in current.items()):
+            return
+    with reversion.create_revision(atomic=False):
+        reversion.set_user(actor)
+        reversion.set_comment("saved before restoring")
+        reversion.add_to_revision(locked)
+
+
 def _apply_payload(obj, payload: dict) -> None:
-    """Languages, sections and entries the payload does not mention keep their
-    current state; see :func:`payload_from_version`."""
-    _apply_translations(obj, payload["translations"])
+    """Parts the payload does not mention keep their current state; see
+    :func:`payload_from_version`."""
+    if payload["translations"]:  # else a damaged revision
+        _apply_translations(obj, payload["translations"])
     if "is_starter" in payload:
         obj.is_starter = payload["is_starter"]
     if "tools" in payload:
         obj.tools.set(Tool.objects.filter(pk__in=payload["tools"]))
     if "categories" in payload:
         obj.categories.set(Category.objects.filter(pk__in=payload["categories"]))
+    if "tags" in payload:
+        obj.tags.set(Tag.objects.filter(name__in=payload["tags"]))
     if "sections" in payload:
         _apply_sections(obj, payload["sections"])
     if "entries" in payload:
@@ -151,6 +282,9 @@ def _apply_payload(obj, payload: dict) -> None:
 
 def _apply_translations(obj, rows: list[dict]) -> None:
     model = obj._parler_meta.root_model
+    wanted = [row["language_code"] for row in rows]
+    for surplus in model.objects.filter(master_id=obj.pk).exclude(language_code__in=wanted):
+        surplus.delete()  # one by one, which is what clears Parler's cache
     for row in rows:
         values = {name: value for name, value in row.items() if name != "language_code"}
         translation = model.objects.filter(
@@ -187,8 +321,10 @@ def _apply_sections(guide, sections: list[dict]) -> None:
         section = existing.get(entry["id"]) or model(guide=guide)
         section.order = order
         section.save()
-        _apply_translations(section, entry["translations"])
-        _apply_items(section, entry["items"])
+        if "translations" in entry:
+            _apply_translations(section, entry["translations"])
+        if "items" in entry:
+            _apply_items(section, entry["items"])
 
 
 def _apply_items(section, items: list[dict]) -> None:
@@ -219,7 +355,8 @@ def _apply_entries(comparison, entries: list[dict]) -> None:
         entry = existing.get(data["tool"]) or model(comparison=comparison, tool_id=data["tool"])
         entry.position = position
         entry.save()
-        _apply_translations(entry, data["translations"])
+        if "translations" in data:
+            _apply_translations(entry, data["translations"])
 
 
 def free_positions(queryset, field: str, count: int) -> None:

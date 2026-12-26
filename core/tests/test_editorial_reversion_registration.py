@@ -37,7 +37,6 @@ from django.test import SimpleTestCase, TestCase
 from reversion.revisions import _get_options, _registered_models
 
 from core.reversion_registration import (
-    DEFERRED_EDITORIAL_RELATIONS,
     EDITORIAL_REVERSION_MANIFEST,
     REFERENCE_REVERSION_MANIFEST,
     register_editorial_reversion_models,
@@ -203,7 +202,7 @@ class EditorialReversionManifestTests(SimpleTestCase):
             "guides.Guide": ("translations", "sections"),
             "guides.GuideSection": ("translations", "items"),
             "guides.GuideItem": ("translations",),
-            "prompts.Prompt": ("translations",),
+            "prompts.Prompt": ("translations", "tagged_items"),
             "usecases.UseCase": ("translations",),
             "compare.Comparison": ("translations", "tool_entries"),
             "compare.ComparisonToolEntry": ("translations",),
@@ -365,30 +364,14 @@ class EditorialReversionFailFastTests(SimpleTestCase):
 
 
 # ======================================================================
-# D. Admin autodiscovery does not change the graph
+# Prompt tags
 # ======================================================================
 
 
-# ======================================================================
-# Deliberate gap: taggit
-# ======================================================================
+class PromptTagsAreRecordedTests(TestCase):
+    """A prompt's tags belong to its history like its translations do."""
 
-
-class PromptTagsAreDeferredTests(TestCase):
-    """
-    ``Prompt.tags`` is knowingly still outside the revision graph after B1.
-
-    This asserts the gap rather than pretending it is closed: the field is part
-    of the registration's ``fields`` tuple, but Django's serializer skips m2m
-    with a non-``auto_created`` through model, so no tag data ever reaches
-    ``serialized_data``. See DEFERRED_EDITORIAL_RELATIONS for why closing it
-    would need a model change.
-    """
-
-    def test_the_gap_is_documented_in_the_registration_module(self):
-        self.assertIn(("prompts", "Prompt", "tags"), DEFERRED_EDITORIAL_RELATIONS)
-
-    def test_tags_are_not_serialized_into_a_prompt_version(self):
+    def test_tags_are_part_of_a_prompt_revision(self):
         from reversion.models import Version
 
         from prompts.models import Prompt
@@ -399,9 +382,10 @@ class PromptTagsAreDeferredTests(TestCase):
             prompt.tags.add("alpha", "beta")
             prompt.save()
 
-        version = (
-            Version.objects.get_for_object(prompt).order_by("-pk").first()
-        )
-        fields = json.loads(version.serialized_data)[0]["fields"]
-        self.assertNotIn("tags", fields)
-        self.assertEqual(sorted(prompt.tags.names()), ["alpha", "beta"])
+        revision = Version.objects.get_for_object(prompt).first().revision
+        names = [
+            version.field_dict["name"]
+            for version in revision.version_set.all()
+            if version.content_type.model == "tag"
+        ]
+        self.assertEqual(sorted(names), ["alpha", "beta"])

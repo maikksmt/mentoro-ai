@@ -26,6 +26,11 @@ def language_label(code: str):
 
 
 @register.filter
+def language_labels(codes) -> str:
+    return ", ".join(str(language_name(code)) for code in codes)
+
+
+@register.filter
 def public_html(value):
     """Stored rich text through the public page's own sanitizer."""
     return render_content(value)

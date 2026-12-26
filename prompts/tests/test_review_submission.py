@@ -439,13 +439,13 @@ class RevisionGraphTests(SubmissionTestCase):
         self.assertEqual(translation_ids, expected_ids)
         self.assertEqual(len(expected_ids), 2)
 
-    def test_graph_has_no_tag_or_tool_membership(self):
+    def test_graph_holds_the_tags_but_no_tools(self):
         tool = make_tool("graph-tool", "Tool")
         prompt = make_prompt(status=Workflow.STATUS_DRAFT, author=self.actor, tools=(tool,), tags=("alpha",))
         result = submit_prompt_for_review(prompt, actor=self.actor)
         revision = Revision.objects.get(pk=result.revision_id)
         labels = {f"{v.content_type.app_label}.{v.content_type.model}" for v in revision.version_set.all()}
-        self.assertEqual(labels, {"prompts.prompt", "prompts.prompttranslation"})
+        self.assertEqual(labels, {"prompts.prompt", "prompts.prompttranslation", "taggit.taggeditem", "taggit.tag"})
 
     def test_root_version_holds_submit_state_but_not_self_reference(self):
         prompt = make_prompt(status=Workflow.STATUS_DRAFT, author=self.actor)

@@ -1,3 +1,4 @@
+from django.contrib.contenttypes.fields import GenericRelation
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
@@ -24,7 +25,7 @@ class PromptQuerySet(EditorialQuerySet):
         the DE list or vice versa.
 
         Beta 11.11D1 added the live-snapshot language gate
-        (``EditorialQuerySet.live_snapshot_language_q``) that Use Case and
+        (``EditorialQuerySet.in_public_language``) that Use Case and
         Comparison already carried since Beta 11.7/11.9. ``translated()``
         alone only asks whether a translation *row* exists, so a prompt
         published in English and given a German translation afterwards
@@ -34,13 +35,7 @@ class PromptQuerySet(EditorialQuerySet):
         so an edited prompt now stays in the public queryset and would carry
         its unreviewed German draft along - so the gate closes here too.
         """
-        return (
-            self.visible_on_site()
-            .filter(self.live_snapshot_language_q(language_code))
-            .translated(language_code)
-            .language(language_code)
-            .distinct()
-        )
+        return self.visible_on_site().in_public_language(language_code)
 
 
 PromptManager = EditorialManager.from_queryset(PromptQuerySet)
@@ -77,6 +72,8 @@ class Prompt(EditorialWorkflowMixin, TranslatableModel):
     tools = models.ManyToManyField(Tool, related_name="prompts", blank=True,
                                    help_text=_("Select the AI tool for which this prompt has been optimized."), )
     tags = TaggableManager(blank=True)
+    #: The tag assignments as rows, so that version history can follow them.
+    tagged_items = GenericRelation("taggit.TaggedItem")
 
     objects = PromptManager()
 
@@ -137,6 +134,8 @@ class Prompt(EditorialWorkflowMixin, TranslatableModel):
         if live_slug:
             return reverse("prompts:detail", kwargs={"slug": live_slug})
 
+        if self.live_i18n:
+            return "#"  # published, but not in this language
         curr = self._current_values_for(lang)
         slug = curr.get("public_slug") or curr.get("slug")
         if slug:

@@ -576,7 +576,7 @@ class AuditRevisionGraphTests(ApprovalTestCase):
         self.assertEqual(fields["reviewed_by"], self.actor.pk)
         self.assertIsNotNone(fields["reviewed_at"])
 
-    def test_no_tag_or_tool_membership_in_the_audit_graph(self):
+    def test_audit_graph_holds_the_tags_but_no_tools(self):
         tool = make_tool("audit-graph-tool", "Tool")
         prompt = submitted_prompt(actor=self.actor, tools=(tool,), tags=("beta",))
         revisions_before = set(Revision.objects.values_list("pk", flat=True))
@@ -586,7 +586,7 @@ class AuditRevisionGraphTests(ApprovalTestCase):
         new_revision_pk = (set(Revision.objects.values_list("pk", flat=True)) - revisions_before).pop()
         revision = Revision.objects.get(pk=new_revision_pk)
         labels = {f"{v.content_type.app_label}.{v.content_type.model}" for v in revision.version_set.all()}
-        self.assertEqual(labels, {"prompts.prompt", "prompts.prompttranslation"})
+        self.assertEqual(labels, {"prompts.prompt", "prompts.prompttranslation", "taggit.taggeditem", "taggit.tag"})
 
 
 # ======================================================================

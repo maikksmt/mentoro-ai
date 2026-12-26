@@ -105,7 +105,7 @@ def _blocks(payload: dict, language: str, names: _Names) -> Iterator[Block]:
         key = f"section:{section['id'] or number}"
         group = _("Section %(number)s") % {"number": number}
         yield from _child_blocks(key, group, section, language, ("title", "body"), labels)
-        for item_number, item in enumerate(section["items"], start=1):
+        for item_number, item in enumerate(section.get("items", ()), start=1):
             item_key = f"{key}:item:{item['id'] or item_number}"
             item_group = _("%(section)s, link %(number)s") % {"section": group, "number": item_number}
             yield from _child_blocks(item_key, item_group, item, language, ("title", "teaser"), labels)
@@ -146,6 +146,9 @@ def _text_blocks(key, text, fields, labels, group="") -> Iterator[Block]:
 
 
 def _child_blocks(key, group, child, language, fields, labels) -> Iterator[Block]:
+    if "translations" not in child:
+        yield Block(f"{key}:unrecorded", _("Note"), "text", _("not recorded in this version"), group)
+        return
     text = _text_for(child["translations"], language)
     if text is None:
         yield Block(f"{key}:missing", _("Note"), "text", _("not translated yet"), group)
@@ -154,7 +157,7 @@ def _child_blocks(key, group, child, language, fields, labels) -> Iterator[Block
 
 
 def _title_in(child: dict, language: str) -> str:
-    text = _text_for(child["translations"], language)
+    text = _text_for(child.get("translations", ()), language)
     return text["title"] if text else _("(not translated)")
 
 

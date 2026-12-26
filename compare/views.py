@@ -1,4 +1,4 @@
-from django.db.models import Exists, OuterRef, Q, QuerySet
+from django.db.models import Q, QuerySet
 from django.http import Http404
 from django.urls import reverse
 from django.utils.translation import get_language
@@ -7,7 +7,7 @@ from django.views.generic import DetailView, ListView
 
 from catalog.models import Category, Tool, ToolTranslation
 from core.models.editorial import EditorialWorkflowMixin
-from core.projections import public_content_value
+from core.projections import public_content_value, public_content_value_expression
 from core.seo.utils import absolute_url, get_og_image, localized_alternates, seo_text
 from core.services import related_comparisons, to_teaser_item
 from core.views import SeoMixin
@@ -72,64 +72,41 @@ def _filter_comparisons_by_query(
     *,
     query: str,
     language_code: str,
+    tool_ids_by_pk: dict[int, set[int]],
 ) -> QuerySet[Comparison]:
     """
-    Beta 10.2: restricts `queryset` to comparisons whose own translated text
-    OR whose linked tools' names match `query` **in language_code only**.
+    Comparisons whose published text or published tools' names contain
+    ``query``, in ``language_code`` only.
 
-    Previously this was expressed as extra lookups chained onto the already
-    language-filtered queryset:
+    A visitor finds what a visitor can read: the text comes from the live
+    snapshot (:func:`core.projections.public_content_value_expression`) and the
+    tools from ``tool_ids_by_pk``, the published membership. A draft can
+    neither add a hit nor lose one before it is published.
 
-        qs.filter(
-            Q(translations__title__icontains=q)
-            | ... | Q(tools__translations__name__icontains=q)
-        )
-
-    Django opens a SEPARATE join for every filter() call spanning a
-    multi-valued relation, so visible_in_language()'s language_code
-    condition applied to the *visibility* join only, while the search join
-    (and the whole tools -> tool_translation chain) stayed language-
-    unbounded. The generated SQL contained exactly one language_code
-    condition in total. A bilingual comparison whose search term occurred
-    only in its English text therefore matched the German search and was
-    then rendered with its German title - a title not containing the search
-    term at all. The same applied to linked tool names, and symmetrically
-    in the other direction. Confirmed by reproduction in
-    compare/tests/test_search_language_safety.py.
-
-    Using Exists() subqueries binds the language *inside* each subquery, so
-    it cannot become detached from the text lookup by a later filter() call.
-    It also keeps the outer query free of search joins entirely: the search
-    can no longer multiply rows, and the resulting SQL has one language_code
-    condition per searched relation instead of one in total.
-
-    `language_code` is a required keyword argument on purpose - the search
-    language must be passed explicitly rather than re-read from Django's
-    ambient active language inside this helper.
-
-    Deliberately unchanged: which fields are searched, the icontains
-    semantics, the caller's visibility queryset, ordering and pagination.
-    Tool rows are matched regardless of the tool's own published_at, exactly
-    as before.
+    ``language_code`` is explicit on purpose - a bilingual comparison must not
+    be found, and then shown under a title without the search term, because of
+    its text in the other language. There is no search join, so a hit in
+    several fields still is one row.
     """
-    own_text_match = Exists(
-        ComparisonTranslation.objects.filter(
-            master_id=OuterRef("pk"),
-            language_code=language_code,
-        ).filter(
-            Q(title__icontains=query)
-            | Q(intro__icontains=query)
-            | Q(body__icontains=query)
-        )
-    )
-    tool_name_match = Exists(
+    named_tools = set(
         ToolTranslation.objects.filter(
-            master__comparisons=OuterRef("pk"),
-            language_code=language_code,
-            name__icontains=query,
-        )
+            language_code=language_code, name__icontains=query
+        ).values_list("master_id", flat=True)
     )
-    return queryset.filter(own_text_match | tool_name_match)
+    by_tool = [pk for pk, tool_ids in tool_ids_by_pk.items() if tool_ids & named_tools]
+    return queryset.alias(
+        **{
+            f"public_{name}": public_content_value_expression(
+                ComparisonTranslation, name, language_code=language_code
+            )
+            for name in ("title", "intro", "body")
+        }
+    ).filter(
+        Q(public_title__icontains=query)
+        | Q(public_intro__icontains=query)
+        | Q(public_body__icontains=query)
+        | Q(pk__in=by_tool)
+    )
 
 
 def _resolve_category_pk(cat: str) -> int | None:
@@ -217,7 +194,9 @@ class ComparisonListView(SeoMixin, ListView):
             # Beta 10.2: the search language is resolved once here and then
             # passed explicitly - see _filter_comparisons_by_query() for the
             # cross-language match leak this closes.
-            qs = _filter_comparisons_by_query(qs, query=q, language_code=lang)
+            qs = _filter_comparisons_by_query(
+                qs, query=q, language_code=lang, tool_ids_by_pk=self._live_tool_ids_by_pk(lang)
+            )
 
         return qs
 
@@ -347,16 +326,13 @@ class ComparisonDetailView(SeoMixin, DetailView):
             raise Http404("Comparison not found.")
         return obj
 
-    def _categories_for_object(self, obj: Comparison):
-        """
-        Collect all categories used by tools in this comparison.
-        """
-        cats = (
-            Category.objects.filter(tools__comparisons=obj)
+    def _categories_for_tools(self, tools):
+        """Categories of the *published* tools of this comparison."""
+        return (
+            Category.objects.filter(tools__in=[tool.pk for tool in tools])
             .distinct()
             .order_by("translations__name")
         )
-        return cats
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
@@ -425,7 +401,7 @@ class ComparisonDetailView(SeoMixin, DetailView):
         ctx["display_intro"] = intro
         ctx["display_body"] = body
 
-        ctx["categories"] = self._categories_for_object(obj)
+        ctx["categories"] = self._categories_for_tools(ctx["tools_list"])
         # Beta 8.11a: explicit language_code, matching related_guides()/
         # related_prompts()/related_usecases()' callers - see
         # related_comparisons()'s docstring for the leak this closes.

@@ -11,7 +11,7 @@ snapshot when something is published, and the public views read it.
 Shape::
 
     {"updated_at": "2026-01-31T12:00:00+00:00",
-     "tools": [3, 7], "categories": [1], "tags": ["Marketing"],
+     "is_starter": false, "tools": [3, 7], "categories": [1], "tags": ["Marketing"],
      "sections": [{"id": 5, "i18n": {"en": {"title": ..., "body": ...}},
                    "items": [{"id": 9, "kind": "tool", "content_type": 12, "object_id": 3,
                               "url": "", "i18n": {"en": {"title": ..., "teaser": ...}}}]}]}
@@ -27,6 +27,8 @@ This module knows no concrete model and imports none, so ``core.models`` can
 use it without a cycle.
 """
 from __future__ import annotations
+
+from django.db.models.fields.json import KeyTransform
 
 
 def _translations(obj, fields: tuple[str, ...]) -> dict[str, dict[str, str]]:
@@ -74,6 +76,8 @@ def build_live_structure(obj, *, updated_at, keep_published_text: bool = False) 
     that - not a newer draft - is what visitors see.
     """
     snapshot: dict = {"updated_at": updated_at.isoformat()}
+    if hasattr(type(obj), "is_starter"):
+        snapshot["is_starter"] = obj.is_starter
     for name in ("tools", "categories"):
         # `Comparison.tools` runs through its entries, which have their own
         # snapshot (`live_entries`).
@@ -99,9 +103,40 @@ def public_tools(obj) -> list:
     return list(obj.tools.model.objects.public().filter(pk__in=snapshot["tools"]))
 
 
-def live_relation_ids(obj, name: str) -> list[int]:
-    """Published ``tools``/``categories`` ids, for ranking related content."""
+def live_relation_ids(obj, name: str) -> list:
+    """Published ``tools``/``categories`` ids or ``tags`` names of one object."""
     snapshot = obj.live_structure
     if snapshot is None or name not in snapshot:
-        return list(getattr(obj, name).values_list("pk", flat=True))
+        return list(getattr(obj, name).values_list(_LEGACY_KEY[name], flat=True))
     return list(snapshot[name])
+
+
+#: How the snapshot identifies a related row.
+_LEGACY_KEY = {"tools": "pk", "categories": "pk", "tags": "name"}
+
+
+def live_relation_sets(queryset, name: str) -> dict[int, set]:
+    """
+    :func:`live_relation_ids` for a whole queryset, ``{pk: ids}``.
+
+    Two queries at most: one for the snapshots and one for the rows published
+    before ``live_structure`` existed, whose current relations still are the
+    published ones.
+    """
+    found: dict[int, set] = {}
+    legacy = []
+    rows = queryset.order_by().values_list("pk", KeyTransform(name, "live_structure"))
+    for pk, values in rows:
+        if values is None:
+            legacy.append(pk)
+        else:
+            found[pk] = set(values)
+    if legacy:
+        found.update({pk: set() for pk in legacy})
+        pairs = queryset.model.objects.filter(pk__in=legacy).order_by().values_list(
+            "pk", f"{name}__{_LEGACY_KEY[name]}"
+        )
+        for pk, value in pairs:
+            if value is not None:
+                found[pk].add(value)
+    return found

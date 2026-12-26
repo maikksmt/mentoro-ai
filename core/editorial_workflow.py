@@ -9,10 +9,10 @@ reasons (:class:`Refusal`) instead of a dozen internal error codes.
 """
 from __future__ import annotations
 
-import hashlib
 from enum import StrEnum
 
 from django.db import IntegrityError, transaction
+from django.db.models import Q
 
 from core.authz import EditorialActor
 from core.editorial_actions import (
@@ -21,8 +21,8 @@ from core.editorial_actions import (
     EditorialActionError,
     apply_editorial_action,
 )
-from core.editorial_content import lock_content
-from core.editorial_payload import editorial_fingerprint
+from core.editorial_content import lock_content, workflow_token
+from core.services import forget_public_inventory
 from prompts.models import Prompt
 from prompts.review_approval import PromptReviewApprovalError, approve_prompt_review
 from prompts.review_publish import PromptReviewPublishError, publish_prompt_review
@@ -99,14 +99,6 @@ def available_actions(actor: EditorialActor, obj) -> tuple[EditorialAction, ...]
     )
 
 
-def workflow_token(obj) -> str:
-    """Identifies status *and* content a decision was based on. Repeating a
-    submitted form, or deciding on an outdated page, no longer matches."""
-    submitted = obj.submitted_for_review_at.isoformat() if obj.submitted_for_review_at else ""
-    basis = "|".join((obj.status, submitted, editorial_fingerprint(obj)))
-    return hashlib.sha256(basis.encode()).hexdigest()
-
-
 def perform(obj, action: EditorialAction, *, actor, token: str, note: str = ""):
     """Run ``action`` and return the updated object, or raise
     :class:`WorkflowRefused`."""
@@ -124,8 +116,11 @@ def perform(obj, action: EditorialAction, *, actor, token: str, note: str = ""):
                 raise WorkflowRefused(Refusal.NOTE_REQUIRED)
             if action == EditorialAction.SUBMIT_FOR_REVIEW and incomplete_languages(locked):
                 raise WorkflowRefused(Refusal.INCOMPLETE)
-            if action == EditorialAction.PUBLISH and _starter_conflict(locked):
-                raise WorkflowRefused(Refusal.STARTER_CONFLICT)
+            if action == EditorialAction.PUBLISH:
+                if _starter_conflict(locked):
+                    raise WorkflowRefused(Refusal.STARTER_CONFLICT)
+                if _address_conflict(locked):
+                    raise WorkflowRefused(Refusal.SLUG_CONFLICT)
 
             primitive = _PROMPT_PRIMITIVES.get(action) if model is Prompt else None
             if primitive is not None:
@@ -133,6 +128,8 @@ def perform(obj, action: EditorialAction, *, actor, token: str, note: str = ""):
             else:
                 # Without a note the previous feedback stays on record.
                 apply_editorial_action(locked, action, actor=actor, note=note)
+            if action in (EditorialAction.PUBLISH, EditorialAction.ARCHIVE):
+                forget_public_inventory()
     except (
         EditorialActionError,
         PromptReviewSubmissionError,
@@ -175,10 +172,20 @@ def incomplete_languages(obj) -> list[str]:
 
 
 def _starter_conflict(obj) -> bool:
+    """Another guide is the starter visitors see right now - also while its
+    next version is being written."""
     if not getattr(obj, "is_starter", False):
         return False
-    return (
-        type(obj)._default_manager.filter(is_starter=True, status="published")
-        .exclude(pk=obj.pk)
-        .exists()
-    )
+    guides = type(obj)._default_manager.visible_on_site().exclude(pk=obj.pk)
+    return guides.filter(guides.public_starter_q()).exists()
+
+
+def _address_conflict(obj) -> bool:
+    """Another published page answers at one of these addresses. The database
+    only compares drafts; a published address can outlive its draft."""
+    others = type(obj)._default_manager.visible_on_site().exclude(pk=obj.pk)
+    taken = Q()
+    for row in obj.translations.values("language_code", "slug"):
+        prefix = f"live_i18n__{row['language_code']}"
+        taken |= Q(**{f"{prefix}__slug": row["slug"]}) | Q(**{f"{prefix}__public_slug": row["slug"]})
+    return bool(taken) and others.filter(taken).exists()

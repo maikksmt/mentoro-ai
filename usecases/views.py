@@ -9,7 +9,7 @@ from django.utils.translation import gettext as _
 from django.views.generic import DetailView, ListView
 
 from core.live_structure import public_tools
-from core.models.editorial import EditorialWorkflowMixin
+from core.models.editorial import EditorialWorkflowMixin, public_date_expression
 from core.seo.utils import absolute_url, get_og_image, localized_alternates, seo_text
 from core.services import related_usecases, to_teaser_item
 from core.views import SeoMixin
@@ -87,7 +87,7 @@ class UseCaseListView(SeoMixin, ListView):
             UseCase.objects.visible_in_language(lang)
             .select_related("author", "reviewed_by")
             .prefetch_related("tools")
-            .order_by("-published_at", "-updated_at")
+            .order_by("-published_at", public_date_expression().desc())
         )
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:

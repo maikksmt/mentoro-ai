@@ -28,6 +28,7 @@ from django.utils.translation import gettext_lazy as _
 from catalog.models import Category, Tool
 from compare.models import Comparison, ComparisonToolEntry
 from core.editorial_revisions import free_positions
+from core.projections import public_content_value
 from guides.models import Guide, GuideItem, GuideSection
 from prompts.models import Prompt
 from studio.forms.fields import (
@@ -234,6 +235,14 @@ LINK_MODELS = {
 }
 
 
+def link_title(kind: str, obj, language: str) -> str:
+    """The name visitors know. A linked page's draft title stays private, even
+    to the author of the guide that links to it."""
+    if kind == "tool":
+        return str(obj)
+    return public_content_value(obj, "title", language_code=language)
+
+
 def public_link_targets(kind: str, language: str):
     """What a guide may link to: only pages a visitor can open."""
     model = LINK_MODELS[kind]
@@ -275,7 +284,9 @@ class ItemForm(_ItemTextForm):
         saved = (self.item.kind, self.item.object_id) == (kind, pk)
         candidates = LINK_MODELS[kind].objects.all() if saved else public_link_targets(kind, self.language)
         obj = candidates.filter(pk=pk).first()
-        return str(obj) if obj is not None else ""
+        if obj is None:
+            return ""
+        return link_title(kind, obj, self.language) or _("Page that is not online")
 
     @staticmethod
     def _split(value: str):
@@ -309,8 +320,8 @@ class ItemForm(_ItemTextForm):
             elif not target and not url:
                 self.add_error("url", _("Choose a page on MentoroAI or enter an address."))
         if "title" in cleaned and not cleaned["title"]:
-            obj = LINK_MODELS[target[0]].objects.filter(pk=target[1]).first() if target else None
-            cleaned["title"] = str(obj)[:200] if obj is not None else ""
+            obj = public_link_targets(target[0], self.language).filter(pk=target[1]).first() if target else None
+            cleaned["title"] = link_title(target[0], obj, self.language)[:200] if obj is not None else ""
             if not cleaned["title"]:
                 self.add_error("title", _("Please enter a link text."))
         return cleaned

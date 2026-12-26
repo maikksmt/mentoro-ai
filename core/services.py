@@ -5,7 +5,9 @@ from typing import Any
 
 from django.conf import settings
 from django.core.cache import cache
-from django.db.models import Case, Count, IntegerField, Q, QuerySet, Value, When
+from django.db import transaction
+from django.db.models import Count, Q, QuerySet
+from django.db.models.fields.json import KeyTextTransform
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import get_language, override
@@ -13,7 +15,7 @@ from django.utils.translation import get_language, override
 from catalog.models import Category, Tool
 from compare.models import Comparison
 from compare.presentation import live_tool_ids_for_comparisons
-from core.live_structure import live_relation_ids
+from core.live_structure import live_relation_ids, live_relation_sets
 from core.projections import public_content_url, public_content_value
 from core.text import visible_text
 from guides.models import Guide
@@ -99,95 +101,61 @@ def get_latest_items(limit: int = 6, mix: tuple[int, int, int, int] = (4, 3, 2, 
     return items[:limit]
 
 
+def _rank_related(candidates: QuerySet, signals: dict[str, tuple[set, dict[int, set]]], limit: int) -> list:
+    """
+    The ``limit`` candidates sharing most with the source.
+
+    ``signals`` maps a name to ``(ids of the source, ids per candidate)``, the
+    most important first; each result carries its counts as ``matches``.
+    Candidates without any match fill up the list, so there is always
+    something to read. Ties go to the more recently published one.
+
+    Both sides come from the published snapshots: neither editing the page
+    itself nor editing a candidate may change a recommendation before the next
+    publication. The snapshots are JSON, so matching happens in Python over a
+    fixed number of small queries instead of in one join.
+    """
+    dates = dict(candidates.order_by().values_list("pk", "published_at"))
+
+    def matches(pk) -> dict[str, int]:
+        return {name: len(wanted & ids.get(pk, set())) for name, (wanted, ids) in signals.items()}
+
+    def key(pk):
+        date = dates[pk]
+        return (*matches(pk).values(), date is not None, date.timestamp() if date else 0, pk)
+
+    chosen = sorted(dates, key=key, reverse=True)[:limit]
+    objects = candidates.in_bulk(chosen)
+    for pk, obj in objects.items():
+        obj.matches = matches(pk)
+    return [objects[pk] for pk in chosen if pk in objects]
+
+
+def _relation_signal(obj, candidates: QuerySet, name: str) -> tuple[set, dict[int, set]]:
+    wanted = set(live_relation_ids(obj, name))
+    return wanted, live_relation_sets(candidates, name) if wanted else {}
+
+
 def related_guides(guide, limit=6, language_code: str | None = None):
-    """
-    Finds relevant Guides by shared categories and tools;
-    falls back to temporally close Guides when metadata is sparse;
-    excludes the current item.
-
-    Beta 8.10: uses visible_in_language(lang) (strict, explicit language, no
-    cross-language fallback) instead of the .published manager's ambient,
-    fallback-inclusive active_translations() - empirically confirmed an
-    EN-only guide could rank as the top "related" result under a German
-    guide's page. Status rule widens from the .published manager's strict
-    published() to visible_on_site() (matching GuideListView/GuideDetailView),
-    so a guide with a live revision recommends from - and can be recommended
-    from - the same publicly-visible pool as the page it's shown on. Ranking
-    weights, order, and limit are unchanged.
-    """
-
+    """Guides sharing categories, then tools; see :func:`_rank_related`."""
     if guide is None:
-        return Guide.objects.none()
-    lang = language_code or get_language()
-    cat_ids = live_relation_ids(guide, "categories")
-    tool_ids = live_relation_ids(guide, "tools")
-
-    qs = Guide.objects.visible_in_language(lang).exclude(pk=guide.pk).prefetch_related(
-        "categories", "tools__translations"
+        return []
+    candidates = Guide.objects.visible_in_language(language_code or get_language()).exclude(pk=guide.pk)
+    return _rank_related(
+        candidates,
+        {name: _relation_signal(guide, candidates, name) for name in ("categories", "tools")},
+        limit,
     )
-
-    qs = (
-        qs.filter(Q(categories__in=cat_ids) | Q(tools__in=tool_ids))
-        .annotate(
-            cat_matches=Count(
-                "categories", filter=Q(categories__in=cat_ids), distinct=True
-            ),
-            tool_matches=Count(
-                "tools", filter=Q(tools__in=tool_ids), distinct=True
-            ),
-        )
-        .annotate(score=Count("id"))
-        .order_by("-cat_matches", "-tool_matches", "-published_at")
-        .distinct()
-    )
-
-    items = list(qs[:limit])
-    if len(items) < limit:
-        fallback = Guide.objects.visible_in_language(lang).exclude(
-            pk__in=[g.pk for g in items] + [guide.pk]
-        ).order_by("-published_at")[: limit - len(items)]
-        items.extend(fallback)
-    return items[:limit]
 
 
 def related_prompts(prompt, limit=6, language_code: str | None = None):
-    """
-    Like related_guides but for Prompts: ranks by overlapping categories/tools;
-    uses a time-based fallback if relations are missing.
-
-    Beta 8.9: uses visible_in_language() (strict, explicit language, no
-    cross-language fallback) instead of the .published manager, so "Related
-    Prompts" on a detail page can never link to a translation-less prompt
-    that would 404 under the active language (see Beta 8.8's strict
-    PromptDetailView resolution).
-    """
-    lang = language_code or get_language()
-    tag_ids = _ids(prompt.tags.all()) if hasattr(prompt, "tags") else []
-    tool_ids = live_relation_ids(prompt, "tools")
-
-    qs = Prompt.objects.visible_in_language(lang).exclude(pk=prompt.pk).prefetch_related("tags", "tools__translations")
-
-    if tag_ids or tool_ids:
-        qs = (
-            qs.filter(Q(tags__in=tag_ids) | Q(tools__in=tool_ids))
-            .annotate(
-                tag_matches=Count("tags", filter=Q(tags__in=tag_ids), distinct=True),
-                tool_matches=Count(
-                    "tools", filter=Q(tools__in=tool_ids), distinct=True
-                ),
-            )
-            .order_by("-tag_matches", "-tool_matches", "-published_at")
-        )
-    else:
-        qs = qs.order_by("-published_at")
-
-    items = list(qs[:limit])
-    if len(items) < limit:
-        fallback = Prompt.objects.visible_in_language(lang).exclude(
-            pk__in=[p.pk for p in items] + [prompt.pk]
-        ).order_by("-published_at")[: limit - len(items)]
-        items.extend(fallback)
-    return items[:limit]
+    """Prompts sharing tags, then tools; see :func:`_rank_related`."""
+    candidates = Prompt.objects.visible_in_language(language_code or get_language()).exclude(pk=prompt.pk)
+    return _rank_related(
+        candidates,
+        {name: _relation_signal(prompt, candidates, name) for name in ("tags", "tools")},
+        limit,
+    )
 
 
 def _live_usecase_persona(usecase, language_code: str) -> str:
@@ -213,253 +181,67 @@ def _live_usecase_persona(usecase, language_code: str) -> str:
 
 def related_usecases(usecase, limit=6, language_code: str | None = None):
     """
-    Like above for UseCases;
-    ensures “something useful” is returned even for fresh entries with little metadata.
-
-    Beta 8.9a: fixes a pre-existing FieldError - `persona` lives on the
-    UseCaseTranslation model, not on UseCase itself, so it must be looked up
-    via `translations__persona` (guarded by translations__language_code=lang
-    so a candidate is only persona-matched via its OWN active-language
-    translation row, never a different language's translation that happens
-    to share the same text). Also switches the base visibility queryset from
-    the .published manager (ambient-language, fallback-inclusive) to
-    visible_in_language(lang) (strict, explicit language, no cross-language
-    fallback), so a related use case can never render the wrong language
-    under the active prefix. Ranking weights/order and the persona-vs-tool
-    priority are unchanged; only the field path, base visibility, language
-    filter and duplicate-avoidance were touched.
-
-    Beta 8.13: the persona_match ranking annotation used a case-SENSITIVE
-    comparison (translations__persona=persona) while the candidate filter
-    above it already used a case-insensitive one (translations__persona__iexact
-    =persona) - a candidate whose persona differed from the current use
-    case's only in case (e.g. "founder" vs "Founder") passed the filter
-    (so it was included in the related pool) but scored persona_match=0 in
-    the ranking, the same as a candidate with a genuinely different
-    persona, instead of tying with an exact-case match. The annotation now
-    uses the same __iexact lookup, same translations__language_code=lang
-    guard, as the filter above it (no substring/icontains semantics), so
-    the filter and the ranking can never disagree on case again. Weights,
-    order_by field order, limit and fallback-fill are unchanged.
-
-    Beta 8.13a: two follow-ups confirmed via reproduction.
-
-    1. The source persona used to be read via
-       usecase.safe_translation_getter("persona", any_language=False) with
-       no explicit language_code - that reads whichever language happens
-       to be the object instance's OWN current parler language
-       (usecase.get_current_language()), not necessarily `lang`. A use
-       case instance whose current language is "en" but ranked here with
-       language_code="de" would silently rank against its EN persona text
-       while every candidate is matched against its own DE translation -
-       so a genuinely matching DE candidate never scored a point. Fixed by
-       reading the persona from `lang` explicitly, guarded by
-       has_translation(lang): safe_translation_getter(language_code=lang)
-       alone is not enough, because parler's own internal fallback lookup
-       (triggered whenever language_code differs from the instance's
-       current language) always passes use_fallback=True regardless of
-       any_language - it would silently substitute PARLER_LANGUAGES'
-       fallback language's persona text for a missing `lang` translation.
-       has_translation(lang) first guarantees persona is only ever read
-       from `lang` itself, with no cross-language substitution; a missing
-       translation in `lang` now correctly yields persona="". Neither
-       usecase.get_current_language() nor Django's active language is
-       touched by this lookup (has_translation() and
-       safe_translation_getter(language_code=...) both read via the
-       instance's translation cache/DB without calling
-       set_current_language()/translation.activate()).
-
-    2. persona_match could be 1 for two use cases that both simply have no
-       persona set at all, whenever they also shared a tool (the
-       persona_q used for that candidate was unconditionally built as
-       Q(translations__persona__iexact="") in that case, matching any
-       other candidate with an equally empty persona). An empty/missing
-       source persona now short-circuits persona_match to a constant
-       Value(0) - no query is added, no candidate can score a persona
-       point from two absent personas. Tool-based candidate selection and
-       tool_matches ranking are unaffected either way.
-
-    Beta 11.7B: both the source and the candidate side of persona matching
-    were still reading the current *draft* translation
-    (``translations__persona``, joined via the live translation table),
-    which the Beta 11.7 visibility widening turned into a real draft leak -
-    not of rendered text, but of *behaviour*: editing a published use case's
-    persona and sending it to review/rework changed which candidates it
-    matched (and which candidates it appeared as a match for) before that
-    edit was ever published. Both sides now read
-    :func:`_live_usecase_persona`, i.e. ``live_i18n[lang]["persona"]``, via
-    a JSONField key-transform lookup (``live_i18n__<lang>__persona__iexact``)
-    - so the candidate match is evaluated in the same query, with no
-    additional query per candidate, exactly like the join it replaces. A
-    candidate with no live persona for `lang` (missing snapshot, missing
-    key, or empty value) simply cannot match - the lookup resolves to SQL
-    NULL, which no ``__iexact`` comparison satisfies. Everything else -
-    weights, the persona-vs-tool priority, order_by, limit, fallback-fill -
-    is unchanged.
+    Use cases for the same persona, then sharing tools; see
+    :func:`_rank_related`. Personas are compared without regard to case and
+    only as published in the requested language. Two missing personas are not
+    a match.
     """
     lang = language_code or get_language() or "en"
-    persona = _live_usecase_persona(usecase, lang)
-    tool_ids = live_relation_ids(usecase, "tools")
-
-    qs = UseCase.objects.visible_in_language(lang).exclude(pk=usecase.pk).prefetch_related("tools")
-
-    persona_q = Q()
+    candidates = UseCase.objects.visible_in_language(lang).exclude(pk=usecase.pk)
+    persona = _live_usecase_persona(usecase, lang).casefold()
+    personas: dict[int, set] = {}
     if persona:
-        persona_q = Q(**{f"live_i18n__{lang}__persona__iexact": persona})
-
-    if persona or tool_ids:
-        if persona:
-            persona_match_annotation = Case(
-                When(persona_q, then=Value(1)), default=Value(0), output_field=IntegerField()
-            )
-        else:
-            persona_match_annotation = Value(0, output_field=IntegerField())
-        qs = (
-            qs.filter(persona_q | Q(tools__in=tool_ids))
-            .annotate(
-                persona_match=persona_match_annotation,
-                tool_matches=Count("tools", filter=Q(tools__in=tool_ids), distinct=True),
-            )
-            .order_by("-persona_match", "-tool_matches", "-published_at")
-            .distinct()
+        rows = candidates.order_by().values_list(
+            "pk", KeyTextTransform("persona", KeyTextTransform(lang, "live_i18n"))
         )
-    else:
-        qs = qs.order_by("-published_at")
-
-    items = list(qs[:limit])
-    if len(items) < limit:
-        fallback = UseCase.objects.visible_in_language(lang).exclude(
-            pk__in=[u.pk for u in items] + [usecase.pk]
-        ).order_by("-published_at")[: limit - len(items)]
-        items.extend(fallback)
-    return items[:limit]
+        personas = {pk: {(value or "").casefold()} for pk, value in rows}
+    return _rank_related(
+        candidates,
+        {
+            "persona": ({persona} if persona else set(), personas),
+            "tools": _relation_signal(usecase, candidates, "tools"),
+        },
+        limit,
+    )
 
 
 def related_comparisons(comparison: Comparison, limit: int = 6, language_code: str | None = None) -> list[Comparison]:
     """
-    Finds related Comparisons by overlapping tools (and tool categories as a secondary signal).
-    Returns Comparison instances; callers convert via to_teaser_item(..., "comparison"),
-    matching related_guides()/related_prompts()/related_usecases().
-
-    Beta 8.11a: uses visible_in_language(lang) (strict, explicit language, no
-    cross-language fallback) instead of the .published manager - Comparison.
-    published's own active_translations(get_language()) call does not
-    actually restrict the queryset to objects with a genuine translation in
-    the active language (PARLER_LANGUAGES' hide_untranslated=False lets
-    fallback-translated objects through), so an EN-only comparison could be
-    selected as a "related" card on a German comparison's detail page.
-    Beta 8.11's snapshot-safe teaser resolver (_public_teaser_value(),
-    Comparison.get_absolute_url()) correctly refuses to substitute another
-    language's title/slug for such an object, but that only means the
-    resulting card had title="" and url="#" - it was never excluded from
-    the list itself. Confirmed via reproduction in
-    compare/tests/test_related_comparisons_language_safety.py.
-
-    Beta 11.9E: tool/category matching for both the source and every
-    candidate now reads each comparison's published entry snapshot
-    (live_tool_ids_for_comparisons() - the same State-A/State-C boundary and
-    Tool.objects.public() contract the detail page, category filter and
-    list cards already share) instead of the current `tools` M2M (i.e.
-    today's ComparisonToolEntry draft rows). A comparison mid-review whose
-    draft entry had its tool swapped, a new draft entry, or a deleted draft
-    row could previously change which comparisons were "related" and in
-    what order before the edit was ever republished - the same leak class
-    Beta 11.9/11.9A/11.9B/11.9C/11.9D closed for the detail page, category
-    filter and list cards. Confirmed by reproduction in
-    compare/tests/test_related_comparisons_live_tools.py.
-
-    This can no longer be expressed as the previous single SQL
-    join+Count()+order_by()+limit(): live_entries is JSON, not a relation,
-    so there is nothing for `tools__in=`/`tools__categories__in=` to join
-    against without either a fragile JSONB expression (rejected for the
-    same reason Beta 11.9C rejected it for the category filter) or
-    reintroducing the very M2M this fix removes. Matching is instead scored
-    in Python over two small bulk reads - the source's own live tool IDs,
-    and every visible candidate's live tool IDs via
-    live_tool_ids_for_comparisons(), each a single query (plus at most one
-    further bulk query for State-C legacy rows) - never one query per
-    candidate. Match weights (tool overlap first, category overlap second),
-    the -published_at tie-breaker, the result limit, source exclusion and
-    the fallback-fill are all unchanged; only where the tool/category
-    membership itself comes from was touched.
+    Comparisons sharing tools, then tool categories; see :func:`_rank_related`.
+    Only publicly visible tools of the published entries count.
     """
-
     if comparison is None:
         return []
-    lang = language_code or get_language()
+    candidates = Comparison.objects.visible_in_language(language_code or get_language()).exclude(pk=comparison.pk)
+    source = live_tool_ids_for_comparisons(Comparison.objects.filter(pk=comparison.pk)).get(comparison.pk, set())
+    tools_by_pk = live_tool_ids_for_comparisons(candidates)
 
-    candidates_qs = (
-        Comparison.objects.visible_in_language(lang)
-        .exclude(pk=comparison.pk)
+    categories: dict[int, set] = {}
+    rows = Tool.objects.public().filter(pk__in=set(source).union(*tools_by_pk.values()))
+    for tool_id, category_id in rows.values_list("pk", "categories"):
+        categories.setdefault(tool_id, set())
+        if category_id is not None:
+            categories[tool_id].add(category_id)
+
+    def public_tools(ids) -> set:
+        return {tool_id for tool_id in ids if tool_id in categories}
+
+    def tool_categories(ids) -> set:
+        return set().union(*(categories[tool_id] for tool_id in public_tools(ids)))
+
+    return _rank_related(
+        candidates,
+        {
+            "tools": (public_tools(source), {pk: public_tools(ids) for pk, ids in tools_by_pk.items()}),
+            "categories": (tool_categories(source), {pk: tool_categories(ids) for pk, ids in tools_by_pk.items()}),
+        },
+        limit,
     )
-
-    source_tool_ids = live_tool_ids_for_comparisons(
-        Comparison.objects.filter(pk=comparison.pk)
-    ).get(comparison.pk, frozenset())
-    candidate_tool_ids_by_pk = live_tool_ids_for_comparisons(candidates_qs)
-
-    all_tool_ids = set(source_tool_ids)
-    for ids in candidate_tool_ids_by_pk.values():
-        all_tool_ids |= ids
-
-    public_tool_ids: set[int] = set()
-    categories_by_tool_id: dict[int, set] = {}
-    if all_tool_ids:
-        for tool_id, category_id in (
-            Tool.objects.public().filter(pk__in=all_tool_ids).values_list("pk", "categories")
-        ):
-            public_tool_ids.add(tool_id)
-            if category_id is not None:
-                categories_by_tool_id.setdefault(tool_id, set()).add(category_id)
-
-    source_public_tool_ids = source_tool_ids & public_tool_ids
-    source_cat_ids: set = set()
-    for tool_id in source_public_tool_ids:
-        source_cat_ids |= categories_by_tool_id.get(tool_id, set())
-
-    if source_public_tool_ids or source_cat_ids:
-        published_at_by_pk = dict(candidates_qs.values_list("pk", "published_at"))
-
-        scored = []
-        for pk, tool_ids in candidate_tool_ids_by_pk.items():
-            candidate_public_tool_ids = tool_ids & public_tool_ids
-            candidate_cat_ids: set = set()
-            for tool_id in candidate_public_tool_ids:
-                candidate_cat_ids |= categories_by_tool_id.get(tool_id, set())
-
-            tool_matches = len(candidate_public_tool_ids & source_public_tool_ids)
-            cat_matches = len(candidate_cat_ids & source_cat_ids)
-            if tool_matches or cat_matches:
-                scored.append((pk, tool_matches, cat_matches, published_at_by_pk.get(pk)))
-
-        # Mirrors order_by("-tool_matches", "-cat_matches", "-published_at").
-        # published_at is never actually NULL for a visible comparison
-        # (on_after_publish() always sets it, and it is never cleared), but
-        # the `is not None` guard keeps ties comparable instead of raising
-        # if that invariant is ever violated.
-        scored.sort(
-            key=lambda row: (row[1], row[2], row[3] is not None, row[3]),
-            reverse=True,
-        )
-        top_pks = [row[0] for row in scored[:limit]]
-        instances_by_pk = candidates_qs.in_bulk(top_pks)
-        items = [instances_by_pk[pk] for pk in top_pks if pk in instances_by_pk]
-    else:
-        items = list(candidates_qs.order_by("-published_at")[:limit])
-
-    # fallback: always return something useful
-    if len(items) < limit:
-        fallback = Comparison.objects.visible_in_language(lang).exclude(
-            pk__in=[c.pk for c in items] + [comparison.pk]
-        ).order_by("-published_at")[: limit - len(items)]
-        items.extend(fallback)
-
-    return items[:limit]
 
 
 # ---------- Public inventory (Beta 8.7) ----------
 
-PUBLIC_INVENTORY_CACHE_VERSION = "v5"  # v1 -> v2 (Beta 8.8): prompts_count is
+PUBLIC_INVENTORY_CACHE_VERSION = "v6"  # v1 -> v2 (Beta 8.8): prompts_count is
 # now language-strict (visible_in_language), so any v1 cache entry holds a
 # semantically wrong (language-independent) prompt count and must never be
 # served again after deployment - bumping the version key achieves that
@@ -467,6 +249,7 @@ PUBLIC_INVENTORY_CACHE_VERSION = "v5"  # v1 -> v2 (Beta 8.8): prompts_count is
 # now language-strict (visible_in_language) too, for the same reason.
 # v3 -> v4 (Beta 8.9a): usecases_count is now language-strict
 # (visible_in_language) too, matching UseCaseListView's hardened query.
+# v5 -> v6: the starter guide comes from the published snapshot.
 # v4 -> v5 (Beta 8.10): guides_count is now language-strict
 # (visible_in_language) too, matching GuideListView's hardened query.
 PUBLIC_INVENTORY_CACHE_TIMEOUT = 300  # seconds; see docstring on get_public_inventory
@@ -485,26 +268,21 @@ def _normalize_language_code(language_code: str | None) -> str:
 
 def resolve_public_starter_guide(language_code: str) -> dict[str, str] | None:
     """
-    Resolves the public starter guide (is_starter=True, published, with an
-    active translation in language_code) as primitive data - no historical
-    slug convention involved. Returns None if there is no published starter
-    or it has no translation in language_code (a fallback-language
-    translation must never be linked as if it were language_code).
+    Title and URL of the published starter guide in ``language_code``, or None.
+
+    Everything comes from the published version: the starter stays linked while
+    its next version is being written, under its published title and address,
+    and changing the starter setting takes effect with the next publication.
     """
+    guides = Guide.objects.visible_in_language(language_code)
     guide = (
-        Guide.objects.published()
-        .filter(is_starter=True)
-        .order_by("-published_at", "-pk")
-        .first()
+        guides.filter(guides.public_starter_q()).order_by("-published_at", "-pk").first()
     )
     if guide is None:
         return None
-    if not guide.has_translation(language_code):
-        return None
-
     return {
-        "title": guide.safe_translation_getter("title", language_code=language_code) or "",
-        "url": guide.get_absolute_url(language=language_code),
+        "title": public_content_value(guide, "title", language_code=language_code),
+        "url": public_content_url(guide, language_code=language_code),
     }
 
 
@@ -584,6 +362,17 @@ def _compute_public_inventory(lang: str) -> dict[str, Any]:
     }
 
 
+def _public_inventory_key(lang: str) -> str:
+    return f"mentoroai:public-inventory:{PUBLIC_INVENTORY_CACHE_VERSION}:{lang}"
+
+
+def forget_public_inventory() -> None:
+    """Drop the cached figures once the current transaction is through, so a
+    published or withdrawn page shows up (or disappears) at once."""
+    keys = [_public_inventory_key(code) for code, _label in settings.LANGUAGES]
+    transaction.on_commit(lambda: cache.delete_many(keys))
+
+
 def get_public_inventory(language_code: str | None = None) -> dict[str, Any]:
     """
     Returns cached, language-isolated public inventory counts and highlights
@@ -599,7 +388,7 @@ def get_public_inventory(language_code: str | None = None) -> dict[str, Any]:
     backend.
     """
     lang = _normalize_language_code(language_code)
-    cache_key = f"mentoroai:public-inventory:{PUBLIC_INVENTORY_CACHE_VERSION}:{lang}"
+    cache_key = _public_inventory_key(lang)
 
     cached = cache.get(cache_key)
     if cached is not None:
@@ -781,6 +570,3 @@ def to_teaser_item(obj, kind: str, language_code: str | None = None) -> dict[str
         "badge": kind.title(),
     }
 
-
-def _ids(qs, field="id"):
-    return list(qs.values_list(field, flat=True))

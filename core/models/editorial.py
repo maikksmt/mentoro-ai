@@ -2,7 +2,9 @@ import logging
 
 from django.conf import settings
 from django.db import models
-from django.db.models import Q
+from django.db.models import DateTimeField, F, Q
+from django.db.models.fields.json import KeyTextTransform
+from django.db.models.functions import Cast, Coalesce
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 from django.utils.translation import get_language
@@ -49,6 +51,14 @@ def get_snapshot_field(
         return True, default
     value = language_data.get(field_name, default)
     return True, (default if value is None else value)
+
+
+def public_date_expression():
+    """SQL twin of :attr:`EditorialWorkflowMixin.public_updated_at`."""
+    return Coalesce(
+        Cast(KeyTextTransform("updated_at", "live_structure"), DateTimeField()),
+        F("updated_at"),
+    )
 
 
 # -------- Manager --------
@@ -105,28 +115,25 @@ class EditorialQuerySet(TranslatableQuerySet):
     #: through an explicit contract test rather than through an import cycle.
     LIVE_EDITING_STATUSES = ("draft", "review", "approved", "rework")
 
-    def live_snapshot_language_q(self, language_code: str) -> Q:
+    def in_public_language(self, language_code: str):
         """
-        Beta 11.11D1: the language half of the public contract, shared by
-        every editorial type so the three surfaces that used to spell it out
-        separately cannot drift apart.
+        Restrict to what is published in ``language_code``.
 
-        Mirrors ``core/projections.py``'s three snapshot states exactly:
-
-        * ``live_i18n`` has an entry for ``language_code`` - published here;
-        * ``live_i18n`` is entirely empty/NULL - a record predating the
-          snapshot mechanism, kept on its pre-snapshot behaviour (only ever
-          reachable through the ``published`` branch of
-          :meth:`visible_on_site`, which is the one branch that does not
-          require a snapshot);
-        * ``live_i18n`` is non-empty but lacks this language - published in
-          other languages only, so there is no public revision *here*.
-          Excluded, with no cross-language fallback.
+        A published text is served from the snapshot alone, whether or not the
+        draft still has that language: a draft that lost a language (restoring
+        an older version) must not take a public page offline. Only content
+        without any snapshot is judged by its stored translations.
         """
         return (
-            Q(live_i18n__has_key=language_code)
-            | Q(live_i18n={})
-            | Q(live_i18n__isnull=True)
+            self.filter(
+                Q(live_i18n__has_key=language_code)
+                | (
+                    (Q(live_i18n={}) | Q(live_i18n__isnull=True))
+                    & Q(translations__language_code=language_code)
+                )
+            )
+            .language(language_code)
+            .distinct()
         )
 
     def visible_on_site(self):
@@ -166,7 +173,7 @@ class EditorialQuerySet(TranslatableQuerySet):
                     & ~Q(live_i18n={})
                     & Q(live_i18n__isnull=False)
                 )
-            ).order_by("updated_at")
+            ).order_by(public_date_expression())
         )
 
 

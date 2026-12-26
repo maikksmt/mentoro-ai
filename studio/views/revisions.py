@@ -17,6 +17,8 @@ from core.editorial_revisions import (
     payload_from_version,
     recover_deleted,
     restore_version,
+    unavailable_references,
+    unrecorded_parts,
     version_for,
 )
 from studio.access import ContentObjectView, EditorialView
@@ -34,6 +36,7 @@ _EVENTS = (
     ("Admin-Action: publish", gettext_lazy("Published")),
     ("withdraw_submission", gettext_lazy("Submission taken back")),
     ("archive", gettext_lazy("Archived")),
+    ("saved before restoring", gettext_lazy("Saved before restoring")),
     ("restored version", gettext_lazy("Earlier version restored")),
     ("restore", gettext_lazy("Taken out of the archive")),
     ("recovered version", gettext_lazy("Recovered after deletion")),
@@ -74,10 +77,10 @@ class VersionView(ContentObjectView):
         version = self.version(version_id)
         version.event = event_label(version.revision.comment)
         payload, current = payload_from_version(version), build_editorial_payload(self.obj)
-        # Parts the old revision never recorded are not "missing" in it.
-        unrecorded = [name for name in ("sections", "entries", "tags") if name in current and name not in payload]
+        # What the old version did not record is not a difference to it.
+        unrecorded = unrecorded_parts(payload, current)
         for name in unrecorded:
-            current.pop(name)
+            current.pop(name, None)
         codes = languages_of(payload)
         language = preferred_language(codes, request.GET.get("content")) or CONTENT_LANGUAGES[0]
         document = build_document(payload, language)
@@ -92,7 +95,9 @@ class VersionView(ContentObjectView):
                 "language": language,
                 "document": document,
                 "changes": compare(document, build_document(current, language)),
-                "unrecorded": [name for name in unrecorded if name != "tags"],
+                "unrecorded": unrecorded,
+                "unavailable": unavailable_references(payload),
+                "later_languages": [code for code in languages_of(current) if code not in codes],
                 "token": content_token(self.obj),
             },
         )

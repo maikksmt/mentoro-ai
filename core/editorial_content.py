@@ -24,6 +24,7 @@ Usage::
 """
 from __future__ import annotations
 
+import hashlib
 from contextlib import contextmanager
 from dataclasses import dataclass
 
@@ -68,6 +69,14 @@ class EditSession:
 def lock_content(model, pk):
     """The current row, locked for the rest of the transaction."""
     return model._default_manager.select_for_update().get(pk=pk)
+
+
+def workflow_token(obj) -> str:
+    """Identifies status *and* content a decision was based on. Repeating a
+    submitted form, or deciding on an outdated page, no longer matches."""
+    submitted = obj.submitted_for_review_at.isoformat() if obj.submitted_for_review_at else ""
+    basis = "|".join((obj.status, submitted, editorial_fingerprint(obj)))
+    return hashlib.sha256(basis.encode()).hexdigest()
 
 
 def content_token(obj) -> str:
@@ -188,12 +197,20 @@ def _return_to_draft(obj) -> None:
         type(obj)._default_manager.filter(pk=obj.pk).update(updated_at=timezone.now())
 
 
-def withdraw_submission(obj, *, actor) -> bool:
-    """Author takes a submitted or approved version back into draft."""
+def withdraw_submission(obj, *, actor, expected_token: str) -> bool:
+    """
+    Author takes a submitted or approved version back into draft.
+
+    ``expected_token`` is the workflow token of the page the decision was made
+    on: a version approved or changed in the meantime is not taken back
+    unseen.
+    """
     with transaction.atomic():
         locked = lock_content(obj._meta.concrete_model, obj.pk)
         if not actor.has_perm("content.manage", locked):
             raise PermissionDenied
+        if expected_token != workflow_token(locked):
+            raise ContentConflict
         with reversion.create_revision(atomic=False):
             reversion.set_user(actor)
             reversion.set_comment("withdraw_submission")

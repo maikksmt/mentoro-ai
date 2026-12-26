@@ -53,7 +53,7 @@ class LanguageState:
     def summary(self):
         """Tooltip and screen reader text."""
         if not self.exists:
-            return _("missing")
+            return _("online, missing in the draft") if self.public else _("missing")
         if not self.complete:
             return _("incomplete, online") if self.public else _("incomplete")
         return _("online") if self.public else _("saved, not online")

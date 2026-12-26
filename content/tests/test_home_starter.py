@@ -1,5 +1,6 @@
 from django.test import TestCase
 from django.utils import timezone
+from django.utils.translation import override
 
 from content.views.home import resolve_starter_guide_url
 from core.models.editorial import EditorialWorkflowMixin
@@ -51,7 +52,10 @@ class ResolveStarterGuideUrlTests(TestCase):
 
     def test_starter_with_requested_translation_is_shown(self):
         starter = make_guide(slug="bilingual-starter", is_starter=True, languages=("en", "de"))
-        self.assertEqual(resolve_starter_guide_url("de"), starter.get_absolute_url(language="de"))
+        with override("de"):
+            german_url = starter.get_absolute_url(language="de")
+        self.assertTrue(german_url.startswith("/de/"))
+        self.assertEqual(resolve_starter_guide_url("de"), german_url)
 
 
 class HomeStarterCtaTests(TestCase):

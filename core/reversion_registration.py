@@ -24,8 +24,8 @@ Known limits
 * Programmatic saves outside ``reversion.create_revision()`` leave no revision.
 * Deletions appear in a later revision only as absence.
 * Catalogue rows are not frozen into a content revision, only the membership.
-* ``Prompt.tags`` is outside the graph, see
-  :data:`DEFERRED_EDITORIAL_RELATIONS`.
+* Revisions written before the Studio hold no tags, see
+  :func:`core.editorial_revisions.payload_from_version`.
 """
 from django.core.exceptions import ImproperlyConfigured
 
@@ -45,6 +45,7 @@ from django.core.exceptions import ImproperlyConfigured
 #: workflow of their own and must not be frozen into a content revision - only
 #: the *membership* travels along, as plain-m2m id lists on the parent version
 #: (``Guide.categories``, ``Guide.tools``, ``Prompt.tools``, ``UseCase.tools``).
+#: Tags are the exception: taggit's rows are not serialized as an m2m.
 #:
 #: ``Comparison.tools`` is an explicit-through m2m and is therefore *not*
 #: serialized onto the parent version by Django's serializer. It does not need
@@ -60,8 +61,11 @@ EDITORIAL_REVERSION_MANIFEST = (
     ("guides", "GuideItem", ("translations",)),
     ("guides", "GuideItemTranslation", ()),
     # --- Prompt ----------------------------------------------------------
-    ("prompts", "Prompt", ("translations",)),
+    ("prompts", "Prompt", ("translations", "tagged_items")),
     ("prompts", "PromptTranslation", ()),
+    # Which tags a prompt has, and what they were called.
+    ("taggit", "TaggedItem", ("tag",)),
+    ("taggit", "Tag", ()),
     # --- Use Case --------------------------------------------------------
     ("usecases", "UseCase", ("translations",)),
     ("usecases", "UseCaseTranslation", ()),
@@ -84,30 +88,6 @@ REFERENCE_REVERSION_MANIFEST = (
     ("catalog", "AffiliateProgram", ()),
     ("glossary", "GlossaryTerm", ()),
 )
-
-#: Editorial data that is knowingly still outside the revision graph after this
-#: slice, with the reason. Kept as data so the test suite can assert the gap
-#: instead of letting it drift into an unnoticed assumption.
-#:
-#: ``prompts.Prompt.tags`` is a taggit ``TaggableManager``. It appears in the
-#: registered ``fields`` tuple (reversion derives that from
-#: ``local_fields + local_many_to_many``), but Django's serializer skips any m2m
-#: whose through model is not ``auto_created``, so ``tags`` is never written
-#: into ``serialized_data`` - verified empirically in Beta 11.11A.
-#:
-#: Closing it here is not possible within this slice's boundaries:
-#: ``getattr(prompt, "tags")`` yields ``Tag`` objects, so ``follow=("tags",)``
-#: would freeze the *external* tag records (explicitly out of contract) while
-#: still not recording membership, which lives in ``taggit.TaggedItem``. Reaching
-#: those rows would need a ``GenericRelation`` on ``Prompt`` - a model change,
-#: which Beta 11.11B1 must not make. Deferred to the Prompt-specific slice.
-DEFERRED_EDITORIAL_RELATIONS = {
-    ("prompts", "Prompt", "tags"): (
-        "taggit TaggableManager; explicit-through m2m is not serialized and "
-        "membership lives in taggit.TaggedItem, which is unreachable without a "
-        "GenericRelation on Prompt (model change, out of scope for 11.11B1)."
-    ),
-}
 
 
 def register_editorial_reversion_models():

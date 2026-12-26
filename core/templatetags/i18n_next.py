@@ -77,7 +77,11 @@ def _detail_url_for(obj, target_lang: str) -> str | None:
         except Exception:  # noqa: BLE001 - a broken URL lookup must degrade to "no link", not crash the template
             return None
 
-    slug = _translated_slug_from_live(obj, target_lang) or _translated_slug_from_parler(obj, target_lang)
+    slug = _translated_slug_from_live(obj, target_lang)
+    if not slug and not getattr(obj, "live_i18n", None):
+        # Only what was never published through the snapshot may use the current
+        # row; otherwise this would give away the address of a draft.
+        slug = _translated_slug_from_parler(obj, target_lang)
     if slug:
         app = obj._meta.app_label  # "prompts", "guides", "usecases", ...
         with lang_override(target_lang):
