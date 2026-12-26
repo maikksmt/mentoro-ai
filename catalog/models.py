@@ -1,4 +1,5 @@
 # catalog/models.py
+from django.contrib.contenttypes.fields import GenericRelation
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
@@ -94,6 +95,8 @@ class Tool(TranslatableModel):
     updated_at = models.DateTimeField(auto_now=True)
     categories = models.ManyToManyField(Category, related_name="tools", blank=True)
     tags = TaggableManager(blank=True)
+    #: The tag assignments as rows, so that version history can follow them.
+    tagged_items = GenericRelation("taggit.TaggedItem")
     translations = TranslatedFields(
         name=models.CharField(max_length=250),
         short_description=models.TextField(blank=True),

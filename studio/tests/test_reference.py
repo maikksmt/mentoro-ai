@@ -8,6 +8,7 @@ from taggit.models import Tag
 
 from catalog.models import AffiliateProgram, Category, PricingTier, Tool
 from compare.models import ComparisonToolEntry
+from core.reference_revisions import current_payload
 from glossary.models import GlossaryTerm
 from studio.tests.helpers import (
     form_data,
@@ -222,3 +223,122 @@ class CategoryAndTagTests(ReferenceTestCase):
                 with self.subTest(name=name, params=params):
                     self.assertEqual(self.client.get(reverse(f"studio:{name}"), params).status_code, 200)
         self.assertContains(self.client.get(reverse("studio:tools"), {"q": "Findable"}), "Findable")
+
+
+class ReferenceHistoryTests(ReferenceTestCase):
+    def edit_url(self, name, obj, language="en"):
+        return reverse(f"studio:{name}_edit", args=(obj.pk,)) + f"?content={language}"
+
+    def version_url(self, name, obj, index):
+        version = Version.objects.get_for_object(obj)[index]
+        return reverse(f"studio:{name}_version", args=(obj.pk, version.pk))
+
+    def restore(self, url):
+        return self.client.post(url, form_data(self.client.get(url), "restore-form"))
+
+    def make_full_tool(self):
+        tool = make_tool("Old name")
+        category = Category.objects.create()
+        category.create_translation("en", name="Chat", slug="chat")
+        tool.categories.set([category])
+        tool.tags.set(["old tag"])
+        tier = PricingTier.objects.create(tool=tool)
+        tier.create_translation("en", name="Pro", price_month="20.00", features=["Fast"])
+        AffiliateProgram.objects.create(tool=tool, network="Old network", program_url="https://example.com/")
+        return Tool.objects.get(pk=tool.pk)
+
+    def test_first_edit_of_an_older_entry_records_what_was_there(self):
+        tool = self.make_full_tool()
+        self.assertFalse(Version.objects.get_for_object(tool).exists())
+        self.save(self.edit_url("tools", tool), **{"text-name": "New name"})
+        self.assertEqual(Version.objects.get_for_object(tool).count(), 2)
+        page = self.client.get(reverse("studio:tools_history", args=(tool.pk,)))
+        self.assertContains(page, "State before the first recorded change")
+        self.assertContains(self.client.get(self.version_url("tools", tool, 1)), "Old name")
+
+    def test_tool_returns_with_plans_affiliate_data_categories_and_tags(self):
+        tool = self.make_full_tool()
+        before = current_payload(tool)
+        data = form_data(self.client.get(self.edit_url("tools", tool)))
+        for name in ("tier", "affiliate", "settings-categories"):
+            data.pop(name)
+        response = self.client.post(self.edit_url("tools", tool), {
+            **data, "text-name": "New name", "settings-tags": "new tag", "settings-vendor": "New vendor",
+            "tier": ["new-a"], "tier-new-a-name": "Later plan",
+        })
+        self.assertEqual(response.status_code, 302)
+        published_at = Tool.objects.get(pk=tool.pk).published_at
+        url = self.version_url("tools", tool, 1)
+        page = self.client.get(url)
+        for text in ("Later plan", "Old network", "20.00", "Chat"):
+            self.assertContains(page, text)
+        self.assertRedirects(self.restore(url), reverse("studio:tools_edit", args=(tool.pk,)))
+        after = current_payload(Tool.objects.get(pk=tool.pk))
+        for payload in (before, after):
+            for row in (*payload["pricing"], *payload["affiliates"]):
+                row.pop("id")
+        self.assertEqual(after, before)
+        self.assertEqual(Tool.objects.get(pk=tool.pk).published_at, published_at)
+        self.assertContains(self.client_class().get(tool.get_absolute_url()), "Old name")
+
+    def test_category_and_glossary_term_return(self):
+        category = Category.objects.create()
+        category.create_translation("en", name="Old", slug="old")
+        term = GlossaryTerm.objects.create(term="Old", slug="old", language="en", short_definition="d")
+        for name, obj, field in (("categories", category, "settings-name"), ("glossary", term, "settings-term")):
+            with self.subTest(type=name):
+                self.save(self.edit_url(name, obj), **{field: "New"})
+                self.assertEqual(str(type(obj).objects.get(pk=obj.pk)), "New")
+                url = self.version_url(name, obj, 1)
+                self.assertContains(self.client.get(url), "Old")
+                self.restore(url)
+                self.assertEqual(str(type(obj).objects.get(pk=obj.pk)), "Old")
+                self.assertEqual(Version.objects.get_for_object(obj).count(), 3)
+
+    def test_history_follows_the_same_permissions_as_the_entry(self):
+        tool = self.make_full_tool()
+        self.save(self.edit_url("tools", tool), **{"text-name": "New name"})
+        urls = [reverse("studio:tools_history", args=(tool.pk,)), self.version_url("tools", tool, 1)]
+        data = form_data(self.client.get(urls[1]), "restore-form")
+        reader = make_user("reader")
+        reader.user_permissions.add(Permission.objects.get(codename="view_tool"))
+        for person, expected in ((self.author, 403), (self.editor, 403), (reader, 200)):
+            client = signed_in(person)
+            with self.subTest(person=person.username):
+                self.assertEqual([client.get(url).status_code for url in urls], [expected] * 2)
+                self.assertEqual(client.post(urls[1], data).status_code, 403)
+        self.assertNotContains(signed_in(reader).get(urls[1]), "restore-form")
+        self.assertEqual(text_of(tool).name, "New name")
+        # A version belongs to its own entry only.
+        other = make_tool()
+        version = Version.objects.get_for_object(tool).first()
+        self.assertEqual(self.client.get(reverse("studio:tools_version", args=(other.pk, version.pk))).status_code, 404)
+
+    def test_restoring_from_an_outdated_page_is_refused(self):
+        category = Category.objects.create()
+        category.create_translation("en", name="One", slug="one")
+        self.save(self.edit_url("categories", category), **{"settings-name": "Two"})
+        url = self.version_url("categories", category, 1)
+        data = form_data(self.client.get(url), "restore-form")
+        self.save(self.edit_url("categories", category), **{"settings-name": "Three"})
+        self.client.post(url, data)
+        self.assertEqual(text_of(category).name, "Three")
+
+    def test_categories_notice_a_change_by_somebody_else(self):
+        category = Category.objects.create()
+        category.create_translation("en", name="One", slug="one")
+        old = form_data(self.client.get(self.edit_url("categories", category)))
+        self.save(self.edit_url("categories", category), **{"settings-name": "Two"})
+        response = self.client.post(self.edit_url("categories", category), {**old, "settings-name": "Three"})
+        self.assertEqual(response.status_code, 409)
+        self.assertEqual(text_of(category).name, "Two")
+
+    def test_taken_address_and_missing_logo_do_not_block_the_restore(self):
+        tool = self.make_full_tool()
+        Tool.objects.filter(pk=tool.pk).update(logo="logos/not-there.png", slug="wanted")
+        self.save(self.edit_url("tools", tool), **{"text-name": "New name", "settings-slug": "moved"})
+        Tool.objects.filter(pk=tool.pk).update(logo="")
+        Tool.objects.create(slug="wanted")
+        self.restore(self.version_url("tools", tool, 1))
+        tool = Tool.objects.get(pk=tool.pk)
+        self.assertEqual((text_of(tool).name, tool.slug, tool.logo.name), ("Old name", "moved", ""))

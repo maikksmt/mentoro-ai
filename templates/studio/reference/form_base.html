@@ -16,7 +16,7 @@
     <fieldset{% if not can_save %} disabled{% endif %}>{% block fields %}{% endblock %}</fieldset>
     <input type="hidden" name="form-complete" value="1">
 </form>
-{% if rights.delete and delete_url %}<p class="mt-8"><a class="studio-side-link inline-flex" href="{{ delete_url }}">{% heroicon_outline "trash" size=18 aria_hidden="true" %}{% trans "Delete" %}</a></p>{% endif %}
+{% if history_url or rights.delete and delete_url %}<p class="mt-8 flex flex-wrap gap-2">{% if history_url %}<a class="studio-side-link inline-flex" href="{{ history_url }}">{% heroicon_outline "clock" size=18 aria_hidden="true" %}{% trans "Version history" %}</a>{% endif %}{% if rights.delete and delete_url %}<a class="studio-side-link inline-flex" href="{{ delete_url }}">{% heroicon_outline "trash" size=18 aria_hidden="true" %}{% trans "Delete" %}</a>{% endif %}</p>{% endif %}
 {% block after_form %}{% endblock %}
 {% include "studio/partials/dialogs.html" %}
 {% endblock %}

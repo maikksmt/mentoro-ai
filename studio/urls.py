@@ -57,3 +57,13 @@ for _name, _list, _edit, _delete in (
         path(f"{_name}/<int:pk>/", _edit.as_view(), name=f"{_name}_edit"),
         path(f"{_name}/<int:pk>/delete/", _delete.as_view(), name=f"{_name}_delete"),
     ]
+
+for _name, _history, _version in (
+    ("tools", reference.ToolHistoryView, reference.ToolVersionView),
+    ("categories", reference.CategoryHistoryView, reference.CategoryVersionView),
+    ("glossary", reference.GlossaryHistoryView, reference.GlossaryVersionView),
+):
+    urlpatterns += [
+        path(f"{_name}/<int:pk>/history/", _history.as_view(), name=f"{_name}_history"),
+        path(f"{_name}/<int:pk>/history/<int:version_id>/", _version.as_view(), name=f"{_name}_version"),
+    ]

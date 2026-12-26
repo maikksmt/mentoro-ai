@@ -27,12 +27,24 @@ from taggit.models import Tag
 
 from catalog.deletion import comparisons_using
 from catalog.models import Category, Tool
+from core.editorial_content import ContentConflict
 from core.editorial_preview import has_saved_translation
+from core.editorial_revisions import history, version_for
+from core.reference_revisions import (
+    content_token,
+    current_payload,
+    keep_in_history,
+    restore,
+    stored_payload,
+)
 from glossary.models import GlossaryTerm
 from studio.access import StudioView
+from studio.documents import compare
 from studio.forms.reference import CategoryEditor, GlossaryEditor, TagEditor, ToolEditor
-from studio.state import CONTENT_LANGUAGES
+from studio.reference_documents import build_reference_document
+from studio.state import CONTENT_LANGUAGES, preferred_language
 from studio.views.content import edited_language
+from studio.views.revisions import event_label
 
 
 @dataclass
@@ -135,9 +147,10 @@ class ReferenceEditView(ReferenceView):
         return obj
 
     def token(self, obj) -> str:
-        """Conflict detection by modification time, where the model has one."""
-        stamp = getattr(obj, "updated_at", None)
-        return stamp.isoformat() if obj.pk and stamp else ""
+        """What the form was opened with, to notice changes by others."""
+        if obj.pk is None:
+            return ""
+        return content_token(obj) if self.is_versioned else f"{obj.name}/{obj.slug}"
 
     def languages(self, obj):
         return [(code, bool(obj.pk) and has_saved_translation(obj, code)) for code in CONTENT_LANGUAGES]
@@ -162,6 +175,7 @@ class ReferenceEditView(ReferenceView):
                 "rights": self.rights(),
                 "can_save": self.allowed("change" if obj.pk else "add"),
                 "delete_url": reverse(f"studio:{self.nav}_delete", args=(obj.pk,)) if obj.pk else "",
+                "history_url": reverse(f"studio:{self.nav}_history", args=(obj.pk,)) if obj.pk and self.is_versioned else "",
                 **extra,
             },
             status=status,
@@ -210,15 +224,110 @@ class ReferenceEditView(ReferenceView):
     def store(self, editor):
         if not self.is_versioned:
             return editor.save()
+        is_new = editor.obj.pk is None
+        if not is_new:
+            # The form has already changed the instance, the history needs the row.
+            keep_in_history(self.model.objects.get(pk=editor.obj.pk), actor=self.request.user, comment="saved before editing")
         with reversion.create_revision(atomic=False):
             reversion.set_user(self.request.user)
-            reversion.set_comment("edited" if editor.obj.pk else "created")
+            reversion.set_comment("created" if is_new else "edited")
             saved = editor.save()
             reversion.add_to_revision(saved)
         return saved
 
     def saved_url(self, obj, language) -> str:
         return f"{reverse(f'studio:{self.nav}_edit', args=(obj.pk,))}?content={language}"
+
+
+class ReferenceObjectView(ReferenceView):
+    """History of one entry: readable for everybody who may open it."""
+
+    def has_access(self) -> bool:
+        needed = "view" if self.request.method == "GET" else "change"
+        return super().has_access() and self.allowed(needed)
+
+    def setup(self, request, *args, **kwargs):
+        super().setup(request, *args, **kwargs)
+        self.pk = kwargs["pk"]
+
+    def load(self):
+        obj = self.model.objects.filter(pk=self.pk).first()
+        if obj is None:
+            raise Http404
+        return obj
+
+    def url(self, name, *args) -> str:
+        return reverse(f"studio:{self.nav}_{name}", args=(self.pk, *args))
+
+
+class ReferenceHistoryView(ReferenceObjectView):
+    def get(self, request, pk):
+        obj = self.load()
+        page = Paginator(history(obj), 20).get_page(request.GET.get("page"))
+        for version in page.object_list:
+            version.event = event_label(version.revision.comment)
+            version.url = self.url("version", version.pk)
+        return self.render(
+            "content/history.html",
+            {
+                "page": page,
+                "back_url": self.url("edit"),
+                "back_label": str(obj),
+                "lead": _("Every saved version. Open one to read it, compare it with the current state or restore it."),
+            },
+        )
+
+
+class ReferenceVersionView(ReferenceObjectView):
+    def version(self, obj, version_id):
+        version = version_for(obj, version_id)
+        if version is None:
+            raise Http404
+        return version
+
+    def get(self, request, pk, version_id):
+        obj = self.load()
+        version = self.version(obj, version_id)
+        version.event = event_label(version.revision.comment)
+        payload, current = stored_payload(version), current_payload(obj)
+        codes = [row["language_code"] for row in payload.get("translations", ())]
+        language = preferred_language(codes, request.GET.get("content")) or CONTENT_LANGUAGES[0]
+        document = build_reference_document(self.model, payload, language)
+        return self.render(
+            "reference/version.html",
+            {
+                "obj": obj,
+                "back_url": self.url("history"),
+                "version": version,
+                "languages": codes,
+                "language": language,
+                "document": document,
+                "changes": compare(document, build_reference_document(self.model, current, language)),
+                "later_languages": [
+                    row["language_code"] for row in current.get("translations", ())
+                    if row["language_code"] not in codes
+                ],
+                "visibility_note": self.model is Tool,
+                "can_restore": self.allowed("change"),
+                "token": content_token(obj),
+            },
+        )
+
+    def post(self, request, pk, version_id):
+        obj = self.load()
+        try:
+            changed = restore(
+                obj, self.version(obj, version_id),
+                actor=request.user, expected_token=request.POST.get("token", ""),
+            )
+        except ContentConflict:
+            messages.error(request, _("Something changed since you opened this page. Please check the current state and try again."))
+            return redirect(self.url("version", version_id))
+        if changed:
+            messages.success(request, _("The earlier version is current again."))
+        else:
+            messages.info(request, _("This version is identical to the current state."))
+        return redirect(self.url("edit"))
 
 
 class ReferenceDeleteView(ReferenceView):
@@ -301,6 +410,14 @@ class ToolEditView(ToolMixin, ReferenceEditView):
     pass
 
 
+class ToolHistoryView(ToolMixin, ReferenceHistoryView):
+    pass
+
+
+class ToolVersionView(ToolMixin, ReferenceVersionView):
+    pass
+
+
 class ToolDeleteView(ToolMixin, ReferenceDeleteView):
     def blockers(self, obj):
         return [str(comparison) for comparison in comparisons_using(obj)]
@@ -330,6 +447,14 @@ class CategoryListView(CategoryMixin, ReferenceListView):
 
 
 class CategoryEditView(CategoryMixin, ReferenceEditView):
+    pass
+
+
+class CategoryHistoryView(CategoryMixin, ReferenceHistoryView):
+    pass
+
+
+class CategoryVersionView(CategoryMixin, ReferenceVersionView):
     pass
 
 
@@ -437,6 +562,14 @@ class GlossaryEditView(GlossaryMixin, ReferenceEditView):
             GlossaryTerm.objects.filter(translation_group=obj.translation_group).values_list("language", flat=True)
         )
         return [(code, code in stored) for code in CONTENT_LANGUAGES]
+
+
+class GlossaryHistoryView(GlossaryMixin, ReferenceHistoryView):
+    pass
+
+
+class GlossaryVersionView(GlossaryMixin, ReferenceVersionView):
+    pass
 
 
 class GlossaryDeleteView(GlossaryMixin, ReferenceDeleteView):

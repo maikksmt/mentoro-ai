@@ -5,6 +5,7 @@ from django.contrib import messages
 from django.core.paginator import Paginator
 from django.http import Http404
 from django.shortcuts import redirect
+from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
@@ -37,6 +38,7 @@ _EVENTS = (
     ("withdraw_submission", gettext_lazy("Submission taken back")),
     ("archive", gettext_lazy("Archived")),
     ("saved before restoring", gettext_lazy("Saved before restoring")),
+    ("saved before editing", gettext_lazy("State before the first recorded change")),
     ("restored version", gettext_lazy("Earlier version restored")),
     ("restore", gettext_lazy("Taken out of the archive")),
     ("recovered version", gettext_lazy("Recovered after deletion")),
@@ -58,9 +60,15 @@ class HistoryView(ContentObjectView):
         page = Paginator(history(self.obj), 20).get_page(request.GET.get("page"))
         for version in page.object_list:
             version.event = event_label(version.revision.comment)
+            version.url = reverse("studio:content_version", args=(type_key, pk, version.pk))
         return self.render(
             "content/history.html",
-            {"spec": self.spec, "obj": self.obj, "row": build_row(self.spec, self.obj), "page": page},
+            {
+                "page": page,
+                "back_url": reverse("studio:content_edit", args=(type_key, pk)),
+                "back_label": build_row(self.spec, self.obj).title,
+                "lead": _("Every saved version. Open one to read it, compare it with the current draft or restore it."),
+            },
         )
 
 
@@ -87,9 +95,8 @@ class VersionView(ContentObjectView):
         return self.render(
             "content/version.html",
             {
-                "spec": self.spec,
                 "obj": self.obj,
-                "row": build_row(self.spec, self.obj),
+                "back_url": reverse("studio:content_history", args=(type_key, pk)),
                 "version": version,
                 "languages": codes,
                 "language": language,

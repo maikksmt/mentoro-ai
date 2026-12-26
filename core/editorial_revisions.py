@@ -49,13 +49,13 @@ def payload_from_version(version) -> dict:
     """
     model = version.content_type.model_class()
     root = version.field_dict
-    rows = _rows_by_model(version.revision)
+    rows = rows_by_model(version.revision)
     recorded = _recorded_parts(version)
     root_pk = root[model._meta.pk.attname]
     payload = {
         "schema": SCHEMA,
         "type": model._meta.label_lower,
-        "translations": _translation_rows(rows, model, root_pk),
+        "translations": translation_rows(rows, model, root_pk),
     }
     for name in ("is_starter", "tools", "categories"):
         if name in root:
@@ -64,12 +64,12 @@ def payload_from_version(version) -> dict:
     if hasattr(model, "sections"):
         section_model = model._meta.get_field("sections").related_model
         item_model = section_model._meta.get_field("items").related_model
-        sections = _children(rows, section_model, "guide_id", root_pk, "order")
+        sections = child_rows(rows, section_model, "guide_id", root_pk, "order")
         if sections or "sections" in recorded:
             payload["sections"] = [
                 {
                     "id": section["id"],
-                    "translations": _translation_rows(rows, section_model, section["id"]),
+                    "translations": translation_rows(rows, section_model, section["id"]),
                     "items": [
                         {
                             "id": item["id"],
@@ -78,9 +78,9 @@ def payload_from_version(version) -> dict:
                             "object_id": item["object_id"],
                             "url": item["url"],
                             "is_published": item["is_published"],
-                            "translations": _translation_rows(rows, item_model, item["id"]),
+                            "translations": translation_rows(rows, item_model, item["id"]),
                         }
-                        for item in _children(rows, item_model, "section_id", section["id"], "order")
+                        for item in child_rows(rows, item_model, "section_id", section["id"], "order")
                     ],
                 }
                 for section in sections
@@ -90,13 +90,13 @@ def payload_from_version(version) -> dict:
     if hasattr(model, "tool_entries"):
         payload.pop("tools", None)
         entry_model = model._meta.get_field("tool_entries").related_model
-        entries = _children(rows, entry_model, "comparison_id", root_pk, "position")
+        entries = child_rows(rows, entry_model, "comparison_id", root_pk, "position")
         if entries or "entries" in recorded:
             payload["entries"] = [
                 {
                     "id": entry["id"],
                     "tool": entry["tool_id"],
-                    "translations": _translation_rows(rows, entry_model, entry["id"]),
+                    "translations": translation_rows(rows, entry_model, entry["id"]),
                 }
                 for entry in entries
             ]
@@ -189,21 +189,21 @@ def _count_missing(model, pks: set) -> int:
     return len(pks) - model._default_manager.filter(pk__in=pks).count() if pks else 0
 
 
-def _rows_by_model(revision) -> dict:
+def rows_by_model(revision) -> dict:
     rows = defaultdict(list)
     for version in revision.version_set.select_related("content_type"):
         rows[version.content_type.model_class()].append(version.field_dict)
     return rows
 
 
-def _children(rows, model, parent_field, parent_pk, order_field) -> list[dict]:
+def child_rows(rows, model, parent_field, parent_pk, order_field) -> list[dict]:
     return sorted(
         (row for row in rows.get(model, ()) if row[parent_field] == parent_pk),
         key=lambda row: (row[order_field], row["id"]),
     )
 
 
-def _translation_rows(rows, model, master_pk) -> list[dict]:
+def translation_rows(rows, model, master_pk) -> list[dict]:
     fields = translated_field_names(model)
     return sorted(
         (
@@ -264,7 +264,7 @@ def _apply_payload(obj, payload: dict) -> None:
     """Parts the payload does not mention keep their current state; see
     :func:`payload_from_version`."""
     if payload["translations"]:  # else a damaged revision
-        _apply_translations(obj, payload["translations"])
+        apply_translations(obj, payload["translations"])
     if "is_starter" in payload:
         obj.is_starter = payload["is_starter"]
     if "tools" in payload:
@@ -280,7 +280,7 @@ def _apply_payload(obj, payload: dict) -> None:
     obj.save()
 
 
-def _apply_translations(obj, rows: list[dict]) -> None:
+def apply_translations(obj, rows: list[dict]) -> None:
     model = obj._parler_meta.root_model
     wanted = [row["language_code"] for row in rows]
     for surplus in model.objects.filter(master_id=obj.pk).exclude(language_code__in=wanted):
@@ -322,7 +322,7 @@ def _apply_sections(guide, sections: list[dict]) -> None:
         section.order = order
         section.save()
         if "translations" in entry:
-            _apply_translations(section, entry["translations"])
+            apply_translations(section, entry["translations"])
         if "items" in entry:
             _apply_items(section, entry["items"])
 
@@ -340,7 +340,7 @@ def _apply_items(section, items: list[dict]) -> None:
         item.url = entry["url"]
         item.is_published = entry["is_published"]
         item.save()
-        _apply_translations(item, entry["translations"])
+        apply_translations(item, entry["translations"])
 
 
 def _apply_entries(comparison, entries: list[dict]) -> None:
@@ -356,7 +356,7 @@ def _apply_entries(comparison, entries: list[dict]) -> None:
         entry.position = position
         entry.save()
         if "translations" in data:
-            _apply_translations(entry, data["translations"])
+            apply_translations(entry, data["translations"])
 
 
 def free_positions(queryset, field: str, count: int) -> None:

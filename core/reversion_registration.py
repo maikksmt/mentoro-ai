@@ -81,7 +81,7 @@ EDITORIAL_REVERSION_MANIFEST = (
 REFERENCE_REVERSION_MANIFEST = (
     ("catalog", "Category", ("translations",)),
     ("catalog", "CategoryTranslation", ()),
-    ("catalog", "Tool", ("translations", "pricing", "affiliates")),
+    ("catalog", "Tool", ("translations", "pricing", "affiliates", "tagged_items")),
     ("catalog", "ToolTranslation", ()),
     ("catalog", "PricingTier", ("translations",)),
     ("catalog", "PricingTierTranslation", ()),
