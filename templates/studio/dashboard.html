@@ -33,7 +33,7 @@
 
 {% if is_newcomer %}
     {% include "studio/partials/type_choice.html" %}
-    <p class="mt-6">{% trans "New here?" %} <a class="link link-primary" href="{% url 'studio:help' %}">{% trans "Read how writing, reviewing and publishing work." %}</a></p>
+    <p class="mt-6">{% trans "New here?" %} <a class="link" href="{% url 'studio:help' %}">{% trans "Read how writing, reviewing and publishing work." %}</a></p>
 {% else %}
     <section aria-labelledby="status-heading" class="mb-8">
         <h2 id="status-heading" class="sr-only">{% trans "Your content by status" %}</h2>

@@ -2201,7 +2201,7 @@ msgstr "neue Prüfergebnisse"
 #: templates/studio/reviews/detail.html:6
 #: templates/studio/reviews/queue.html:3 templates/studio/reviews/queue.html:5
 msgid "Reviews"
-msgstr "Reviews"
+msgstr "Redaktionelle Prüfungen"
 
 #: templates/base.html:263 templates/studio/base.html:49
 msgid "open reviews"
