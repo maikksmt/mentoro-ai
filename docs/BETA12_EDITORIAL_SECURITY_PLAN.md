@@ -7,6 +7,15 @@ recovery and workflow-notification hardening. It records the complete outcome
 of the Beta 11.15A permission audit and translates it into implementable
 slices. Public release notes must never reproduce the finding details below.
 
+> **Implementation status.** Slices 12.1 to 12.8 are implemented together with
+> MentoroAI Studio (`docs/STUDIO.md`). By decision of the project owner the
+> Studio replaces the Django Admin for all editorial work of all roles. The role
+> matrix, ownership, security and workflow guarantees below stay binding; where
+> a section names an admin surface (changelist, inline, add view, bulk action,
+> reversion admin), the requirement now applies to the corresponding Studio page.
+> Section 16 maps each finding to its implementation. Slice 12.9 is technically
+> validated on the feature branch; the acceptance by the project owner is open.
+
 ---
 
 ## 1. Status and Release Gate
@@ -38,7 +47,9 @@ slices. Public release notes must never reproduce the finding details below.
 - `is_staff` is granted manually by the superadmin only.
 - Ordinary registration grants no `is_staff`, no admin access, no editorial
   role, no model permissions and no workflow rights.
-- `is_staff` is only the technical gateway into the Django Admin.
+- `is_staff` is only the technical gateway into the Django Admin, and not a
+  sufficient one: without a permission on a technical model the admin stays
+  closed. Authors and editors need no `is_staff` for their work.
 - Effective rights derive from: **role + ownership + content status + the
   concrete action.** `is_staff` alone confers no content rights.
 
@@ -390,7 +401,7 @@ Document:
 
 - the final role matrix;
 - `is_staff` versus the business role;
-- Admin-only content create/edit;
+- content create/edit in the Studio only;
 - review-only access to foreign content;
 - preview, reversion and recovery bound to ownership;
 - badge semantics;
@@ -488,3 +499,28 @@ Dependencies:
 - 12.6 uses the final review querysets from 12.2.
 - 12.7 follows the notification model from 12.6.
 - 12.9 follows all code and documentation slices.
+
+---
+
+## 16. Implementation
+
+| Findings | Implemented in | Tests |
+|---|---|---|
+| K1, K2, M4 | `core/editorial_content.py` sets the author once; no form contains it | `studio/tests/test_editing.py` |
+| K4, H1, H2, H7, M3, M6 | `core/authz.py`, `core/editorial_workflow.py`, `studio/queries.py` | `test_access.py`, `test_workflow.py`, `accounts/tests/test_groups.py` |
+| H8, M1 | nested rows are saved with and only through their root | `test_editing.py` |
+| K3, H3–H6, N2 | `core/editorial_revisions.py`, `studio/access.py`, `studio/views/revisions.py` | `test_access.py`, `test_revisions.py` |
+| M2, M5, N3, N4 | explicit rules, checked again inside every primitive | `test_access.py`, `test_workflow.py`, `prompts/tests/test_review_*.py` |
+| N1 | obsolete, the admin class was removed | – |
+| Foreign recovery | no longer reachable: each root is looked up and authorised on its own | `test_revisions.py`, `test_access.py` |
+| Autocomplete endpoints | the admin ones are gone; link and image search return public pages and visible images only | `test_editing.py`, `test_media.py` |
+| Badges, notifications (sections 8–10) | `core/editorial_notifications.py`, `studio/queries.py` | `test_workflow.py` |
+
+Refinements within the contract:
+
+- An editor reads foreign content only on the review page and only while it is
+  in review. Preview, editor, changes and history stay closed.
+- Every action carries a token of the content it was decided on. An outdated or
+  repeated request changes nothing.
+- The published structure (sections, links, tools, tags) is frozen like the text,
+  so editing cannot change a public page.

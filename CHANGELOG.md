@@ -6,6 +6,41 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- MentoroAI Studio at `/de/studio/` and `/en/studio/`: one place for writing,
+  translating, reviewing, publishing and version history of guides, prompts, use
+  cases and comparisons, and for tools, pricing, affiliate data, categories,
+  tags, glossary and images – in German and English, light and dark, on desktop,
+  tablet and phone
+- a read-only review page showing editors exactly what was submitted, in all
+  languages and including sections, links and comparison entries
+- a counter for open reviews and a notice for authors when their content was
+  approved or needs changes
+- conflict detection: a page opened earlier no longer overwrites a newer version
+- version history for tools, categories and glossary terms
+- `audit_admin_access`, a command listing editorial accounts that still have
+  staff status
+
+### Changed
+
+- editorial roles: authors and editors work on their own content, editors
+  additionally review submitted content of others, admins manage everything
+- the Django Admin is reserved for technical administration; editorial models
+  were removed from it for all roles
+- the Editorial Workspace became part of the Studio, its addresses redirect
+- editing published content leaves the public page untouched until the next
+  publication, now including sections, links, tools and tags
+
+### Removed
+
+- editorial admin forms, admin bulk actions and the previous image upload
+  endpoints
+
+---
+
 ## [1.0.0-beta-11] – 2026-07-31
 
 ### Added

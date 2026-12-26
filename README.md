@@ -43,7 +43,7 @@ If you support this mission, leaving a ⭐ helps others discover the project.
 | **Global Search**      | PostgreSQL full-text search across tools, guides, prompts, use cases and comparisons, in English and German |
 | **Multilingual**       | English + German content                   |
 | **Starter Guide**      | Step-by-step introduction                  |
-| **Editorial Workflow** | Author / Editor / Admin roles              |
+| **Editorial Workflow** | MentoroAI Studio with Author / Editor / Admin roles |
 
 ---
 
@@ -161,7 +161,7 @@ Wenn dir die Mission gefällt, freue ich mich über ein ⭐ Sternchen.
 | **Globale Suche**      | PostgreSQL-Volltextsuche über Tools, Guides, Prompts, Use Cases und Comparisons, auf Deutsch und Englisch |
 | **Mehrsprachig**       | Deutsch + Englisch                         |
 | **Starter Guide**      | Leichter Einstieg                          |
-| **Editorial Workflow** | Rollen-System                              |
+| **Editorial Workflow** | MentoroAI Studio mit Rollen-System         |
 
 ---
 

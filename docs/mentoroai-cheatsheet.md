@@ -52,6 +52,14 @@ python manage.py shell
 
 ---
 
+## Redaktion (MentoroAI Studio)
+
+- `/de/studio/` – Redaktionssystem, siehe `docs/STUDIO.md`.
+- `python manage.py audit_admin_access` – Zeigt Autoren und Editoren, die noch `is_staff` haben. Ändert nichts.
+- `python manage.py audit_admin_access --revoke <id> …` – Entzieht `is_staff` genau den genannten Konten.
+
+---
+
 ## Tests & Coverage
 
 - `make test` – Alle Django-Tests mit Coverage (mit `.coveragerc` & Settings).
