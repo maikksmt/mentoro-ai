@@ -195,7 +195,8 @@ class MigrationTestCase(TransactionTestCase):
     def setUp(self):
         super().setUp()
         self.actor = User.objects.create_user(
-            f"mig-actor-{_next_slug('u')}", password="pw", first_name="Grace", last_name="Hopper"
+            f"mig-actor-{_next_slug('u')}", password="pw", first_name="Grace", last_name="Hopper",
+            is_superuser=True,
         )
 
 

@@ -518,7 +518,7 @@ class DraftPreviewUnaffectedTests(TestCase):
             self.editor, slug="preview-live-en", title="Preview Live"
         )
         self.client.force_login(self.editor)
-        preview_url = reverse("admin:prompts_prompt_draft_preview", args=[prompt.pk, "en"])
+        preview_url = reverse("studio:content_preview", args=["prompts", prompt.pk, "en"])
         resp = self.client.get(preview_url)
         html = resp.content.decode()
         self.assertEqual(resp.status_code, 200)
@@ -530,7 +530,7 @@ class DraftPreviewUnaffectedTests(TestCase):
         )
         self.assertIsNone(prompt.live_author)
         self.client.force_login(self.editor)
-        preview_url = reverse("admin:prompts_prompt_draft_preview", args=[prompt.pk, "en"])
+        preview_url = reverse("studio:content_preview", args=["prompts", prompt.pk, "en"])
         resp = self.client.get(preview_url)
         self.assertEqual(resp.status_code, 200)
 

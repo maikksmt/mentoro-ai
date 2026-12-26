@@ -419,14 +419,14 @@ class GroupI_OtherRankingFactorsUnchangedTests(TestCase):
         source = make_usecase(
             slug="factors-source", title="Factors Source", persona="Developers", author=self.author
         )
-        source = publish(source, self.author)
         source.tools.add(tool)
+        source = publish(source, self.author)
 
         both = make_usecase(
             slug="factors-both", title="Factors Both", persona="Developers", author=self.author
         )
-        both = publish(both, self.author)
         both.tools.add(tool)
+        both = publish(both, self.author)
 
         persona_only = make_usecase(
             slug="factors-persona-only", title="Factors PersonaOnly",

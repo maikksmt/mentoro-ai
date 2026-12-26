@@ -27,7 +27,6 @@ import sys
 import reversion
 from django.apps import apps as django_apps
 from django.conf import settings
-from django.contrib import admin as django_admin
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
 
@@ -40,12 +39,15 @@ from reversion.revisions import _get_options, _registered_models
 from core.reversion_registration import (
     DEFERRED_EDITORIAL_RELATIONS,
     EDITORIAL_REVERSION_MANIFEST,
+    REFERENCE_REVERSION_MANIFEST,
     register_editorial_reversion_models,
 )
 
+FULL_MANIFEST = (*EDITORIAL_REVERSION_MANIFEST, *REFERENCE_REVERSION_MANIFEST)
+
 
 def _manifest_models():
-    for app_label, model_name, follow in EDITORIAL_REVERSION_MANIFEST:
+    for app_label, model_name, follow in FULL_MANIFEST:
         yield django_apps.get_model(app_label, model_name), follow
 
 
@@ -139,29 +141,6 @@ class EditorialReversionStartupOrderTests(SimpleTestCase):
     def _registrations(self):
         return [e for e in self.events if e["kind"] == "register"]
 
-    def test_admin_autodiscovery_actually_ran_in_the_probe(self):
-        """Guards the other assertions: a probe where autodiscovery never
-        happened would pass them vacuously."""
-        self.assertIn(
-            {"kind": "autodiscover_start"},
-            self.events,
-            "admin autodiscovery did not run - the probe proves nothing",
-        )
-
-    def test_every_editorial_registration_happens_before_autodiscovery(self):
-        autodiscover_index = self.events.index({"kind": "autodiscover_start"})
-        late = [
-            e["model"]
-            for e in self.events[autodiscover_index:]
-            if e["kind"] == "register"
-        ]
-        self.assertEqual(
-            late,
-            [],
-            "these models were registered at or after admin autodiscovery, so "
-            "their configuration still depends on admin import order",
-        )
-
     def test_no_model_is_registered_by_versionadmin_autoregistration(self):
         by_admin = [
             (e["model"], e["follow"])
@@ -187,7 +166,7 @@ class EditorialReversionStartupOrderTests(SimpleTestCase):
         recorded = [(e["model"], tuple(e["follow"])) for e in self._registrations()]
         expected = [
             (f"{app_label}.{model_name.lower()}", tuple(follow))
-            for app_label, model_name, follow in EDITORIAL_REVERSION_MANIFEST
+            for app_label, model_name, follow in FULL_MANIFEST
         ]
         self.assertEqual(recorded, expected)
 
@@ -301,20 +280,18 @@ class EditorialReversionManifestTests(SimpleTestCase):
             with self.subTest(model=label, field=name):
                 self.assertIn(name, _get_options(model).fields)
 
-    def test_no_external_catalog_model_is_registered(self):
-        """Tool/Category have no editorial workflow; freezing them into a
-        content revision is explicitly out of contract."""
-        for label in ("catalog.Tool", "catalog.Category"):
-            app_label, model_name = label.split(".")
-            model = django_apps.get_model(app_label, model_name)
-            with self.subTest(model=label):
-                self.assertFalse(reversion.is_registered(model))
+    def test_content_does_not_pull_catalogue_rows_into_its_revision(self):
+        """Tools and categories are versioned on their own; a content revision
+        records only which ones were chosen."""
+        for app_label, _model_name, follow in EDITORIAL_REVERSION_MANIFEST:
+            with self.subTest(app=app_label):
+                self.assertFalse({"tools", "categories", "tool"} & set(follow))
 
     def test_registry_contains_nothing_beyond_the_manifest(self):
         registered = {f"{app}.{model}" for app, model in _registered_models}
         expected = {
             f"{app_label}.{model_name.lower()}"
-            for app_label, model_name, _follow in EDITORIAL_REVERSION_MANIFEST
+            for app_label, model_name, _follow in FULL_MANIFEST
         }
         self.assertEqual(
             registered,
@@ -390,48 +367,6 @@ class EditorialReversionFailFastTests(SimpleTestCase):
 # ======================================================================
 # D. Admin autodiscovery does not change the graph
 # ======================================================================
-
-
-class AdminInstantiationDoesNotChangeGraphTests(SimpleTestCase):
-    def test_instantiating_the_editorial_admins_leaves_the_manifest_intact(self):
-        from compare.admin import ComparisonAdmin
-        from guides.admin import GuideAdmin
-        from prompts.admin import PromptAdmin
-        from usecases.admin import UseCaseAdmin
-
-        from compare.models import Comparison
-        from guides.models import Guide
-        from prompts.models import Prompt
-        from usecases.models import UseCase
-
-        before = {
-            model._meta.label: _get_options(model).follow
-            for model, _follow in _manifest_models()
-        }
-
-        for admin_class, model in (
-            (GuideAdmin, Guide),
-            (PromptAdmin, Prompt),
-            (UseCaseAdmin, UseCase),
-            (ComparisonAdmin, Comparison),
-        ):
-            admin_class(model, django_admin.site)
-
-        after = {
-            model._meta.label: _get_options(model).follow
-            for model, _follow in _manifest_models()
-        }
-        self.assertEqual(before, after)
-
-    def test_all_four_editorial_models_are_still_registered_with_the_admin_site(self):
-        from compare.models import Comparison
-        from guides.models import Guide, GuideSection
-        from prompts.models import Prompt
-        from usecases.models import UseCase
-
-        for model in (Guide, GuideSection, Prompt, UseCase, Comparison):
-            with self.subTest(model=model._meta.label):
-                self.assertTrue(django_admin.site.is_registered(model))
 
 
 # ======================================================================

@@ -938,7 +938,7 @@ class ResultShapeTests(GuideAdapterTestCase):
         )
         result = self.search("Datetoken")[0]
         self.assertEqual(result.published_at, guide.published_at)
-        self.assertEqual(result.updated_at, guide.updated_at)
+        self.assertEqual(result.updated_at, guide.public_updated_at)
 
     def test_every_result_url_resolves(self):
         make_published_guide(

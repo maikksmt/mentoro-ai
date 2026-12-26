@@ -75,14 +75,8 @@ Both are part of the C1 fingerprint this function checks, so a stale tag or
 tool change still blocks approval even though it never appears in any
 revision's version set.
 
-Not activated by this slice
------------------------------
-Nothing calls this function yet: not ``prompts/admin.py``'s
-``action_approve`` (still the shared, un-bound
-``core.admin.EditorialWorkflowAdminMixin`` path), not bulk approval, not
-publish, not any other editorial type's admin. See
-``prompts/tests/test_review_approval.py`` for the static check that proves
-it.
+The only caller is ``core.editorial_workflow``, which every Studio view goes
+through.
 """
 from dataclasses import dataclass
 from enum import StrEnum
@@ -103,11 +97,7 @@ from prompts.review_payload import build_prompt_review_payload
 
 User = get_user_model()
 
-#: The stable, English revision comment the existing shared admin approve
-#: action already uses (``core.admin.EditorialWorkflowAdminMixin.action_approve``,
-#: via ``reversion.set_comment("approve")``). Reused verbatim so this
-#: primitive and the admin write the same comment; no request data, language
-#: or random marker ever enters the persisted comment.
+#: Stable English revision comment. No request data or language ever enters it.
 APPROVE_REVISION_COMMENT = "approve"
 
 #: The only status this primitive will approve from. Deliberately the single

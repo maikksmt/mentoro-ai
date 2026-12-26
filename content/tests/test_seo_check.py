@@ -3,8 +3,7 @@ Coverage-Schritt 2: behavioral tests for content/views/seo_check.py - the
 internal, staff-only SEO smoke-test tool at /ops/seo-check/.
 
 Decorator order: `@login_required` wraps `@user_passes_test(lambda u: u.is_staff)`
-(login_required is the outer/last-applied decorator here, the opposite order
-from content/views/editorial.py). login_required runs first and redirects
+(login_required is the outer/last-applied decorator here). login_required runs first and redirects
 anonymous users to the login page; for an authenticated-but-non-staff user
 login_required passes them through and user_passes_test then performs its own
 redirect-to-login - so both anonymous and non-staff authenticated users end up

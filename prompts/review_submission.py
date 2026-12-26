@@ -10,16 +10,12 @@ any failure rolls the whole thing back, leaving the row - status, bindings,
 reviewer metadata, review note, timestamps - exactly as it was, and leaving no
 orphan revision or version behind.
 
-Why this is a separate primitive from the admin action
-------------------------------------------------------
-``core.admin.EditorialWorkflowAdminMixin.action_submit_for_review`` wraps a
-*whole changelist selection* in a single shared ``reversion.create_revision()``
-- one revision for the batch. That is exactly the "which revision was this
-review bound to?" ambiguity Beta 11.11A flagged. C2A gives one prompt its own
-isolated revision graph and records that graph unambiguously, without touching
-the admin action yet (that wiring is C2B). Until then nothing in production
-calls this function - see ``prompts/tests/test_review_submission.py`` for the
-static check that proves it.
+Why every prompt gets its own revision
+--------------------------------------
+One revision per submitted prompt answers "which revision was this review bound
+to?" unambiguously; a revision shared by several objects cannot. The only caller
+is ``core.editorial_workflow``, which every Studio view goes through - see
+``prompts/tests/test_review_submission.py`` for the static check.
 
 How the exact revision is captured (concurrency-safe)
 -----------------------------------------------------

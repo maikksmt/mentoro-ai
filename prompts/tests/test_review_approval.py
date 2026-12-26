@@ -109,7 +109,7 @@ class ApprovalTestCase(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.actor = User.objects.create_user(
-            "c3a-actor", password="pw", first_name="Grace", last_name="Hopper"
+            "c3a-actor", password="pw", is_superuser=True, first_name="Grace", last_name="Hopper"
         )
         cls.author = User.objects.create_user("c3a-author", password="pw")
 
@@ -148,8 +148,8 @@ class ResultAndErrorContractTests(ApprovalTestCase):
 
     def test_error_codes_are_stable_distinct_strings(self):
         codes = list(PromptReviewApprovalErrorCode)
-        self.assertEqual(len(codes), 12)
-        self.assertEqual(len(set(codes)), 12)
+        self.assertEqual(len(codes), 13)
+        self.assertEqual(len(set(codes)), 13)
         for code in codes:
             self.assertIsInstance(code, str)
 
@@ -596,7 +596,7 @@ class AuditRevisionGraphTests(ApprovalTestCase):
 
 class TwoRootsTests(ApprovalTestCase):
     def test_two_prompts_get_two_separate_approval_revisions(self):
-        other_actor = User.objects.create_user("c3a-actor-b", password="pw")
+        other_actor = User.objects.create_superuser("c3a-actor-b", password="pw")
         prompt_a = submitted_prompt(actor=self.actor, author=self.actor, languages=("en",))
         prompt_b = submitted_prompt(actor=other_actor, author=other_actor, languages=("en", "de"))
 
@@ -816,7 +816,7 @@ class QueryAndLockContractTests(TransactionTestCase):
     """
 
     def setUp(self):
-        self.actor = User.objects.create_user("c3a-lock-actor", password="pw")
+        self.actor = User.objects.create_superuser("c3a-lock-actor", password="pw")
         prompt = make_prompt(status=Workflow.STATUS_DRAFT, author=self.actor)
         submit_prompt_for_review(prompt, actor=self.actor)
         self.prompt = refetch(prompt)
@@ -966,24 +966,14 @@ class StaleCallerTests(ApprovalTestCase):
 class NoRuntimeActivationTests(TestCase):
     def test_production_definition_and_only_sanctioned_consumer(self):
         """
-        Beta 11.11C3A contract: no production module consumed
-        ``approve_prompt_review``. Beta 11.11C3B contract: exactly one
-        production consumer existed - ``prompts/admin.py``. Beta 11.11C4B
-        contract: a second sanctioned consumer now exists -
-        ``content/views/editorial.py``, which routes the Prompt "approved"
-        transition through this primitive instead of the generic
-        FSM-``+ obj.save()`` path every other editorial type still uses -
-        and no other. The definition still lives only in
-        ``prompts/review_approval.py``. Updated minimally by adding the
-        second sanctioned file to the allow-list, mirroring how C2B/C4B
-        updated C2A's equivalent test.
+        Defined once in ``prompts/review_approval.py`` and used by exactly one
+        caller, ``core/editorial_workflow.py``: no view may start a second,
+        parallel path around the role and revision checks.
         """
         import ast
         import pathlib
 
-        import content.views.editorial as editorial_views_module
-
-        import prompts.admin as admin_module
+        import core.editorial_workflow as workflow_module
         import prompts.review_approval as approval_module
 
         symbols = (
@@ -995,8 +985,7 @@ class NoRuntimeActivationTests(TestCase):
         definition_file = pathlib.Path(approval_module.__file__).resolve()
         allowed_files = {
             definition_file,
-            pathlib.Path(admin_module.__file__).resolve(),
-            pathlib.Path(editorial_views_module.__file__).resolve(),
+            pathlib.Path(workflow_module.__file__).resolve(),
         }
         project_root = definition_file.parents[1]
 
@@ -1021,65 +1010,3 @@ class NoRuntimeActivationTests(TestCase):
                 if isinstance(node, ast.Name) and node.id in symbols:
                     offenders.append(f"{py_file}: reference {node.id}")
         self.assertEqual(offenders, [])
-
-    def test_prompt_admin_imports_the_primitive_not_the_internals(self):
-        """
-        C3A contract: the prompt admin did not import the primitive. C3B
-        contract: it now imports and delegates to ``approve_prompt_review``
-        (and its error types) but still reaches for none of the C3A
-        internals - no ``build_prompt_review_payload``,
-        ``fingerprint_review_payload``, ``validate_review_binding``,
-        ``reversion.create_revision``, or FSM ``.approve()``. Inverted from
-        the C3A ``assertNotIn`` accordingly.
-        """
-        import prompts.admin
-
-        with open(prompts.admin.__file__, encoding="utf-8") as _f:
-            source = _f.read()
-        self.assertIn("approve_prompt_review", source)
-        self.assertIn("PromptReviewApprovalError", source)
-
-    def test_admin_approve_action_now_binds_approved_revision(self):
-        """
-        C3A contract: the shared admin approve path (still used by every
-        editorial type at that point) wrote no ``approved_revision``. C3B
-        contract: the prompt-specific override now binds it, exactly to the
-        already-captured ``review_revision`` - never a fresh lookup. The
-        AST-based absence-of-``create_revision``/``atomic``/internals check
-        lives in ``prompts/tests/test_admin_review_approval.py``; this test
-        only pins the resulting binding contract.
-        """
-        from django.contrib.auth.models import Group
-        from django.test import Client
-        from django.urls import reverse
-
-        editor = User.objects.create_user("c3b-editor", password="pw", is_staff=True)
-        editor.groups.add(Group.objects.get_or_create(name="Editor")[0])
-        author = User.objects.create_user("c3b-runtime-author", password="pw")
-        prompt = submitted_prompt(actor=editor, author=author)
-        review_revision_id = refetch(prompt).review_revision_id
-        client = Client()
-        client.force_login(editor)
-        client.post(
-            reverse("admin:prompts_prompt_changelist"),
-            data={"action": "action_approve", "_selected_action": [str(prompt.pk)], "index": "0"},
-            follow=True,
-        )
-        reloaded = refetch(prompt)
-        self.assertEqual(reloaded.status, Workflow.STATUS_APPROVED)
-        self.assertEqual(reloaded.review_revision_id, review_revision_id)
-        self.assertEqual(reloaded.approved_revision_id, review_revision_id)
-        self.assertEqual(reloaded.reviewed_by_id, editor.pk)
-        self.assertIsNotNone(reloaded.reviewed_at)
-
-    def test_other_editorial_admins_do_not_import_it(self):
-        import compare.admin
-        import guides.admin
-        import usecases.admin
-
-        for module in (guides.admin, usecases.admin, compare.admin):
-            with open(module.__file__, encoding="utf-8") as _f:
-                source = _f.read()
-            with self.subTest(module=module.__name__):
-                self.assertNotIn("approve_prompt_review", source)
-                self.assertNotIn("review_approval", source)

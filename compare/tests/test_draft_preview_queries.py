@@ -53,9 +53,9 @@ from django.utils import timezone, translation
 from reversion.models import Version
 
 from catalog.models import Tool
-from compare.admin import build_comparison_draft_preview_context
 from compare.models import Comparison, ComparisonToolEntry
 from compare.presentation import draft_tool_entries
+from compare.preview import build_comparison_draft_preview_context
 from compare.tests.draft_preview_fixtures import (
     add_entry,
     make_draft_comparison,

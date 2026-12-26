@@ -285,12 +285,7 @@ def publish_marker_scope():
     because ``post_revision_commit`` - the only thing that consumes an entry -
     is sent when that outermost context exits:
 
-    * the workspace publishes a single object and
-      :func:`apply_editorial_action` opens both the revision and this scope;
-    * the admin's changelist runs inside ``VersionAdmin.changelist_view``'s
-      revision, so ``EditorialWorkflowAdminMixin.changelist_view`` opens the
-      scope around it - one scope for the whole bulk selection, matching the
-      one shared revision that selection produces.
+    :func:`apply_editorial_action` opens both the revision and this scope.
 
     The ``finally`` branch is the actual guarantee. Before D1B1 the entries
     were only ever removed by the signal, so any path that aborted the outer
