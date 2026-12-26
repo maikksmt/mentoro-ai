@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:03+0100\n"
+"POT-Creation-Date: 2026-12-27 00:17+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -91,20 +91,20 @@ msgstr ""
 msgid "Flat"
 msgstr ""
 
-#: catalog/models.py:140
-#, python-format
+#: catalog/models.py:141
+#, no-python-format
 msgid "% of sales"
 msgstr ""
 
-#: catalog/models.py:141
+#: catalog/models.py:142
 msgid "Recurring"
 msgstr ""
 
-#: catalog/models.py:156
+#: catalog/models.py:157
 msgid "Affiliate-Program"
 msgstr ""
 
-#: catalog/models.py:157
+#: catalog/models.py:158
 msgid "Affiliate-Programs"
 msgstr ""
 

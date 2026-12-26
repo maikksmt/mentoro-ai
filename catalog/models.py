@@ -137,6 +137,7 @@ class PricingTier(TranslatableModel):
 class AffiliateProgram(models.Model):
     COMMISSION_CHOICES = (
         ("flat", _("Flat")),
+        # xgettext:no-python-format
         ("percent", _("% of sales")),
         ("recurring", _("Recurring")),
     )
