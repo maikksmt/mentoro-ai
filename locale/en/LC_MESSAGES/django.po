@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 23:44+0100\n"
+"POT-Creation-Date: 2026-12-27 00:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,7 +40,7 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: catalog/models.py:22 studio/documents.py:131 studio/forms/content.py:148
+#: catalog/models.py:22 studio/documents.py:131 studio/forms/content.py:149
 #: studio/forms/reference.py:53 studio/views/reference.py:319
 #: templates/catalog/tool_detail.html:62 templates/catalog/tool_list.html:136
 #: templates/studio/base.html:66
@@ -138,7 +138,7 @@ msgstr ""
 
 #: compare/models.py:146 guides/models.py:78 guides/models.py:222
 #: guides/models.py:312 prompts/models.py:70 studio/documents.py:58
-#: studio/forms/content.py:42 templates/ops/seo_check.html:41
+#: studio/forms/content.py:43 templates/ops/seo_check.html:41
 #: templates/studio/content/list.html:42 usecases/models.py:105
 msgid "Title"
 msgstr ""
@@ -194,7 +194,7 @@ msgstr ""
 msgid "Optional headline for this tool within the comparison."
 msgstr ""
 
-#: compare/models.py:345 studio/documents.py:66 studio/forms/content.py:50
+#: compare/models.py:345 studio/documents.py:66 studio/forms/content.py:51
 msgid "Summary"
 msgstr ""
 
@@ -369,7 +369,7 @@ msgid ""
 "beginner-friendly definitions."
 msgstr ""
 
-#: guides/models.py:87 studio/documents.py:135 studio/forms/content.py:150
+#: guides/models.py:87 studio/documents.py:135 studio/forms/content.py:151
 msgid "Starter guide"
 msgstr ""
 
@@ -378,7 +378,7 @@ msgid "Shown first in the guide list and used as the homepage starter CTA."
 msgstr ""
 
 #: guides/models.py:95 search/presentation.py:31 studio/content_types.py:40
-#: studio/views/content.py:386 templates/partials/_editorial_card.html:7
+#: studio/views/content.py:389 templates/partials/_editorial_card.html:7
 msgid "Guide"
 msgstr ""
 
@@ -496,15 +496,15 @@ msgstr ""
 msgid "Select the AI tool for which this prompt has been optimized."
 msgstr ""
 
-#: prompts/models.py:84 prompts/views.py:202 search/presentation.py:32
-#: studio/content_types.py:51 studio/views/content.py:386
+#: prompts/models.py:84 prompts/views.py:203 search/presentation.py:32
+#: studio/content_types.py:51 studio/views/content.py:389
 #: templates/partials/_editorial_card.html:9
 #: templates/prompts/prompt_detail.html:52
 msgid "Prompt"
 msgstr ""
 
 #: prompts/models.py:85 prompts/presentation.py:103 prompts/views.py:111
-#: prompts/views.py:201 search/presentation.py:32 studio/content_types.py:52
+#: prompts/views.py:202 search/presentation.py:32 studio/content_types.py:52
 #: templates/base.html:127 templates/base.html:159 templates/base.html:284
 #: templates/content/home.html:55 templates/content/what-to-find.html:33
 #: templates/partials/_entry_cards.html:46 templates/prompts/prompt_list.html:6
@@ -534,7 +534,7 @@ msgid "Tools"
 msgstr ""
 
 #: search/presentation.py:34 studio/content_types.py:62
-#: studio/views/content.py:386 templates/partials/_editorial_card.html:11
+#: studio/views/content.py:389 templates/partials/_editorial_card.html:11
 #: usecases/views.py:222
 msgid "Use case"
 msgstr ""
@@ -546,7 +546,7 @@ msgid "Use cases"
 msgstr ""
 
 #: search/presentation.py:37 studio/content_types.py:73
-#: studio/views/content.py:387 templates/partials/_editorial_card.html:13
+#: studio/views/content.py:390 templates/partials/_editorial_card.html:13
 msgid "Comparison"
 msgstr ""
 
@@ -657,48 +657,48 @@ msgstr ""
 msgid "Compare AI tools side by side, with strengths and weaknesses."
 msgstr ""
 
-#: studio/documents.py:59 studio/forms/content.py:43
+#: studio/documents.py:59 studio/forms/content.py:44
 #: studio/forms/reference.py:49 studio/forms/reference.py:261
 #: studio/forms/reference.py:307 studio/forms/reference.py:381
 #: templates/studio/content/editor.html:109
 msgid "Web address"
 msgstr ""
 
-#: studio/documents.py:60 studio/forms/content.py:44
+#: studio/documents.py:60 studio/forms/content.py:45
 msgid "Audience"
 msgstr ""
 
-#: studio/documents.py:61 studio/forms/content.py:45
+#: studio/documents.py:61 studio/forms/content.py:46
 msgid "Introduction"
 msgstr ""
 
-#: studio/documents.py:62 studio/forms/content.py:46
+#: studio/documents.py:62 studio/forms/content.py:47
 msgid "Main text"
 msgstr ""
 
-#: studio/documents.py:63 studio/forms/content.py:47
+#: studio/documents.py:63 studio/forms/content.py:48
 msgid "Closing"
 msgstr ""
 
-#: studio/documents.py:64 studio/forms/content.py:48
+#: studio/documents.py:64 studio/forms/content.py:49
 msgid "Short text"
 msgstr ""
 
-#: studio/documents.py:65 studio/forms/content.py:49
+#: studio/documents.py:65 studio/forms/content.py:50
 #: templates/studio/partials/editor_assets.html:20
 msgid "Heading"
 msgstr ""
 
-#: studio/documents.py:67 studio/forms/content.py:51
+#: studio/documents.py:67 studio/forms/content.py:52
 #: templates/compare/comparison_detail.html:84
 msgid "Strengths"
 msgstr ""
 
-#: studio/documents.py:68 studio/forms/content.py:52
+#: studio/documents.py:68 studio/forms/content.py:53
 msgid "Weaknesses"
 msgstr ""
 
-#: studio/documents.py:69 studio/forms/content.py:53
+#: studio/documents.py:69 studio/forms/content.py:54
 msgid "Special features"
 msgstr ""
 
@@ -736,12 +736,12 @@ msgstr ""
 msgid "deleted tool"
 msgstr ""
 
-#: studio/documents.py:129 studio/forms/content.py:147
+#: studio/documents.py:129 studio/forms/content.py:148
 #: studio/views/reference.py:275 templates/studio/base.html:65
 msgid "AI tools"
 msgstr ""
 
-#: studio/documents.py:133 studio/forms/content.py:149
+#: studio/documents.py:133 studio/forms/content.py:150
 #: studio/forms/reference.py:54 studio/views/reference.py:348
 #: templates/studio/base.html:67
 msgid "Tags"
@@ -767,127 +767,127 @@ msgstr ""
 msgid "no longer available"
 msgstr ""
 
-#: studio/forms/content.py:56
+#: studio/forms/content.py:57
 msgid ""
 "Say what readers will get. This is the headline and the search result title."
 msgstr ""
 
-#: studio/forms/content.py:57
+#: studio/forms/content.py:58
 msgid ""
 "Last part of the page's address. Leave empty to derive it from the title."
 msgstr ""
 
-#: studio/forms/content.py:58
+#: studio/forms/content.py:59
 msgid "Who is this for? For example: marketing teams, teachers, freelancers."
 msgstr ""
 
-#: studio/forms/content.py:59
+#: studio/forms/content.py:60
 msgid "Two or three sentences shown in lists and above the text."
 msgstr ""
 
-#: studio/forms/content.py:60
+#: studio/forms/content.py:61
 msgid "Optional. Without it, the tool's name is used."
 msgstr ""
 
-#: studio/forms/content.py:61
+#: studio/forms/content.py:62
 msgid "What this tool is about in the context of this comparison."
 msgstr ""
 
-#: studio/forms/content.py:63
+#: studio/forms/content.py:64
 msgid "Prompt text"
 msgstr ""
 
-#: studio/forms/content.py:63
+#: studio/forms/content.py:64
 msgid "Tips and variations"
 msgstr ""
 
-#: studio/forms/content.py:65
+#: studio/forms/content.py:66
 msgid "The prompt itself, exactly as readers should copy it."
 msgstr ""
 
-#: studio/forms/content.py:66
+#: studio/forms/content.py:67
 msgid "Optional: how to adapt the prompt, or what to watch out for."
 msgstr ""
 
-#: studio/forms/content.py:111 studio/forms/reference.py:350
+#: studio/forms/content.py:112 studio/forms/reference.py:350
 msgid "This address is already in use. Please choose another one."
 msgstr ""
 
-#: studio/forms/content.py:179
+#: studio/forms/content.py:180
 msgid "Helps readers find the guide."
 msgstr ""
 
-#: studio/forms/content.py:180
+#: studio/forms/content.py:181
 msgid "AI tools the guide deals with."
 msgstr ""
 
-#: studio/forms/content.py:181
+#: studio/forms/content.py:182
 msgid ""
 "Shown first in the guide list and linked on the homepage. Only one published "
 "guide can be the starter guide."
 msgstr ""
 
-#: studio/forms/content.py:192
+#: studio/forms/content.py:193
 msgid "AI tools this prompt was written for."
 msgstr ""
 
-#: studio/forms/content.py:193 studio/forms/reference.py:63
+#: studio/forms/content.py:194 studio/forms/reference.py:63
 msgid "Keywords, separated by commas."
 msgstr ""
 
-#: studio/forms/content.py:203
+#: studio/forms/content.py:204
 msgid "AI tools used in this use case."
 msgstr ""
 
-#: studio/forms/content.py:217
+#: studio/forms/content.py:218
 msgid "Headline of this section."
 msgstr ""
 
-#: studio/forms/content.py:218 templates/studio/partials/editor_assets.html:23
+#: studio/forms/content.py:219 templates/studio/partials/editor_assets.html:23
 msgid "Text"
 msgstr ""
 
-#: studio/forms/content.py:222
+#: studio/forms/content.py:223
 msgid "Link text"
 msgstr ""
 
-#: studio/forms/content.py:223
+#: studio/forms/content.py:224
 msgid "Taken from the linked page if you leave it empty."
 msgstr ""
 
-#: studio/forms/content.py:249
+#: studio/forms/content.py:250
 msgid "Address of another website"
 msgstr ""
 
-#: studio/forms/content.py:251
+#: studio/forms/content.py:253
 msgid "Show on the page"
 msgstr ""
 
-#: studio/forms/content.py:287
+#: studio/forms/content.py:293
 msgid "Please choose the linked page again."
 msgstr ""
 
-#: studio/forms/content.py:290
+#: studio/forms/content.py:296
 msgid "Only pages that are online can be linked."
 msgstr ""
 
-#: studio/forms/content.py:302
+#: studio/forms/content.py:308
 msgid "Choose either a page on MentoroAI or an address, not both."
 msgstr ""
 
-#: studio/forms/content.py:304
+#: studio/forms/content.py:310
 msgid "Choose a page on MentoroAI or enter an address."
 msgstr ""
 
-#: studio/forms/content.py:309
+#: studio/forms/content.py:315
 msgid "Please enter a link text."
 msgstr ""
 
-#: studio/forms/content.py:332 studio/views/content.py:387
+#: studio/forms/content.py:338 studio/views/content.py:390
 msgid "AI tool"
 msgstr ""
 
-#: studio/forms/content.py:526
+#: studio/forms/content.py:532
 msgid "This tool is already part of the comparison."
 msgstr ""
 
@@ -1055,8 +1055,8 @@ msgstr ""
 msgid "You cannot do this with this content."
 msgstr ""
 
-#: studio/messages.py:20 studio/views/content.py:358
-#: studio/views/revisions.py:109
+#: studio/messages.py:20 studio/views/content.py:356
+#: studio/views/revisions.py:107
 msgid ""
 "Something changed since you opened this page. Please check the current state "
 "and try again."
@@ -1167,44 +1167,44 @@ msgstr[1] ""
 msgid "Saved as a draft."
 msgstr ""
 
-#: studio/views/content.py:196
+#: studio/views/content.py:194
 msgid ""
 "Saved as a draft. The published version stays online until you publish again."
 msgstr ""
 
-#: studio/views/content.py:198
+#: studio/views/content.py:196
 msgid ""
 "Saved. Because the content changed, it is a draft again and needs a new "
 "review."
 msgstr ""
 
-#: studio/views/content.py:201 studio/views/media.py:217
+#: studio/views/content.py:199 studio/views/media.py:217
 #: studio/views/reference.py:181
 msgid "Saved."
 msgstr ""
 
-#: studio/views/content.py:203
+#: studio/views/content.py:201
 msgid "Nothing changed, everything is already saved."
 msgstr ""
 
-#: studio/views/content.py:234
+#: studio/views/content.py:232
 msgid "Taken back. You can continue editing."
 msgstr ""
 
-#: studio/views/content.py:276
+#: studio/views/content.py:274
 msgid "This language version is not online."
 msgstr ""
 
-#: studio/views/content.py:333
+#: studio/views/content.py:331
 #, python-format
 msgid "“%(title)s” was deleted."
 msgstr ""
 
-#: studio/views/content.py:349
+#: studio/views/content.py:347
 msgid "The last language version cannot be removed."
 msgstr ""
 
-#: studio/views/content.py:360
+#: studio/views/content.py:358
 msgid "Language version removed."
 msgstr ""
 
@@ -1365,22 +1365,22 @@ msgstr ""
 msgid "Edited"
 msgstr ""
 
-#: studio/views/revisions.py:112
+#: studio/views/revisions.py:110
 msgid "The earlier version is your current draft now."
 msgstr ""
 
-#: studio/views/revisions.py:114
+#: studio/views/revisions.py:112
 msgid "This version is identical to the current draft."
 msgstr ""
 
-#: studio/views/revisions.py:135 templates/studio/content/editor.html:3
+#: studio/views/revisions.py:133 templates/studio/content/editor.html:3
 #: templates/studio/content/editor.html:17
 #: templates/studio/partials/content_row.html:4
 #: templates/studio/partials/review_row.html:4
 msgid "Untitled"
 msgstr ""
 
-#: studio/views/revisions.py:148
+#: studio/views/revisions.py:146
 msgid "Recovered as a draft."
 msgstr ""
 
@@ -4321,93 +4321,60 @@ msgid "Glossary hover cards for terms used in content."
 msgstr ""
 
 #: templates/partials/features_open.html:43
-msgid "Editorial roles & permissions"
-msgstr ""
-
-#: templates/partials/features_open.html:45
-msgid ""
-"Finer-grained editorial roles with clearly separated editing and review "
-"rights."
-msgstr ""
-
-#: templates/partials/features_open.html:46
-msgid ""
-"Ownership-based management of content, translations and content building "
-"blocks."
-msgstr ""
-
-#: templates/partials/features_open.html:47
-msgid ""
-"Tightened, ownership-based access to preview, revision history and recovery."
-msgstr ""
-
-#: templates/partials/features_open.html:48
-msgid ""
-"A counter on the Reviews menu showing how many items are currently waiting "
-"for review."
-msgstr ""
-
-#: templates/partials/features_open.html:49
-msgid ""
-"A notice on My Content when a submitted item has been approved or sent back "
-"for changes."
-msgstr ""
-
-#: templates/partials/features_open.html:53
 msgid "Prompt Studio"
 msgstr ""
 
-#: templates/partials/features_open.html:54
+#: templates/partials/features_open.html:44
 msgid "planned"
 msgstr ""
 
-#: templates/partials/features_open.html:56
+#: templates/partials/features_open.html:46
 msgid ""
 "Model picker for each prompt (e.g., GPT-4 class, Claude, Llama) and per-"
 "model tips."
 msgstr ""
 
-#: templates/partials/features_open.html:57
+#: templates/partials/features_open.html:47
 msgid ""
 "Structured prompt templates with variables, examples, and tone/style presets."
 msgstr ""
 
-#: templates/partials/features_open.html:58
+#: templates/partials/features_open.html:48
 msgid "Guardrails: context hints, do/don’t lists, and input validation."
 msgstr ""
 
-#: templates/partials/features_open.html:59
+#: templates/partials/features_open.html:49
 msgid "One-click copy, shareable links, and export (Markdown/JSON)."
 msgstr ""
 
-#: templates/partials/features_open.html:60
+#: templates/partials/features_open.html:50
 msgid "Execution notes: record outputs to compare iterations."
 msgstr ""
 
-#: templates/partials/features_open.html:64
+#: templates/partials/features_open.html:54
 msgid "Performance & reliability"
 msgstr ""
 
-#: templates/partials/features_open.html:66
+#: templates/partials/features_open.html:56
 msgid "Image optimization and smart caching."
 msgstr ""
 
-#: templates/partials/features_open.html:67
+#: templates/partials/features_open.html:57
 msgid "Offline-friendly error pages and graceful fallbacks."
 msgstr ""
 
-#: templates/partials/features_open.html:72
+#: templates/partials/features_open.html:62
 msgid ""
 "Heads-up: Priorities may shift based on user feedback. If a feature is "
 "critical for you, please tell us!"
 msgstr ""
 
-#: templates/partials/features_open.html:78
+#: templates/partials/features_open.html:68
 #: templates/studio/partials/dialogs.html:11
 msgid "Close"
 msgstr ""
 
-#: templates/partials/features_open.html:86
+#: templates/partials/features_open.html:76
 msgid "Close modal"
 msgstr ""
 
@@ -5091,7 +5058,9 @@ msgid "Remove the %(language)s version?"
 msgstr ""
 
 #: templates/studio/content/next_step.html:47
-msgid "Its texts are removed from the draft. The version history keeps them."
+msgid ""
+"If it is online, it disappears from the website immediately. The version "
+"history keeps its texts."
 msgstr ""
 
 #: templates/studio/content/next_step.html:47
@@ -5410,6 +5379,26 @@ msgstr ""
 
 #: templates/studio/layout_examples.html:136
 msgid "Image on the left / Text on the right"
+msgstr ""
+
+#: templates/studio/layout_examples.html:151
+#: templates/studio/layout_examples.html:180
+#: templates/studio/layout_examples.html:208
+#: templates/studio/layout_examples.html:236
+#: templates/studio/layout_examples.html:264
+#: templates/studio/layout_examples.html:294
+#: templates/studio/layout_examples.html:317
+#: templates/studio/layout_examples.html:340
+#: templates/studio/layout_examples.html:371
+#: templates/studio/layout_examples.html:394
+#: templates/studio/layout_examples.html:417
+#: templates/studio/layout_examples.html:448
+#: templates/studio/layout_examples.html:471
+#: templates/studio/layout_examples.html:503
+#: templates/studio/layout_examples.html:526
+#: templates/studio/layout_examples.html:549
+#: templates/studio/layout_examples.html:578
+msgid "HTML to copy"
 msgstr ""
 
 #: templates/studio/layout_examples.html:165
