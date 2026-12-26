@@ -2,6 +2,7 @@
 workflow. Same nested-row technique as :mod:`studio.forms.content`."""
 from __future__ import annotations
 
+import uuid
 from dataclasses import dataclass
 
 from django import forms
@@ -20,6 +21,7 @@ from studio.forms.fields import (
     free_slug,
     style_fields,
 )
+from studio.state import language_name
 
 SLUG_HELP = _("Last part of the page's address. Leave empty to derive it from the name.")
 
@@ -283,7 +285,20 @@ class CategoryEditor(ReferenceEditor):
         return self.obj
 
 
+class TermInAnotherLanguage(forms.ModelChoiceField):
+    def label_from_instance(self, obj):
+        return f"{obj.term} ({language_name(obj.language)})"
+
+
 class GlossaryForm(StyledModelForm):
+    translation_of = TermInAnotherLanguage(
+        queryset=GlossaryTerm.objects.none(),
+        required=False,
+        label=_("Same term in another language"),
+        help_text=_("Readers can switch between linked terms."),
+        empty_label=_("not linked"),
+    )
+
     class Meta:
         model = GlossaryTerm
         fields = ("term", "slug", "category", "short_definition", "long_definition")
@@ -303,9 +318,29 @@ class GlossaryForm(StyledModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["slug"].required = False
+        term = self.instance
+        taken = GlossaryTerm.objects.filter(language=term.language).exclude(
+            translation_group=term.translation_group
+        ).values("translation_group")
+        self.fields["translation_of"].queryset = (
+            GlossaryTerm.objects.exclude(language=term.language).exclude(translation_group__in=taken)
+        )
+        self.linked = GlossaryTerm.objects.filter(
+            translation_group=term.translation_group
+        ).exclude(language=term.language).first()
+        self.initial["translation_of"] = self.linked and self.linked.pk
+
+    def _link(self, other):
+        """Join the chosen term's group, or leave the shared one."""
+        if other is not None:
+            self.instance.translation_group = other.translation_group
+        elif self.linked is not None:
+            self.instance.translation_group = uuid.uuid4()
 
     def clean(self):
         cleaned = super().clean()
+        if "translation_of" in cleaned:
+            self._link(cleaned["translation_of"])
         same_language = GlossaryTerm.objects.filter(language=self.instance.language)
         slug = cleaned.get("slug") or self.initial.get("slug")
         if "slug" in cleaned:

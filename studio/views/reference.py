@@ -12,17 +12,17 @@ from dataclasses import dataclass, field
 
 import reversion
 from django.contrib import messages
+from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models import Count, F, Q
 from django.http import Http404
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.functional import Promise
-from django.utils.translation import get_language
+from django.utils.translation import get_language, gettext_lazy
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy
 from taggit.models import Tag
 
 from catalog.deletion import comparisons_using
@@ -169,8 +169,25 @@ class ReferenceEditView(ReferenceView):
 
     def post(self, request, pk=None):
         language = edited_language(request, get_language())
+        try:
+            saved, response = self.save(request, pk, language)
+        except IntegrityError:
+            # Someone took the same address or link between check and save.
+            editor = self.editor(self.load(pk), language, request.POST, request.FILES)
+            editor.is_valid()
+            return self.show(editor, status=409, form_error=_("Somebody else saved a matching entry at the same moment. Please check your input and save again."))
+        if response is not None:
+            return response
+        messages.success(request, _("Saved."))
+        return redirect(self.saved_url(saved, language))
+
+    def save(self, request, pk, language):
+        """``(saved object, None)`` or ``(None, page explaining the problem)``."""
+        saved = None
         with transaction.atomic():
             obj = self.load(pk, lock=True)
+            if obj.pk is None and not self.allowed("add"):
+                raise PermissionDenied
             token = self.token(obj)
             conflict = pk is not None and request.POST.get("token", "") != token
             editor = self.editor(obj, language, request.POST, request.FILES)
@@ -180,14 +197,15 @@ class ReferenceEditView(ReferenceView):
         if conflict:
             # The page now carries the current token: saving again is the
             # deliberate decision to overwrite.
-            return self.show(
+            return None, self.show(
                 editor, status=409,
                 form_error=_("Somebody else changed this entry in the meantime. Your input is still here; save again to overwrite the other change."),
             )
         if not valid:
-            return self.show(editor, status=422, form_error=_("Nothing was saved yet. Please check the marked fields."))
-        messages.success(request, _("Saved."))
-        return redirect(self.saved_url(saved, language))
+            return None, self.show(
+                editor, status=422, form_error=_("Nothing was saved yet. Please check the marked fields.")
+            )
+        return saved, None
 
     def store(self, editor):
         if not self.is_versioned:

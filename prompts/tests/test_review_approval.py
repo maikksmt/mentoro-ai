@@ -982,6 +982,7 @@ class NoRuntimeActivationTests(TestCase):
         import pathlib
 
         import content.views.editorial as editorial_views_module
+
         import prompts.admin as admin_module
         import prompts.review_approval as approval_module
 

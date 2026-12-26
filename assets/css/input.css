@@ -1943,3 +1943,29 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     object-fit: contain;
     background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
 }
+
+/* Soft badges carry status text: tinted surface, normal text colour, so every
+   tone stays readable in both themes. */
+.studio .badge-soft {
+    color: var(--color-base-content);
+    background: color-mix(in oklab, var(--badge-color, var(--color-base-content)) 20%, var(--color-base-100));
+    border-color: transparent;
+}
+
+.studio .badge-outline {
+    color: var(--color-base-content);
+}
+
+.studio .select {
+    padding-right: 2rem;
+    text-overflow: ellipsis;
+}
+
+.studio .join .btn-active {
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+}
+
+[data-theme="mentoroai-dark"] .studio .tox:not(.tox-tinymce-inline) :is(.tox-editor-header, .tox-toolbar, .tox-toolbar__primary, .tox-toolbar__overflow, .tox-statusbar, .tox-edit-area__iframe) {
+    background-color: var(--color-base-200);
+}

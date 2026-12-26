@@ -10,6 +10,7 @@ from core.models import EditorialWorkflowNotification
 from studio.access import EditorialView, StudioView
 from studio.content_types import CONTENT_TYPES, content_type_for
 from studio.queries import recent_rows, review_count, review_rows, status_counts
+from studio.state import best_title
 
 
 def feedback_entries(user, limit: int = 10):
@@ -18,7 +19,9 @@ def feedback_entries(user, limit: int = 10):
     for entry in entries:
         model = entry.content_type.model_class()
         entry.spec = content_type_for(model)
-        entry.exists = model._default_manager.filter(pk=entry.object_id, author=user).exists()
+        content = model._default_manager.filter(pk=entry.object_id, author=user).first()
+        entry.exists = content is not None
+        entry.title = best_title(content)[0] if content else entry.content_label
         entry.is_rework = entry.event_type == EditorialWorkflowNotification.REWORK_REQUESTED
     return entries
 

@@ -108,7 +108,7 @@
         });
     }
 
-    var FULL_TOOLBAR = 'styles | bold italic underline | bullist numlist | link image table codesample blockquote | ' +
+    var FULL_TOOLBAR = 'styles | bold italic link image | bullist numlist | table codesample blockquote underline | ' +
         'alignleft aligncenter alignright | undo redo | removeformat charmap emoticons media searchreplace visualblocks code fullscreen';
     var COMPACT_TOOLBAR = 'bold italic | bullist numlist | link image | styles table code fullscreen';
 

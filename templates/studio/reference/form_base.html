@@ -12,7 +12,7 @@
         {% if can_save %}<button class="btn btn-sm btn-primary" data-save-button>{% trans "Save" %}</button>{% endif %}
     </div>
     {% if form_error %}<div class="alert alert-error alert-soft mb-4" role="alert" tabindex="-1" data-form-error>{% heroicon_outline "exclamation-triangle" size=22 aria_hidden="true" %}<span class="text-base-content">{{ form_error }}</span></div>{% endif %}
-    {% if languages %}<nav class="studio-tabs" aria-label="{% trans "Language of the content" %}">{% for code, exists in languages %}<a href="?content={{ code }}" class="studio-tab{% if code == language %} is-active{% endif %}"{% if code == language %} aria-current="page"{% endif %}><span class="font-medium">{{ code|language_label }}</span>{% if obj.pk or link_choices %}{% if not exists %}<span class="text-xs studio-warn">{% trans "missing" %}</span>{% endif %}{% endif %}</a>{% endfor %}</nav>{% endif %}
+    {% if languages %}<nav class="studio-tabs" aria-label="{% trans "Language of the content" %}">{% for code, exists in languages %}<a href="?content={{ code }}" class="studio-tab{% if code == language %} is-active{% endif %}"{% if code == language %} aria-current="page"{% endif %}><span class="font-medium">{{ code|language_label }}</span>{% if obj.pk %}{% if not exists %}<span class="text-xs studio-warn">{% trans "missing" %}</span>{% endif %}{% endif %}</a>{% endfor %}</nav>{% endif %}
     <fieldset{% if not can_save %} disabled{% endif %}>{% block fields %}{% endblock %}</fieldset>
     <input type="hidden" name="form-complete" value="1">
 </form>

@@ -197,7 +197,7 @@ def compare(before: list[Block], after: list[Block]) -> list[Change]:
     return changes
 
 
-_BLOCK_END = re.compile(r"<br\s*/?>|</(?:p|h[1-6]|li|tr|div|blockquote|pre|figcaption|section)>", re.I)
+_BLOCK_END = re.compile(r"<br\s*/?>|</(?:p|h[1-6]|li|tr|div|blockquote|pre|figcaption|section)>", re.IGNORECASE)
 _TAG = re.compile(r"<[^>]*>")
 
 

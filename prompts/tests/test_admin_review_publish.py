@@ -679,6 +679,7 @@ class NoDuplicatedLogicTests(TestCase):
 
     def test_both_routes_use_only_the_public_d2_surface(self):
         import content.views.editorial as editorial_module
+
         import prompts.admin as admin_module
 
         for module in (admin_module, editorial_module):
@@ -699,6 +700,7 @@ class NoRuntimeActivationTests(TestCase):
         in exactly one. Mirrors the equivalent C2A/C3A allow-list tests.
         """
         import content.views.editorial as editorial_views_module
+
         import prompts.admin as admin_module
         import prompts.review_publish as publish_module
 

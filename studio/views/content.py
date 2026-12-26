@@ -6,9 +6,8 @@ from django.http import Http404, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import translation
-from django.utils.translation import get_language
+from django.utils.translation import get_language, ngettext
 from django.utils.translation import gettext as _
-from django.utils.translation import ngettext
 
 from core.editorial_actions import EditorialAction
 from core.editorial_content import (
@@ -167,7 +166,7 @@ class ContentEditView(EditorMixin, ContentObjectView):
     def default_language(self) -> str:
         stored = self.obj.get_available_languages()
         current = get_language()
-        return current if current in stored or not stored else sorted(stored)[0]
+        return current if current in stored or not stored else min(stored)
 
     def get(self, request, type_key, pk):
         return self.render_editor(ContentEditor(self.obj, edited_language(request, self.default_language())))
@@ -251,7 +250,7 @@ class ContentActionView(ContentObjectView):
     def back(self, request):
         language = request.POST.get("content_language", "")
         if language not in CONTENT_LANGUAGES:
-            language = sorted(self.obj.get_available_languages() or [get_language()])[0]
+            language = min(self.obj.get_available_languages() or [get_language()])
         return editor_url(self.spec, self.obj, language)
 
 
@@ -359,7 +358,7 @@ class TranslationDeleteView(ContentObjectView):
             messages.error(request, _("Something changed since you opened this page. Please check the current state and try again."))
             return redirect(editor_url(self.spec, self.obj, language))
         messages.success(request, _("Language version removed."))
-        remaining = sorted(code for code in stored if code != language)[0]
+        remaining = min(code for code in stored if code != language)
         return redirect(editor_url(self.spec, self.obj, remaining))
 
 

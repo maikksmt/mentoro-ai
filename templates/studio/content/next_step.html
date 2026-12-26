@@ -1,6 +1,6 @@
 {% load i18n studio %}
 {% if not row %}
-    <p class="studio-help mt-1">{% trans "Save your text as a draft. Nobody else sees it until you submit it for review." %}</p>
+    <p class="studio-help mt-1">{% trans "Save your text as a draft. Until you submit it for review, only you and the administrators can see it." %}</p>
 {% else %}
     <div class="md:hidden mt-2">{% include "studio/partials/row_status.html" %}</div>
     {% if "submit_for_review" in actions %}

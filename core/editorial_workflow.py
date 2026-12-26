@@ -26,7 +26,10 @@ from core.editorial_payload import editorial_fingerprint
 from prompts.models import Prompt
 from prompts.review_approval import PromptReviewApprovalError, approve_prompt_review
 from prompts.review_publish import PromptReviewPublishError, publish_prompt_review
-from prompts.review_submission import PromptReviewSubmissionError, submit_prompt_for_review
+from prompts.review_submission import (
+    PromptReviewSubmissionError,
+    submit_prompt_for_review,
+)
 
 
 class Refusal(StrEnum):

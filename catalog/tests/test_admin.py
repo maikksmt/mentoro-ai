@@ -1,3 +1,4 @@
+from core.admin import TranslatableTinyMCEMixin
 from django.contrib import admin as django_admin
 from django.db import models
 from django.test import RequestFactory, TestCase
@@ -9,7 +10,6 @@ from catalog.admin import (
     ToolAdmin,
 )
 from catalog.models import AffiliateProgram, Category, PricingTier, Tool
-from core.admin import TranslatableTinyMCEMixin
 
 
 class CatalogAdminSmokeTests(TestCase):

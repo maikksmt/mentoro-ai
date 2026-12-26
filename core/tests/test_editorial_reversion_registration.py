@@ -395,12 +395,13 @@ class EditorialReversionFailFastTests(SimpleTestCase):
 class AdminInstantiationDoesNotChangeGraphTests(SimpleTestCase):
     def test_instantiating_the_editorial_admins_leaves_the_manifest_intact(self):
         from compare.admin import ComparisonAdmin
-        from compare.models import Comparison
         from guides.admin import GuideAdmin
-        from guides.models import Guide
         from prompts.admin import PromptAdmin
-        from prompts.models import Prompt
         from usecases.admin import UseCaseAdmin
+
+        from compare.models import Comparison
+        from guides.models import Guide
+        from prompts.models import Prompt
         from usecases.models import UseCase
 
         before = {
