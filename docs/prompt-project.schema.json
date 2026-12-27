@@ -1,0 +1,475 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MentoroAI prompt project",
+  "description": "Export of the public Prompt Studio. Files are at most 5 MB. Unknown properties are ignored on import.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "project"
+  ],
+  "properties": {
+    "format": {
+      "enum": [
+        "mentoroai-prompt-project"
+      ]
+    },
+    "version": {
+      "enum": [
+        1
+      ]
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/line"
+        },
+        "mode": {
+          "enum": [
+            "create",
+            "improve"
+          ]
+        },
+        "level": {
+          "enum": [
+            "basic",
+            "advanced"
+          ]
+        },
+        "profile": {
+          "enum": [
+            "general",
+            "writing",
+            "learning",
+            "research",
+            "summary",
+            "ideas",
+            "work",
+            "code",
+            "agent",
+            "data",
+            "image"
+          ]
+        },
+        "target": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "chat",
+                "agent",
+                "api",
+                "image"
+              ]
+            },
+            "product": {
+              "$ref": "#/$defs/line"
+            },
+            "family": {
+              "$ref": "#/$defs/line"
+            },
+            "model": {
+              "$ref": "#/$defs/line"
+            },
+            "environment": {
+              "$ref": "#/$defs/line"
+            },
+            "environmentName": {
+              "$ref": "#/$defs/line"
+            }
+          }
+        },
+        "promptLanguage": {
+          "enum": [
+            "en",
+            "de"
+          ]
+        },
+        "style": {
+          "enum": [
+            "structured",
+            "compact"
+          ]
+        },
+        "output": {
+          "enum": [
+            "markdown",
+            "plain"
+          ]
+        },
+        "fields": {
+          "type": "object",
+          "description": "Text per field; the keys are listed in static/js/prompt-studio/fields.js.",
+          "additionalProperties": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "input": {
+                "$ref": "#/$defs/text"
+              },
+              "output": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          },
+          "maxItems": 20
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/line"
+              },
+              "title": {
+                "$ref": "#/$defs/line"
+              },
+              "text": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          },
+          "maxItems": 30
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          },
+          "maxItems": 200
+        },
+        "off": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          },
+          "maxItems": 200
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/line"
+              },
+              "meaning": {
+                "$ref": "#/$defs/text"
+              },
+              "example": {
+                "$ref": "#/$defs/text"
+              },
+              "value": {
+                "$ref": "#/$defs/text"
+              },
+              "required": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "maxItems": 60
+        },
+        "original": {
+          "$ref": "#/$defs/text"
+        },
+        "free": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200000,
+          "description": "Freely edited prompt that replaces the form, or null."
+        },
+        "dismissed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          },
+          "maxItems": 200
+        },
+        "versions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/version"
+          },
+          "maxItems": 40
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "maxLength": 200000
+    },
+    "line": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "version": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/line"
+        },
+        "name": {
+          "$ref": "#/$defs/line"
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        },
+        "created": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "ISO 8601"
+        },
+        "state": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "create",
+                "improve"
+              ]
+            },
+            "level": {
+              "enum": [
+                "basic",
+                "advanced"
+              ]
+            },
+            "profile": {
+              "enum": [
+                "general",
+                "writing",
+                "learning",
+                "research",
+                "summary",
+                "ideas",
+                "work",
+                "code",
+                "agent",
+                "data",
+                "image"
+              ]
+            },
+            "target": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "chat",
+                    "agent",
+                    "api",
+                    "image"
+                  ]
+                },
+                "product": {
+                  "$ref": "#/$defs/line"
+                },
+                "family": {
+                  "$ref": "#/$defs/line"
+                },
+                "model": {
+                  "$ref": "#/$defs/line"
+                },
+                "environment": {
+                  "$ref": "#/$defs/line"
+                },
+                "environmentName": {
+                  "$ref": "#/$defs/line"
+                }
+              }
+            },
+            "promptLanguage": {
+              "enum": [
+                "en",
+                "de"
+              ]
+            },
+            "style": {
+              "enum": [
+                "structured",
+                "compact"
+              ]
+            },
+            "output": {
+              "enum": [
+                "markdown",
+                "plain"
+              ]
+            },
+            "fields": {
+              "type": "object",
+              "description": "Text per field; the keys are listed in static/js/prompt-studio/fields.js.",
+              "additionalProperties": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "examples": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "output": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              },
+              "maxItems": 20
+            },
+            "sections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/line"
+                  },
+                  "title": {
+                    "$ref": "#/$defs/line"
+                  },
+                  "text": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              },
+              "maxItems": 30
+            },
+            "order": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/line"
+              },
+              "maxItems": 200
+            },
+            "off": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/line"
+              },
+              "maxItems": 200
+            },
+            "variables": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "$ref": "#/$defs/line"
+                  },
+                  "meaning": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "example": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "value": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "required": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "maxItems": 60
+            },
+            "original": {
+              "$ref": "#/$defs/text"
+            },
+            "free": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200000,
+              "description": "Freely edited prompt that replaces the form, or null."
+            }
+          }
+        },
+        "text": {
+          "type": "string",
+          "description": "Finished prompt, for reading only; recalculated on import."
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/line"
+              },
+              "system": {
+                "$ref": "#/$defs/line"
+              },
+              "date": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "response": {
+                "$ref": "#/$defs/text"
+              },
+              "note": {
+                "$ref": "#/$defs/text"
+              },
+              "ratings": {
+                "type": "object",
+                "properties": {
+                  "task": {
+                    "enum": [
+                      "",
+                      "yes",
+                      "partly",
+                      "no"
+                    ]
+                  },
+                  "facts": {
+                    "enum": [
+                      "",
+                      "yes",
+                      "partly",
+                      "no"
+                    ]
+                  },
+                  "relevance": {
+                    "enum": [
+                      "",
+                      "yes",
+                      "partly",
+                      "no"
+                    ]
+                  },
+                  "format": {
+                    "enum": [
+                      "",
+                      "yes",
+                      "partly",
+                      "no"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "maxItems": 40
+        }
+      }
+    }
+  }
+}
