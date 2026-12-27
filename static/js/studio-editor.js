@@ -160,6 +160,9 @@
             quickbars_image_toolbar: 'chooseimage describeimage | alignleft aligncenter alignright',
             toolbar: toolbarFor(textarea, full),
             toolbar_mode: 'sliding',
+            // The height reserved by .studio-control; without it the editor
+            // starts at 400px and jumps when it has measured its text.
+            height: full ? 360 : 170,
             min_height: full ? 360 : 170,
             max_height: full ? 900 : 480,
             autoresize_bottom_margin: 16,

@@ -2011,7 +2011,7 @@ msgstr "Nachname"
 
 #: templates/account/dashboard.html:30
 msgid "Save author name"
-msgstr "Namen des Autors speichern"
+msgstr "Autorennamen speichern"
 
 #: templates/account/dashboard.html:35
 msgid "Account overview"
@@ -2168,7 +2168,7 @@ msgstr "E-Mail-Adressen verwalten"
 #: templates/base.html:124 templates/base.html:176
 #: templates/partials/author_info_card.html:44
 msgid "Login"
-msgstr "Login"
+msgstr "Anmelden"
 
 #: templates/account/login.html:10
 msgid "Login for MentoroAI."
@@ -2220,7 +2220,7 @@ msgstr "Erstellen Sie ein kostenloses Konto"
 #: templates/account/logout.html:29 templates/base.html:122
 #: templates/base.html:173
 msgid "Logout"
-msgstr "Logout"
+msgstr "Abmelden"
 
 #: templates/account/logout.html:10
 msgid "Logout for MentoroAI."
