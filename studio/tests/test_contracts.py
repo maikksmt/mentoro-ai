@@ -108,7 +108,36 @@ class NeverPublishedTests(StudioContractTests):
             self.assertEqual(self.client.get(f"/en/preview/{key}/{draft.pk}/").status_code, 404)
 
 
+class LongTitleTests(StudioContractTests):
+    def test_a_pasted_line_break_does_not_end_up_in_the_title(self):
+        obj = make_content("guides", self.author)
+        edit(self.as_author, obj, title="A title \r\n over two lines")
+        self.assertEqual(text_of(obj).title, "A title over two lines")
+
+
+class NextStepTests(StudioContractTests):
+    def test_the_bar_that_stays_in_view_offers_the_next_step(self):
+        for obj, client, label in (
+            (make_content("prompts", self.author), self.as_author, "Submit"),
+            (act(make_submitted("prompts", self.author), (APPROVE, self.editor)), self.as_author, "Publish"),
+            (make_submitted("prompts", self.author), self.as_admin, "Review"),
+            (make_submitted("prompts", self.author), self.as_author, None),
+        ):
+            page = html.fromstring(client.get(url_for("content_edit", obj)).content.decode())
+            shortcuts = page.xpath("//*[@data-press='main-action']")
+            with self.subTest(label=label):
+                self.assertEqual([link.text for link in shortcuts], [label] if label else [])
+                self.assertEqual(len(page.xpath("//*[@id='main-action']")), len(shortcuts))
+
+
 class FeedbackTests(StudioContractTests):
+    def test_what_needs_work_comes_first(self):
+        rework, approved = (make_submitted("guides", self.author, title=title) for title in ("Older", "Newer"))
+        decide(self.as_editor, rework, "rework", "Please shorten.")
+        decide(self.as_editor, approved, "approve")
+        page = self.as_author.get(reverse("studio:dashboard")).content.decode()
+        self.assertLess(page.index("Older en"), page.index("Newer en"))
+
     def test_the_reason_is_plain_text_in_the_words_of_the_reviewer(self):
         reason = "<script>alert(1)</script><b>first line</b>\nsecond line"
         for key in MODELS:
@@ -229,3 +258,4 @@ class GermanTests(SimpleTestCase):
                 texts = re.findall(r'^msgstr(?:\[\d\])? ((?:".*"\n?)+)', entry, re.MULTILINE)
                 self.assertTrue(texts)
                 self.assertTrue(all(text.replace('"', "").strip() for text in texts))
+                self.assertNotRegex(" ".join(texts), r"(?i)\b(du|dir|dich|dein(e[nmrs]?)?|euch|euer)\b", "The Studio says Sie.")

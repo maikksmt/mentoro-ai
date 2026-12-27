@@ -61,7 +61,7 @@
 
 <p class="text-sm text-base-content/70 mb-2" role="status">{% blocktrans count total=page.paginator.count %}{{ total }} entry{% plural %}{{ total }} entries{% endblocktrans %}{% if filters.is_narrowed %} · <a class="link" href="?{% if filters.scope == 'all' %}scope=all{% endif %}">{% trans "Clear filters" %}</a>{% endif %}</p>
 {% if page.rows %}
-    <ul class="studio-list">{% for row in page.rows %}{% if filters.scope == "all" or filters.author %}{% include "studio/partials/content_row.html" with show_type=True show_author=True %}{% else %}{% include "studio/partials/content_row.html" with show_type=True %}{% endif %}{% endfor %}</ul>
+    <ul class="studio-list is-compact">{% for row in page.rows %}{% if filters.scope == "all" or filters.author %}{% include "studio/partials/content_row.html" with show_type=True show_author=True %}{% else %}{% include "studio/partials/content_row.html" with show_type=True %}{% endif %}{% endfor %}</ul>
     {% include "studio/partials/pagination.html" %}
 {% elif filters.is_narrowed %}
     <div class="studio-empty"><p>{% trans "Nothing matches these filters." %}</p></div>

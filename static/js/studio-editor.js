@@ -70,6 +70,31 @@
         }
     });
 
+    // The bar repeats the next step, so it is reachable from anywhere in a
+    // long text. Without JavaScript the link leads to the panel.
+    form.addEventListener('click', function (event) {
+        var shortcut = event.target.closest('[data-press]');
+        var target = shortcut && document.getElementById(shortcut.dataset.press);
+        if (!target) return;
+        event.preventDefault();
+        target.click();
+    });
+
+    // A title is one line of text, however many lines it needs on the screen.
+    form.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' && event.target.matches('[data-single-line]')) event.preventDefault();
+    });
+    form.querySelectorAll('[data-single-line]').forEach(function (field) {
+        function fit() {
+            field.style.height = 'auto';
+            field.style.height = field.scrollHeight + field.offsetHeight - field.clientHeight + 'px';
+        }
+        field.addEventListener('input', fit);
+        window.addEventListener('resize', fit);
+        document.fonts.ready.then(fit);
+        fit();
+    });
+
     function save() {
         var button = form.querySelector('[data-save-button]');
         if (button) form.requestSubmit(button);

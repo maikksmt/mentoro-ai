@@ -1268,6 +1268,12 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
    tokens so light and dark follow automatically. Prefixed `studio-`;
    the public site uses none of them.
    =========================================================== */
+/* The dark theme's line colour is darker than its surface and all but
+   invisible. In the Studio, lines separate rows and fields. */
+[data-theme="mentoroai-dark"] .studio {
+    --color-base-300: color-mix(in oklab, var(--color-base-content) 24%, var(--color-base-100));
+}
+
 .studio-frame {
     display: flex;
     min-height: 100vh;
@@ -1480,20 +1486,46 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
 }
 
+/* Long lists on wide screens: title and details share one line. */
+@media (min-width: 1024px) {
+    .studio-list.is-compact .studio-row {
+        flex-wrap: nowrap;
+        min-height: 3rem;
+        padding-block: 0.375rem;
+    }
+
+    .studio-list.is-compact .studio-row > .grow {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: baseline;
+        column-gap: 1.25rem;
+    }
+
+    .studio-list.is-compact .studio-row-note {
+        grid-column: 1 / -1;
+        margin-top: 0;
+    }
+
+    .studio-list.is-compact .studio-row-side {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+        justify-content: flex-end;
+        min-width: 11rem;
+    }
+}
+
 .studio-row-note {
     margin-top: 0.375rem;
     font-size: 0.875rem;
     overflow-wrap: anywhere;
 }
 
+/* Small screens: one compact line per number, so the work itself stays in
+   view. Wide screens: tiles. */
 .studio-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-    border: 1px solid var(--color-base-300);
-    border-radius: var(--radius-box);
-    overflow: hidden;
-    gap: 1px;
-    background: var(--color-base-300);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
 .studio-stats > li {
@@ -1502,10 +1534,14 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 
 .studio-stat {
     display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 0.75rem 1rem;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.75rem;
     font-size: 0.875rem;
+    line-height: 1.25;
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-field);
     background: var(--color-base-100);
 }
 
@@ -1520,9 +1556,41 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 .studio-stat-number {
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: 1.625rem;
-    line-height: 1.2;
+    font-size: 1.0625rem;
     font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+    .studio-stats > .is-zero {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .studio-stats {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1px;
+        overflow: hidden;
+        border: 1px solid var(--color-base-300);
+        border-radius: var(--radius-box);
+        background: var(--color-base-300);
+    }
+
+    .studio-stat {
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 1;
+        gap: 0;
+        padding: 0.75rem 1rem;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .studio-stat-number {
+        font-size: 1.625rem;
+        line-height: 1.2;
+    }
 }
 
 .studio-choice {
@@ -1696,6 +1764,43 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     }
 }
 
+/* On a phone the buttons take the first line and the state gets its own. */
+.studio-editor-state {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+@media (max-width: 639px) {
+    .studio-editor-bar {
+        flex-wrap: wrap;
+        row-gap: 0.25rem;
+    }
+
+    .studio-editor-bar > .btn-ghost {
+        margin-right: auto;
+    }
+
+    .studio-editor-state {
+        flex-basis: 100%;
+        order: 9;
+    }
+}
+
+.studio-jump {
+    display: none;
+}
+
+@media (max-width: 1199px) {
+    .studio-jump {
+        display: flex;
+        width: fit-content;
+        margin-inline: auto;
+        position: sticky;
+        bottom: 1rem;
+        box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+    }
+}
+
 .studio-editor-grid {
     display: grid;
     gap: 2rem;
@@ -1750,8 +1855,13 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     height: auto;
     padding-block: 0.5rem;
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: clamp(1.1875rem, 1rem + 1vw, 1.5rem);
+    line-height: 1.3;
     font-weight: 600;
+    min-height: 0;
+    white-space: pre-wrap;
+    overflow: hidden;
+    resize: none;
 }
 
 .studio-details {
@@ -1968,4 +2078,17 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 
 [data-theme="mentoroai-dark"] .studio .tox:not(.tox-tinymce-inline) :is(.tox-editor-header, .tox-toolbar, .tox-toolbar__primary, .tox-toolbar__overflow, .tox-statusbar, .tox-edit-area__iframe) {
     background-color: var(--color-base-200);
+}
+
+.studio :is(.input, .textarea)::placeholder {
+    color: color-mix(in oklab, var(--color-base-content) 72%, transparent);
+}
+
+[data-theme="mentoroai-dark"] .studio .btn-error {
+    color: #fff;
+}
+
+/* The bar normally closes the gap to the top of the page; not over a message. */
+.studio [data-messages]:not(:empty) ~ form .studio-editor-bar {
+    margin-top: 0;
 }

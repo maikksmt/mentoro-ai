@@ -139,3 +139,4 @@ node_modules/
 #!**/migrations/__init__.py
 
 *.sh
+!/e2e/run.sh

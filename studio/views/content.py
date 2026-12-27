@@ -92,6 +92,7 @@ class EditorMixin:
     def render_editor(self, editor: ContentEditor, *, token="", status=200, **extra):
         obj = editor.obj
         saved = obj.pk is not None
+        actions = available_actions(self.actor, obj) if saved else ()
         row = build_row(self.spec, obj) if saved else None
         others = [code for code in CONTENT_LANGUAGES if code != editor.language]
         reference = None
@@ -112,7 +113,8 @@ class EditorMixin:
                 "reference": reference,
                 "token": token or (content_token(obj) if saved else ""),
                 "workflow_token": workflow_token(obj) if saved else "",
-                "actions": available_actions(self.actor, obj) if saved else (),
+                "actions": actions,
+                "main_action": self.main_action(obj, actions) if saved else "",
                 "needs_new_review": saved and needs_new_review(obj),
                 "incomplete": [language_name(code) for code in incomplete_languages(obj) if code] if saved else [],
                 "can_delete": saved and self.actor.can_delete(obj),
@@ -120,6 +122,16 @@ class EditorMixin:
             },
             status=status,
         )
+
+    def main_action(self, obj, actions):
+        """Short name of the next step, for the bar that stays in view. The
+        button itself is in the panel "Next step"."""
+        if obj.status == "review" and obj.author_id != self.request.user.pk:
+            return _("Review")
+        for action, label in (("submit_for_review", _("Submit")), ("publish", _("Publish")), ("approve", _("Approve"))):
+            if action in actions:
+                return label
+        return ""
 
     def invalid(self, editor: ContentEditor, **extra):
         count = editor.error_count

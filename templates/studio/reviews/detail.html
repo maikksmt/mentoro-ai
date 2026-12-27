@@ -10,6 +10,7 @@
     <div class="min-w-0 space-y-8">
         {% if changes is not None %}<section aria-labelledby="changes-heading"><h2 id="changes-heading" class="studio-h2 mb-3">{% trans "Changes since the last publication" %}</h2>{% include "studio/partials/changes.html" %}</section>{% endif %}
         <section aria-labelledby="content-heading"><h2 id="content-heading" class="studio-h2 mb-3">{% trans "Submitted content" %}</h2><div class="studio-panel" lang="{{ language }}">{% include "studio/partials/blocks.html" with blocks=document %}</div></section>
+        <a class="btn studio-jump" href="#decision">{% heroicon_outline "arrow-down" size=18 aria_hidden="true" %}{% trans "Go to the decision" %}</a>
     </div>
     <aside><form method="post" class="studio-panel lg:sticky lg:top-4" id="decision">
         {% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="content_language" value="{{ language }}">

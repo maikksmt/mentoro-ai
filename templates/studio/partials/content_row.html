@@ -1,8 +1,8 @@
 {% load i18n studio %}
 <li class="studio-row">
     <div class="min-w-0 grow">
-        <a class="studio-row-title" href="{% url 'studio:content_edit' row.spec.key row.obj.pk %}?content={{ row.edit_language }}">{{ row.title|default:_("Untitled") }}</a>
-        {% if row.title_is_foreign %}<span class="text-xs text-base-content/70">({{ row.title_language|language_label }})</span>{% endif %}
+        <div><a class="studio-row-title" href="{% url 'studio:content_edit' row.spec.key row.obj.pk %}?content={{ row.edit_language }}">{{ row.title|default:_("Untitled") }}</a>
+        {% if row.title_is_foreign %}<span class="text-xs text-base-content/70">({{ row.title_language|language_label }})</span>{% endif %}</div>
         <p class="studio-row-meta">
             {% if show_type %}<span>{{ row.spec.label }}</span>{% endif %}
             {% if show_author %}<span>{{ row.obj.author|person }}</span>{% endif %}

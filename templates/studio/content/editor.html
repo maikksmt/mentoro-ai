@@ -13,8 +13,8 @@
 
     <div class="studio-editor-bar">
         <a href="{{ list_url }}" class="btn btn-ghost btn-square btn-sm" aria-label="{% blocktrans with name=spec.label_plural %}Back to {{ name }}{% endblocktrans %}">{% heroicon_outline "arrow-left" size=20 aria_hidden="true" %}</a>
-        <div class="min-w-0 grow">
-            <p class="text-sm font-medium truncate">{{ spec.label }}{% if row %} · {{ row.title|default:_("Untitled") }}{% endif %}</p>
+        <div class="studio-editor-state">
+            <p class="text-sm font-medium truncate max-sm:sr-only">{{ spec.label }}{% if row %} · {{ row.title|default:_("Untitled") }}{% endif %}</p>
             <p class="text-xs text-base-content/70" data-save-state role="status"
                data-text-dirty="{% trans "Unsaved changes" %}" data-text-saving="{% trans "Saving…" %}">{% if row %}{% blocktrans with date=obj.updated_at|date:"SHORT_DATETIME_FORMAT" %}Saved {{ date }}{% endblocktrans %}{% else %}{% trans "Not saved yet" %}{% endif %}</p>
         </div>
@@ -23,6 +23,7 @@
             <a class="btn btn-sm" href="{% url 'studio:content_preview' spec.key obj.pk language %}" target="_blank" rel="noopener" data-preview-link
                data-dirty-note="{% trans "The preview shows the last saved version. Save first to see your latest changes." %}">{% heroicon_outline "eye" size=18 aria_hidden="true" %}<span class="max-sm:sr-only">{% trans "Preview" %}</span></a>
         {% endif %}
+        {% if main_action and not conflict %}<a class="btn btn-sm" href="#next-heading" data-press="main-action">{{ main_action }}</a>{% endif %}
         {% if conflict %}
             <button class="btn btn-sm btn-warning" name="overwrite" value="{{ overwrite_token }}">{% trans "Save anyway" %}</button>
         {% else %}

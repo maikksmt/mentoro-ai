@@ -88,7 +88,8 @@ class TextForm(forms.ModelForm):
         return cleaned
 
     def clean_title(self):
-        return self.cleaned_data["title"].strip()
+        # The field wraps long titles, so a pasted line break is possible.
+        return " ".join(self.cleaned_data["title"].split())
 
 
 class RootTextForm(TextForm):

@@ -62,7 +62,11 @@ def studio_field(field, *, hide_label: bool = False, large: bool = False):
         attrs["aria-invalid"] = "true"
         attrs["class"] = f"{widget.attrs.get('class', '')} studio-invalid"
     if large:
+        # Long titles wrap instead of scrolling out of sight; still one line of text.
+        widget = field.field.widget = forms.Textarea(widget.attrs)
         attrs["class"] = f"{attrs.get('class', widget.attrs.get('class', ''))} studio-title-input"
+        attrs["rows"] = 1
+        attrs["data-single-line"] = ""
     return {
         "field": field,
         "control": field.as_widget(attrs=attrs),

@@ -23,7 +23,8 @@ def feedback_entries(user, limit: int = 10):
         entry.exists = content is not None
         entry.title = best_title(content)[0] if content else entry.content_label
         entry.is_rework = entry.event_type == EditorialWorkflowNotification.REWORK_REQUESTED
-    return entries
+    # What needs work comes before good news; newest first within both.
+    return sorted(entries, key=lambda entry: not entry.is_rework)
 
 
 class DashboardView(StudioView):
