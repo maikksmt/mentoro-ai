@@ -1,0 +1,13 @@
+{% extends "studio/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Deleted content" %}{% endblock %}
+{% block content %}
+{% include "studio/partials/page_head.html" with heading=_("Deleted content") lead=_("Recovered content comes back as a draft and is not online until it has been reviewed and published again.") %}
+{% if page.object_list %}
+<ul class="studio-list">{% for entry in page.object_list %}
+    <li class="studio-row"><div class="min-w-0 grow"><p class="font-medium break-words">{{ entry.title }}</p><p class="studio-row-meta"><span>{{ entry.spec.label }}</span><span>{% blocktrans with date=entry.version.revision.date_created|date:"SHORT_DATETIME_FORMAT" %}last version from {{ date }}{% endblocktrans %}</span></p></div>
+        <form method="post" action="{% url 'studio:recover' entry.spec.key entry.version.pk %}">{% csrf_token %}<button class="btn btn-sm" aria-label="{% blocktrans with title=entry.title %}Recover “{{ title }}”{% endblocktrans %}">{% trans "Recover" %}</button></form></li>
+{% endfor %}</ul>
+{% include "studio/partials/pagination.html" %}
+{% else %}<p class="studio-empty">{% trans "Nothing has been deleted." %}</p>{% endif %}
+{% endblock %}

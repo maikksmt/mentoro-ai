@@ -2,7 +2,7 @@
 
 <html lang="{{ LANGUAGE_CODE|default:'en' }}">
 <head>
-    {% load static auth_extras i18n i18n_next %}
+    {% load static i18n i18n_next %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <script>
@@ -41,7 +41,7 @@
             integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz"
             crossorigin="anonymous" defer></script>
     {% block extra_head %}{% endblock %}
-    {% if not debug %}
+    {% if not debug and not is_preview %}
 
         <!-- Google Consent Mode v2 Defaults (before loading any Google scripts) -->
         <script>
@@ -94,7 +94,7 @@
    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:btn focus:btn-primary">
     {% trans "Skip to main content" %}
 </a>
-{% if not debug %}
+{% if not debug and not is_preview %}
     <!-- Google Tag Manager (noscript) -->
     <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVCTJB6R"
@@ -240,20 +240,26 @@
     </div>
 </div>
 <div id="mobile-nav-scrim" class="fixed inset-0 bg-black/40 lg:hidden" aria-hidden="true"></div>
-<!-- Admin NAV -->
-{% if request.user.is_authenticated %}
+<!-- Account and Studio links -->
+{% if is_preview %}
+    <div class="sticky top-0 z-[60] flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-warning text-warning-content px-4 py-2 text-sm" role="status">
+        <span class="font-semibold">{% trans "Preview of the saved draft. Visitors cannot see this page." %}</span>
+        {% if preview_edit_url %}<a href="{{ preview_edit_url }}" class="link">{% trans "Back to the editor" %}</a>{% endif %}
+    </div>
+{% elif request.user.is_authenticated %}
     <div class="w-full flex justify-end items-center gap-2 px-4 pt-2 text-sm">
         <a href="{% url 'account_dashboard' %}"
            class="btn btn-xs btn-outline">{% trans "Dashboard" %}</a>
-        {% if request.user|has_group:"Author" or request.user|has_group:"Editor" or request.user|has_group:"Admin" %}
-            <a href="/admin" target="_blank" rel="noopener"
-               class="btn btn-xs btn-outline">{% trans "Admin Panel" %}</a>
-            <a href="{% url 'content:editorial:my_content' %}"
-               class="btn btn-xs btn-outline">{% trans "My Content" %}</a>
-            {% if request.user|has_group:"Editor" or request.user|has_group:"Admin" %}
-                <a href="{% url 'content:editorial:review_queue' %}"
-                   class="btn btn-xs btn-outline">{% trans "Reviews" %}</a>
-            {% endif %}
+        {% if studio_nav.has_access %}
+            <a href="{% url 'studio:dashboard' %}" class="btn btn-xs btn-primary">{% trans "Studio" %}</a>
+        {% endif %}
+        {% if studio_nav.has_role %}
+            <a href="{% url 'studio:content' %}" class="btn btn-xs btn-outline">{% trans "My content" %}{% if studio_nav.unread_count %}
+                <span class="badge badge-primary badge-xs"><span aria-hidden="true">{% if studio_nav.unread_count > 99 %}99+{% else %}{{ studio_nav.unread_count }}{% endif %}</span><span class="sr-only">{{ studio_nav.unread_count }} {% trans "new review results" %}</span></span>{% endif %}</a>
+        {% endif %}
+        {% if studio_nav.is_editor %}
+            <a href="{% url 'studio:reviews' %}" class="btn btn-xs btn-outline">{% trans "Reviews" %}{% if studio_nav.review_count %}
+                <span class="badge badge-primary badge-xs"><span aria-hidden="true">{% if studio_nav.review_count > 99 %}99+{% else %}{{ studio_nav.review_count }}{% endif %}</span><span class="sr-only">{{ studio_nav.review_count }} {% trans "open reviews" %}</span></span>{% endif %}</a>
         {% endif %}
     </div>
 {% endif %}
@@ -315,8 +321,8 @@
                     <li><a href="{% url 'legal:legal-notice' %}" class="link link-hover">{% trans "Legal notice" %}</a></li>
                     <li><a href="{% url 'legal:privacy' %}" class="link link-hover">{% trans "Privacy policy" %}</a></li>
                     <li><a href="{% url 'legal:cookies' %}" class="link link-hover">Cookies</a></li>
-                    <li><a href="#" class="link link-hover"
-                           onclick="klaro.show(klaroConfig, true); return false;">{% trans "Cookie-Settings" %}</a></li>
+                    {% if not is_preview %}<li><a href="#" class="link link-hover"
+                           onclick="klaro.show(klaroConfig, true); return false;">{% trans "Cookie-Settings" %}</a></li>{% endif %}
                     <li><a href="{% url 'legal:terms-of-use' %}" class="link link-hover">{% trans "Terms of Use" %}</a></li>
                     <li><a href="{% url 'legal:copyright' %}" class="link link-hover">{% trans "Copyright" %}</a></li>
                 </ul>

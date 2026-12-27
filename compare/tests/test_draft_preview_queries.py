@@ -53,9 +53,9 @@ from django.utils import timezone, translation
 from reversion.models import Version
 
 from catalog.models import Tool
-from compare.admin import build_comparison_draft_preview_context
 from compare.models import Comparison, ComparisonToolEntry
 from compare.presentation import draft_tool_entries
+from compare.preview import build_comparison_draft_preview_context
 from compare.tests.draft_preview_fixtures import (
     add_entry,
     make_draft_comparison,
@@ -403,7 +403,7 @@ class TemplateRenderQueryTests(TestCase):
 
     def _request(self):
         request = RequestFactory().get(
-            reverse("admin:compare_comparison_draft_preview", args=[self.comparison.pk, "en"])
+            reverse("studio:content_preview", args=["comparisons", self.comparison.pk, "en"])
         )
         SessionMiddleware(lambda r: None).process_request(request)
         request.session.save()
@@ -491,11 +491,11 @@ class FullPreviewRequestQueryTests(TestCase):
         warmup_tool = make_tool("qfull-warmup-tool", "QFull Warmup Tool", published_at=PAST)
         add_entry(warmup, warmup_tool, position=10, summary="warmup")
         self.client.get(
-            reverse("admin:compare_comparison_draft_preview", args=[warmup.pk, "en"])
+            reverse("studio:content_preview", args=["comparisons", warmup.pk, "en"])
         )
 
     def _preview_url(self, comparison, language_code="en"):
-        return reverse("admin:compare_comparison_draft_preview", args=[comparison.pk, language_code])
+        return reverse("studio:content_preview", args=["comparisons", comparison.pk, language_code])
 
     def test_both_previews_render_successfully_with_correct_language_content(self):
         small_resp = self.client.get(self._preview_url(self.small))
@@ -621,7 +621,7 @@ class DataIntegrityTests(TestCase):
 
     def test_repeated_full_preview_requests_do_not_mutate_state(self):
         before = self._snapshot_state()
-        url = reverse("admin:compare_comparison_draft_preview", args=[self.comparison.pk, "en"])
+        url = reverse("studio:content_preview", args=["comparisons", self.comparison.pk, "en"])
         for _ in range(3):
             resp = self.client.get(url)
             self.assertEqual(resp.status_code, 200)
@@ -632,6 +632,6 @@ class DataIntegrityTests(TestCase):
         list(draft_tool_entries(self.comparison, "en"))
         build_comparison_draft_preview_context(self.comparison, "en")
         self.client.get(
-            reverse("admin:compare_comparison_draft_preview", args=[self.comparison.pk, "en"])
+            reverse("studio:content_preview", args=["comparisons", self.comparison.pk, "en"])
         )
         self.assertEqual(Version.objects.count(), before)

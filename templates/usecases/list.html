@@ -17,7 +17,7 @@
             (current draft translation) - the card stays on live values for
             every field now that review-status use cases remain listed.
             {% endcomment %}
-            {% include "partials/_editorial_card.html" with url=obj.get_absolute_url title=obj.display_title kind="usecase" persona=obj.display_persona date=obj.updated_at author=obj.author intro=obj.display_intro|default:obj.display_body %}
+            {% include "partials/_editorial_card.html" with url=obj.get_absolute_url title=obj.display_title kind="usecase" persona=obj.display_persona date=obj.public_updated_at author=obj.author intro=obj.display_intro|default:obj.display_body %}
         {% empty %}
             <div class="col-span-full alert">
                 <span>{% trans "No published use cases found." %}</span>

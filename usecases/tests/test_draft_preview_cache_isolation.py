@@ -30,7 +30,7 @@ LIVE_MARKER = "Live Snapshot Marker Text"
 
 
 def preview_url(usecase_pk, language_code="en"):
-    return reverse("admin:usecases_usecase_draft_preview", args=[usecase_pk, language_code])
+    return reverse("studio:content_preview", args=["usecases", usecase_pk, language_code])
 
 
 class PreviewCacheIsolationTests(TestCase):

@@ -103,6 +103,7 @@ INSTALLED_APPS = [
     "reversion",
     "rules",
     # Projekt-Apps
+    "studio",
     "accounts",
     "catalog",
     "content",
@@ -148,6 +149,7 @@ TEMPLATES = [
                 "core.context_processors.account_signup_settings",
                 "core.context_processors.nav_active_section",
                 "core.context_processors.public_inventory",
+                "studio.context_processors.studio_navigation",
             ],
             "builtins": [
                 "heroicons.templatetags.heroicons",
@@ -263,116 +265,8 @@ WHITENOISE_KEEP_ONLY_HASHED_FILES = False
 # size setting covers this endpoint.
 TINYMCE_UPLOAD_MAX_BYTES = 5 * 1024 * 1024  # 5 MB
 
-# TinyMCE Config
-
-TINYMCE_DEFAULT_CONFIG = {
-    "license_key": 'gpl',
-    "menubar": False,
-    "height": 540,
-    # Beta 11.3: same content classes as the public richtext surface
-    # (article.prose.reading-column on guide/prompt/usecase/comparison
-    # detail pages), so the editor iframe resolves the exact shared
-    # typography, colors and 70ch reading measure from output.css. Only
-    # "reading-column" is added vs. before; "richtext-body" is kept
-    # (no-op class, no public rule) to avoid changing more than needed.
-    "body_class": "prose reading-column richtext-body",
-    # output.css is the single compiled public stylesheet (the shared
-    # source, unchanged in this slice); tinymce-editor.css is reduced to
-    # genuine editor chrome only (see that file).
-    "content_css": [
-        "/static/css/output.css",
-        "/static/css/tinymce-editor.css",
-    ],
-    "plugins": (
-        "anchor autolink autoresize autosave charmap code codesample emoticons fullscreen image link lists "
-        "media preview quickbars searchreplace table visualblocks visualchars insertdatetime wordcount"
-    ),
-    "style_formats_merge": False,
-    "style_formats": [
-        {
-            "title": "Headings",
-            "items": [
-                {"title": "Heading 2", "format": "h2"},
-                {"title": "Heading 3", "format": "h3"},
-                {"title": "Heading 4", "format": "h4"},
-            ],
-        },
-        {
-            "title": "Inline",
-            "items": [
-                {"title": "Strikethrough", "format": "strikethrough"},
-                {"title": "Superscript", "format": "superscript"},
-                {"title": "Subscript", "format": "subscript"},
-                {"title": "Code", "format": "code"},
-            ],
-        },
-        {
-            "title": "Blocks",
-            "items": [
-                {"title": "Paragraph", "format": "p"},
-                {"title": "Blockquote", "format": "blockquote"},
-                {"title": "Div", "format": "div"},
-                {"title": "Pre", "format": "pre"},
-            ],
-        },
-    ],
-    "toolbar": (
-        "fullscreen preview code | undo redo | styles | bold italic underline removeformat | alignleft aligncenter alignright alignjustify |"
-        "bullist numlist outdent indent | table | link image media charmap codesample | "
-        "visualblocks visualchars | searchreplace emoticons wordcount "
-    ),
-    "table_toolbar": (
-        "tableprops tabledelete | tableinsertrowbefore tableinsertrowafter tabledeleterow | tableinsertcolbefore tableinsertcolafter tabledeletecol"
-    ),
-    # Beta 11.3: editor starts clean (no block outlines / invisible-char
-    # marks) so it visually matches the public content surface. Both remain
-    # reachable via their unchanged toolbar buttons ("visualblocks
-    # visualchars") and plugins; no saved HTML is affected.
-    "visualblocks_default_state": False,
-    "visualchars_default_state": False,
-    "convert_urls": False,
-    "automatic_uploads": True,
-    "invalid_elements": "h1",
-    "images_upload_credentials": True,
-    "image_list": "/admin/tinymce/image-list/",
-    # ---- WICHTIG: eigener Upload-Handler mit X-CSRFToken ----
-    "images_upload_handler": """
-        function (blobInfo, progress) {
-          return new Promise(function (resolve, reject) {
-            function getCookie(name) {
-              const value = ('; ' + document.cookie).split('; ' + name + '=');
-              if (value.length === 2) return value.pop().split(';').shift();
-            }
-            const xhr = new XMLHttpRequest();
-            xhr.open('POST', '/admin/tinymce/upload/');
-            xhr.setRequestHeader('X-CSRFToken', getCookie('csrftoken')); // <— wichtig
-            xhr.upload.onprogress = function (e) {
-              if (e.lengthComputable) { progress(Math.round(e.loaded / e.total * 100)); }
-            };
-            xhr.onload = function () {
-              if (xhr.status !== 200) {
-                reject('HTTP Error: ' + xhr.status + ' – ' + (xhr.responseText || ''));
-                return;
-              }
-              try {
-                const json = JSON.parse(xhr.responseText);
-                if (!json || typeof json.location !== 'string') {
-                  reject('Invalid JSON response');
-                  return;
-                }
-                resolve(json.location);
-              } catch (err) {
-                reject('Invalid JSON: ' + err);
-              }
-            };
-            xhr.onerror = function () { reject('Image upload failed due to a XHR Transport error.'); };
-            const formData = new FormData();
-            formData.append('file', blobInfo.blob(), blobInfo.filename());
-            xhr.send(formData);
-          });
-        }
-    """,
-}
+# TinyMCE itself is configured in static/js/studio-editor.js. The `tinymce` app
+# stays installed because it ships the editor's files.
 
 # Celery (einfaches Beispiel)
 CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", "redis://localhost:6379/0")
@@ -412,7 +306,8 @@ ACCOUNT_ADAPTER = "accounts.adapters.ToggleSignupAccountAdapter"
 
 # Editorial
 AUTHOR_GROUP_NAMES = ["Author"]
-EDITOR_GROUP_NAMES = ["Editor", "Admin"]
+EDITOR_GROUP_NAMES = ["Editor"]
+ADMIN_GROUP_NAMES = ["Admin"]
 
 # E-Mail
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"

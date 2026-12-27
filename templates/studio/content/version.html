@@ -1,0 +1,24 @@
+{% extends "studio/base.html" %}
+{% load i18n studio %}
+{% block title %}{% trans "Earlier version" %}{% endblock %}
+{% block content %}
+{% blocktrans asvar heading with date=version.revision.date_created|date:"DATETIME_FORMAT" %}Version of {{ date }}{% endblocktrans %}
+{% include "studio/partials/page_head.html" with back_label=_("Version history") %}
+<p class="studio-row-meta -mt-4 mb-4"><span>{{ version.event }}</span>{% if version.revision.user %}<span>{{ version.revision.user|person }}</span>{% endif %}</p>
+{% if languages|length > 1 %}<nav class="studio-tabs" aria-label="{% trans "Language of the content" %}">{% for code in languages %}<a href="?content={{ code }}" class="studio-tab{% if code == language %} is-active{% endif %}"{% if code == language %} aria-current="page"{% endif %}><span class="font-medium">{{ code|language_label }}</span></a>{% endfor %}</nav>{% endif %}
+<div class="studio-editor-grid">
+    <div class="min-w-0 space-y-8">
+        <section aria-labelledby="diff-heading"><h2 id="diff-heading" class="studio-h2 mb-3">{% trans "What changed since then" %}</h2>{% include "studio/partials/changes.html" %}</section>
+        <details class="studio-details" {% if not changes %}open{% endif %}><summary>{% trans "Read this version" %}</summary><div class="studio-details-body" lang="{{ language }}">{% include "studio/partials/blocks.html" with blocks=document %}</div></details>
+    </div>
+    <aside><section class="studio-panel">
+        <h2 class="studio-h3">{% trans "Restore" %}</h2>
+        {% block restore_text %}<p class="studio-help mt-1">{% trans "Makes this version your current draft again, exactly as it was. What was added later is removed from the draft. Author, publication and the version that is online do not change." %}</p>
+        {% if later_languages %}<p class="studio-help mt-2">{% blocktrans with languages=later_languages|language_labels %}Not part of this version and removed from the draft: {{ languages }}.{% endblocktrans %}{% if obj.is_published %} {% trans "What is online stays online until you publish again." %}{% endif %}</p>{% endif %}
+        {% if unrecorded %}<p class="studio-help mt-2">{% trans "This old version did not record everything. Kept as they are now:" %} {% if "sections" in unrecorded %}{% trans "sections and links" %}{% endif %}{% if "entries" in unrecorded %}{% trans "compared tools" %}{% endif %}{% if "tags" in unrecorded %}{% trans "tags" %}{% endif %}{% if "child_texts" in unrecorded %}{% trans "texts of sections and compared tools" %}{% endif %}{% if "items" in unrecorded %}{% if "child_texts" in unrecorded %}, {% endif %}{% trans "links in sections" %}{% endif %}.</p>{% endif %}
+        {% if unavailable %}<div class="alert alert-warning alert-soft mt-3 text-sm" role="status"><div>{% trans "Some things this version used were deleted in the meantime and cannot come back:" %} {% if unavailable.tools %}{% blocktrans count n=unavailable.tools %}{{ n }} tool{% plural %}{{ n }} tools{% endblocktrans %} {% endif %}{% if unavailable.categories %}{% blocktrans count n=unavailable.categories %}{{ n }} category{% plural %}{{ n }} categories{% endblocktrans %} {% endif %}{% if unavailable.tags %}{% blocktrans count n=unavailable.tags %}{{ n }} tag{% plural %}{{ n }} tags{% endblocktrans %} {% endif %}{% if unavailable.links %}{% blocktrans count n=unavailable.links %}{{ n }} linked page{% plural %}{{ n }} linked pages{% endblocktrans %}{% endif %}</div></div>{% endif %}{% endblock %}
+        {% block restore_form %}<form id="restore-form" method="post" class="mt-3">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><button class="btn btn-primary btn-block" data-confirm="{% trans "Restore this version?" %}" data-confirm-text="{% trans "The current draft is replaced. It stays available in the version history." %}" data-confirm-ok="{% trans "Restore" %}">{% trans "Restore this version" %}</button></form>{% endblock %}
+    </section></aside>
+</div>
+{% include "studio/partials/dialogs.html" %}
+{% endblock %}

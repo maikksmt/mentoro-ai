@@ -1,0 +1,138 @@
+{% extends "studio/base.html" %}
+{% load static i18n studio %}
+{% block title %}{% if row %}{{ row.title|default:_("Untitled") }}{% else %}{{ spec.new_label }}{% endif %}{% endblock %}
+{% block extra_head %}
+    {% include "studio/partials/editor_assets.html" %}
+{% endblock %}
+{% block content %}
+{% url 'studio:content_type' spec.key as list_url %}
+<form id="editor-form" method="post" action="?content={{ language }}" data-editor-form{% if editor.form_error or conflict %} data-dirty-start{% endif %} novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="content_language" value="{{ language }}">
+    <input type="hidden" name="token" value="{{ token }}">
+
+    <div class="studio-editor-bar">
+        <a href="{{ list_url }}" class="btn btn-ghost btn-square btn-sm" aria-label="{% blocktrans with name=spec.label_plural %}Back to {{ name }}{% endblocktrans %}">{% heroicon_outline "arrow-left" size=20 aria_hidden="true" %}</a>
+        <div class="studio-editor-state">
+            <p class="text-sm font-medium truncate max-sm:sr-only">{{ spec.label }}{% if row %} · {{ row.title|default:_("Untitled") }}{% endif %}</p>
+            <p class="text-xs text-base-content/70" data-save-state role="status"
+               data-text-dirty="{% trans "Unsaved changes" %}" data-text-saving="{% trans "Saving…" %}">{% if row %}{% blocktrans with date=obj.updated_at|date:"SHORT_DATETIME_FORMAT" %}Saved {{ date }}{% endblocktrans %}{% else %}{% trans "Not saved yet" %}{% endif %}</p>
+        </div>
+        {% if row %}<span class="hidden md:inline-flex">{% include "studio/partials/row_status.html" %}</span>{% endif %}
+        {% if row and not editor.is_translation_new %}
+            <a class="btn btn-sm" href="{% url 'studio:content_preview' spec.key obj.pk language %}" target="_blank" rel="noopener" data-preview-link
+               data-dirty-note="{% trans "The preview shows the last saved version. Save first to see your latest changes." %}">{% heroicon_outline "eye" size=18 aria_hidden="true" %}<span class="max-sm:sr-only">{% trans "Preview" %}</span></a>
+        {% endif %}
+        {% if main_action and not conflict %}<a class="btn btn-sm" href="#next-heading" data-press="main-action">{{ main_action }}</a>{% endif %}
+        {% if conflict %}
+            <button class="btn btn-sm btn-warning" name="overwrite" value="{{ overwrite_token }}">{% trans "Save anyway" %}</button>
+        {% else %}
+            <button class="btn btn-sm btn-primary" name="then" value="" data-save-button>{% trans "Save" %}</button>
+        {% endif %}
+    </div>
+
+    {% if conflict %}
+        <div class="alert alert-warning alert-soft mb-4" role="alert">
+            {% heroicon_outline "exclamation-triangle" size=22 aria_hidden="true" %}
+            <div class="text-base-content">
+                <p class="font-semibold">{% trans "This content was changed in the meantime" %}</p>
+                <p class="text-sm">{% if conflict.user %}{% blocktrans with name=conflict.user|person date=conflict.date_created|date:"SHORT_DATETIME_FORMAT" %}{{ name }} saved a newer version on {{ date }}.{% endblocktrans %} {% endif %}{% trans "Your input is still here and has not been saved. Compare both versions, then decide whether yours should replace the newer one." %}</p>
+                <a class="link text-sm" target="_blank" rel="noopener" href="{% url 'studio:content_history' spec.key obj.pk %}">{% trans "Open the version history in a new tab" %}</a>
+            </div>
+        </div>
+    {% elif editor.form_error %}
+        <div class="alert alert-error alert-soft mb-4" role="alert" tabindex="-1" data-form-error>{% heroicon_outline "exclamation-triangle" size=22 aria_hidden="true" %}<span class="text-base-content">{{ editor.form_error }}</span></div>
+    {% endif %}
+
+    {% if row %}
+        {% if obj.status == "rework" and obj.review_note %}
+            <div class="studio-callout is-warning"><p class="font-semibold">{% blocktrans with name=obj.reviewed_by|person %}Feedback from {{ name }}{% endblocktrans %}</p><p class="whitespace-pre-line mt-1">{{ obj.review_note }}</p></div>
+        {% elif obj.status == "review" %}
+            <div class="studio-callout"><p>{% trans "This version is waiting for review. If you change it, it becomes a draft again and has to be submitted once more." %}</p></div>
+        {% elif obj.status == "approved" %}
+            <div class="studio-callout"><p>{% trans "This version is approved and ready to publish. If you change it, it needs a new review." %}</p></div>
+        {% elif obj.status == "published" %}
+            <div class="studio-callout"><p>{% trans "You are editing content that is online. Visitors keep seeing the published version until your changes are reviewed and published." %}</p></div>
+        {% elif obj.status == "archived" %}
+            <div class="studio-callout"><p>{% trans "This content is archived and not online." %}</p></div>
+        {% endif %}
+        {% include "studio/partials/language_tabs.html" with states=row.languages %}
+    {% else %}
+        <nav class="studio-tabs" aria-label="{% trans "Language of the content" %}">
+            {% for code in languages %}<a href="?content={{ code }}" class="studio-tab{% if code == language %} is-active{% endif %}"{% if code == language %} aria-current="page"{% endif %}><span class="font-medium">{{ code|language_label }}</span></a>{% endfor %}
+        </nav>
+    {% endif %}
+
+    <div class="studio-editor-grid">
+        <div class="min-w-0 space-y-6" lang="{{ language }}">
+            {% if row and editor.is_translation_new %}
+                <div class="studio-callout"><p>{% blocktrans with language=language|language_label %}There is no {{ language }} version yet. It is created when you save.{% endblocktrans %}</p></div>
+            {% endif %}
+            {% if reference %}
+                <details class="studio-details">
+                    <summary>{% blocktrans with language=reference.language|language_label %}Show the {{ language }} version for reference{% endblocktrans %}</summary>
+                    <div class="studio-details-body max-h-[32rem] overflow-y-auto" lang="{{ reference.language }}" tabindex="0" role="region" aria-label="{% blocktrans with language=reference.language|language_label %}{{ language }} version{% endblocktrans %}">{% include "studio/partials/blocks.html" with blocks=reference.blocks %}</div>
+                </details>
+            {% endif %}
+            {% studio_field editor.text.title large=True %}
+            {% for field in editor.writing %}{% studio_field field %}{% endfor %}
+
+            {% if editor.has_sections %}
+                <section aria-labelledby="sections-heading">
+                    <h2 id="sections-heading" class="studio-h2">{% trans "Sections" %}</h2>
+                    <p class="studio-help mb-3">{% trans "Divide longer guides into steps. Each section can link to related content." %}</p>
+                    <div data-rows="section" data-template="section-template" class="space-y-4">{% for section in editor.sections %}{% include "studio/content/section.html" %}{% endfor %}</div>
+                    <button type="button" class="btn btn-dash w-full mt-4" data-add-row="section">{% heroicon_outline "plus" size=18 aria_hidden="true" %}{% trans "Add section" %}</button>
+                </section>
+            {% endif %}
+            {% if editor.has_entries %}
+                <section aria-labelledby="entries-heading">
+                    <h2 id="entries-heading" class="studio-h2">{% trans "Compared tools" %}</h2>
+                    <p class="studio-help mb-3">{% trans "Shown side by side in this order." %}</p>
+                    <div data-rows="entry" data-template="entry-template" class="space-y-4">{% for entry in editor.entries %}{% include "studio/content/entry.html" %}{% endfor %}</div>
+                    <button type="button" class="btn btn-dash w-full mt-4" data-add-row="entry">{% heroicon_outline "plus" size=18 aria_hidden="true" %}{% trans "Add tool" %}</button>
+                </section>
+            {% endif %}
+        </div>
+
+        <aside class="space-y-4" aria-label="{% trans "Settings and actions" %}">
+            <section class="studio-panel" aria-labelledby="next-heading">
+                <h2 id="next-heading" class="studio-h3">{% trans "Next step" %}</h2>
+                {% include "studio/content/next_step.html" %}
+            </section>
+            {% if editor.settings.fields %}
+                <section class="studio-panel space-y-5" aria-labelledby="settings-heading">
+                    <div><h2 id="settings-heading" class="studio-h3">{% trans "Settings" %}</h2><p class="studio-help">{% trans "Apply to all language versions." %}</p></div>
+                    {% for field in editor.settings %}{% studio_field field %}{% endfor %}
+                </section>
+            {% endif %}
+            <details class="studio-details"{% if editor.text.slug.errors %} open{% endif %}>
+                <summary>{% trans "Web address" %}</summary>
+                <div class="studio-details-body">{% studio_field editor.text.slug hide_label=True %}{% if row.is_public %}<p class="studio-help">{% trans "Careful: changing it breaks existing links to the page after the next publication." %}</p>{% endif %}</div>
+            </details>
+            {% if row %}
+                <section class="studio-panel" aria-labelledby="versions-heading">
+                    <h2 id="versions-heading" class="studio-h3">{% trans "Versions" %}</h2>
+                    <ul class="space-y-1 mt-2 text-sm">
+                        {% if row.is_public %}
+                            <li><a class="studio-side-link" href="{% url 'studio:public_page' spec.key obj.pk language %}" target="_blank" rel="noopener">{% heroicon_outline "globe-alt" size=18 aria_hidden="true" %}{% trans "Open the published page" %}</a></li>
+                            {% if row.has_unpublished_changes %}<li><a class="studio-side-link" href="{% url 'studio:content_changes' spec.key obj.pk %}">{% heroicon_outline "arrows-right-left" size=18 aria_hidden="true" %}{% trans "Compare draft and published version" %}</a></li>{% endif %}
+                        {% endif %}
+                        <li><a class="studio-side-link" href="{% url 'studio:content_history' spec.key obj.pk %}">{% heroicon_outline "clock" size=18 aria_hidden="true" %}{% trans "Version history" %}</a></li>
+                    </ul>
+                </section>
+            {% endif %}
+        </aside>
+    </div>
+    <input type="hidden" name="form-complete" value="1">
+</form>
+{% if row %}<form id="workflow-form" method="post">{% csrf_token %}<input type="hidden" name="token" value="{{ workflow_token }}"><input type="hidden" name="content_language" value="{{ language }}"></form>
+<form id="translation-form" method="post">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}"></form>{% endif %}
+
+{% if editor.has_sections %}
+    <template id="section-template">{% with section=editor.blank_section %}{% include "studio/content/section.html" %}{% endwith %}</template>
+    <template id="item-template">{% with item=editor.blank_item section_prefix="section-__section__" %}{% include "studio/content/item.html" %}{% endwith %}</template>
+{% endif %}
+{% if editor.has_entries %}<template id="entry-template">{% with entry=editor.blank_entry %}{% include "studio/content/entry.html" %}{% endwith %}</template>{% endif %}
+{% include "studio/partials/dialogs.html" %}
+{% endblock %}

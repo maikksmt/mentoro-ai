@@ -1,0 +1,18 @@
+{% extends "studio/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Delete" %}{% endblock %}
+{% block content %}
+{% blocktrans asvar heading with name=obj %}Delete “{{ name }}”?{% endblocktrans %}
+{% include "studio/partials/page_head.html" with back_url=list_url back_label=section_title %}
+<div class="studio-panel max-w-xl">
+    {% if blockers %}
+        <p class="font-semibold">{% trans "This is still used by these comparisons and cannot be deleted:" %}</p>
+        <ul class="list-disc ml-5 mt-2">{% for name in blockers %}<li>{{ name }}</li>{% endfor %}</ul>
+        <p class="mt-3 text-base-content/70">{% trans "Remove the tool from them first. Otherwise the texts written about it would be lost." %}</p>
+        <a class="btn mt-5" href="{{ list_url }}">{% trans "Back" %}</a>
+    {% else %}
+        <p>{{ consequences }}</p>
+        <form method="post" class="flex flex-wrap gap-2 mt-5">{% csrf_token %}<button class="btn btn-error">{% trans "Delete" %}</button><a class="btn" href="{{ list_url }}">{% trans "Cancel" %}</a></form>
+    {% endif %}
+</div>
+{% endblock %}

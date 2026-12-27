@@ -79,15 +79,15 @@ class PersonaCaseInconsistencyReproductionTests(TestCase):
         self.assertIn(b.pk, by_pk)
 
         # After the fix, both score the same persona_match value.
-        self.assertEqual(by_pk[a.pk].persona_match, by_pk[b.pk].persona_match)
-        self.assertEqual(by_pk[a.pk].persona_match, 1)
+        self.assertEqual(by_pk[a.pk].matches["persona"], by_pk[b.pk].matches["persona"])
+        self.assertEqual(by_pk[a.pk].matches["persona"], 1)
 
         # C (genuinely different persona, no shared tools either) never
         # enters the persona/tool-filtered+annotated branch at all - it is
         # only present via the unannotated fallback-fill query, so it has
         # no persona_match attribute (this is pre-existing, unrelated
         # fallback-fill behavior, not something this fix touches).
-        self.assertFalse(hasattr(by_pk[c.pk], "persona_match"))
+        self.assertEqual(by_pk[c.pk].matches["persona"], 0)
 
         # A and B both rank strictly above C (persona_match dominates order_by).
         result_pks = [u.pk for u in result]
@@ -124,21 +124,21 @@ class PersonaCaseVariantTests(TestCase):
         cand = make_usecase(slug="case-upper-cand", languages=("en",), persona="FOUNDER")
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 1)
+        self.assertEqual(matched.matches["persona"], 1)
 
     def test_titlecase_current_matches_lowercase_candidate(self):
         current = make_usecase(slug="case-title-current", languages=("en",), persona="Founder")
         cand = make_usecase(slug="case-lower-cand", languages=("en",), persona="founder")
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 1)
+        self.assertEqual(matched.matches["persona"], 1)
 
     def test_identical_case_still_matches(self):
         current = make_usecase(slug="case-same-current", languages=("en",), persona="Founder")
         cand = make_usecase(slug="case-same-cand", languages=("en",), persona="Founder")
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 1)
+        self.assertEqual(matched.matches["persona"], 1)
 
     def test_genuinely_different_persona_does_not_match(self):
         tool = self._make_tool("case-nomatch-tool")
@@ -148,7 +148,7 @@ class PersonaCaseVariantTests(TestCase):
         cand.tools.add(tool)
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 0)
+        self.assertEqual(matched.matches["persona"], 0)
 
     def _make_tool(self, slug):
         from parler.utils.context import switch_language
@@ -174,7 +174,7 @@ class PersonaCaseVariantTests(TestCase):
         cand.tools.add(tool)
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 0)
+        self.assertEqual(matched.matches["persona"], 0)
 
     def test_no_substring_match_plural_founders(self):
         tool = self._make_tool("substr-tool-plural")
@@ -184,7 +184,7 @@ class PersonaCaseVariantTests(TestCase):
         cand.tools.add(tool)
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 0)
+        self.assertEqual(matched.matches["persona"], 0)
 
 
 class PersonaLanguageIsolationTests(TestCase):
@@ -195,7 +195,7 @@ class PersonaLanguageIsolationTests(TestCase):
         cand = make_usecase(slug="lang-en-cand", languages=("en",), persona="founder")
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 1)
+        self.assertEqual(matched.matches["persona"], 1)
 
     def test_de_persona_match_considered_in_de(self):
         current = make_usecase(slug="lang-de-current", languages=("de",), persona="Gründer")
@@ -214,7 +214,7 @@ class PersonaLanguageIsolationTests(TestCase):
         with switch_language(current, "de"):
             result = related_usecases(current, limit=6, language_code="de")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 1)
+        self.assertEqual(matched.matches["persona"], 1)
 
     def test_en_persona_in_other_translation_creates_no_de_rankingpoint(self):
         """A bilingual candidate whose EN persona happens to case-insensitively
@@ -229,7 +229,7 @@ class PersonaLanguageIsolationTests(TestCase):
         with switch_language(current, "de"):
             with_de_only_match = related_usecases(current, limit=6, language_code="de")
         matched = next(u for u in with_de_only_match if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 1)  # matches via its own DE row
+        self.assertEqual(matched.matches["persona"], 1)  # matches via its own DE row
 
     def test_de_persona_does_not_match_under_en(self):
         current = make_usecase(slug="lang-de-under-en-current", languages=("en",), persona="founder")
@@ -289,8 +289,7 @@ class PersonaRankingWeightAndOrderTests(TestCase):
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
         # Both annotations still present with their original names/semantics.
-        self.assertTrue(hasattr(matched, "persona_match"))
-        self.assertTrue(hasattr(matched, "tool_matches"))
+        self.assertEqual(list(matched.matches), ["persona", "tools"])
 
     def test_published_at_tie_breaker_still_applies_among_equal_persona_matches(self):
         current = make_usecase(slug="tie-current", languages=("en",), persona="founder")
@@ -333,7 +332,7 @@ class PersonaEmptyValueTests(TestCase):
         result = related_usecases(current, limit=6, language_code="en")
         matched = next((u for u in result if u.pk == cand.pk), None)
         if matched is not None and hasattr(matched, "persona_match"):
-            self.assertEqual(matched.persona_match, 0)
+            self.assertEqual(matched.matches["persona"], 0)
 
     def test_both_personas_empty_with_shared_tool_scores_no_persona_point(self):
         """Beta 8.13a: this is the scenario that previously DID score
@@ -358,9 +357,9 @@ class PersonaEmptyValueTests(TestCase):
 
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 0)
+        self.assertEqual(matched.matches["persona"], 0)
         # Tool ranking itself must remain unaffected.
-        self.assertEqual(matched.tool_matches, 1)
+        self.assertEqual(matched.matches["tools"], 1)
 
 
 class UseCaseDraftSlugRegressionTests(TestCase):

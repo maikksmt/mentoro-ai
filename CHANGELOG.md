@@ -6,6 +6,56 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- MentoroAI Studio at `/de/studio/` and `/en/studio/`: one place for writing,
+  translating, reviewing, publishing and version history of guides, prompts, use
+  cases and comparisons, and for tools, pricing, affiliate data, categories,
+  tags, glossary and images – in German and English, light and dark, on desktop,
+  tablet and phone
+- a read-only review page showing editors exactly what was submitted, in all
+  languages and including sections, links and comparison entries
+- a counter for open reviews and a notice for authors when their content was
+  approved or needs changes
+- conflict detection: a page opened earlier no longer overwrites a newer version
+- version history with comparison and restore for tools (with pricing and
+  affiliate data), categories and glossary terms
+- `audit_admin_access`, a command listing editorial accounts that still have
+  staff status
+- `audit_review_bindings`, `adopt_tinymce_images` and `prepare_rollback`,
+  commands for the rollout; without `--apply` they only report
+- blueprints: 17 layout blocks that are inserted from the text editor with a
+  visual library and edited like text; example texts and images are highlighted
+  and cannot be submitted for review or published
+- images in texts need a description, or the mark as decorative, before a text
+  can be submitted for review or published; published pages stay as they are
+- browser tests of the editorial cycle (`e2e/run.sh`)
+
+### Changed
+
+- editorial roles: authors and editors work on their own content, editors
+  additionally review submitted content of others, admins manage everything
+- the Django Admin is reserved for technical administration; editorial models
+  were removed from it for all roles
+- the Editorial Workspace became part of the Studio, its addresses redirect
+- editing published content leaves the public page untouched until the next
+  publication, now including sections, links, tools and tags, and everywhere:
+  related content, starter guide, search, sitemaps and language links
+- restoring a version brings the content back exactly, as a draft; status and
+  approval do not come back with it
+- content approved earlier without a record of the approved version has to be
+  submitted again before it can be published
+- the SEO check asks for technical admin access instead of staff status alone
+
+### Removed
+
+- editorial admin forms, admin bulk actions and the previous image upload
+  endpoints
+
+---
+
 ## [1.0.0-beta-11] – 2026-07-31
 
 ### Added

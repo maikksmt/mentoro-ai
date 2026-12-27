@@ -1,0 +1,7 @@
+{% load i18n %}
+<div class="flex items-center shrink-0" data-row-tools>
+    <button type="button" class="btn btn-ghost btn-square btn-sm cursor-grab max-lg:hidden" data-drag tabindex="-1" aria-hidden="true" title="{% trans "Drag to reorder" %}">{% heroicon_outline "bars-2" size=18 aria_hidden="true" %}</button>
+    <button type="button" class="btn btn-ghost btn-square btn-sm" data-move="up" aria-label="{% trans "Move up" %}">{% heroicon_outline "chevron-up" size=18 aria_hidden="true" %}</button>
+    <button type="button" class="btn btn-ghost btn-square btn-sm" data-move="down" aria-label="{% trans "Move down" %}">{% heroicon_outline "chevron-down" size=18 aria_hidden="true" %}</button>
+    <button type="button" class="btn btn-ghost btn-square btn-sm" data-remove-row aria-label="{% trans "Remove" %}">{% heroicon_outline "trash" size=18 aria_hidden="true" %}</button>
+</div>

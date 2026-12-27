@@ -77,6 +77,7 @@ class BasePublishableSitemap(Sitemap):
 
     def lastmod(self, obj):
         for field in (
+                "public_updated_at",
                 "updated_at",
                 "created_at",
                 "published_at",
@@ -165,6 +166,7 @@ class GlossaryTermSitemap(Sitemap):
 
     def lastmod(self, obj):
         for field in (
+                "public_updated_at",
                 "updated_at",
                 "created_at",
                 "published_at",

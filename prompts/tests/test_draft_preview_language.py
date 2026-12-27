@@ -15,7 +15,7 @@ from prompts.tests.draft_preview_fixtures import make_draft_prompt, make_user
 
 
 def preview_url(prompt_pk, language_code):
-    return reverse("admin:prompts_prompt_draft_preview", args=[prompt_pk, language_code])
+    return reverse("studio:content_preview", args=["prompts", prompt_pk, language_code])
 
 
 class PreviewLanguageIsolationTests(TestCase):

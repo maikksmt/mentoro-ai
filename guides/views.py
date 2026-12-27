@@ -180,7 +180,7 @@ class GuideDetailView(SeoMixin, DetailView):
             self.request,
             title=title,
             description=desc,
-            date=obj.updated_at,
+            date=obj.public_updated_at,
             author=author_name,
             og_type="article",
             canonical=canonical,

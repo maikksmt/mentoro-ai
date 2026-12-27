@@ -10,16 +10,12 @@ any failure rolls the whole thing back, leaving the row - status, bindings,
 reviewer metadata, review note, timestamps - exactly as it was, and leaving no
 orphan revision or version behind.
 
-Why this is a separate primitive from the admin action
-------------------------------------------------------
-``core.admin.EditorialWorkflowAdminMixin.action_submit_for_review`` wraps a
-*whole changelist selection* in a single shared ``reversion.create_revision()``
-- one revision for the batch. That is exactly the "which revision was this
-review bound to?" ambiguity Beta 11.11A flagged. C2A gives one prompt its own
-isolated revision graph and records that graph unambiguously, without touching
-the admin action yet (that wiring is C2B). Until then nothing in production
-calls this function - see ``prompts/tests/test_review_submission.py`` for the
-static check that proves it.
+Why every prompt gets its own revision
+--------------------------------------
+One revision per submitted prompt answers "which revision was this review bound
+to?" unambiguously; a revision shared by several objects cannot. The only caller
+is ``core.editorial_workflow``, which every Studio view goes through - see
+``prompts/tests/test_review_submission.py`` for the static check.
 
 How the exact revision is captured (concurrency-safe)
 -----------------------------------------------------
@@ -124,6 +120,7 @@ class PromptReviewSubmissionErrorCode(StrEnum):
     OBJECT_NOT_FOUND = "object_not_found"
     INVALID_ACTOR = "invalid_actor"
     ACTOR_DATABASE_ALIAS_MISMATCH = "actor_database_alias_mismatch"
+    PERMISSION_DENIED = "permission_denied"
     ACTIVE_REVERSION_CONTEXT = "active_reversion_context"
     STATUS_NOT_SUBMITTABLE = "status_not_submittable"
     REVISION_NOT_CAPTURED = "revision_not_captured"
@@ -293,6 +290,14 @@ def submit_prompt_for_review(
                 PromptReviewSubmissionErrorCode.OBJECT_NOT_FOUND,
                 f"prompts.Prompt #{prompt.pk} no longer exists",
             ) from None
+
+        # Permission, on the locked row: the primitive is the boundary. A call
+        # without an actor is a system call and never reachable from a request.
+        if actor is not None and not actor.has_perm("content.submit_for_review", locked):
+            raise PromptReviewSubmissionError(
+                PromptReviewSubmissionErrorCode.PERMISSION_DENIED,
+                f"actor #{actor.pk} may not submit prompt #{locked.pk}",
+            )
 
         # 8. Submittability decided on the locked database row, never the caller.
         previous_status = locked.status

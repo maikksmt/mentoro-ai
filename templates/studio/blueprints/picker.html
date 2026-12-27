@@ -1,0 +1,16 @@
+{% load i18n studio %}
+<div class="flex flex-wrap gap-2 mb-4" role="group" aria-label="{% trans "Category" %}">
+    <button type="button" class="btn btn-sm" data-blueprint-filter="" aria-pressed="true">{% trans "All" %}</button>
+    {% for key, name in categories %}<button type="button" class="btn btn-sm" data-blueprint-filter="{{ key }}" aria-pressed="false">{{ name }}</button>{% endfor %}
+</div>
+<ul class="studio-blueprints">
+    {% for blueprint in blueprints %}
+        <li class="studio-blueprint" data-category="{{ blueprint.category }}">
+            {% include "studio/blueprints/preview.html" %}
+            <div class="p-3">
+                <h3 class="font-semibold"><button type="button" class="studio-blueprint-pick" data-blueprint="{{ blueprint.key }}" aria-describedby="blueprint-{{ blueprint.key }}">{{ blueprint.name }}</button></h3>
+                <p id="blueprint-{{ blueprint.key }}" class="text-sm text-base-content/80">{{ blueprint.description }}</p>
+            </div>
+        </li>
+    {% endfor %}
+</ul>

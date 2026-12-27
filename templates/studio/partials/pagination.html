@@ -1,0 +1,8 @@
+{% load i18n studio %}
+{% if page.paginator.num_pages > 1 %}
+<nav class="flex items-center justify-between gap-3 mt-5" aria-label="{% trans "Pages" %}">
+    {% if page.has_previous %}<a class="btn btn-sm" rel="prev" href="{% if filters %}{% query_with page=page.previous_page_number %}{% else %}?{% if q %}q={{ q|urlencode }}&amp;{% endif %}{{ extra_query }}page={{ page.previous_page_number }}{% endif %}">{% heroicon_mini "chevron-left" size=16 aria_hidden="true" %}{% trans "Back" %}</a>{% else %}<span></span>{% endif %}
+    <span class="text-sm text-base-content/70">{% blocktrans with number=page.number total=page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktrans %}</span>
+    {% if page.has_next %}<a class="btn btn-sm" rel="next" href="{% if filters %}{% query_with page=page.next_page_number %}{% else %}?{% if q %}q={{ q|urlencode }}&amp;{% endif %}{{ extra_query }}page={{ page.next_page_number }}{% endif %}">{% trans "Next" %}{% heroicon_mini "chevron-right" size=16 aria_hidden="true" %}</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}

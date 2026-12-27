@@ -14,12 +14,11 @@ introduced, and the review payload/fingerprint contract (Beta 11.11C4D)
 remains completely unaffected.
 """
 import itertools
-from unittest import mock
+import json
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.test import TestCase
-from django.urls import reverse
 from reversion.models import Revision
 
 from compare.models import Comparison
@@ -30,13 +29,13 @@ from prompts.models import PROMPT_AUTHOR_SNAPSHOT_SCHEMA, Prompt
 from prompts.review_approval import approve_prompt_review
 from prompts.review_payload import build_prompt_review_payload
 from prompts.review_submission import submit_prompt_for_review
+from studio.tests.helpers import press, signed_in
 from usecases.models import UseCase
 
 User = get_user_model()
 
 _slug_counter = itertools.count()
 
-CHANGELIST_URL = reverse("admin:prompts_prompt_changelist")
 
 
 def refetch(prompt):
@@ -333,149 +332,27 @@ class RepublishTests(TestCase):
         self.assertEqual(republished.live_author["display_name"], "Second")
 
 
-class AdminPublishPathTests(TestCase):
-    """The real prompt admin publish action. Beta 11.11D2 moved it off the
-    shared ``EditorialWorkflowAdminMixin.action_publish`` and onto
-    ``PromptAdmin.action_publish``, which delegates to the per-root
-    ``publish_prompt_review`` primitive; the ``live_author`` snapshot contract
-    this class covers is identical on either path, since both reach it through
-    the one ``on_after_publish()`` hook."""
+class StudioPublishTests(TestCase):
+    """Publishing through the Studio's button writes the same snapshot."""
 
     @classmethod
     def setUpTestData(cls):
-        cls.editor = User.objects.create_user(
-            "snap-admin-editor", password="pw", is_staff=True, first_name="Ed", last_name="Itor"
-        )
+        cls.editor = User.objects.create_user("snap-editor", password="pw")
         cls.editor.groups.add(Group.objects.get_or_create(name="Editor")[0])
-        cls.author = User.objects.create_user(
-            "snap-admin-author", password="pw", is_staff=True, first_name="Ada", last_name="Lovelace"
-        )
+        cls.author = User.objects.create_user("snap-author", password="pw", first_name="Ada", last_name="Lovelace")
         cls.author.groups.add(Group.objects.get_or_create(name="Author")[0])
 
-    def setUp(self):
-        self.client.force_login(self.editor)
+    def test_publish_records_the_author_in_one_revision(self):
+        prompt = approved_prompt(author=self.author, editor=self.editor)
+        before = set(Revision.objects.values_list("id", flat=True))
+        press(signed_in(self.author), prompt, "publish")
 
-    def _approved_prompt(self):
-        return approved_prompt(author=self.author, editor=self.editor)
-
-    def test_admin_publish_action_creates_the_snapshot(self):
-        prompt = self._approved_prompt()
-        self.client.post(
-            CHANGELIST_URL,
-            data={"action": "action_publish", "_selected_action": [str(prompt.pk)], "index": "0"},
-            follow=True,
-        )
-        reloaded = refetch(prompt)
-        self.assertEqual(reloaded.status, Workflow.STATUS_PUBLISHED)
-        self.assertEqual(
-            reloaded.live_author,
-            {"schema": PROMPT_AUTHOR_SNAPSHOT_SCHEMA, "display_name": "Ada Lovelace"},
-        )
-
-    def test_admin_publish_revision_root_version_carries_the_snapshot(self):
-        import json
-
-        prompt = self._approved_prompt()
-        revisions_before = set(Revision.objects.values_list("id", flat=True))
-        self.client.post(
-            CHANGELIST_URL,
-            data={"action": "action_publish", "_selected_action": [str(prompt.pk)], "index": "0"},
-            follow=True,
-        )
-        new_revisions = Revision.objects.exclude(id__in=revisions_before).order_by("id")
-        self.assertEqual(len(new_revisions), 1, "exactly one publish revision")
-        revision = new_revisions[0]
-
-        root_versions = [
-            v for v in revision.version_set.select_related("content_type")
-            if v.content_type.app_label == "prompts"
-            and v.content_type.model == "prompt"
-            and v.object_id == str(prompt.pk)
-        ]
-        self.assertEqual(len(root_versions), 1)
-        fields = json.loads(root_versions[0].serialized_data)[0]["fields"]
-        self.assertEqual(
-            fields["live_author"],
-            {"schema": PROMPT_AUTHOR_SNAPSHOT_SCHEMA, "display_name": "Ada Lovelace"},
-        )
-
-    def test_admin_publish_does_not_add_an_extra_save(self):
-        """Beta 11.11C4E adds no new save call of its own. The existing
-        publish action already performs exactly three, none of which C4E
-        introduced: (1) ``EditorialWorkflowMixin._update_live_snapshot()``'s
-        own ``save(update_fields=["live_i18n"])``, called from inside
-        ``publish()`` itself before ``on_after_publish()`` ever runs; (2) the
-        action's own full post-transition ``obj.save()``, which is what
-        actually persists ``live_author`` (set in-memory by
-        ``on_after_publish()`` after step 1's save already happened); (3) the
-        action's partial ``last_published_revision_id`` save. Proven by
-        spying on the real bound method rather than asserting a bare
-        constant, so a future change to this count is caught either way."""
-        prompt = self._approved_prompt()
-        with mock.patch.object(Prompt, "save", autospec=True, side_effect=Prompt.save) as spy:
-            self.client.post(
-                CHANGELIST_URL,
-                data={"action": "action_publish", "_selected_action": [str(prompt.pk)], "index": "0"},
-                follow=True,
-            )
-        self.assertEqual(spy.call_count, 3)
-
-    def test_admin_publish_creates_no_extra_revision_or_version_for_the_snapshot(self):
-        prompt = self._approved_prompt()
-        revisions_before = Revision.objects.count()
-        self.client.post(
-            CHANGELIST_URL,
-            data={"action": "action_publish", "_selected_action": [str(prompt.pk)], "index": "0"},
-            follow=True,
-        )
-        self.assertEqual(Revision.objects.count(), revisions_before + 1)
-
-
-class EditorialViewPublishPathTests(TestCase):
-    """The ``content/views/editorial.py`` transition dispatch. Prompt's
-    "review"/"approved" branches were rerouted onto C2A/C3A in Beta 11.11C4B
-    and "published" followed in Beta 11.11D2, so all three now run through
-    per-root primitives instead of the shared generic FSM + ``obj.save()``
-    path. This must still produce the identical snapshot contract, with no
-    duplicated snapshot logic in the view."""
-
-    @classmethod
-    def setUpTestData(cls):
-        cls.editor = User.objects.create_user("snap-view-editor", password="pw")
-        cls.editor.groups.add(Group.objects.get_or_create(name="Editor")[0])
-        cls.author = User.objects.create_user(
-            "snap-view-author", password="pw", first_name="Grace", last_name="Hopper"
-        )
-        cls.author.groups.add(Group.objects.get_or_create(name="Author")[0])
-
-    def _approved_prompt(self):
-        return approved_prompt(author=self.author, editor=self.editor)
-
-    def test_review_update_publish_transition_creates_the_snapshot(self):
-        prompt = self._approved_prompt()
-        self.client.force_login(self.editor)
-        resp = self.client.post(
-            reverse("content:editorial:review_update"),
-            {"model": "prompt", "object_id": prompt.pk, "status": "published"},
-            follow=True,
-        )
-        reloaded = refetch(prompt)
-        self.assertEqual(reloaded.status, Workflow.STATUS_PUBLISHED)
-        self.assertEqual(
-            reloaded.live_author,
-            {"schema": PROMPT_AUTHOR_SNAPSHOT_SCHEMA, "display_name": "Grace Hopper"},
-        )
-        self.assertContains(resp, "Status updated.")
-
-    def test_view_module_never_imports_or_defines_its_own_snapshot_logic(self):
-        import pathlib
-
-        import content.views.editorial as editorial_views_module
-
-        source = pathlib.Path(editorial_views_module.__file__).read_text(encoding="utf-8")
-        self.assertNotIn("live_author", source)
-        self.assertNotIn("_build_live_author_snapshot", source)
-        self.assertNotIn("PROMPT_AUTHOR_SNAPSHOT_SCHEMA", source)
+        expected = {"schema": PROMPT_AUTHOR_SNAPSHOT_SCHEMA, "display_name": "Ada Lovelace"}
+        self.assertEqual(refetch(prompt).status, Workflow.STATUS_PUBLISHED)
+        self.assertEqual(refetch(prompt).live_author, expected)
+        (revision,) = Revision.objects.exclude(id__in=before)
+        root = revision.version_set.get(content_type__model="prompt", object_id=str(prompt.pk))
+        self.assertEqual(json.loads(root.serialized_data)[0]["fields"]["live_author"], expected)
 
 
 class NoReviewPayloadEffectTests(TestCase):

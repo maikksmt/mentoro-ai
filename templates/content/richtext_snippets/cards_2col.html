@@ -1,19 +1,19 @@
-<div class="not-prose grid gap-6 md:grid-cols-2 my-8">
-    <div class="border border-base-300 rounded-lg bg-base-100 shadow p-4 space-y-2">
-        <p class="text-lg font-semibold">Where AI helps a lot</p>
+{% load i18n %}
+<div class="not-prose flex flex-wrap gap-6 my-8">
+    <div class="min-w-0 grow hyphens-auto basis-[calc((26rem-100%)*999)] border border-base-300 rounded-lg bg-base-100 shadow p-4 space-y-2">
+        <p class="text-lg font-semibold">{% trans "Heading of card 1" %}</p>
         <ul class="list-disc pl-5 space-y-1">
-            <li>Repetitive writing tasks</li>
-            <li>Summaries and translations</li>
-            <li>Brainstorming and idea generation</li>
+            <li>{% trans "First point of this list" %}</li>
+            <li>{% trans "Second point of this list" %}</li>
+            <li>{% trans "Third point of this list" %}</li>
         </ul>
     </div>
-
-    <div class="border border-base-300 rounded-lg bg-base-100 shadow p-4 space-y-2">
-        <p class="text-lg font-semibold">Where you stay in control</p>
+    <div class="min-w-0 grow hyphens-auto basis-[calc((26rem-100%)*999)] border border-base-300 rounded-lg bg-base-100 shadow p-4 space-y-2">
+        <p class="text-lg font-semibold">{% trans "Heading of card 2" %}</p>
         <ul class="list-disc pl-5 space-y-1">
-            <li>Decisions and responsibility</li>
-            <li>Ethical boundaries</li>
-            <li>Personal judgement and priorities</li>
+            <li>{% trans "First point of this list" %}</li>
+            <li>{% trans "Second point of this list" %}</li>
+            <li>{% trans "Third point of this list" %}</li>
         </ul>
     </div>
 </div>

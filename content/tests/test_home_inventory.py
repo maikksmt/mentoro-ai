@@ -5,7 +5,7 @@ public_inventory (no hardcoded or independently-queried numbers).
 from django.core.cache import cache
 from django.test import TestCase
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 
 from catalog.models import Category, Tool
 from core.models.editorial import EditorialWorkflowMixin
@@ -39,6 +39,8 @@ def make_category(*, slug):
 class HomeFactLineTests(TestCase):
     def setUp(self):
         cache.clear()
+        # A request to /de/ in an earlier test leaves German active.
+        translation.activate("en")
 
     def _home(self):
         return self.client.get(reverse("content:home"))

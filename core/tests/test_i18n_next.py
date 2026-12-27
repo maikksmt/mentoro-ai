@@ -120,6 +120,10 @@ class I18nNextGuideMissingTranslationTests(TestCase):
 
 
 class I18nNextMissingTranslationDoesNotCrashTests(TestCase):
+    def setUp(self):
+        # A request to /de/ in an earlier test leaves German active.
+        translation.activate("en")
+
     def test_comparison_en_only_no_crash_on_de_switch(self):
         # Beta 8.10 finding, fixed in Beta 8.11: Comparison.get_absolute_url()
         # used to call reverse() *inside* switch_language(self, lang) with a

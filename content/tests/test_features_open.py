@@ -50,37 +50,17 @@ class RoadmapModalRendersTests(TestCase):
         self.assertIn('<dialog id="featuresmodal"', html)
 
 
-class OpenBeta12TopicsAppearTests(TestCase):
-    """The still-open Beta 12 topics are visible in plain, non-technical
-    English (and, through the existing i18n workflow, German)."""
-
-    def test_granular_roles_topic_present(self):
-        html = _modal_html("en")
-        self.assertIn("editorial roles", html.lower())
-
-    def test_ownership_aware_editing_topic_present(self):
-        html = _modal_html("en")
-        self.assertIn("ownership", html.lower())
-
-    def test_secure_preview_history_recovery_topic_present(self):
-        html = _modal_html("en")
-        self.assertIn("revision history", html.lower())
-        self.assertIn("recovery", html.lower())
-
-    def test_editor_review_counter_topic_present(self):
-        html = _modal_html("en")
-        self.assertIn("waiting for review", html.lower())
-
-    def test_author_review_result_topic_present(self):
-        html = _modal_html("en")
-        self.assertIn("my content", html.lower())
-        self.assertIn("approved", html.lower())
-
-
 class ImplementedFeaturesNoLongerListedAsOpenTests(TestCase):
     """Beta 11 already shipped tool-to-tool comparisons and the base search
     across content types; the modal must not present either as still
     missing."""
+
+    def test_editorial_roles_and_studio_are_no_longer_claimed_as_upcoming(self):
+        """Roles, ownership, the review counter and the review feedback ship
+        with MentoroAI Studio."""
+        for topic in ("editorial roles", "ownership", "waiting for review", "my content"):
+            with self.subTest(topic=topic):
+                self.assertNotIn(topic, _modal_text("en").lower())
 
     def test_compare_view_no_longer_claimed_as_upcoming(self):
         html = _modal_html("en")

@@ -43,8 +43,13 @@ def localized_alternates(
         url: str | None = None
 
         if obj_aware:
+            published = getattr(obj, "live_i18n", None)
             has_translation = getattr(obj, "has_translation", None)
-            if callable(has_translation) and not has_translation(code):
+            if published:
+                # The published languages count, not those of the draft.
+                if code not in published:
+                    continue
+            elif callable(has_translation) and not has_translation(code):
                 continue
             with override(code):
                 try:

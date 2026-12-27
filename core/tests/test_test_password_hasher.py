@@ -106,9 +106,7 @@ def _code_identifiers(tree):
     """
     Every name, dotted name and imported module actually referenced by the
     code - deliberately AST-based, so a docstring that *mentions* ``sys.argv``
-    as something the module refuses to do never matches itself. Same lesson the
-    Beta 11.11C4H guards already learned in
-    ``prompts/tests/test_admin_review_edit_guard.py``.
+    as something the module refuses to do never matches itself.
     """
     names = set()
     for node in ast.walk(tree):

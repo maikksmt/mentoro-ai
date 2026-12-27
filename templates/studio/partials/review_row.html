@@ -1,0 +1,11 @@
+{% load i18n studio %}
+<li class="studio-row">
+    <div class="min-w-0 grow">
+        <a class="studio-row-title" href="{% url 'studio:review' row.spec.key row.obj.pk %}">{{ row.title|default:_("Untitled") }}</a>
+        <p class="studio-row-meta"><span>{{ row.spec.label }}</span><span>{% blocktrans with name=row.obj.author|person %}by {{ name }}{% endblocktrans %}</span>{% if row.obj.submitted_for_review_at %}<span>{% blocktrans with time=row.obj.submitted_for_review_at|timesince %}waiting for {{ time }}{% endblocktrans %}</span>{% endif %}</p>
+    </div>
+    <div class="studio-row-side">
+        {% include "studio/partials/languages.html" with languages=row.languages %}
+        {% if row.is_public %}<span class="badge badge-soft badge-success">{% trans "Update" %}</span>{% else %}<span class="badge badge-soft badge-info">{% trans "First publication" %}</span>{% endif %}
+    </div>
+</li>

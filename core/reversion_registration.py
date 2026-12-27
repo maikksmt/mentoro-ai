@@ -1,70 +1,31 @@
 """
-The single source of truth for django-reversion registration of the editorial
-content types (Guide, Prompt, Use Case, Comparison).
+The single source of truth for django-reversion registration.
 
-Why this module exists (Beta 11.11B1)
--------------------------------------
-Until this slice the registration was decided by whichever code path happened
-to run first during startup, and the result did not match what the project had
-written down anywhere:
+Why this is one explicit manifest (Beta 11.11B1)
+------------------------------------------------
+The registration used to be a side effect of the Django Admin:
+``VersionAdmin.__init__()`` registers its model on the fly and derives
+``follow`` from the admin's inlines, so what a revision contained depended on
+the admin layout and on app loading order. A comparison revision held no text
+at all. Since then the graph is declared here.
 
-1. ``mentoroai.apps.MentoroAdminConfig`` is ``INSTALLED_APPS[0]``, so its
-   ``ready()`` runs before every editorial app's ``ready()``.
-2. ``django.contrib.admin.apps.AdminConfig.ready()`` calls
-   ``admin.autodiscover()``, which imports every ``admin`` module and
-   instantiates every ``ModelAdmin``.
-3. ``reversion.admin.VersionAdmin.__init__()`` auto-registers its model when it
-   is not registered yet, deriving ``follow`` from the admin's *inlines*.
-4. Only afterwards did ``guides``/``prompts``/``usecases`` ``ready()`` run and
-   call ``reversion.register(..., follow=("translations",))``.
-5. That raised ``RegistrationError`` - which was swallowed by
-   ``except RegistrationError: pass``.
+:func:`register_editorial_reversion_models` runs from ``CoreConfig.ready()``.
+It does not depend on ``django.contrib.admin`` in any way: removing an admin
+module can neither lose nor change version history.
 
-So the intended ``follow=("translations",)`` was dead code in all three apps,
-and the graph that actually shipped was an accident of the admin layout:
-``Guide`` followed ``sections`` only, ``Prompt``/``UseCase`` followed nothing,
-``Comparison`` followed ``tool_entries`` only, and
-``GuideSectionTranslation``, ``GuideItem``, ``GuideItemTranslation``,
-``ComparisonTranslation`` and ``ComparisonToolEntryTranslation`` were never
-registered at all. A Comparison approval revision therefore contained no
-editorial text whatsoever (Beta 11.11A audit, section 6).
+The function fails fast if a model is already registered - then something else
+decided the graph first - instead of swallowing the ``RegistrationError``.
 
-The contract now
-----------------
-:func:`register_editorial_reversion_models` is called from
-``MentoroAdminConfig.ready()`` *before* ``super().ready()``, i.e. before admin
-autodiscovery. Every model in :data:`EDITORIAL_REVERSION_MANIFEST` is therefore
-already registered by the time any ``VersionAdmin`` is instantiated, and
-``VersionAdmin.__init__()``'s auto-registration branch (``if not
-is_registered(self.model)``) never runs for these models - it neither registers
-them nor touches their ``follow``.
+Serialization options stay at reversion's defaults (all local fields plus local
+m2m, JSON), so revisions written before and after are read the same way.
 
-The function fails fast (``ImproperlyConfigured``) if any of these models is
-already registered when it runs. It never swallows a ``RegistrationError``, and
-it never reaches into reversion's private registry: ``is_registered()`` and
-``register()`` are the whole public surface it needs.
-
-Serialization options are deliberately left at reversion's defaults
-(``fields=None`` -> all local fields plus local m2m, ``format="json"``,
-``for_concrete_model=True``, ``ignore_duplicates=False``,
-``use_natural_foreign_keys=False``), which is exactly what the previous
-auto-registration produced. This slice changes *when* and *what* is registered,
-never *how* a row is serialized.
-
-Known limits this slice does NOT close (see the Beta 11.11A audit)
-------------------------------------------------------------------
-* There is still no review/approval binding, no payload fingerprint and no
-  invalidation when content changes during ``review``/``approved``.
-* ``GuideSectionAdmin`` is not a ``VersionAdmin``, so saving a section through
-  its own change form still produces no revision at all.
-* Programmatic saves outside an explicit ``reversion.create_revision()`` still
-  produce no revision.
-* Deletions appear in a later revision only as absence - reversion writes no
-  explicit delete marker.
-* External ``catalog.Tool``/``catalog.Category`` rows are deliberately not
-  frozen into a content revision; only the membership (FK/m2m ids) is.
-* ``Prompt.tags`` (taggit) is deliberately still outside the graph, see
-  :data:`DEFERRED_EDITORIAL_RELATIONS`.
+Known limits
+------------
+* Programmatic saves outside ``reversion.create_revision()`` leave no revision.
+* Deletions appear in a later revision only as absence.
+* Catalogue rows are not frozen into a content revision, only the membership.
+* Revisions written before the Studio hold no tags, see
+  :func:`core.editorial_revisions.payload_from_version`.
 """
 from django.core.exceptions import ImproperlyConfigured
 
@@ -84,6 +45,7 @@ from django.core.exceptions import ImproperlyConfigured
 #: workflow of their own and must not be frozen into a content revision - only
 #: the *membership* travels along, as plain-m2m id lists on the parent version
 #: (``Guide.categories``, ``Guide.tools``, ``Prompt.tools``, ``UseCase.tools``).
+#: Tags are the exception: taggit's rows are not serialized as an m2m.
 #:
 #: ``Comparison.tools`` is an explicit-through m2m and is therefore *not*
 #: serialized onto the parent version by Django's serializer. It does not need
@@ -99,8 +61,11 @@ EDITORIAL_REVERSION_MANIFEST = (
     ("guides", "GuideItem", ("translations",)),
     ("guides", "GuideItemTranslation", ()),
     # --- Prompt ----------------------------------------------------------
-    ("prompts", "Prompt", ("translations",)),
+    ("prompts", "Prompt", ("translations", "tagged_items")),
     ("prompts", "PromptTranslation", ()),
+    # Which tags a prompt has, and what they were called.
+    ("taggit", "TaggedItem", ("tag",)),
+    ("taggit", "Tag", ()),
     # --- Use Case --------------------------------------------------------
     ("usecases", "UseCase", ("translations",)),
     ("usecases", "UseCaseTranslation", ()),
@@ -111,53 +76,33 @@ EDITORIAL_REVERSION_MANIFEST = (
     ("compare", "ComparisonToolEntryTranslation", ()),
 )
 
-#: Editorial data that is knowingly still outside the revision graph after this
-#: slice, with the reason. Kept as data so the test suite can assert the gap
-#: instead of letting it drift into an unnoticed assumption.
-#:
-#: ``prompts.Prompt.tags`` is a taggit ``TaggableManager``. It appears in the
-#: registered ``fields`` tuple (reversion derives that from
-#: ``local_fields + local_many_to_many``), but Django's serializer skips any m2m
-#: whose through model is not ``auto_created``, so ``tags`` is never written
-#: into ``serialized_data`` - verified empirically in Beta 11.11A.
-#:
-#: Closing it here is not possible within this slice's boundaries:
-#: ``getattr(prompt, "tags")`` yields ``Tag`` objects, so ``follow=("tags",)``
-#: would freeze the *external* tag records (explicitly out of contract) while
-#: still not recording membership, which lives in ``taggit.TaggedItem``. Reaching
-#: those rows would need a ``GenericRelation`` on ``Prompt`` - a model change,
-#: which Beta 11.11B1 must not make. Deferred to the Prompt-specific slice.
-DEFERRED_EDITORIAL_RELATIONS = {
-    ("prompts", "Prompt", "tags"): (
-        "taggit TaggableManager; explicit-through m2m is not serialized and "
-        "membership lives in taggit.TaggedItem, which is unreachable without a "
-        "GenericRelation on Prompt (model change, out of scope for 11.11B1)."
-    ),
-}
+#: Catalogue and glossary have no workflow, but since they left the Django Admin
+#: its own change log no longer records who edited them. Same format as above.
+REFERENCE_REVERSION_MANIFEST = (
+    ("catalog", "Category", ("translations",)),
+    ("catalog", "CategoryTranslation", ()),
+    ("catalog", "Tool", ("translations", "pricing", "affiliates", "tagged_items")),
+    ("catalog", "ToolTranslation", ()),
+    ("catalog", "PricingTier", ("translations",)),
+    ("catalog", "PricingTierTranslation", ()),
+    ("catalog", "AffiliateProgram", ()),
+    ("glossary", "GlossaryTerm", ()),
+)
 
 
 def register_editorial_reversion_models():
-    """
-    Register every editorial model in :data:`EDITORIAL_REVERSION_MANIFEST`.
-
-    Must run before ``django.contrib.admin.autodiscover()``; see the module
-    docstring for why. Imports live inside the function so this module stays
-    importable from ``mentoroai/apps.py`` without pulling model or admin modules
-    into the app-loading phase.
-
-    Raises ``ImproperlyConfigured`` if any manifest model is already registered.
-    That is deliberate: a pre-registration means some other code path won the
-    race again, and the resulting graph would silently differ from this
-    manifest. Failing loudly at startup is the whole point of this slice - the
-    swallowed ``RegistrationError`` it replaces is exactly how the previous
-    divergence stayed invisible.
-    """
+    """Register both manifests. Raises ``ImproperlyConfigured`` if any of the
+    models is already registered: a competing registration would silently
+    change what a revision contains."""
     import reversion
     from django.apps import apps
 
     models = [
         (apps.get_model(app_label, model_name), follow)
-        for app_label, model_name, follow in EDITORIAL_REVERSION_MANIFEST
+        for app_label, model_name, follow in (
+            *EDITORIAL_REVERSION_MANIFEST,
+            *REFERENCE_REVERSION_MANIFEST,
+        )
     ]
 
     preregistered = [
@@ -165,14 +110,11 @@ def register_editorial_reversion_models():
     ]
     if preregistered:
         raise ImproperlyConfigured(
-            "django-reversion registration for editorial models must come from "
+            "django-reversion registration must come from "
             "core.reversion_registration.register_editorial_reversion_models() "
             "alone, but the following models were already registered when it "
-            f"ran: {', '.join(preregistered)}. Something registered them "
-            "earlier - most likely a VersionAdmin was instantiated before "
-            "MentoroAdminConfig.ready() called this function, or a per-app "
-            "reversion.register() call was reintroduced. Remove the competing "
-            "registration instead of relaxing this check."
+            f"ran: {', '.join(preregistered)}. Remove the competing registration "
+            "instead of relaxing this check."
         )
 
     for model, follow in models:

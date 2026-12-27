@@ -25,7 +25,6 @@ showing the published values.
 """
 from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
-from django.urls import reverse
 
 from core.models.editorial import EditorialWorkflowMixin
 from usecases.models import UseCase
@@ -62,71 +61,10 @@ class UseCasePublishedEditStaysOnlineTests(TestCase):
     def setUp(self):
         self.client.force_login(self.admin_user)
 
-    def _change_url(self):
-        return reverse("admin:usecases_usecase_change", args=[self.usecase.pk])
-
-    def _base_payload(self, **overrides):
-        u = self.usecase
-        data = {
-            "author": "",
-            "reviewed_by": "",
-            "review_note": "",
-            "published_at_0": "",
-            "published_at_1": "",
-            "slug": u.safe_translation_getter("slug", language_code="en"),
-            "tools": [],
-            "title": u.safe_translation_getter("title", language_code="en"),
-            "intro": u.safe_translation_getter("intro", language_code="en"),
-            "body": u.safe_translation_getter("body", language_code="en"),
-            "outro": u.safe_translation_getter("outro", language_code="en"),
-            "_save": "Save",
-        }
-        data.update(overrides)
-        return data
-
     def test_published_usecase_is_publicly_visible_before_any_edit(self):
         resp = self.client.get("/en/usecases/offline-repro-usecase/")
         self.assertEqual(resp.status_code, 200)
         self.assertIn("Original Title", resp.content.decode())
-
-    def test_editing_a_field_via_the_real_admin_form_moves_status_to_review(self):
-        payload = self._base_payload(title="Changed Title Via Admin")
-        resp = self.client.post(self._change_url(), data=payload)
-        self.assertEqual(resp.status_code, 302)
-        refreshed = UseCase.objects.get(pk=self.usecase.pk)
-        self.assertEqual(refreshed.status, EditorialWorkflowMixin.STATUS_REVIEW)
-
-    def test_public_detail_page_stays_online_after_the_admin_edit(self):
-        """The Beta 11.7 contract: the previously published page survives the
-        edit that moves the object into a new review round."""
-        payload = self._base_payload(title="Changed Title Via Admin")
-        self.client.post(self._change_url(), data=payload)
-
-        refreshed = UseCase.objects.get(pk=self.usecase.pk)
-        self.assertEqual(refreshed.status, EditorialWorkflowMixin.STATUS_REVIEW)
-        self.assertEqual(refreshed.live_i18n.get("en", {}).get("title"), "Original Title")
-
-        resp = self.client.get("/en/usecases/offline-repro-usecase/")
-        self.assertEqual(resp.status_code, 200)
-
-    def test_public_detail_page_still_shows_the_published_title(self):
-        payload = self._base_payload(title="Changed Title Via Admin")
-        self.client.post(self._change_url(), data=payload)
-
-        # A fresh, anonymous client: the visitor's view. Reusing the logged-in
-        # admin client would carry its "was changed successfully" flash
-        # message - which quotes the new title - into the public HTML.
-        html = Client().get("/en/usecases/offline-repro-usecase/").content.decode()
-        self.assertIn("Original Title", html)
-        self.assertNotIn("Changed Title Via Admin", html)
-
-    def test_public_list_page_still_shows_the_published_title(self):
-        payload = self._base_payload(title="Changed Title Via Admin")
-        self.client.post(self._change_url(), data=payload)
-
-        html = Client().get("/en/usecases/").content.decode()
-        self.assertIn("Original Title", html)
-        self.assertNotIn("Changed Title Via Admin", html)
 
     def test_persona_now_has_a_live_snapshot_gate(self):
         """The precondition that made widening the status rule safe: persona

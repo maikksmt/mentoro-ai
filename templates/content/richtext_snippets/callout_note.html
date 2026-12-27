@@ -1,10 +1,8 @@
+{% load i18n %}
 <div class="not-prose alert my-6 bg-base-200 border border-base-300">
     <span class="text-2xl">ℹ️</span>
-    <div>
-        <p class="font-semibold text-base">Note</p>
-        <p class="text-base">
-            The examples in this guide are simplified – real tools may look slightly
-            different, but the principles stay the same.
-        </p>
+    <div class="min-w-0">
+        <p class="font-semibold text-base">{% trans "Good to know" %}</p>
+        <p class="text-base">{% trans "The point readers should keep in mind, in one or two sentences." %}</p>
     </div>
 </div>

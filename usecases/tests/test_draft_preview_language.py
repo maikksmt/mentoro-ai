@@ -15,7 +15,7 @@ from usecases.tests.draft_preview_fixtures import make_draft_usecase, make_user
 
 
 def preview_url(usecase_pk, language_code):
-    return reverse("admin:usecases_usecase_draft_preview", args=[usecase_pk, language_code])
+    return reverse("studio:content_preview", args=["usecases", usecase_pk, language_code])
 
 
 class PreviewLanguageIsolationTests(TestCase):

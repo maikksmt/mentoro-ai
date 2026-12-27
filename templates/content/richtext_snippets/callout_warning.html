@@ -1,10 +1,8 @@
-<div class="not-prose alert alert-error my-6">
+{% load i18n %}
+<div class="not-prose alert alert-soft alert-error text-base-content my-6">
     <span class="text-2xl">⚠️</span>
-    <div>
-        <p class="font-semibold text-base">Warning</p>
-        <p class="text-base">
-            Never paste sensitive personal or business data into AI tools that you
-            don’t fully trust or that are not approved in your organisation.
-        </p>
+    <div class="min-w-0">
+        <p class="font-semibold text-base">{% trans "Warning" %}</p>
+        <p class="text-base">{% trans "What can go wrong, and how readers avoid it." %}</p>
     </div>
 </div>

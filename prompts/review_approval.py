@@ -75,14 +75,8 @@ Both are part of the C1 fingerprint this function checks, so a stale tag or
 tool change still blocks approval even though it never appears in any
 revision's version set.
 
-Not activated by this slice
------------------------------
-Nothing calls this function yet: not ``prompts/admin.py``'s
-``action_approve`` (still the shared, un-bound
-``core.admin.EditorialWorkflowAdminMixin`` path), not bulk approval, not
-publish, not any other editorial type's admin. See
-``prompts/tests/test_review_approval.py`` for the static check that proves
-it.
+The only caller is ``core.editorial_workflow``, which every Studio view goes
+through.
 """
 from dataclasses import dataclass
 from enum import StrEnum
@@ -92,6 +86,7 @@ import reversion
 from django.contrib.auth import get_user_model
 from django.db import DEFAULT_DB_ALIAS, connections, transaction
 
+from core.editorial_notifications import notify_review_result
 from core.review_binding import (
     BindingFailureReason,
     fingerprint_review_payload,
@@ -102,11 +97,7 @@ from prompts.review_payload import build_prompt_review_payload
 
 User = get_user_model()
 
-#: The stable, English revision comment the existing shared admin approve
-#: action already uses (``core.admin.EditorialWorkflowAdminMixin.action_approve``,
-#: via ``reversion.set_comment("approve")``). Reused verbatim so this
-#: primitive and the admin write the same comment; no request data, language
-#: or random marker ever enters the persisted comment.
+#: Stable English revision comment. No request data or language ever enters it.
 APPROVE_REVISION_COMMENT = "approve"
 
 #: The only status this primitive will approve from. Deliberately the single
@@ -127,6 +118,7 @@ class PromptReviewApprovalErrorCode(StrEnum):
     OBJECT_NOT_FOUND = "object_not_found"
     INVALID_ACTOR = "invalid_actor"
     ACTOR_DATABASE_ALIAS_MISMATCH = "actor_database_alias_mismatch"
+    PERMISSION_DENIED = "permission_denied"
     ACTIVE_REVERSION_CONTEXT = "active_reversion_context"
     STATUS_NOT_APPROVABLE = "status_not_approvable"
     REVIEW_BINDING_INVALID = "review_binding_invalid"
@@ -301,6 +293,13 @@ def approve_prompt_review(
                 f"prompts.Prompt #{prompt.pk} no longer exists",
             ) from None
 
+        # Permission, on the locked row: the primitive is the boundary.
+        if not actor.has_perm("content.approve", locked):
+            raise PromptReviewApprovalError(
+                PromptReviewApprovalErrorCode.PERMISSION_DENIED,
+                f"actor #{actor.pk} may not approve prompt #{locked.pk}",
+            )
+
         # 10. Approvability decided on the locked database row, never the
         # caller - and deliberately narrower than the FSM's own source list
         # would technically allow.
@@ -376,6 +375,9 @@ def approve_prompt_review(
                     "updated_at",
                 ]
             )
+
+        # Same transaction as the approval itself: no result, no notification.
+        notify_review_result(locked, transition="approve", actor=actor)
 
         # 23-25. Re-verify the payload fingerprint against the state now on
         # record. Excluded workflow fields (status, fingerprint, bindings,

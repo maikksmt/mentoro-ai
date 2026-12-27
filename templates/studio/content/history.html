@@ -1,0 +1,14 @@
+{% extends "studio/base.html" %}
+{% load i18n studio %}
+{% block title %}{% trans "Version history" %}{% endblock %}
+{% block content %}
+{% include "studio/partials/page_head.html" with heading=_("Version history") %}
+{% if page.object_list %}
+<ol class="studio-list">
+    {% for version in page.object_list %}
+        <li class="studio-row"><div class="min-w-0 grow"><a class="studio-row-title" href="{{ version.url }}">{{ version.revision.date_created|date:"DATETIME_FORMAT" }}</a><p class="studio-row-meta"><span>{{ version.event }}</span>{% if version.revision.user %}<span>{{ version.revision.user|person }}</span>{% endif %}</p></div>{% if page.number == 1 and forloop.first %}<span class="badge badge-soft">{% trans "latest" %}</span>{% endif %}</li>
+    {% endfor %}
+</ol>
+{% include "studio/partials/pagination.html" %}
+{% else %}<p class="studio-empty">{% trans "No versions have been recorded yet. The next time you save, the first one appears here." %}</p>{% endif %}
+{% endblock %}

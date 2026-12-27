@@ -5,12 +5,11 @@ from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
 from django.http import HttpResponse
 from django.urls import include, path, re_path
-from django.views.generic import TemplateView
+from django.views.generic import RedirectView, TemplateView
 from django.views.i18n import JavaScriptCatalog
 
 from accounts.views import AccountDashboardView
 from content.views.seo_check import seo_check_view
-from content.views.uploads import tinymce_image_list, tinymce_upload
 from core.sitemaps import (
     ComparisonSitemap,
     GlossaryIndexSitemap,
@@ -37,11 +36,8 @@ sitemaps = {
 urlpatterns = [
     path("i18n/setlang/", set_language_smart, name="set_language"),
     path("jsi18n/", JavaScriptCatalog.as_view(packages=["content", ]), name="javascript-catalog", ),
-    path("tinymce/", include("tinymce.urls")),
     path("filer/", include("filer.urls")),
     path("accounts/", include("allauth.urls")),
-    path("admin/tinymce/upload/", tinymce_upload, name="tinymce_upload"),
-    path("admin/tinymce/image-list/", tinymce_image_list, name="tinymce_image_list"),
     path("admin/", admin.site.urls),
     path("ops/seo-check/", seo_check_view, name="ops_seo_check"),
     path("health/", lambda request: HttpResponse("OK"), name="healthcheck"),
@@ -60,6 +56,11 @@ urlpatterns += i18n_patterns(
     path("search/", include("search.urls", namespace="search")),
     path("what-to-find/", TemplateView.as_view(template_name="content/what-to-find.html"), name="what-to-find"),
     path("newsletter/", include("newsletter.urls")),
+    path("studio/", include("studio.urls", namespace="studio")),
+    # Bookmarks and old links from before the Studio
+    path("editorial/me/content/", RedirectView.as_view(pattern_name="studio:content")),
+    path("editorial/review/", RedirectView.as_view(pattern_name="studio:reviews")),
+    path("editorial/layout-examples/", RedirectView.as_view(pattern_name="studio:layout_examples")),
     path("account/dashboard/", AccountDashboardView.as_view(), name="account_dashboard"),
 
     # path("api/", include("api.urls")),

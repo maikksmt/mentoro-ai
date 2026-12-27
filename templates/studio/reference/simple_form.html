@@ -1,0 +1,3 @@
+{% extends "studio/reference/form_base.html" %}
+{% load i18n studio %}
+{% block fields %}<div class="max-w-2xl space-y-5" lang="{{ language }}">{% for field in editor.settings %}{% studio_field field %}{% endfor %}</div>{% endblock %}

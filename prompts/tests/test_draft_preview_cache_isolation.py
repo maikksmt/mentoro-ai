@@ -30,7 +30,7 @@ LIVE_MARKER = "Live Snapshot Marker Text"
 
 
 def preview_url(prompt_pk, language_code="en"):
-    return reverse("admin:prompts_prompt_draft_preview", args=[prompt_pk, language_code])
+    return reverse("studio:content_preview", args=["prompts", prompt_pk, language_code])
 
 
 class PreviewCacheIsolationTests(TestCase):

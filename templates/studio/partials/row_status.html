@@ -1,0 +1,5 @@
+{% load i18n studio %}
+<span class="inline-flex flex-wrap items-center gap-1.5">
+    <span class="badge badge-soft {{ row.obj.status|status_tone }}">{{ row.obj.status|status_label }}</span>
+    {% if row.has_unpublished_changes %}<span class="badge badge-outline badge-success" title="{% trans "An earlier version is online. Your changes are not published yet." %}">{% trans "Online, changed" %}</span>{% endif %}
+</span>

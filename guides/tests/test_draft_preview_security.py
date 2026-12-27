@@ -2,8 +2,8 @@
 Beta 11.4 group B: who may open a saved-draft preview.
 
 The endpoint reuses the existing object-level editorial contract
-(``EditorialWorkflowAdminMixin.has_change_permission``) rather than
-re-deriving roles: Editor/Admin/superuser for any guide, Author for their own
+(``content.manage``) rather than
+re-deriving roles: Admin/superuser for any guide, Author for their own
 only, nobody else.
 
 Everything that is not permitted answers 404, never 403 - a non-owning author
@@ -23,7 +23,7 @@ User = get_user_model()
 
 
 def preview_url(guide_pk, language_code="en"):
-    return reverse("admin:guides_guide_draft_preview", args=[guide_pk, language_code])
+    return reverse("studio:content_preview", args=["guides", guide_pk, language_code])
 
 
 class DraftPreviewPermissionTests(TestCase):
@@ -48,21 +48,20 @@ class DraftPreviewPermissionTests(TestCase):
         translation.activate(settings.LANGUAGE_CODE)
         self.addCleanup(translation.activate, settings.LANGUAGE_CODE)
 
-    def test_anonymous_is_redirected_to_admin_login(self):
+    def test_anonymous_is_redirected_to_login(self):
         resp = self.client.get(preview_url(self.owned.pk))
         self.assertEqual(resp.status_code, 302)
-        self.assertIn("/admin/login/", resp.url)
+        self.assertIn("/accounts/login/", resp.url)
 
-    def test_plain_authenticated_user_is_redirected_to_admin_login(self):
+    def test_plain_authenticated_user_is_denied(self):
         self.client.force_login(self.plain_user)
         resp = self.client.get(preview_url(self.owned.pk))
-        self.assertEqual(resp.status_code, 302)
-        self.assertIn("/admin/login/", resp.url)
+        self.assertEqual(resp.status_code, 403)
 
     def test_staff_without_an_editorial_role_is_denied(self):
         self.client.force_login(self.rolelesss_staff)
         resp = self.client.get(preview_url(self.owned.pk))
-        self.assertEqual(resp.status_code, 404)
+        self.assertEqual(resp.status_code, 403)
 
     def test_author_may_preview_their_own_guide(self):
         self.client.force_login(self.owner)
@@ -80,9 +79,15 @@ class DraftPreviewPermissionTests(TestCase):
         resp = self.client.get(preview_url(self.foreign.pk))
         self.assertNotContains(resp, "Foreign Guide", status_code=404)
 
-    def test_editor_admin_and_superuser_may_preview_any_guide(self):
+    def test_editor_may_not_preview_someone_elses_draft(self):
+        """Editors see foreign content only as submitted, in the review."""
+        self.client.force_login(self.editor)
+        for draft in (self.owned, self.foreign):
+            resp = self.client.get(preview_url(draft.pk))
+            self.assertEqual(resp.status_code, 404)
+
+    def test_admin_and_superuser_may_preview_any_guide(self):
         for label, user in (
-            ("editor", self.editor),
             ("admin-group", self.admin_group),
             ("superuser", self.superuser),
         ):

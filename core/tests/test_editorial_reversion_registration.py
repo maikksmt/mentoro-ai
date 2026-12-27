@@ -27,7 +27,6 @@ import sys
 import reversion
 from django.apps import apps as django_apps
 from django.conf import settings
-from django.contrib import admin as django_admin
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
 
@@ -38,14 +37,16 @@ from django.test import SimpleTestCase, TestCase
 from reversion.revisions import _get_options, _registered_models
 
 from core.reversion_registration import (
-    DEFERRED_EDITORIAL_RELATIONS,
     EDITORIAL_REVERSION_MANIFEST,
+    REFERENCE_REVERSION_MANIFEST,
     register_editorial_reversion_models,
 )
 
+FULL_MANIFEST = (*EDITORIAL_REVERSION_MANIFEST, *REFERENCE_REVERSION_MANIFEST)
+
 
 def _manifest_models():
-    for app_label, model_name, follow in EDITORIAL_REVERSION_MANIFEST:
+    for app_label, model_name, follow in FULL_MANIFEST:
         yield django_apps.get_model(app_label, model_name), follow
 
 
@@ -139,29 +140,6 @@ class EditorialReversionStartupOrderTests(SimpleTestCase):
     def _registrations(self):
         return [e for e in self.events if e["kind"] == "register"]
 
-    def test_admin_autodiscovery_actually_ran_in_the_probe(self):
-        """Guards the other assertions: a probe where autodiscovery never
-        happened would pass them vacuously."""
-        self.assertIn(
-            {"kind": "autodiscover_start"},
-            self.events,
-            "admin autodiscovery did not run - the probe proves nothing",
-        )
-
-    def test_every_editorial_registration_happens_before_autodiscovery(self):
-        autodiscover_index = self.events.index({"kind": "autodiscover_start"})
-        late = [
-            e["model"]
-            for e in self.events[autodiscover_index:]
-            if e["kind"] == "register"
-        ]
-        self.assertEqual(
-            late,
-            [],
-            "these models were registered at or after admin autodiscovery, so "
-            "their configuration still depends on admin import order",
-        )
-
     def test_no_model_is_registered_by_versionadmin_autoregistration(self):
         by_admin = [
             (e["model"], e["follow"])
@@ -187,7 +165,7 @@ class EditorialReversionStartupOrderTests(SimpleTestCase):
         recorded = [(e["model"], tuple(e["follow"])) for e in self._registrations()]
         expected = [
             (f"{app_label}.{model_name.lower()}", tuple(follow))
-            for app_label, model_name, follow in EDITORIAL_REVERSION_MANIFEST
+            for app_label, model_name, follow in FULL_MANIFEST
         ]
         self.assertEqual(recorded, expected)
 
@@ -224,7 +202,7 @@ class EditorialReversionManifestTests(SimpleTestCase):
             "guides.Guide": ("translations", "sections"),
             "guides.GuideSection": ("translations", "items"),
             "guides.GuideItem": ("translations",),
-            "prompts.Prompt": ("translations",),
+            "prompts.Prompt": ("translations", "tagged_items"),
             "usecases.UseCase": ("translations",),
             "compare.Comparison": ("translations", "tool_entries"),
             "compare.ComparisonToolEntry": ("translations",),
@@ -301,20 +279,18 @@ class EditorialReversionManifestTests(SimpleTestCase):
             with self.subTest(model=label, field=name):
                 self.assertIn(name, _get_options(model).fields)
 
-    def test_no_external_catalog_model_is_registered(self):
-        """Tool/Category have no editorial workflow; freezing them into a
-        content revision is explicitly out of contract."""
-        for label in ("catalog.Tool", "catalog.Category"):
-            app_label, model_name = label.split(".")
-            model = django_apps.get_model(app_label, model_name)
-            with self.subTest(model=label):
-                self.assertFalse(reversion.is_registered(model))
+    def test_content_does_not_pull_catalogue_rows_into_its_revision(self):
+        """Tools and categories are versioned on their own; a content revision
+        records only which ones were chosen."""
+        for app_label, _model_name, follow in EDITORIAL_REVERSION_MANIFEST:
+            with self.subTest(app=app_label):
+                self.assertFalse({"tools", "categories", "tool"} & set(follow))
 
     def test_registry_contains_nothing_beyond_the_manifest(self):
         registered = {f"{app}.{model}" for app, model in _registered_models}
         expected = {
             f"{app_label}.{model_name.lower()}"
-            for app_label, model_name, _follow in EDITORIAL_REVERSION_MANIFEST
+            for app_label, model_name, _follow in FULL_MANIFEST
         }
         self.assertEqual(
             registered,
@@ -388,71 +364,14 @@ class EditorialReversionFailFastTests(SimpleTestCase):
 
 
 # ======================================================================
-# D. Admin autodiscovery does not change the graph
+# Prompt tags
 # ======================================================================
 
 
-class AdminInstantiationDoesNotChangeGraphTests(SimpleTestCase):
-    def test_instantiating_the_editorial_admins_leaves_the_manifest_intact(self):
-        from compare.admin import ComparisonAdmin
-        from compare.models import Comparison
-        from guides.admin import GuideAdmin
-        from guides.models import Guide
-        from prompts.admin import PromptAdmin
-        from prompts.models import Prompt
-        from usecases.admin import UseCaseAdmin
-        from usecases.models import UseCase
+class PromptTagsAreRecordedTests(TestCase):
+    """A prompt's tags belong to its history like its translations do."""
 
-        before = {
-            model._meta.label: _get_options(model).follow
-            for model, _follow in _manifest_models()
-        }
-
-        for admin_class, model in (
-            (GuideAdmin, Guide),
-            (PromptAdmin, Prompt),
-            (UseCaseAdmin, UseCase),
-            (ComparisonAdmin, Comparison),
-        ):
-            admin_class(model, django_admin.site)
-
-        after = {
-            model._meta.label: _get_options(model).follow
-            for model, _follow in _manifest_models()
-        }
-        self.assertEqual(before, after)
-
-    def test_all_four_editorial_models_are_still_registered_with_the_admin_site(self):
-        from compare.models import Comparison
-        from guides.models import Guide, GuideSection
-        from prompts.models import Prompt
-        from usecases.models import UseCase
-
-        for model in (Guide, GuideSection, Prompt, UseCase, Comparison):
-            with self.subTest(model=model._meta.label):
-                self.assertTrue(django_admin.site.is_registered(model))
-
-
-# ======================================================================
-# Deliberate gap: taggit
-# ======================================================================
-
-
-class PromptTagsAreDeferredTests(TestCase):
-    """
-    ``Prompt.tags`` is knowingly still outside the revision graph after B1.
-
-    This asserts the gap rather than pretending it is closed: the field is part
-    of the registration's ``fields`` tuple, but Django's serializer skips m2m
-    with a non-``auto_created`` through model, so no tag data ever reaches
-    ``serialized_data``. See DEFERRED_EDITORIAL_RELATIONS for why closing it
-    would need a model change.
-    """
-
-    def test_the_gap_is_documented_in_the_registration_module(self):
-        self.assertIn(("prompts", "Prompt", "tags"), DEFERRED_EDITORIAL_RELATIONS)
-
-    def test_tags_are_not_serialized_into_a_prompt_version(self):
+    def test_tags_are_part_of_a_prompt_revision(self):
         from reversion.models import Version
 
         from prompts.models import Prompt
@@ -463,9 +382,10 @@ class PromptTagsAreDeferredTests(TestCase):
             prompt.tags.add("alpha", "beta")
             prompt.save()
 
-        version = (
-            Version.objects.get_for_object(prompt).order_by("-pk").first()
-        )
-        fields = json.loads(version.serialized_data)[0]["fields"]
-        self.assertNotIn("tags", fields)
-        self.assertEqual(sorted(prompt.tags.names()), ["alpha", "beta"])
+        revision = Version.objects.get_for_object(prompt).first().revision
+        names = [
+            version.field_dict["name"]
+            for version in revision.version_set.all()
+            if version.content_type.model == "tag"
+        ]
+        self.assertEqual(sorted(names), ["alpha", "beta"])

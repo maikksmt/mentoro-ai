@@ -28,7 +28,6 @@ showing the published values.
 """
 from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
-from django.urls import reverse
 
 from catalog.models import Tool
 from compare.models import Comparison
@@ -66,30 +65,6 @@ class ComparisonPublishedEditStaysOnlineTests(TestCase):
     def setUp(self):
         self.client.force_login(self.admin_user)
 
-    def _change_url(self):
-        return reverse("admin:compare_comparison_change", args=[self.comparison.pk])
-
-    def _base_payload(self, **overrides):
-        c = self.comparison
-        data = {
-            "author": "",
-            "reviewed_by": "",
-            "reviewed_at_0": "",
-            "reviewed_at_1": "",
-            "review_note": "",
-            "title": c.safe_translation_getter("title", language_code="en"),
-            "intro": c.safe_translation_getter("intro", language_code="en"),
-            "body": c.safe_translation_getter("body", language_code="en"),
-            "slug": c.safe_translation_getter("slug", language_code="en"),
-            "tool_entries-TOTAL_FORMS": "0",
-            "tool_entries-INITIAL_FORMS": "0",
-            "tool_entries-MIN_NUM_FORMS": "0",
-            "tool_entries-MAX_NUM_FORMS": "1000",
-            "_save": "Save",
-        }
-        data.update(overrides)
-        return data
-
     def test_publishing_wrote_an_entry_snapshot(self):
         """The precondition that made widening the status rule safe."""
         refreshed = Comparison.objects.get(pk=self.comparison.pk)
@@ -104,37 +79,6 @@ class ComparisonPublishedEditStaysOnlineTests(TestCase):
         resp = self.client.get("/en/compare/offline-repro-comparison/")
         self.assertEqual(resp.status_code, 200)
         self.assertIn("Original Title", resp.content.decode())
-
-    def test_editing_a_field_via_the_real_admin_form_moves_status_to_review(self):
-        payload = self._base_payload(title="Changed Title Via Admin")
-        resp = self.client.post(self._change_url(), data=payload)
-        self.assertEqual(resp.status_code, 302)
-        refreshed = Comparison.objects.get(pk=self.comparison.pk)
-        self.assertEqual(refreshed.status, EditorialWorkflowMixin.STATUS_REVIEW)
-
-    def test_public_detail_page_stays_online_after_the_admin_edit(self):
-        """The Beta 11.9 contract: the previously published page survives the
-        edit that moves the object into a new review round."""
-        payload = self._base_payload(title="Changed Title Via Admin")
-        self.client.post(self._change_url(), data=payload)
-
-        refreshed = Comparison.objects.get(pk=self.comparison.pk)
-        self.assertEqual(refreshed.status, EditorialWorkflowMixin.STATUS_REVIEW)
-        self.assertEqual(refreshed.live_i18n.get("en", {}).get("title"), "Original Title")
-
-        resp = self.client.get("/en/compare/offline-repro-comparison/")
-        self.assertEqual(resp.status_code, 200)
-
-    def test_public_detail_page_still_shows_the_published_title(self):
-        payload = self._base_payload(title="Changed Title Via Admin")
-        self.client.post(self._change_url(), data=payload)
-
-        # A fresh, anonymous client: the visitor's view. Reusing the logged-in
-        # admin client would carry its "was changed successfully" flash
-        # message - which quotes the new title - into the public HTML.
-        html = Client().get("/en/compare/offline-repro-comparison/").content.decode()
-        self.assertIn("Original Title", html)
-        self.assertNotIn("Changed Title Via Admin", html)
 
     def test_tool_entries_are_snapshotted_so_widening_visibility_is_safe(self):
         """The inverse of the Beta 11.1 reproduction: an unreviewed entry

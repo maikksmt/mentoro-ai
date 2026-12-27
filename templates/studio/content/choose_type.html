@@ -1,0 +1,7 @@
+{% extends "studio/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Create content" %}{% endblock %}
+{% block content %}
+{% include "studio/partials/page_head.html" with heading=_("What do you want to write?") %}
+{% include "studio/partials/type_choice.html" %}
+{% endblock %}

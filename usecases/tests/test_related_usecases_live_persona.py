@@ -58,7 +58,7 @@ def persona_match_of(usecase, pk, language_code="en", limit=6):
     """
     for u in related_usecases(usecase, limit=limit, language_code=language_code):
         if u.pk == pk:
-            return getattr(u, "persona_match", 0)
+            return u.matches["persona"]
     return None
 
 
@@ -334,7 +334,7 @@ class GroupG_MissingOrEmptyPersonaTests(TestCase):
             # (source has no persona signal, so persona_q is never built) -
             # no persona_match attribute at all, which correctly means "no
             # match", 0.
-            self.assertEqual(getattr(match, "persona_match", 0), 0)
+            self.assertEqual(match.matches["persona"], 0)
 
 
 class GroupH_InvisibleCandidatesTests(TestCase):
@@ -419,14 +419,14 @@ class GroupI_OtherRankingFactorsUnchangedTests(TestCase):
         source = make_usecase(
             slug="factors-source", title="Factors Source", persona="Developers", author=self.author
         )
-        source = publish(source, self.author)
         source.tools.add(tool)
+        source = publish(source, self.author)
 
         both = make_usecase(
             slug="factors-both", title="Factors Both", persona="Developers", author=self.author
         )
-        both = publish(both, self.author)
         both.tools.add(tool)
+        both = publish(both, self.author)
 
         persona_only = make_usecase(
             slug="factors-persona-only", title="Factors PersonaOnly",

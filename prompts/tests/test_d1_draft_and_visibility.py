@@ -31,6 +31,7 @@ from django.urls import reverse
 from django.utils import translation
 from django.utils.translation import override as override_language
 
+from core.editorial_workflow import WorkflowRefused, perform, workflow_token
 from core.models.editorial import EditorialWorkflowMixin as Workflow
 from core.review_binding import (
     invalidate_editorial_review_state,
@@ -39,12 +40,12 @@ from core.review_binding import (
 from prompts.models import Prompt, PromptTranslation
 from prompts.review_approval import approve_prompt_review
 from prompts.review_submission import submit_prompt_for_review
+from studio.tests.helpers import edit, signed_in
 
 User = get_user_model()
 
 _counter = itertools.count()
 
-CHANGELIST_URL = reverse("admin:prompts_prompt_changelist")
 
 LIVE_TITLE = "Veroeffentlichter Titel"
 LIVE_BODY = "Veroeffentlichter Inhalt"
@@ -56,10 +57,6 @@ def refetch(prompt):
     """``status`` is a protected FSMField, so ``refresh_from_db()``'s plain
     setattr is rejected - reload through the manager instead."""
     return Prompt.objects.get(pk=prompt.pk)
-
-
-def change_url(prompt):
-    return reverse("admin:prompts_prompt_change", args=[prompt.pk])
 
 
 class D1TestCase(TestCase):
@@ -78,7 +75,6 @@ class D1TestCase(TestCase):
         # cleanup German stays active for the rest of the process and any
         # later test that reverse()s an i18n URL or asserts on a translated
         # string silently gets the German one. Same pattern as
-        # core/tests/test_admin_richtext_security.py and
         # catalog/tests/test_filters_and_pagination.py.
         self.addCleanup(translation.activate, settings.LANGUAGE_CODE)
 
@@ -94,63 +90,42 @@ class D1TestCase(TestCase):
         return prompt
 
     def submit(self, prompt):
-        submit_prompt_for_review(refetch(prompt), actor=self.editor)
+        submit_prompt_for_review(refetch(prompt), actor=refetch(prompt).author)
         return refetch(prompt)
 
     def approve(self, prompt):
         approve_prompt_review(refetch(prompt), actor=self.editor)
         return refetch(prompt)
 
-    def run_action(self, action, prompt):
-        resp = self.client.post(
-            CHANGELIST_URL,
-            data={"action": action, "_selected_action": [str(prompt.pk)], "index": "0"},
-            follow=True,
-        )
-        assert resp.status_code == 200, resp.content
-        return refetch(prompt)
+    def run_action(self, action, prompt, *, actor=None, note="Reason"):
+        """A workflow action as the Studio triggers it."""
+        current = refetch(prompt)
+        return perform(current, action, actor=actor or self.author, token=workflow_token(current), note=note)
 
-    def publish_via_admin(self, prompt):
-        return self.run_action("action_publish", prompt)
+    def publish(self, prompt):
+        return self.run_action("publish", prompt)
 
     def really_published(self, *, title=LIVE_TITLE, body=LIVE_BODY, slug=None, author=None):
         """
         A genuinely published prompt - never a hand-set ``status="published"``.
         Runs the real Beta 11.11C2A submit, the real C3A approval and the real
-        admin publish action, so ``live_i18n``, ``public_slug``,
+        publish action, so ``live_i18n``, ``public_slug``,
         ``live_author``, ``is_published`` and ``published_at`` are all written
         by production code.
         """
         prompt = self.make_prompt(title=title, body=body, slug=slug, author=author)
         self.submit(prompt)
         self.approve(prompt)
-        published = self.publish_via_admin(prompt)
+        published = self.publish(prompt)
         assert published.status == Workflow.STATUS_PUBLISHED, published.status
         assert published.is_published is True
         assert published.live_i18n, "publish must write a live snapshot"
         return published
 
-    def admin_edit(self, prompt, *, actor=None, **overrides):
-        """A real PromptAdmin changeform POST."""
-        actor = actor or self.author
-        fresh = refetch(prompt)
-        data = {
-            "author": str(fresh.author_id) if fresh.author_id else "",
-            "review_note": fresh.review_note,
-            "published_at_0": "", "published_at_1": "",
-            "tools": [],
-            "slug": fresh.safe_translation_getter("slug", language_code="en"),
-            "title": fresh.safe_translation_getter("title", language_code="en"),
-            "intro": "intro",
-            "body": fresh.safe_translation_getter("body", language_code="en"),
-            "outro": "outro",
-            "_continue": "Save",
-        }
-        data.update(overrides)
-        self.client.force_login(actor)
-        resp = self.client.post(change_url(prompt), data)
-        self.client.force_login(self.editor)
-        assert resp.status_code == 302, resp.content
+    def studio_edit(self, prompt, *, actor=None, **changes):
+        """Save changed text through the Studio's editor page."""
+        response = edit(signed_in(actor or self.author), refetch(prompt), "en", **changes)
+        assert response.status_code == 302, response.content
         return refetch(prompt)
 
     @property
@@ -180,7 +155,7 @@ class D1TestCase(TestCase):
         published -> review shortcut does not exist.
         """
         prompt = self.really_published()
-        edited = self.admin_edit(prompt, title=f"resubmit-{next(_counter)}")
+        edited = self.studio_edit(prompt, title=f"resubmit-{next(_counter)}")
         self.assertIn(
             edited.status, (Workflow.STATUS_DRAFT, Workflow.STATUS_REWORK)
         )
@@ -294,24 +269,23 @@ class AutomaticInvalidationTargetsDraftTests(D1TestCase):
 class ExplicitRequestReworkTests(D1TestCase):
     def test_editor_request_rework_produces_rework(self):
         prompt = self.submit(self.make_prompt())
-        reloaded = self.run_action("action_request_rework", prompt)
+        reloaded = self.run_action("request_rework", prompt, actor=self.editor)
         self.assertEqual(reloaded.status, Workflow.STATUS_REWORK)
 
     def test_request_rework_keeps_an_existing_live_snapshot(self):
         prompt = self.published_then_resubmitted()
         before_live = refetch(prompt).live_i18n
         self.assertTrue(before_live)
-        reloaded = self.run_action("action_request_rework", prompt)
+        reloaded = self.run_action("request_rework", prompt, actor=self.editor)
         self.assertEqual(reloaded.status, Workflow.STATUS_REWORK)
         self.assertEqual(reloaded.live_i18n, before_live)
         self.assertTrue(reloaded.is_published)
 
     def test_author_cannot_request_rework_on_their_own_prompt(self):
         prompt = self.submit(self.make_prompt(author=self.author))
-        self.client.force_login(self.author)
-        reloaded = self.run_action("action_request_rework", prompt)
-        self.client.force_login(self.editor)
-        self.assertEqual(reloaded.status, Workflow.STATUS_REVIEW)
+        with self.assertRaises(WorkflowRefused):
+            self.run_action("request_rework", prompt, actor=self.author)
+        self.assertEqual(refetch(prompt).status, Workflow.STATUS_REVIEW)
 
 
 # ======================================================================
@@ -324,7 +298,7 @@ class PublishedEditEndsInDraftTests(D1TestCase):
         prompt = self.really_published()
         before = refetch(prompt)
 
-        reloaded = self.admin_edit(prompt, title=DRAFT_TITLE, body=DRAFT_BODY)
+        reloaded = self.studio_edit(prompt, title=DRAFT_TITLE, body=DRAFT_BODY)
 
         self.assertEqual(reloaded.status, Workflow.STATUS_DRAFT)
         self.assertIsNone(reloaded.review_revision_id)
@@ -342,7 +316,7 @@ class PublishedEditEndsInDraftTests(D1TestCase):
         from reversion.models import Revision
 
         prompt = self.really_published()
-        self.admin_edit(prompt, title=DRAFT_TITLE)
+        self.studio_edit(prompt, title=DRAFT_TITLE)
 
         revision = Revision.objects.latest("pk")
         root = revision.version_set.get(
@@ -365,7 +339,7 @@ class LiveSnapshotStaysPublicTests(D1TestCase):
         prompt = self.really_published(title=LIVE_TITLE, body=LIVE_BODY)
         live_slug = self.live_slug(prompt)
         draft_slug = f"neuer-draft-slug-{next(_counter)}"
-        edited = self.admin_edit(
+        edited = self.studio_edit(
             prompt, title=DRAFT_TITLE, body=DRAFT_BODY, slug=draft_slug
         )
         self.assertEqual(edited.status, Workflow.STATUS_DRAFT)
@@ -473,14 +447,14 @@ class NeverPublishedStaysInvisibleTests(D1TestCase):
     def test_never_published_rework_is_invisible(self):
         slug = f"d1-never-rework-{next(_counter)}"
         prompt = self.submit(self.make_prompt(slug=slug))
-        prompt = self.run_action("action_request_rework", prompt)
+        prompt = self.run_action("request_rework", prompt, actor=self.editor)
         self.assertEqual(prompt.status, Workflow.STATUS_REWORK)
         self._assert_invisible(prompt, slug)
 
     def test_archived_after_publication_is_invisible(self):
         prompt = self.really_published()
         live_slug = self.live_slug(prompt)
-        archived = self.run_action("action_archive", prompt)
+        archived = self.run_action("archive", prompt)
         self.assertEqual(archived.status, Workflow.STATUS_ARCHIVED)
 
         detail = self.public.get(reverse("prompts:detail", kwargs={"slug": live_slug}))
@@ -494,8 +468,8 @@ class NeverPublishedStaysInvisibleTests(D1TestCase):
         the workflow must not silently republish the old snapshot."""
         prompt = self.really_published()
         live_slug = self.live_slug(prompt)
-        self.run_action("action_archive", prompt)
-        restored = self.run_action("action_restore_draft", prompt)
+        self.run_action("archive", prompt)
+        restored = self.run_action("restore_to_draft", prompt)
         self.assertEqual(restored.status, Workflow.STATUS_DRAFT)
 
         detail = self.public.get(reverse("prompts:detail", kwargs={"slug": live_slug}))
@@ -516,7 +490,7 @@ class LanguageContractTests(D1TestCase):
             "de", title="DE Entwurf", intro="i", body="DE Text", outro="o",
             slug=f"d1-de-{next(_counter)}",
         )
-        self.admin_edit(prompt, title=DRAFT_TITLE)
+        self.studio_edit(prompt, title=DRAFT_TITLE)
 
         self.assertIn(
             prompt.pk, list(Prompt.objects.visible_in_language("en").values_list("pk", flat=True))
