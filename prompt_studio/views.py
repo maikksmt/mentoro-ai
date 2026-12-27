@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from django.core.validators import slug_re
 from django.http import HttpRequest, HttpResponse
 from django.urls import reverse
 from django.utils.translation import get_language
@@ -20,21 +21,19 @@ from .plain_text import prompt_text
 #: What this page may load and where it may send something. Inline scripts are
 #: allowed because the site's base template consists of some; the point is
 #: ``connect-src``: no script on this page can send what a visitor writes.
-CONTENT_SECURITY_POLICY = "; ".join(
-    (
-        "default-src 'self'",
-        "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn.kiprotect.com",
-        "style-src 'self' 'unsafe-inline'",
-        "img-src 'self' data:",
-        "font-src 'self'",
-        "connect-src 'none'",
-        "frame-src 'none'",
-        "worker-src 'none'",
-        "object-src 'none'",
-        "base-uri 'self'",
-        "form-action 'self'",
-        "frame-ancestors 'none'",
-    )
+CONTENT_SECURITY_POLICY = (
+    "default-src 'self'; "
+    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn.kiprotect.com; "
+    "style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data:; "
+    "font-src 'self'; "
+    "connect-src 'none'; "
+    "frame-src 'none'; "
+    "worker-src 'none'; "
+    "object-src 'none'; "
+    "base-uri 'self'; "
+    "form-action 'self'; "
+    "frame-ancestors 'none'"
 )
 
 
@@ -47,7 +46,7 @@ class PromptStudioView(SeoMixin, TemplateView):
     """
 
     template_name = "prompt_studio/workspace.html"
-    http_method_names = ["get", "head", "options"]
+    http_method_names = ("get", "head", "options")
 
     def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         response = super().get(request, *args, **kwargs)
@@ -57,6 +56,8 @@ class PromptStudioView(SeoMixin, TemplateView):
 
     def _template(self, slug: str, language: str) -> dict[str, Any] | None:
         """The published text of a prompt in ``language``, nothing else of it."""
+        if not slug_re.match(slug):
+            return None
         prompt = resolve_by_slug(Prompt.objects.visible_in_language(language), slug, language)
         if prompt is None:
             return None

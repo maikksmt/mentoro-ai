@@ -11,13 +11,14 @@ from django.utils.safestring import mark_safe
 
 register = template.Library()
 
-_FOLDER = "js/prompt-studio"
+#: Below ``static/``
+MODULE_FOLDER = "js/prompt-studio"
 
 
 @lru_cache(maxsize=1)
 def _modules() -> tuple[str, ...]:
     root = Path(settings.BASE_DIR) / "static"
-    return tuple(sorted(path.relative_to(root).as_posix() for path in (root / _FOLDER).rglob("*.js")))
+    return tuple(sorted(path.relative_to(root).as_posix() for path in (root / MODULE_FOLDER).rglob("*.js")))
 
 
 @register.simple_tag

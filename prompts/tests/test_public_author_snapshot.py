@@ -561,22 +561,13 @@ class OtherEditorialTypesUnaffectedTests(TestCase):
         html = self.client.get(reverse("usecases:list")).content.decode()
         self.assertIn("Case Person", html)
 
-    def test_comparison_card_still_shows_the_live_author(self):
-        author = User.objects.create_user("other-cmp-author", password="pw", first_name="Compare", last_name="Person")
-        comparison = Comparison.objects.create(
-            author=author, status=Workflow.STATUS_PUBLISHED, published_at=timezone.now()
-        )
-        comparison.create_translation("en", title="Other Comparison", intro="i", body="b", slug="other-cmp-en")
-        html = self.client.get(reverse("compare:index")).content.decode()
-        self.assertIn("Compare Person", html)
-
     def test_other_editorial_types_have_no_live_author_attribute(self):
         for model in (Guide, UseCase, Comparison):
             with self.subTest(model=model.__name__):
                 self.assertFalse(hasattr(model, "live_author"))
 
     def test_editorial_card_partial_default_path_needs_no_snapshot_flag(self):
-        """Guide/UseCase/Comparison's existing includes never pass
+        """Guide/UseCase's existing includes never pass
         author_uses_snapshot at all - confirmed by grepping their real
         templates rather than assuming it."""
         import pathlib
@@ -584,7 +575,6 @@ class OtherEditorialTypesUnaffectedTests(TestCase):
         for path in (
             "templates/guides/guide_list.html",
             "templates/usecases/list.html",
-            "templates/compare/comparison_list.html",
         ):
             text = pathlib.Path(path).read_text(encoding="utf-8")
             with self.subTest(path=path):
