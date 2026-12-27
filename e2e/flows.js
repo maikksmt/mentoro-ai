@@ -1,7 +1,7 @@
 // One story from the first draft to the published page and back, played by an
 // author, an editor and visitors. Later steps build on earlier ones.
 const assert = require('assert');
-const {BASE, IMAGE, engine, confirm, richText, save, signIn, typeRichText} = require('./browser');
+const {BASE, IMAGE, engine, confirm, play, richText, save, signIn, typeRichText} = require('./browser');
 
 const TITLE = '.studio-title-input';
 const SECTION = '[data-row=section]';
@@ -185,19 +185,7 @@ async function decide(editor, button, note) {
         browser, author: await signIn(browser, 'neu'), editor: await signIn(browser, 'editor'),
         visitor: await (await browser.newContext()).newPage(),
     };
-    let failed = false;
-    for (const [name, flow] of flows) {
-        try {
-            await flow(people);
-            const problems = people.author.problems.splice(0);
-            assert.deepEqual(problems, [], 'errors in the browser console');
-            console.log(`ok      ${name}`);
-        } catch (error) {
-            console.log(`FAILED  ${name}\n${error.stack}`);
-            failed = true;
-            break;
-        }
-    }
+    const failed = await play(flows, people, [people.author]);
     await browser.close();
-    process.exit(failed ? 1 : 0);
+    process.exit(failed);
 })();

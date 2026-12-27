@@ -1,7 +1,7 @@
 // Blueprints from the library to the published page: inserted at the cursor of
 // the right editor, edited like text, held back while examples are left.
 const assert = require('assert');
-const {BASE, IMAGE, engine, confirm, insertBlueprint, richText, save, signIn} = require('./browser');
+const {BASE, IMAGE, engine, confirm, insertBlueprint, play, richText, save, signIn} = require('./browser');
 
 const KEYS = [
     'image_left_text_right', 'image_right_text_left', 'image_top_text_bottom', 'cards_2col', 'cards_3col', 'cols_2',
@@ -78,11 +78,10 @@ const flows = [
         await author.keyboard.type('Mein Tipp');
         assert.match(await text(), /^Vorher Tipp Mein Tipp nachher\. Ende\.$/);
 
-        await undoWith(author, 'z');
-        await undoWith(author, 'z');
+        // Engines divide typing into one or two steps.
+        for (let i = 0; i < 3 && await text() !== 'Vorher nachher. Ende.'; i += 1) await undoWith(author, 'z');
         assert.equal(await text(), 'Vorher nachher. Ende.');
-        await undoWith(author, 'y');
-        await undoWith(author, 'y');
+        for (let i = 0; i < 3 && !/Mein Tipp nachher/.test(await text()); i += 1) await undoWith(author, 'y');
         assert.match(await text(), /Mein Tipp nachher/);
 
         // Selected text is kept; at the edges no empty paragraphs appear.
@@ -357,18 +356,7 @@ function contrastProblems(count) {
     const people = {author, editor, visitor: await (await browser.newContext()).newPage()};
     // Pages with unsaved text are left on purpose.
     author.on('dialog', dialog => dialog.accept().catch(() => {}));
-    let failed = false;
-    for (const [name, flow] of flows) {
-        try {
-            await flow(people);
-            assert.deepEqual(author.problems.splice(0), [], 'errors in the browser console');
-            console.log(`ok      ${name}`);
-        } catch (error) {
-            console.log(`FAILED  ${name}\n${error.stack}`);
-            failed = true;
-            break;
-        }
-    }
+    const failed = await play(flows, people, [author]);
     await browser.close();
-    process.exit(failed ? 1 : 0);
+    process.exit(failed);
 })();

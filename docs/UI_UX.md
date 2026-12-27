@@ -58,7 +58,7 @@ Relevance: **A** blocks or misleads, **B** costs time or trust, **C** polish.
 | 6 | Two rows of header on phones, sign in not in the menu | phones | B | one row, sign in inside |
 | 7 | No orientation in long guides | readers | A | outline beside or above the text |
 | 8 | Lines of 85 and more characters | readers | B | about 70 |
-| 9 | Cards with coloured gradients and headers, large and hard to compare | readers | B | one quiet card; tools 25 % shorter on phones |
+| 9 | Cards with coloured gradients and headers, large and hard to compare | readers | B | one quiet card; tools 15 % shorter on phones |
 | 10 | Comparison columns did not line up | readers | B | strengths and limits on one line |
 | 11 | Long prompts inside guides cut off, no way to copy them | readers | B | wrapped, copy button |
 | 12 | Nothing found, and no way on | newcomers | B | leads to the glossary with the same word |
@@ -66,11 +66,11 @@ Relevance: **A** blocks or misleads, **B** costs time or trust, **C** polish.
 | 14 | "du" and "Sie" mixed | German readers | B | "Sie" throughout |
 | 15 | A long guide was one endless form | authors | A | sections fold from four on, errors open them |
 | 16 | The original stood above the translation, out of sight while writing | translators | A | beside the text, stays open |
-| 17 | The page jumped while editors started (shift up to 0.23) | authors | B | below 0.02 |
+| 17 | The page jumped while editors started (shift up to 0.23) | authors | B | at most 0.04 |
 | 18 | HTML paths, struck-through language codes | authors | B | word count only, "EN missing" |
 | 19 | Administrators saw "nothing here" although content existed | administrators | B | button to everybody's content |
 | 20 | Tags needed a web address, categories did not | administrators | C | derived from the name |
-| 21 | Fonts of 635 KB for a first visit | mobile connections | B | about 100 KB for Latin text |
+| 21 | Fonts of 370 to 590 KB for a first visit | mobile connections | B | about 100 KB for Latin text |
 | 22 | Account, newsletter and sign-in pages had the browser title "MentoroAI" | tabs, screen readers | C | each has its own |
 
 Suggestions that change what the product does, and were therefore left alone:

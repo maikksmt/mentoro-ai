@@ -33,7 +33,7 @@ for _ in $(seq 60); do
 done
 
 case "${1:-flows}" in
-    flows) for part in ${2:-readers flows blueprints editing}; do node "e2e/$part.js" || exit 1; done ;;
+    flows) for part in ${2:-readers flows blueprints editing}; do node "e2e/$part.js" || failed=1; done; exit "${failed:-0}" ;;
     screenshots) node e2e/screenshots.js "${2:-e2e-screenshots}" "${@:3}" ;;
     serve) echo "$E2E_BASE_URL/de/studio/ (stop with Ctrl+C)"; wait $server ;;
     *) echo "Unknown: $1"; exit 2 ;;

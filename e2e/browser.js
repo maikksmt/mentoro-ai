@@ -60,17 +60,19 @@ async function confirm(page) {
 // Plays the flows in order; later ones may build on earlier ones. Whatever a
 // browser reports in its console counts as a failure.
 async function play(flows, people, pages) {
+    let failed = 0;
     for (const [name, flow] of flows) {
         try {
             await flow(people);
-            for (const page of pages) assert.deepEqual(page.problems.splice(0), [], 'errors in the browser console');
+            assert.deepEqual(pages.flatMap(page => page.problems.splice(0)), []);
             console.log(`ok      ${name}`);
         } catch (error) {
+            for (const page of pages) page.problems.length = 0;
             console.log(`FAILED  ${name}\n${error.stack}`);
-            return 1;
+            failed = 1;
         }
     }
-    return 0;
+    return failed;
 }
 
 module.exports = {BASE, IMAGE, confirm, engine, insertBlueprint, play, richText, save, signIn, submitWith, typeRichText};
