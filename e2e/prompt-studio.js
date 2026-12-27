@@ -1,0 +1,633 @@
+// The Prompt Studio: from a task, an existing prompt or a template to a
+// finished one, and proof that nothing of it leaves the browser.
+const assert = require('assert');
+const fs = require('fs');
+const {BASE, contrast, launch, openPage, play, refuseCookies} = require('./browser');
+
+const WIDTHS = [320, 390, 768, 1024, 1440];
+const STORAGE_KEY = 'mentoroai-prompt-studio';
+// Appears in everything a visitor types here, so that it is found wherever it goes.
+const SECRET = 'Zebrafink7431';
+const TEMPLATE = '/de/prompts/besprechung-vorbereiten-de/';
+
+const path = page => new URL(page.url()).pathname;
+const follow = (page, link) => Promise.all([page.waitForNavigation(), link.click()]);
+const output = page => page.locator('[data-ps-output]').innerText();
+const statusText = page => page.locator('#ps-status').innerText();
+const says = (page, text) => page.locator('#ps-status', {hasText: text}).waitFor();
+const finding = (page, text) => page.locator('.ps-finding', {hasText: text});
+const settled = page => page.waitForTimeout(250);
+const excess = page => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+const stored = page => page.evaluate(key => localStorage.getItem(key), STORAGE_KEY);
+
+async function studio(page, address = '/de/prompt-studio/') {
+    // From a neutral page, so that a leftover project never asks to be kept.
+    await page.goto('about:blank');
+    await page.goto(BASE + address);
+    await page.waitForSelector('#prompt-studio:not([hidden])');
+}
+
+async function copied(page, selector) {
+    await page.evaluate(() => { window.copied = null; });
+    await page.locator(`${selector}:visible`).first().click();
+    await page.waitForFunction(() => window.copied !== null);
+    return page.evaluate(() => window.copied);
+}
+
+const copyPrompt = page => copied(page, '[data-ps-copy]');
+const advanced = page => page.locator('.ps-switch label', {has: page.locator('[value=advanced]')}).click();
+const answer = (page, name) => page.locator('#ps-dialog[open] button', {hasText: name}).click();
+
+async function openFold(page, id) {
+    if (!await page.locator(`#${id}`).evaluate(element => element.open)) await page.click(`#${id} > summary`);
+}
+
+async function fill(page, values) {
+    for (const [key, value] of Object.entries(values)) {
+        const input = page.locator(`#ps-field-${key}`);
+        const group = input.locator('xpath=ancestor::details[1]');
+        if (await group.count()) await openFold(page, await group.getAttribute('id'));
+        await input.fill(value);
+    }
+    await settled(page);
+}
+
+async function download(page, selector) {
+    const [file] = await Promise.all([page.waitForEvent('download'), page.click(selector)]);
+    return {name: file.suggestedFilename(), text: fs.readFileSync(await file.path(), 'utf8')};
+}
+
+const importText = (page, text) => page.setInputFiles('#ps-import', {name: 'projekt.json', mimeType: 'application/json', buffer: Buffer.from(text)});
+
+// Everything the page asks the network for, also from workers and beacons.
+function listen(page) {
+    const seen = [];
+    page.context().on('request', request => seen.push(JSON.stringify([request.method(), request.url(), request.headers(), request.postData()])));
+    page.on('websocket', socket => seen.push(`websocket ${socket.url()}`));
+    return seen;
+}
+
+const flows = [
+    ['a newcomer gets from a task to a prompt and understands the hints', async ({page}) => {
+        await studio(page);
+        assert.equal(await page.locator('[data-ps-copy]:visible').first().isDisabled(), true);
+        await fill(page, {task: 'Schreib eine E-Mail, die unser Treffen von Dienstag auf Donnerstag verlegt.'});
+        assert.equal(await finding(page, '„Gewünschtes Ergebnis“ ist noch offen').count(), 1);
+        await page.selectOption('#ps-profile', 'writing');
+        await fill(page, {audience: 'Kolleginnen und Kollegen', tone: 'freundlich und knapp', context: 'Der Raum ist doppelt gebucht.'});
+        assert.equal(await finding(page, '„Zielgruppe“').count(), 0);
+        const text = await copyPrompt(page);
+        for (const part of ['von Dienstag auf Donnerstag', 'Kolleginnen und Kollegen', 'freundlich und knapp', 'Der Raum ist doppelt gebucht.']) {
+            assert(text.includes(part), part);
+        }
+        // No heading without content, nothing invented, no score.
+        assert(!/##[^\n]*\n\n(##|$)/.test(text));
+        assert.equal((text.match(/^## /gm) || []).length, await page.locator('.ps-part').count());
+        assert(!/\d+\s*%|Punkte|Score/.test(await page.locator('#ps-check-body').innerText()));
+        assert((await page.locator('#ps-check-body').innerText()).includes('nicht von einer KI'));
+    }],
+    ['a suggestion is changed, applied and taken back', async ({page}) => {
+        await studio(page);
+        await fill(page, {task: 'Recherchiere, wie sich der Anteil von Wärmepumpen in Neubauten entwickelt hat.'});
+        await page.selectOption('#ps-profile', 'research');
+        await settled(page);
+        const hint = page.locator('.ps-finding', {has: page.locator('textarea')}).first();
+        const title = await hint.locator('.font-medium').innerText();
+        await hint.locator('textarea').fill('Nur Zahlen des Statistischen Bundesamts.');
+        await hint.locator('button', {hasText: 'Übernehmen'}).click();
+        await says(page, 'Übernommen');
+        assert((await output(page)).includes('Nur Zahlen des Statistischen Bundesamts.'));
+        await page.click('#ps-undo');
+        assert(!(await output(page)).includes('Statistischen Bundesamts'));
+        const again = finding(page, title);
+        await again.locator('button', {hasText: 'Ausblenden'}).click();
+        assert.equal(await again.count(), 0);
+        await page.locator('#ps-check-body button', {hasText: 'ausgeblendeten Hinweis'}).click();
+        assert.equal(await finding(page, title).count(), 1);
+    }],
+    ['an existing prompt is revised beside its original', async ({page}) => {
+        const original = 'Schreib was Schönes über unseren Verein.\n\n  - gut\n  - kurz   und knackig\n';
+        await studio(page, '/de/prompt-studio/#improve');
+        await page.fill('#ps-paste', original);
+        await page.click('#ps-paste-start');
+        await settled(page);
+        assert(await finding(page, 'Wörter mit Spielraum').count());
+        await fill(page, {base: original.replace('was Schönes', 'einen Text mit höchstens 120 Wörtern')});
+        await openFold(page, 'ps-add');
+        await fill(page, {context: 'Der Verein wird 50 Jahre alt.'});
+        await page.click('#ps-view-diff');
+        assert((await page.locator('.ps-diff ins').allInnerTexts()).join('\n').includes('120 Wörtern'));
+        assert((await page.locator('.ps-diff del').allInnerTexts()).join('\n').includes('was Schönes'));
+        await openFold(page, 'ps-original');
+        assert.equal(await page.locator('#ps-original pre').textContent(), original);
+        assert.equal(await copied(page, '#ps-original button.btn-outline'), original);
+        await page.click('#ps-view-text');
+        assert((await copyPrompt(page)).includes('50 Jahre alt'));
+        while (await page.isEnabled('#ps-undo')) await page.click('#ps-undo');
+        for (let step = 0; step < 2; step++) await page.click('#ps-redo');
+        assert((await output(page)).includes('120 Wörtern'));
+        await openFold(page, 'ps-original');
+        await page.click('#ps-original button.btn-ghost');
+        await says(page, 'Das Original ist wieder die Arbeitsfassung');
+        assert.equal(await page.inputValue('#ps-field-base'), original);
+        assert.match(await page.locator('[data-ps-version-count]').innerText(), /1 Version/);
+    }],
+    ['a developer writes an order for an agent, with exactly what was entered', async ({page}) => {
+        const entries = {
+            repository: 'Branch feature/export, Ordner reports', stack: 'Python 3.12, Django 5.2',
+            constraints: 'CSV mit allen Spalten\nDatum als JJJJ-MM-TT', nonGoals: 'Keine Neugestaltung', tests: 'python manage.py test reports',
+            forbidden: 'Kein Merge\nKein Deployment', acceptance: 'Alle Tests laufen durch', artifacts: 'Kurzer Bericht',
+        };
+        await studio(page);
+        await page.selectOption('#ps-profile', 'agent');
+        await advanced(page);
+        await fill(page, {task: 'Ergänze einen CSV-Export.', ...entries});
+        await openFold(page, 'ps-target');
+        await page.selectOption('#ps-target-mode', 'agent');
+        await page.selectOption('#ps-target-environment', 'claude-code');
+        await settled(page);
+        const text = await copyPrompt(page);
+        for (const value of Object.values(entries).flatMap(entry => entry.split('\n'))) assert(text.includes(value), value);
+        assert(!/CLAUDE\.md|https?:|\/plan/.test(text), 'a hint about the tool ended up in the prompt');
+        assert(await page.locator('#ps-check-body a[href*="code.claude.com"]').count());
+    }],
+    ['a template with variables survives export and import unchanged', async ({page}) => {
+        const code = 'def f():\n\tif x < 1:\n        return "{{nicht_ersetzen}}"\n\n\n# Ende ✓ „ß“ 👩‍💻 &amp; <b>';
+        await studio(page);
+        await advanced(page);
+        await fill(page, {task: 'Erkläre {{thema}} für {{zielgruppe}}. Noch einmal: {{ thema }}.', context: code});
+        await openFold(page, 'ps-variables');
+        for (const name of ['thema', 'zielgruppe']) {
+            await page.fill('#ps-variable-new', name);
+            await page.press('#ps-variable-new', 'Enter');
+        }
+        await page.fill('#ps-variable-0-value', 'Zinsen\n  & „Kosten“ $& {{zielgruppe}}');
+        await settled(page);
+        assert.equal(await finding(page, 'Noch ohne Wert').count(), 1);
+        const filled = await copyPrompt(page);
+        assert.match(await statusText(page), /noch ohne Wert: \{\{zielgruppe\}\}/);
+        assert.equal(filled.split('Zinsen\n  & „Kosten“ $& {{zielgruppe}}').length, 3);
+        const template = await copied(page, '#ps-copy-template');
+        assert(template.includes('{{thema}}') && !template.includes('Zinsen'));
+        assert(template.includes(code));
+        await openFold(page, 'ps-files');
+        await page.fill('#ps-name', 'Zins/Erklärung: „v1“');
+        const file = await download(page, '#ps-save-json');
+        assert.match(file.name, /^[\w-]+\.json$/);
+        assert.equal((await download(page, '#ps-save-txt')).text, filled);
+        await studio(page);
+        await openFold(page, 'ps-files');
+        await importText(page, file.text);
+        await says(page, 'Projekt importiert');
+        assert.equal(await copyPrompt(page), filled);
+        assert.equal(await copied(page, '#ps-copy-template'), template);
+        assert.equal(await page.inputValue('#ps-name'), 'Zins/Erklärung: „v1“');
+    }],
+    ['tool and model can be chosen and left again without losing anything', async ({page}) => {
+        await studio(page, '/de/prompt-studio/?tool=claude');
+        assert.equal(new URL(page.url()).search, '');
+        await fill(page, {task: 'Fasse den Text zusammen.', context: 'Für den Vorstand.'});
+        const neutral = await output(page);
+        await openFold(page, 'ps-target');
+        assert.equal(await page.inputValue('#ps-target-product'), 'Claude');
+        await page.selectOption('#ps-target-family', 'claude');
+        assert(await page.locator('#ps-check-body a[href*="platform.claude.com"]').count());
+        await page.selectOption('#ps-target-family', 'other');
+        await page.fill('#ps-target-model', 'Hausmodell 3');
+        await page.selectOption('#ps-target-family', '');
+        await page.fill('#ps-target-product', '');
+        await settled(page);
+        assert.equal(await output(page), neutral);
+        await studio(page, '/de/prompt-studio/?tool=gibt-es-nicht');
+        await says(page, 'nicht im Katalog');
+        assert.equal(await page.inputValue('#ps-target-product'), '');
+    }],
+    ['fields follow the area of use, and no entry disappears when it changes', async ({page}) => {
+        await studio(page);
+        await page.selectOption('#ps-profile', 'image');
+        assert.equal(await page.locator('#ps-field-look').count(), 1);
+        assert.equal(await page.locator('#ps-field-schema').count(), 0);
+        await page.selectOption('#ps-profile', 'data');
+        await advanced(page);
+        assert.equal(await page.locator('#ps-field-schema').count(), 1);
+        await fill(page, {task: 'Lies die Bestellungen aus.', schema: 'nummer: Text\nsumme: Zahl', answerFormat: 'JSON'});
+        await page.selectOption('#ps-profile', 'general');
+        assert((await page.locator('#ps-editor-body').innerText()).includes('summe: Zahl'));
+        assert((await output(page)).includes('summe: Zahl'));
+        await page.locator('button', {hasText: 'Als eigenen Abschnitt behalten'}).first().click();
+        assert((await output(page)).includes('summe: Zahl'));
+        await page.locator('.ps-switch label', {has: page.locator('[value=basic]')}).click();
+        assert((await output(page)).includes('summe: Zahl'));
+        assert((await page.locator('#ps-editor-body').innerText()).includes('aus dem erweiterten Editor'));
+    }],
+    ['a published template becomes a private copy and stays as it is', async ({page}) => {
+        await page.goto(`${BASE}/de/`);
+        await follow(page, page.locator('header nav a:visible', {hasText: 'Prompt Studio'}).first());
+        await follow(page, page.locator('.ps-nav a', {hasText: 'Vorlagen'}));
+        assert.equal(path(page), '/de/prompts/');
+        await page.goto(BASE + TEMPLATE);
+        const published = await copied(page, '.copy-btn');
+        await follow(page, page.locator('a', {hasText: 'Im Prompt Studio anpassen'}));
+        await says(page, 'Die veröffentlichte Vorlage bleibt unverändert');
+        assert.equal(new URL(page.url()).search, '');
+        const own = await page.inputValue('#ps-field-base');
+        const lines = text => text.split('\n').filter(line => line.trim());
+        assert.deepEqual(lines(own), lines(published));
+        await fill(page, {base: `${own}\n${SECRET}`});
+        // Reloading does not bring the template back over the visitor's text.
+        assert.equal(await page.locator('header select[name=language] option[value=en]').getAttribute('data-next').then(next => next.includes('template')), false);
+        await page.locator('.ps-nav a', {hasText: 'Vorlagen'}).click();
+        await answer(page, 'Ohne Speichern verlassen');
+        await page.waitForURL('**/de/prompts/');
+        await page.goto(BASE + TEMPLATE);
+        assert.equal(await copied(page, '.copy-btn'), published);
+        assert(!(await page.content()).includes(SECRET));
+        await studio(page, '/de/prompt-studio/?template=gibt-es-nicht');
+        await says(page, 'nicht verfügbar');
+    }],
+    ['a test note leads to a new version and an order for another AI', async ({page}) => {
+        await studio(page);
+        await fill(page, {task: 'Schreib eine Produktbeschreibung.'});
+        await page.click('#ps-version-save');
+        await openFold(page, 'ps-versions');
+        const form = page.locator('.ps-version details[id$=form]');
+        await form.locator('summary').click();
+        await form.locator('[id$=-note]').fill('Zu werblich, Maße fehlen.');
+        await form.locator('select').first().selectOption('partly');
+        await form.locator('button', {hasText: 'Notiz hinzufügen'}).click();
+        await page.locator('[id^=ps-feedback-]').click();
+        const order = await copied(page, '#ps-meta-copy');
+        for (const part of ['Schreib eine Produktbeschreibung.', 'Zu werblich, Maße fehlen.', 'Teilweise']) assert(order.includes(part), part);
+        await page.fill('#ps-meta-answer', 'Schreib eine sachliche Produktbeschreibung mit Maßen.');
+        await page.click('#ps-meta-use');
+        await says(page, 'Der überarbeitete Prompt ist die Arbeitsfassung');
+        assert.equal(await page.locator('.ps-nav [aria-current]').innerText(), 'Verbessern');
+        assert((await output(page)).includes('sachliche Produktbeschreibung mit Maßen'));
+        await openFold(page, 'ps-versions');
+        await page.locator('[id^=ps-version-compare-]').first().click();
+        assert((await page.locator('.ps-comparison ins').allInnerTexts()).join().includes('sachliche'));
+        await page.locator('[id^=ps-version-open-]').first().click();
+        assert((await output(page)).includes('Schreib eine Produktbeschreibung.'));
+    }],
+    ['nothing a visitor enters leaves the browser or is kept without being asked for', async ({browser}) => {
+        const page = await openPage(browser);
+        // With consent to statistics, when most could leak.
+        await page.goto(`${BASE}/de/`);
+        await page.click('#klaro .cm-btn-accept-all, #klaro .cm-btn-accept');
+        await page.goto('about:blank');
+        const seen = listen(page);
+        const errors = [];
+        page.on('console', message => errors.push(message.text()));
+        await studio(page);
+        await advanced(page);
+        await fill(page, {task: `Aufgabe ${SECRET}`, context: `mail@${SECRET}.example, https://${SECRET}.example/bild.png <img src="https://${SECRET}.example/x">`});
+        await openFold(page, 'ps-target');
+        await page.fill('#ps-target-product', `Tool ${SECRET}`);
+        await page.click('#ps-version-save');
+        await copyPrompt(page);
+        await openFold(page, 'ps-files');
+        await page.fill('#ps-name', `Projekt ${SECRET}`);
+        await download(page, '#ps-save-json');
+        await page.locator('.ps-nav a', {hasText: 'Verbessern'}).click();
+        await page.fill('#ps-paste', `Alt ${SECRET}`);
+        await page.click('#ps-paste-start');
+        await settled(page);
+        const kept = await page.evaluate(async () => JSON.stringify([
+            {...localStorage}, {...sessionStorage}, document.cookie, document.title, location.href, history.state, window.name,
+            indexedDB.databases ? await indexedDB.databases() : [], 'caches' in window ? await caches.keys() : [],
+            window.dataLayer || [], [...document.querySelectorAll('meta')].map(meta => meta.content),
+        ]));
+        assert(!kept.includes(SECRET), kept);
+        await openFold(page, 'ps-files');
+        await page.check('#ps-store');
+        await says(page, 'Auf diesem Gerät gespeichert');
+        assert((await stored(page)).includes(SECRET));
+        await page.uncheck('#ps-store');
+        assert(!(await stored(page) || '').includes(SECRET));
+        // Leaving the page sends nothing either, not even in the referrer.
+        await page.check('#ps-store');
+        assert(seen.length > 5);
+        const foreign = seen.map(entry => (entry.startsWith('[') ? JSON.parse(entry)[1] : entry)).filter(url => !/^(blob|data):/.test(url) && !url.startsWith(BASE));
+        // Two pinned scripts every page loads, and nothing else.
+        assert.deepEqual(foreign.filter(url => !/^https:\/\/(cdn\.jsdelivr\.net\/npm\/htmx\.org@|cdn\.kiprotect\.com\/klaro\/)[^?#]*$/.test(url)), []);
+        assert.deepEqual(seen.filter(entry => !/^\["GET"/.test(entry)), []);
+        await follow(page, page.locator('.ps-nav a', {hasText: 'Vorlagen'}));
+        assert.equal(path(page), '/de/prompts/');
+        const leaks = seen.filter(entry => [SECRET, SECRET.toLowerCase(), Buffer.from(SECRET).toString('base64').slice(1, -3)].some(text => entry.includes(text)));
+        assert.deepEqual(leaks, []);
+        assert.deepEqual(errors.filter(text => text.includes(SECRET)), []);
+        await page.context().close();
+    }],
+    ['stored projects come back after a reload and can be deleted', async ({page}) => {
+        await studio(page);
+        await fill(page, {task: `Erstes ${SECRET}`});
+        await openFold(page, 'ps-files');
+        await page.fill('#ps-name', 'Erstes Projekt');
+        await page.check('#ps-store');
+        await fill(page, {task: `Geändert ${SECRET}`});
+        await page.click('#ps-new');
+        await fill(page, {task: 'Zweites'});
+        await openFold(page, 'ps-files');
+        await page.check('#ps-store');
+        await page.reload();
+        await page.click('#ps-resume-open');
+        await page.locator('.ps-stored li', {hasText: 'Erstes Projekt'}).locator('button', {hasText: 'Öffnen'}).click();
+        assert((await output(page)).includes(`Geändert ${SECRET}`));
+        await openFold(page, 'ps-files');
+        await page.locator('.ps-stored li', {hasText: 'Erstes Projekt'}).locator('.ps-icon-button').click();
+        await answer(page, 'Löschen');
+        assert(!(await stored(page) || '').includes(SECRET));
+        assert.equal(await page.locator('.ps-stored li').count(), 1);
+        await page.click('#ps-stored-clear');
+        await answer(page, 'Alle löschen');
+        assert.equal(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY), null);
+        assert(!(await page.isChecked('#ps-store')));
+    }],
+    ['damaged, foreign and hostile files change nothing', async ({page}) => {
+        await studio(page);
+        await fill(page, {task: 'Bleibt stehen.'});
+        await openFold(page, 'ps-files');
+        const {text: valid} = await download(page, '#ps-save-json');
+        const broken = JSON.parse(valid);
+        for (const [content, message] of [
+            ['kein json', 'keine Projektdatei'], ['{"a": 1}', 'stammt nicht aus dem Prompt Studio'], ['[]', 'stammt nicht'],
+            [JSON.stringify({...broken, version: 99}), 'neueren Version'],
+            [JSON.stringify({...broken, project: {...broken.project, fields: {task: {toString: 1}}}}), 'beschädigt'],
+            ['x'.repeat(5 * 1024 * 1024 + 1), 'größer als 5 MB'],
+        ]) {
+            await importText(page, content);
+            await says(page, message);
+            assert((await output(page)).includes('Bleibt stehen.'), message);
+        }
+        const attack = '<img src=x onerror="window.hacked=1"><script>window.hacked=1</script>{{constructor.constructor("window.hacked=1")()}}${window.hacked=1}';
+        const hostile = JSON.parse(valid.replaceAll('Bleibt stehen.', JSON.stringify(attack).slice(1, -1)));
+        hostile.project.name = attack.slice(0, 60);
+        hostile.project.sections = [{id: 'a1', title: '<svg onload=window.hacked=1>', text: attack}];
+        await importText(page, JSON.stringify(hostile));
+        await says(page, 'Projekt importiert');
+        await advanced(page);
+        for (const id of ['ps-versions', 'ps-meta', 'ps-files']) await openFold(page, id);
+        await page.click('#ps-version-save');
+        await settled(page);
+        assert((await copyPrompt(page)).includes(attack));
+        assert.equal(await page.evaluate(() => window.hacked), undefined);
+        assert.equal(await page.locator('#prompt-studio img, #prompt-studio script').count(), 0);
+    }],
+    ['without a clipboard and without storage everything else works', async ({browser}) => {
+        const page = await openPage(browser);
+        await page.addInitScript(() => {
+            Object.defineProperty(navigator, 'clipboard', {value: {writeText: () => Promise.reject(new Error('denied'))}});
+            document.execCommand = () => false;
+            Object.defineProperty(window, 'localStorage', {get() { throw new DOMException('denied', 'SecurityError'); }});
+        });
+        await refuseCookies(page);
+        await studio(page);
+        await fill(page, {task: 'Geht trotzdem.', context: 'Ja.'});
+        await page.locator('[data-ps-copy]:visible').first().click();
+        await says(page, 'Der Browser erlaubt kein Kopieren');
+        assert((await page.evaluate(() => getSelection().toString())).includes('Geht trotzdem.'));
+        await openFold(page, 'ps-files');
+        assert(await page.isDisabled('#ps-store'));
+        assert((await page.locator('#ps-files-body').innerText()).includes('erlaubt hier kein Speichern'));
+        assert((await download(page, '#ps-save-md')).text.includes('Geht trotzdem.'));
+        assert.deepEqual(page.problems, []);
+        await page.context().close();
+    }],
+    ['leaving, the language and the areas never lose text silently', async ({page}) => {
+        await studio(page);
+        await fill(page, {task: 'Nicht verlieren.'});
+        await page.locator('.ps-nav a', {hasText: 'Verbessern'}).click();
+        await page.locator('.ps-nav a', {hasText: 'Erstellen'}).click();
+        assert.equal(await page.inputValue('#ps-field-task'), 'Nicht verlieren.');
+        await page.click('header .theme-swap');
+        assert.equal(await page.inputValue('#ps-field-task'), 'Nicht verlieren.');
+        await page.selectOption('header select[name=language]', 'en');
+        await answer(page, 'Hier bleiben');
+        assert.equal(await page.inputValue('#ps-field-task'), 'Nicht verlieren.');
+        assert.equal(await page.inputValue('header select[name=language]'), 'de');
+        // Interface and prompt have languages of their own.
+        await page.selectOption('#ps-prompt-language', 'en');
+        await fill(page, {context: 'Bleibt deutsch.'});
+        assert.match(await output(page), /## Task[\s\S]*Nicht verlieren\.[\s\S]*## Context[\s\S]*Bleibt deutsch\./);
+        await page.selectOption('header select[name=language]', 'en');
+        await Promise.all([page.waitForURL('**/en/prompt-studio/**'), answer(page, 'Auf diesem Gerät speichern und verlassen')]);
+        await page.click('#ps-resume-open');
+        await page.locator('.ps-stored button', {hasText: 'Open'}).first().click();
+        assert.equal(await page.inputValue('#ps-field-task'), 'Nicht verlieren.');
+        assert.equal(await page.inputValue('#ps-prompt-language'), 'en');
+        assert(!/[äöüß]|\bund\b/.test((await page.locator('#ps-editor-body').innerText()).replace('Nicht verlieren.', '')));
+        await openFold(page, 'ps-files');
+        await page.click('#ps-stored-clear');
+        await answer(page, 'Delete all');
+    }],
+    ['the finished text can be edited freely and the form comes back', async ({page}) => {
+        await studio(page);
+        await fill(page, {task: 'Aus dem Formular.', context: 'Kontext.'});
+        await page.click('#ps-free-start');
+        await page.fill('#ps-free', 'Ganz eigener Text');
+        await settled(page);
+        assert.equal(await copyPrompt(page), 'Ganz eigener Text');
+        await page.click('#ps-free-leave');
+        assert((await output(page)).includes('Aus dem Formular.'));
+        assert.match(await page.locator('[data-ps-version-count]').innerText(), /1 Version/);
+        assert.equal(await copied(page, '.ps-part .ps-icon-button'), (await page.locator('.ps-part pre').first().textContent()));
+    }],
+    ['everything is reached with the keyboard, and the focus stays where it belongs', async ({page}) => {
+        await studio(page);
+        await page.focus('#ps-profile');
+        await page.keyboard.press('Tab');
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'ps-prompt-language');
+        await page.keyboard.press('Tab');
+        await page.keyboard.type('Mit der Tastatur.');
+        await settled(page);
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'ps-field-task');
+        const go = page.locator('#ps-check-body button', {hasText: 'Zum Feld'}).first();
+        await go.focus();
+        await page.keyboard.press('Enter');
+        assert.match(await page.evaluate(() => document.activeElement.id), /^ps-field-/);
+        await page.focus('#ps-new');
+        await page.keyboard.press('Enter');
+        await page.waitForSelector('#ps-dialog[open]');
+        assert(await page.evaluate(() => document.querySelector('#ps-dialog').contains(document.activeElement)));
+        await page.keyboard.press('Escape');
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'ps-new');
+        assert.equal(await page.inputValue('#ps-field-task'), 'Mit der Tastatur.');
+        await page.locator('.ps-switch input[value=basic]').focus();
+        await page.keyboard.press('ArrowRight');
+        assert.equal(await page.isChecked('.ps-switch input[value=advanced]'), true);
+        await page.focus('#ps-order > summary, #ps-blocks > summary');
+        await page.keyboard.press('Enter');
+    }],
+    ['every control has a name, every id is unique and references lead somewhere', async ({page}) => {
+        for (const address of ['/de/prompt-studio/', '/en/prompt-studio/#improve']) {
+            await studio(page, address);
+            if (address.endsWith('improve')) {
+                await page.fill('#ps-paste', '# Task\nWrite about {{topic}}.');
+                await page.click('#ps-paste-start');
+            } else await fill(page, {task: 'Schreib über {{thema}}.'});
+            await advanced(page);
+            await page.click('#ps-version-save');
+            await page.evaluate(() => document.querySelectorAll('#prompt-studio details').forEach(element => { element.open = true; }));
+            await page.click('#ps-example-add');
+            await page.click('#ps-section-add');
+            await settled(page);
+            assert.deepEqual(await page.evaluate(() => {
+                const problems = [];
+                const ids = [...document.querySelectorAll('[id]')].map(element => element.id);
+                problems.push(...ids.filter((id, index) => ids.indexOf(id) !== index).map(id => `twice: ${id}`));
+                document.querySelectorAll('#prompt-studio :is(button, input, select, textarea, a, [role=region], [role=group])').forEach(element => {
+                    const name = element.getAttribute('aria-label') || element.textContent.trim()
+                        || document.getElementById(element.getAttribute('aria-labelledby'))?.textContent;
+                    const labelled = element.matches('input, select, textarea') ? element.labels.length || element.getAttribute('aria-label') : name;
+                    if (!labelled) problems.push(`no name: ${element.outerHTML.slice(0, 120)}`);
+                    for (const attribute of ['aria-describedby', 'aria-labelledby']) {
+                        for (const id of (element.getAttribute(attribute) || '').split(/\s+/).filter(Boolean)) {
+                            if (!document.getElementById(id)) problems.push(`${attribute} without target: ${id}`);
+                        }
+                    }
+                });
+                const levels = [...document.querySelectorAll('main :is(h1, h2, h3, h4)')].map(element => Number(element.tagName[1]));
+                if (levels.filter(level => level === 1).length !== 1) problems.push('not one h1');
+                levels.forEach((level, index) => { if (index && level > levels[index - 1] + 1) problems.push(`heading skips to h${level}`); });
+                return problems;
+            }), []);
+        }
+    }],
+    ['on a phone one part is visible at a time and nothing gets lost', async ({phone}) => {
+        await studio(phone);
+        await fill(phone, {task: 'Unterwegs geschrieben.'});
+        assert.equal(await phone.locator('.ps-preview').isVisible(), false);
+        await phone.tap('[data-ps-view=check]');
+        assert(await phone.locator('.ps-review').isVisible());
+        await phone.locator('#ps-check-body button', {hasText: 'Zum Feld'}).first().tap();
+        assert(await phone.locator('.ps-editor').isVisible());
+        await phone.tap('[data-ps-view=result]');
+        assert((await output(phone)).includes('Unterwegs geschrieben.'));
+        assert((await copyPrompt(phone)).includes('Unterwegs geschrieben.'));
+        await phone.tap('[data-ps-view=edit]');
+        assert.equal(await phone.inputValue('#ps-field-task'), 'Unterwegs geschrieben.');
+        // Large enough for a finger, and no zoom when a field gets the focus.
+        const small = await phone.locator('#prompt-studio button:visible').evaluateAll(all => all.map(element => [element.textContent.trim() || element.ariaLabel, element.getBoundingClientRect()])
+            .filter(([, box]) => box.height < 40 || box.width < 40).map(([name, box]) => `${name} ${Math.round(box.width)}x${Math.round(box.height)}`));
+        assert.deepEqual(small, []);
+        assert(await phone.locator('#ps-field-task').evaluate(element => parseFloat(getComputedStyle(element).fontSize)) >= 16);
+    }],
+    ['long prompts and code fit at every width, in both themes and with large text', async ({page}) => {
+        await studio(page);
+        await page.selectOption('#ps-profile', 'code');
+        await advanced(page);
+        const code = `${'x'.repeat(400)}\n${'    if (a < b) { return "lang"; }\n'.repeat(400)}`;
+        const material = page.locator('#ps-field-material');
+        await fill(page, {task: 'Finde den Fehler.\n'.repeat(20)});
+        await material.fill(code);
+        await page.click('#ps-version-save');
+        await page.evaluate(() => document.querySelectorAll('#prompt-studio details').forEach(element => { element.open = true; }));
+        await settled(page);
+        assert((await copyPrompt(page)).includes(code.trimEnd()));
+        const problems = [];
+        for (const theme of ['light', 'dark']) {
+            await page.evaluate(name => document.documentElement.setAttribute('data-theme', `mentoroai-${name}`), theme);
+            for (const width of WIDTHS) {
+                await page.setViewportSize({width, height: 900});
+                for (const view of width < 1024 ? ['edit', 'check', 'result'] : ['edit']) {
+                    if (width < 1024) await page.click(`[data-ps-view=${view}]`);
+                    if (await excess(page) > 0) problems.push(`${theme} ${width} ${view}: ${await excess(page)}`);
+                }
+            }
+            for (const selector of ['.ps-level', '.ps-nav a', '[data-ps-copy]']) {
+                const ratio = await contrast(page, `${selector}:visible`);
+                if (ratio < 4.5) problems.push(`${theme} ${selector}: ${ratio.toFixed(1)}`);
+            }
+        }
+        await page.addStyleTag({content: 'html { font-size: 200% !important; }'});
+        for (const width of [320, 1024]) {
+            await page.setViewportSize({width, height: 700});
+            for (const view of ['edit', 'result']) {
+                const button = page.locator(`[data-ps-view=${view}]`);
+                if (await button.isVisible()) await button.click();
+                if (await excess(page) > 0) problems.push(`200 % at ${width} ${view}: ${await excess(page)}`);
+            }
+        }
+        await page.setViewportSize({width: 1280, height: 900});
+        assert.deepEqual(problems, []);
+    }],
+    ['whoever wants less motion gets none', async ({browser}) => {
+        const page = await openPage(browser, {reducedMotion: 'reduce'});
+        await refuseCookies(page);
+        await studio(page);
+        await fill(page, {task: 'Ruhig.'});
+        await page.click('#ps-version-save');
+        const moving = await page.evaluate(() => document.getAnimations().filter(animation => {
+            const {duration, iterations} = animation.effect.getComputedTiming();
+            return duration > 10 || iterations === Infinity;
+        }).length);
+        assert.equal(moving, 0);
+        await page.context().close();
+    }],
+    ['without JavaScript the library works and the editor says what is missing', async ({browser}) => {
+        const context = await browser.newContext({javaScriptEnabled: false, viewport: {width: 390, height: 800}});
+        const page = await context.newPage();
+        await page.goto(`${BASE}/de/prompt-studio/`);
+        assert((await page.locator('main').innerText()).includes('brauchst du JavaScript'));
+        assert.equal(await page.locator('#ps-loading').isVisible(), false);
+        await follow(page, page.locator('.ps-nav a', {hasText: 'Vorlagen'}));
+        await page.selectOption('main select[name=tool]', 'chatgpt');
+        await Promise.all([page.waitForNavigation(), page.click('main form:has(select[name=tool]) button')]);
+        assert.equal(new URL(page.url()).search, '?tool=chatgpt');
+        await follow(page, page.locator('main .card-link').first());
+        assert((await page.locator('main').innerText()).includes('Ersetze die Angaben'));
+        await context.close();
+    }],
+    ['templates are filtered by tool, and tool pages lead to them', async ({page}) => {
+        await page.goto(`${BASE}/de/prompts/?tool=chatgpt`);
+        const titles = await page.locator('main .card-link').allInnerTexts();
+        assert(titles.length > 6 && new Set(titles).size === titles.length);
+        const next = page.locator('main nav a[href*="page=2"]').first();
+        assert((await next.getAttribute('href')).includes('tool=chatgpt'));
+        await follow(page, next);
+        assert.equal(await page.inputValue('main select[name=tool]'), 'chatgpt');
+        await page.goto(`${BASE}/de/catalog/chatgpt/`);
+        const section = page.locator('section', {has: page.locator('h2', {hasText: 'Passende Prompts'})});
+        assert.equal(await section.locator('.card-link').count(), 6);
+        await follow(page, section.locator('a', {hasText: 'Alle passenden Prompts anzeigen'}));
+        assert.equal(page.url(), `${BASE}/de/prompts/?tool=chatgpt`);
+    }],
+    ['one entry in the menu, no comparisons, and old addresses say so', async ({page, phone}) => {
+        for (const [visitor, menu] of [[page, 'header nav a:visible'], [phone, '#mobile-nav-menu a:visible']]) {
+            await visitor.goto(`${BASE}/de/`);
+            if (visitor === phone) await phone.click('#mobile-nav-trigger');
+            const names = (await visitor.locator(menu).allInnerTexts()).map(name => name.trim());
+            assert.equal(names.filter(name => name === 'Prompt Studio').length, 1, names.join());
+            assert.deepEqual(names.filter(name => /^(Prompts|Vergleiche)$/.test(name)), []);
+            assert(!/Vergleiche/.test(await visitor.locator('footer').innerText()));
+            for (const address of [TEMPLATE, '/de/prompts/', '/de/prompt-studio/']) {
+                await visitor.goto(BASE + address);
+                assert.equal(await visitor.locator('header [aria-current]').first().textContent().then(text => text.trim()), 'Prompt Studio', address);
+            }
+        }
+        for (const address of ['/de/compare/', '/en/compare/', '/de/compare/vier-schreibassistenten-im-test-de/']) {
+            const response = await page.goto(BASE + address);
+            assert.equal(response.status(), 410);
+            assert.equal(await page.locator('main a[href*="/catalog/"], main a[href*="/prompt-studio/"]').count() > 0, true);
+        }
+        assert(!(await (await page.request.get(`${BASE}/sitemap.xml`)).text()).includes('/compare/'));
+    }],
+];
+
+(async () => {
+    const browser = await launch();
+    const quiet = async options => {
+        const page = await openPage(browser, options);
+        await refuseCookies(page);
+        // Answers "leave the page?" when a flow starts over.
+        page.on('dialog', dialog => dialog.accept());
+        return page;
+    };
+    const page = await quiet();
+    const phone = await quiet({viewport: {width: 390, height: 844}, hasTouch: true});
+    const wanted = process.argv[2];
+    const chosen = wanted ? flows.filter(([name]) => name.includes(wanted)) : flows;
+    const failed = await play(chosen, {browser, page, phone}, [page, phone]);
+    await browser.close();
+    process.exit(failed);
+})();

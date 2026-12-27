@@ -1403,6 +1403,7 @@ dl mark {
 
 .catalog-filter-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
 }
@@ -2919,6 +2920,7 @@ dl mark {
 
 .ps-nav ul {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.25rem;
 }
 
@@ -2928,6 +2930,7 @@ dl mark {
     min-height: 2.75rem;
     padding: 0.25rem 0.875rem;
     margin-bottom: -1px;
+    overflow-wrap: normal;
     border-bottom: 3px solid transparent;
     font-weight: 500;
 }
@@ -3024,6 +3027,7 @@ dl mark {
 /* A choice between a few states. The chosen one is filled and announced. */
 .ps-switch {
     display: inline-flex;
+    flex-wrap: wrap;
     max-width: 100%;
     padding: 0.1875rem;
     border-radius: var(--radius-field);
@@ -3036,12 +3040,13 @@ dl mark {
     align-items: center;
     justify-content: center;
     gap: 0.375rem;
-    min-height: 2.375rem;
+    min-height: 2.5rem;
     padding: 0.25rem 0.75rem;
     border: 1px solid transparent;
     border-radius: calc(var(--radius-field) - 0.125rem);
     font-size: 0.9375rem;
     line-height: 1.25;
+    overflow-wrap: normal;
     cursor: pointer;
 }
 
@@ -3225,6 +3230,10 @@ div:has(> .ps-fold) + .ps-fold {
     flex-direction: column;
     gap: 1rem;
     padding-bottom: 1.25rem;
+}
+
+.ps-fold-body > .btn {
+    align-self: flex-start;
 }
 
 .ps-entry {
@@ -3592,6 +3601,10 @@ fieldset.ps-entry > legend {
 
     .ps-views .ps-switch button {
         padding-inline: 0.625rem;
+    }
+
+    .ps-views > .btn {
+        flex-shrink: 0;
     }
 
     .ps-status {

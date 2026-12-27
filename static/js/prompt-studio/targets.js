@@ -7,8 +7,7 @@
 // more slowly than its list of models.
 //
 // Adding a target: one entry here, nothing else. The unit tests refuse entries
-// without a source, and hints older than a year show up in
-// docs/PROMPT_STUDIO.md as due for review.
+// without a source. When to check them again: docs/PROMPT_STUDIO.md.
 
 import { gettext } from './i18n.js';
 

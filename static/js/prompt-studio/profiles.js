@@ -29,8 +29,8 @@ export const PROFILES = [
     {
         key: 'writing',
         label: () => gettext('Writing and editing'),
-        basic: ['task', 'textType', 'audience', 'tone', 'material', 'keep', 'length', 'answerLanguage'],
-        advanced: ['context', 'scope', 'wording', 'role', 'constraints', 'result', 'answerFormat', 'subtasks', 'approach',
+        basic: ['task', 'context', 'textType', 'audience', 'tone', 'material', 'keep', 'length', 'answerLanguage'],
+        advanced: ['scope', 'wording', 'role', 'constraints', 'result', 'answerFormat', 'subtasks', 'approach',
             'nonGoals', ...QUALITY],
         labels: { material: () => gettext('Draft or source text') },
         examples: {
@@ -62,7 +62,7 @@ export const PROFILES = [
         advanced: ['context', 'material', 'questions', 'selection', 'answerFormat', 'length', 'constraints', 'nonGoals',
             'subtasks', 'approach', 'audience', 'tone', 'role', 'quality', 'acceptance'],
         labels: { task: () => gettext('Research question') },
-        headings: { task: { en: 'Research question', de: 'Forschungsfrage' } },
+        headings: { task: { en: 'Research question', de: 'Recherchefrage' } },
         examples: {
             task: () => gettext('How has the share of heat pumps in new buildings changed?'),
             result: () => gettext('A summary with a table of figures and their sources.'),

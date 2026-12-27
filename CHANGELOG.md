@@ -10,6 +10,17 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Prompt Studio at `/de/prompt-studio/` and `/en/prompt-studio/`: write, check
+  and improve own prompts, free and without an account. Eleven areas of use, a
+  basic and an advanced editor, variables, text blocks, targets with hints from
+  the providers' documentation, versions with test notes, comparison with the
+  original, project files and optional storage on the device. Nothing a visitor
+  writes is sent anywhere (`docs/PROMPT_STUDIO.md`)
+- "Adapt in the Prompt Studio" on every prompt opens a private copy
+- the prompt list can be filtered by recommended AI tool (#24), and tool pages
+  show up to six suitable prompts (#23)
+- `comparison_archive`, a command that counts and exports the stored comparisons
+- unit tests for JavaScript (`npm test`) and browser tests of the Prompt Studio
 - MentoroAI Studio at `/de/studio/` and `/en/studio/`: one place for writing,
   translating, reviewing, publishing and version history of guides, prompts, use
   cases and comparisons, and for tools, pricing, affiliate data, categories,
@@ -48,6 +59,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- "Prompt Studio" takes the place of "Prompts" and "Comparisons" in the menu; the
+  addresses of the prompt library stay
+- the browser tests send nothing to Google any more
 - one design system for website and Studio: colours for light and dark, type,
   cards, lists, forms, header and footer; pages fit from 320 pixels on,
   also with text twice as large
@@ -86,6 +100,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Removed
 
+- comparisons as public and editable content. Their addresses answer 410; texts,
+  versions and images stay stored (`docs/COMPARISONS_RETIREMENT.md`)
 - editorial admin forms, admin bulk actions and the previous image upload
   endpoints
 

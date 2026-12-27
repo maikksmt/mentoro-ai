@@ -12,7 +12,7 @@ export function say(text, { problem = false } = {}) {
     const close = () => area.replaceChildren();
     area.replaceChildren(h(
         'div', { class: `ps-message ${problem ? 'is-problem' : ''}` }, icon(problem ? 'warning' : 'check'), h('span', {}, text),
-        h('button', { type: 'button', class: 'btn btn-ghost btn-square btn-sm', 'aria-label': gettext('Close'), onclick: close }, icon('close')),
+        h('button', { type: 'button', class: 'btn btn-ghost btn-square', 'aria-label': gettext('Close'), onclick: close }, icon('close')),
     ));
     if (!problem) timer = setTimeout(close, 6_000);
 }

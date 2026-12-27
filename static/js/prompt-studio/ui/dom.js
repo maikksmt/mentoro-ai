@@ -16,7 +16,7 @@ export function h(tag, attributes = {}, ...children) {
         else if (PROPERTIES.has(name)) element[name] = value;
         else element.setAttribute(name, value === true ? '' : value);
     });
-    element.append(...children.flat().filter((child) => child !== null && child !== undefined && child !== false));
+    element.append(...children.flat(Infinity).filter((child) => child !== null && child !== undefined && child !== false));
     return element;
 }
 
@@ -46,7 +46,7 @@ export function replaceContent(container, ...children) {
         ? [active.selectionStart, active.selectionEnd] : null;
     const opened = new Set([...container.querySelectorAll('details[open][id]')].map((element) => element.id));
     const closed = new Set([...container.querySelectorAll('details:not([open])[id]')].map((element) => element.id));
-    container.replaceChildren(...children.flat().filter(Boolean));
+    container.replaceChildren(...children.flat(Infinity).filter(Boolean));
     container.querySelectorAll('details[id]').forEach((element) => {
         if (opened.has(element.id)) element.open = true;
         else if (closed.has(element.id)) element.open = false;

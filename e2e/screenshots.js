@@ -3,7 +3,7 @@
 //   e2e/run.sh screenshots <folder> [name ...]
 const fs = require('fs');
 const path = require('path');
-const {BASE, engine, confirm, insertBlueprint, richText, save, signIn} = require('./browser');
+const {BASE, confirm, insertBlueprint, launch, richText, save, signIn} = require('./browser');
 
 const folder = process.argv[2];
 fs.mkdirSync(folder, {recursive: true});
@@ -12,7 +12,7 @@ const DESKTOP = {width: 1280, height: 900}, PHONE = {width: 390, height: 844};
 const studio = address => `${BASE}/de/studio/${address}`;
 
 (async () => {
-    const browser = await engine.launch();
+    const browser = await launch();
 
     async function open(name, viewport = DESKTOP, theme = 'light') {
         const page = await signIn(browser, name, {viewport, deviceScaleFactor: 2});

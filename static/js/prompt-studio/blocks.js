@@ -188,9 +188,9 @@ export const BLOCKS = [
 
 export const BLOCK_BY_KEY = Object.fromEntries(BLOCKS.map((block) => [block.key, block]));
 
-/** Blocks for a profile: its own first, then the general ones. */
+/** Blocks for a profile: its `own`, and `more` that fit one of the fields. */
 export function blocksFor(profile, fieldKeys) {
     const own = profile.blocks.map((key) => BLOCK_BY_KEY[key]);
     const offered = new Set(fieldKeys);
-    return [...own, ...BLOCKS.filter((block) => !own.includes(block) && offered.has(block.field))];
+    return { own, more: BLOCKS.filter((block) => !own.includes(block) && offered.has(block.field)) };
 }

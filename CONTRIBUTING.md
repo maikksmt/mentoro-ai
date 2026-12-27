@@ -62,7 +62,7 @@ npm run dev
 Commit message examples:
 
 ```
-fix(compare): correct breadcrumbs
+fix(prompts): correct breadcrumbs
 feat(studio): show missing translations in lists
 ```
 
@@ -93,8 +93,8 @@ Review checklist:
 ### Where content is created and edited
 
 All editorial work happens in **MentoroAI Studio** (`/en/studio/`,
-`/de/studio/`), for every role including admins and superusers: guides, prompts,
-use cases and comparisons with their translations, reviews, publishing and
+`/de/studio/`), for every role including admins and superusers: guides, prompts
+and use cases with their translations, reviews, publishing and
 version history, plus tools, pricing, affiliate data, categories, tags, glossary
 and images.
 

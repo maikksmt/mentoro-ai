@@ -240,19 +240,22 @@ export function createEditor(app, container) {
 
     function blocksPanel(keys) {
         const profile = profileOf(app.project);
+        const { own, more } = blocksFor(profile, keys);
+        const list = (blocks) => h('ul', { class: 'ps-blocks' }, blocks.map((block) => {
+            const text = block.text[app.project.promptLanguage];
+            const field = labelFor(FIELD_BY_KEY[block.field], profile);
+            return h('li', {}, h('div', {},
+                h('p', { class: 'font-medium' }, block.label()), h('p', { class: 'ps-block-text' }, text),
+                h('p', { class: 'field-help' }, fill(gettext('Goes to: {field}'), { field }))),
+            button(gettext('Insert'), () => {
+                app.update((project) => appendToField(project, block.field, text));
+                app.say(fill(gettext('Added to "{field}".'), { field }));
+            }, { style: 'btn-outline btn-sm', id: `ps-block-${block.key}`, 'aria-label': fill(gettext('Insert "{name}"'), { name: block.label() }) }));
+        }));
         return foldable('ps-blocks', gettext('Text blocks'), '', [
             h('p', { class: 'field-help ps-first' }, gettext('Each block is added to a field, where you can change it.')),
-            h('ul', { class: 'ps-blocks' }, blocksFor(profile, keys).map((block) => {
-                const text = block.text[app.project.promptLanguage];
-                const field = labelFor(FIELD_BY_KEY[block.field], profile);
-                return h('li', {}, h('div', {},
-                    h('p', { class: 'font-medium' }, block.label()), h('p', { class: 'ps-block-text' }, text),
-                    h('p', { class: 'field-help' }, fill(gettext('Goes to: {field}'), { field }))),
-                button(gettext('Insert'), () => {
-                    app.update((project) => appendToField(project, block.field, text));
-                    app.say(fill(gettext('Added to "{field}".'), { field }));
-                }, { style: 'btn-outline btn-sm', id: `ps-block-${block.key}`, 'aria-label': fill(gettext('Insert "{name}"'), { name: block.label() }) }));
-            })),
+            list(own),
+            more.length ? foldable('ps-blocks-more', gettext('More text blocks'), String(more.length), list(more)) : null,
         ]);
     }
 

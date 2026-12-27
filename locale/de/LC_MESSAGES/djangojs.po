@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 18:34+0100\n"
+"POT-Creation-Date: 2026-12-27 18:52+0100\n"
 "PO-Revision-Date: 2025-12-18 14:24+0100\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -649,7 +649,7 @@ msgid "Language of the answer"
 msgstr "Sprache der Antwort"
 
 #: static/js/prompt-studio/fields.js:367
-#: static/js/prompt-studio/ui/editor.js:346
+#: static/js/prompt-studio/ui/editor.js:349
 msgid "English"
 msgstr "Englisch"
 
@@ -1467,19 +1467,19 @@ msgstr ""
 "{vendor} empfiehlt, langes Material an den Anfang und die Aufgabe ans Ende "
 "zu stellen."
 
-#: static/js/prompt-studio/targets.js:18
+#: static/js/prompt-studio/targets.js:17
 msgid "Chat message"
 msgstr "Chatnachricht"
 
-#: static/js/prompt-studio/targets.js:19
+#: static/js/prompt-studio/targets.js:18
 msgid "One message to an assistant that answers with text."
 msgstr "Eine Nachricht an einen Assistenten, der mit Text antwortet."
 
-#: static/js/prompt-studio/targets.js:23
+#: static/js/prompt-studio/targets.js:22
 msgid "Order for an agent"
 msgstr "Auftrag für einen Agenten"
 
-#: static/js/prompt-studio/targets.js:24
+#: static/js/prompt-studio/targets.js:23
 msgid ""
 "The agent reads files, runs commands and changes things. It needs limits, "
 "checks and a clear end."
@@ -1487,11 +1487,11 @@ msgstr ""
 "Der Agent liest Dateien, führt Befehle aus und ändert etwas. Er braucht "
 "Grenzen, Prüfungen und ein klares Ende."
 
-#: static/js/prompt-studio/targets.js:28
+#: static/js/prompt-studio/targets.js:27
 msgid "API or application"
 msgstr "API oder Anwendung"
 
-#: static/js/prompt-studio/targets.js:29
+#: static/js/prompt-studio/targets.js:28
 msgid ""
 "Permanent instructions and the single request are separated into two "
 "messages."
@@ -1499,21 +1499,21 @@ msgstr ""
 "Dauerhafte Anweisungen und einzelne Anfrage werden auf zwei Nachrichten "
 "verteilt."
 
-#: static/js/prompt-studio/targets.js:33
+#: static/js/prompt-studio/targets.js:32
 msgid "Image generation"
 msgstr "Bildgenerierung"
 
-#: static/js/prompt-studio/targets.js:34
+#: static/js/prompt-studio/targets.js:33
 msgid "A description of the picture, without instructions for a text answer."
 msgstr "Eine Beschreibung des Bildes, ohne Anweisungen für eine Textantwort."
 
-#: static/js/prompt-studio/targets.js:49
+#: static/js/prompt-studio/targets.js:48
 msgid "Name the files that matter. \"@\" followed by a path includes a file."
 msgstr ""
 "Nenne die Dateien, auf die es ankommt. „@“ mit einem Pfad dahinter bindet "
 "eine Datei ein."
 
-#: static/js/prompt-studio/targets.js:50
+#: static/js/prompt-studio/targets.js:49
 msgid ""
 "Give Claude a way to check its work, for example a test command or the "
 "expected output."
@@ -1521,12 +1521,12 @@ msgstr ""
 "Gib Claude eine Möglichkeit, die eigene Arbeit zu prüfen, etwa einen "
 "Testbefehl oder die erwartete Ausgabe."
 
-#: static/js/prompt-studio/targets.js:51
+#: static/js/prompt-studio/targets.js:50
 msgid "Rules for every session belong in CLAUDE.md, not in each prompt."
 msgstr ""
 "Regeln für jede Sitzung gehören in die CLAUDE.md, nicht in jeden Prompt."
 
-#: static/js/prompt-studio/targets.js:52
+#: static/js/prompt-studio/targets.js:51
 msgid ""
 "Limits in a prompt are guidance. Set firm ones with permission rules, hooks"
 " or the sandbox."
@@ -1534,22 +1534,22 @@ msgstr ""
 "Grenzen im Prompt geben nur die Richtung vor. Feste Grenzen setzt du mit "
 "Berechtigungsregeln, Hooks oder der Sandbox."
 
-#: static/js/prompt-studio/targets.js:62
+#: static/js/prompt-studio/targets.js:61
 msgid ""
 "OpenAI recommends four parts: goal, context, constraints and \"done when\"."
 msgstr ""
 "OpenAI empfiehlt vier Teile: Ziel, Kontext, Einschränkungen und „fertig, "
 "wenn“."
 
-#: static/js/prompt-studio/targets.js:63
+#: static/js/prompt-studio/targets.js:62
 msgid "For difficult tasks, let Codex plan first with /plan."
 msgstr "Lass Codex bei schwierigen Aufgaben zuerst mit /plan planen."
 
-#: static/js/prompt-studio/targets.js:64
+#: static/js/prompt-studio/targets.js:63
 msgid "Lasting project rules belong in AGENTS.md."
 msgstr "Dauerhafte Projektregeln gehören in die AGENTS.md."
 
-#: static/js/prompt-studio/targets.js:68
+#: static/js/prompt-studio/targets.js:67
 msgid ""
 "By default the network is off and writing is limited to the workspace. "
 "Approvals and sandbox set the real limits."
@@ -1557,7 +1557,7 @@ msgstr ""
 "Standardmäßig ist das Netzwerk aus und Schreiben nur im Arbeitsbereich "
 "möglich. Die echten Grenzen setzen Freigaben und Sandbox."
 
-#: static/js/prompt-studio/targets.js:79
+#: static/js/prompt-studio/targets.js:78
 msgid ""
 "\"@\" followed by a path adds the content of a file or folder to the "
 "prompt."
@@ -1565,11 +1565,11 @@ msgstr ""
 "„@“ mit einem Pfad dahinter fügt den Inhalt einer Datei oder eines Ordners "
 "in den Prompt ein."
 
-#: static/js/prompt-studio/targets.js:83
+#: static/js/prompt-studio/targets.js:82
 msgid "Lasting project rules belong in GEMINI.md."
 msgstr "Dauerhafte Projektregeln gehören in die GEMINI.md."
 
-#: static/js/prompt-studio/targets.js:88
+#: static/js/prompt-studio/targets.js:87
 msgid ""
 "In plan mode Gemini CLI only reads and proposes a plan before it changes "
 "files."
@@ -1577,7 +1577,7 @@ msgstr ""
 "Im Planmodus liest Gemini CLI nur und schlägt einen Plan vor, bevor es "
 "Dateien ändert."
 
-#: static/js/prompt-studio/targets.js:99
+#: static/js/prompt-studio/targets.js:98
 msgid ""
 "GitHub recommends a clear description of the problem and complete "
 "acceptance criteria."
@@ -1585,11 +1585,11 @@ msgstr ""
 "GitHub empfiehlt eine klare Beschreibung des Problems und vollständige "
 "Abnahmekriterien."
 
-#: static/js/prompt-studio/targets.js:100
+#: static/js/prompt-studio/targets.js:99
 msgid "Say which files have to change."
 msgstr "Sag, welche Dateien geändert werden müssen."
 
-#: static/js/prompt-studio/targets.js:101
+#: static/js/prompt-studio/targets.js:100
 msgid ""
 "How to build and test the project belongs in the custom instructions of the"
 " repository."
@@ -1597,13 +1597,13 @@ msgstr ""
 "Wie das Projekt gebaut und getestet wird, gehört in die benutzerdefinierten"
 " Anweisungen des Repositorys."
 
-#: static/js/prompt-studio/targets.js:118
+#: static/js/prompt-studio/targets.js:117
 msgid "Anthropic recommends three to five examples if format or tone matter."
 msgstr ""
 "Anthropic empfiehlt drei bis fünf Beispiele, wenn es auf Format oder Ton "
 "ankommt."
 
-#: static/js/prompt-studio/targets.js:119
+#: static/js/prompt-studio/targets.js:118
 msgid ""
 "Say why a requirement exists. The reason helps Claude to apply it "
 "correctly."
@@ -1611,27 +1611,27 @@ msgstr ""
 "Sag, warum es eine Vorgabe gibt. Die Begründung hilft Claude, sie richtig "
 "anzuwenden."
 
-#: static/js/prompt-studio/targets.js:134
+#: static/js/prompt-studio/targets.js:133
 msgid "Describe the result rather than every single step."
 msgstr "Beschreibe lieber das Ergebnis als jeden einzelnen Schritt."
 
-#: static/js/prompt-studio/targets.js:136
+#: static/js/prompt-studio/targets.js:135
 msgid ""
 "In the OpenAI API, lasting instructions go into the developer message."
 msgstr ""
 "In der OpenAI-API gehören dauerhafte Anweisungen in die Developer-"
 "Nachricht."
 
-#: static/js/prompt-studio/targets.js:149
+#: static/js/prompt-studio/targets.js:148
 msgid "Google recommends always including a few examples."
 msgstr "Google empfiehlt, immer einige Beispiele mitzugeben."
 
-#: static/js/prompt-studio/targets.js:150
+#: static/js/prompt-studio/targets.js:149
 msgid "Ask explicitly for a detailed answer if you need one."
 msgstr ""
 "Bitte ausdrücklich um eine ausführliche Antwort, wenn du eine brauchst."
 
-#: static/js/prompt-studio/targets.js:162
+#: static/js/prompt-studio/targets.js:161
 msgid ""
 "In the API, size, quality and transparent background are settings of the "
 "request, not words in the prompt."
@@ -1639,7 +1639,7 @@ msgstr ""
 "In der API sind Größe, Qualität und transparenter Hintergrund Einstellungen"
 " der Anfrage, keine Wörter im Prompt."
 
-#: static/js/prompt-studio/targets.js:163
+#: static/js/prompt-studio/targets.js:162
 msgid ""
 "Exact placement of text in the picture can still fail. Check it in the "
 "result."
@@ -1647,7 +1647,7 @@ msgstr ""
 "Die genaue Platzierung von Text im Bild kann noch misslingen. Prüfe sie im "
 "Ergebnis."
 
-#: static/js/prompt-studio/targets.js:175
+#: static/js/prompt-studio/targets.js:174
 msgid ""
 "Google recommends describing the wanted scene (\"an empty street\") instead"
 " of excluding things (\"no cars\")."
@@ -1655,7 +1655,7 @@ msgstr ""
 "Google empfiehlt, die gewünschte Szene zu beschreiben („eine leere "
 "Straße“), statt etwas auszuschließen („keine Autos“)."
 
-#: static/js/prompt-studio/targets.js:176
+#: static/js/prompt-studio/targets.js:175
 msgid ""
 "Terms from photography such as \"wide-angle shot\" or \"macro shot\" "
 "control the picture."
@@ -1663,7 +1663,7 @@ msgstr ""
 "Fotografische Begriffe wie „Weitwinkelaufnahme“ oder „Makroaufnahme“ "
 "steuern das Bild."
 
-#: static/js/prompt-studio/targets.js:177
+#: static/js/prompt-studio/targets.js:176
 msgid "Say what the picture is for. The purpose influences the result."
 msgstr "Sag, wofür das Bild ist. Der Zweck beeinflusst das Ergebnis."
 
@@ -1934,47 +1934,51 @@ msgstr "Hinzufügen"
 msgid "Letters, digits, \"-\" and \"_\"."
 msgstr "Buchstaben, Ziffern, „-“ und „_“."
 
-#: static/js/prompt-studio/ui/editor.js:243
-msgid "Text blocks"
-msgstr "Textbausteine"
-
-#: static/js/prompt-studio/ui/editor.js:244
-msgid "Each block is added to a field, where you can change it."
-msgstr "Jeder Baustein kommt in ein Feld, in dem du ihn ändern kannst."
-
-#: static/js/prompt-studio/ui/editor.js:250
+#: static/js/prompt-studio/ui/editor.js:249
 msgid "Goes to: {field}"
 msgstr "Kommt in: {field}"
 
-#: static/js/prompt-studio/ui/editor.js:251
+#: static/js/prompt-studio/ui/editor.js:250
 msgid "Insert"
 msgstr "Einfügen"
 
-#: static/js/prompt-studio/ui/editor.js:253
+#: static/js/prompt-studio/ui/editor.js:252
 msgid "Added to \"{field}\"."
 msgstr "In „{field}“ eingefügt."
 
-#: static/js/prompt-studio/ui/editor.js:254
+#: static/js/prompt-studio/ui/editor.js:253
 msgid "Insert \"{name}\""
 msgstr "„{name}“ einfügen"
 
-#: static/js/prompt-studio/ui/editor.js:264
+#: static/js/prompt-studio/ui/editor.js:255
+msgid "Text blocks"
+msgstr "Textbausteine"
+
+#: static/js/prompt-studio/ui/editor.js:256
+msgid "Each block is added to a field, where you can change it."
+msgstr "Jeder Baustein kommt in ein Feld, in dem du ihn ändern kannst."
+
+#: static/js/prompt-studio/ui/editor.js:258
+msgid "More text blocks"
+msgstr "Weitere Textbausteine"
+
+#: static/js/prompt-studio/ui/editor.js:267
 msgid "Order of the sections"
 msgstr "Reihenfolge der Abschnitte"
 
-#: static/js/prompt-studio/ui/editor.js:270
+#: static/js/prompt-studio/ui/editor.js:273
 msgid "Move \"{title}\" up"
 msgstr "„{title}“ nach oben"
 
-#: static/js/prompt-studio/ui/editor.js:271
+#: static/js/prompt-studio/ui/editor.js:274
 msgid "Move \"{title}\" down"
 msgstr "„{title}“ nach unten"
 
-#: static/js/prompt-studio/ui/editor.js:281
+#: static/js/prompt-studio/ui/editor.js:284
 msgid "Entries this area of use has no field for"
 msgstr "Einträge, für die dieser Einsatzbereich kein Feld hat"
 
-#: static/js/prompt-studio/ui/editor.js:282
+#: static/js/prompt-studio/ui/editor.js:285
 msgid ""
 "They are still part of the prompt. Keep them as a section of your own, or "
 "remove them."
@@ -1982,33 +1986,33 @@ msgstr ""
 "Sie gehören weiterhin zum Prompt. Behalte sie als eigenen Abschnitt oder "
 "entferne sie."
 
-#: static/js/prompt-studio/ui/editor.js:288
+#: static/js/prompt-studio/ui/editor.js:291
 msgid "Keep as own section"
 msgstr "Als eigenen Abschnitt behalten"
 
-#: static/js/prompt-studio/ui/editor.js:290
+#: static/js/prompt-studio/ui/editor.js:293
 msgid "Keep \"{field}\" as own section"
 msgstr "„{field}“ als eigenen Abschnitt behalten"
 
-#: static/js/prompt-studio/ui/editor.js:291
+#: static/js/prompt-studio/ui/editor.js:294
 msgid "Remove"
 msgstr "Entfernen"
 
-#: static/js/prompt-studio/ui/editor.js:292
+#: static/js/prompt-studio/ui/editor.js:295
 msgid "Remove \"{field}\""
 msgstr "„{field}“ entfernen"
 
-#: static/js/prompt-studio/ui/editor.js:301
+#: static/js/prompt-studio/ui/editor.js:304
 msgid "{count} section with a known heading was found."
 msgid_plural "{count} sections with known headings were found."
 msgstr[0] "{count} Abschnitt mit bekannter Überschrift wurde gefunden."
 msgstr[1] "{count} Abschnitte mit bekannten Überschriften wurden gefunden."
 
-#: static/js/prompt-studio/ui/editor.js:303
+#: static/js/prompt-studio/ui/editor.js:306
 msgid "Move into fields"
 msgstr "In Felder übernehmen"
 
-#: static/js/prompt-studio/ui/editor.js:305
+#: static/js/prompt-studio/ui/editor.js:308
 msgid ""
 "Sections moved into fields. Everything else is still in the working "
 "version."
@@ -2016,48 +2020,48 @@ msgstr ""
 "Abschnitte in Felder übernommen. Alles andere steht weiterhin in der "
 "Arbeitsfassung."
 
-#: static/js/prompt-studio/ui/editor.js:311
-#: static/js/prompt-studio/ui/editor.js:312
+#: static/js/prompt-studio/ui/editor.js:314
+#: static/js/prompt-studio/ui/editor.js:315
 msgid "Original"
 msgstr "Original"
 
-#: static/js/prompt-studio/ui/editor.js:311
+#: static/js/prompt-studio/ui/editor.js:314
 msgid "stays unchanged"
 msgstr "bleibt unverändert"
 
-#: static/js/prompt-studio/ui/editor.js:314
+#: static/js/prompt-studio/ui/editor.js:317
 msgid "Copy original"
 msgstr "Original kopieren"
 
-#: static/js/prompt-studio/ui/editor.js:315
+#: static/js/prompt-studio/ui/editor.js:318
 msgid "Back to the original"
 msgstr "Zurück zum Original"
 
-#: static/js/prompt-studio/ui/editor.js:326
+#: static/js/prompt-studio/ui/editor.js:329
 msgid "Your existing prompt"
 msgstr "Dein vorhandener Prompt"
 
-#: static/js/prompt-studio/ui/editor.js:327
+#: static/js/prompt-studio/ui/editor.js:330
 msgid "Check prompt"
 msgstr "Prompt prüfen"
 
-#: static/js/prompt-studio/ui/editor.js:330
+#: static/js/prompt-studio/ui/editor.js:333
 msgid "Paste a prompt first."
 msgstr "Füge zuerst einen Prompt ein."
 
-#: static/js/prompt-studio/ui/editor.js:343
+#: static/js/prompt-studio/ui/editor.js:346
 msgid "Area of use"
 msgstr "Einsatzbereich"
 
-#: static/js/prompt-studio/ui/editor.js:346
+#: static/js/prompt-studio/ui/editor.js:349
 msgid "Language of the prompt"
 msgstr "Sprache des Prompts"
 
-#: static/js/prompt-studio/ui/editor.js:346
+#: static/js/prompt-studio/ui/editor.js:349
 msgid "German"
 msgstr "Deutsch"
 
-#: static/js/prompt-studio/ui/editor.js:355
+#: static/js/prompt-studio/ui/editor.js:358
 msgid ""
 "You are editing the finished text freely. Changes in these fields have no "
 "effect until you return to the form."
@@ -2065,16 +2069,16 @@ msgstr ""
 "Du bearbeitest den fertigen Text gerade frei. Änderungen in diesen Feldern "
 "wirken erst wieder, wenn du zum Formular zurückkehrst."
 
-#: static/js/prompt-studio/ui/editor.js:356
+#: static/js/prompt-studio/ui/editor.js:359
 #: static/js/prompt-studio/ui/preview.js:67
 msgid "Return to the form"
 msgstr "Zurück zum Formular"
 
-#: static/js/prompt-studio/ui/editor.js:359
+#: static/js/prompt-studio/ui/editor.js:362
 msgid "Add information"
 msgstr "Angaben ergänzen"
 
-#: static/js/prompt-studio/ui/editor.js:373
+#: static/js/prompt-studio/ui/editor.js:376
 msgid ""
 "This prompt also contains entries from the advanced editor. They are kept "
 "and stay part of the text."

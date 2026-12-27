@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 18:34+0100\n"
+"POT-Creation-Date: 2026-12-27 18:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2347,7 +2347,6 @@ msgid "Manage e-mail addresses"
 msgstr ""
 
 #: templates/base.html:37 templates/partials/copy_block.html:3
-#: templates/prompt_studio/workspace.html:93
 msgid "Copy"
 msgstr ""
 
@@ -4845,6 +4844,7 @@ msgid "Finished prompt"
 msgstr ""
 
 #: templates/prompt_studio/workspace.html:74
+#: templates/prompt_studio/workspace.html:93
 #: templates/prompts/prompt_detail.html:26
 msgid "Copy prompt"
 msgstr ""
