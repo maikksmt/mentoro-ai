@@ -1,20 +1,19 @@
 {% load i18n %}
 {% if terms %}
-    <ul class="menu bg-base-100 rounded-box w-full">
+    <ul class="term-list">
         {% for term in terms %}
-            <li class="border-b last:border-b-0">
-                <a href="{% url 'glossary:detail' term.slug %}"
-                   class="flex flex-col text-center py-3" aria-label="{% trans "Read details about " %}{{ term.term }}">
+            <li>
+                <a href="{% url 'glossary:detail' term.slug %}">
                     <span class="font-semibold">{{ term.term }}</span>
                     {% if not compact %}
-                        <span class="text-sm opacity-70">{{ term.short_definition|truncatewords_html:24 }}</span>
+                        <span class="mt-0.5 block text-[0.9375rem] leading-normal text-base-content/80">{{ term.short_definition|truncatewords_html:24 }}</span>
                     {% else %}
-                        <span class="text-xs opacity-70">{{ term.short_definition|truncatewords_html:12 }}</span>
+                        <span class="mt-0.5 block text-sm text-base-content/80">{{ term.short_definition|truncatewords_html:12 }}</span>
                     {% endif %}
                 </a>
             </li>
         {% endfor %}
     </ul>
 {% else %}
-    <div class="text-sm opacity-70 py-2">{% blocktrans %}No hits.{% endblocktrans %}</div>
+    <p class="py-3 text-base-content/80">{% blocktrans %}No hits.{% endblocktrans %}</p>
 {% endif %}

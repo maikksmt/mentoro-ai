@@ -103,6 +103,7 @@ class SharedStylesheetTests(SimpleTestCase):
 
     def test_compiled_public_source_defines_the_reading_column_measure(self):
         # The parity-critical rule the editor now inherits via body_class.
+        # 60ch of Inter come to about 70 characters per line.
         output_css = _read_static("css/output.css")
         self.assertIn("reading-column", output_css)
-        self.assertIn("70ch", output_css)
+        self.assertIn("60ch", output_css)

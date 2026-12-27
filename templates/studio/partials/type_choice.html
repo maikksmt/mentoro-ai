@@ -1,7 +1,7 @@
 <ul class="grid gap-3 sm:grid-cols-2 max-w-3xl">
     {% for spec in content_types %}
-        <li><a class="studio-choice" href="{% url 'studio:content_new' spec.key %}">
-            <span class="studio-choice-icon">{% heroicon_outline spec.icon size=22 aria_hidden="true" %}</span>
+        <li><a class="studio-choice" data-kind="{{ spec.key }}" href="{% url 'studio:content_new' spec.key %}">
+            <span class="kind-icon">{% heroicon_outline spec.icon size=22 aria_hidden="true" %}</span>
             <span><span class="block font-heading font-semibold">{{ spec.new_label }}</span><span class="block text-sm text-base-content/70 mt-0.5">{{ spec.description }}</span></span>
         </a></li>
     {% endfor %}

@@ -1,6 +1,6 @@
 {% extends "base.html" %} {% load i18n richtext %}
 {% block content %}
-    <div class="max-w-5xl mx-auto">
+    <div class="max-w-6xl mx-auto">
         <div class="detail-reading-header">
             {% include "partials/breadcrumbs.html" %}
         </div>
@@ -12,38 +12,11 @@
                     current draft.
                 {% endcomment %}
                 <h1 class="page-title">{{ display_title }}</h1>
-                <div class="mt-2 flex flex-wrap items-center gap-3 text-sm text-base-content/80">
-                    {% if object.reading_time %}
-                        <span class="inline-flex items-center gap-1">
-                            {% heroicon_outline "clock" size=16 %} {% blocktrans %}Reading time: {% endblocktrans %}
-                            {{ object.reading_time }}&nbsp;min
-                        </span>
-                    {% endif %}
-                    {% if object.published_at %}
-                        <time datetime="{{ object.published_at|date:'c' }}" class="inline-flex items-center gap-1 whitespace-nowrap">
-                            {% heroicon_outline "calendar-days" size=16 %}{% trans "Published: " %} {{ object.published_at|date:"d.m.Y" }}
-                        </time>
-                        {% if object.public_updated_at %}
-                            <time datetime="{{ object.public_updated_at|date:'c' }}" class="inline-flex items-center gap-1 whitespace-nowrap">
-                                {% trans "Last Updated: " %} {{ object.public_updated_at|date:"d.m.Y" }}
-                            </time>
-                        {% endif %}
-                    {% endif %}
-                </div>
-                {% if object.author %}
-                    <div>
-                        <div class="text-sm text-base-content/80 inline-flex items-center gap-1">
-                            {% heroicon_outline "user" size=16 %} {% trans "Author: " %}
-                            <span>{{ object.author.get_full_name|default:object.author.username }}</span>
-                        </div>
-                    </div>
-                {% endif %}
+                {% include "partials/_detail_meta.html" with author=object.author %}
 
-                <div class="flex flex-wrap gap-2 pt-2">
+                <div class="flex flex-wrap gap-2 pt-3">
                     {% for tool in tools_list %}
-                        <a href="{% url 'catalog:detail' slug=tool.slug %}" class="not-prose badge badge-compare">
-                            {{ tool.name }}
-                        </a>
+                        <a href="{% url 'catalog:detail' slug=tool.slug %}" class="tag-link">{{ tool.name }}</a>
                     {% endfor %}
                 </div>
             </header>
@@ -59,55 +32,31 @@
             {% endif %}
 
             {% if tool_entries %}
-                <section class="space-y-4">
+                <section class="detail-section">
                     <h2 class="section-title">{% trans "Detailed comparison" %}</h2>
-                    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <div class="compare-grid">
                         {% for entry in tool_entries %}
-                            <article class="card bg-base-100 border border-base-300 shadow-sm h-full">
-                                <div class="card-body space-y-3">
-                                    <header>
-                                        <h3 class="card-title text-lg">{{ entry.tool.name }}</h3>
-                                        {% if entry.label %}
-                                            <p class="text-sm text-base-content/80 md:min-h-[4rem]">{{ entry.label }}</p>
-                                        {% endif %}
-                                    </header>
-                                    {% if entry.summary %}
-                                        <div class="prose max-w-none text-sm md:min-h-[12rem]">
-                                            {{ entry.summary|richtext|safe }}
-                                        </div>
-                                    {% endif %}
-
+                            {# Always six rows, also when a field is empty: they line up across the columns. #}
+                            <article class="compare-entry">
+                                <h3 class="tool-card-title text-lg">{% if entry.tool.slug %}<a href="{% url 'catalog:detail' slug=entry.tool.slug %}" class="link link-hover">{{ entry.tool.name }}</a>{% else %}{{ entry.tool.name }}{% endif %}</h3>
+                                <div>{% if entry.label %}<p class="text-sm text-base-content/80">{{ entry.label }}</p>{% endif %}</div>
+                                <div>{% if entry.summary %}<div class="prose max-w-none">{{ entry.summary|richtext|safe }}</div>{% endif %}</div>
+                                <div>
                                     {% if entry.pros %}
-                                        <div class="text-sm md:min-h-[20rem]">
-                                            <h4 class="text-sm font-semibold mb-1">
-                                                {% trans "Strengths" %}
-                                            </h4>
-                                            <div class="prose max-w-none text-sm">
-                                                {{ entry.pros|richtext|safe }}
-                                            </div>
-                                        </div>
+                                        <h4 class="compare-aspect">{% heroicon_mini "plus-circle" size=18 class="text-success" %}{% trans "Strengths" %}</h4>
+                                        <div class="prose max-w-none">{{ entry.pros|richtext|safe }}</div>
                                     {% endif %}
-
+                                </div>
+                                <div>
                                     {% if entry.cons %}
-                                        <div class="text-sm md:min-h-[20rem]">
-                                            <h4 class="text-sm font-semibold mb-1">
-                                                {% trans "Limitations" %}
-                                            </h4>
-                                            <div class="prose max-w-none text-sm">
-                                                {{ entry.cons|richtext|safe }}
-                                            </div>
-                                        </div>
+                                        <h4 class="compare-aspect">{% heroicon_mini "minus-circle" size=18 class="text-error" %}{% trans "Limitations" %}</h4>
+                                        <div class="prose max-w-none">{{ entry.cons|richtext|safe }}</div>
                                     {% endif %}
-
+                                </div>
+                                <div>
                                     {% if entry.special %}
-                                        <div class="text-sm md:min-h-[20rem]">
-                                            <h4 class="text-sm font-semibold mb-1">
-                                                {% trans "Special notes" %}
-                                            </h4>
-                                            <div class="prose max-w-none text-sm">
-                                                {{ entry.special|richtext|safe }}
-                                            </div>
-                                        </div>
+                                        <h4 class="compare-aspect">{% heroicon_mini "information-circle" size=18 class="text-info" %}{% trans "Special notes" %}</h4>
+                                        <div class="prose max-w-none">{{ entry.special|richtext|safe }}</div>
                                     {% endif %}
                                 </div>
                             </article>
@@ -117,9 +66,9 @@
             {% endif %}
 
             {% if related_comparisons %}
-                <section class="mt-10">
-                    <h2 class="section-title mb-4">{% trans "Related Comparisons" %}</h2>
-                    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <section class="detail-section">
+                    <h2 class="section-title">{% trans "Related Comparisons" %}</h2>
+                    <div class="card-grid">
                         {% for item in related_comparisons %}
                             {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.badge|lower date=item.date intro=item.teaser %}
                         {% endfor %}

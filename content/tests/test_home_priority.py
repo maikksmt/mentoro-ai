@@ -1,4 +1,12 @@
 """
+Order and structure of the homepage.
+
+Since the UI/UX revision the six areas stand first, as a compact directory:
+someone new has to see what MentoroAI offers before a list of recent texts
+makes sense. The current content follows directly after them, before the
+author and roadmap blocks. What follows describes the earlier slice that
+introduced the entry-card structure still tested here.
+
 Beta 9.7: the homepage is reprioritized for returning users.
 
 Before, the section a returning user actually comes for ("Current content")
@@ -56,7 +64,7 @@ def _has_nested(html, tag):
 
 
 class HomeSectionOrderTests(TestCase):
-    """The returning-user content must come before discovery and trust blocks."""
+    """Orientation first, then current content, then everything about taking part."""
 
     @classmethod
     def setUpTestData(cls):
@@ -78,13 +86,19 @@ class HomeSectionOrderTests(TestCase):
         self.assertEqual(resp.status_code, 200)
         return resp.content.decode()
 
-    def test_current_content_comes_before_entry_cards(self):
+    def test_areas_come_before_current_content(self):
         html = self._html()
         self.assertLess(
-            html.index("Current content"),
             html.index("What can I find on MentoroAI?"),
-            "Current content must be rendered before the discovery entry cards",
+            html.index("Current content"),
+            "New visitors must see the areas before the list of recent texts",
         )
+
+    def test_hero_offers_a_search(self):
+        html = self._html()
+        hero = html[html.index("home-hero"):html.index("home-areas-heading")]
+        self.assertIn('role="search"', hero)
+        self.assertIn('action="/en/search/"', hero)
 
     def test_current_content_comes_before_author_block(self):
         html = self._html()
@@ -160,16 +174,19 @@ class HomeEntryCardStructureTests(TestCase):
                 self.assertNotIn('role="button"', card)
                 self.assertNotIn("aria-pressed", card)
 
-    def test_every_card_keeps_an_accessible_link_name(self):
+    def test_the_visible_text_is_the_accessible_name(self):
+        """An aria-label that differs from the visible text breaks voice
+        control (WCAG 2.5.3), so the cards are named by what they show."""
         for card in self._cards():
             with self.subTest(card=card[:80]):
-                self.assertIn("aria-label=", card)
+                self.assertNotIn("aria-label=", card)
+                self.assertRegex(card, r'home-entry-card-title">\s*[^<\s]')
 
     def test_glossary_card_uses_the_same_structure_class_as_the_others(self):
         """Glossary was the odd one out: no bg class and no count line, which
         made it visibly shorter than its five siblings."""
         cards = self._cards()
-        glossary = next(c for c in cards if "Go to Glossary list" in c)
+        glossary = next(c for c in cards if 'href="/en/glossary/"' in c)
         for marker in ("home-entry-card", "home-entry-card-body",
                        "home-entry-card-title", "home-entry-card-action"):
             self.assertIn(marker, glossary)
@@ -180,8 +197,8 @@ class HomeEntryCardStructureTests(TestCase):
         Glossary therefore carries only its description paragraph, while
         every counted area carries description + count."""
         cards = self._cards()
-        glossary = next(c for c in cards if "Go to Glossary list" in c)
-        guides = next(c for c in cards if "Go to Guides list" in c)
+        glossary = next(c for c in cards if 'href="/en/glossary/"' in c)
+        guides = next(c for c in cards if 'href="/en/guides/"' in c)
 
         # `<p` alone also matches `<path` (Beta 9.9 added a heroicon SVG,
         # which is a `<path>` element, to the card title) - match only real
@@ -205,7 +222,7 @@ class HomeEmptyAreaTests(TestCase):
 
     def test_zero_count_area_is_visually_recessed(self):
         # No comparisons exist in this test database.
-        comparisons = next(c for c in self._cards() if "Go to Comparisons list" in c)
+        comparisons = next(c for c in self._cards() if 'href="/en/compare/"' in c)
         self.assertIn("0 comparisons", comparisons)
         self.assertIn("home-entry-card-muted", comparisons)
 
@@ -219,7 +236,7 @@ class HomeEmptyAreaTests(TestCase):
                 "en", slug="stocked-en", title="Stocked", intro="i", body="b"
             )
         cache.clear()
-        guides = next(c for c in self._cards() if "Go to Guides list" in c)
+        guides = next(c for c in self._cards() if 'href="/en/guides/"' in c)
         self.assertIn("1 guide", guides)
         self.assertNotIn("home-entry-card-muted", guides)
 
@@ -228,22 +245,22 @@ class HomeEmptyAreaTests(TestCase):
         existing count, not by a per-area special case."""
         cards = self._cards()
         # Fresh DB: guides, prompts, use cases and comparisons are all 0.
-        for label in ("Go to Guides list", "Go to Prompts list",
-                      "Go to Usecases list", "Go to Comparisons list"):
+        for label in ('href="/en/guides/"', 'href="/en/prompts/"',
+                      'href="/en/usecases/"', 'href="/en/compare/"'):
             with self.subTest(label=label):
                 card = next(c for c in cards if label in c)
                 self.assertIn("home-entry-card-muted", card)
 
     def test_zero_area_is_still_reachable(self):
         """Recessed, not removed: the link must still resolve."""
-        comparisons = next(c for c in self._cards() if "Go to Comparisons list" in c)
+        comparisons = next(c for c in self._cards() if 'href="/en/compare/"' in c)
         href = re.search(r'href="([^"]+)"', comparisons).group(1)
         self.assertEqual(self.client.get(href).status_code, 200)
 
     def test_zero_state_is_not_conveyed_by_colour_alone(self):
         """The visible "0 ..." count carries the meaning; the muted surface
         only reinforces it."""
-        comparisons = next(c for c in self._cards() if "Go to Comparisons list" in c)
+        comparisons = next(c for c in self._cards() if 'href="/en/compare/"' in c)
         self.assertIn("0 comparisons", comparisons)
 
 
@@ -281,7 +298,7 @@ class HomeInventoryStillDynamicTests(TestCase):
         html = self.client.get("/en/").content.decode()
         self.assertIn("1 comparison<", html)
         cards = ENTRY_CARD_RE.findall(html)
-        comparisons_card = next(x for x in cards if "Go to Comparisons list" in x)
+        comparisons_card = next(x for x in cards if 'href="/en/compare/"' in x)
         self.assertNotIn("home-entry-card-muted", comparisons_card)
 
 

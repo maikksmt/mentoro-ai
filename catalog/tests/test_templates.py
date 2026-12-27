@@ -75,16 +75,16 @@ class ToolLogoImageAttributeTests(TestCase):
         self.assertIn('width="40"', tag)
         self.assertIn('height="40"', tag)
         self.assertIn('decoding="async"', tag)
-        self.assertIn('alt="LogoTool"', tag)
+        # The name stands right beside the logo as text.
+        self.assertIn('alt=""', tag)
 
-    def test_list_card_logo_has_no_lazy_loading(self):
-        # Above-the-fold status varies with viewport width (1/2/3 grid columns)
-        # and the collapsible filter/search chrome, so the list page cannot
-        # reliably determine a server-side fold boundary; see report.
+    def test_list_card_logo_loads_lazily_with_reserved_space(self):
+        # A list can hold dozens of logos. Browsers load lazy images in or
+        # near the viewport at once, and the fixed size keeps the layout
+        # stable, so no server-side guess about the fold is needed.
         resp = self.client.get(reverse("catalog:list"))
-        html = resp.content.decode()
-        tag = self._logo_img_tag(html, "test-logo.png")
-        self.assertNotIn("loading=", tag)
+        tag = self._logo_img_tag(resp.content.decode(), "test-logo.png")
+        self.assertIn('loading="lazy"', tag)
 
     def test_list_card_without_logo_keeps_letter_fallback(self):
         resp = self.client.get(reverse("catalog:list"))

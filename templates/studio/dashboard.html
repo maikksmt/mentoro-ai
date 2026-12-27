@@ -7,10 +7,10 @@
 </div>
 
 {% if feedback %}
-<section class="studio-panel mb-6" aria-labelledby="feedback-heading">
+<section class="mb-8" aria-labelledby="feedback-heading">
     <form method="post" action="{% url 'studio:feedback_read' %}">
         {% csrf_token %}
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <h2 id="feedback-heading" class="studio-h2">{% trans "New review results" %}</h2>
             <button class="btn btn-sm">{% trans "Mark as read" %}</button>
         </div>

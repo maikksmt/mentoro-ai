@@ -2,21 +2,17 @@
 {% load i18n richtext %}
 
 {% block content %}
-    <div class="max-w-2xl mx-auto">
-        <a href="{% url 'glossary:list' %}" class="btn btn-sm btn-outline">
-            {% heroicon_outline "arrow-uturn-left" %}{% blocktrans %}Back to Glossary{% endblocktrans %}
+    <article class="prose reading-column">
+        <a href="{% url 'glossary:list' %}" class="not-prose link link-hover inline-flex min-h-10 items-center gap-1 text-sm">
+            {% heroicon_mini "arrow-left" size=18 %}{% blocktrans %}Back to Glossary{% endblocktrans %}
         </a>
-        <h1 class="page-title mt-2">{{ term.term }}</h1>
-        {% if term.category %}
-            <div class="badge badge-neutral mt-2">{{ term.category }}</div>
+        <header class="mb-5">
+            <h1 class="page-title">{{ term.term }}</h1>
+            {% if term.category %}<p class="detail-meta">{{ term.category }}</p>{% endif %}
+        </header>
+        <p class="page-lead">{{ term.short_definition }}</p>
+        {% if term.long_definition %}
+            <div>{{ term.long_definition|richtext|safe|linebreaks }}</div>
         {% endif %}
-
-        <div class="prose mt-6">
-            <p>{{ term.short_definition }}</p>
-            {% if term.long_definition %}
-                <hr/>
-                <p>{{ term.long_definition|richtext|safe|linebreaks }}</p>
-            {% endif %}
-        </div>
-    </div>
+    </article>
 {% endblock %}

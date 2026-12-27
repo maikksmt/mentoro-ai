@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 04:10+0100\n"
+"POT-Creation-Date: 2026-12-27 05:17+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,13 +40,14 @@ msgid "Slug"
 msgstr "Slug"
 
 #: catalog/models.py:22 glossary/models.py:16
+#: templates/compare/comparison_list.html:19
 #: templates/studio/blueprints/picker.html:2
 msgid "Category"
 msgstr "Kategorie"
 
 #: catalog/models.py:23 studio/documents.py:151 studio/forms/content.py:157
 #: studio/forms/reference.py:53 studio/views/reference.py:436
-#: templates/catalog/tool_detail.html:62 templates/catalog/tool_list.html:136
+#: templates/catalog/tool_detail.html:49 templates/catalog/tool_list.html:48
 #: templates/studio/base.html:66
 msgid "Categories"
 msgstr "Kategorien"
@@ -124,19 +125,19 @@ msgstr ""
 "Entdecken Sie KI-Tools für Produktivität, Marketing, Codierung, Creatives "
 "und mehr, um die beste Lösung für Ihre Bedürfnisse zu finden."
 
-#: catalog/views.py:102 catalog/views.py:201
-msgid "Catalog"
-msgstr "Katalog"
+#: catalog/views.py:102 catalog/views.py:200 search/presentation.py:30
+#: templates/base.html:247 templates/content/what-to-find.html:22
+#: templates/partials/_editorial_card.html:47
+#: templates/partials/_entry_cards.html:35
+#: templates/partials/_nav_links.html:5
+msgid "Tools"
+msgstr "Tools"
 
-#: catalog/views.py:103 catalog/views.py:202
-msgid "All tools"
-msgstr "Alle Tools"
-
-#: catalog/views.py:143
+#: catalog/views.py:142
 msgid "Tool does not exist"
 msgstr "Tool existiert nicht"
 
-#: catalog/views.py:154
+#: catalog/views.py:153
 msgid ""
 "This AI tool enhances modern workflows and helps streamline key tasks across"
 " various use cases. "
@@ -246,11 +247,11 @@ msgstr "Tool-Vergleich Eintrag"
 msgid "Tool comparison entries"
 msgstr "Tool-Vergleich Einträge"
 
-#: compare/views.py:252 templates/compare/comparison_list.html:6
+#: compare/views.py:252 templates/compare/comparison_list.html:5
 msgid "AI tool comparisons"
 msgstr "KI Tool-Vergleiche"
 
-#: compare/views.py:254 templates/compare/comparison_list.html:8
+#: compare/views.py:254 templates/compare/comparison_list.html:6
 msgid ""
 "Side-by-side comparisons of AI tools to help you understand strengths, "
 "weaknesses and special features."
@@ -259,10 +260,10 @@ msgstr ""
 "und Besonderheiten zu verstehen."
 
 #: compare/views.py:288 compare/views.py:412 search/presentation.py:37
-#: studio/content_types.py:74 templates/base.html:139 templates/base.html:171
-#: templates/base.html:286 templates/content/home.html:57
-#: templates/content/what-to-find.html:36
-#: templates/partials/_entry_cards.html:85 templates/studio/base.html:58
+#: studio/content_types.py:74 templates/base.html:248
+#: templates/content/what-to-find.html:23
+#: templates/partials/_entry_cards.html:46
+#: templates/partials/_nav_links.html:6 templates/studio/base.html:58
 msgid "Comparisons"
 msgstr "Vergleiche"
 
@@ -611,10 +612,9 @@ msgstr "Leitfaden"
 
 #: guides/models.py:100 guides/presentation.py:266 guides/views.py:115
 #: guides/views.py:205 search/presentation.py:31 studio/content_types.py:41
-#: templates/base.html:123 templates/base.html:155 templates/base.html:283
-#: templates/content/home.html:54 templates/content/what-to-find.html:32
-#: templates/guides/guide_list.html:7 templates/partials/_entry_cards.html:33
-#: templates/studio/base.html:55
+#: templates/base.html:245 templates/content/what-to-find.html:19
+#: templates/guides/guide_list.html:6 templates/partials/_entry_cards.html:13
+#: templates/partials/_nav_links.html:3 templates/studio/base.html:55
 msgid "Guides"
 msgstr "Leitfäden"
 
@@ -672,7 +672,7 @@ msgstr "Ungültige Anfrage."
 msgid "Reason (optional)"
 msgstr "Grund (optional)"
 
-#: newsletter/views.py:25 templates/base.html:335
+#: newsletter/views.py:25 templates/base.html:298
 msgid "Newsletter"
 msgstr "Newsletter"
 
@@ -699,15 +699,15 @@ msgstr ""
 
 #: newsletter/views.py:51
 msgid "You are already subscribed."
-msgstr "Du bist bereits für den MentoroAI-Newsletter angemeldet."
+msgstr "Sie sind bereits für den MentoroAI-Newsletter angemeldet."
 
 #: newsletter/views.py:65
 msgid "Please check your inbox to confirm your subscription."
-msgstr "Bitte prüfe deinen Posteingang, um dein Abonnement zu bestätigen."
+msgstr "Bitte prüfen Sie Ihren Posteingang, um Ihr Abonnement zu bestätigen."
 
 #: newsletter/views.py:86
 msgid "Confirm newsletter subscription"
-msgstr "Bestätige dein MentoroAI-Newsletter Abonnement"
+msgstr "Bestätigen Sie Ihr MentoroAI-Newsletter-Abonnement"
 
 #: newsletter/views.py:96
 msgid "This confirmation link is invalid or has already been used."
@@ -723,7 +723,7 @@ msgstr "Diese E-Mail ist bereits abgemeldet."
 
 #: newsletter/views.py:123
 msgid "You have been unsubscribed."
-msgstr "Du wurdest abgemeldet."
+msgstr "Sie wurden abgemeldet."
 
 #: prompts/models.py:68 usecases/models.py:102
 msgid "Outro"
@@ -736,16 +736,16 @@ msgstr "Wähle das KI-Tool aus, für das dieser Prompt optimiert wurde."
 #: prompts/models.py:81 prompts/views.py:203 search/presentation.py:32
 #: studio/content_types.py:51 studio/views/content.py:436
 #: templates/partials/_editorial_card.html:9
-#: templates/prompts/prompt_detail.html:52
+#: templates/prompts/prompt_detail.html:24
 msgid "Prompt"
 msgstr "Prompt"
 
 #: prompts/models.py:82 prompts/presentation.py:103 prompts/views.py:111
 #: prompts/views.py:202 search/presentation.py:32 studio/content_types.py:52
-#: templates/base.html:127 templates/base.html:159 templates/base.html:284
-#: templates/content/home.html:55 templates/content/what-to-find.html:33
-#: templates/partials/_entry_cards.html:46
-#: templates/prompts/prompt_list.html:6 templates/studio/base.html:56
+#: templates/base.html:246 templates/content/what-to-find.html:20
+#: templates/partials/_entry_cards.html:24
+#: templates/partials/_nav_links.html:4 templates/prompts/prompt_list.html:5
+#: templates/studio/base.html:56
 msgid "Prompts"
 msgstr "Prompts"
 
@@ -765,13 +765,6 @@ msgstr ""
 msgid "Tool"
 msgstr "Tool"
 
-#: search/presentation.py:30 templates/base.html:135 templates/base.html:167
-#: templates/base.html:282 templates/content/what-to-find.html:35
-#: templates/partials/_editorial_card.html:55
-#: templates/partials/_entry_cards.html:72
-msgid "Tools"
-msgstr "Tools"
-
 #: search/presentation.py:34 studio/content_types.py:62
 #: studio/views/content.py:436 templates/partials/_editorial_card.html:11
 #: usecases/views.py:222
@@ -779,8 +772,8 @@ msgid "Use case"
 msgstr "Anwendungsfall"
 
 #: search/presentation.py:34 studio/content_types.py:63
-#: templates/base.html:131 templates/base.html:163 templates/base.html:285
-#: templates/partials/_entry_cards.html:59 templates/studio/base.html:57
+#: templates/base.html:249 templates/partials/_entry_cards.html:57
+#: templates/partials/_nav_links.html:7 templates/studio/base.html:57
 msgid "Use cases"
 msgstr "Anwendungsfälle"
 
@@ -791,73 +784,76 @@ msgstr "Vergleich"
 
 #: search/templates/search/results.html:7 search/views.py:84
 msgid "Search Mentoro AI"
-msgstr "Mentoro AI durchsuchen"
+msgstr "MentoroAI durchsuchen"
 
 #: search/templates/search/results.html:9 search/views.py:86
 msgid "Find practical AI tools, guides, prompts, use cases, and comparisons."
 msgstr ""
-"Finde praktische KI-Tools, Leitfäden, Prompts, Anwendungsfälle und "
+"Finden Sie praktische KI-Tools, Leitfäden, Prompts, Anwendungsfälle und "
 "Vergleiche."
 
-#: search/templates/search/results.html:24
+#: search/templates/search/results.html:14 templates/404.html:22
+#: templates/404.html:24 templates/content/home.html:19
+#: templates/content/home.html:21
 msgid "What are you looking for?"
-msgstr "Was suchst Du?"
+msgstr "Was suchen Sie?"
 
-#: search/templates/search/results.html:35 templates/base.html:186
-#: templates/catalog/tool_list.html:43 templates/catalog/tool_list.html:65
-#: templates/catalog/tool_list.html:66
-#: templates/compare/comparison_list.html:38
-#: templates/compare/comparison_list.html:39
+#: search/templates/search/results.html:23 templates/404.html:25
+#: templates/base.html:149 templates/catalog/tool_list.html:14
+#: templates/catalog/tool_list.html:36
+#: templates/compare/comparison_list.html:11
+#: templates/compare/comparison_list.html:28 templates/content/home.html:22
+#: templates/glossary/glossary_list.html:16
 #: templates/studio/content/list.html:14 templates/studio/media/library.html:9
 #: templates/studio/media/picker.html:3 templates/studio/reference/list.html:6
 msgid "Search"
 msgstr "Suche"
 
-#: search/templates/search/results.html:42
+#: search/templates/search/results.html:30
 msgid "Search is temporarily unavailable."
 msgstr "Die Suche ist vorübergehend nicht verfügbar."
 
-#: search/templates/search/results.html:43
+#: search/templates/search/results.html:31
 msgid "Please try again in a moment."
-msgstr "Versuche es gleich noch einmal."
+msgstr "Bitte versuchen Sie es gleich noch einmal."
 
-#: search/templates/search/results.html:49
+#: search/templates/search/results.html:37
 msgid "Enter at least 2 characters to search across Mentoro AI."
-msgstr "Gib mindestens 2 Zeichen ein, um Mentoro AI zu durchsuchen."
+msgstr "Geben Sie mindestens 2 Zeichen ein, um MentoroAI zu durchsuchen."
 
-#: search/templates/search/results.html:53
+#: search/templates/search/results.html:41
 msgid "Enter a search term."
-msgstr "Gib einen Suchbegriff ein."
+msgstr "Geben Sie einen Suchbegriff ein."
 
-#: search/templates/search/results.html:56
+#: search/templates/search/results.html:44
 msgid "Enter at least 2 characters."
-msgstr "Gib mindestens 2 Zeichen ein."
+msgstr "Geben Sie mindestens 2 Zeichen ein."
 
-#: search/templates/search/results.html:59
+#: search/templates/search/results.html:47
 msgid "Use no more than 100 characters."
-msgstr "Verwende höchstens 100 Zeichen."
+msgstr "Verwenden Sie höchstens 100 Zeichen."
 
-#: search/templates/search/results.html:64
+#: search/templates/search/results.html:52
 #, python-format
 msgid "No results for “%(query)s”"
 msgstr "Keine Ergebnisse für „%(query)s“"
 
-#: search/templates/search/results.html:67
+#: search/templates/search/results.html:55
 msgid "Try another search term or use fewer words."
-msgstr "Versuche einen anderen Suchbegriff oder verwende weniger Wörter."
+msgstr "Versuchen Sie einen anderen Suchbegriff oder weniger Wörter."
 
-#: search/templates/search/results.html:73
+#: search/templates/search/results.html:61
 msgid "Search results"
 msgstr "Suchergebnisse"
 
-#: search/templates/search/results.html:76
+#: search/templates/search/results.html:64
 #, python-format
 msgid "%(counter)s result for “%(query)s”"
 msgid_plural "%(counter)s results for “%(query)s”"
 msgstr[0] "%(counter)s Ergebnis für „%(query)s“"
 msgstr[1] "%(counter)s Ergebnisse für „%(query)s“"
 
-#: search/templates/search/results.html:79
+#: search/templates/search/results.html:67
 msgid "Results by type"
 msgstr "Ergebnisse nach Typ"
 
@@ -934,7 +930,7 @@ msgid "Heading"
 msgstr "Überschrift"
 
 #: studio/documents.py:87 studio/forms/content.py:53
-#: templates/compare/comparison_detail.html:84
+#: templates/compare/comparison_detail.html:47
 msgid "Strengths"
 msgstr "Stärken"
 
@@ -1204,7 +1200,7 @@ msgstr ""
 msgid "Provider"
 msgstr "Anbieter"
 
-#: studio/forms/reference.py:51 templates/catalog/tool_list.html:222
+#: studio/forms/reference.py:51 templates/partials/_tool_card.html:29
 msgid "Website"
 msgstr "Webseite"
 
@@ -1442,13 +1438,11 @@ msgstr "Affiliate-Programm %(number)s"
 msgid "deleted category"
 msgstr "gelöschte Kategorie"
 
-#: studio/state.py:14 templates/catalog/tool_detail.html:102
-#: templates/catalog/tool_list.html:172
+#: studio/state.py:14 templates/partials/_language_name.html:2
 msgid "German"
 msgstr "Deutsch"
 
-#: studio/state.py:14 templates/catalog/tool_detail.html:104
-#: templates/catalog/tool_list.html:174
+#: studio/state.py:14 templates/partials/_language_name.html:2
 msgid "English"
 msgstr "Englisch"
 
@@ -1729,10 +1723,10 @@ msgid "Prompts and tools stay, they just lose this tag."
 msgstr ""
 "Prompts und Tools bleiben erhalten, sie verlieren nur dieses Schlagwort."
 
-#: studio/views/reference.py:503 templates/base.html:119
-#: templates/base.html:151 templates/base.html:287
-#: templates/content/what-to-find.html:31
-#: templates/partials/_entry_cards.html:21 templates/studio/base.html:68
+#: studio/views/reference.py:503 templates/base.html:250
+#: templates/content/what-to-find.html:18
+#: templates/partials/_entry_cards.html:68
+#: templates/partials/_nav_links.html:8 templates/studio/base.html:68
 msgid "Glossary"
 msgstr "Glossar"
 
@@ -1827,15 +1821,15 @@ msgstr "Als Entwurf wiederhergestellt."
 msgid "Bad request – MentoroAI"
 msgstr "Ungültige Anfrage – MentoroAI"
 
-#: templates/400.html:12
+#: templates/400.html:11
 msgid "Error 400"
 msgstr "Fehler 400"
 
-#: templates/400.html:16
+#: templates/400.html:14
 msgid "The request could not be processed."
 msgstr "Die Anfrage konnte nicht bearbeitet werden."
 
-#: templates/400.html:20
+#: templates/400.html:18
 msgid ""
 "The page you tried to access could not be understood. The link may be broken or\n"
 "                    incomplete."
@@ -1843,12 +1837,12 @@ msgstr ""
 "Die Seite, auf die Sie zugreifen wollten, konnte nicht gefunden werden. Der "
 "Link kann defekt oder unvollständig sein."
 
-#: templates/400.html:26 templates/403.html:25 templates/404.html:25
-#: templates/500.html:25
+#: templates/400.html:24 templates/403.html:23 templates/404.html:30
+#: templates/500.html:23
 msgid "Go to homepage"
 msgstr "Zurück zur Startseite"
 
-#: templates/400.html:29
+#: templates/400.html:27
 msgid "Browse guides"
 msgstr "Leitfäden durchsuchen"
 
@@ -1856,26 +1850,26 @@ msgstr "Leitfäden durchsuchen"
 msgid "Access denied – MentoroAI"
 msgstr "Zugriff verweigert - MentoroAI"
 
-#: templates/403.html:12
+#: templates/403.html:11
 msgid "Error 403"
 msgstr "Fehler 403"
 
-#: templates/403.html:16
+#: templates/403.html:14
 msgid "You don't have permission to access this page."
 msgstr "Sie haben keine Berechtigung, auf diese Seite zuzugreifen."
 
-#: templates/403.html:20
+#: templates/403.html:18
 msgid ""
 "You may not have the required permissions or you might not be logged in."
 msgstr ""
 "Möglicherweise verfügen Sie nicht über die erforderlichen Berechtigungen "
 "oder sind möglicherweise nicht angemeldet."
 
-#: templates/403.html:28
+#: templates/403.html:26
 msgid "Log in"
 msgstr "Anmelden"
 
-#: templates/403.html:33
+#: templates/403.html:31
 msgid "If you believe this is a mistake, please contact us."
 msgstr ""
 "Wenn Sie glauben, dass dies ein Fehler ist, kontaktieren Sie uns bitte."
@@ -1884,29 +1878,29 @@ msgstr ""
 msgid "Page not found – MentoroAI"
 msgstr "Seite nicht gefunden - MentoroAI"
 
-#: templates/404.html:12
+#: templates/404.html:11
 msgid "Error 404"
 msgstr "Fehler 404"
 
-#: templates/404.html:16
+#: templates/404.html:14
 msgid "We couldn't find this page."
 msgstr "Wir konnten diese Seite nicht finden."
 
-#: templates/404.html:20
+#: templates/404.html:18
 msgid "The URL you requested does not exist anymore or might have been moved."
 msgstr ""
 "Die von Ihnen angeforderte URL existiert nicht mehr oder wurde "
 "möglicherweise verschoben."
 
-#: templates/404.html:28
+#: templates/404.html:33
 msgid "Browse all guides"
 msgstr "Alle Leitfäden durchsuchen"
 
-#: templates/404.html:31
+#: templates/404.html:36
 msgid "Discover AI tools"
 msgstr "KI-Tools entdecken"
 
-#: templates/404.html:36
+#: templates/404.html:41
 msgid ""
 "Tip: Check the URL for mistakes or use the search feature to find content."
 msgstr ""
@@ -1917,15 +1911,15 @@ msgstr ""
 msgid "Internal server error – MentoroAI"
 msgstr "Interner Serverfehler - MentoroAI"
 
-#: templates/500.html:12
+#: templates/500.html:11
 msgid "Error 500"
 msgstr "Fehler 500"
 
-#: templates/500.html:16
+#: templates/500.html:14
 msgid "Something went wrong on our side."
 msgstr "Auf unserer Seite ist etwas schief gelaufen."
 
-#: templates/500.html:20
+#: templates/500.html:18
 msgid ""
 "An unexpected error occurred. Our team has been notified and is looking into"
 " it."
@@ -1933,11 +1927,11 @@ msgstr ""
 "Ein unerwarteter Fehler ist aufgetreten. Unser Team wurde benachrichtigt und"
 " schaut sich das an."
 
-#: templates/500.html:28
+#: templates/500.html:26
 msgid "Reload page"
 msgstr "Seite neu laden"
 
-#: templates/500.html:33
+#: templates/500.html:31
 msgid ""
 "If this continues, feel free to contact us and describe what you were doing "
 "before the error happened."
@@ -1949,11 +1943,11 @@ msgstr ""
 msgid "Third-party authentication"
 msgstr "Authentifizierung durch Drittanbieter"
 
-#: templates/account/3rdparty.html:22
+#: templates/account/3rdparty.html:18
 msgid "Continue with third-party login"
 msgstr "Mit Drittanbieter-Login fortfahren"
 
-#: templates/account/3rdparty.html:26
+#: templates/account/3rdparty.html:22
 msgid ""
 "\n"
 "                    This action requires you to authenticate again with your connected\n"
@@ -1964,7 +1958,7 @@ msgstr ""
 "Für diesen Vorgang müssen Sie sich erneut bei Ihrem verbundenen\n"
 "Drittanbieter-Konto (z. B. Google oder GitHub) authentifizieren."
 
-#: templates/account/3rdparty.html:38
+#: templates/account/3rdparty.html:34
 #, python-format
 msgid ""
 "\n"
@@ -1974,18 +1968,18 @@ msgstr ""
 "\n"
 "Fahren Sie fort, indem Sie Ihre %(provider_name)s -Anmeldung bestätigen"
 
-#: templates/account/3rdparty.html:44
+#: templates/account/3rdparty.html:40
 msgid "Continue by confirming your external login."
 msgstr "Fahren Sie fort, indem Sie Ihr externes Login bestätigen."
 
-#: templates/account/3rdparty.html:53 templates/account/reauthenticate.html:43
+#: templates/account/3rdparty.html:49 templates/account/reauthenticate.html:38
 #: templates/studio/partials/dialogs.html:6
 msgid "Continue"
 msgstr "Weiter"
 
-#: templates/account/3rdparty.html:59 templates/account/email_confirm.html:61
-#: templates/account/verification_sent.html:48
-#: templates/account/verified_email_required.html:44
+#: templates/account/3rdparty.html:55 templates/account/email_confirm.html:58
+#: templates/account/verification_sent.html:45
+#: templates/account/verified_email_required.html:41
 msgid "Back to login"
 msgstr "Zurück zum Login"
 
@@ -1993,83 +1987,71 @@ msgstr "Zurück zum Login"
 msgid "Account dashboard"
 msgstr "Konto-Dashboard"
 
-#: templates/account/dashboard.html:18
+#: templates/account/dashboard.html:15
 msgid "Your MentoroAI account"
 msgstr "Ihr MentoroAI-Konto"
 
-#: templates/account/dashboard.html:21
-msgid "Manage your e-mail, password and connected services in one place."
-msgstr ""
-"Verwalten Sie Ihre E-Mail, Ihr Passwort und Ihre verbundenen Dienste an "
-"einem Ort."
+#: templates/account/dashboard.html:18
+msgid "Author name"
+msgstr "Autorenname"
 
-#: templates/account/dashboard.html:58
-msgid "Account overview"
-msgstr "Kontoübersicht"
-
-#: templates/account/dashboard.html:62
-msgid "E-mail"
-msgstr "E-Mail"
-
-#: templates/account/dashboard.html:68
-msgid "Username"
-msgstr "Benutzername"
-
-#: templates/account/dashboard.html:74
-msgid "Member since"
-msgstr "Mitglied seit"
-
-#: templates/account/dashboard.html:85
+#: templates/account/dashboard.html:19
 msgid "This name can be shown as the author name on your published content."
 msgstr ""
 "Dieser Name kann als Autorenname auf Ihren veröffentlichten Inhalten "
 "angezeigt werden."
 
-#: templates/account/dashboard.html:89
+#: templates/account/dashboard.html:25
 msgid "First name"
 msgstr "Vorname"
 
-#: templates/account/dashboard.html:102
+#: templates/account/dashboard.html:25
 msgid "Last name"
 msgstr "Nachname"
 
-#: templates/account/dashboard.html:116
+#: templates/account/dashboard.html:30
 msgid "Save author name"
 msgstr "Namen des Autors speichern"
 
-#: templates/account/dashboard.html:126
+#: templates/account/dashboard.html:35
+msgid "Account overview"
+msgstr "Kontoübersicht"
+
+#: templates/account/dashboard.html:38
+msgid "E-mail"
+msgstr "E-Mail"
+
+#: templates/account/dashboard.html:42
+msgid "Username"
+msgstr "Benutzername"
+
+#: templates/account/dashboard.html:46
+msgid "Member since"
+msgstr "Mitglied seit"
+
+#: templates/account/dashboard.html:53
 msgid "Security"
 msgstr "Sicherheit"
 
-#: templates/account/dashboard.html:129
-msgid "Update your password and keep your account secure."
-msgstr "Aktualisieren Sie Ihr Passwort und schützen Sie Ihr Konto."
-
-#: templates/account/dashboard.html:135
+#: templates/account/dashboard.html:57
 msgid "Change your current password."
 msgstr "Ändern Sie Ihr aktuelles Passwort."
 
-#: templates/account/dashboard.html:138
-#: templates/account/password_change.html:17
+#: templates/account/dashboard.html:58
+#: templates/account/password_change.html:14
 msgid "Change password"
 msgstr "Passwort ändern"
 
-#: templates/account/dashboard.html:144
+#: templates/account/dashboard.html:60
 msgid "Set a password in addition to social login."
 msgstr "Legen Sie zusätzlich zum sozialen Login ein Passwort fest."
 
-#: templates/account/dashboard.html:147 templates/account/password_set.html:5
-#: templates/account/password_set.html:53
+#: templates/account/dashboard.html:61 templates/account/password_set.html:5
+#: templates/account/password_set.html:44
 msgid "Set password"
 msgstr "Passwort festlegen"
 
-#: templates/account/dashboard.html:159
-#: templates/socialaccount/connections.html:5
-#: templates/socialaccount/connections.html:17
-msgid "Connected services"
-msgstr "Verbundene Dienste"
-
-#: templates/account/dashboard.html:163
+#: templates/account/dashboard.html:65
 #: templates/socialaccount/connections.html:20
 msgid ""
 "Manage which external services (e.g. Google, GitHub) are linked to your "
@@ -2078,15 +2060,11 @@ msgstr ""
 "Verwalten Sie, welche externen Dienste (z. B. Google, GitHub) mit Ihrem "
 "MentoroAI-Konto verknüpft sind."
 
-#: templates/account/dashboard.html:168
+#: templates/account/dashboard.html:66
 msgid "Manage connections"
 msgstr "Verbindungen verwalten"
 
-#: templates/account/dashboard.html:179
-msgid "Danger zone"
-msgstr "Gefahrenzone"
-
-#: templates/account/dashboard.html:182
+#: templates/account/dashboard.html:69
 msgid ""
 "If you no longer want to use MentoroAI, you can log out or contact us to "
 "remove your account data."
@@ -2094,7 +2072,7 @@ msgstr ""
 "Wenn Sie MentoroAI nicht mehr nutzen möchten, können Sie sich abmelden oder "
 "uns kontaktieren, um Ihre Kontodaten zu entfernen."
 
-#: templates/account/dashboard.html:186
+#: templates/account/dashboard.html:70
 msgid "Log out"
 msgstr "Abmelden"
 
@@ -2102,32 +2080,31 @@ msgstr "Abmelden"
 msgid "Email Addresses"
 msgstr "E-Mail-Adressen"
 
-#: templates/account/email.html:17
+#: templates/account/email.html:14
 msgid "Email addresses"
 msgstr "E-Mail-Adressen"
 
-#: templates/account/email.html:19
+#: templates/account/email.html:16
 msgid "Manage the email addresses linked to your account."
 msgstr "Verwalten Sie die mit Ihrem Konto verknüpften E-Mail-Adressen."
 
-#: templates/account/email.html:32
+#: templates/account/email.html:29
 msgid "Primary"
 msgstr "Primär"
 
-#: templates/account/email.html:35
+#: templates/account/email.html:32
 msgid "Verified"
 msgstr "Verifiziert"
 
-#: templates/account/email.html:37
+#: templates/account/email.html:34
 msgid "Unverified"
 msgstr "Nicht verifiziert"
 
-#: templates/account/email.html:45
+#: templates/account/email.html:42
 msgid "You have no email addresses associated with your account yet."
-msgstr ""
-"Du hast noch keine E-Mail-Adressen, die mit Ihrem Konto verknüpft sind."
+msgstr "Mit Ihrem Konto ist noch keine E-Mail-Adresse verknüpft."
 
-#: templates/account/email.html:53
+#: templates/account/email.html:50
 msgid "Add new email address"
 msgstr "Neue E-Mail-Adresse hinzufügen"
 
@@ -2135,22 +2112,22 @@ msgstr "Neue E-Mail-Adresse hinzufügen"
 msgid "Change e-mail address"
 msgstr "E-Mail-Adresse ändern"
 
-#: templates/account/email_change.html:20
+#: templates/account/email_change.html:17
 msgid "Change your e-mail address"
 msgstr "E-Mail-Adressen ändern"
 
-#: templates/account/email_change.html:23
+#: templates/account/email_change.html:20
 msgid "Update the e-mail address used for your MentoroAI account."
 msgstr ""
 "Aktualisieren Sie die E-Mail-Adresse, die Sie für Ihr MentoroAI-Konto "
 "verwenden."
 
-#: templates/account/email_change.html:53
+#: templates/account/email_change.html:44
 msgid "Save e-mail"
 msgstr "E-Mail speichern"
 
 #: templates/account/email_confirm.html:4
-#: templates/account/email_confirm.html:45
+#: templates/account/email_confirm.html:42
 msgid "Confirm email"
 msgstr "E-Mail bestätigen"
 
@@ -2159,11 +2136,11 @@ msgid "Confirm your email address to activate your MentoroAI account."
 msgstr ""
 "Bestätigen Sie Ihre E-Mail-Adresse, um Ihr MentoroAI-Konto zu aktivieren."
 
-#: templates/account/email_confirm.html:27
+#: templates/account/email_confirm.html:24
 msgid "Confirm your email"
 msgstr "Bestätigen Sie Ihre E-Mail"
 
-#: templates/account/email_confirm.html:36
+#: templates/account/email_confirm.html:33
 #, python-format
 msgid ""
 "\n"
@@ -2173,7 +2150,7 @@ msgstr ""
 "\n"
 "Bitte bestätigen Sie, dass <strong>%(email)s</strong> Ihre E-Mail-Adresse ist."
 
-#: templates/account/email_confirm.html:51
+#: templates/account/email_confirm.html:48
 msgid ""
 "This email confirmation link is invalid or has expired. Please request a new"
 " confirmation email."
@@ -2181,14 +2158,15 @@ msgstr ""
 "Dieser Bestätigungslink in der E-Mail ist ungültig oder abgelaufen. Bitte "
 "fordern Sie eine neue Bestätigungs-E-Mail an."
 
-#: templates/account/email_confirm.html:57
-#: templates/account/verification_sent.html:52
+#: templates/account/email_confirm.html:54
+#: templates/account/verification_sent.html:49
 msgid "Manage email addresses"
 msgstr "E-Mail-Adressen verwalten"
 
-#: templates/account/login.html:4 templates/account/login.html:103
-#: templates/account/password_reset_from_key_done.html:23
-#: templates/base.html:213 templates/partials/author_info_card.html:53
+#: templates/account/login.html:4 templates/account/login.html:94
+#: templates/account/password_reset_from_key_done.html:20
+#: templates/base.html:124 templates/base.html:176
+#: templates/partials/author_info_card.html:44
 msgid "Login"
 msgstr "Login"
 
@@ -2196,50 +2174,51 @@ msgstr "Login"
 msgid "Login for MentoroAI."
 msgstr "Login für MentoroAI."
 
-#: templates/account/login.html:19
+#: templates/account/login.html:16
 msgid "Welcome back"
 msgstr "Willkommen zurück"
 
-#: templates/account/login.html:21
+#: templates/account/login.html:18
 msgid "Log in to access your guides, prompts and saved content."
 msgstr ""
 "Melden Sie sich an, um auf Ihre Leitfäden, Prompts und gespeicherten Inhalte"
 " zuzugreifen."
 
-#: templates/account/login.html:52
+#: templates/account/login.html:48
 msgid "Login with Google"
 msgstr "Mit Google anmelden"
 
-#: templates/account/login.html:66
+#: templates/account/login.html:61
 msgid "Login with GitHub"
 msgstr "Mit GitHub anmelden"
 
-#: templates/account/login.html:74
+#: templates/account/login.html:69
 msgid "or continue with e-mail"
 msgstr "oder mit E-Mail fortfahren"
 
-#: templates/account/login.html:84
+#: templates/account/login.html:78
 msgid "eMail"
 msgstr "E-Mail"
 
-#: templates/account/login.html:91
+#: templates/account/login.html:83
 msgid "Password"
 msgstr "Passwort"
 
-#: templates/account/login.html:94
+#: templates/account/login.html:86
 msgid "Forgot your password?"
 msgstr "Passwort vergessen?"
 
-#: templates/account/login.html:107
+#: templates/account/login.html:98
 msgid "New to MentoroAI?"
 msgstr "Neu bei MentoroAI?"
 
-#: templates/account/login.html:112
+#: templates/account/login.html:103
 msgid "Create a free account"
 msgstr "Erstellen Sie ein kostenloses Konto"
 
-#: templates/account/logout.html:4 templates/account/logout.html:20
-#: templates/account/logout.html:32 templates/base.html:210
+#: templates/account/logout.html:4 templates/account/logout.html:17
+#: templates/account/logout.html:29 templates/base.html:122
+#: templates/base.html:173
 msgid "Logout"
 msgstr "Logout"
 
@@ -2247,11 +2226,11 @@ msgstr "Logout"
 msgid "Logout for MentoroAI."
 msgstr "Logout für MentoroAI."
 
-#: templates/account/logout.html:22
+#: templates/account/logout.html:19
 msgid "Do you really want to logout from MentoroAI?"
 msgstr "Möchten Sie sich wirklich von MentoroAI abmelden?"
 
-#: templates/account/logout.html:36
+#: templates/account/logout.html:33
 msgid "Back to homepage"
 msgstr "Zurück zur Startseite"
 
@@ -2259,8 +2238,8 @@ msgstr "Zurück zur Startseite"
 msgid "Change Password"
 msgstr "Passwort ändern"
 
-#: templates/account/password_change.html:37
-#: templates/account/password_reset_from_key.html:44
+#: templates/account/password_change.html:32
+#: templates/account/password_reset_from_key.html:39
 msgid "Save new password"
 msgstr "Neues Passwort speichern"
 
@@ -2272,23 +2251,23 @@ msgstr "Passwort zurücksetzen"
 msgid "Reset your password."
 msgstr "Setzen Sie Ihr Passwort zurück."
 
-#: templates/account/password_reset.html:19
+#: templates/account/password_reset.html:16
 msgid "Reset your password"
 msgstr "Setzen Sie Ihr Passwort zurück"
 
-#: templates/account/password_reset.html:21
+#: templates/account/password_reset.html:18
 msgid "Enter your email address and we will send you a reset link."
 msgstr ""
 "Geben Sie Ihre E-Mail-Adresse ein und wir senden Ihnen einen Link zum "
 "Zurücksetzen."
 
-#: templates/account/password_reset.html:33
+#: templates/account/password_reset.html:29
 #: templates/legal/legal_notice.html:23 templates/legal/legal_notice.html:31
 #: templates/legal/privacy_policy.html:46
 msgid "Email"
 msgstr "E-Mail"
 
-#: templates/account/password_reset.html:40
+#: templates/account/password_reset.html:35
 msgid "Send reset link"
 msgstr "Reset-Link senden"
 
@@ -2296,12 +2275,12 @@ msgstr "Reset-Link senden"
 msgid "Password Reset Sent"
 msgstr "Passwort zurücksetzen gesendet"
 
-#: templates/account/password_reset_done.html:17
-#: templates/account/verification_sent.html:28
+#: templates/account/password_reset_done.html:14
+#: templates/account/verification_sent.html:25
 msgid "Check your inbox"
 msgstr "Überprüfen Sie Ihren Posteingang"
 
-#: templates/account/password_reset_done.html:19
+#: templates/account/password_reset_done.html:16
 msgid ""
 "If an account exists with the email you entered, you will receive a password"
 " reset link shortly."
@@ -2313,16 +2292,16 @@ msgstr ""
 msgid "Set New Password"
 msgstr "Neues Passwort festlegen"
 
-#: templates/account/password_reset_from_key.html:17
+#: templates/account/password_reset_from_key.html:14
 msgid "Set a new password"
 msgstr "Ein neues Passwort festlegen"
 
-#: templates/account/password_reset_from_key.html:24
+#: templates/account/password_reset_from_key.html:21
 msgid "This password reset link is invalid or has expired."
 msgstr ""
 "Dieser Link zum Zurücksetzen des Passworts ist ungültig oder abgelaufen."
 
-#: templates/account/password_reset_from_key.html:28
+#: templates/account/password_reset_from_key.html:25
 msgid "Request a new reset link"
 msgstr "Neuen Reset-Link anfordern"
 
@@ -2330,22 +2309,22 @@ msgstr "Neuen Reset-Link anfordern"
 msgid "Password Reset Complete"
 msgstr "Passwort zurücksetzen abgeschlossen"
 
-#: templates/account/password_reset_from_key_done.html:17
+#: templates/account/password_reset_from_key_done.html:14
 msgid "Password changed"
 msgstr "Passwort geändert"
 
-#: templates/account/password_reset_from_key_done.html:19
+#: templates/account/password_reset_from_key_done.html:16
 msgid ""
 "Your password has been updated. You can now log in with your new password."
 msgstr ""
 "Ihr Passwort wurde aktualisiert. Sie können sich nun mit Ihrem neuen "
 "Passwort anmelden."
 
-#: templates/account/password_set.html:20
+#: templates/account/password_set.html:17
 msgid "Set a password for your account"
 msgstr "Legen Sie ein Passwort für Ihr Konto fest"
 
-#: templates/account/password_set.html:23
+#: templates/account/password_set.html:20
 msgid "You signed up using a social login. You can set a local password here."
 msgstr ""
 "Sie haben sich mit einem sozialen Login angemeldet. Sie können hier ein "
@@ -2355,49 +2334,49 @@ msgstr ""
 msgid "Confirm your password"
 msgstr "Bestätigen Sie Ihr Passwort"
 
-#: templates/account/reauthenticate.html:20
+#: templates/account/reauthenticate.html:17
 msgid "Please confirm your identity"
 msgstr "Bitte bestätigen Sie Ihre Identität"
 
-#: templates/account/reauthenticate.html:23
+#: templates/account/reauthenticate.html:20
 msgid "For security reasons we need you to re-enter your password."
 msgstr "Aus Sicherheitsgründen müssen Sie Ihr Passwort erneut eingeben."
 
-#: templates/account/signup.html:4 templates/account/signup.html:104
+#: templates/account/signup.html:4 templates/account/signup.html:95
 msgid "Signup"
 msgstr "Registrieren"
 
-#: templates/account/signup.html:19
+#: templates/account/signup.html:16
 msgid "Create your MentoroAI account"
 msgstr "Erstellen Sie Ihr MentoroAI-Konto"
 
-#: templates/account/signup.html:21
+#: templates/account/signup.html:18
 msgid "Create an account to create content for guides, prompts and use cases."
 msgstr ""
 "Erstellen Sie ein Konto, um Inhalte für Leitfäden, Prompts und "
 "Anwendungsfälle zu erstellen."
 
-#: templates/account/signup.html:52
+#: templates/account/signup.html:48
 msgid "Sign up with Google"
 msgstr "Mit Google anmelden"
 
-#: templates/account/signup.html:66
+#: templates/account/signup.html:61
 msgid "Sign up with GitHub"
 msgstr "Mit GitHub anmelden"
 
-#: templates/account/signup.html:74
+#: templates/account/signup.html:69
 msgid "or sign up with e-mail"
 msgstr "Oder mit E-Mail anmelden"
 
-#: templates/account/signup.html:98
+#: templates/account/signup.html:89
 msgid ""
 "Please confirm your email address. Your account will then be activated by an\n"
 "                            administrator."
 msgstr ""
-"Bitte bestätige deine E-Mail-Adresse. Dein Konto wird anschließend von einem"
-" Administrator aktiviert."
+"Bitte bestätigen Sie Ihre E-Mail-Adresse. Ihr Konto wird anschließend von "
+"einem Administrator aktiviert."
 
-#: templates/account/signup.html:110
+#: templates/account/signup.html:101
 msgid "I already have an account"
 msgstr "Ich habe bereits ein Benutzerkonto"
 
@@ -2405,11 +2384,11 @@ msgstr "Ich habe bereits ein Benutzerkonto"
 msgid "Signups closed"
 msgstr "Anmeldungen geschlossen"
 
-#: templates/account/signup_closed.html:21
+#: templates/account/signup_closed.html:18
 msgid "New registrations are currently closed"
 msgstr "Neue Registrierungen sind derzeit geschlossen"
 
-#: templates/account/signup_closed.html:24
+#: templates/account/signup_closed.html:21
 msgid ""
 "We are not accepting new signups without invitation at the moment. Please "
 "try again later."
@@ -2455,11 +2434,11 @@ msgstr "E-Mail-Bestätigung gesendet"
 msgid "We have sent you an email with a confirmation link."
 msgstr "Wir haben Ihnen eine E-Mail mit einem Bestätigungslink gesendet."
 
-#: templates/account/verification_sent.html:31
+#: templates/account/verification_sent.html:28
 msgid "We have sent a verification link to your email address."
 msgstr "Wir haben einen Bestätigungslink an Ihre E-Mail-Adresse gesendet."
 
-#: templates/account/verification_sent.html:38
+#: templates/account/verification_sent.html:35
 msgid ""
 "Please click the link in the email to confirm your address and\n"
 "                        activate your MentoroAI account."
@@ -2467,7 +2446,7 @@ msgstr ""
 "Bitte klicken Sie auf den Link in der E-Mail, um Ihre Adresse zu bestätigen und\n"
 "Ihr MentoroAI-Konto zu aktivieren."
 
-#: templates/account/verification_sent.html:42
+#: templates/account/verification_sent.html:39
 msgid "If you do not see the email, please check your spam folder."
 msgstr ""
 "Wenn Sie die E-Mail nicht sehen, überprüfen Sie bitte Ihren Spam-Ordner."
@@ -2476,11 +2455,11 @@ msgstr ""
 msgid "E-mail verification required"
 msgstr "E-Mail-Bestätigung erforderlich"
 
-#: templates/account/verified_email_required.html:22
+#: templates/account/verified_email_required.html:19
 msgid "Please verify your e-mail address"
 msgstr "Bitte bestätigen Sie Ihre E-Mail-Adresse"
 
-#: templates/account/verified_email_required.html:27
+#: templates/account/verified_email_required.html:24
 msgid ""
 "To continue, you need to verify your e-mail address. We have sent you an e-mail with\n"
 "                        a confirmation link."
@@ -2488,7 +2467,7 @@ msgstr ""
 "Um fortzufahren, müssen Sie Ihre E-Mail-Adresse bestätigen. Wir haben Ihnen "
 "eine E-Mail mit einem Bestätigungslink geschickt."
 
-#: templates/account/verified_email_required.html:32
+#: templates/account/verified_email_required.html:29
 msgid ""
 "If you did not receive the e-mail, check your spam folder or request a new\n"
 "                        confirmation link in your account settings."
@@ -2496,104 +2475,112 @@ msgstr ""
 "Wenn Sie die E-Mail nicht erhalten haben, überprüfen Sie Ihren Spam-Ordner oder fordern Sie einen neuen\n"
 "Bestätigungslink in Ihren Kontoeinstellungen an."
 
-#: templates/account/verified_email_required.html:39
+#: templates/account/verified_email_required.html:36
 msgid "Manage e-mail addresses"
 msgstr "E-Mail-Adressen verwalten"
 
-#: templates/base.html:95 templates/studio/base.html:18
+#: templates/base.html:97 templates/studio/base.html:18
 msgid "Skip to main content"
 msgstr "Zum Hauptinhalt springen"
 
-#: templates/base.html:112
+#: templates/base.html:114
 msgid "Mobile menu"
 msgstr "Mobiles Menü"
 
-#: templates/base.html:195
+#: templates/base.html:133
+msgid "Main navigation"
+msgstr "Hauptnavigation"
+
+#: templates/base.html:158
 msgid "Toggle theme"
 msgstr "Farbschema wechseln"
 
-#: templates/base.html:220
+#: templates/base.html:183
 msgid "Language select"
 msgstr "Sprachauswahl"
 
-#: templates/base.html:247
+#: templates/base.html:210
 msgid "Preview of the saved draft. Visitors cannot see this page."
 msgstr ""
 "Vorschau des gespeicherten Entwurfs. Besucher können diese Seite nicht "
 "sehen."
 
-#: templates/base.html:248
+#: templates/base.html:211
 msgid "Back to the editor"
 msgstr "Zurück zum Editor"
 
-#: templates/base.html:253
+#: templates/base.html:214 templates/studio/base.html:84
+msgid "Your account"
+msgstr "Ihr Konto"
+
+#: templates/base.html:216
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: templates/base.html:255 templates/studio/base.html:44
+#: templates/base.html:218 templates/studio/base.html:44
 msgid "Studio"
 msgstr "Studio"
 
-#: templates/base.html:258 templates/studio/base.html:54
+#: templates/base.html:221 templates/studio/base.html:54
 #: templates/studio/content/list.html:3 templates/studio/content/list.html:9
 msgid "My content"
 msgstr "Meine Inhalte"
 
-#: templates/base.html:259 templates/studio/base.html:47
+#: templates/base.html:222 templates/studio/base.html:47
 msgid "new review results"
 msgstr "neue Prüfergebnisse"
 
-#: templates/base.html:262 templates/studio/base.html:49
+#: templates/base.html:225 templates/studio/base.html:49
 #: templates/studio/reviews/detail.html:6
 #: templates/studio/reviews/queue.html:3 templates/studio/reviews/queue.html:5
 msgid "Reviews"
 msgstr "Redaktionelle Prüfungen"
 
-#: templates/base.html:263 templates/studio/base.html:49
+#: templates/base.html:226 templates/studio/base.html:49
 msgid "open reviews"
 msgstr "offene Prüfungen"
 
-#: templates/base.html:280
+#: templates/base.html:243
 msgid "Explore"
 msgstr "Erkunden"
 
-#: templates/base.html:294
+#: templates/base.html:257
 msgid "Browse categories"
 msgstr "Kategorien durchsuchen"
 
-#: templates/base.html:305 templates/partials/_editorial_card.html:20
+#: templates/base.html:268 templates/partials/_editorial_card.html:20
 msgid "Start here"
-msgstr "Starte hier"
+msgstr "Hier starten"
 
-#: templates/base.html:314 templates/partials/_entry_cards.html:13
+#: templates/base.html:277 templates/partials/_entry_cards.html:8
 msgid "What can I find on MentoroAI?"
 msgstr "Was kann ich auf MentoroAI finden?"
 
-#: templates/base.html:320
+#: templates/base.html:283
 msgid "Legal"
 msgstr "Rechtliches"
 
-#: templates/base.html:322
+#: templates/base.html:285
 msgid "Legal notice"
 msgstr "Impressum"
 
-#: templates/base.html:323 templates/base.html:348
+#: templates/base.html:286 templates/base.html:311
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 
-#: templates/base.html:326
+#: templates/base.html:289
 msgid "Cookie-Settings"
 msgstr "Cookie-Einstellungen"
 
-#: templates/base.html:327 templates/legal/terms_of_use.html:10
+#: templates/base.html:290 templates/legal/terms_of_use.html:10
 msgid "Terms of Use"
 msgstr "Nutzungsbedingungen"
 
-#: templates/base.html:328
+#: templates/base.html:291
 msgid "Copyright"
 msgstr "Urheberrecht"
 
-#: templates/base.html:344
+#: templates/base.html:307
 msgid ""
 "\n"
 "                    We only use your data to run MentoroAI and improve our content. For full details, see our\n"
@@ -2602,302 +2589,180 @@ msgstr ""
 "\n"
 "Wir verwenden Ihre Daten nur, um MentoroAI auszuführen und unsere Inhalte zu verbessern. Ausführliche Informationen finden Sie in unserer"
 
-#: templates/catalog/tool_detail.html:28
+#: templates/base.html:337 templates/partials/features_open.html:68
+#: templates/studio/partials/dialogs.html:11
+#: templates/studio/partials/dialogs.html:18
+msgid "Close"
+msgstr "Schließen"
+
+#: templates/catalog/tool_detail.html:16
 msgid "Vendor"
 msgstr "Anbieter"
 
-#: templates/catalog/tool_detail.html:41
-msgid "Vendor website"
-msgstr "Webseite des Anbieters"
-
-#: templates/catalog/tool_detail.html:51
+#: templates/catalog/tool_detail.html:17
 msgid "Featured tool"
 msgstr "Empfohlenes Tool"
 
-#: templates/catalog/tool_detail.html:77 templates/catalog/tool_list.html:151
+#: templates/catalog/tool_detail.html:27
+msgid "Vendor website"
+msgstr "Webseite des Anbieters"
+
+#: templates/catalog/tool_detail.html:34
 msgid "Pricing"
 msgstr "Preismodell"
 
-#: templates/catalog/tool_detail.html:82 templates/catalog/tool_list.html:155
+#: templates/catalog/tool_detail.html:37 templates/partials/_tool_card.html:19
 msgid "Free Tier"
 msgstr "Kostenloser Tarif"
 
-#: templates/catalog/tool_detail.html:96 templates/catalog/tool_list.html:166
-#: templates/studio/help.html:15
+#: templates/catalog/tool_detail.html:43 templates/studio/help.html:15
 msgid "Languages"
 msgstr "Sprachen"
 
-#: templates/catalog/tool_detail.html:106 templates/catalog/tool_list.html:176
-msgid "French"
-msgstr "Französisch"
-
-#: templates/catalog/tool_detail.html:108 templates/catalog/tool_list.html:178
-msgid "Spanish"
-msgstr "Spanisch"
-
-#: templates/catalog/tool_detail.html:110 templates/catalog/tool_list.html:180
-msgid "Italian"
-msgstr "Italienisch"
-
-#: templates/catalog/tool_detail.html:112 templates/catalog/tool_list.html:182
-msgid "Portuguese"
-msgstr "Portugiesisch"
-
-#: templates/catalog/tool_detail.html:114 templates/catalog/tool_list.html:184
-msgid "Dutch"
-msgstr "Niederländisch"
-
-#: templates/catalog/tool_detail.html:116 templates/catalog/tool_list.html:186
-msgid "Japanese"
-msgstr "Japanisch"
-
-#: templates/catalog/tool_detail.html:118 templates/catalog/tool_list.html:188
-msgid "Korean"
-msgstr "Koreanisch"
-
-#: templates/catalog/tool_detail.html:120 templates/catalog/tool_list.html:190
-msgid "Hindi"
-msgstr "Hindi"
-
-#: templates/catalog/tool_detail.html:122 templates/catalog/tool_list.html:192
-msgid "Arabian"
-msgstr "Arabisch"
-
-#: templates/catalog/tool_detail.html:124 templates/catalog/tool_list.html:194
-msgid "Turkish"
-msgstr "Türkisch"
-
-#: templates/catalog/tool_detail.html:126 templates/catalog/tool_list.html:196
-msgid "Polish"
-msgstr "Polnisch"
-
-#: templates/catalog/tool_detail.html:128 templates/catalog/tool_list.html:198
-msgid "Russian"
-msgstr "Russisch"
-
-#: templates/catalog/tool_detail.html:130 templates/catalog/tool_list.html:200
-msgid "Chinese"
-msgstr "Chinesisch"
-
-#: templates/catalog/tool_detail.html:132 templates/catalog/tool_list.html:202
-#: templates/studio/base.html:71
-msgid "More"
-msgstr "Weitere"
-
-#: templates/catalog/tool_detail.html:145
+#: templates/catalog/tool_detail.html:58
 msgid "What this tool can do"
 msgstr "Was dieses Tool kann"
 
-#: templates/catalog/tool_detail.html:152
+#: templates/catalog/tool_detail.html:65
 msgid "Similar tools"
 msgstr "Ähnliche Tools"
 
-#: templates/catalog/tool_detail.html:182 templates/content/home.html:121
-#: templates/prompts/prompt_detail.html:98 templates/usecases/detail.html:95
-msgid "Rating"
-msgstr "Bewertung"
-
-#: templates/catalog/tool_detail.html:185 templates/catalog/tool_list.html:227
-#: templates/content/home.html:123 templates/prompts/prompt_detail.html:101
-#: templates/usecases/detail.html:98
-msgid "Details"
-msgstr "Details"
+#: templates/catalog/tool_list.html:5
+msgid "AI Tools"
+msgstr "KI-Tools"
 
 #: templates/catalog/tool_list.html:6
-msgid "AI Tools"
-msgstr "KI Tools"
-
-#: templates/catalog/tool_list.html:8
 msgid "Quickly find the right AI tools for your tasks."
 msgstr "Finden Sie schnell die richtigen KI-Tools für Ihre Aufgaben."
 
-#: templates/catalog/tool_list.html:14
+#: templates/catalog/tool_list.html:8
 msgid "Filter: "
 msgstr "Filter:"
 
-#: templates/catalog/tool_list.html:17 templates/catalog/tool_list.html:26
-#: templates/compare/comparison_list.html:29
-msgid "All categories"
-msgstr "Alle Kategorien"
-
-#: templates/catalog/tool_list.html:50
+#: templates/catalog/tool_list.html:21
 msgid "Search tools …"
 msgstr "Suche Tools …"
 
-#: templates/catalog/tool_list.html:61 templates/catalog/tool_list.html:88
+#: templates/catalog/tool_list.html:32
 msgid "Only with Free-Tier"
 msgstr "Nur mit kostenlosem Tarif"
 
-#: templates/catalog/tool_list.html:71
-#: templates/compare/comparison_list.html:44
+#: templates/catalog/tool_list.html:41
+#: templates/compare/comparison_list.html:30
 msgid "Reset filters"
 msgstr "Filter zurücksetzen"
 
-#: templates/catalog/tool_list.html:72
-#: templates/compare/comparison_list.html:45
+#: templates/catalog/tool_list.html:42
+#: templates/compare/comparison_list.html:30
 msgid "Reset"
 msgstr "Zurücksetzen"
 
-#: templates/catalog/tool_list.html:80
-msgid "Active filters:"
-msgstr "Aktive Filter:"
+#: templates/catalog/tool_list.html:50
+#: templates/compare/comparison_list.html:21
+msgid "All categories"
+msgstr "Alle Kategorien"
 
-#: templates/catalog/tool_list.html:82
-msgid "Search:"
-msgstr "Suche:"
-
-#: templates/catalog/tool_list.html:85
-msgid "Category:"
-msgstr "Kategorie:"
-
-#: templates/catalog/tool_list.html:90
-msgid "Clear all"
-msgstr "Alle zurücksetzen"
-
-#: templates/catalog/tool_list.html:96
+#: templates/catalog/tool_list.html:61
 #, python-format
 msgid "%(counter)s tool found"
 msgid_plural "%(counter)s tools found"
 msgstr[0] "%(counter)s Tool gefunden"
 msgstr[1] "%(counter)s Tools gefunden"
 
-#: templates/catalog/tool_list.html:111
-msgid "Featured"
-msgstr "Empfohlen"
-
-#: templates/catalog/tool_list.html:236
+#: templates/catalog/tool_list.html:70
 msgid "No tools match your current search or filters."
-msgstr "Keine Tools entsprechen deiner aktuellen Suche oder deinen Filtern."
+msgstr "Zu Ihrer Suche oder Ihren Filtern gibt es keine Tools."
 
-#: templates/catalog/tool_list.html:237
+#: templates/catalog/tool_list.html:71
 msgid "Clear filters and see all tools"
 msgstr "Filter zurücksetzen und alle Tools anzeigen"
 
-#: templates/catalog/tool_list.html:239
+#: templates/catalog/tool_list.html:73
 msgid "No tools found."
 msgstr "Keine Tools gefunden."
 
-#: templates/compare/comparison_detail.html:19
-#: templates/guides/guide_detail.html:13
-#: templates/prompts/prompt_detail.html:13 templates/usecases/detail.html:16
-msgid "Reading time: "
-msgstr "Lesezeit:"
-
-#: templates/compare/comparison_detail.html:25
-#: templates/guides/guide_detail.html:19
-#: templates/prompts/prompt_detail.html:19 templates/usecases/detail.html:22
-msgid "Published: "
-msgstr "Veröffentlicht:"
-
-#: templates/compare/comparison_detail.html:29
-#: templates/guides/guide_detail.html:23
-#: templates/prompts/prompt_detail.html:23 templates/usecases/detail.html:26
-msgid "Last Updated: "
-msgstr "Letzte Aktualisierung:"
-
 #: templates/compare/comparison_detail.html:37
-#: templates/guides/guide_detail.html:31
-#: templates/prompts/prompt_detail.html:32
-#: templates/prompts/prompt_detail.html:40 templates/usecases/detail.html:34
-msgid "Author: "
-msgstr "Autor:"
-
-#: templates/compare/comparison_detail.html:64
 msgid "Detailed comparison"
 msgstr "Detaillierter Vergleich"
 
-#: templates/compare/comparison_detail.html:95
+#: templates/compare/comparison_detail.html:53
 msgid "Limitations"
 msgstr "Limitierungen"
 
-#: templates/compare/comparison_detail.html:106
+#: templates/compare/comparison_detail.html:59
 msgid "Special notes"
 msgstr "Besondere Hinweise"
 
-#: templates/compare/comparison_detail.html:122
+#: templates/compare/comparison_detail.html:71
 msgid "Related Comparisons"
 msgstr "Verwandte Vergleiche"
 
-#: templates/compare/comparison_list.html:23
+#: templates/compare/comparison_list.html:15
 msgid "Search comparisons…"
 msgstr "Suche Vergleiche..."
 
-#: templates/compare/comparison_list.html:71
+#: templates/compare/comparison_list.html:36
+#: templates/guides/guide_list.html:9 templates/prompts/prompt_list.html:8
+#: templates/usecases/list.html:10
+msgid "All entries"
+msgstr "Alle Einträge"
+
+#: templates/compare/comparison_list.html:54
 msgid "No comparisons available."
 msgstr "Keine Vergleiche verfügbar."
 
-#: templates/content/home.html:18
+#: templates/content/home.html:13
 msgid "Understand AI tools and use them effectively"
 msgstr "KI-Tools verstehen und effektiv nutzen"
 
-#: templates/content/home.html:21
+#: templates/content/home.html:15
 msgid ""
 " Find the right tools, compare real alternatives, and follow practical guides\n"
 "                    and prompts to apply AI confidently in everyday life."
 msgstr ""
-"Finde die richtigen Tools, vergleiche echte Alternativen und folge "
-"praktischen Anleitungen und Hinweisen, um KI sicher im Alltag anzuwenden."
+"Finden Sie die richtigen Tools, vergleichen Sie echte Alternativen und "
+"nutzen Sie praktische Leitfäden und Prompts, um KI sicher im Alltag "
+"einzusetzen."
 
-#: templates/content/home.html:27 templates/content/home.html:28
+#: templates/content/home.html:28
+msgid "New to AI?"
+msgstr "Neu bei KI?"
+
+#: templates/content/home.html:29
 msgid "Begin with the Starter Guide"
-msgstr "Beginne mit dem Start-Leitfaden"
+msgstr "Mit dem Start-Leitfaden beginnen"
 
-#: templates/content/home.html:32 templates/content/home.html:33
-msgid "Discover AI Tools"
-msgstr "KI-Tools entdecken"
+#: templates/content/home.html:33
+msgid "Already working with AI?"
+msgstr "Schon mit KI vertraut?"
 
-#: templates/content/home.html:37 templates/partials/_entry_cards.html:75
-#, python-format
-msgid "%(counter)s AI tool"
-msgid_plural ""
-"%(counter)s AI\n"
-"                    tools"
-msgstr[0] "%(counter)s KI Tool"
-msgstr[1] "%(counter)s KI Tools"
+#: templates/content/home.html:34
+msgid "Find a prompt"
+msgstr "Prompt finden"
 
-#: templates/content/home.html:40 templates/partials/_entry_cards.html:36
-#, python-format
-msgid "%(counter)s guide"
-msgid_plural ""
-"%(counter)s\n"
-"                    guides"
-msgstr[0] "%(counter)s Leitfaden"
-msgstr[1] "%(counter)s Leitfäden"
+#: templates/content/home.html:35
+msgid "Compare tools"
+msgstr "Tools vergleichen"
 
 #: templates/content/home.html:43
-#, python-format
-msgid ""
-"%(counter)s category\n"
-"                    "
-msgid_plural "%(counter)s categories "
-msgstr[0] "%(counter)s Kategorie"
-msgstr[1] "%(counter)s Kategorien"
-
-#: templates/content/home.html:52
 msgid "Current content"
 msgstr "Aktuelle Inhalte"
 
-#: templates/content/home.html:56 templates/usecases/list.html:8
-#: usecases/models.py:114 usecases/presentation.py:117 usecases/views.py:118
-#: usecases/views.py:221
-msgid "Usecases"
-msgstr "Anwendungsfälle"
-
-#: templates/content/home.html:67
+#: templates/content/home.html:48
 msgid "No published content yet."
 msgstr "Noch keine veröffentlichten Inhalte."
 
-#: templates/content/home.html:76
+#: templates/content/home.html:55
 msgid "Recommended for you"
-msgstr "Empfohlen für dich"
+msgstr "Empfohlen für Sie"
 
-#: templates/content/home.html:90
+#: templates/content/home.html:67
 msgid "Featured Tools"
 msgstr "Ausgewählte Tools"
 
-#: templates/content/home.html:140
-msgid "View roadmap"
-msgstr "Roadmap anzeigen"
+#: templates/content/home.html:68
+msgid "Discover AI Tools"
+msgstr "KI-Tools entdecken"
 
 #: templates/content/richtext_snippets/callout_note.html:6
 msgid "The point readers should keep in mind, in one or two sentences."
@@ -3057,11 +2922,11 @@ msgstr "Ein kurzer Satz, der den nächsten Teil eröffnet"
 msgid "What follows and why it is worth reading, in two sentences."
 msgstr "Was folgt und warum sich das Lesen lohnt, in zwei Sätzen."
 
-#: templates/content/what-to-find.html:11
+#: templates/content/what-to-find.html:7
 msgid "Overview and distinction of content areas on MentoroAI"
 msgstr "Überblick und Abgrenzung der Inhaltsbereiche auf MentoroAI"
 
-#: templates/content/what-to-find.html:14
+#: templates/content/what-to-find.html:9
 msgid ""
 "\n"
 "                            MentoroAI offers different types of content – each format has a clear purpose, its own\n"
@@ -3073,24 +2938,29 @@ msgstr ""
 "\n"
 "MentoroAI bietet verschiedene Inhaltsformate an – jedes Format hat einen klaren Zweck, seine eigene Tiefe und geht auf spezifische Nutzerbedürfnisse ein. Die folgende Übersicht erläutert Struktur, Ziel und Schwerpunkt der sechs wichtigsten Inhaltskategorien."
 
-#: templates/content/what-to-find.html:34
+#: templates/content/what-to-find.html:17 templates/partials/_outline.html:4
+#: templates/partials/_outline.html:5
+msgid "On this page"
+msgstr "Auf dieser Seite"
+
+#: templates/content/what-to-find.html:21
 msgid "Use Cases"
 msgstr "Anwendungsfälle"
 
-#: templates/content/what-to-find.html:48
+#: templates/content/what-to-find.html:30
 msgid "Glossary – Understand key terms"
 msgstr "Glossar – Wichtige Begriffe verstehen"
 
-#: templates/content/what-to-find.html:50
-#: templates/content/what-to-find.html:82
-#: templates/content/what-to-find.html:129
-#: templates/content/what-to-find.html:172
-#: templates/content/what-to-find.html:208
-#: templates/content/what-to-find.html:241
+#: templates/content/what-to-find.html:32
+#: templates/content/what-to-find.html:62
+#: templates/content/what-to-find.html:107
+#: templates/content/what-to-find.html:148
+#: templates/content/what-to-find.html:182
+#: templates/content/what-to-find.html:213
 msgid "Purpose:"
 msgstr "Zweck:"
 
-#: templates/content/what-to-find.html:51
+#: templates/content/what-to-find.html:33
 msgid ""
 "Explain core concepts of artificial intelligence – simple, clear, and with "
 "context."
@@ -3098,55 +2968,55 @@ msgstr ""
 "Erklärung der Kernkonzepte der künstlichen Intelligenz – einfach, klar und "
 "im Kontext."
 
-#: templates/content/what-to-find.html:53
-#: templates/content/what-to-find.html:90
-#: templates/content/what-to-find.html:137
-#: templates/content/what-to-find.html:175
-#: templates/content/what-to-find.html:211
-#: templates/content/what-to-find.html:248
+#: templates/content/what-to-find.html:35
+#: templates/content/what-to-find.html:70
+#: templates/content/what-to-find.html:115
+#: templates/content/what-to-find.html:151
+#: templates/content/what-to-find.html:185
+#: templates/content/what-to-find.html:220
 msgid "Content:"
 msgstr "Inhalt:"
 
-#: templates/content/what-to-find.html:55
+#: templates/content/what-to-find.html:37
 msgid "Term (e.g. “Neural Network”)"
 msgstr "Begriff (z. B. „Neuronales Netzwerk“)"
 
-#: templates/content/what-to-find.html:56
+#: templates/content/what-to-find.html:38
 msgid "Short definition (“A computer model inspired by the human brain…”) "
 msgstr ""
 "Kurzdefinition („Ein vom menschlichen Gehirn inspiriertes Computermodell…“)"
 
-#: templates/content/what-to-find.html:57
+#: templates/content/what-to-find.html:39
 msgid "Detailed explanation with examples or analogies"
 msgstr "Detaillierte Erläuterung mit Beispielen oder Analogien"
 
-#: templates/content/what-to-find.html:58
+#: templates/content/what-to-find.html:40
 msgid "Category (e.g. Models & Architectures, Ethics & Society)"
 msgstr "Kategorie (z. B. Modelle & Architekturen, Ethik & Gesellschaft)"
 
-#: templates/content/what-to-find.html:61
-#: templates/content/what-to-find.html:98
-#: templates/content/what-to-find.html:145
-#: templates/content/what-to-find.html:183
-#: templates/content/what-to-find.html:219
-#: templates/content/what-to-find.html:255
+#: templates/content/what-to-find.html:43
+#: templates/content/what-to-find.html:78
+#: templates/content/what-to-find.html:123
+#: templates/content/what-to-find.html:159
+#: templates/content/what-to-find.html:193
+#: templates/content/what-to-find.html:227
 msgid "Focus:"
 msgstr "Fokus:"
 
-#: templates/content/what-to-find.html:62
+#: templates/content/what-to-find.html:44
 msgid "Understand terminology and relationships."
 msgstr "Terminologie und Beziehungen verstehen."
 
-#: templates/content/what-to-find.html:64
-#: templates/content/what-to-find.html:112
-#: templates/content/what-to-find.html:156
-#: templates/content/what-to-find.html:191
-#: templates/content/what-to-find.html:222
-#: templates/content/what-to-find.html:258
+#: templates/content/what-to-find.html:46
+#: templates/content/what-to-find.html:92
+#: templates/content/what-to-find.html:134
+#: templates/content/what-to-find.html:167
+#: templates/content/what-to-find.html:196
+#: templates/content/what-to-find.html:230
 msgid "Example:"
 msgstr "Beispiel:"
 
-#: templates/content/what-to-find.html:66
+#: templates/content/what-to-find.html:48
 msgid ""
 "Prompt – a command or question given to an AI model describing what output "
 "to generate."
@@ -3154,15 +3024,15 @@ msgstr ""
 "Prompt - ein Befehl oder eine Frage, die einem KI-Modell gegeben wird, das "
 "beschreibt, welche Ausgabe generiert werden soll."
 
-#: templates/content/what-to-find.html:70
+#: templates/content/what-to-find.html:52
 msgid "Go to Glossary"
-msgstr "Gehe zum Glossar"
+msgstr "Zum Glossar"
 
-#: templates/content/what-to-find.html:80
+#: templates/content/what-to-find.html:60
 msgid "Guides – Learn & apply step by step"
 msgstr "Leitfäden - Lernen und Schritt für Schritt anwenden"
 
-#: templates/content/what-to-find.html:84
+#: templates/content/what-to-find.html:64
 msgid ""
 "\n"
 "                        Instructional texts that explain a topic from the ground up – practical and easy to follow.\n"
@@ -3173,41 +3043,41 @@ msgstr ""
 "Lehrtexte, die ein Thema von Grund auf erklären - praktisch und leicht zu befolgen.\n"
 "Sie kombinieren Wissen, Motivation und umsetzbare Schritte."
 
-#: templates/content/what-to-find.html:92
+#: templates/content/what-to-find.html:72
 msgid "Introduction to a topic (“AI in everyday office work”)"
 msgstr "Einführung in ein Thema („KI in der täglichen Büroarbeit“)"
 
-#: templates/content/what-to-find.html:93
+#: templates/content/what-to-find.html:73
 msgid "Step-by-step instructions or checklists"
 msgstr "Schritt-für-Schritt-Anleitungen oder Checklisten"
 
-#: templates/content/what-to-find.html:94
+#: templates/content/what-to-find.html:74
 msgid "Tips, case studies, and common mistakes"
 msgstr "Tipps, Fallstudien und häufige Fehler"
 
-#: templates/content/what-to-find.html:95
+#: templates/content/what-to-find.html:75
 msgid "Hands-on tone, often including screenshots or example prompts"
 msgstr "Praktischer Ton, oft mit Screenshots oder Beispielaufforderungen"
 
-#: templates/content/what-to-find.html:99
+#: templates/content/what-to-find.html:79
 msgid "How to use AI effectively, safely, and confidently."
 msgstr "Wie man KI effektiv, sicher und selbstbewusst nutzt."
 
-#: templates/content/what-to-find.html:101
+#: templates/content/what-to-find.html:81
 msgid "Audience:"
 msgstr "Publikum:"
 
-#: templates/content/what-to-find.html:102
+#: templates/content/what-to-find.html:82
 msgid "Beginners, learners, and curious users."
 msgstr "Anfänger, Lernende und neugierige Benutzer."
 
-#: templates/content/what-to-find.html:104
-#: templates/content/what-to-find.html:148
-#: templates/content/what-to-find.html:186
+#: templates/content/what-to-find.html:84
+#: templates/content/what-to-find.html:126
+#: templates/content/what-to-find.html:162
 msgid "Distinction:"
 msgstr "Unterscheidung:"
 
-#: templates/content/what-to-find.html:106
+#: templates/content/what-to-find.html:86
 msgid ""
 "\n"
 "                        Guides explain and accompany – they are not direct examples but structured learning or\n"
@@ -3217,7 +3087,7 @@ msgstr ""
 "\n"
 "Leitfäden erklären und begleiten - sie sind keine direkten Beispiele, sondern strukturiertes Lernen oder Anwendungs-Tutorials."
 
-#: templates/content/what-to-find.html:114
+#: templates/content/what-to-find.html:94
 msgid ""
 "Guide: “Save time with AI in everyday office tasks – reports, emails & "
 "meetings.”"
@@ -3225,15 +3095,15 @@ msgstr ""
 "Leitfaden: \"Spare Zeit mit KI bei alltäglichen Büroaufgaben - Berichte, "
 "E-Mails und Meetings.\""
 
-#: templates/content/what-to-find.html:118
+#: templates/content/what-to-find.html:98
 msgid "Explore Guides"
 msgstr "Leitfäden erkunden"
 
-#: templates/content/what-to-find.html:127
+#: templates/content/what-to-find.html:105
 msgid "Prompts – Ready-to-use input examples"
 msgstr "Prompts – Sofort einsatzbereite Eingabebeispiele"
 
-#: templates/content/what-to-find.html:131
+#: templates/content/what-to-find.html:109
 msgid ""
 "\n"
 "                        Immediately usable input templates (“prompts”) for different goals, tailored to task and\n"
@@ -3243,27 +3113,27 @@ msgstr ""
 "\n"
 "Sofort verwendbare Eingabevorlagen (\"Prompts\") für verschiedene Ziele, zugeschnitten auf die Aufgabe und Publikum."
 
-#: templates/content/what-to-find.html:139
+#: templates/content/what-to-find.html:117
 msgid "Title (e.g. “Create a structured email summary”)"
 msgstr "Titel (z. B. „Erstelle eine strukturierte E-Mail-Zusammenfassung“)"
 
-#: templates/content/what-to-find.html:140
+#: templates/content/what-to-find.html:118
 msgid "Description of the intended use"
 msgstr "Beschreibung des Verwendungszwecks"
 
-#: templates/content/what-to-find.html:141
+#: templates/content/what-to-find.html:119
 msgid "Prompt text (formatted and copy-friendly)"
 msgstr "Prompt Text (formatiert und kopierfreundlich)"
 
-#: templates/content/what-to-find.html:142
+#: templates/content/what-to-find.html:120
 msgid "Example outputs or variations"
 msgstr "Beispielausgaben oder Variationen"
 
-#: templates/content/what-to-find.html:146
+#: templates/content/what-to-find.html:124
 msgid "Start right away – with a well-crafted input."
 msgstr "Lege gleich los - mit einer gut formulierten Eingabe."
 
-#: templates/content/what-to-find.html:150
+#: templates/content/what-to-find.html:128
 msgid ""
 "\n"
 "                        Prompts are tools (text building blocks), guides are explanations,\n"
@@ -3274,7 +3144,7 @@ msgstr ""
 "Prompts sind Werkzeuge (Textbausteine), Leitfäden sind Erklärungen,\n"
 "Und Anwendungsfälle sind Beispiele aus der Praxis."
 
-#: templates/content/what-to-find.html:158
+#: templates/content/what-to-find.html:136
 msgid ""
 "Prompt: “Summarize the following email in three sentences and mark open "
 "items with an asterisk.”"
@@ -3282,46 +3152,46 @@ msgstr ""
 "Prompt: „Fasse die folgende E-Mail in drei Sätzen zusammen und markiere "
 "offene Elemente mit einem Sternchen.“"
 
-#: templates/content/what-to-find.html:162
+#: templates/content/what-to-find.html:140
 msgid "Browse Prompts"
 msgstr "Weitere Prompts"
 
-#: templates/content/what-to-find.html:170
+#: templates/content/what-to-find.html:146
 msgid "Use Cases – Real-world examples"
 msgstr "Anwendungsfälle – Beispiele aus der Praxis"
 
-#: templates/content/what-to-find.html:173
+#: templates/content/what-to-find.html:149
 msgid "Illustrate where and how AI is used in real-life situations."
 msgstr "Veranschaulicht, wo und wie KI in realen Situationen eingesetzt wird."
 
-#: templates/content/what-to-find.html:177
+#: templates/content/what-to-find.html:153
 msgid "Description of a specific application or industry"
 msgstr "Beschreibung einer bestimmten Anwendung oder Branche"
 
-#: templates/content/what-to-find.html:178
+#: templates/content/what-to-find.html:154
 msgid "Problem → AI solution → Result"
 msgstr "Problem → KI-Lösung → Ergebnis"
 
-#: templates/content/what-to-find.html:179
+#: templates/content/what-to-find.html:155
 msgid "Benefits, limitations, and success factors"
 msgstr "Vorteile, Einschränkungen und Erfolgsfaktoren"
 
-#: templates/content/what-to-find.html:180
+#: templates/content/what-to-find.html:156
 msgid "Optionally: links to related tools or prompts"
 msgstr "Optional: Links zu verwandten Tools oder Eingabeaufforderungen"
 
-#: templates/content/what-to-find.html:184
+#: templates/content/what-to-find.html:160
 msgid "How does AI create value in my field or daily life?"
 msgstr "Wie schafft KI einen Mehrwert in meinem Bereich oder Alltag?"
 
-#: templates/content/what-to-find.html:188
+#: templates/content/what-to-find.html:164
 msgid ""
 "A use case shows what’s possible – a guide explains how to do it yourself."
 msgstr ""
 "Ein Anwendungsfall zeigt, was möglich ist – ein Leitfaden erklärt, wie man "
 "es selbst macht."
 
-#: templates/content/what-to-find.html:193
+#: templates/content/what-to-find.html:169
 #, python-format
 msgid ""
 "Use Case: \"Summarizing insurance reports with AI – saving 60 %% of "
@@ -3330,39 +3200,39 @@ msgstr ""
 "Anwendungsfall: \"Versicherungsberichte mit KI zusammenfassen - 60 %% der "
 "Bearbeitungszeit sparen.\""
 
-#: templates/content/what-to-find.html:197
+#: templates/content/what-to-find.html:173
 msgid "Explore Use Cases"
 msgstr "Anwendungsfälle erkunden"
 
-#: templates/content/what-to-find.html:206
+#: templates/content/what-to-find.html:180
 msgid "Tools – Discover AI apps & platforms"
-msgstr "Tools – Entdecke KI-Apps und -Plattformen"
+msgstr "Tools – KI-Apps und -Plattformen entdecken"
 
-#: templates/content/what-to-find.html:209
+#: templates/content/what-to-find.html:183
 msgid "Introducing and classifying AI tools, apps, and platforms."
 msgstr "Vorstellung und Klassifizierung von KI-Tools, Apps und Plattformen."
 
-#: templates/content/what-to-find.html:213
+#: templates/content/what-to-find.html:187
 msgid "Short description, main functions, and typical use cases"
 msgstr "Kurzbeschreibung, Hauptfunktionen und typische Anwendungsfälle"
 
-#: templates/content/what-to-find.html:214
+#: templates/content/what-to-find.html:188
 msgid "Screenshots or sample workflows"
 msgstr "Screenshots oder Beispiel-Workflows"
 
-#: templates/content/what-to-find.html:215
+#: templates/content/what-to-find.html:189
 msgid "Links to the official website or app"
 msgstr "Links zur offiziellen Webseite oder App"
 
-#: templates/content/what-to-find.html:216
+#: templates/content/what-to-find.html:190
 msgid "Comparative overview with similar tools"
 msgstr "Vergleichender Überblick mit ähnlichen Tools"
 
-#: templates/content/what-to-find.html:220
+#: templates/content/what-to-find.html:194
 msgid "What can this tool do, and when is it worth using?"
 msgstr "Was kann dieses Tool leisten und wann lohnt sich sein Einsatz?"
 
-#: templates/content/what-to-find.html:224
+#: templates/content/what-to-find.html:198
 msgid ""
 "\n"
 "                        ChatGPT – a language model by OpenAI for text generation, ideal for idea creation, drafts,\n"
@@ -3372,15 +3242,15 @@ msgstr ""
 "\n"
 "ChatGPT - ein Sprachmodell von OpenAI für die Textgenerierung, ideal für die Erstellung von Ideen, Entwürfen und Analysen."
 
-#: templates/content/what-to-find.html:231
+#: templates/content/what-to-find.html:205
 msgid "Explore Tools"
 msgstr "Tools erkunden"
 
-#: templates/content/what-to-find.html:239
+#: templates/content/what-to-find.html:211
 msgid "Comparisons – Orientation & decision help"
 msgstr "Vergleiche – Orientierung & Entscheidungshilfe"
 
-#: templates/content/what-to-find.html:243
+#: templates/content/what-to-find.html:215
 msgid ""
 "\n"
 "                        Compare similar tools, models, or approaches to highlight differences and ideal use cases.\n"
@@ -3389,27 +3259,27 @@ msgstr ""
 "\n"
 "Vergleiche ähnliche Tools, Modelle oder Ansätze, um Unterschiede und ideale Anwendungsfälle hervorzuheben."
 
-#: templates/content/what-to-find.html:250
+#: templates/content/what-to-find.html:222
 msgid "Comparison tables (e.g. “ChatGPT vs Claude vs Gemini”)"
 msgstr "Vergleichstabellen (z. B. „ChatGPT vs. Claude vs. Gemini“)"
 
-#: templates/content/what-to-find.html:251
+#: templates/content/what-to-find.html:223
 msgid ""
 "Evaluation by criteria such as price, quality, privacy, strengths / "
 "weaknesses"
 msgstr ""
 "Bewertung nach Kriterien wie Preis, Qualität, Datenschutz, Stärken/Schwächen"
 
-#: templates/content/what-to-find.html:252
+#: templates/content/what-to-find.html:224
 msgid "Summary and recommendations"
 msgstr "Zusammenfassung und Empfehlungen"
 
-#: templates/content/what-to-find.html:256
+#: templates/content/what-to-find.html:228
 msgid "Which tool or approach fits my needs best?"
 msgstr ""
 "Welches Tool oder welcher Ansatz passt am besten zu meinen Bedürfnissen?"
 
-#: templates/content/what-to-find.html:260
+#: templates/content/what-to-find.html:232
 msgid ""
 "Comparison: “ChatGPT vs Gemini – Which model works better for office "
 "productivity?”"
@@ -3417,35 +3287,36 @@ msgstr ""
 "Vergleich: „ChatGPT vs. Gemini – Welches Modell eignet sich besser für die "
 "Büroproduktivität?“"
 
-#: templates/content/what-to-find.html:264
+#: templates/content/what-to-find.html:236
 msgid "View Comparisons"
 msgstr "Vergleiche anzeigen"
-
-#: templates/content/what-to-find.html:271
-msgid "Back to top"
-msgstr "Zurück nach oben"
 
 #: templates/glossary/glossary_detail.html:7
 msgid "Back to Glossary"
 msgstr "Zurück zum Glossar"
 
-#: templates/glossary/glossary_list.html:6
+#: templates/glossary/glossary_list.html:5
 msgid "AI Glossary"
 msgstr "KI-Glossar"
 
-#: templates/glossary/glossary_list.html:8
+#: templates/glossary/glossary_list.html:6
 msgid "Explanations of terms from the broad field of AI"
 msgstr "Erklärungen von Begriffen aus dem Bereich der KI"
 
-#: templates/glossary/glossary_list.html:15
+#: templates/glossary/glossary_list.html:11
+#: templates/glossary/glossary_list.html:13
 msgid "Search term..."
 msgstr "Suchbegriff..."
 
-#: templates/glossary/glossary_list.html:26
+#: templates/glossary/glossary_list.html:20
+msgid "Terms by letter"
+msgstr "Begriffe nach Buchstaben"
+
+#: templates/glossary/glossary_list.html:22
 msgid "Show all terms"
 msgstr "Alle Begriffe anzeigen"
 
-#: templates/glossary/glossary_list.html:27
+#: templates/glossary/glossary_list.html:22
 #: templates/studio/blueprints/picker.html:3
 #: templates/studio/content/list.html:20 templates/studio/content/list.html:28
 #: templates/studio/content/list.html:31 templates/studio/content/list.html:37
@@ -3453,61 +3324,24 @@ msgstr "Alle Begriffe anzeigen"
 msgid "All"
 msgstr "Alle"
 
-#: templates/glossary/glossary_list.html:32
+#: templates/glossary/glossary_list.html:25
 msgid "Show terms with letter "
 msgstr "Begriffe anzeigen mit Buchstabe "
 
-#: templates/glossary/glossary_list.html:43
-#: templates/glossary/glossary_list.html:76
-#: templates/partials/pagination.html:9
-msgid "Previous Page"
-msgstr "Vorherige Seite"
-
-#: templates/glossary/glossary_list.html:44
-#: templates/glossary/glossary_list.html:48
-#: templates/glossary/glossary_list.html:77
-#: templates/glossary/glossary_list.html:81
-msgid "Previous"
-msgstr "Zurück"
-
-#: templates/glossary/glossary_list.html:51
-#: templates/partials/pagination.html:18
-msgid "Site"
-msgstr "Seite"
-
-#: templates/glossary/glossary_list.html:55
-#: templates/glossary/glossary_list.html:87
-#: templates/partials/pagination.html:24
-msgid "Next Page"
-msgstr "Nächste Seite"
-
-#: templates/glossary/glossary_list.html:56
-#: templates/glossary/glossary_list.html:60
-#: templates/glossary/glossary_list.html:88
-#: templates/glossary/glossary_list.html:92
-#: templates/studio/media/picker.html:8
-#: templates/studio/partials/pagination.html:6
-msgid "Next"
-msgstr "Weiter"
-
-#: templates/glossary/glossary_results.html:7
-msgid "Read details about "
-msgstr "Lesen Sie Details über"
-
-#: templates/glossary/glossary_results.html:19
+#: templates/glossary/glossary_results.html:18
 msgid "No hits."
 msgstr "Keine Treffer."
 
-#: templates/guides/guide_detail.html:63
+#: templates/guides/guide_detail.html:47
 msgid "Related Guides"
 msgstr "Verwandte Leitfäden"
 
-#: templates/guides/guide_list.html:9
+#: templates/guides/guide_list.html:7
 msgid "Step-by-step instructions on AI topics – understandable and practical."
 msgstr ""
-"Schritt-für-Schritt-Anleitungen zu KI Themen – verständlich und praxisnah."
+"Schritt-für-Schritt-Anleitungen zu KI-Themen – verständlich und praxisnah."
 
-#: templates/guides/guide_list.html:17
+#: templates/guides/guide_list.html:15
 msgid "No published guides available."
 msgstr "Keine veröffentlichten Leitfäden verfügbar."
 
@@ -4746,8 +4580,13 @@ msgid ""
 "Please request a new confirmation email or contact support if the issue "
 "persists."
 msgstr ""
-"Bitte fordere eine neue Bestätigungs-E-Mail an oder wende dich an den "
-"Support, wenn das Problem weiterhin besteht."
+"Bitte fordern Sie eine neue Bestätigungs-E-Mail an oder wenden Sie sich an "
+"den Support, wenn das Problem weiterhin besteht."
+
+#: templates/newsletter/confirm_error.html:10
+#: templates/newsletter/subscribe.html:22
+msgid "Subscribe to Newsletter"
+msgstr "Newsletter abonnieren"
 
 #: templates/newsletter/confirm_success.html:7
 msgid "Subscription confirmed"
@@ -4764,11 +4603,11 @@ msgstr ""
 #: templates/newsletter/confirm_success.html:10
 msgid "You will receive future updates and resources directly in your inbox."
 msgstr ""
-"Du erhältst zukünftige Updates und Neuigkeiten direkt in deinen Posteingang."
+"Sie erhalten künftige Updates und Neuigkeiten direkt in Ihren Posteingang."
 
 #: templates/newsletter/emails/confirm_body.html:6
 msgid "Confirm your subscription"
-msgstr "Bestätige dein Abonnement"
+msgstr "Bestätigen Sie Ihr Abonnement"
 
 #: templates/newsletter/emails/confirm_body.html:9
 #: templates/newsletter/emails/confirm_body.txt:2
@@ -4781,8 +4620,8 @@ msgid ""
 "Please confirm your subscription to the MentoroAI newsletter by clicking the"
 " button below:"
 msgstr ""
-"Bitte bestätige dein Abonnement des MentoroAI-Newsletters, indem du auf die "
-"Schaltfläche unten klickst:"
+"Bitte bestätigen Sie Ihr Abonnement des MentoroAI-Newsletters, indem Sie auf"
+" die Schaltfläche unten klicken:"
 
 #: templates/newsletter/emails/confirm_body.html:12
 msgid "Confirm subscription"
@@ -4792,7 +4631,7 @@ msgstr "Abonnement bestätigen"
 #: templates/newsletter/emails/confirm_body.txt:7
 msgid "If you did not request this email you can safely ignore it."
 msgstr ""
-"Wenn du diese E-Mail nicht angefordert hast, kannst du sie getrost "
+"Wenn Sie diese E-Mail nicht angefordert haben, können Sie sie einfach "
 "ignorieren."
 
 #: templates/newsletter/emails/confirm_body.html:17
@@ -4804,8 +4643,8 @@ msgid ""
 "Please confirm your subscription to the MentoroAI newsletter by clicking the"
 " link below:"
 msgstr ""
-"Bitte bestätige dein Abonnement des MentoroAI-Newsletters, indem du auf den "
-"folgenden Link klickst:"
+"Bitte bestätigen Sie Ihr Abonnement des MentoroAI-Newsletters, indem Sie auf"
+" den folgenden Link klicken:"
 
 #: templates/newsletter/emails/confirm_body.txt:9
 msgid "To unsubscribe at any time, visit:"
@@ -4813,17 +4652,14 @@ msgstr "Um sich jederzeit abzumelden, besuche:"
 
 #: templates/newsletter/emails/confirm_subject.txt:1
 msgid "Confirm your MentoroAI newsletter subscription"
-msgstr "Bestätige dein MentoroAI-Newsletter-Abonnement"
+msgstr "Bestätigen Sie Ihr MentoroAI-Newsletter-Abonnement"
 
-#: templates/newsletter/subscribe.html:22
-msgid "Subscribe to Newsletter"
-msgstr "Newsletter abonnieren"
-
-#: templates/newsletter/subscribe.html:44
+#: templates/newsletter/subscribe.html:38
 msgid "Subscribe"
 msgstr "Abonnieren"
 
-#: templates/newsletter/subscribe.html:49
+#: templates/newsletter/subscribe.html:42
+#: templates/newsletter/unsubscribe_confirm.html:9
 msgid "Unsubscribe from newsletter"
 msgstr "Newsletter abbestellen"
 
@@ -4835,9 +4671,9 @@ msgstr "Newsletter abbestellen"
 #: templates/newsletter/unsubscribe.html:7
 msgid "Enter your email address to unsubscribe from future emails."
 msgstr ""
-"Gib deine E-Mail-Adresse ein, um dich von zukünftigen E-Mails abzumelden."
+"Geben Sie Ihre E-Mail-Adresse ein, um sich von künftigen E-Mails abzumelden."
 
-#: templates/newsletter/unsubscribe.html:21
+#: templates/newsletter/unsubscribe.html:26
 #: templates/newsletter/unsubscribe_confirm.html:3
 msgid "Unsubscribe"
 msgstr "Abbestellen"
@@ -4848,17 +4684,17 @@ msgstr "Ungültiger oder abgelaufener Link"
 
 #: templates/newsletter/unsubscribe_confirm.html:8
 msgid "Please unsubscribe via the form instead."
-msgstr "Bitte melde dich stattdessen über das Formular ab."
-
-#: templates/newsletter/unsubscribe_confirm.html:10
-#: templates/newsletter/unsubscribe_success.html:6
-msgid "You have been unsubscribed"
-msgstr "Du wurdest abgemeldet"
+msgstr "Bitte melden Sie sich stattdessen über das Formular ab."
 
 #: templates/newsletter/unsubscribe_confirm.html:11
+#: templates/newsletter/unsubscribe_success.html:6
+msgid "You have been unsubscribed"
+msgstr "Sie wurden abgemeldet"
+
+#: templates/newsletter/unsubscribe_confirm.html:12
 #, python-format
-msgid "%(email)s will no longer receive ournewsletter."
-msgstr "%(email)s erhalten unseren Newsletter nicht mehr."
+msgid "%(email)s will no longer receive our newsletter."
+msgstr "An %(email)s senden wir keinen Newsletter mehr."
 
 #: templates/newsletter/unsubscribe_success.html:3
 msgid "Unsubscribed"
@@ -4869,8 +4705,8 @@ msgid ""
 "You will no longer receive our newsletter. You can resubscribe anytime on "
 "our website."
 msgstr ""
-"Du wirst unseren Newsletter nicht mehr erhalten. Du kannst dich jederzeit "
-"auf unserer Webseite erneut anmelden."
+"Sie erhalten unseren Newsletter nicht mehr. Sie können sich jederzeit auf "
+"unserer Website erneut anmelden."
 
 #: templates/ops/seo_check.html:20
 msgid "SEO Smoke Test"
@@ -4914,6 +4750,18 @@ msgstr "Hreflang"
 msgid "Hints"
 msgstr "Hinweise"
 
+#: templates/partials/_detail_meta.html:5
+msgid "Author: "
+msgstr "Autor:"
+
+#: templates/partials/_detail_meta.html:9
+msgid "Published: "
+msgstr "Veröffentlicht:"
+
+#: templates/partials/_detail_meta.html:12
+msgid "Last Updated: "
+msgstr "Letzte Aktualisierung:"
+
 #: templates/partials/_editorial_card.html:2
 msgid "Read more"
 msgstr "Weiterlesen"
@@ -4923,148 +4771,206 @@ msgstr "Weiterlesen"
 msgid "Link"
 msgstr "Link"
 
-#: templates/partials/_editorial_card.html:24
-msgid "Published or Updated on"
-msgstr "Veröffentlicht oder Aktualisiert am"
-
-#: templates/partials/_editorial_card.html:36
+#: templates/partials/_editorial_card.html:42
 msgid "Persona:"
 msgstr "Persona:"
 
-#: templates/partials/_editorial_card.html:71
-#: templates/partials/_editorial_card.html:77
+#: templates/partials/_editorial_card.html:57
+#: templates/partials/_editorial_card.html:59
 msgid "from"
 msgstr "Von"
 
-#: templates/partials/_editorial_card.html:84
+#: templates/partials/_editorial_card.html:67
 #, python-format
 msgid "about %(title)s"
 msgstr "über %(title)s"
 
 #: templates/partials/_entry_cards.html:14
 msgid ""
-"Our areas of expertise at a glance - from definitions to practical examples."
-msgstr ""
-"Unsere Kompetenzbereiche im Überblick - von Definitionen bis zu praktischen "
-"Beispielen."
-
-#: templates/partials/_entry_cards.html:19
-msgid "Go to Glossary list"
-msgstr "Zur Glossar liste"
-
-#: templates/partials/_entry_cards.html:22
-msgid "AI terms explained simply - understandable, concise and with examples."
-msgstr ""
-"KI-Begriffe einfach erklärt - verständlich, prägnant und mit Beispielen."
-
-#: templates/partials/_entry_cards.html:24
-msgid "To glossary"
-msgstr "Zum Glossar"
-
-#: templates/partials/_entry_cards.html:31
-msgid "Go to Guides list"
-msgstr "Zu den Leitfäden"
-
-#: templates/partials/_entry_cards.html:34
-msgid ""
 "Step-by-step instructions for using AI safely in everyday life or at work."
 msgstr ""
 "Schritt-für-Schritt-Anleitung für den sicheren Einsatz von KI im Alltag oder"
 " bei der Arbeit."
 
-#: templates/partials/_entry_cards.html:37
+#: templates/partials/_entry_cards.html:16
+#, python-format
+msgid "%(counter)s guide"
+msgid_plural "%(counter)s guides"
+msgstr[0] "%(counter)s Leitfaden"
+msgstr[1] "%(counter)s Leitfäden"
+
+#: templates/partials/_entry_cards.html:17
 msgid "To the guides"
 msgstr "Zu den Leitfäden"
 
-#: templates/partials/_entry_cards.html:44
-msgid "Go to Prompts list"
-msgstr "Zu den Prompts"
-
-#: templates/partials/_entry_cards.html:47
+#: templates/partials/_entry_cards.html:25
 msgid ""
 "Ready-made input templates for ChatGPT & Co. - simply copy and get started."
 msgstr ""
 "Fertig vorgefertigte Eingabevorlagen für ChatGPT & Co. - einfach kopieren "
 "und loslegen."
 
-#: templates/partials/_entry_cards.html:49
+#: templates/partials/_entry_cards.html:27
 #, python-format
 msgid "%(counter)s prompt"
 msgid_plural "%(counter)s prompts"
 msgstr[0] "%(counter)s Prompt"
 msgstr[1] "%(counter)s Prompts"
 
-#: templates/partials/_entry_cards.html:50
+#: templates/partials/_entry_cards.html:28
 msgid "To the prompts"
 msgstr "Zu den Prompts"
 
-#: templates/partials/_entry_cards.html:57
-msgid "Go to Usecases list"
-msgstr "Zu den Anwendungsfällen"
-
-#: templates/partials/_entry_cards.html:60
-msgid ""
-"Others are already using AI - real-world examples from everyday life and "
-"work."
-msgstr ""
-"Andere nutzen KI bereits - Beispiele aus dem Alltag und der Berufswelt."
-
-#: templates/partials/_entry_cards.html:62
-#, python-format
-msgid "%(counter)s use case"
-msgid_plural "%(counter)s use cases"
-msgstr[0] "%(counter)s Anwendungsfall"
-msgstr[1] "%(counter)s Anwendungsfälle"
-
-#: templates/partials/_entry_cards.html:63
-msgid "To the use cases"
-msgstr "Zu den Anwendungsfällen"
-
-#: templates/partials/_entry_cards.html:70
-msgid "Go to Tools list"
-msgstr "Zu den Tools"
-
-#: templates/partials/_entry_cards.html:73
+#: templates/partials/_entry_cards.html:36
 msgid ""
 "AI tools and platforms presented - with features and areas of application."
 msgstr ""
 "KI-Tools und -Plattformen vorgestellt - mit Funktionen und "
 "Anwendungsbereichen."
 
-#: templates/partials/_entry_cards.html:76
+#: templates/partials/_entry_cards.html:38
+#, python-format
+msgid "%(counter)s AI tool"
+msgid_plural "%(counter)s AI tools"
+msgstr[0] "%(counter)s KI-Tool"
+msgstr[1] "%(counter)s KI-Tools"
+
+#: templates/partials/_entry_cards.html:39
 msgid "To the tools"
 msgstr "Zu den Tools"
 
-#: templates/partials/_entry_cards.html:83
-msgid "Go to Comparisons list"
-msgstr "Zu den Vergleichen"
-
-#: templates/partials/_entry_cards.html:86
+#: templates/partials/_entry_cards.html:47
 msgid "Find out which AI tool or model best suits your needs."
 msgstr ""
-"Finde heraus, welches KI-Tool oder -Modell am besten zu deinen Bedürfnissen "
-"passt."
+"Finden Sie heraus, welches KI-Tool oder -Modell am besten zu Ihren "
+"Bedürfnissen passt."
 
-#: templates/partials/_entry_cards.html:88
+#: templates/partials/_entry_cards.html:49
 #, python-format
 msgid "%(counter)s comparison"
 msgid_plural "%(counter)s comparisons"
 msgstr[0] "%(counter)s Vergleich"
 msgstr[1] "%(counter)s Vergleiche"
 
-#: templates/partials/_entry_cards.html:89
+#: templates/partials/_entry_cards.html:50
 msgid "To the comparisons"
 msgstr "Zu den Vergleichen"
+
+#: templates/partials/_entry_cards.html:58
+msgid ""
+"Others are already using AI - real-world examples from everyday life and "
+"work."
+msgstr ""
+"Andere nutzen KI bereits - Beispiele aus dem Alltag und der Berufswelt."
+
+#: templates/partials/_entry_cards.html:60
+#, python-format
+msgid "%(counter)s use case"
+msgid_plural "%(counter)s use cases"
+msgstr[0] "%(counter)s Anwendungsfall"
+msgstr[1] "%(counter)s Anwendungsfälle"
+
+#: templates/partials/_entry_cards.html:61
+msgid "To the use cases"
+msgstr "Zu den Anwendungsfällen"
+
+#: templates/partials/_entry_cards.html:69
+msgid "AI terms explained simply - understandable, concise and with examples."
+msgstr ""
+"KI-Begriffe einfach erklärt - verständlich, prägnant und mit Beispielen."
+
+#: templates/partials/_entry_cards.html:72
+msgid "To glossary"
+msgstr "Zum Glossar"
+
+#: templates/partials/_language_name.html:2
+msgid "French"
+msgstr "Französisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Spanish"
+msgstr "Spanisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Italian"
+msgstr "Italienisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Portuguese"
+msgstr "Portugiesisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Dutch"
+msgstr "Niederländisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Japanese"
+msgstr "Japanisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Korean"
+msgstr "Koreanisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Hindi"
+msgstr "Hindi"
+
+#: templates/partials/_language_name.html:2
+msgid "Arabian"
+msgstr "Arabisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Turkish"
+msgstr "Türkisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Polish"
+msgstr "Polnisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Russian"
+msgstr "Russisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Chinese"
+msgstr "Chinesisch"
+
+#: templates/partials/_language_name.html:2 templates/studio/base.html:71
+msgid "More"
+msgstr "Weitere"
+
+#: templates/partials/_tool_card.html:18
+msgid "Featured"
+msgstr "Empfohlen"
+
+#: templates/partials/_tool_card.html:20
+msgid "Rating"
+msgstr "Bewertung"
 
 #: templates/partials/author_info_card.html:4
 msgid "Become an author on MentoroAI"
 msgstr "Werden Sie Autor auf MentoroAI"
 
-#: templates/partials/author_info_card.html:6
+#: templates/partials/author_info_card.html:5
 msgid "Share your knowledge and help others understand AI"
 msgstr "Teilen Sie Ihr Wissen und helfen Sie anderen, KI zu verstehen"
 
-#: templates/partials/author_info_card.html:9
+#: templates/partials/author_info_card.html:8
+msgid "Access your Content and creating new articles."
+msgstr "Greifen Sie auf Ihre Inhalte zu und erstellen Sie neue Artikel."
+
+#: templates/partials/author_info_card.html:10
+msgid ""
+"\n"
+"                        You're registered! an administrator will activate your author account shortly.\n"
+"                        Thanks for your patience!\n"
+"                    "
+msgstr ""
+"\n"
+"Sie sind registriert! Ein Administrator wird Ihr Autorenkonto in Kürze aktivieren.\n"
+"Vielen Dank für Ihre Geduld!"
+
+#: templates/partials/author_info_card.html:15
 msgid ""
 "\n"
 "                    Want to publish guides, prompts, use cases or comparisons?\n"
@@ -5077,7 +4983,15 @@ msgstr ""
 "Erstellen Sie ein kostenloses Konto und beginnen Sie, Ihre eigenen Inhalte beizusteuern.\n"
 "Ihre Ideen können Tausenden von Nutzern helfen, KI schneller zu erlernen."
 
-#: templates/partials/author_info_card.html:15
+#: templates/partials/author_info_card.html:20
+msgid ""
+"After creating your account, an administrator will review and activate your\n"
+"                            author access."
+msgstr ""
+"Nach der Erstellung Ihres Kontos wird ein Administrator Ihren\n"
+"Autorenzugang überprüfen und aktivieren."
+
+#: templates/partials/author_info_card.html:23
 msgid ""
 "\n"
 "                    Author accounts are currently limited.\n"
@@ -5090,51 +5004,29 @@ msgstr ""
 "Wir nehmen nach und nach neue Autoren auf.\n"
 "Wenn Sie daran interessiert sind, frühzeitig beizutreten, kontaktieren  Sie uns bitte über GitHub."
 
-#: templates/partials/author_info_card.html:26
-msgid "Access your Content and creating new articles."
-msgstr "Greifen Sie auf Ihre Inhalte zu und erstellen Sie neue Artikel."
-
-#: templates/partials/author_info_card.html:29
+#: templates/partials/author_info_card.html:34
 msgid "Open MentoroAI Studio"
 msgstr "MentoroAI Studio öffnen"
 
-#: templates/partials/author_info_card.html:31
-msgid ""
-"\n"
-"                        You're registered! an administrator will activate your author account shortly.\n"
-"                        Thanks for your patience!\n"
-"                    "
-msgstr ""
-"\n"
-"Sie sind registriert! Ein Administrator wird Ihr Autorenkonto in Kürze aktivieren.\n"
-"Vielen Dank für Ihre Geduld!"
-
-#: templates/partials/author_info_card.html:39
+#: templates/partials/author_info_card.html:38
 msgid "Join as an author for free"
 msgstr "Kostenlos als Autor beitreten"
 
-#: templates/partials/author_info_card.html:40
-msgid "Join for free"
-msgstr "Kostenlos beitreten"
-
-#: templates/partials/author_info_card.html:43
-msgid ""
-"After creating your account, an administrator will review and activate your\n"
-"                            author access."
-msgstr ""
-"Nach der Erstellung Ihres Kontos wird ein Administrator Ihren\n"
-"Autorenzugang überprüfen und aktivieren."
-
-#: templates/partials/author_info_card.html:49
+#: templates/partials/author_info_card.html:41
 #: templates/partials/features_open.html:15
 msgid "Go to external project github discussions page"
 msgstr "Gehen Sie zur externen Projekt-Github-Diskussionsseite"
 
-#: templates/partials/author_info_card.html:49
+#: templates/partials/author_info_card.html:41
 msgid ""
 "Go to\n"
 "                        Github"
-msgstr "Gehe zu Github"
+msgstr "Zu GitHub"
+
+#: templates/partials/author_info_card.html:48
+#: templates/partials/author_info_card.html:49
+msgid "View roadmap"
+msgstr "Roadmap anzeigen"
 
 #: templates/partials/breadcrumbs.html:2
 msgid "Breadcrumbs"
@@ -5172,7 +5064,7 @@ msgstr "Bitte sende Feedback, Vorschläge oder Ideen auf Github Discussions"
 
 #: templates/partials/features_open.html:16
 msgid "Go to Github"
-msgstr "Gehe zu Github"
+msgstr "Zu GitHub"
 
 #: templates/partials/features_open.html:21
 msgid "What’s coming to MentoroAI"
@@ -5273,16 +5165,10 @@ msgid ""
 "Heads-up: Priorities may shift based on user feedback. If a feature is "
 "critical for you, please tell us!"
 msgstr ""
-"Heads-up: Die Prioritäten können sich je nach Benutzerfeedback ändern. Wenn "
-"eine Funktion für dich entscheidend ist, sage es uns bitte!"
+"Die Prioritäten können sich je nach Rückmeldung ändern. Wenn eine Funktion "
+"für Sie entscheidend ist, sagen Sie es uns bitte!"
 
-#: templates/partials/features_open.html:68
-#: templates/studio/partials/dialogs.html:11
-#: templates/studio/partials/dialogs.html:18
-msgid "Close"
-msgstr "Schließen"
-
-#: templates/partials/features_open.html:76
+#: templates/partials/features_open.html:73
 msgid "Close modal"
 msgstr "Modal schließen"
 
@@ -5290,52 +5176,43 @@ msgstr "Modal schließen"
 msgid "Pagination"
 msgstr "Seitennavigation"
 
-#: templates/partials/starter_guide_card.html:6
-msgid "New to AI? Start here"
-msgstr "KI ist Neu für dich? Starte hier"
+#: templates/partials/pagination.html:8
+msgid "Previous Page"
+msgstr "Vorherige Seite"
 
-#: templates/partials/starter_guide_card.html:8
-msgid ""
-"\n"
-"                Perfect if you’ve never used AI before. No jargon, just practical steps.\n"
-"            "
-msgstr ""
-"\n"
-"Perfekt, wenn Sie noch nie KI verwendet haben. Kein Jargon, nur praktische Schritte."
+#: templates/partials/pagination.html:14
+msgctxt "pagination"
+msgid "Page"
+msgstr "Seite"
 
-#: templates/partials/starter_guide_card.html:15
-#: templates/partials/starter_guide_card.html:17
-msgid "Open the Starter Guide"
-msgstr "Öffne den Start-Leitfaden"
+#: templates/partials/pagination.html:19
+msgid "Next Page"
+msgstr "Nächste Seite"
 
-#: templates/partials/starter_guide_card.html:20
-#: templates/partials/starter_guide_card.html:21
-msgid "Browse beginner-friendly tools"
-msgstr "Anfängerfreundliche Tools durchsuchen"
-
-#: templates/prompts/prompt_detail.html:53
+#: templates/prompts/prompt_detail.html:25
 msgid "Copy prompt"
 msgstr "Prompt kopieren"
 
-#: templates/prompts/prompt_detail.html:68
+#: templates/prompts/prompt_detail.html:42
 msgid "Suitable tools"
 msgstr "Geeignete Tools"
 
-#: templates/prompts/prompt_detail.html:106
-msgid "No tools linked."
-msgstr "Keine Tools verknüpft."
-
-#: templates/prompts/prompt_detail.html:114
+#: templates/prompts/prompt_detail.html:53
 msgid "More Prompts"
 msgstr "Weitere Prompts"
 
-#: templates/prompts/prompt_list.html:8
+#: templates/prompts/prompt_list.html:6
 msgid "Templates that significantly improve your AI responses."
 msgstr "Vorlagen, die Ihre KI-Antworten erheblich verbessern."
 
-#: templates/prompts/prompt_list.html:16
+#: templates/prompts/prompt_list.html:14
 msgid "No published prompts found."
 msgstr "Keine veröffentlichten Prompts gefunden."
+
+#: templates/socialaccount/connections.html:5
+#: templates/socialaccount/connections.html:17
+msgid "Connected services"
+msgstr "Verbundene Dienste"
 
 #: templates/socialaccount/connections.html:28
 msgid "Your connected accounts"
@@ -5426,10 +5303,6 @@ msgstr "Hilfe und Redaktionsleitfaden"
 #: templates/studio/base.html:78
 msgid "Technical administration"
 msgstr "Technische Verwaltung"
-
-#: templates/studio/base.html:84
-msgid "Your account"
-msgstr "Ihr Konto"
 
 #: templates/studio/base.html:87
 msgid "Switch between light and dark"
@@ -5629,23 +5502,33 @@ msgstr "Sprache des Inhalts"
 
 #: templates/studio/content/editor.html:69
 #, python-format
-msgid "There is no %(language)s version yet. It is created when you save."
-msgstr ""
-"Es gibt noch keine Fassung auf %(language)s. Sie entsteht beim Speichern."
-
-#: templates/studio/content/editor.html:73
-#, python-format
 msgid "Show the %(language)s version for reference"
 msgstr "Fassung auf %(language)s zum Vergleich anzeigen"
 
-#: templates/studio/content/editor.html:74
+#: templates/studio/content/editor.html:70
 #, python-format
 msgid "%(language)s version"
 msgstr "Fassung auf %(language)s"
 
+#: templates/studio/content/editor.html:75
+#, python-format
+msgid "There is no %(language)s version yet. It is created when you save."
+msgstr ""
+"Es gibt noch keine Fassung auf %(language)s. Sie entsteht beim Speichern."
+
 #: templates/studio/content/editor.html:82
 msgid "Sections"
 msgstr "Abschnitte"
+
+#: templates/studio/content/editor.html:82
+#: templates/studio/content/editor.html:90
+msgid "Open all"
+msgstr "Alle öffnen"
+
+#: templates/studio/content/editor.html:82
+#: templates/studio/content/editor.html:90
+msgid "Fold all"
+msgstr "Alle einklappen"
 
 #: templates/studio/content/editor.html:83
 msgid ""
@@ -6300,38 +6183,64 @@ msgstr ""
 "wird keine andere Sprache an ihrer Stelle gezeigt."
 
 #: templates/studio/help.html:18
+msgid ""
+"To translate, open the original above the text. On a wide screen it stays "
+"beside your translation, also when you change the language or come back "
+"later."
+msgstr ""
+"Öffnen Sie zum Übersetzen das Original über dem Text. Auf einem breiten "
+"Bildschirm bleibt es neben Ihrer Übersetzung stehen, auch wenn Sie die "
+"Sprache wechseln oder später weiterarbeiten."
+
+#: templates/studio/help.html:19
+msgid "Long texts"
+msgstr "Lange Texte"
+
+#: templates/studio/help.html:20
+msgid ""
+"From four sections on, the editor shows only their headings. Open the "
+"section you are working on; you can still move every section with its arrows"
+" or by dragging. If something is missing when you submit, the section opens "
+"by itself."
+msgstr ""
+"Ab vier Abschnitten zeigt der Editor nur ihre Überschriften. Öffnen Sie den "
+"Abschnitt, an dem Sie arbeiten; verschieben können Sie jeden Abschnitt "
+"weiterhin mit den Pfeilen oder durch Ziehen. Fehlt beim Einreichen etwas, "
+"öffnet sich der Abschnitt von selbst."
+
+#: templates/studio/help.html:21
 msgid "Writing well"
 msgstr "Gut schreiben"
 
-#: templates/studio/help.html:20
+#: templates/studio/help.html:23
 msgid "Start with what readers can do after reading, not with background."
 msgstr ""
 "Beginnen Sie damit, was Leser danach können, nicht mit Hintergrundwissen."
 
-#: templates/studio/help.html:21
+#: templates/studio/help.html:24
 msgid "Explain technical terms or link to the glossary."
 msgstr "Erklären Sie Fachbegriffe oder verlinken Sie auf das Glossar."
 
-#: templates/studio/help.html:22
+#: templates/studio/help.html:25
 msgid "Use headings in order: heading 2 first, then heading 3 below it."
 msgstr ""
 "Verwenden Sie Überschriften der Reihe nach: zuerst Überschrift 2, darunter "
 "Überschrift 3."
 
-#: templates/studio/help.html:23
+#: templates/studio/help.html:26
 msgid "Give links a text that says where they lead, not “click here”."
 msgstr ""
 "Geben Sie Links einen Text, der sagt, wohin sie führen, nicht „hier "
 "klicken“."
 
-#: templates/studio/help.html:24
+#: templates/studio/help.html:27
 msgid ""
 "Describe every image, so people who cannot see it get the same information."
 msgstr ""
 "Beschreiben Sie jedes Bild, damit Menschen, die es nicht sehen können, "
 "dieselben Informationen bekommen."
 
-#: templates/studio/help.html:25
+#: templates/studio/help.html:28
 msgid ""
 "Use “Insert blueprint” in the text editor for notices, cards, columns and "
 "images with text."
@@ -6339,19 +6248,19 @@ msgstr ""
 "Nutzen Sie „Blaupause einfügen“ im Texteditor für Hinweise, Karten, Spalten "
 "und Bilder mit Text."
 
-#: templates/studio/help.html:26
+#: templates/studio/help.html:29
 msgid "Test prompts yourself before you share them."
 msgstr "Testen Sie Prompts selbst, bevor Sie sie teilen."
 
-#: templates/studio/help.html:28
+#: templates/studio/help.html:31
 msgid "See all blueprints"
 msgstr "Alle Blaupausen ansehen"
 
-#: templates/studio/help.html:29
+#: templates/studio/help.html:32
 msgid "Saving and versions"
 msgstr "Speichern und Versionen"
 
-#: templates/studio/help.html:30
+#: templates/studio/help.html:33
 msgid ""
 "Your text is stored when you press Save or Ctrl+S (⌘S on a Mac). The Studio "
 "warns you before you leave with unsaved changes, and tells you if somebody "
@@ -6364,11 +6273,11 @@ msgstr ""
 "inzwischen gespeichert hat. Jede gespeicherte Version bleibt im "
 "Versionsverlauf und lässt sich wiederherstellen."
 
-#: templates/studio/help.html:31
+#: templates/studio/help.html:34
 msgid "Reviewing"
 msgstr "Prüfen"
 
-#: templates/studio/help.html:32
+#: templates/studio/help.html:35
 msgid ""
 "You see exactly what was submitted and can approve it or ask for changes "
 "with an explanation. You cannot edit other people's texts, and you cannot "
@@ -6615,6 +6524,11 @@ msgstr "Neues Bild hochladen"
 #: templates/studio/reference/delete.html:12
 msgid "Back"
 msgstr "Zurück"
+
+#: templates/studio/media/picker.html:8
+#: templates/studio/partials/pagination.html:6
+msgid "Next"
+msgstr "Weiter"
 
 #: templates/studio/partials/blocks.html:8
 msgid "none"
@@ -6975,19 +6889,24 @@ msgstr "Liste filtern"
 msgid "There is nothing to choose from yet."
 msgstr "Es gibt noch nichts zur Auswahl."
 
-#: templates/usecases/detail.html:65
+#: templates/usecases/detail.html:36
 msgid "Tools used"
 msgstr "Verwendete Tools"
 
-#: templates/usecases/detail.html:109
+#: templates/usecases/detail.html:47
 msgid "Similar use cases"
 msgstr "Ähnliche Anwendungsfälle"
 
-#: templates/usecases/list.html:10
+#: templates/usecases/list.html:7 usecases/models.py:114
+#: usecases/presentation.py:117 usecases/views.py:118 usecases/views.py:221
+msgid "Usecases"
+msgstr "Anwendungsfälle"
+
+#: templates/usecases/list.html:8
 msgid "Practical AI application examples for your everyday life and job."
 msgstr "Praktische Anwendungsbeispiele für KI in Ihrem Alltag und Beruf."
 
-#: templates/usecases/list.html:24
+#: templates/usecases/list.html:22
 msgid "No published use cases found."
 msgstr "Keine veröffentlichten Anwendungsfälle gefunden."
 
@@ -7010,6 +6929,111 @@ msgid ""
 msgstr ""
 "Praktische KI-Anwendungsfälle mit klaren Beispielen, Vorteilen und "
 "Anleitungen für geschäftliche Aufgaben, Forschung und kreative Arbeit."
+
+#~ msgid "Manage your e-mail, password and connected services in one place."
+#~ msgstr ""
+#~ "Verwalten Sie Ihre E-Mail, Ihr Passwort und Ihre verbundenen Dienste an "
+#~ "einem Ort."
+
+#~ msgid "Update your password and keep your account secure."
+#~ msgstr "Aktualisieren Sie Ihr Passwort und schützen Sie Ihr Konto."
+
+#~ msgid "Danger zone"
+#~ msgstr "Gefahrenzone"
+
+#~ msgid "Go to Guides list"
+#~ msgstr "Zu den Leitfäden"
+
+#~ msgid "Go to Prompts list"
+#~ msgstr "Zu den Prompts"
+
+#~ msgid "Go to Tools list"
+#~ msgstr "Zu den Tools"
+
+#~ msgid "Go to Comparisons list"
+#~ msgstr "Zu den Vergleichen"
+
+#~ msgid "Go to Usecases list"
+#~ msgstr "Zu den Anwendungsfällen"
+
+#~ msgid "Go to Glossary list"
+#~ msgstr "Zur Glossar liste"
+
+#~ msgid "New to AI? Start here"
+#~ msgstr "Neu bei KI? Hier starten"
+
+#~ msgid ""
+#~ "\n"
+#~ "                Perfect if you’ve never used AI before. No jargon, just practical steps.\n"
+#~ "            "
+#~ msgstr ""
+#~ "\n"
+#~ "Perfekt, wenn Sie noch nie KI verwendet haben. Kein Jargon, nur praktische Schritte."
+
+#~ msgid "Open the Starter Guide"
+#~ msgstr "Öffne den Start-Leitfaden"
+
+#~ msgid "Browse beginner-friendly tools"
+#~ msgstr "Anfängerfreundliche Tools durchsuchen"
+
+#~ msgid "Catalog"
+#~ msgstr "Katalog"
+
+#~ msgid "All tools"
+#~ msgstr "Alle Tools"
+
+#~ msgid "Details"
+#~ msgstr "Details"
+
+#~ msgid "Active filters:"
+#~ msgstr "Aktive Filter:"
+
+#~ msgid "Search:"
+#~ msgstr "Suche:"
+
+#~ msgid "Category:"
+#~ msgstr "Kategorie:"
+
+#~ msgid "Clear all"
+#~ msgstr "Alle zurücksetzen"
+
+#~ msgid "Reading time: "
+#~ msgstr "Lesezeit:"
+
+#, python-format
+#~ msgid ""
+#~ "%(counter)s category\n"
+#~ "                    "
+#~ msgid_plural "%(counter)s categories "
+#~ msgstr[0] "%(counter)s Kategorie"
+#~ msgstr[1] "%(counter)s Kategorien"
+
+#~ msgid "Back to top"
+#~ msgstr "Zurück nach oben"
+
+#~ msgid "Previous"
+#~ msgstr "Zurück"
+
+#~ msgid "Site"
+#~ msgstr "Seite"
+
+#~ msgid "Read details about "
+#~ msgstr "Lesen Sie Details über"
+
+#~ msgid "Published or Updated on"
+#~ msgstr "Veröffentlicht oder Aktualisiert am"
+
+#~ msgid ""
+#~ "Our areas of expertise at a glance - from definitions to practical examples."
+#~ msgstr ""
+#~ "Unsere Kompetenzbereiche im Überblick - von Definitionen bis zu praktischen "
+#~ "Beispielen."
+
+#~ msgid "Join for free"
+#~ msgstr "Kostenlos beitreten"
+
+#~ msgid "No tools linked."
+#~ msgstr "Keine Tools verknüpft."
 
 #~ msgid "Layout examples to copy"
 #~ msgstr "Layout-Beispiele zum Kopieren"
@@ -7534,9 +7558,6 @@ msgstr ""
 
 #~ msgid "Roll-Back to review"
 #~ msgstr "Zurücksetzen zu Review"
-
-#~ msgid "No entries"
-#~ msgstr "Keine Einträge"
 
 #~ msgid "Review Queue"
 #~ msgstr "Review-Warteschlange"

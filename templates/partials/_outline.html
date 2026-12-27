@@ -1,0 +1,13 @@
+{# Outline of a long text: entries = [(anchor, text), …] #}
+{% load i18n %}
+<details class="toc" data-outline>
+    <summary>{% trans "On this page" %}</summary>
+    <nav aria-label="{% trans "On this page" %}">
+        <ol>
+            {% for anchor, text in entries %}<li><a href="#{{ anchor }}">{{ text }}</a></li>{% endfor %}
+        </ol>
+    </nav>
+</details>
+<script>
+    if (window.matchMedia('(min-width: 1024px)').matches) document.currentScript.previousElementSibling.open = true;
+</script>

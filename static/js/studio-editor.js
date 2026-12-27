@@ -250,6 +250,8 @@
 
     function watchEditors(root) {
         root.querySelectorAll('textarea[data-richtext]').forEach(function (textarea) {
+            // Until its editor starts, the field shows no HTML source.
+            textarea.classList.toggle('is-waiting', Boolean(window.tinymce));
             observer.observe(textarea);
         });
     }
@@ -300,6 +302,7 @@
         var row = holder.firstElementChild;
         list.append(row);
         renumber(list);
+        updateToggleAll(list);
         watchEditors(row);
         markDirty();
         var first = row.querySelector('.studio-rowcard-body input:not([type=hidden]), .studio-rowcard-body select');
@@ -320,6 +323,77 @@
         renumber(row.parentElement);
         markDirty();
     }
+
+    // Folding: a long guide or comparison becomes a list of its parts, which is
+    // easier to survey, sort and work through. The fields stay in the form.
+    var FOLD_FROM = 4;
+    var foldKey = 'studio-open:' + window.location.pathname;
+
+    function rowBody(row) { return row.querySelector(':scope > .studio-rowcard-body'); }
+
+    function isOpen(row) { return !row.classList.contains('is-folded'); }
+
+    function setOpen(row, open) {
+        row.classList.toggle('is-folded', !open);
+        var toggle = row.querySelector(':scope > .studio-rowcard-head [data-toggle-row]');
+        if (toggle) toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    function openAround(node) {
+        for (var row = node.closest('[data-row]'); row; row = row.parentElement.closest('[data-row]')) setOpen(row, true);
+    }
+
+    function updateToggleAll(list) {
+        var button = form.querySelector('[data-toggle-all="' + CSS.escape(list.dataset.rows) + '"]');
+        if (!button) return;
+        var rows = rowsOf(list);
+        button.hidden = rows.length < 2;
+        button.dataset.opens = rows.every(isOpen) ? '' : 'yes';
+        button.textContent = button.dataset.opens ? button.dataset.textOpen : button.dataset.textClose;
+    }
+
+    function rememberOpen() {
+        var open = Array.from(form.querySelectorAll('[data-row]')).filter(isOpen).map(function (row) { return row.dataset.key; });
+        try {
+            window.sessionStorage.setItem(foldKey, JSON.stringify(open));
+        } catch (e) {
+            // Only a convenience.
+        }
+    }
+
+    function setUpFolding() {
+        var remembered = null;
+        try {
+            remembered = JSON.parse(window.sessionStorage.getItem(foldKey));
+        } catch (e) {
+            // As if nothing had been remembered.
+        }
+        form.querySelectorAll('[data-rows]').forEach(function (list) {
+            var rows = rowsOf(list).filter(function (row) { return row.querySelector(':scope > .studio-rowcard-head [data-toggle-row]'); });
+            rows.forEach(function (row) {
+                var open = remembered ? remembered.indexOf(row.dataset.key) !== -1 : rows.length < FOLD_FROM;
+                // Whatever needs attention is never hidden.
+                setOpen(row, open || Boolean(rowBody(row).querySelector('[data-field-error]')));
+            });
+            updateToggleAll(list);
+        });
+    }
+
+    form.addEventListener('click', function (event) {
+        var toggle = event.target.closest('[data-toggle-row]');
+        var all = event.target.closest('[data-toggle-all]');
+        if (toggle) {
+            var row = toggle.closest('[data-row]');
+            setOpen(row, !isOpen(row));
+            updateToggleAll(row.parentElement);
+            rememberOpen();
+        } else if (all) {
+            var list = form.querySelector('[data-rows="' + CSS.escape(all.dataset.toggleAll) + '"]');
+            rowsOf(list).forEach(function (row) { setOpen(row, Boolean(all.dataset.opens)); });
+            updateToggleAll(list);
+            rememberOpen();
+        }
+    });
 
     function removeRow(row) {
         editorsIn(row).forEach(function (editor) { editor.save(); editor.remove(); });
@@ -869,12 +943,26 @@
 
     // --- start -----------------------------------------------------------------------------
     document.querySelectorAll('[data-rows]').forEach(renumber);
+    setUpFolding();
+    // The reference translation stays open from one text to the next.
+    form.querySelectorAll('[data-remember]').forEach(function (details) {
+        var key = 'studio-' + details.dataset.remember;
+        try {
+            details.open = window.localStorage.getItem(key) === 'open';
+            details.addEventListener('toggle', function () {
+                window.localStorage.setItem(key, details.open ? 'open' : 'closed');
+            });
+        } catch (e) {
+            // Without storage it simply starts folded.
+        }
+    });
     watchEditors(form);
     if (form.hasAttribute('data-dirty-start')) {
         markDirty();
         var problem = form.querySelector('[aria-invalid=true]');
         var details = problem && problem.closest('details');
         if (details) details.open = true;
+        if (problem) openAround(problem);
         var message = form.querySelector('[data-form-error]');
         if (message) message.focus();
     }

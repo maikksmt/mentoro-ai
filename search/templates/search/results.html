@@ -2,37 +2,26 @@
 {% load i18n search_extras %}
 
 {% block content %}
-    <section class="container mx-auto home-section">
-        <header class="mb-3">
+    <div class="max-w-4xl mx-auto">
+        <header class="mb-5 mt-2">
             <h1 class="page-title">{% trans "Search Mentoro AI" %}</h1>
             <p class="page-lead text-base-content/80 mt-2">
                 {% trans "Find practical AI tools, guides, prompts, use cases, and comparisons." %}
             </p>
         </header>
 
-        {% comment %}
-            Wrapping flex row, the same shape the catalog and comparison
-            filter forms use: side by side when there is room, stacked when
-            there is not - without adding a single class the stylesheet does
-            not already carry.
-        {% endcomment %}
-        <form role="search" method="get" action="{% url 'search:results' %}"
-              class="py-2 md:py-4 flex flex-wrap items-end gap-3 md:gap-4">
-            <div class="flex-1 min-w-[220px]">
-                <label for="search-input" class="block mb-1 text-sm font-medium">
-                    {% trans "What are you looking for?" %}
-                </label>
+        <form role="search" method="get" action="{% url 'search:results' %}">
+            <label for="search-input" class="mb-1 block font-medium">{% trans "What are you looking for?" %}</label>
+            <div class="search-field">
                 <input type="search"
                        id="search-input"
                        name="q"
                        value="{{ query_value }}"
                        maxlength="100"
-                       class="input w-full"
+                       class="input"
                        {% if not search_response or not search_response.query.is_searchable %}autofocus{% endif %}>
+                <button type="submit" class="btn btn-primary touch-target">{% trans "Search" %}</button>
             </div>
-            <button type="submit" class="btn btn-primary btn-sm md:btn-md touch-target">
-                {% trans "Search" %}
-            </button>
         </form>
 
         {% if search_failed %}
@@ -78,7 +67,7 @@
                 <h3 class="sr-only">{% trans "Results by type" %}</h3>
                 <ul class="flex flex-wrap gap-2 my-4">
                     {% for entry in search_response.counts %}
-                        <li>
+                        <li{% if not entry.count %} class="hidden"{% endif %}>
                             <span class="badge {% search_kind_badge_class entry.kind %}">
                                 {% search_kind_plural_label entry.kind %}: {{ entry.count }}
                             </span>
@@ -86,7 +75,7 @@
                     {% endfor %}
                 </ul>
 
-                <ol class="flex flex-col gap-4">
+                <ol class="flex flex-col gap-3">
                     {% for result in search_response.results %}
                         <li>
                             <article aria-labelledby="search-result-{{ result.kind }}-{{ result.object_id }}"
@@ -99,7 +88,7 @@
                                     </div>
                                     <h3 id="search-result-{{ result.kind }}-{{ result.object_id }}"
                                         class="editorial-card-title break-words">
-                                        <a href="{{ result.url }}" class="link link-hover">{{ result.title }}</a>
+                                        <a href="{{ result.url }}" class="card-link">{{ result.title }}</a>
                                     </h3>
                                     {% if result.summary %}
                                         <p class="editorial-card-intro break-words">{{ result.summary }}</p>
@@ -111,5 +100,5 @@
                 </ol>
             </section>
         {% endif %}
-    </section>
+    </div>
 {% endblock %}

@@ -72,13 +72,13 @@ class EnglishCopyTests(TranslationTestCase):
 class GermanCopyTests(TranslationTestCase):
     def test_page_chrome(self):
         html = self.html("/de/search/", empty_query_response(SearchQueryIssue.EMPTY))
-        self.assertIn("Mentoro AI durchsuchen", html)
+        self.assertIn("MentoroAI durchsuchen", html)
         self.assertIn(
-            "Finde praktische KI-Tools, Leitfäden, Prompts, Anwendungsfälle und Vergleiche.",
+            "Finden Sie praktische KI-Tools, Leitfäden, Prompts, Anwendungsfälle und Vergleiche.",
             html,
         )
-        self.assertIn("Was suchst Du?", html)
-        self.assertIn("Gib mindestens 2 Zeichen ein, um Mentoro AI zu durchsuchen.", html)
+        self.assertIn("Was suchen Sie?", html)
+        self.assertIn("Geben Sie mindestens 2 Zeichen ein, um MentoroAI zu durchsuchen.", html)
         # The submit button reuses the platform's existing term for "Search"
         # ("Suche"), the same one the catalog and comparison search buttons
         # already use - a competing "Suchen" would read as a different action.
@@ -86,9 +86,9 @@ class GermanCopyTests(TranslationTestCase):
 
     def test_validation_states(self):
         cases = (
-            ("/de/search/?q=", SearchQueryIssue.EMPTY, "Gib einen Suchbegriff ein."),
-            ("/de/search/?q=a", SearchQueryIssue.TOO_SHORT, "Gib mindestens 2 Zeichen ein."),
-            ("/de/search/?q=x", SearchQueryIssue.TOO_LONG, "Verwende höchstens 100 Zeichen."),
+            ("/de/search/?q=", SearchQueryIssue.EMPTY, "Geben Sie einen Suchbegriff ein."),
+            ("/de/search/?q=a", SearchQueryIssue.TOO_SHORT, "Geben Sie mindestens 2 Zeichen ein."),
+            ("/de/search/?q=x", SearchQueryIssue.TOO_LONG, "Verwenden Sie höchstens 100 Zeichen."),
         )
         for url, issue, expected in cases:
             with self.subTest(issue=issue):
@@ -106,7 +106,7 @@ class GermanCopyTests(TranslationTestCase):
         )
         self.assertIn("Keine Ergebnisse für", empty_html)
         self.assertIn(
-            "Versuche einen anderen Suchbegriff oder verwende weniger Wörter.", empty_html
+            "Versuchen Sie einen anderen Suchbegriff oder weniger Wörter.", empty_html
         )
 
     def test_singular_plural(self):
@@ -135,9 +135,11 @@ class GermanCopyTests(TranslationTestCase):
             )
             html = self.client.get("/de/search/?q=KI").content.decode()
         self.assertIn("Die Suche ist vorübergehend nicht verfügbar.", html)
-        self.assertIn("Versuche es gleich noch einmal.", html)
+        self.assertIn("Bitte versuchen Sie es gleich noch einmal.", html)
 
-    def test_uses_informal_address_only(self):
+    def test_uses_formal_address_only(self):
+        """The whole German interface says "Sie": most pages, the account and
+        the Studio already did, only search and newsletter differed."""
         pages = [
             self.html("/de/search/", empty_query_response(SearchQueryIssue.EMPTY)),
             self.html("/de/search/?q=KI", make_response(results=mixed_results())),
@@ -145,9 +147,9 @@ class GermanCopyTests(TranslationTestCase):
         ]
         for index, html in enumerate(pages):
             body = html[html.index("<main") if "<main" in html else 0:]
-            for formal in ("Sie suchen", "Ihre Suche", "Geben Sie", "Versuchen Sie"):
-                with self.subTest(page=index, formal=formal):
-                    self.assertNotIn(formal, body)
+            for informal in ("Du", "du", "dein", "deine", "Gib", "Versuche", "Finde"):
+                with self.subTest(page=index, informal=informal):
+                    self.assertNotRegex(body, rf"\b{informal}\b")
 
     def test_no_untranslated_english_search_copy_leaks_into_german(self):
         html = self.html("/de/search/?q=KI", make_response(results=mixed_results()))

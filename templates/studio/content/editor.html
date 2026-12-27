@@ -14,7 +14,7 @@
     <div class="studio-editor-bar">
         <a href="{{ list_url }}" class="btn btn-ghost btn-square btn-sm" aria-label="{% blocktrans with name=spec.label_plural %}Back to {{ name }}{% endblocktrans %}">{% heroicon_outline "arrow-left" size=20 aria_hidden="true" %}</a>
         <div class="studio-editor-state">
-            <p class="text-sm font-medium truncate max-sm:sr-only">{{ spec.label }}{% if row %} · {{ row.title|default:_("Untitled") }}{% endif %}</p>
+            <h1 class="text-sm font-medium truncate max-sm:sr-only">{% if row %}{{ spec.label }} · {{ row.title|default:_("Untitled") }}{% else %}{{ spec.new_label }}{% endif %}</h1>
             <p class="text-xs text-base-content/70" data-save-state role="status"
                data-text-dirty="{% trans "Unsaved changes" %}" data-text-saving="{% trans "Saving…" %}">{% if row %}{% blocktrans with date=obj.updated_at|date:"SHORT_DATETIME_FORMAT" %}Saved {{ date }}{% endblocktrans %}{% else %}{% trans "Not saved yet" %}{% endif %}</p>
         </div>
@@ -64,22 +64,22 @@
     {% endif %}
 
     <div class="studio-editor-grid">
-        <div class="min-w-0 space-y-6" lang="{{ language }}">
+        {% if reference %}
+            <details class="studio-details studio-reference" data-remember="reference">
+                <summary>{% blocktrans with language=reference.language|language_label %}Show the {{ language }} version for reference{% endblocktrans %}</summary>
+                <div class="studio-details-body studio-reference-body" lang="{{ reference.language }}" tabindex="0" role="region" aria-label="{% blocktrans with language=reference.language|language_label %}{{ language }} version{% endblocktrans %}">{% include "studio/partials/blocks.html" with blocks=reference.blocks %}</div>
+            </details>
+        {% endif %}
+        <div class="studio-editor-main min-w-0 space-y-6" lang="{{ language }}">
             {% if row and editor.is_translation_new %}
                 <div class="studio-callout"><p>{% blocktrans with language=language|language_label %}There is no {{ language }} version yet. It is created when you save.{% endblocktrans %}</p></div>
-            {% endif %}
-            {% if reference %}
-                <details class="studio-details">
-                    <summary>{% blocktrans with language=reference.language|language_label %}Show the {{ language }} version for reference{% endblocktrans %}</summary>
-                    <div class="studio-details-body max-h-[32rem] overflow-y-auto" lang="{{ reference.language }}" tabindex="0" role="region" aria-label="{% blocktrans with language=reference.language|language_label %}{{ language }} version{% endblocktrans %}">{% include "studio/partials/blocks.html" with blocks=reference.blocks %}</div>
-                </details>
             {% endif %}
             {% studio_field editor.text.title large=True %}
             {% for field in editor.writing %}{% studio_field field %}{% endfor %}
 
             {% if editor.has_sections %}
                 <section aria-labelledby="sections-heading">
-                    <h2 id="sections-heading" class="studio-h2">{% trans "Sections" %}</h2>
+                    <div class="flex flex-wrap items-center justify-between gap-2"><h2 id="sections-heading" class="studio-h2">{% trans "Sections" %}</h2><button type="button" class="btn btn-ghost btn-sm" data-toggle-all="section" data-text-open="{% trans "Open all" %}" data-text-close="{% trans "Fold all" %}" hidden></button></div>
                     <p class="studio-help mb-3">{% trans "Divide longer guides into steps. Each section can link to related content." %}</p>
                     <div data-rows="section" data-template="section-template" class="space-y-4">{% for section in editor.sections %}{% include "studio/content/section.html" %}{% endfor %}</div>
                     <button type="button" class="btn btn-dash w-full mt-4" data-add-row="section">{% heroicon_outline "plus" size=18 aria_hidden="true" %}{% trans "Add section" %}</button>
@@ -87,7 +87,7 @@
             {% endif %}
             {% if editor.has_entries %}
                 <section aria-labelledby="entries-heading">
-                    <h2 id="entries-heading" class="studio-h2">{% trans "Compared tools" %}</h2>
+                    <div class="flex flex-wrap items-center justify-between gap-2"><h2 id="entries-heading" class="studio-h2">{% trans "Compared tools" %}</h2><button type="button" class="btn btn-ghost btn-sm" data-toggle-all="entry" data-text-open="{% trans "Open all" %}" data-text-close="{% trans "Fold all" %}" hidden></button></div>
                     <p class="studio-help mb-3">{% trans "Shown side by side in this order." %}</p>
                     <div data-rows="entry" data-template="entry-template" class="space-y-4">{% for entry in editor.entries %}{% include "studio/content/entry.html" %}{% endfor %}</div>
                     <button type="button" class="btn btn-dash w-full mt-4" data-add-row="entry">{% heroicon_outline "plus" size=18 aria_hidden="true" %}{% trans "Add tool" %}</button>
@@ -95,7 +95,7 @@
             {% endif %}
         </div>
 
-        <aside class="space-y-4" aria-label="{% trans "Settings and actions" %}">
+        <aside class="studio-editor-side" aria-label="{% trans "Settings and actions" %}">
             <section class="studio-panel" aria-labelledby="next-heading">
                 <h2 id="next-heading" class="studio-h3">{% trans "Next step" %}</h2>
                 {% include "studio/content/next_step.html" %}

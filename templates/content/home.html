@@ -1,79 +1,58 @@
-{# templates/content/home.html #}
 {% extends "base.html" %}
-{% load i18n static richtext %}
+{% load i18n %}
 
 {% block content %}
     {% comment %}
-        Beta 9.7 section order (returning users first):
-        Hero -> Current content -> Discover areas -> Featured Tools -> Author.
-        Only the order and presentation changed; every query, limit and
-        ordering behind these sections is untouched.
+        Order: what MentoroAI is and a search, the six areas for people who are
+        new here, then the current content for people who come back. The areas
+        are a compact directory, so current content stays within reach.
     {% endcomment %}
-
-    <!-- Hero / Intro -->
-    <section class="container mx-auto home-hero">
-        <div class="max-w-2xl mx-auto">
-            <h1 class="page-title pb-4">
-                MentoroAI - {% trans "Understand AI tools and use them effectively" %}
-            </h1>
-            <p class="text-base md:text-lg opacity-80">
+    <section class="home-hero">
+        <div>
+            <h1 class="page-title">{% trans "Understand AI tools and use them effectively" %}</h1>
+            <p class="page-lead mt-3 max-w-[60ch] text-base-content/85">
                 {% blocktrans %} Find the right tools, compare real alternatives, and follow practical guides
                     and prompts to apply AI confidently in everyday life.{% endblocktrans %}
             </p>
-            <div class="flex flex-wrap gap-3 mt-6 justify-center items-center">
-                {% if start_guide_url %}
-                    <a href="{{ start_guide_url }}" class="btn btn-primary btn-lg"
-                       aria-label="{% trans "Begin with the Starter Guide" %}">
-                        {% blocktrans %}Begin with the Starter Guide{% endblocktrans %}
-                    </a>
-                {% endif %}
-                <a href="{% url 'catalog:list' %}" class="btn btn-lg btn-outline"
-                   aria-label="{% trans "Discover AI Tools" %}">
-                    {% blocktrans %}Discover AI Tools{% endblocktrans %}
-                </a>
-            </div>
-            <p class="mt-6 text-sm text-base-content/70 flex flex-wrap justify-center items-center gap-x-5 gap-y-2">
-                <span>{% blocktrans count counter=public_inventory.counts.tools %}{{ counter }} AI tool{% plural %}{{ counter }} AI
-                    tools{% endblocktrans %}</span>
-                <span aria-hidden="true" class="opacity-50 px-1">&middot;</span>
-                <span>{% blocktrans count counter=public_inventory.counts.guides %}{{ counter }} guide{% plural %}{{ counter }}
-                    guides{% endblocktrans %}</span>
-                <span aria-hidden="true" class="opacity-50 px-1">&middot;</span>
-                <span>{% blocktrans count counter=public_inventory.counts.categories %}{{ counter }} category
-                    {% plural %}{{ counter }} categories {% endblocktrans %}</span>
-            </p>
+            <form role="search" method="get" action="{% url 'search:results' %}" class="search-field mt-5">
+                <label for="home-search" class="sr-only">{% trans "What are you looking for?" %}</label>
+                <input type="search" id="home-search" name="q" maxlength="100" class="input"
+                       placeholder="{% trans "What are you looking for?" %}">
+                <button type="submit" class="btn btn-primary">{% heroicon_mini "magnifying-glass" size=20 %}{% trans "Search" %}</button>
+            </form>
         </div>
+        <ul class="home-paths">
+            {% if start_guide_url %}
+                <li>
+                    <h2 class="font-semibold">{% trans "New to AI?" %}</h2>
+                    <a href="{{ start_guide_url }}" class="home-path-link">{% blocktrans %}Begin with the Starter Guide{% endblocktrans %}{% heroicon_mini "arrow-right" size=18 %}</a>
+                </li>
+            {% endif %}
+            <li>
+                <h2 class="font-semibold">{% trans "Already working with AI?" %}</h2>
+                <a href="{% url 'prompts:list' %}" class="home-path-link">{% trans "Find a prompt" %}{% heroicon_mini "arrow-right" size=18 %}</a>
+                <a href="{% url 'compare:index' %}" class="home-path-link">{% trans "Compare tools" %}{% heroicon_mini "arrow-right" size=18 %}</a>
+            </li>
+        </ul>
     </section>
 
-    <!-- New Content -->
-    <section class="container mx-auto home-section">
-        <div class="flex items-baseline justify-between mb-4">
-            <h2 class="home-section-heading">{% trans "Current content" %}
-                <span class="opacity-80 text-sm font-normal">
-                    <a class="link link-hover ml-2" href="{% url 'guides:list' %}">{% trans "Guides" %}</a> •
-                    <a class="link link-hover" href="{% url 'prompts:list' %}">{% trans "Prompts" %}</a> •
-                    <a class="link link-hover" href="{% url 'usecases:list' %}">{% trans "Usecases" %}</a> •
-                    <a class="link link-hover" href="{% url 'compare:index' %}">{% trans "Comparisons" %}</a>
-                </span>
-            </h2>
-        </div>
-        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {% include "partials/_entry_cards.html" %}
+
+    <section class="home-section" aria-labelledby="home-current-heading">
+        <h2 id="home-current-heading" class="home-section-heading">{% trans "Current content" %}</h2>
+        <div class="card-grid">
             {% for item in latest_items %}
                 {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.badge|lower date=item.date intro=item.teaser %}
             {% empty %}
-                <div class="alert">
-                    {% heroicon_solid "information-circle" size=20 class="mr-2" %}
-                    <span>{% trans "No published content yet." %}</span>
-                </div>
+                <div class="empty-state"><p>{% trans "No published content yet." %}</p></div>
             {% endfor %}
         </div>
     </section>
 
-    <!-- Personalized recommendations -->
     {% if recommended_items %}
-        <section class="container mx-auto home-section">
+        <section class="home-section">
             <h2 class="home-section-heading">{% trans "Recommended for you" %}</h2>
-            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div class="card-grid">
                 {% for item in recommended_items %}
                     {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.badge|lower date=item.date intro=item.teaser %}
                 {% endfor %}
@@ -81,64 +60,22 @@
         </section>
     {% endif %}
 
-    {% include "partials/_entry_cards.html" with card=c %}
-
-    <!-- Featured Tools -->
     {% if featured_tools %}
-        <section class="container mx-auto home-section">
-            <h2 class="home-section-heading">{% trans "Featured Tools" %}</h2>
-            <div class="grid gap-4 grid-cols-2 md:grid-cols-4">
+        <section class="home-section">
+            <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h2 class="home-section-heading !mb-0">{% trans "Featured Tools" %}</h2>
+                <a href="{% url 'catalog:list' %}" class="link link-hover font-semibold text-primary">{% trans "Discover AI Tools" %}</a>
+            </div>
+            <div class="card-grid is-narrow">
                 {% for t in featured_tools %}
-                    <a href="{% url 'catalog:detail' slug=t.slug %}"
-                       class="card border rounded-md hover:shadow-xl transition-shadow h-full">
-                        <div class="card-body">
-                            <div class="flex items-center gap-3">
-                                <div class="avatar">
-                                    {% if t.logo %}
-                                        <div class="w-10 h-10 rounded-full">
-                                            <img src="{{ t.logo.url }}" alt="{{ t.name }}" loading="lazy" decoding="async"
-                                                 width="40" height="40">
-                                        </div>
-                                    {% else %}
-                                        <div class="w-10 h-10 rounded-full ring-1 ring-base-300">
-                                            <div class="flex h-full w-full items-center justify-center bg-base-200 text-lg font-semibold">
-                                                {{ t.name|first|upper }}
-                                            </div>
-                                        </div>
-                                    {% endif %}
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold leading-tight">{{ t.name }}</h3>
-                                    {% if t.vendor %}<p class="text-sm opacity-70">{{ t.vendor }}</p>{% endif %}
-                                </div>
-                            </div>
-                            {% if t.short_description %}
-                                <p class="opacity-80 mt-3 line-clamp-2">{{ t.short_description|richtext|safe|truncatewords_html:12 }}</p>{% endif %}
-                            <div class="card-actions mt-4 justify-between items-center">
-                                {% if t.rating %}
-                                    <span class="badge badge-primary badge-outline"
-                                          aria-label="{% trans "Rating" %}">{{ t.rating }}★</span>
-                                {% endif %}
-                                <span class="btn btn-sm btn-block btn-primary">{% trans "Details" %}</span>
-                            </div>
-                        </div>
-                    </a>
+                    {% include "partials/_tool_card.html" %}
                 {% endfor %}
             </div>
         </section>
     {% endif %}
 
-    <section class="container mx-auto home-section">
+    <section class="home-section">
         {% include "partials/author_info_card.html" %}
     </section>
-
-    <!-- Open the modal using ID.showModal() method -->
-    <div class="fab">
-        <button type="button" class="btn btn-lg md:btn-xl btn-circle btn-info" onclick="featuresmodal.showModal()"
-                aria-haspopup="dialog" aria-controls="featuresmodal"
-                aria-label="{% trans "View roadmap" %}">
-            {% heroicon_outline "light-bulb" size=32 %}
-        </button>
-    </div>
     {% include "partials/features_open.html" %}
 {% endblock %}

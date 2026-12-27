@@ -1,98 +1,35 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n %}
 {% block content %}
-    <div class="max-w-2xl mx-auto">
-        <header class="mb-6 card-header-glossary">
-            <h1 class="page-title">{% trans "AI Glossary" %}</h1>
-            <p class="page-lead text-base-content/80 mt-2">
-                {% trans "Explanations of terms from the broad field of AI" %}
-            </p>
-        </header>
+    <div class="max-w-4xl mx-auto">
+        {% trans "AI Glossary" as page_title %}
+        {% trans "Explanations of terms from the broad field of AI" as page_lead %}
+        {% include "partials/_page_head.html" with kind="glossary" title=page_title lead=page_lead %}
 
-        <!-- Search input with HTMX Autocomplete -->
-        <label class="input w-full">
-            {% heroicon_solid "magnifying-glass" class="opacity-70" %}
-            <input type="search" name="q" value="{{ q }}" placeholder="{% trans "Search term..." %}" class="grow"
+        {# htmx suggests terms while typing; without it the form simply searches. #}
+        <form role="search" method="get" action="{% url 'glossary:list' %}" class="search-field">
+            <label for="glossary-search" class="sr-only">{% trans "Search term..." %}</label>
+            <input type="search" id="glossary-search" name="q" value="{{ q }}" class="input" autocomplete="off"
+                   placeholder="{% trans "Search term..." %}"
                    hx-get="{% url 'glossary:autocomplete' %}" hx-trigger="keyup changed delay:250ms, input"
-                   hx-target="#live-results" hx-swap="innerHTML"/>
-        </label>
-        <div id="live-results" class="mt-2"></div>
+                   hx-target="#live-results" hx-swap="innerHTML">
+            <button type="submit" class="btn btn-primary">{% trans "Search" %}</button>
+        </form>
+        <div id="live-results" class="mt-2 max-w-xl empty:hidden" aria-live="polite"></div>
 
-
-        <!-- A–Z Navigation -->
-        <div class="flex flex-wrap gap-2">
-            <a href="{% url 'glossary:list' %}"
-               class="btn btn-sm touch-target {% if not letter %}btn-primary{% else %}btn-ghost{% endif %}"
-               aria-label="{% trans "Show all terms" %}">
-                {% trans "All" %}
-            </a>
+        <nav class="letter-nav" aria-label="{% trans "Terms by letter" %}">
+            <a href="{% url 'glossary:list' %}" {% if not letter %}aria-current="true"{% endif %}
+               aria-label="{% trans "Show all terms" %}">{% trans "All" %}</a>
             {% for L in letters %}
-                <a href="{% url 'glossary:list' %}?letter={{ L }}"
-                   class="btn btn-sm touch-target {% if letter == L %}btn-primary{% else %}btn-ghost{% endif %}"
-                   aria-label="{% trans "Show terms with letter " %}{{ L }}">
-                    {{ L }}
-                </a>
+                <a href="{% url 'glossary:list' %}?letter={{ L }}" {% if letter == L %}aria-current="true"{% endif %}
+                   aria-label="{% trans "Show terms with letter " %}{{ L }}">{{ L }}</a>
             {% endfor %}
-        </div>
+        </nav>
 
-        <!-- Pagination -->
-        {% if is_paginated %}
-            <div class="mt-4 lg:mt-6 flex gap-2">
-                {% if page_obj.has_previous %}
-                    <a href="?page={{ page_obj.previous_page_number }}&q={{ q }}&letter={{ letter }}" class="btn btn-sm touch-target"
-                       aria-label="{% trans 'Previous Page' %}">
-                        {% heroicon_outline "chevron-double-left" %} {% trans "Previous" %}
-                    </a>
-                {% else %}
-                    <button class="btn btn-sm touch-target btn-disabled">
-                        {% heroicon_outline "chevron-double-left" %} {% trans "Previous" %}
-                    </button>
-                {% endif %}
-                <div class="btn btn-sm btn-ghost touch-target">{% trans "Site" %} {{ page_obj.number }}
-                    / {{ page_obj.paginator.num_pages }}</div>
-                {% if page_obj.has_next %}
-                    <a href="?page={{ page_obj.next_page_number }}&q={{ q }}&letter={{ letter }}" class="btn btn-sm touch-target"
-                       aria-label="{% trans 'Next Page' %}">
-                        {% trans "Next" %} {% heroicon_outline "chevron-double-right" %}
-                    </a>
-                {% else %}
-                    <button class="btn btn-sm touch-target btn-disabled">
-                        {% trans "Next" %} {% heroicon_outline "chevron-double-right" %}
-                    </button>
-                {% endif %}
-            </div>
-        {% endif %}
-
-        <!-- Server-rendered Ergebnisliste (voll) -->
         <div id="full-list">
             {% include "glossary/glossary_results.html" with terms=terms %}
         </div>
 
-        <!-- Pagination -->
-        {% if is_paginated %}
-            <div class="mt-4 lg:mt-6 flex gap-2">
-                {% if page_obj.has_previous %}
-                    <a href="?page={{ page_obj.previous_page_number }}&q={{ q }}&letter={{ letter }}"
-                       class="btn btn-sm touch-target" aria-label="{% trans 'Previous Page' %}">
-                        {% heroicon_outline "chevron-double-left" %} {% trans "Previous" %}
-                    </a>
-                {% else %}
-                    <button class="btn btn-sm touch-target btn-disabled">
-                        {% heroicon_outline "chevron-double-left" %} {% trans "Previous" %}
-                    </button>
-                {% endif %}
-                <div class="btn btn-sm btn-ghost touch-target">Seite {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</div>
-                {% if page_obj.has_next %}
-                    <a href="?page={{ page_obj.next_page_number }}&q={{ q }}&letter={{ letter }}"
-                       class="btn btn-sm touch-target" aria-label="{% trans 'Next Page' %}">
-                        {% trans "Next" %} {% heroicon_outline "chevron-double-right" %}
-                    </a>
-                {% else %}
-                    <button class="btn btn-sm touch-target btn-disabled">
-                        {% trans "Next" %} {% heroicon_outline "chevron-double-right" %}
-                    </button>
-                {% endif %}
-            </div>
-        {% endif %}
+        {% include "partials/pagination.html" with query=q %}
     </div>
 {% endblock %}

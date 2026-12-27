@@ -1,72 +1,55 @@
-{% extends "base.html" %} {% load i18n static richtext %}
+{% extends "base.html" %}
+{% load i18n richtext outline %}
+
 {% block content %}
-    <div class="max-w-5xl mx-auto">
-        <div class="detail-reading-header">
-            {% include "partials/breadcrumbs.html" %}
-        </div>
-        <article class="prose reading-column">
-            <header class="mb-6">
-                <h1 class="page-title">{{ display_title }}</h1>
-                <div class="mt-2 flex flex-wrap items-center gap-3 text-sm text-base-content/80">
-                    {% if object.reading_time %}
-                        <span class="inline-flex items-center gap-1">
-                            {% heroicon_outline "clock" size=16 %} {% blocktrans %}Reading time: {% endblocktrans %}
-                            {{ object.reading_time }}&nbsp;min
-                        </span>
-                    {% endif %}
-                    {% if object.published_at %}
-                        <time datetime="{{ object.published_at|date:'c' }}" class="inline-flex items-center gap-1 whitespace-nowrap">
-                            {% heroicon_outline "calendar-days" size=16 %}{% trans "Published: " %} {{ object.published_at|date:"d.m.Y" }}
-                        </time>
-                        {% if object.public_updated_at %}
-                            <time datetime="{{ object.public_updated_at|date:'c' }}" class="inline-flex items-center gap-1 whitespace-nowrap">
-                                {% trans "Last Updated: " %} {{ object.public_updated_at|date:"d.m.Y" }}
-                            </time>
-                        {% endif %}
-                    {% endif %}
-                </div>
-                {% if object.author %}
-                    <div>
-                        <div class="text-sm text-base-content/80 inline-flex items-center gap-1">
-                            {% heroicon_outline "user" size=16 %} {% trans "Author: " %}
-                            <span>{{ object.author.get_full_name|default:object.author.username }}</span>
-                        </div>
-                    </div>
-                {% endif %}
-            </header>
-
-            {% if display_intro %}
-                <div class="page-lead">{{ display_intro|richtext|safe }}</div>
-                <div class="divider"></div>
-            {% endif %}
-            <div class="content">
-                {{ display_body|richtext|safe }}
+    {% outline display_body display_sections as text %}
+    <article class="max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}">
+        <div class="detail-head">
+            <div class="detail-reading-header">
+                {% include "partials/breadcrumbs.html" %}
             </div>
-            {% for section in display_sections %}
-                <div class="divider"></div>
-                <div>
-                    <h2>{{ section.title }}</h2>
-                    {% if section.body %}
-                        <div>{{ section.body|richtext|safe }}</div>
-                    {% endif %}
-                </div>
-                <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                    {% for item in section.items %}
-                        {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.kind intro=item.teaser %}
-                    {% endfor %}
+            <div class="prose reading-column">
+                <header class="mb-6">
+                    <h1 class="page-title">{{ display_title }}</h1>
+                    {% include "partials/_detail_meta.html" with author=object.author %}
+                </header>
+                {% if display_intro %}<div class="page-lead">{{ display_intro|richtext|safe }}</div>{% endif %}
+            </div>
+        </div>
+        {% if text.entries %}{% include "partials/_outline.html" with entries=text.entries %}{% endif %}
+        <div class="detail-body">
+            <div class="prose reading-column">
+                <div class="content">
+                    {{ text.body }}
                 </div>
 
-            {% endfor %}
-        </article>
-        {% if related_guides %}
-            <section class="mt-10">
-                <h2 class="section-title mb-4">{% trans "Related Guides" %}</h2>
-                <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    {% for item in related_guides %}
-                        {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.badge|lower date=item.date intro=item.teaser %}
-                    {% endfor %}
-                </div>
-            </section>
-        {% endif %}
-    </div>
+                {% for entry in text.sections %}
+                    <section class="mt-10">
+                        <h2 id="{{ entry.anchor }}">{{ entry.section.title }}</h2>
+                        {% if entry.section.body %}
+                            <div>{{ entry.section.body|richtext|safe }}</div>
+                        {% endif %}
+                        {% if entry.section.items %}
+                            <div class="card-grid not-prose">
+                                {% for item in entry.section.items %}
+                                    {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.kind intro=item.teaser %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </section>
+                {% endfor %}
+            </div>
+        </div>
+    </article>
+
+    {% if related_guides %}
+        <section class="detail-section max-w-5xl mx-auto">
+            <h2 class="section-title">{% trans "Related Guides" %}</h2>
+            <div class="card-grid">
+                {% for item in related_guides %}
+                    {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.badge|lower date=item.date intro=item.teaser %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
 {% endblock %}

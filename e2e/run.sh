@@ -19,7 +19,7 @@ export DJANGO_SETTINGS_MODULE=e2e.settings
 "$PYTHON" manage.py migrate --noinput -v 0
 "$PYTHON" manage.py flush --noinput -v 0
 "$PYTHON" manage.py compilemessages -v 0
-"$PYTHON" manage.py shell -v 0 -c "from e2e.demo_data import create; create()"
+"$PYTHON" manage.py shell -v 0 -c "from e2e.demo_data import create; create(); from e2e.showcase import create as showcase; showcase()"
 
 "$PYTHON" manage.py runserver "$PORT" --noreload > "$E2E_MEDIA_ROOT.log" 2>&1 &
 server=$!

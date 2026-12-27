@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 04:10+0100\n"
+"POT-Creation-Date: 2026-12-27 05:17+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -37,13 +37,14 @@ msgid "Slug"
 msgstr ""
 
 #: catalog/models.py:22 glossary/models.py:16
+#: templates/compare/comparison_list.html:19
 #: templates/studio/blueprints/picker.html:2
 msgid "Category"
 msgstr ""
 
 #: catalog/models.py:23 studio/documents.py:151 studio/forms/content.py:157
 #: studio/forms/reference.py:53 studio/views/reference.py:436
-#: templates/catalog/tool_detail.html:62 templates/catalog/tool_list.html:136
+#: templates/catalog/tool_detail.html:49 templates/catalog/tool_list.html:48
 #: templates/studio/base.html:66
 msgid "Categories"
 msgstr ""
@@ -115,26 +116,26 @@ msgstr ""
 
 #: catalog/views.py:65
 msgid ""
-"Discover AI tools for productivity, marketing, coding, creatives and more to "
-"find the best match for your needs."
+"Discover AI tools for productivity, marketing, coding, creatives and more to"
+" find the best match for your needs."
 msgstr ""
 
-#: catalog/views.py:102 catalog/views.py:201
-msgid "Catalog"
+#: catalog/views.py:102 catalog/views.py:200 search/presentation.py:30
+#: templates/base.html:247 templates/content/what-to-find.html:22
+#: templates/partials/_editorial_card.html:47
+#: templates/partials/_entry_cards.html:35
+#: templates/partials/_nav_links.html:5
+msgid "Tools"
 msgstr ""
 
-#: catalog/views.py:103 catalog/views.py:202
-msgid "All tools"
-msgstr ""
-
-#: catalog/views.py:143
+#: catalog/views.py:142
 msgid "Tool does not exist"
 msgstr ""
 
-#: catalog/views.py:154
+#: catalog/views.py:153
 msgid ""
-"This AI tool enhances modern workflows and helps streamline key tasks across "
-"various use cases. "
+"This AI tool enhances modern workflows and helps streamline key tasks across"
+" various use cases. "
 msgstr ""
 
 #: compare/models.py:141 guides/models.py:82 guides/models.py:235
@@ -235,21 +236,21 @@ msgstr ""
 msgid "Tool comparison entries"
 msgstr ""
 
-#: compare/views.py:252 templates/compare/comparison_list.html:6
+#: compare/views.py:252 templates/compare/comparison_list.html:5
 msgid "AI tool comparisons"
 msgstr ""
 
-#: compare/views.py:254 templates/compare/comparison_list.html:8
+#: compare/views.py:254 templates/compare/comparison_list.html:6
 msgid ""
 "Side-by-side comparisons of AI tools to help you understand strengths, "
 "weaknesses and special features."
 msgstr ""
 
 #: compare/views.py:288 compare/views.py:412 search/presentation.py:37
-#: studio/content_types.py:74 templates/base.html:139 templates/base.html:171
-#: templates/base.html:286 templates/content/home.html:57
-#: templates/content/what-to-find.html:36
-#: templates/partials/_entry_cards.html:85 templates/studio/base.html:58
+#: studio/content_types.py:74 templates/base.html:248
+#: templates/content/what-to-find.html:23
+#: templates/partials/_entry_cards.html:46
+#: templates/partials/_nav_links.html:6 templates/studio/base.html:58
 msgid "Comparisons"
 msgstr ""
 
@@ -269,8 +270,8 @@ msgstr ""
 
 #: content/views/legal.py:46
 msgid ""
-"Legal notice (Impressum) for MentoroAI with information according to § 5 TMG "
-"and contact details."
+"Legal notice (Impressum) for MentoroAI with information according to § 5 TMG"
+" and contact details."
 msgstr ""
 
 #: content/views/legal.py:53 templates/legal/privacy_policy.html:5
@@ -309,8 +310,8 @@ msgstr ""
 
 #: content/views/legal.py:82
 msgid ""
-"Information on copyright, open-source license (GPLv3) and use of content and "
-"trademarks for MentoroAI."
+"Information on copyright, open-source license (GPLv3) and use of content and"
+" trademarks for MentoroAI."
 msgstr ""
 
 #: core/models/notifications.py:21
@@ -575,10 +576,9 @@ msgstr ""
 
 #: guides/models.py:100 guides/presentation.py:266 guides/views.py:115
 #: guides/views.py:205 search/presentation.py:31 studio/content_types.py:41
-#: templates/base.html:123 templates/base.html:155 templates/base.html:283
-#: templates/content/home.html:54 templates/content/what-to-find.html:32
-#: templates/guides/guide_list.html:7 templates/partials/_entry_cards.html:33
-#: templates/studio/base.html:55
+#: templates/base.html:245 templates/content/what-to-find.html:19
+#: templates/guides/guide_list.html:6 templates/partials/_entry_cards.html:13
+#: templates/partials/_nav_links.html:3 templates/studio/base.html:55
 msgid "Guides"
 msgstr ""
 
@@ -616,8 +616,8 @@ msgstr ""
 
 #: guides/views.py:97
 msgid ""
-"Browse practical AI guides and tutorials to learn step by step how to use AI "
-"tools in everyday life and work."
+"Browse practical AI guides and tutorials to learn step by step how to use AI"
+" tools in everyday life and work."
 msgstr ""
 
 #: newsletter/forms.py:10 newsletter/forms.py:64
@@ -632,7 +632,7 @@ msgstr ""
 msgid "Reason (optional)"
 msgstr ""
 
-#: newsletter/views.py:25 templates/base.html:335
+#: newsletter/views.py:25 templates/base.html:298
 msgid "Newsletter"
 msgstr ""
 
@@ -690,15 +690,15 @@ msgstr ""
 #: prompts/models.py:81 prompts/views.py:203 search/presentation.py:32
 #: studio/content_types.py:51 studio/views/content.py:436
 #: templates/partials/_editorial_card.html:9
-#: templates/prompts/prompt_detail.html:52
+#: templates/prompts/prompt_detail.html:24
 msgid "Prompt"
 msgstr ""
 
 #: prompts/models.py:82 prompts/presentation.py:103 prompts/views.py:111
 #: prompts/views.py:202 search/presentation.py:32 studio/content_types.py:52
-#: templates/base.html:127 templates/base.html:159 templates/base.html:284
-#: templates/content/home.html:55 templates/content/what-to-find.html:33
-#: templates/partials/_entry_cards.html:46 templates/prompts/prompt_list.html:6
+#: templates/base.html:246 templates/content/what-to-find.html:20
+#: templates/partials/_entry_cards.html:24
+#: templates/partials/_nav_links.html:4 templates/prompts/prompt_list.html:5
 #: templates/studio/base.html:56
 msgid "Prompts"
 msgstr ""
@@ -717,22 +717,15 @@ msgstr ""
 msgid "Tool"
 msgstr ""
 
-#: search/presentation.py:30 templates/base.html:135 templates/base.html:167
-#: templates/base.html:282 templates/content/what-to-find.html:35
-#: templates/partials/_editorial_card.html:55
-#: templates/partials/_entry_cards.html:72
-msgid "Tools"
-msgstr ""
-
 #: search/presentation.py:34 studio/content_types.py:62
 #: studio/views/content.py:436 templates/partials/_editorial_card.html:11
 #: usecases/views.py:222
 msgid "Use case"
 msgstr ""
 
-#: search/presentation.py:34 studio/content_types.py:63 templates/base.html:131
-#: templates/base.html:163 templates/base.html:285
-#: templates/partials/_entry_cards.html:59 templates/studio/base.html:57
+#: search/presentation.py:34 studio/content_types.py:63
+#: templates/base.html:249 templates/partials/_entry_cards.html:57
+#: templates/partials/_nav_links.html:7 templates/studio/base.html:57
 msgid "Use cases"
 msgstr ""
 
@@ -749,65 +742,68 @@ msgstr ""
 msgid "Find practical AI tools, guides, prompts, use cases, and comparisons."
 msgstr ""
 
-#: search/templates/search/results.html:24
+#: search/templates/search/results.html:14 templates/404.html:22
+#: templates/404.html:24 templates/content/home.html:19
+#: templates/content/home.html:21
 msgid "What are you looking for?"
 msgstr ""
 
-#: search/templates/search/results.html:35 templates/base.html:186
-#: templates/catalog/tool_list.html:43 templates/catalog/tool_list.html:65
-#: templates/catalog/tool_list.html:66
-#: templates/compare/comparison_list.html:38
-#: templates/compare/comparison_list.html:39
+#: search/templates/search/results.html:23 templates/404.html:25
+#: templates/base.html:149 templates/catalog/tool_list.html:14
+#: templates/catalog/tool_list.html:36
+#: templates/compare/comparison_list.html:11
+#: templates/compare/comparison_list.html:28 templates/content/home.html:22
+#: templates/glossary/glossary_list.html:16
 #: templates/studio/content/list.html:14 templates/studio/media/library.html:9
 #: templates/studio/media/picker.html:3 templates/studio/reference/list.html:6
 msgid "Search"
 msgstr ""
 
-#: search/templates/search/results.html:42
+#: search/templates/search/results.html:30
 msgid "Search is temporarily unavailable."
 msgstr ""
 
-#: search/templates/search/results.html:43
+#: search/templates/search/results.html:31
 msgid "Please try again in a moment."
 msgstr ""
 
-#: search/templates/search/results.html:49
+#: search/templates/search/results.html:37
 msgid "Enter at least 2 characters to search across Mentoro AI."
 msgstr ""
 
-#: search/templates/search/results.html:53
+#: search/templates/search/results.html:41
 msgid "Enter a search term."
 msgstr ""
 
-#: search/templates/search/results.html:56
+#: search/templates/search/results.html:44
 msgid "Enter at least 2 characters."
 msgstr ""
 
-#: search/templates/search/results.html:59
+#: search/templates/search/results.html:47
 msgid "Use no more than 100 characters."
 msgstr ""
 
-#: search/templates/search/results.html:64
+#: search/templates/search/results.html:52
 #, python-format
 msgid "No results for “%(query)s”"
 msgstr ""
 
-#: search/templates/search/results.html:67
+#: search/templates/search/results.html:55
 msgid "Try another search term or use fewer words."
 msgstr ""
 
-#: search/templates/search/results.html:73
+#: search/templates/search/results.html:61
 msgid "Search results"
 msgstr ""
 
-#: search/templates/search/results.html:76
+#: search/templates/search/results.html:64
 #, python-format
 msgid "%(counter)s result for “%(query)s”"
 msgid_plural "%(counter)s results for “%(query)s”"
 msgstr[0] ""
 msgstr[1] ""
 
-#: search/templates/search/results.html:79
+#: search/templates/search/results.html:67
 msgid "Results by type"
 msgstr ""
 
@@ -881,7 +877,7 @@ msgid "Heading"
 msgstr ""
 
 #: studio/documents.py:87 studio/forms/content.py:53
-#: templates/compare/comparison_detail.html:84
+#: templates/compare/comparison_detail.html:47
 msgid "Strengths"
 msgstr ""
 
@@ -1018,8 +1014,8 @@ msgstr ""
 
 #: studio/forms/content.py:190
 msgid ""
-"Shown first in the guide list and linked on the homepage. Only one published "
-"guide can be the starter guide."
+"Shown first in the guide list and linked on the homepage. Only one published"
+" guide can be the starter guide."
 msgstr ""
 
 #: studio/forms/content.py:201
@@ -1096,8 +1092,8 @@ msgid ""
 "%(count)d example from a blueprint is still in the text. Please replace or "
 "remove it."
 msgid_plural ""
-"%(count)d examples from a blueprint are still in the text. Please replace or "
-"remove them."
+"%(count)d examples from a blueprint are still in the text. Please replace or"
+" remove them."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -1123,15 +1119,15 @@ msgstr ""
 
 #: studio/forms/reference.py:39
 msgid ""
-"Comma-separated: two-letter codes such as en, de, fr, full names for others, "
-"“+” for more."
+"Comma-separated: two-letter codes such as en, de, fr, full names for others,"
+" “+” for more."
 msgstr ""
 
 #: studio/forms/reference.py:50
 msgid "Provider"
 msgstr ""
 
-#: studio/forms/reference.py:51 templates/catalog/tool_list.html:222
+#: studio/forms/reference.py:51 templates/partials/_tool_card.html:29
 msgid "Website"
 msgstr ""
 
@@ -1280,8 +1276,8 @@ msgstr ""
 #: studio/messages.py:20 studio/views/content.py:403
 #: studio/views/reference.py:324 studio/views/revisions.py:121
 msgid ""
-"Something changed since you opened this page. Please check the current state "
-"and try again."
+"Something changed since you opened this page. Please check the current state"
+" and try again."
 msgstr ""
 
 #: studio/messages.py:21
@@ -1296,8 +1292,8 @@ msgstr ""
 
 #: studio/messages.py:23
 msgid ""
-"This was submitted before reviews recorded their exact content, so it has to "
-"be submitted for review again."
+"This was submitted before reviews recorded their exact content, so it has to"
+" be submitted for review again."
 msgstr ""
 
 #: studio/messages.py:24
@@ -1351,13 +1347,11 @@ msgstr ""
 msgid "deleted category"
 msgstr ""
 
-#: studio/state.py:14 templates/catalog/tool_detail.html:102
-#: templates/catalog/tool_list.html:172
+#: studio/state.py:14 templates/partials/_language_name.html:2
 msgid "German"
 msgstr ""
 
-#: studio/state.py:14 templates/catalog/tool_detail.html:104
-#: templates/catalog/tool_list.html:174
+#: studio/state.py:14 templates/partials/_language_name.html:2
 msgid "English"
 msgstr ""
 
@@ -1448,7 +1442,8 @@ msgstr ""
 
 #: studio/views/content.py:229
 msgid ""
-"Saved as a draft. The published version stays online until you publish again."
+"Saved as a draft. The published version stays online until you publish "
+"again."
 msgstr ""
 
 #: studio/views/content.py:231
@@ -1583,8 +1578,8 @@ msgstr ""
 
 #: studio/views/reference.py:426
 msgid ""
-"Its pricing plans and affiliate programmes are deleted as well. Content that "
-"mentions the tool stays, without the link."
+"Its pricing plans and affiliate programmes are deleted as well. Content that"
+" mentions the tool stays, without the link."
 msgstr ""
 
 #: studio/views/reference.py:437
@@ -1613,10 +1608,10 @@ msgstr ""
 msgid "Prompts and tools stay, they just lose this tag."
 msgstr ""
 
-#: studio/views/reference.py:503 templates/base.html:119
-#: templates/base.html:151 templates/base.html:287
-#: templates/content/what-to-find.html:31
-#: templates/partials/_entry_cards.html:21 templates/studio/base.html:68
+#: studio/views/reference.py:503 templates/base.html:250
+#: templates/content/what-to-find.html:18
+#: templates/partials/_entry_cards.html:68
+#: templates/partials/_nav_links.html:8 templates/studio/base.html:68
 msgid "Glossary"
 msgstr ""
 
@@ -1709,27 +1704,26 @@ msgstr ""
 msgid "Bad request – MentoroAI"
 msgstr ""
 
-#: templates/400.html:12
+#: templates/400.html:11
 msgid "Error 400"
 msgstr ""
 
-#: templates/400.html:16
+#: templates/400.html:14
 msgid "The request could not be processed."
 msgstr ""
 
-#: templates/400.html:20
+#: templates/400.html:18
 msgid ""
-"The page you tried to access could not be understood. The link may be broken "
-"or\n"
+"The page you tried to access could not be understood. The link may be broken or\n"
 "                    incomplete."
 msgstr ""
 
-#: templates/400.html:26 templates/403.html:25 templates/404.html:25
-#: templates/500.html:25
+#: templates/400.html:24 templates/403.html:23 templates/404.html:30
+#: templates/500.html:23
 msgid "Go to homepage"
 msgstr ""
 
-#: templates/400.html:29
+#: templates/400.html:27
 msgid "Browse guides"
 msgstr ""
 
@@ -1737,24 +1731,24 @@ msgstr ""
 msgid "Access denied – MentoroAI"
 msgstr ""
 
-#: templates/403.html:12
+#: templates/403.html:11
 msgid "Error 403"
 msgstr ""
 
-#: templates/403.html:16
+#: templates/403.html:14
 msgid "You don't have permission to access this page."
 msgstr ""
 
-#: templates/403.html:20
+#: templates/403.html:18
 msgid ""
 "You may not have the required permissions or you might not be logged in."
 msgstr ""
 
-#: templates/403.html:28
+#: templates/403.html:26
 msgid "Log in"
 msgstr ""
 
-#: templates/403.html:33
+#: templates/403.html:31
 msgid "If you believe this is a mistake, please contact us."
 msgstr ""
 
@@ -1762,27 +1756,27 @@ msgstr ""
 msgid "Page not found – MentoroAI"
 msgstr ""
 
-#: templates/404.html:12
+#: templates/404.html:11
 msgid "Error 404"
 msgstr ""
 
-#: templates/404.html:16
+#: templates/404.html:14
 msgid "We couldn't find this page."
 msgstr ""
 
-#: templates/404.html:20
+#: templates/404.html:18
 msgid "The URL you requested does not exist anymore or might have been moved."
 msgstr ""
 
-#: templates/404.html:28
+#: templates/404.html:33
 msgid "Browse all guides"
 msgstr ""
 
-#: templates/404.html:31
+#: templates/404.html:36
 msgid "Discover AI tools"
 msgstr ""
 
-#: templates/404.html:36
+#: templates/404.html:41
 msgid ""
 "Tip: Check the URL for mistakes or use the search feature to find content."
 msgstr ""
@@ -1791,25 +1785,25 @@ msgstr ""
 msgid "Internal server error – MentoroAI"
 msgstr ""
 
-#: templates/500.html:12
+#: templates/500.html:11
 msgid "Error 500"
 msgstr ""
 
-#: templates/500.html:16
+#: templates/500.html:14
 msgid "Something went wrong on our side."
 msgstr ""
 
-#: templates/500.html:20
+#: templates/500.html:18
 msgid ""
-"An unexpected error occurred. Our team has been notified and is looking into "
-"it."
+"An unexpected error occurred. Our team has been notified and is looking into"
+" it."
 msgstr ""
 
-#: templates/500.html:28
+#: templates/500.html:26
 msgid "Reload page"
 msgstr ""
 
-#: templates/500.html:33
+#: templates/500.html:31
 msgid ""
 "If this continues, feel free to contact us and describe what you were doing "
 "before the error happened."
@@ -1819,40 +1813,38 @@ msgstr ""
 msgid "Third-party authentication"
 msgstr ""
 
-#: templates/account/3rdparty.html:22
+#: templates/account/3rdparty.html:18
 msgid "Continue with third-party login"
 msgstr ""
 
-#: templates/account/3rdparty.html:26
+#: templates/account/3rdparty.html:22
 msgid ""
 "\n"
-"                    This action requires you to authenticate again with your "
-"connected\n"
+"                    This action requires you to authenticate again with your connected\n"
 "                    third-party account (such as Google or GitHub).\n"
 "                "
 msgstr ""
 
-#: templates/account/3rdparty.html:38
+#: templates/account/3rdparty.html:34
 #, python-format
 msgid ""
 "\n"
-"                            Continue by confirming your %(provider_name)s "
-"login.\n"
+"                            Continue by confirming your %(provider_name)s login.\n"
 "                        "
 msgstr ""
 
-#: templates/account/3rdparty.html:44
+#: templates/account/3rdparty.html:40
 msgid "Continue by confirming your external login."
 msgstr ""
 
-#: templates/account/3rdparty.html:53 templates/account/reauthenticate.html:43
+#: templates/account/3rdparty.html:49 templates/account/reauthenticate.html:38
 #: templates/studio/partials/dialogs.html:6
 msgid "Continue"
 msgstr ""
 
-#: templates/account/3rdparty.html:59 templates/account/email_confirm.html:61
-#: templates/account/verification_sent.html:48
-#: templates/account/verified_email_required.html:44
+#: templates/account/3rdparty.html:55 templates/account/email_confirm.html:58
+#: templates/account/verification_sent.html:45
+#: templates/account/verified_email_required.html:41
 msgid "Back to login"
 msgstr ""
 
@@ -1860,100 +1852,86 @@ msgstr ""
 msgid "Account dashboard"
 msgstr ""
 
-#: templates/account/dashboard.html:18
+#: templates/account/dashboard.html:15
 msgid "Your MentoroAI account"
 msgstr ""
 
-#: templates/account/dashboard.html:21
-msgid "Manage your e-mail, password and connected services in one place."
+#: templates/account/dashboard.html:18
+msgid "Author name"
 msgstr ""
 
-#: templates/account/dashboard.html:58
-msgid "Account overview"
-msgstr ""
-
-#: templates/account/dashboard.html:62
-msgid "E-mail"
-msgstr ""
-
-#: templates/account/dashboard.html:68
-msgid "Username"
-msgstr ""
-
-#: templates/account/dashboard.html:74
-msgid "Member since"
-msgstr ""
-
-#: templates/account/dashboard.html:85
+#: templates/account/dashboard.html:19
 msgid "This name can be shown as the author name on your published content."
 msgstr ""
 
-#: templates/account/dashboard.html:89
+#: templates/account/dashboard.html:25
 msgid "First name"
 msgstr ""
 
-#: templates/account/dashboard.html:102
+#: templates/account/dashboard.html:25
 msgid "Last name"
 msgstr ""
 
-#: templates/account/dashboard.html:116
+#: templates/account/dashboard.html:30
 msgid "Save author name"
 msgstr ""
 
-#: templates/account/dashboard.html:126
+#: templates/account/dashboard.html:35
+msgid "Account overview"
+msgstr ""
+
+#: templates/account/dashboard.html:38
+msgid "E-mail"
+msgstr ""
+
+#: templates/account/dashboard.html:42
+msgid "Username"
+msgstr ""
+
+#: templates/account/dashboard.html:46
+msgid "Member since"
+msgstr ""
+
+#: templates/account/dashboard.html:53
 msgid "Security"
 msgstr ""
 
-#: templates/account/dashboard.html:129
-msgid "Update your password and keep your account secure."
-msgstr ""
-
-#: templates/account/dashboard.html:135
+#: templates/account/dashboard.html:57
 msgid "Change your current password."
 msgstr ""
 
-#: templates/account/dashboard.html:138
-#: templates/account/password_change.html:17
+#: templates/account/dashboard.html:58
+#: templates/account/password_change.html:14
 msgid "Change password"
 msgstr ""
 
-#: templates/account/dashboard.html:144
+#: templates/account/dashboard.html:60
 msgid "Set a password in addition to social login."
 msgstr ""
 
-#: templates/account/dashboard.html:147 templates/account/password_set.html:5
-#: templates/account/password_set.html:53
+#: templates/account/dashboard.html:61 templates/account/password_set.html:5
+#: templates/account/password_set.html:44
 msgid "Set password"
 msgstr ""
 
-#: templates/account/dashboard.html:159
-#: templates/socialaccount/connections.html:5
-#: templates/socialaccount/connections.html:17
-msgid "Connected services"
-msgstr ""
-
-#: templates/account/dashboard.html:163
+#: templates/account/dashboard.html:65
 #: templates/socialaccount/connections.html:20
 msgid ""
 "Manage which external services (e.g. Google, GitHub) are linked to your "
 "MentoroAI account."
 msgstr ""
 
-#: templates/account/dashboard.html:168
+#: templates/account/dashboard.html:66
 msgid "Manage connections"
 msgstr ""
 
-#: templates/account/dashboard.html:179
-msgid "Danger zone"
-msgstr ""
-
-#: templates/account/dashboard.html:182
+#: templates/account/dashboard.html:69
 msgid ""
 "If you no longer want to use MentoroAI, you can log out or contact us to "
 "remove your account data."
 msgstr ""
 
-#: templates/account/dashboard.html:186
+#: templates/account/dashboard.html:70
 msgid "Log out"
 msgstr ""
 
@@ -1961,31 +1939,31 @@ msgstr ""
 msgid "Email Addresses"
 msgstr ""
 
-#: templates/account/email.html:17
+#: templates/account/email.html:14
 msgid "Email addresses"
 msgstr ""
 
-#: templates/account/email.html:19
+#: templates/account/email.html:16
 msgid "Manage the email addresses linked to your account."
 msgstr ""
 
-#: templates/account/email.html:32
+#: templates/account/email.html:29
 msgid "Primary"
 msgstr ""
 
-#: templates/account/email.html:35
+#: templates/account/email.html:32
 msgid "Verified"
 msgstr ""
 
-#: templates/account/email.html:37
+#: templates/account/email.html:34
 msgid "Unverified"
 msgstr ""
 
-#: templates/account/email.html:45
+#: templates/account/email.html:42
 msgid "You have no email addresses associated with your account yet."
 msgstr ""
 
-#: templates/account/email.html:53
+#: templates/account/email.html:50
 msgid "Add new email address"
 msgstr ""
 
@@ -1993,20 +1971,20 @@ msgstr ""
 msgid "Change e-mail address"
 msgstr ""
 
-#: templates/account/email_change.html:20
+#: templates/account/email_change.html:17
 msgid "Change your e-mail address"
 msgstr ""
 
-#: templates/account/email_change.html:23
+#: templates/account/email_change.html:20
 msgid "Update the e-mail address used for your MentoroAI account."
 msgstr ""
 
-#: templates/account/email_change.html:53
+#: templates/account/email_change.html:44
 msgid "Save e-mail"
 msgstr ""
 
 #: templates/account/email_confirm.html:4
-#: templates/account/email_confirm.html:45
+#: templates/account/email_confirm.html:42
 msgid "Confirm email"
 msgstr ""
 
@@ -2014,33 +1992,33 @@ msgstr ""
 msgid "Confirm your email address to activate your MentoroAI account."
 msgstr ""
 
-#: templates/account/email_confirm.html:27
+#: templates/account/email_confirm.html:24
 msgid "Confirm your email"
 msgstr ""
 
-#: templates/account/email_confirm.html:36
+#: templates/account/email_confirm.html:33
 #, python-format
 msgid ""
 "\n"
-"                            Please confirm that <strong>%(email)s</strong> "
-"is your email address.\n"
+"                            Please confirm that <strong>%(email)s</strong> is your email address.\n"
 "                        "
 msgstr ""
 
-#: templates/account/email_confirm.html:51
+#: templates/account/email_confirm.html:48
 msgid ""
-"This email confirmation link is invalid or has expired. Please request a new "
-"confirmation email."
+"This email confirmation link is invalid or has expired. Please request a new"
+" confirmation email."
 msgstr ""
 
-#: templates/account/email_confirm.html:57
-#: templates/account/verification_sent.html:52
+#: templates/account/email_confirm.html:54
+#: templates/account/verification_sent.html:49
 msgid "Manage email addresses"
 msgstr ""
 
-#: templates/account/login.html:4 templates/account/login.html:103
-#: templates/account/password_reset_from_key_done.html:23
-#: templates/base.html:213 templates/partials/author_info_card.html:53
+#: templates/account/login.html:4 templates/account/login.html:94
+#: templates/account/password_reset_from_key_done.html:20
+#: templates/base.html:124 templates/base.html:176
+#: templates/partials/author_info_card.html:44
 msgid "Login"
 msgstr ""
 
@@ -2048,48 +2026,49 @@ msgstr ""
 msgid "Login for MentoroAI."
 msgstr ""
 
-#: templates/account/login.html:19
+#: templates/account/login.html:16
 msgid "Welcome back"
 msgstr ""
 
-#: templates/account/login.html:21
+#: templates/account/login.html:18
 msgid "Log in to access your guides, prompts and saved content."
 msgstr ""
 
-#: templates/account/login.html:52
+#: templates/account/login.html:48
 msgid "Login with Google"
 msgstr ""
 
-#: templates/account/login.html:66
+#: templates/account/login.html:61
 msgid "Login with GitHub"
 msgstr ""
 
-#: templates/account/login.html:74
+#: templates/account/login.html:69
 msgid "or continue with e-mail"
 msgstr ""
 
-#: templates/account/login.html:84
+#: templates/account/login.html:78
 msgid "eMail"
 msgstr ""
 
-#: templates/account/login.html:91
+#: templates/account/login.html:83
 msgid "Password"
 msgstr ""
 
-#: templates/account/login.html:94
+#: templates/account/login.html:86
 msgid "Forgot your password?"
 msgstr ""
 
-#: templates/account/login.html:107
+#: templates/account/login.html:98
 msgid "New to MentoroAI?"
 msgstr ""
 
-#: templates/account/login.html:112
+#: templates/account/login.html:103
 msgid "Create a free account"
 msgstr ""
 
-#: templates/account/logout.html:4 templates/account/logout.html:20
-#: templates/account/logout.html:32 templates/base.html:210
+#: templates/account/logout.html:4 templates/account/logout.html:17
+#: templates/account/logout.html:29 templates/base.html:122
+#: templates/base.html:173
 msgid "Logout"
 msgstr ""
 
@@ -2097,11 +2076,11 @@ msgstr ""
 msgid "Logout for MentoroAI."
 msgstr ""
 
-#: templates/account/logout.html:22
+#: templates/account/logout.html:19
 msgid "Do you really want to logout from MentoroAI?"
 msgstr ""
 
-#: templates/account/logout.html:36
+#: templates/account/logout.html:33
 msgid "Back to homepage"
 msgstr ""
 
@@ -2109,8 +2088,8 @@ msgstr ""
 msgid "Change Password"
 msgstr ""
 
-#: templates/account/password_change.html:37
-#: templates/account/password_reset_from_key.html:44
+#: templates/account/password_change.html:32
+#: templates/account/password_reset_from_key.html:39
 msgid "Save new password"
 msgstr ""
 
@@ -2122,21 +2101,21 @@ msgstr ""
 msgid "Reset your password."
 msgstr ""
 
-#: templates/account/password_reset.html:19
+#: templates/account/password_reset.html:16
 msgid "Reset your password"
 msgstr ""
 
-#: templates/account/password_reset.html:21
+#: templates/account/password_reset.html:18
 msgid "Enter your email address and we will send you a reset link."
 msgstr ""
 
-#: templates/account/password_reset.html:33
+#: templates/account/password_reset.html:29
 #: templates/legal/legal_notice.html:23 templates/legal/legal_notice.html:31
 #: templates/legal/privacy_policy.html:46
 msgid "Email"
 msgstr ""
 
-#: templates/account/password_reset.html:40
+#: templates/account/password_reset.html:35
 msgid "Send reset link"
 msgstr ""
 
@@ -2144,30 +2123,30 @@ msgstr ""
 msgid "Password Reset Sent"
 msgstr ""
 
-#: templates/account/password_reset_done.html:17
-#: templates/account/verification_sent.html:28
+#: templates/account/password_reset_done.html:14
+#: templates/account/verification_sent.html:25
 msgid "Check your inbox"
 msgstr ""
 
-#: templates/account/password_reset_done.html:19
+#: templates/account/password_reset_done.html:16
 msgid ""
-"If an account exists with the email you entered, you will receive a password "
-"reset link shortly."
+"If an account exists with the email you entered, you will receive a password"
+" reset link shortly."
 msgstr ""
 
 #: templates/account/password_reset_from_key.html:4
 msgid "Set New Password"
 msgstr ""
 
-#: templates/account/password_reset_from_key.html:17
+#: templates/account/password_reset_from_key.html:14
 msgid "Set a new password"
 msgstr ""
 
-#: templates/account/password_reset_from_key.html:24
+#: templates/account/password_reset_from_key.html:21
 msgid "This password reset link is invalid or has expired."
 msgstr ""
 
-#: templates/account/password_reset_from_key.html:28
+#: templates/account/password_reset_from_key.html:25
 msgid "Request a new reset link"
 msgstr ""
 
@@ -2175,20 +2154,20 @@ msgstr ""
 msgid "Password Reset Complete"
 msgstr ""
 
-#: templates/account/password_reset_from_key_done.html:17
+#: templates/account/password_reset_from_key_done.html:14
 msgid "Password changed"
 msgstr ""
 
-#: templates/account/password_reset_from_key_done.html:19
+#: templates/account/password_reset_from_key_done.html:16
 msgid ""
 "Your password has been updated. You can now log in with your new password."
 msgstr ""
 
-#: templates/account/password_set.html:20
+#: templates/account/password_set.html:17
 msgid "Set a password for your account"
 msgstr ""
 
-#: templates/account/password_set.html:23
+#: templates/account/password_set.html:20
 msgid "You signed up using a social login. You can set a local password here."
 msgstr ""
 
@@ -2196,46 +2175,45 @@ msgstr ""
 msgid "Confirm your password"
 msgstr ""
 
-#: templates/account/reauthenticate.html:20
+#: templates/account/reauthenticate.html:17
 msgid "Please confirm your identity"
 msgstr ""
 
-#: templates/account/reauthenticate.html:23
+#: templates/account/reauthenticate.html:20
 msgid "For security reasons we need you to re-enter your password."
 msgstr ""
 
-#: templates/account/signup.html:4 templates/account/signup.html:104
+#: templates/account/signup.html:4 templates/account/signup.html:95
 msgid "Signup"
 msgstr ""
 
-#: templates/account/signup.html:19
+#: templates/account/signup.html:16
 msgid "Create your MentoroAI account"
 msgstr ""
 
-#: templates/account/signup.html:21
+#: templates/account/signup.html:18
 msgid "Create an account to create content for guides, prompts and use cases."
 msgstr ""
 
-#: templates/account/signup.html:52
+#: templates/account/signup.html:48
 msgid "Sign up with Google"
 msgstr ""
 
-#: templates/account/signup.html:66
+#: templates/account/signup.html:61
 msgid "Sign up with GitHub"
 msgstr ""
 
-#: templates/account/signup.html:74
+#: templates/account/signup.html:69
 msgid "or sign up with e-mail"
 msgstr ""
 
-#: templates/account/signup.html:98
+#: templates/account/signup.html:89
 msgid ""
-"Please confirm your email address. Your account will then be activated by "
-"an\n"
+"Please confirm your email address. Your account will then be activated by an\n"
 "                            administrator."
 msgstr ""
 
-#: templates/account/signup.html:110
+#: templates/account/signup.html:101
 msgid "I already have an account"
 msgstr ""
 
@@ -2243,11 +2221,11 @@ msgstr ""
 msgid "Signups closed"
 msgstr ""
 
-#: templates/account/signup_closed.html:21
+#: templates/account/signup_closed.html:18
 msgid "New registrations are currently closed"
 msgstr ""
 
-#: templates/account/signup_closed.html:24
+#: templates/account/signup_closed.html:21
 msgid ""
 "We are not accepting new signups without invitation at the moment. Please "
 "try again later."
@@ -2287,17 +2265,17 @@ msgstr ""
 msgid "We have sent you an email with a confirmation link."
 msgstr ""
 
-#: templates/account/verification_sent.html:31
+#: templates/account/verification_sent.html:28
 msgid "We have sent a verification link to your email address."
 msgstr ""
 
-#: templates/account/verification_sent.html:38
+#: templates/account/verification_sent.html:35
 msgid ""
 "Please click the link in the email to confirm your address and\n"
 "                        activate your MentoroAI account."
 msgstr ""
 
-#: templates/account/verification_sent.html:42
+#: templates/account/verification_sent.html:39
 msgid "If you do not see the email, please check your spam folder."
 msgstr ""
 
@@ -2305,420 +2283,302 @@ msgstr ""
 msgid "E-mail verification required"
 msgstr ""
 
-#: templates/account/verified_email_required.html:22
+#: templates/account/verified_email_required.html:19
 msgid "Please verify your e-mail address"
 msgstr ""
 
-#: templates/account/verified_email_required.html:27
+#: templates/account/verified_email_required.html:24
 msgid ""
-"To continue, you need to verify your e-mail address. We have sent you an e-"
-"mail with\n"
+"To continue, you need to verify your e-mail address. We have sent you an e-mail with\n"
 "                        a confirmation link."
 msgstr ""
 
-#: templates/account/verified_email_required.html:32
+#: templates/account/verified_email_required.html:29
 msgid ""
 "If you did not receive the e-mail, check your spam folder or request a new\n"
 "                        confirmation link in your account settings."
 msgstr ""
 
-#: templates/account/verified_email_required.html:39
+#: templates/account/verified_email_required.html:36
 msgid "Manage e-mail addresses"
 msgstr ""
 
-#: templates/base.html:95 templates/studio/base.html:18
+#: templates/base.html:97 templates/studio/base.html:18
 msgid "Skip to main content"
 msgstr ""
 
-#: templates/base.html:112
+#: templates/base.html:114
 msgid "Mobile menu"
 msgstr ""
 
-#: templates/base.html:195
+#: templates/base.html:133
+msgid "Main navigation"
+msgstr ""
+
+#: templates/base.html:158
 msgid "Toggle theme"
 msgstr ""
 
-#: templates/base.html:220
+#: templates/base.html:183
 msgid "Language select"
 msgstr ""
 
-#: templates/base.html:247
+#: templates/base.html:210
 msgid "Preview of the saved draft. Visitors cannot see this page."
 msgstr ""
 
-#: templates/base.html:248
+#: templates/base.html:211
 msgid "Back to the editor"
 msgstr ""
 
-#: templates/base.html:253
+#: templates/base.html:214 templates/studio/base.html:84
+msgid "Your account"
+msgstr ""
+
+#: templates/base.html:216
 msgid "Dashboard"
 msgstr ""
 
-#: templates/base.html:255 templates/studio/base.html:44
+#: templates/base.html:218 templates/studio/base.html:44
 msgid "Studio"
 msgstr ""
 
-#: templates/base.html:258 templates/studio/base.html:54
+#: templates/base.html:221 templates/studio/base.html:54
 #: templates/studio/content/list.html:3 templates/studio/content/list.html:9
 msgid "My content"
 msgstr ""
 
-#: templates/base.html:259 templates/studio/base.html:47
+#: templates/base.html:222 templates/studio/base.html:47
 msgid "new review results"
 msgstr ""
 
-#: templates/base.html:262 templates/studio/base.html:49
-#: templates/studio/reviews/detail.html:6 templates/studio/reviews/queue.html:3
-#: templates/studio/reviews/queue.html:5
+#: templates/base.html:225 templates/studio/base.html:49
+#: templates/studio/reviews/detail.html:6
+#: templates/studio/reviews/queue.html:3 templates/studio/reviews/queue.html:5
 msgid "Reviews"
 msgstr ""
 
-#: templates/base.html:263 templates/studio/base.html:49
+#: templates/base.html:226 templates/studio/base.html:49
 msgid "open reviews"
 msgstr ""
 
-#: templates/base.html:280
+#: templates/base.html:243
 msgid "Explore"
 msgstr ""
 
-#: templates/base.html:294
+#: templates/base.html:257
 msgid "Browse categories"
 msgstr ""
 
-#: templates/base.html:305 templates/partials/_editorial_card.html:20
+#: templates/base.html:268 templates/partials/_editorial_card.html:20
 msgid "Start here"
 msgstr ""
 
-#: templates/base.html:314 templates/partials/_entry_cards.html:13
+#: templates/base.html:277 templates/partials/_entry_cards.html:8
 msgid "What can I find on MentoroAI?"
 msgstr ""
 
-#: templates/base.html:320
+#: templates/base.html:283
 msgid "Legal"
 msgstr ""
 
-#: templates/base.html:322
+#: templates/base.html:285
 msgid "Legal notice"
 msgstr ""
 
-#: templates/base.html:323 templates/base.html:348
+#: templates/base.html:286 templates/base.html:311
 msgid "Privacy policy"
 msgstr ""
 
-#: templates/base.html:326
+#: templates/base.html:289
 msgid "Cookie-Settings"
 msgstr ""
 
-#: templates/base.html:327 templates/legal/terms_of_use.html:10
+#: templates/base.html:290 templates/legal/terms_of_use.html:10
 msgid "Terms of Use"
 msgstr ""
 
-#: templates/base.html:328
+#: templates/base.html:291
 msgid "Copyright"
 msgstr ""
 
-#: templates/base.html:344
+#: templates/base.html:307
 msgid ""
 "\n"
-"                    We only use your data to run MentoroAI and improve our "
-"content. For full details, see our\n"
+"                    We only use your data to run MentoroAI and improve our content. For full details, see our\n"
 "                "
 msgstr ""
 
-#: templates/catalog/tool_detail.html:28
+#: templates/base.html:337 templates/partials/features_open.html:68
+#: templates/studio/partials/dialogs.html:11
+#: templates/studio/partials/dialogs.html:18
+msgid "Close"
+msgstr ""
+
+#: templates/catalog/tool_detail.html:16
 msgid "Vendor"
 msgstr ""
 
-#: templates/catalog/tool_detail.html:41
-msgid "Vendor website"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:51
+#: templates/catalog/tool_detail.html:17
 msgid "Featured tool"
 msgstr ""
 
-#: templates/catalog/tool_detail.html:77 templates/catalog/tool_list.html:151
+#: templates/catalog/tool_detail.html:27
+msgid "Vendor website"
+msgstr ""
+
+#: templates/catalog/tool_detail.html:34
 msgid "Pricing"
 msgstr ""
 
-#: templates/catalog/tool_detail.html:82 templates/catalog/tool_list.html:155
+#: templates/catalog/tool_detail.html:37 templates/partials/_tool_card.html:19
 msgid "Free Tier"
 msgstr ""
 
-#: templates/catalog/tool_detail.html:96 templates/catalog/tool_list.html:166
-#: templates/studio/help.html:15
+#: templates/catalog/tool_detail.html:43 templates/studio/help.html:15
 msgid "Languages"
 msgstr ""
 
-#: templates/catalog/tool_detail.html:106 templates/catalog/tool_list.html:176
-msgid "French"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:108 templates/catalog/tool_list.html:178
-msgid "Spanish"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:110 templates/catalog/tool_list.html:180
-msgid "Italian"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:112 templates/catalog/tool_list.html:182
-msgid "Portuguese"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:114 templates/catalog/tool_list.html:184
-msgid "Dutch"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:116 templates/catalog/tool_list.html:186
-msgid "Japanese"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:118 templates/catalog/tool_list.html:188
-msgid "Korean"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:120 templates/catalog/tool_list.html:190
-msgid "Hindi"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:122 templates/catalog/tool_list.html:192
-msgid "Arabian"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:124 templates/catalog/tool_list.html:194
-msgid "Turkish"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:126 templates/catalog/tool_list.html:196
-msgid "Polish"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:128 templates/catalog/tool_list.html:198
-msgid "Russian"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:130 templates/catalog/tool_list.html:200
-msgid "Chinese"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:132 templates/catalog/tool_list.html:202
-#: templates/studio/base.html:71
-msgid "More"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:145
+#: templates/catalog/tool_detail.html:58
 msgid "What this tool can do"
 msgstr ""
 
-#: templates/catalog/tool_detail.html:152
+#: templates/catalog/tool_detail.html:65
 msgid "Similar tools"
 msgstr ""
 
-#: templates/catalog/tool_detail.html:182 templates/content/home.html:121
-#: templates/prompts/prompt_detail.html:98 templates/usecases/detail.html:95
-msgid "Rating"
-msgstr ""
-
-#: templates/catalog/tool_detail.html:185 templates/catalog/tool_list.html:227
-#: templates/content/home.html:123 templates/prompts/prompt_detail.html:101
-#: templates/usecases/detail.html:98
-msgid "Details"
-msgstr ""
-
-#: templates/catalog/tool_list.html:6
+#: templates/catalog/tool_list.html:5
 msgid "AI Tools"
 msgstr ""
 
-#: templates/catalog/tool_list.html:8
+#: templates/catalog/tool_list.html:6
 msgid "Quickly find the right AI tools for your tasks."
 msgstr ""
 
-#: templates/catalog/tool_list.html:14
+#: templates/catalog/tool_list.html:8
 msgid "Filter: "
 msgstr ""
 
-#: templates/catalog/tool_list.html:17 templates/catalog/tool_list.html:26
-#: templates/compare/comparison_list.html:29
-msgid "All categories"
-msgstr ""
-
-#: templates/catalog/tool_list.html:50
+#: templates/catalog/tool_list.html:21
 msgid "Search tools …"
 msgstr ""
 
-#: templates/catalog/tool_list.html:61 templates/catalog/tool_list.html:88
+#: templates/catalog/tool_list.html:32
 msgid "Only with Free-Tier"
 msgstr ""
 
-#: templates/catalog/tool_list.html:71
-#: templates/compare/comparison_list.html:44
+#: templates/catalog/tool_list.html:41
+#: templates/compare/comparison_list.html:30
 msgid "Reset filters"
 msgstr ""
 
-#: templates/catalog/tool_list.html:72
-#: templates/compare/comparison_list.html:45
+#: templates/catalog/tool_list.html:42
+#: templates/compare/comparison_list.html:30
 msgid "Reset"
 msgstr ""
 
-#: templates/catalog/tool_list.html:80
-msgid "Active filters:"
+#: templates/catalog/tool_list.html:50
+#: templates/compare/comparison_list.html:21
+msgid "All categories"
 msgstr ""
 
-#: templates/catalog/tool_list.html:82
-msgid "Search:"
-msgstr ""
-
-#: templates/catalog/tool_list.html:85
-msgid "Category:"
-msgstr ""
-
-#: templates/catalog/tool_list.html:90
-msgid "Clear all"
-msgstr ""
-
-#: templates/catalog/tool_list.html:96
+#: templates/catalog/tool_list.html:61
 #, python-format
 msgid "%(counter)s tool found"
 msgid_plural "%(counter)s tools found"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/catalog/tool_list.html:111
-msgid "Featured"
-msgstr ""
-
-#: templates/catalog/tool_list.html:236
+#: templates/catalog/tool_list.html:70
 msgid "No tools match your current search or filters."
 msgstr ""
 
-#: templates/catalog/tool_list.html:237
+#: templates/catalog/tool_list.html:71
 msgid "Clear filters and see all tools"
 msgstr ""
 
-#: templates/catalog/tool_list.html:239
+#: templates/catalog/tool_list.html:73
 msgid "No tools found."
 msgstr ""
 
-#: templates/compare/comparison_detail.html:19
-#: templates/guides/guide_detail.html:13
-#: templates/prompts/prompt_detail.html:13 templates/usecases/detail.html:16
-msgid "Reading time: "
-msgstr ""
-
-#: templates/compare/comparison_detail.html:25
-#: templates/guides/guide_detail.html:19
-#: templates/prompts/prompt_detail.html:19 templates/usecases/detail.html:22
-msgid "Published: "
-msgstr ""
-
-#: templates/compare/comparison_detail.html:29
-#: templates/guides/guide_detail.html:23
-#: templates/prompts/prompt_detail.html:23 templates/usecases/detail.html:26
-msgid "Last Updated: "
-msgstr ""
-
 #: templates/compare/comparison_detail.html:37
-#: templates/guides/guide_detail.html:31
-#: templates/prompts/prompt_detail.html:32
-#: templates/prompts/prompt_detail.html:40 templates/usecases/detail.html:34
-msgid "Author: "
-msgstr ""
-
-#: templates/compare/comparison_detail.html:64
 msgid "Detailed comparison"
 msgstr ""
 
-#: templates/compare/comparison_detail.html:95
+#: templates/compare/comparison_detail.html:53
 msgid "Limitations"
 msgstr ""
 
-#: templates/compare/comparison_detail.html:106
+#: templates/compare/comparison_detail.html:59
 msgid "Special notes"
 msgstr ""
 
-#: templates/compare/comparison_detail.html:122
+#: templates/compare/comparison_detail.html:71
 msgid "Related Comparisons"
 msgstr ""
 
-#: templates/compare/comparison_list.html:23
+#: templates/compare/comparison_list.html:15
 msgid "Search comparisons…"
 msgstr ""
 
-#: templates/compare/comparison_list.html:71
+#: templates/compare/comparison_list.html:36
+#: templates/guides/guide_list.html:9 templates/prompts/prompt_list.html:8
+#: templates/usecases/list.html:10
+msgid "All entries"
+msgstr ""
+
+#: templates/compare/comparison_list.html:54
 msgid "No comparisons available."
 msgstr ""
 
-#: templates/content/home.html:18
+#: templates/content/home.html:13
 msgid "Understand AI tools and use them effectively"
 msgstr ""
 
-#: templates/content/home.html:21
+#: templates/content/home.html:15
 msgid ""
-" Find the right tools, compare real alternatives, and follow practical "
-"guides\n"
+" Find the right tools, compare real alternatives, and follow practical guides\n"
 "                    and prompts to apply AI confidently in everyday life."
 msgstr ""
 
-#: templates/content/home.html:27 templates/content/home.html:28
+#: templates/content/home.html:28
+msgid "New to AI?"
+msgstr ""
+
+#: templates/content/home.html:29
 msgid "Begin with the Starter Guide"
 msgstr ""
 
-#: templates/content/home.html:32 templates/content/home.html:33
-msgid "Discover AI Tools"
+#: templates/content/home.html:33
+msgid "Already working with AI?"
 msgstr ""
 
-#: templates/content/home.html:37 templates/partials/_entry_cards.html:75
-#, python-format
-msgid "%(counter)s AI tool"
-msgid_plural ""
-"%(counter)s AI\n"
-"                    tools"
-msgstr[0] ""
-msgstr[1] ""
+#: templates/content/home.html:34
+msgid "Find a prompt"
+msgstr ""
 
-#: templates/content/home.html:40 templates/partials/_entry_cards.html:36
-#, python-format
-msgid "%(counter)s guide"
-msgid_plural ""
-"%(counter)s\n"
-"                    guides"
-msgstr[0] ""
-msgstr[1] ""
+#: templates/content/home.html:35
+msgid "Compare tools"
+msgstr ""
 
 #: templates/content/home.html:43
-#, python-format
-msgid ""
-"%(counter)s category\n"
-"                    "
-msgid_plural "%(counter)s categories "
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/content/home.html:52
 msgid "Current content"
 msgstr ""
 
-#: templates/content/home.html:56 templates/usecases/list.html:8
-#: usecases/models.py:114 usecases/presentation.py:117 usecases/views.py:118
-#: usecases/views.py:221
-msgid "Usecases"
-msgstr ""
-
-#: templates/content/home.html:67
+#: templates/content/home.html:48
 msgid "No published content yet."
 msgstr ""
 
-#: templates/content/home.html:76
+#: templates/content/home.html:55
 msgid "Recommended for you"
 msgstr ""
 
-#: templates/content/home.html:90
+#: templates/content/home.html:67
 msgid "Featured Tools"
 msgstr ""
 
-#: templates/content/home.html:140
-msgid "View roadmap"
+#: templates/content/home.html:68
+msgid "Discover AI Tools"
 msgstr ""
 
 #: templates/content/richtext_snippets/callout_note.html:6
@@ -2879,371 +2739,368 @@ msgstr ""
 msgid "What follows and why it is worth reading, in two sentences."
 msgstr ""
 
-#: templates/content/what-to-find.html:11
+#: templates/content/what-to-find.html:7
 msgid "Overview and distinction of content areas on MentoroAI"
 msgstr ""
 
-#: templates/content/what-to-find.html:14
+#: templates/content/what-to-find.html:9
 msgid ""
 "\n"
-"                            MentoroAI offers different types of content – "
-"each format has a clear purpose, its own\n"
+"                            MentoroAI offers different types of content – each format has a clear purpose, its own\n"
 "                            depth,\n"
-"                            and addresses specific user needs. The following "
-"overview explains the structure, goal,\n"
+"                            and addresses specific user needs. The following overview explains the structure, goal,\n"
 "                            and focus of the six key content categories.\n"
 "                        "
 msgstr ""
 
-#: templates/content/what-to-find.html:34
+#: templates/content/what-to-find.html:17 templates/partials/_outline.html:4
+#: templates/partials/_outline.html:5
+msgid "On this page"
+msgstr ""
+
+#: templates/content/what-to-find.html:21
 msgid "Use Cases"
 msgstr ""
 
-#: templates/content/what-to-find.html:48
+#: templates/content/what-to-find.html:30
 msgid "Glossary – Understand key terms"
 msgstr ""
 
-#: templates/content/what-to-find.html:50
-#: templates/content/what-to-find.html:82
-#: templates/content/what-to-find.html:129
-#: templates/content/what-to-find.html:172
-#: templates/content/what-to-find.html:208
-#: templates/content/what-to-find.html:241
+#: templates/content/what-to-find.html:32
+#: templates/content/what-to-find.html:62
+#: templates/content/what-to-find.html:107
+#: templates/content/what-to-find.html:148
+#: templates/content/what-to-find.html:182
+#: templates/content/what-to-find.html:213
 msgid "Purpose:"
 msgstr ""
 
-#: templates/content/what-to-find.html:51
+#: templates/content/what-to-find.html:33
 msgid ""
 "Explain core concepts of artificial intelligence – simple, clear, and with "
 "context."
 msgstr ""
 
-#: templates/content/what-to-find.html:53
-#: templates/content/what-to-find.html:90
-#: templates/content/what-to-find.html:137
-#: templates/content/what-to-find.html:175
-#: templates/content/what-to-find.html:211
-#: templates/content/what-to-find.html:248
+#: templates/content/what-to-find.html:35
+#: templates/content/what-to-find.html:70
+#: templates/content/what-to-find.html:115
+#: templates/content/what-to-find.html:151
+#: templates/content/what-to-find.html:185
+#: templates/content/what-to-find.html:220
 msgid "Content:"
 msgstr ""
 
-#: templates/content/what-to-find.html:55
+#: templates/content/what-to-find.html:37
 msgid "Term (e.g. “Neural Network”)"
 msgstr ""
 
-#: templates/content/what-to-find.html:56
+#: templates/content/what-to-find.html:38
 msgid "Short definition (“A computer model inspired by the human brain…”) "
 msgstr ""
 
-#: templates/content/what-to-find.html:57
+#: templates/content/what-to-find.html:39
 msgid "Detailed explanation with examples or analogies"
 msgstr ""
 
-#: templates/content/what-to-find.html:58
+#: templates/content/what-to-find.html:40
 msgid "Category (e.g. Models & Architectures, Ethics & Society)"
 msgstr ""
 
-#: templates/content/what-to-find.html:61
-#: templates/content/what-to-find.html:98
-#: templates/content/what-to-find.html:145
-#: templates/content/what-to-find.html:183
-#: templates/content/what-to-find.html:219
-#: templates/content/what-to-find.html:255
+#: templates/content/what-to-find.html:43
+#: templates/content/what-to-find.html:78
+#: templates/content/what-to-find.html:123
+#: templates/content/what-to-find.html:159
+#: templates/content/what-to-find.html:193
+#: templates/content/what-to-find.html:227
 msgid "Focus:"
 msgstr ""
 
-#: templates/content/what-to-find.html:62
+#: templates/content/what-to-find.html:44
 msgid "Understand terminology and relationships."
 msgstr ""
 
-#: templates/content/what-to-find.html:64
-#: templates/content/what-to-find.html:112
-#: templates/content/what-to-find.html:156
-#: templates/content/what-to-find.html:191
-#: templates/content/what-to-find.html:222
-#: templates/content/what-to-find.html:258
+#: templates/content/what-to-find.html:46
+#: templates/content/what-to-find.html:92
+#: templates/content/what-to-find.html:134
+#: templates/content/what-to-find.html:167
+#: templates/content/what-to-find.html:196
+#: templates/content/what-to-find.html:230
 msgid "Example:"
 msgstr ""
 
-#: templates/content/what-to-find.html:66
+#: templates/content/what-to-find.html:48
 msgid ""
 "Prompt – a command or question given to an AI model describing what output "
 "to generate."
 msgstr ""
 
-#: templates/content/what-to-find.html:70
+#: templates/content/what-to-find.html:52
 msgid "Go to Glossary"
 msgstr ""
 
-#: templates/content/what-to-find.html:80
+#: templates/content/what-to-find.html:60
 msgid "Guides – Learn & apply step by step"
 msgstr ""
 
-#: templates/content/what-to-find.html:84
+#: templates/content/what-to-find.html:64
 msgid ""
 "\n"
-"                        Instructional texts that explain a topic from the "
-"ground up – practical and easy to follow.\n"
-"                        They combine knowledge, motivation, and actionable "
-"steps.\n"
+"                        Instructional texts that explain a topic from the ground up – practical and easy to follow.\n"
+"                        They combine knowledge, motivation, and actionable steps.\n"
 "                    "
 msgstr ""
 
-#: templates/content/what-to-find.html:92
+#: templates/content/what-to-find.html:72
 msgid "Introduction to a topic (“AI in everyday office work”)"
 msgstr ""
 
-#: templates/content/what-to-find.html:93
+#: templates/content/what-to-find.html:73
 msgid "Step-by-step instructions or checklists"
 msgstr ""
 
-#: templates/content/what-to-find.html:94
+#: templates/content/what-to-find.html:74
 msgid "Tips, case studies, and common mistakes"
 msgstr ""
 
-#: templates/content/what-to-find.html:95
+#: templates/content/what-to-find.html:75
 msgid "Hands-on tone, often including screenshots or example prompts"
 msgstr ""
 
-#: templates/content/what-to-find.html:99
+#: templates/content/what-to-find.html:79
 msgid "How to use AI effectively, safely, and confidently."
 msgstr ""
 
-#: templates/content/what-to-find.html:101
+#: templates/content/what-to-find.html:81
 msgid "Audience:"
 msgstr ""
 
-#: templates/content/what-to-find.html:102
+#: templates/content/what-to-find.html:82
 msgid "Beginners, learners, and curious users."
 msgstr ""
 
-#: templates/content/what-to-find.html:104
-#: templates/content/what-to-find.html:148
-#: templates/content/what-to-find.html:186
+#: templates/content/what-to-find.html:84
+#: templates/content/what-to-find.html:126
+#: templates/content/what-to-find.html:162
 msgid "Distinction:"
 msgstr ""
 
-#: templates/content/what-to-find.html:106
+#: templates/content/what-to-find.html:86
 msgid ""
 "\n"
-"                        Guides explain and accompany – they are not direct "
-"examples but structured learning or\n"
+"                        Guides explain and accompany – they are not direct examples but structured learning or\n"
 "                        application tutorials.\n"
 "                    "
 msgstr ""
 
-#: templates/content/what-to-find.html:114
+#: templates/content/what-to-find.html:94
 msgid ""
 "Guide: “Save time with AI in everyday office tasks – reports, emails & "
 "meetings.”"
 msgstr ""
 
-#: templates/content/what-to-find.html:118
+#: templates/content/what-to-find.html:98
 msgid "Explore Guides"
 msgstr ""
 
-#: templates/content/what-to-find.html:127
+#: templates/content/what-to-find.html:105
 msgid "Prompts – Ready-to-use input examples"
 msgstr ""
 
-#: templates/content/what-to-find.html:131
+#: templates/content/what-to-find.html:109
 msgid ""
 "\n"
-"                        Immediately usable input templates (“prompts”) for "
-"different goals, tailored to task and\n"
+"                        Immediately usable input templates (“prompts”) for different goals, tailored to task and\n"
 "                        audience.\n"
 "                    "
 msgstr ""
 
-#: templates/content/what-to-find.html:139
+#: templates/content/what-to-find.html:117
 msgid "Title (e.g. “Create a structured email summary”)"
 msgstr ""
 
-#: templates/content/what-to-find.html:140
+#: templates/content/what-to-find.html:118
 msgid "Description of the intended use"
 msgstr ""
 
-#: templates/content/what-to-find.html:141
+#: templates/content/what-to-find.html:119
 msgid "Prompt text (formatted and copy-friendly)"
 msgstr ""
 
-#: templates/content/what-to-find.html:142
+#: templates/content/what-to-find.html:120
 msgid "Example outputs or variations"
 msgstr ""
 
-#: templates/content/what-to-find.html:146
+#: templates/content/what-to-find.html:124
 msgid "Start right away – with a well-crafted input."
 msgstr ""
 
-#: templates/content/what-to-find.html:150
+#: templates/content/what-to-find.html:128
 msgid ""
 "\n"
-"                        Prompts are tools (text building blocks), guides are "
-"explanations,\n"
+"                        Prompts are tools (text building blocks), guides are explanations,\n"
 "                        and use cases are real-life examples.\n"
 "                    "
 msgstr ""
 
-#: templates/content/what-to-find.html:158
+#: templates/content/what-to-find.html:136
 msgid ""
 "Prompt: “Summarize the following email in three sentences and mark open "
 "items with an asterisk.”"
 msgstr ""
 
-#: templates/content/what-to-find.html:162
+#: templates/content/what-to-find.html:140
 msgid "Browse Prompts"
 msgstr ""
 
-#: templates/content/what-to-find.html:170
+#: templates/content/what-to-find.html:146
 msgid "Use Cases – Real-world examples"
 msgstr ""
 
-#: templates/content/what-to-find.html:173
+#: templates/content/what-to-find.html:149
 msgid "Illustrate where and how AI is used in real-life situations."
 msgstr ""
 
-#: templates/content/what-to-find.html:177
+#: templates/content/what-to-find.html:153
 msgid "Description of a specific application or industry"
 msgstr ""
 
-#: templates/content/what-to-find.html:178
+#: templates/content/what-to-find.html:154
 msgid "Problem → AI solution → Result"
 msgstr ""
 
-#: templates/content/what-to-find.html:179
+#: templates/content/what-to-find.html:155
 msgid "Benefits, limitations, and success factors"
 msgstr ""
 
-#: templates/content/what-to-find.html:180
+#: templates/content/what-to-find.html:156
 msgid "Optionally: links to related tools or prompts"
 msgstr ""
 
-#: templates/content/what-to-find.html:184
+#: templates/content/what-to-find.html:160
 msgid "How does AI create value in my field or daily life?"
 msgstr ""
 
-#: templates/content/what-to-find.html:188
+#: templates/content/what-to-find.html:164
 msgid ""
 "A use case shows what’s possible – a guide explains how to do it yourself."
 msgstr ""
 
-#: templates/content/what-to-find.html:193
+#: templates/content/what-to-find.html:169
 #, python-format
 msgid ""
 "Use Case: \"Summarizing insurance reports with AI – saving 60 %% of "
 "processing time.\""
 msgstr ""
 
-#: templates/content/what-to-find.html:197
+#: templates/content/what-to-find.html:173
 msgid "Explore Use Cases"
 msgstr ""
 
-#: templates/content/what-to-find.html:206
+#: templates/content/what-to-find.html:180
 msgid "Tools – Discover AI apps & platforms"
 msgstr ""
 
-#: templates/content/what-to-find.html:209
+#: templates/content/what-to-find.html:183
 msgid "Introducing and classifying AI tools, apps, and platforms."
 msgstr ""
 
-#: templates/content/what-to-find.html:213
+#: templates/content/what-to-find.html:187
 msgid "Short description, main functions, and typical use cases"
 msgstr ""
 
-#: templates/content/what-to-find.html:214
+#: templates/content/what-to-find.html:188
 msgid "Screenshots or sample workflows"
 msgstr ""
 
-#: templates/content/what-to-find.html:215
+#: templates/content/what-to-find.html:189
 msgid "Links to the official website or app"
 msgstr ""
 
-#: templates/content/what-to-find.html:216
+#: templates/content/what-to-find.html:190
 msgid "Comparative overview with similar tools"
 msgstr ""
 
-#: templates/content/what-to-find.html:220
+#: templates/content/what-to-find.html:194
 msgid "What can this tool do, and when is it worth using?"
 msgstr ""
 
-#: templates/content/what-to-find.html:224
+#: templates/content/what-to-find.html:198
 msgid ""
 "\n"
-"                        ChatGPT – a language model by OpenAI for text "
-"generation, ideal for idea creation, drafts,\n"
+"                        ChatGPT – a language model by OpenAI for text generation, ideal for idea creation, drafts,\n"
 "                        and analysis.\n"
 "                    "
 msgstr ""
 
-#: templates/content/what-to-find.html:231
+#: templates/content/what-to-find.html:205
 msgid "Explore Tools"
 msgstr ""
 
-#: templates/content/what-to-find.html:239
+#: templates/content/what-to-find.html:211
 msgid "Comparisons – Orientation & decision help"
 msgstr ""
 
-#: templates/content/what-to-find.html:243
+#: templates/content/what-to-find.html:215
 msgid ""
 "\n"
-"                        Compare similar tools, models, or approaches to "
-"highlight differences and ideal use cases.\n"
+"                        Compare similar tools, models, or approaches to highlight differences and ideal use cases.\n"
 "                    "
 msgstr ""
 
-#: templates/content/what-to-find.html:250
+#: templates/content/what-to-find.html:222
 msgid "Comparison tables (e.g. “ChatGPT vs Claude vs Gemini”)"
 msgstr ""
 
-#: templates/content/what-to-find.html:251
+#: templates/content/what-to-find.html:223
 msgid ""
 "Evaluation by criteria such as price, quality, privacy, strengths / "
 "weaknesses"
 msgstr ""
 
-#: templates/content/what-to-find.html:252
+#: templates/content/what-to-find.html:224
 msgid "Summary and recommendations"
 msgstr ""
 
-#: templates/content/what-to-find.html:256
+#: templates/content/what-to-find.html:228
 msgid "Which tool or approach fits my needs best?"
 msgstr ""
 
-#: templates/content/what-to-find.html:260
+#: templates/content/what-to-find.html:232
 msgid ""
 "Comparison: “ChatGPT vs Gemini – Which model works better for office "
 "productivity?”"
 msgstr ""
 
-#: templates/content/what-to-find.html:264
+#: templates/content/what-to-find.html:236
 msgid "View Comparisons"
-msgstr ""
-
-#: templates/content/what-to-find.html:271
-msgid "Back to top"
 msgstr ""
 
 #: templates/glossary/glossary_detail.html:7
 msgid "Back to Glossary"
 msgstr ""
 
-#: templates/glossary/glossary_list.html:6
+#: templates/glossary/glossary_list.html:5
 msgid "AI Glossary"
 msgstr ""
 
-#: templates/glossary/glossary_list.html:8
+#: templates/glossary/glossary_list.html:6
 msgid "Explanations of terms from the broad field of AI"
 msgstr ""
 
-#: templates/glossary/glossary_list.html:15
+#: templates/glossary/glossary_list.html:11
+#: templates/glossary/glossary_list.html:13
 msgid "Search term..."
 msgstr ""
 
-#: templates/glossary/glossary_list.html:26
+#: templates/glossary/glossary_list.html:20
+msgid "Terms by letter"
+msgstr ""
+
+#: templates/glossary/glossary_list.html:22
 msgid "Show all terms"
 msgstr ""
 
-#: templates/glossary/glossary_list.html:27
+#: templates/glossary/glossary_list.html:22
 #: templates/studio/blueprints/picker.html:3
 #: templates/studio/content/list.html:20 templates/studio/content/list.html:28
 #: templates/studio/content/list.html:31 templates/studio/content/list.html:37
@@ -3251,60 +3108,23 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: templates/glossary/glossary_list.html:32
+#: templates/glossary/glossary_list.html:25
 msgid "Show terms with letter "
 msgstr ""
 
-#: templates/glossary/glossary_list.html:43
-#: templates/glossary/glossary_list.html:76
-#: templates/partials/pagination.html:9
-msgid "Previous Page"
-msgstr ""
-
-#: templates/glossary/glossary_list.html:44
-#: templates/glossary/glossary_list.html:48
-#: templates/glossary/glossary_list.html:77
-#: templates/glossary/glossary_list.html:81
-msgid "Previous"
-msgstr ""
-
-#: templates/glossary/glossary_list.html:51
-#: templates/partials/pagination.html:18
-msgid "Site"
-msgstr ""
-
-#: templates/glossary/glossary_list.html:55
-#: templates/glossary/glossary_list.html:87
-#: templates/partials/pagination.html:24
-msgid "Next Page"
-msgstr ""
-
-#: templates/glossary/glossary_list.html:56
-#: templates/glossary/glossary_list.html:60
-#: templates/glossary/glossary_list.html:88
-#: templates/glossary/glossary_list.html:92
-#: templates/studio/media/picker.html:8
-#: templates/studio/partials/pagination.html:6
-msgid "Next"
-msgstr ""
-
-#: templates/glossary/glossary_results.html:7
-msgid "Read details about "
-msgstr ""
-
-#: templates/glossary/glossary_results.html:19
+#: templates/glossary/glossary_results.html:18
 msgid "No hits."
 msgstr ""
 
-#: templates/guides/guide_detail.html:63
+#: templates/guides/guide_detail.html:47
 msgid "Related Guides"
 msgstr ""
 
-#: templates/guides/guide_list.html:9
+#: templates/guides/guide_list.html:7
 msgid "Step-by-step instructions on AI topics – understandable and practical."
 msgstr ""
 
-#: templates/guides/guide_list.html:17
+#: templates/guides/guide_list.html:15
 msgid "No published guides available."
 msgstr ""
 
@@ -3320,10 +3140,8 @@ msgstr ""
 #: templates/legal/cookie_policy.html:14
 msgid ""
 "\n"
-"                Cookies are small text files stored on your device when you "
-"visit a website.\n"
-"                They provide technical functionality or convenience features "
-"(e.g., language or theme selection)\n"
+"                Cookies are small text files stored on your device when you visit a website.\n"
+"                They provide technical functionality or convenience features (e.g., language or theme selection)\n"
 "                and can also be used for statistical analysis.\n"
 "            "
 msgstr ""
@@ -3357,10 +3175,8 @@ msgstr ""
 #: templates/legal/cookie_policy.html:30
 msgid ""
 "\n"
-"                These cookies are required for the secure operation of the "
-"website and basic functions\n"
-"                such as login, form security, language selection and "
-"navigation. They cannot be disabled in our systems.\n"
+"                These cookies are required for the secure operation of the website and basic functions\n"
+"                such as login, form security, language selection and navigation. They cannot be disabled in our systems.\n"
 "            "
 msgstr ""
 
@@ -3401,14 +3217,10 @@ msgstr ""
 #: templates/legal/cookie_policy.html:61
 msgid ""
 "\n"
-"                MentoroAI stores your selected light or dark theme locally "
-"in your browser using\n"
-"                localStorage rather than a cookie. This value is not sent to "
-"MentoroAI and is not\n"
-"                used for tracking or analytics. It stays in your browser "
-"until you change the\n"
-"                theme again or remove the website data in your browser "
-"settings.\n"
+"                MentoroAI stores your selected light or dark theme locally in your browser using\n"
+"                localStorage rather than a cookie. This value is not sent to MentoroAI and is not\n"
+"                used for tracking or analytics. It stays in your browser until you change the\n"
+"                theme again or remove the website data in your browser settings.\n"
 "            "
 msgstr ""
 
@@ -3425,17 +3237,12 @@ msgstr ""
 #: templates/legal/cookie_policy.html:79
 msgid ""
 "\n"
-"                We use Google Analytics 4 to analyze how our website is used "
-"and to improve our content.\n"
+"                We use Google Analytics 4 to analyze how our website is used and to improve our content.\n"
 "                Google Analytics 4 is deployed via Google Tag Manager.\n"
-"                Statistics cookies are only activated after you have given "
-"explicit consent\n"
+"                Statistics cookies are only activated after you have given explicit consent\n"
 "                in the “Statistics” category in the Klaro dialog.\n"
-"                Before consent is granted, Google Consent Mode v2 ensures "
-"that no Analytics cookies are stored;\n"
-"                depending on the configured consent mode, technical requests "
-"to Google services may still occur. Such requests can be relevant to data "
-"protection even without cookies; see our Privacy Policy.\n"
+"                Before consent is granted, Google Consent Mode v2 ensures that no Analytics cookies are stored;\n"
+"                depending on the configured consent mode, technical requests to Google services may still occur. Such requests can be relevant to data protection even without cookies; see our Privacy Policy.\n"
 "            "
 msgstr ""
 
@@ -3458,24 +3265,18 @@ msgstr ""
 #: templates/legal/cookie_policy.html:101
 msgid ""
 "\n"
-"                You can change or withdraw your consent at any time using "
-"the Klaro consent dialog\n"
-"                available on this website (via the Klaro Cookie-Settings "
-"link at the bottom of the page).\n"
-"                In addition, cookies can be blocked or deleted using your "
-"browser settings.\n"
+"                You can change or withdraw your consent at any time using the Klaro consent dialog\n"
+"                available on this website (via the Klaro Cookie-Settings link at the bottom of the page).\n"
+"                In addition, cookies can be blocked or deleted using your browser settings.\n"
 "            "
 msgstr ""
 
 #: templates/legal/cookie_policy.html:108
 msgid ""
 "\n"
-"                Klaro also controls the execution of tracking technologies "
-"managed via Google Tag Manager\n"
-"                based on your selected consent categories. This means that "
-"non-essential cookies and tags\n"
-"                (such as Google Analytics) are only activated after you have "
-"given your consent.\n"
+"                Klaro also controls the execution of tracking technologies managed via Google Tag Manager\n"
+"                based on your selected consent categories. This means that non-essential cookies and tags\n"
+"                (such as Google Analytics) are only activated after you have given your consent.\n"
 "            "
 msgstr ""
 
@@ -3491,9 +3292,9 @@ msgstr ""
 msgid ""
 "Texts, images, illustrations, designs and other creative materials on "
 "MentoroAI may be protected by copyright or other rights. Unless an "
-"individual item expressly states a different license, no general license for "
-"republication or commercial reuse of editorial content is granted. Statutory "
-"permissions, including quotation rights, remain unaffected."
+"individual item expressly states a different license, no general license for"
+" republication or commercial reuse of editorial content is granted. "
+"Statutory permissions, including quotation rights, remain unaffected."
 msgstr ""
 
 #: templates/legal/copyright.html:15
@@ -3502,10 +3303,10 @@ msgstr ""
 
 #: templates/legal/copyright.html:16
 msgid ""
-"The MentoroAI source code published in the public project repository is made "
-"available under the GNU General Public License, version 3 (GPLv3), insofar "
-"as the repository's license notices apply to the respective files. The GPLv3 "
-"applies to the covered software, not automatically to all articles, "
+"The MentoroAI source code published in the public project repository is made"
+" available under the GNU General Public License, version 3 (GPLv3), insofar "
+"as the repository's license notices apply to the respective files. The GPLv3"
+" applies to the covered software, not automatically to all articles, "
 "graphics, trademarks or third-party materials visible on the website."
 msgstr ""
 
@@ -3558,7 +3359,8 @@ msgstr ""
 msgid "Germany"
 msgstr ""
 
-#: templates/legal/legal_notice.html:21 templates/legal/privacy_policy.html:128
+#: templates/legal/legal_notice.html:21
+#: templates/legal/privacy_policy.html:128
 msgid "Contact"
 msgstr ""
 
@@ -3581,24 +3383,21 @@ msgstr ""
 #: templates/legal/privacy_policy.html:17
 msgid ""
 "\n"
-"                        We collect only the data we need to provide this "
-"website, your account and basic analytics.\n"
+"                        We collect only the data we need to provide this website, your account and basic analytics.\n"
 "                    "
 msgstr ""
 
 #: templates/legal/privacy_policy.html:22
 msgid ""
 "\n"
-"                        Cookies for security and language are always active. "
-"Analytics cookies are used only with your consent.\n"
+"                        Cookies for security and language are always active. Analytics cookies are used only with your consent.\n"
 "                    "
 msgstr ""
 
 #: templates/legal/privacy_policy.html:27
 msgid ""
 "\n"
-"                        You can change your cookie settings at any time and "
-"you can delete your account or contact us to exercise your\n"
+"                        You can change your cookie settings at any time and you can delete your account or contact us to exercise your\n"
 "                        privacy rights.\n"
 "                    "
 msgstr ""
@@ -3624,22 +3423,17 @@ msgstr ""
 #: templates/legal/privacy_policy.html:55
 msgid ""
 "\n"
-"                This Privacy Policy explains what personal data we process "
-"when you use this website,\n"
-"                for which purposes we do so and on which legal bases this is "
-"carried out.\n"
+"                This Privacy Policy explains what personal data we process when you use this website,\n"
+"                for which purposes we do so and on which legal bases this is carried out.\n"
 "            "
 msgstr ""
 
 #: templates/legal/privacy_policy.html:61
 msgid ""
 "\n"
-"                MentoroAI is an informational platform that provides guides, "
-"glossaries,\n"
-"                tool overviews and practical examples on the use of AI "
-"tools.\n"
-"                Personal data is processed when you visit the website, "
-"create an account\n"
+"                MentoroAI is an informational platform that provides guides, glossaries,\n"
+"                tool overviews and practical examples on the use of AI tools.\n"
+"                Personal data is processed when you visit the website, create an account\n"
 "                or interact with these contents.\n"
 "            "
 msgstr ""
@@ -3725,8 +3519,7 @@ msgstr ""
 #: templates/legal/privacy_policy.html:97
 msgid ""
 "\n"
-"                Personal data is stored only for as long as necessary for "
-"the respective purpose:\n"
+"                Personal data is stored only for as long as necessary for the respective purpose:\n"
 "            "
 msgstr ""
 
@@ -3752,8 +3545,8 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:109
 msgid ""
-"Consent logs (Klaro): stored for as long as required to prove lawful consent "
-"under applicable law."
+"Consent logs (Klaro): stored for as long as required to prove lawful consent"
+" under applicable law."
 msgstr ""
 
 #: templates/legal/privacy_policy.html:114
@@ -3767,11 +3560,9 @@ msgstr ""
 #: templates/legal/privacy_policy.html:118
 msgid ""
 "\n"
-"                When you visit this website, information sent by your "
-"browser is automatically collected (e.g., IP\n"
+"                When you visit this website, information sent by your browser is automatically collected (e.g., IP\n"
 "                address,\n"
-"                date and time, pages viewed, browser used). These data are "
-"technically required to display the website\n"
+"                date and time, pages viewed, browser used). These data are technically required to display the website\n"
 "                correctly and serve the security of the system.\n"
 "            "
 msgstr ""
@@ -3787,16 +3578,15 @@ msgstr ""
 #: templates/legal/privacy_policy.html:130
 msgid ""
 "\n"
-"                If you contact us by email, we store your details to process "
-"the request and for possible follow-up\n"
+"                If you contact us by email, we store your details to process the request and for possible follow-up\n"
 "                questions.\n"
 "            "
 msgstr ""
 
 #: templates/legal/privacy_policy.html:136
 msgid ""
-"We process contact requests on the basis of Art. 6(1)(f) GDPR (responding to "
-"enquiries), or Art. 6(1)(b) GDPR if the request concerns steps towards or "
+"We process contact requests on the basis of Art. 6(1)(f) GDPR (responding to"
+" enquiries), or Art. 6(1)(b) GDPR if the request concerns steps towards or "
 "performance of an agreement."
 msgstr ""
 
@@ -3807,8 +3597,7 @@ msgstr ""
 #: templates/legal/privacy_policy.html:140
 msgid ""
 "\n"
-"                If you create a user account, we process your entered data "
-"(name, email address, password) solely for\n"
+"                If you create a user account, we process your entered data (name, email address, password) solely for\n"
 "                providing your account and managing your content.\n"
 "            "
 msgstr ""
@@ -3827,10 +3616,8 @@ msgstr ""
 #: templates/legal/privacy_policy.html:150
 msgid ""
 "\n"
-"                On this website you can log in or create an account using "
-"your Google account (\"Google Sign-In\").\n"
-"                The provider of this service is Google Ireland Limited, "
-"Gordon House, Barrow Street, Dublin 4, Ireland.\n"
+"                On this website you can log in or create an account using your Google account (\"Google Sign-In\").\n"
+"                The provider of this service is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.\n"
 "            "
 msgstr ""
 
@@ -3842,10 +3629,8 @@ msgstr ""
 #: templates/legal/privacy_policy.html:157
 msgid ""
 "\n"
-"                We receive from Google your name, email address and a unique "
-"Google user ID. This data is used solely to\n"
-"                create and manage your user account on MentoroAI and to "
-"authenticate you when you log in.\n"
+"                We receive from Google your name, email address and a unique Google user ID. This data is used solely to\n"
+"                create and manage your user account on MentoroAI and to authenticate you when you log in.\n"
 "            "
 msgstr ""
 
@@ -3858,8 +3643,7 @@ msgstr ""
 #: templates/legal/privacy_policy.html:218
 msgid ""
 "\n"
-"                Providing a convenient and secure login option and managing "
-"your user account.\n"
+"                Providing a convenient and secure login option and managing your user account.\n"
 "            "
 msgstr ""
 
@@ -3874,9 +3658,7 @@ msgstr ""
 #: templates/legal/privacy_policy.html:224
 msgid ""
 "\n"
-"                Art. 6(1)(b) GDPR insofar as the data are necessary to "
-"provide the account login selected by you. Any additional processing "
-"requiring consent is based on Art. 6(1)(a) GDPR.\n"
+"                Art. 6(1)(b) GDPR insofar as the data are necessary to provide the account login selected by you. Any additional processing requiring consent is based on Art. 6(1)(a) GDPR.\n"
 "            "
 msgstr ""
 
@@ -3888,11 +3670,9 @@ msgstr ""
 #: templates/legal/privacy_policy.html:176
 msgid ""
 "\n"
-"                We store the data received from Google as long as your user "
-"account exists. If you delete your account,\n"
+"                We store the data received from Google as long as your user account exists. If you delete your account,\n"
 "                this\n"
-"                data will be deleted unless statutory retention periods "
-"require longer storage.\n"
+"                data will be deleted unless statutory retention periods require longer storage.\n"
 "            "
 msgstr ""
 
@@ -3915,14 +3695,10 @@ msgstr ""
 #: templates/legal/privacy_policy.html:336
 msgid ""
 "\n"
-"                Where data is transferred to countries outside the European "
-"Union for which no adequacy\n"
-"                decision of the European Commission exists, we implement "
-"appropriate safeguards such as\n"
-"                standard contractual clauses in accordance with Art. 46 GDPR "
-"and, where necessary,\n"
-"                additional technical and organisational measures to protect "
-"your data.\n"
+"                Where data is transferred to countries outside the European Union for which no adequacy\n"
+"                decision of the European Commission exists, we implement appropriate safeguards such as\n"
+"                standard contractual clauses in accordance with Art. 46 GDPR and, where necessary,\n"
+"                additional technical and organisational measures to protect your data.\n"
 "            "
 msgstr ""
 
@@ -3938,38 +3714,31 @@ msgstr ""
 #: templates/legal/privacy_policy.html:204
 msgid ""
 "\n"
-"                You can also log in or create an account using your GitHub "
-"account (\"GitHub Sign-In\").\n"
-"                The provider of this service is GitHub, Inc., 88 Colin P. "
-"Kelly Jr. Street, San Francisco, CA 94107, USA.\n"
+"                You can also log in or create an account using your GitHub account (\"GitHub Sign-In\").\n"
+"                The provider of this service is GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.\n"
 "            "
 msgstr ""
 
 #: templates/legal/privacy_policy.html:211
 msgid ""
 "\n"
-"                We receive from GitHub your username, email address and a "
-"unique GitHub user ID.\n"
-"                This data is used solely to create and manage your user "
-"account on MentoroAI and to authenticate you when you log in.\n"
+"                We receive from GitHub your username, email address and a unique GitHub user ID.\n"
+"                This data is used solely to create and manage your user account on MentoroAI and to authenticate you when you log in.\n"
 "            "
 msgstr ""
 
 #: templates/legal/privacy_policy.html:230
 msgid ""
 "\n"
-"                We store the data received from GitHub as long as your "
-"account exists. If you delete your account,\n"
-"                this data will be deleted unless statutory retention periods "
-"require longer storage.\n"
+"                We store the data received from GitHub as long as your account exists. If you delete your account,\n"
+"                this data will be deleted unless statutory retention periods require longer storage.\n"
 "            "
 msgstr ""
 
 #: templates/legal/privacy_policy.html:237
 msgid ""
 "\n"
-"                GitHub Inc. is located in the United States. Data may "
-"therefore be transferred to servers outside the EU.\n"
+"                GitHub Inc. is located in the United States. Data may therefore be transferred to servers outside the EU.\n"
 "            "
 msgstr ""
 
@@ -3984,35 +3753,24 @@ msgstr ""
 #: templates/legal/privacy_policy.html:259
 msgid ""
 "\n"
-"                This website uses cookies to ensure technical functionality "
-"and, after your explicit consent, to analyze\n"
-"                usage behaviour. The storage and evaluation of non-essential "
-"cookies only takes place with your prior\n"
-"                consent in accordance with Art. 6(1)(a) GDPR. Technically "
-"necessary cookies are processed on the basis\n"
-"                of our legitimate interest in the secure and stable "
-"operation of the website (Art. 6(1)(f) GDPR).\n"
-"                Consent is managed through the consent management platform "
-"Klaro by KIProtect.\n"
+"                This website uses cookies to ensure technical functionality and, after your explicit consent, to analyze\n"
+"                usage behaviour. The storage and evaluation of non-essential cookies only takes place with your prior\n"
+"                consent in accordance with Art. 6(1)(a) GDPR. Technically necessary cookies are processed on the basis\n"
+"                of our legitimate interest in the secure and stable operation of the website (Art. 6(1)(f) GDPR).\n"
+"                Consent is managed through the consent management platform Klaro by KIProtect.\n"
 "            "
 msgstr ""
 
 #: templates/legal/privacy_policy.html:268
 msgid ""
 "\n"
-"                Technically necessary cookies include in particular session "
-"and security cookies\n"
-"                (such as \"sessionid\" and \"csrftoken\") as well as cookies "
-"required for navigation,\n"
-"                language selection and consent management (for example "
-"\"django_language\",\n"
+"                Technically necessary cookies include in particular session and security cookies\n"
+"                (such as \"sessionid\" and \"csrftoken\") as well as cookies required for navigation,\n"
+"                language selection and consent management (for example \"django_language\",\n"
 "                \"htmx-current-path-for-history\" and \"CookieConsent\").\n"
-"                Your selected light or dark theme is not stored in a cookie "
-"but locally in your\n"
-"                browser via localStorage (key \"mentoroai-theme\") and is "
-"not transmitted to us.\n"
-"                Details on the individual cookies, their purposes, "
-"categories and storage periods\n"
+"                Your selected light or dark theme is not stored in a cookie but locally in your\n"
+"                browser via localStorage (key \"mentoroai-theme\") and is not transmitted to us.\n"
+"                Details on the individual cookies, their purposes, categories and storage periods\n"
 "                can be found in our Cookie Policy.\n"
 "            "
 msgstr ""
@@ -4024,13 +3782,9 @@ msgstr ""
 #: templates/legal/privacy_policy.html:285
 msgid ""
 "\n"
-"                We use the consent management platform Klaro by KIProtect to "
-"obtain and manage legally required\n"
-"                cookie consent. Klaro stores cookies that document your "
-"consent status and block all non-essential\n"
-"                cookies until you consent. Where necessary, processing to "
-"document and respect your privacy choices is based on Art. 6(1)(c) GDPR and "
-"Art. 6(1)(f) GDPR, as applicable.\n"
+"                We use the consent management platform Klaro by KIProtect to obtain and manage legally required\n"
+"                cookie consent. Klaro stores cookies that document your consent status and block all non-essential\n"
+"                cookies until you consent. Where necessary, processing to document and respect your privacy choices is based on Art. 6(1)(c) GDPR and Art. 6(1)(f) GDPR, as applicable.\n"
 "            "
 msgstr ""
 
@@ -4041,26 +3795,18 @@ msgstr ""
 #: templates/legal/privacy_policy.html:294
 msgid ""
 "\n"
-"                We use Google Tag Manager to manage and deploy website tags "
-"(e.g., Google Analytics).\n"
-"                Google Tag Manager itself does not typically set cookies and "
-"does not create user profiles.\n"
-"                When loading the Tag Manager, technical information (such as "
-"IP address and device information) may be transmitted to\n"
+"                We use Google Tag Manager to manage and deploy website tags (e.g., Google Analytics).\n"
+"                Google Tag Manager itself does not typically set cookies and does not create user profiles.\n"
+"                When loading the Tag Manager, technical information (such as IP address and device information) may be transmitted to\n"
 "                Google.\n"
-"                The execution of non-essential tags is controlled by your "
-"consent via Klaro and Google Consent Mode v2.\n"
+"                The execution of non-essential tags is controlled by your consent via Klaro and Google Consent Mode v2.\n"
 "            "
 msgstr ""
 
 #: templates/legal/privacy_policy.html:305
 msgid ""
 "\n"
-"                The legal basis depends on the actual tag-loading "
-"configuration and the processing involved. Any non-essential access to your "
-"device requires consent under § 25 TDDDG; subsequent analytics processing is "
-"based on Art. 6(1)(a) GDPR. Technically necessary processing may be based on "
-"Art. 6(1)(f) GDPR if its requirements are satisfied.\n"
+"                The legal basis depends on the actual tag-loading configuration and the processing involved. Any non-essential access to your device requires consent under § 25 TDDDG; subsequent analytics processing is based on Art. 6(1)(a) GDPR. Technically necessary processing may be based on Art. 6(1)(f) GDPR if its requirements are satisfied.\n"
 "            "
 msgstr ""
 
@@ -4068,8 +3814,7 @@ msgstr ""
 #: templates/legal/privacy_policy.html:331
 msgid ""
 "\n"
-"                Data may be transferred to Google LLC in the United States. "
-"Google participates in the EU–US Data Privacy Framework.\n"
+"                Data may be transferred to Google LLC in the United States. Google participates in the EU–US Data Privacy Framework.\n"
 "            "
 msgstr ""
 
@@ -4080,13 +3825,10 @@ msgstr ""
 #: templates/legal/privacy_policy.html:319
 msgid ""
 "\n"
-"                If you give your consent to the “Statistics” category, we "
-"use Google Analytics 4 to analyze website usage.\n"
+"                If you give your consent to the “Statistics” category, we use Google Analytics 4 to analyze website usage.\n"
 "                We deploy Google Analytics 4 via Google Tag Manager.\n"
-"                Google Analytics 4 works with pseudonymized identifiers and "
-"does not store full IP addresses.\n"
-"                Google Consent Mode v2 ensures that no Analytics cookies are "
-"set before consent is given.\n"
+"                Google Analytics 4 works with pseudonymized identifiers and does not store full IP addresses.\n"
+"                Google Consent Mode v2 ensures that no Analytics cookies are set before consent is given.\n"
 "            "
 msgstr ""
 
@@ -4129,12 +3871,9 @@ msgstr ""
 #: templates/legal/privacy_policy.html:358
 msgid ""
 "\n"
-"                You may withdraw your consent at any time with effect for "
-"the future.\n"
-"                You can do so via the Klaro consent dialog or by contacting "
-"us by email.\n"
-"                The lawfulness of processing carried out before the "
-"withdrawal remains unaffected.\n"
+"                You may withdraw your consent at any time with effect for the future.\n"
+"                You can do so via the Klaro consent dialog or by contacting us by email.\n"
+"                The lawfulness of processing carried out before the withdrawal remains unaffected.\n"
 "            "
 msgstr ""
 
@@ -4145,10 +3884,8 @@ msgstr ""
 #: templates/legal/privacy_policy.html:367
 msgid ""
 "\n"
-"                You have the right to lodge a complaint with a supervisory "
-"authority,\n"
-"                in particular in the EU member state of your habitual "
-"residence,\n"
+"                You have the right to lodge a complaint with a supervisory authority,\n"
+"                in particular in the EU member state of your habitual residence,\n"
 "                place of work or place of the alleged infringement.\n"
 "            "
 msgstr ""
@@ -4160,18 +3897,15 @@ msgstr ""
 #: templates/legal/privacy_policy.html:377
 msgid ""
 "\n"
-"                We use technical and organizational measures to protect your "
-"data against manipulation, loss, or\n"
-"                unauthorized access. These measures are continuously adapted "
-"in line with technological developments.\n"
+"                We use technical and organizational measures to protect your data against manipulation, loss, or\n"
+"                unauthorized access. These measures are continuously adapted in line with technological developments.\n"
 "            "
 msgstr ""
 
 #: templates/legal/privacy_policy.html:383
 msgid ""
 "\n"
-"                Our servers are hosted within the European Union and are "
-"protected by modern security measures\n"
+"                Our servers are hosted within the European Union and are protected by modern security measures\n"
 "                such as encryption, firewalls and access controls.\n"
 "            "
 msgstr ""
@@ -4183,10 +3917,8 @@ msgstr ""
 #: templates/legal/privacy_policy.html:391
 msgid ""
 "\n"
-"                Our website does not currently respond to \"Do Not Track\" "
-"signals.\n"
-"                Tracking technologies are controlled exclusively via "
-"explicit user consent.\n"
+"                Our website does not currently respond to \"Do Not Track\" signals.\n"
+"                Tracking technologies are controlled exclusively via explicit user consent.\n"
 "            "
 msgstr ""
 
@@ -4197,8 +3929,7 @@ msgstr ""
 #: templates/legal/privacy_policy.html:399
 msgid ""
 "\n"
-"                We do not use automated decision-making or profiling within "
-"the meaning of Art. 22 GDPR.\n"
+"                We do not use automated decision-making or profiling within the meaning of Art. 22 GDPR.\n"
 "            "
 msgstr ""
 
@@ -4210,11 +3941,9 @@ msgstr ""
 msgid ""
 "\n"
 "                This website is intended for a general audience.\n"
-"                It is not specifically designed for children under the age "
-"of 16.\n"
+"                It is not specifically designed for children under the age of 16.\n"
 "                We do not knowingly collect personal data from children.\n"
-"                If you believe that a child has provided us with personal "
-"data, please contact us.\n"
+"                If you believe that a child has provided us with personal data, please contact us.\n"
 "            "
 msgstr ""
 
@@ -4226,11 +3955,9 @@ msgstr ""
 msgid ""
 "\n"
 "                We may update this Privacy Policy from time to time.\n"
-"                If material changes are made, we will notify users by a "
-"prominent notice on the website\n"
+"                If material changes are made, we will notify users by a prominent notice on the website\n"
 "                and, where appropriate, by email to registered users.\n"
-"                The current version is always available on this page; the "
-"\"Effective date\" indicates\n"
+"                The current version is always available on this page; the \"Effective date\" indicates\n"
 "                when the Policy last changed.\n"
 "            "
 msgstr ""
@@ -4275,10 +4002,10 @@ msgstr ""
 
 #: templates/legal/terms_of_use.html:19
 msgid ""
-"Where account functions are offered, users must provide accurate information "
-"when required, protect their login access and refrain from unauthorized "
-"access, misuse or unlawful activity. Accounts may be restricted or suspended "
-"where objectively justified, particularly for security reasons or serious "
+"Where account functions are offered, users must provide accurate information"
+" when required, protect their login access and refrain from unauthorized "
+"access, misuse or unlawful activity. Accounts may be restricted or suspended"
+" where objectively justified, particularly for security reasons or serious "
 "violations of these Terms. Where practicable and reasonable, the user will "
 "be informed of the reason. Applicable statutory rights and any obligations "
 "to provide reasons remain unaffected."
@@ -4301,8 +4028,8 @@ msgid ""
 "law. Further rights to reuse, distribute or modify content depend on the "
 "applicable licenses, third-party rights and statutory exceptions. The "
 "copyright and licenses page explains which materials are covered by which "
-"licenses. Merely viewing the website does not transfer intellectual property "
-"rights."
+"licenses. Merely viewing the website does not transfer intellectual property"
+" rights."
 msgstr ""
 
 #: templates/legal/terms_of_use.html:25
@@ -4339,9 +4066,9 @@ msgstr ""
 
 #: templates/legal/terms_of_use.html:32
 msgid ""
-"We may revise these Terms for future use. Revised terms do not automatically "
-"replace existing contractual arrangements merely because they are published "
-"on this website. Where the law requires notice or consent for changes "
+"We may revise these Terms for future use. Revised terms do not automatically"
+" replace existing contractual arrangements merely because they are published"
+" on this website. Where the law requires notice or consent for changes "
 "affecting existing users, we will comply with those requirements. The "
 "version applicable to a particular use is determined by the legal "
 "circumstances of that use."
@@ -4366,6 +4093,11 @@ msgstr ""
 msgid ""
 "Please request a new confirmation email or contact support if the issue "
 "persists."
+msgstr ""
+
+#: templates/newsletter/confirm_error.html:10
+#: templates/newsletter/subscribe.html:22
+msgid "Subscribe to Newsletter"
 msgstr ""
 
 #: templates/newsletter/confirm_success.html:7
@@ -4395,8 +4127,8 @@ msgstr ""
 
 #: templates/newsletter/emails/confirm_body.html:10
 msgid ""
-"Please confirm your subscription to the MentoroAI newsletter by clicking the "
-"button below:"
+"Please confirm your subscription to the MentoroAI newsletter by clicking the"
+" button below:"
 msgstr ""
 
 #: templates/newsletter/emails/confirm_body.html:12
@@ -4414,8 +4146,8 @@ msgstr ""
 
 #: templates/newsletter/emails/confirm_body.txt:4
 msgid ""
-"Please confirm your subscription to the MentoroAI newsletter by clicking the "
-"link below:"
+"Please confirm your subscription to the MentoroAI newsletter by clicking the"
+" link below:"
 msgstr ""
 
 #: templates/newsletter/emails/confirm_body.txt:9
@@ -4426,15 +4158,12 @@ msgstr ""
 msgid "Confirm your MentoroAI newsletter subscription"
 msgstr ""
 
-#: templates/newsletter/subscribe.html:22
-msgid "Subscribe to Newsletter"
-msgstr ""
-
-#: templates/newsletter/subscribe.html:44
+#: templates/newsletter/subscribe.html:38
 msgid "Subscribe"
 msgstr ""
 
-#: templates/newsletter/subscribe.html:49
+#: templates/newsletter/subscribe.html:42
+#: templates/newsletter/unsubscribe_confirm.html:9
 msgid "Unsubscribe from newsletter"
 msgstr ""
 
@@ -4447,7 +4176,7 @@ msgstr ""
 msgid "Enter your email address to unsubscribe from future emails."
 msgstr ""
 
-#: templates/newsletter/unsubscribe.html:21
+#: templates/newsletter/unsubscribe.html:26
 #: templates/newsletter/unsubscribe_confirm.html:3
 msgid "Unsubscribe"
 msgstr ""
@@ -4460,14 +4189,14 @@ msgstr ""
 msgid "Please unsubscribe via the form instead."
 msgstr ""
 
-#: templates/newsletter/unsubscribe_confirm.html:10
+#: templates/newsletter/unsubscribe_confirm.html:11
 #: templates/newsletter/unsubscribe_success.html:6
 msgid "You have been unsubscribed"
 msgstr ""
 
-#: templates/newsletter/unsubscribe_confirm.html:11
+#: templates/newsletter/unsubscribe_confirm.html:12
 #, python-format
-msgid "%(email)s will no longer receive ournewsletter."
+msgid "%(email)s will no longer receive our newsletter."
 msgstr ""
 
 #: templates/newsletter/unsubscribe_success.html:3
@@ -4522,6 +4251,18 @@ msgstr ""
 msgid "Hints"
 msgstr ""
 
+#: templates/partials/_detail_meta.html:5
+msgid "Author: "
+msgstr ""
+
+#: templates/partials/_detail_meta.html:9
+msgid "Published: "
+msgstr ""
+
+#: templates/partials/_detail_meta.html:12
+msgid "Last Updated: "
+msgstr ""
+
 #: templates/partials/_editorial_card.html:2
 msgid "Read more"
 msgstr ""
@@ -4531,196 +4272,238 @@ msgstr ""
 msgid "Link"
 msgstr ""
 
-#: templates/partials/_editorial_card.html:24
-msgid "Published or Updated on"
-msgstr ""
-
-#: templates/partials/_editorial_card.html:36
+#: templates/partials/_editorial_card.html:42
 msgid "Persona:"
 msgstr ""
 
-#: templates/partials/_editorial_card.html:71
-#: templates/partials/_editorial_card.html:77
+#: templates/partials/_editorial_card.html:57
+#: templates/partials/_editorial_card.html:59
 msgid "from"
 msgstr ""
 
-#: templates/partials/_editorial_card.html:84
+#: templates/partials/_editorial_card.html:67
 #, python-format
 msgid "about %(title)s"
 msgstr ""
 
 #: templates/partials/_entry_cards.html:14
 msgid ""
-"Our areas of expertise at a glance - from definitions to practical examples."
-msgstr ""
-
-#: templates/partials/_entry_cards.html:19
-msgid "Go to Glossary list"
-msgstr ""
-
-#: templates/partials/_entry_cards.html:22
-msgid "AI terms explained simply - understandable, concise and with examples."
-msgstr ""
-
-#: templates/partials/_entry_cards.html:24
-msgid "To glossary"
-msgstr ""
-
-#: templates/partials/_entry_cards.html:31
-msgid "Go to Guides list"
-msgstr ""
-
-#: templates/partials/_entry_cards.html:34
-msgid ""
 "Step-by-step instructions for using AI safely in everyday life or at work."
 msgstr ""
 
-#: templates/partials/_entry_cards.html:37
+#: templates/partials/_entry_cards.html:16
+#, python-format
+msgid "%(counter)s guide"
+msgid_plural "%(counter)s guides"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/partials/_entry_cards.html:17
 msgid "To the guides"
 msgstr ""
 
-#: templates/partials/_entry_cards.html:44
-msgid "Go to Prompts list"
-msgstr ""
-
-#: templates/partials/_entry_cards.html:47
+#: templates/partials/_entry_cards.html:25
 msgid ""
 "Ready-made input templates for ChatGPT & Co. - simply copy and get started."
 msgstr ""
 
-#: templates/partials/_entry_cards.html:49
+#: templates/partials/_entry_cards.html:27
 #, python-format
 msgid "%(counter)s prompt"
 msgid_plural "%(counter)s prompts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/partials/_entry_cards.html:50
+#: templates/partials/_entry_cards.html:28
 msgid "To the prompts"
 msgstr ""
 
-#: templates/partials/_entry_cards.html:57
-msgid "Go to Usecases list"
-msgstr ""
-
-#: templates/partials/_entry_cards.html:60
-msgid ""
-"Others are already using AI - real-world examples from everyday life and "
-"work."
-msgstr ""
-
-#: templates/partials/_entry_cards.html:62
-#, python-format
-msgid "%(counter)s use case"
-msgid_plural "%(counter)s use cases"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/partials/_entry_cards.html:63
-msgid "To the use cases"
-msgstr ""
-
-#: templates/partials/_entry_cards.html:70
-msgid "Go to Tools list"
-msgstr ""
-
-#: templates/partials/_entry_cards.html:73
+#: templates/partials/_entry_cards.html:36
 msgid ""
 "AI tools and platforms presented - with features and areas of application."
 msgstr ""
 
-#: templates/partials/_entry_cards.html:76
+#: templates/partials/_entry_cards.html:38
+#, python-format
+msgid "%(counter)s AI tool"
+msgid_plural "%(counter)s AI tools"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/partials/_entry_cards.html:39
 msgid "To the tools"
 msgstr ""
 
-#: templates/partials/_entry_cards.html:83
-msgid "Go to Comparisons list"
-msgstr ""
-
-#: templates/partials/_entry_cards.html:86
+#: templates/partials/_entry_cards.html:47
 msgid "Find out which AI tool or model best suits your needs."
 msgstr ""
 
-#: templates/partials/_entry_cards.html:88
+#: templates/partials/_entry_cards.html:49
 #, python-format
 msgid "%(counter)s comparison"
 msgid_plural "%(counter)s comparisons"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/partials/_entry_cards.html:89
+#: templates/partials/_entry_cards.html:50
 msgid "To the comparisons"
+msgstr ""
+
+#: templates/partials/_entry_cards.html:58
+msgid ""
+"Others are already using AI - real-world examples from everyday life and "
+"work."
+msgstr ""
+
+#: templates/partials/_entry_cards.html:60
+#, python-format
+msgid "%(counter)s use case"
+msgid_plural "%(counter)s use cases"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/partials/_entry_cards.html:61
+msgid "To the use cases"
+msgstr ""
+
+#: templates/partials/_entry_cards.html:69
+msgid "AI terms explained simply - understandable, concise and with examples."
+msgstr ""
+
+#: templates/partials/_entry_cards.html:72
+msgid "To glossary"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "French"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Spanish"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Italian"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Portuguese"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Dutch"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Japanese"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Korean"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Hindi"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Arabian"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Turkish"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Polish"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Russian"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Chinese"
+msgstr ""
+
+#: templates/partials/_language_name.html:2 templates/studio/base.html:71
+msgid "More"
+msgstr ""
+
+#: templates/partials/_tool_card.html:18
+msgid "Featured"
+msgstr ""
+
+#: templates/partials/_tool_card.html:20
+msgid "Rating"
 msgstr ""
 
 #: templates/partials/author_info_card.html:4
 msgid "Become an author on MentoroAI"
 msgstr ""
 
-#: templates/partials/author_info_card.html:6
+#: templates/partials/author_info_card.html:5
 msgid "Share your knowledge and help others understand AI"
 msgstr ""
 
-#: templates/partials/author_info_card.html:9
+#: templates/partials/author_info_card.html:8
+msgid "Access your Content and creating new articles."
+msgstr ""
+
+#: templates/partials/author_info_card.html:10
 msgid ""
 "\n"
-"                    Want to publish guides, prompts, use cases or "
-"comparisons?\n"
-"                    Create a free account and start contributing your own "
-"content.\n"
-"                    Your ideas can help thousands of users learn AI faster.\n"
-"                "
+"                        You're registered! an administrator will activate your author account shortly.\n"
+"                        Thanks for your patience!\n"
+"                    "
 msgstr ""
 
 #: templates/partials/author_info_card.html:15
 msgid ""
 "\n"
-"                    Author accounts are currently limited.\n"
-"                    We’re onboarding new authors step by step.\n"
-"                    If you’re interested in joining early, feel free to "
-"reach out on GitHub.\n"
+"                    Want to publish guides, prompts, use cases or comparisons?\n"
+"                    Create a free account and start contributing your own content.\n"
+"                    Your ideas can help thousands of users learn AI faster.\n"
 "                "
 msgstr ""
 
-#: templates/partials/author_info_card.html:26
-msgid "Access your Content and creating new articles."
-msgstr ""
-
-#: templates/partials/author_info_card.html:29
-msgid "Open MentoroAI Studio"
-msgstr ""
-
-#: templates/partials/author_info_card.html:31
-msgid ""
-"\n"
-"                        You're registered! an administrator will activate "
-"your author account shortly.\n"
-"                        Thanks for your patience!\n"
-"                    "
-msgstr ""
-
-#: templates/partials/author_info_card.html:39
-msgid "Join as an author for free"
-msgstr ""
-
-#: templates/partials/author_info_card.html:40
-msgid "Join for free"
-msgstr ""
-
-#: templates/partials/author_info_card.html:43
+#: templates/partials/author_info_card.html:20
 msgid ""
 "After creating your account, an administrator will review and activate your\n"
 "                            author access."
 msgstr ""
 
-#: templates/partials/author_info_card.html:49
+#: templates/partials/author_info_card.html:23
+msgid ""
+"\n"
+"                    Author accounts are currently limited.\n"
+"                    We’re onboarding new authors step by step.\n"
+"                    If you’re interested in joining early, feel free to reach out on GitHub.\n"
+"                "
+msgstr ""
+
+#: templates/partials/author_info_card.html:34
+msgid "Open MentoroAI Studio"
+msgstr ""
+
+#: templates/partials/author_info_card.html:38
+msgid "Join as an author for free"
+msgstr ""
+
+#: templates/partials/author_info_card.html:41
 #: templates/partials/features_open.html:15
 msgid "Go to external project github discussions page"
 msgstr ""
 
-#: templates/partials/author_info_card.html:49
+#: templates/partials/author_info_card.html:41
 msgid ""
 "Go to\n"
 "                        Github"
+msgstr ""
+
+#: templates/partials/author_info_card.html:48
+#: templates/partials/author_info_card.html:49
+msgid "View roadmap"
 msgstr ""
 
 #: templates/partials/breadcrumbs.html:2
@@ -4775,8 +4558,8 @@ msgstr ""
 
 #: templates/partials/features_open.html:30
 msgid ""
-"Filters and tags on top of unified search across Tools, Guides, Prompts, Use-"
-"Cases and Comparisons."
+"Filters and tags on top of unified search across Tools, Guides, Prompts, "
+"Use-Cases and Comparisons."
 msgstr ""
 
 #: templates/partials/features_open.html:31
@@ -4816,7 +4599,8 @@ msgstr ""
 
 #: templates/partials/features_open.html:47
 msgid ""
-"Structured prompt templates with variables, examples, and tone/style presets."
+"Structured prompt templates with variables, examples, and tone/style "
+"presets."
 msgstr ""
 
 #: templates/partials/features_open.html:48
@@ -4849,13 +4633,7 @@ msgid ""
 "critical for you, please tell us!"
 msgstr ""
 
-#: templates/partials/features_open.html:68
-#: templates/studio/partials/dialogs.html:11
-#: templates/studio/partials/dialogs.html:18
-msgid "Close"
-msgstr ""
-
-#: templates/partials/features_open.html:76
+#: templates/partials/features_open.html:73
 msgid "Close modal"
 msgstr ""
 
@@ -4863,50 +4641,42 @@ msgstr ""
 msgid "Pagination"
 msgstr ""
 
-#: templates/partials/starter_guide_card.html:6
-msgid "New to AI? Start here"
+#: templates/partials/pagination.html:8
+msgid "Previous Page"
 msgstr ""
 
-#: templates/partials/starter_guide_card.html:8
-msgid ""
-"\n"
-"                Perfect if you’ve never used AI before. No jargon, just "
-"practical steps.\n"
-"            "
+#: templates/partials/pagination.html:14
+msgctxt "pagination"
+msgid "Page"
 msgstr ""
 
-#: templates/partials/starter_guide_card.html:15
-#: templates/partials/starter_guide_card.html:17
-msgid "Open the Starter Guide"
+#: templates/partials/pagination.html:19
+msgid "Next Page"
 msgstr ""
 
-#: templates/partials/starter_guide_card.html:20
-#: templates/partials/starter_guide_card.html:21
-msgid "Browse beginner-friendly tools"
-msgstr ""
-
-#: templates/prompts/prompt_detail.html:53
+#: templates/prompts/prompt_detail.html:25
 msgid "Copy prompt"
 msgstr ""
 
-#: templates/prompts/prompt_detail.html:68
+#: templates/prompts/prompt_detail.html:42
 msgid "Suitable tools"
 msgstr ""
 
-#: templates/prompts/prompt_detail.html:106
-msgid "No tools linked."
-msgstr ""
-
-#: templates/prompts/prompt_detail.html:114
+#: templates/prompts/prompt_detail.html:53
 msgid "More Prompts"
 msgstr ""
 
-#: templates/prompts/prompt_list.html:8
+#: templates/prompts/prompt_list.html:6
 msgid "Templates that significantly improve your AI responses."
 msgstr ""
 
-#: templates/prompts/prompt_list.html:16
+#: templates/prompts/prompt_list.html:14
 msgid "No published prompts found."
+msgstr ""
+
+#: templates/socialaccount/connections.html:5
+#: templates/socialaccount/connections.html:17
+msgid "Connected services"
 msgstr ""
 
 #: templates/socialaccount/connections.html:28
@@ -4996,10 +4766,6 @@ msgstr ""
 msgid "Technical administration"
 msgstr ""
 
-#: templates/studio/base.html:84
-msgid "Your account"
-msgstr ""
-
 #: templates/studio/base.html:87
 msgid "Switch between light and dark"
 msgstr ""
@@ -5040,7 +4806,8 @@ msgid ""
 msgstr ""
 
 #: templates/studio/content/delete.html:9
-msgid "It is online at the moment and disappears from the website immediately."
+msgid ""
+"It is online at the moment and disappears from the website immediately."
 msgstr ""
 
 #: templates/studio/content/delete.html:10
@@ -5135,8 +4902,8 @@ msgstr ""
 
 #: templates/studio/content/editor.html:39
 msgid ""
-"Your input is still here and has not been saved. Compare both versions, then "
-"decide whether yours should replace the newer one."
+"Your input is still here and has not been saved. Compare both versions, then"
+" decide whether yours should replace the newer one."
 msgstr ""
 
 #: templates/studio/content/editor.html:40
@@ -5180,21 +4947,31 @@ msgstr ""
 
 #: templates/studio/content/editor.html:69
 #, python-format
-msgid "There is no %(language)s version yet. It is created when you save."
-msgstr ""
-
-#: templates/studio/content/editor.html:73
-#, python-format
 msgid "Show the %(language)s version for reference"
 msgstr ""
 
-#: templates/studio/content/editor.html:74
+#: templates/studio/content/editor.html:70
 #, python-format
 msgid "%(language)s version"
 msgstr ""
 
+#: templates/studio/content/editor.html:75
+#, python-format
+msgid "There is no %(language)s version yet. It is created when you save."
+msgstr ""
+
 #: templates/studio/content/editor.html:82
 msgid "Sections"
+msgstr ""
+
+#: templates/studio/content/editor.html:82
+#: templates/studio/content/editor.html:90
+msgid "Open all"
+msgstr ""
+
+#: templates/studio/content/editor.html:82
+#: templates/studio/content/editor.html:90
+msgid "Fold all"
 msgstr ""
 
 #: templates/studio/content/editor.html:83
@@ -5369,7 +5146,8 @@ msgstr ""
 msgid "Everybody's"
 msgstr ""
 
-#: templates/studio/content/list.html:62 templates/studio/reference/list.html:7
+#: templates/studio/content/list.html:62
+#: templates/studio/reference/list.html:7
 #, python-format
 msgid "%(total)s entry"
 msgid_plural "%(total)s entries"
@@ -5445,8 +5223,8 @@ msgstr ""
 
 #: templates/studio/content/next_step.html:25
 msgid ""
-"Your changes are saved and submitted. All language versions are reviewed and "
-"later published together."
+"Your changes are saved and submitted. All language versions are reviewed and"
+" later published together."
 msgstr ""
 
 #: templates/studio/content/next_step.html:25
@@ -5791,67 +5569,86 @@ msgstr ""
 
 #: templates/studio/help.html:17
 msgid ""
-"All language versions are reviewed and published together. A language nobody "
-"wrote does not appear on the website; no other language is shown in its "
+"All language versions are reviewed and published together. A language nobody"
+" wrote does not appear on the website; no other language is shown in its "
 "place."
 msgstr ""
 
 #: templates/studio/help.html:18
-msgid "Writing well"
+msgid ""
+"To translate, open the original above the text. On a wide screen it stays "
+"beside your translation, also when you change the language or come back "
+"later."
+msgstr ""
+
+#: templates/studio/help.html:19
+msgid "Long texts"
 msgstr ""
 
 #: templates/studio/help.html:20
-msgid "Start with what readers can do after reading, not with background."
+msgid ""
+"From four sections on, the editor shows only their headings. Open the "
+"section you are working on; you can still move every section with its arrows"
+" or by dragging. If something is missing when you submit, the section opens "
+"by itself."
 msgstr ""
 
 #: templates/studio/help.html:21
-msgid "Explain technical terms or link to the glossary."
-msgstr ""
-
-#: templates/studio/help.html:22
-msgid "Use headings in order: heading 2 first, then heading 3 below it."
+msgid "Writing well"
 msgstr ""
 
 #: templates/studio/help.html:23
-msgid "Give links a text that says where they lead, not “click here”."
+msgid "Start with what readers can do after reading, not with background."
 msgstr ""
 
 #: templates/studio/help.html:24
+msgid "Explain technical terms or link to the glossary."
+msgstr ""
+
+#: templates/studio/help.html:25
+msgid "Use headings in order: heading 2 first, then heading 3 below it."
+msgstr ""
+
+#: templates/studio/help.html:26
+msgid "Give links a text that says where they lead, not “click here”."
+msgstr ""
+
+#: templates/studio/help.html:27
 msgid ""
 "Describe every image, so people who cannot see it get the same information."
 msgstr ""
 
-#: templates/studio/help.html:25
+#: templates/studio/help.html:28
 msgid ""
 "Use “Insert blueprint” in the text editor for notices, cards, columns and "
 "images with text."
 msgstr ""
 
-#: templates/studio/help.html:26
+#: templates/studio/help.html:29
 msgid "Test prompts yourself before you share them."
 msgstr ""
 
-#: templates/studio/help.html:28
+#: templates/studio/help.html:31
 msgid "See all blueprints"
 msgstr ""
 
-#: templates/studio/help.html:29
+#: templates/studio/help.html:32
 msgid "Saving and versions"
 msgstr ""
 
-#: templates/studio/help.html:30
+#: templates/studio/help.html:33
 msgid ""
 "Your text is stored when you press Save or Ctrl+S (⌘S on a Mac). The Studio "
 "warns you before you leave with unsaved changes, and tells you if somebody "
-"else saved in the meantime. Every saved version stays in the version history "
-"and can be restored."
+"else saved in the meantime. Every saved version stays in the version history"
+" and can be restored."
 msgstr ""
 
-#: templates/studio/help.html:31
+#: templates/studio/help.html:34
 msgid "Reviewing"
 msgstr ""
 
-#: templates/studio/help.html:32
+#: templates/studio/help.html:35
 msgid ""
 "You see exactly what was submitted and can approve it or ask for changes "
 "with an explanation. You cannot edit other people's texts, and you cannot "
@@ -5865,9 +5662,9 @@ msgstr ""
 
 #: templates/studio/layout_examples.html:9
 msgid ""
-"Blueprints are ready-made blocks such as cards, notices or an image beside a "
-"text. You insert them while writing and change them like any other text. You "
-"do not need HTML."
+"Blueprints are ready-made blocks such as cards, notices or an image beside a"
+" text. You insert them while writing and change them like any other text. "
+"You do not need HTML."
 msgstr ""
 
 #: templates/studio/layout_examples.html:10
@@ -5876,12 +5673,13 @@ msgstr ""
 
 #: templates/studio/layout_examples.html:12
 msgid ""
-"Place the cursor where the block should appear and choose “Insert blueprint” "
-"in the toolbar of the text."
+"Place the cursor where the block should appear and choose “Insert blueprint”"
+" in the toolbar of the text."
 msgstr ""
 
 #: templates/studio/layout_examples.html:13
-msgid "Choose a block. If it has an image, the image library opens right away."
+msgid ""
+"Choose a block. If it has an image, the image library opens right away."
 msgstr ""
 
 #: templates/studio/layout_examples.html:14
@@ -5895,8 +5693,8 @@ msgstr ""
 
 #: templates/studio/layout_examples.html:17
 msgid ""
-"While example texts or example images are left, the content can be saved but "
-"not submitted for review."
+"While example texts or example images are left, the content can be saved but"
+" not submitted for review."
 msgstr ""
 
 #: templates/studio/layout_examples.html:18
@@ -5991,11 +5789,11 @@ msgstr ""
 #: templates/studio/media/detail.html:15
 #, python-format
 msgid ""
-"%(n)s older version in the history still shows this image. It may be missing "
-"there."
+"%(n)s older version in the history still shows this image. It may be missing"
+" there."
 msgid_plural ""
-"%(n)s older versions in the history still show this image. It may be missing "
-"there."
+"%(n)s older versions in the history still show this image. It may be missing"
+" there."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -6058,6 +5856,11 @@ msgstr ""
 #: templates/studio/partials/pagination.html:4
 #: templates/studio/reference/delete.html:12
 msgid "Back"
+msgstr ""
+
+#: templates/studio/media/picker.html:8
+#: templates/studio/partials/pagination.html:6
+msgid "Next"
 msgstr ""
 
 #: templates/studio/partials/blocks.html:8
@@ -6296,8 +6099,8 @@ msgstr ""
 
 #: templates/studio/reference/version.html:3
 msgid ""
-"Makes this version current again, exactly as it was. There is no draft here: "
-"the website changes at once."
+"Makes this version current again, exactly as it was. There is no draft here:"
+" the website changes at once."
 msgstr ""
 
 #: templates/studio/reference/version.html:4
@@ -6367,8 +6170,8 @@ msgstr ""
 
 #: templates/studio/reviews/detail.html:26
 msgid ""
-"This was submitted before reviews recorded their exact content, so it cannot "
-"be approved. Please request changes; the author then submits it again."
+"This was submitted before reviews recorded their exact content, so it cannot"
+" be approved. Please request changes; the author then submits it again."
 msgstr ""
 
 #: templates/studio/reviews/detail.html:28
@@ -6400,19 +6203,24 @@ msgstr ""
 msgid "There is nothing to choose from yet."
 msgstr ""
 
-#: templates/usecases/detail.html:65
+#: templates/usecases/detail.html:36
 msgid "Tools used"
 msgstr ""
 
-#: templates/usecases/detail.html:109
+#: templates/usecases/detail.html:47
 msgid "Similar use cases"
 msgstr ""
 
-#: templates/usecases/list.html:10
+#: templates/usecases/list.html:7 usecases/models.py:114
+#: usecases/presentation.py:117 usecases/views.py:118 usecases/views.py:221
+msgid "Usecases"
+msgstr ""
+
+#: templates/usecases/list.html:8
 msgid "Practical AI application examples for your everyday life and job."
 msgstr ""
 
-#: templates/usecases/list.html:24
+#: templates/usecases/list.html:22
 msgid "No published use cases found."
 msgstr ""
 

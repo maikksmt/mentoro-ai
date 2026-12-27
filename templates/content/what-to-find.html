@@ -2,50 +2,32 @@
 {% load i18n %}
 
 {% block content %}
-    <!-- Hero / Intro -->
-    <section id="content" class="container mx-auto">
-        <div class="hero rounded-2xl">
-            <div class="hero-content">
-                <div>
-                    <h1 class="text-3xl md:text-4xl font-bold pb-4">
-                        📚 {% trans "Overview and distinction of content areas on MentoroAI" %}
-                    </h1>
-                    <p class="text-base md:text-lg opacity-80 max-w-2xl">
-                        {% blocktrans %}
+    <div class="max-w-3xl mx-auto">
+        <header id="content" class="mb-6 mt-2">
+            <h1 class="page-title">{% trans "Overview and distinction of content areas on MentoroAI" %}</h1>
+            <p class="page-lead mt-3 text-base-content/85">
+                {% blocktrans %}
                             MentoroAI offers different types of content – each format has a clear purpose, its own
                             depth,
                             and addresses specific user needs. The following overview explains the structure, goal,
                             and focus of the six key content categories.
                         {% endblocktrans %}
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+            </p>
+        </header>
+        <nav class="flex flex-wrap gap-2" aria-label="{% trans "On this page" %}">
+            <a href="#glossary" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-glossary">{% include "partials/_kind_icon.html" with kind="glossary" size=18 %}</span>{% trans "Glossary" %}</a>
+            <a href="#guides" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-guide">{% include "partials/_kind_icon.html" with kind="guide" size=18 %}</span>{% trans "Guides" %}</a>
+            <a href="#prompts" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-prompt">{% include "partials/_kind_icon.html" with kind="prompt" size=18 %}</span>{% trans "Prompts" %}</a>
+            <a href="#usecases" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-usecase">{% include "partials/_kind_icon.html" with kind="usecase" size=18 %}</span>{% trans "Use Cases" %}</a>
+            <a href="#tools" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-tool">{% include "partials/_kind_icon.html" with kind="tool" size=18 %}</span>{% trans "Tools" %}</a>
+            <a href="#comparisons" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-compare">{% include "partials/_kind_icon.html" with kind="comparison" size=18 %}</span>{% trans "Comparisons" %}</a>
+        </nav>
 
-    <!-- Local TOC -->
-    <nav class="">
-        <div class="container mx-auto px-4">
-            <div class="breadcrumbs py-3 text-sm overflow-x-auto">
-                <ul class="flex gap-4">
-                    <li><a href="#glossary" class="link">🧠 {% trans "Glossary" %}</a></li>
-                    <li><a href="#guides" class="link">📖 {% trans "Guides" %}</a></li>
-                    <li><a href="#prompts" class="link">💬 {% trans "Prompts" %}</a></li>
-                    <li><a href="#usecases" class="link">💡 {% trans "Use Cases" %}</a></li>
-                    <li><a href="#tools" class="link">🧰 {% trans "Tools" %}</a></li>
-                    <li><a href="#comparisons" class="link">⚖️ {% trans "Comparisons" %}</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-    <div class="divider"></div>
-    <!-- Content Sections -->
-    <section class="container mx-auto px-4 py-12 lg:py-16 space-y-14">
+    <div>
 
-        <!-- Glossary -->
-        <article id="glossary" class="anchor">
+        <article id="glossary" class="area-overview">
             <div class="prose max-w-none">
-                <h2>🧠 {% trans "Glossary – Understand key terms" %}</h2>
+                <h2 class="flex items-center gap-3"><span class="kind-icon kind-glossary">{% include "partials/_kind_icon.html" with kind="glossary" size=22 %}</span>{% trans "Glossary – Understand key terms" %}</h2>
 
                 <h3>{% trans "Purpose:" %}</h3>
                 <p>{% trans "Explain core concepts of artificial intelligence – simple, clear, and with context." %}</p>
@@ -59,7 +41,7 @@
                 </ul>
 
                 <h3>{% trans "Focus:" %}</h3>
-                <p>→ {% trans "Understand terminology and relationships." %}</p>
+                <p>{% trans "Understand terminology and relationships." %}</p>
 
                 <h3>{% trans "Example:" %}</h3>
                 <blockquote>
@@ -67,17 +49,15 @@
                 </blockquote>
 
                 <div class="mt-4">
-                    <a href="{% url 'glossary:list' %}" class="btn btn-primary btn-sm">{% trans "Go to Glossary" %}</a>
+                    <a href="{% url 'glossary:list' %}" class="btn btn-outline">{% trans "Go to Glossary" %}</a>
                 </div>
             </div>
         </article>
 
-        <div class="divider"></div>
 
-        <!-- Guides -->
-        <article id="guides" class="anchor">
+        <article id="guides" class="area-overview">
             <div class="prose max-w-none">
-                <h2>📖 {% trans "Guides – Learn & apply step by step" %}</h2>
+                <h2 class="flex items-center gap-3"><span class="kind-icon kind-guide">{% include "partials/_kind_icon.html" with kind="guide" size=22 %}</span>{% trans "Guides – Learn & apply step by step" %}</h2>
 
                 <h3>{% trans "Purpose:" %}</h3>
                 <p>
@@ -96,7 +76,7 @@
                 </ul>
 
                 <h3>{% trans "Focus:" %}</h3>
-                <p>→ {% trans "How to use AI effectively, safely, and confidently." %}</p>
+                <p>{% trans "How to use AI effectively, safely, and confidently." %}</p>
 
                 <h3>{% trans "Audience:" %}</h3>
                 <p>{% trans "Beginners, learners, and curious users." %}</p>
@@ -115,16 +95,14 @@
                 </blockquote>
 
                 <div class="mt-4">
-                    <a href="{% url 'guides:list' %}" class="btn btn-primary btn-sm">{% trans "Explore Guides" %}</a>
+                    <a href="{% url 'guides:list' %}" class="btn btn-outline">{% trans "Explore Guides" %}</a>
                 </div>
             </div>
         </article>
 
-        <div class="divider"></div>
-        <!-- Prompts -->
-        <article id="prompts" class="anchor">
+        <article id="prompts" class="area-overview">
             <div class="prose max-w-none">
-                <h2>💬 {% trans "Prompts – Ready-to-use input examples" %}</h2>
+                <h2 class="flex items-center gap-3"><span class="kind-icon kind-prompt">{% include "partials/_kind_icon.html" with kind="prompt" size=22 %}</span>{% trans "Prompts – Ready-to-use input examples" %}</h2>
 
                 <h3>{% trans "Purpose:" %}</h3>
                 <p>
@@ -143,7 +121,7 @@
                 </ul>
 
                 <h3>{% trans "Focus:" %}</h3>
-                <p>→ {% trans "Start right away – with a well-crafted input." %}</p>
+                <p>{% trans "Start right away – with a well-crafted input." %}</p>
 
                 <h3>{% trans "Distinction:" %}</h3>
                 <p>
@@ -159,15 +137,13 @@
                 </blockquote>
 
                 <div class="mt-4">
-                    <a href="{% url 'prompts:list' %}" class="btn btn-primary btn-sm">{% trans "Browse Prompts" %}</a>
+                    <a href="{% url 'prompts:list' %}" class="btn btn-outline">{% trans "Browse Prompts" %}</a>
                 </div>
             </div>
         </article>
-        <div class="divider"></div>
-        <!-- Use Cases -->
-        <article id="usecases" class="anchor">
+        <article id="usecases" class="area-overview">
             <div class="prose max-w-none">
-                <h2>💡 {% trans "Use Cases – Real-world examples" %}</h2>
+                <h2 class="flex items-center gap-3"><span class="kind-icon kind-usecase">{% include "partials/_kind_icon.html" with kind="usecase" size=22 %}</span>{% trans "Use Cases – Real-world examples" %}</h2>
 
                 <h3>{% trans "Purpose:" %}</h3>
                 <p>{% trans "Illustrate where and how AI is used in real-life situations." %}</p>
@@ -181,7 +157,7 @@
                 </ul>
 
                 <h3>{% trans "Focus:" %}</h3>
-                <p>→ {% trans "How does AI create value in my field or daily life?" %}</p>
+                <p>{% trans "How does AI create value in my field or daily life?" %}</p>
 
                 <h3>{% trans "Distinction:" %}</h3>
                 <p>
@@ -194,16 +170,14 @@
                 </blockquote>
 
                 <div class="mt-4">
-                    <a href="{% url 'usecases:list' %}" class="btn btn-primary btn-sm">{% trans "Explore Use Cases" %}</a>
+                    <a href="{% url 'usecases:list' %}" class="btn btn-outline">{% trans "Explore Use Cases" %}</a>
                 </div>
             </div>
         </article>
 
-        <div class="divider"></div>
-        <!-- Tools -->
-        <article id="tools" class="anchor">
+        <article id="tools" class="area-overview">
             <div class="prose max-w-none">
-                <h2>🧰 {% trans "Tools – Discover AI apps & platforms" %}</h2>
+                <h2 class="flex items-center gap-3"><span class="kind-icon kind-tool">{% include "partials/_kind_icon.html" with kind="tool" size=22 %}</span>{% trans "Tools – Discover AI apps & platforms" %}</h2>
 
                 <h3>{% trans "Purpose:" %}</h3>
                 <p>{% trans "Introducing and classifying AI tools, apps, and platforms." %}</p>
@@ -217,7 +191,7 @@
                 </ul>
 
                 <h3>{% trans "Focus:" %}</h3>
-                <p>→ {% trans "What can this tool do, and when is it worth using?" %}</p>
+                <p>{% trans "What can this tool do, and when is it worth using?" %}</p>
 
                 <h3>{% trans "Example:" %}</h3>
                 <blockquote>
@@ -228,15 +202,13 @@
                 </blockquote>
 
                 <div class="mt-4">
-                    <a href="{% url 'catalog:list' %}" class="btn btn-primary btn-sm">{% trans "Explore Tools" %}</a>
+                    <a href="{% url 'catalog:list' %}" class="btn btn-outline">{% trans "Explore Tools" %}</a>
                 </div>
             </div>
         </article>
-        <div class="divider"></div>
-        <!-- Comparisons -->
-        <article id="comparisons" class="anchor">
+        <article id="comparisons" class="area-overview">
             <div class="prose max-w-none">
-                <h2>⚖️ {% trans "Comparisons – Orientation & decision help" %}</h2>
+                <h2 class="flex items-center gap-3"><span class="kind-icon kind-compare">{% include "partials/_kind_icon.html" with kind="comparison" size=22 %}</span>{% trans "Comparisons – Orientation & decision help" %}</h2>
 
                 <h3>{% trans "Purpose:" %}</h3>
                 <p>
@@ -253,7 +225,7 @@
                 </ul>
 
                 <h3>{% trans "Focus:" %}</h3>
-                <p>→ {% trans "Which tool or approach fits my needs best?" %}</p>
+                <p>{% trans "Which tool or approach fits my needs best?" %}</p>
 
                 <h3>{% trans "Example:" %}</h3>
                 <blockquote>
@@ -261,15 +233,10 @@
                 </blockquote>
 
                 <div class="mt-4">
-                    <a href="{% url 'compare:index' %}" class="btn btn-primary btn-sm">{% trans "View Comparisons" %}</a>
+                    <a href="{% url 'compare:index' %}" class="btn btn-outline">{% trans "View Comparisons" %}</a>
                 </div>
             </div>
         </article>
-
-        <!-- Back to top -->
-        <div class="text-right">
-            <a href="#content" class="btn btn-default">{% trans "Back to top" %} {% heroicon_solid "arrow-up" size=20 %}
-            </a>
         </div>
-    </section>
+    </div>
 {% endblock %}

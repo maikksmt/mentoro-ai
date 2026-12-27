@@ -2,39 +2,10 @@
 {% load i18n richtext %}
 {% block content %}
     {% include "partials/breadcrumbs.html" %}
-    <header class="mb-3 card-header-tool">
-        <h1 class="page-title">{% trans "AI Tools" %}</h1>
-        <p class="page-lead text-base-content/80 mt-2">
-            {% trans "Quickly find the right AI tools for your tasks." %}
-        </p>
-    </header>
-    <section class="catalog-filter-panel">
-        {% if categories %}
-            <details class="collapse collapse-arrow bg-base-100 border-base-300 border">
-                <summary class="collapse-title font-semibold">{% trans "Filter: " %}
-                    <span class="badge badge-primary">
-                        {% if not active_cat %}
-                            {% trans "All categories" %}
-                        {% else %}
-                            {{ active_cat.name }}
-                        {% endif %}
-                    </span>
-                </summary>
-                <div class="collapse-content flex flex-wrap gap-2">
-                    <a href="?{% if q %}q={{ q|urlencode }}{% endif %}{% if free %}{% if q %}&{% endif %}free=1{% endif %}"
-                       class="badge badge-primary {% if category %}badge-outline{% endif %}">
-                        {% trans "All categories" %}
-                    </a>
-                    {% for cat in categories %}
-                        <a href="?category={{ cat.slug }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if free %}&free=1{% endif %}"
-                           class="badge {% if active_cat.slug == cat.slug %}badge-primary {% else %} badge-tool {% endif %}">
-                            {{ cat.name }}
-                        </a>
-                    {% endfor %}
-                </div>
-            </details>
-        {% endif %}
-
+    {% trans "AI Tools" as page_title %}
+    {% trans "Quickly find the right AI tools for your tasks." as page_lead %}
+    {% include "partials/_page_head.html" with kind="tool" title=page_title lead=page_lead %}
+    <section class="catalog-filter-panel" aria-label="{% trans "Filter: " %}">
         <form method="get" class="catalog-filter-grid">
             {% if category %}
                 <input type="hidden" name="category" value="{{ category }}">
@@ -61,180 +32,43 @@
                 <span class="label-text">{% trans "Only with Free-Tier" %}</span>
             </label>
             <div class="catalog-filter-actions">
-                <button class="btn btn-primary btn-sm md:btn-md touch-target"
-                        aria-label="{% trans 'Search' %}">
+                <button class="btn btn-primary">
                     {% trans "Search" %}
                 </button>
                 {% if q or free or category %}
                     <a href="."
-                       class="catalog-filter-reset touch-target"
+                       class="btn btn-ghost touch-target catalog-filter-reset"
                        aria-label="{% trans "Reset filters" %}">
                         {% trans "Reset" %}
                     </a>
                 {% endif %}
             </div>
         </form>
-
-        {% if q or free or category %}
-            <div class="active-filter-list">
-                <span class="active-filter-label">{% trans "Active filters:" %}</span>
-                {% if q %}
-                    <span class="active-filter-chip">{% trans "Search:" %} {{ q }}</span>
-                {% endif %}
-                {% if active_cat %}
-                    <span class="active-filter-chip">{% trans "Category:" %} {{ active_cat.name }}</span>
-                {% endif %}
-                {% if free %}
-                    <span class="active-filter-chip">{% trans "Only with Free-Tier" %}</span>
-                {% endif %}
-                <a href="." class="active-filter-clear">{% trans "Clear all" %}</a>
-            </div>
+        {% if categories %}
+            <nav class="filter-chips" aria-label="{% trans "Categories" %}">
+                <a href="?{% if q %}q={{ q|urlencode }}{% endif %}{% if free %}{% if q %}&{% endif %}free=1{% endif %}"
+                   class="filter-chip" {% if not active_cat %}aria-current="true"{% endif %}>{% trans "All categories" %}</a>
+                {% for cat in categories %}
+                    <a href="?category={{ cat.slug }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if free %}&free=1{% endif %}"
+                       class="filter-chip" {% if active_cat.slug == cat.slug %}aria-current="true"{% endif %}>{{ cat.name }}</a>
+                {% endfor %}
+            </nav>
         {% endif %}
+
     </section>
 
     <p class="catalog-results-summary">
         {% blocktrans count counter=page_obj.paginator.count %}{{ counter }} tool found{% plural %}{{ counter }} tools found{% endblocktrans %}
     </p>
 
-    <div class="grid gap-2 lg:gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div class="card-grid">
         {% for t in object_list %}
-            <article class="card bg-base-100 shadow-sm hover:shadow-lg transition border border-base-200 flex flex-col">
-                <div class="card-body gap-4 flex flex-col h-full">
-                    <header class="flex items-start justify-between gap-3">
-                        <div>
-                            <h2 class="card-title">
-                                <a href="{% url 'catalog:detail' slug=t.slug %}" class="link link-hover">
-                                    {{ t.name }}
-                                </a>
-                                {% if t.is_featured %}
-                                    <span class="badge badge-secondary badge-soft badge-sm">
-                                        {% trans "Featured" %}
-                                    </span>
-                                {% endif %}
-                            </h2>
-                            {% if t.short_description %}
-                                <p class="mt-1 text-sm text-base-content/80 line-clamp-2">
-                                    {{ t.short_description|richtext|safe }}
-                                </p>
-                            {% endif %}
-                        </div>
-                        <div class="avatar">
-                            <div class="w-10 h-10 rounded-lg ring ring-base-200 ring-offset-base-100 ring-offset-1">
-                                {% if t.logo %}
-                                    <img src="{{ t.logo.url }}" alt="{{ t.name }}" width="40" height="40" decoding="async">
-                                {% else %}
-                                    <div class="flex h-full w-full items-center justify-center bg-base-200 text-lg font-semibold">
-                                        {{ t.name|first|upper }}
-                                    </div>
-                                {% endif %}
-                            </div>
-                        </div>
-                    </header>
-                    <div class="space-y-2 text-xs">
-                        {% if t.categories.all %}
-                            <div class="font-semibold uppercase tracking-wide text-[0.65rem] text-base-content/70">
-                                {% trans "Categories" %}
-                            </div>
-                            <div class="flex flex-wrap gap-1">
-                                {% for c in t.categories.all %}
-                                    <!-- @formatter:off -->
-                                    <a href="?category={{ c.slug }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if free %}&free=1{% endif %}"
-                                       class="badge badge-sm {% if c.slug == active_cat.slug %}badge-primary {% else %}badge-tool {% endif %}">
-                                        {{ c.name }}
-                                    </a>
-                                    <!-- @formatter:on -->
-                                {% endfor %}
-                            </div>
-                        {% endif %}
-                        {% if t.free_tier or t.pricing_model %}
-                            <div class="font-semibold uppercase tracking-wide text-[0.65rem] text-base-content/70">
-                                {% trans "Pricing" %}
-                            </div>
-                            <div class="flex flex-wrap gap-1 items-center">
-                                {% if t.free_tier %}
-                                    <span class="badge badge-success badge-sm badge-outline">{% trans "Free Tier" %}</span>
-                                {% endif %}
-                                {% if t.pricing_model %}
-                                    <span class="badge badge-sm">
-                                            {{ t.get_pricing_model_display }}
-                                        </span>
-                                {% endif %}
-                            </div>
-                        {% endif %}
-                        {% if t.language_support %}
-                            <div class="font-semibold uppercase tracking-wide text-[0.65rem] text-base-content/70">
-                                {% trans "Languages" %}
-                            </div>
-                            <div class="flex flex-wrap gap-1">
-                                {% for lang in t.language_support|slice:":3" %}
-                                    <span class="badge badge-sm">
-                                            {% if lang == "de" %}
-                                                {% trans "German" %}
-                                            {% elif lang == "en" %}
-                                                {% trans "English" %}
-                                            {% elif lang == "fr" %}
-                                                {% trans "French" %}
-                                            {% elif lang == "es" %}
-                                                {% trans "Spanish" %}
-                                            {% elif lang == "it" %}
-                                                {% trans "Italian" %}
-                                            {% elif lang == "pt" %}
-                                                {% trans "Portuguese" %}
-                                            {% elif lang == "nl" %}
-                                                {% trans "Dutch" %}
-                                            {% elif lang == "ja" %}
-                                                {% trans "Japanese" %}
-                                            {% elif lang == "ko" %}
-                                                {% trans "Korean" %}
-                                            {% elif lang == "hi" %}
-                                                {% trans "Hindi" %}
-                                            {% elif lang == "ar" %}
-                                                {% trans "Arabian" %}
-                                            {% elif lang == "tr" %}
-                                                {% trans "Turkish" %}
-                                            {% elif lang == "pl" %}
-                                                {% trans "Polish" %}
-                                            {% elif lang == "ru" %}
-                                                {% trans "Russian" %}
-                                            {% elif lang == "zh" %}
-                                                {% trans "Chinese" %}
-                                            {% elif lang == "+" %}
-                                                {% trans "More" %}
-                                            {% else %}
-                                                {{ lang }}
-                                            {% endif %}
-                                        </span>
-                                {% endfor %}
-                                {% if t.language_support|length > 3 %}
-                                    <span class="badge badge-ghost badge-sm">
-                                            +{{ t.language_support|length|add:"-3" }}
-                                        </span>
-                                {% endif %}
-                            </div>
-                        {% endif %}
-                    </div>
-                    <footer class="mt-auto flex items-center justify-between gap-2">
-                        <span></span>
-                        <div class="flex gap-2 items-center">
-                            {% if t.website %}
-                                <a href="{{ t.website }}" target="_blank" rel="nofollow noopener"
-                                   class="btn btn-outline">
-                                    {% trans "Website" %}{% heroicon_micro "arrow-up-right" %}
-                                </a>
-                            {% endif %}
-                            <a href="{% url 'catalog:detail' slug=t.slug %}"
-                               class="btn btn-primary">
-                                {% trans "Details" %}
-                            </a>
-                        </div>
-                    </footer>
-                </div>
-            </article>
+            {% include "partials/_tool_card.html" with heading="h2" full=True %}
         {% empty %}
-            <div class="catalog-empty-state col-span-full">
+            <div class="empty-state">
                 {% if q or free or category %}
                     <p>{% trans "No tools match your current search or filters." %}</p>
-                    <a href="." class="active-filter-clear">{% trans "Clear filters and see all tools" %}</a>
+                    <a href="." class="btn btn-outline">{% trans "Clear filters and see all tools" %}</a>
                 {% else %}
                     <p>{% trans "No tools found." %}</p>
                 {% endif %}

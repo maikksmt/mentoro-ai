@@ -2,13 +2,14 @@
 {% load i18n %}
 {% block title %}<title>{% trans "Unsubscribe" %} – MentoroAI</title>{% endblock %}
 {% block content %}
-    <div class="prose max-w-2xl mx-auto">
+    <div class="form-page">
         {% if invalid %}
-            <h1>{% trans "Invalid or expired link" %}</h1>
+            <h1 class="page-title mb-4">{% trans "Invalid or expired link" %}</h1>
             <p>{% trans "Please unsubscribe via the form instead." %}</p>
+            <a href="{% url 'newsletter:unsubscribe' %}" class="btn btn-primary mt-6">{% trans "Unsubscribe from newsletter" %}</a>
         {% else %}
-            <h1>{% trans "You have been unsubscribed" %}</h1>
-            <p>{% blocktrans with email=email %}{{ email }} will no longer receive ournewsletter.{% endblocktrans %}</p>
+            <h1 class="page-title mb-4">{% trans "You have been unsubscribed" %}</h1>
+            <p>{% blocktrans with email=email %}{{ email }} will no longer receive our newsletter.{% endblocktrans %}</p>
         {% endif %}
     </div>
 {% endblock %}
