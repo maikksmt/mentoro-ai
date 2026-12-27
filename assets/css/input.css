@@ -1857,6 +1857,38 @@ dl mark {
     border-color: transparent;
 }
 
+/* Where the browser lets the page draw the open list, daisyUI gives it the
+   background of the control, and a ghost control has none. Elsewhere the
+   system draws it from the colours of the options. */
+.select-ghost option {
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+}
+
+.select::picker(select) {
+    border-color: var(--color-base-300);
+}
+
+.select-ghost::picker(select) {
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+}
+
+.select-ghost option:checked {
+    background-color: color-mix(in oklab, var(--color-primary) 13%, var(--color-base-100));
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+/* The rules above would hide which entry the pointer or the keyboard is on. */
+.select-ghost option:not(:checked):is(:hover, :focus-visible) {
+    background-color: var(--color-base-200);
+}
+
+.select-ghost option:checked:is(:hover, :focus-visible) {
+    background-color: color-mix(in oklab, var(--color-primary) 24%, var(--color-base-100));
+}
+
 .checkbox {
     border-radius: 0.25rem;
 }

@@ -1,6 +1,6 @@
 # content/views_legal.py
 from django.utils.translation import get_language
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 
 from core.seo.utils import absolute_url, get_og_image
@@ -19,19 +19,20 @@ class BaseLegalPageView(SeoMixin, TemplateView):
         ctx = super().get_context_data(**kwargs)
         lang = get_language() or "en"
         canonical = absolute_url(self.request.path)
+        title, description = str(self.seo_title), str(self.seo_description)
 
         ctx["seo"] = self.build_seo(
             self.request,
-            title=self.seo_title,
-            description=self.seo_description,
+            title=title,
+            description=description,
             canonical=canonical,
             og_image=get_og_image(),
             alternates=None,  # Legal-Seiten meist nur in aktueller Sprache
             json_ld={
                 "@context": "https://schema.org",
                 "@type": self.schema_type,
-                "name": self.seo_title,
-                "description": self.seo_description,
+                "name": title,
+                "description": description,
                 "url": canonical,
                 "inLanguage": lang,
             },

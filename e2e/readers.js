@@ -1,7 +1,7 @@
 // What readers do on the website: find, read, copy, switch, on a computer and
 // on a phone, with and without JavaScript.
 const assert = require('assert');
-const {BASE, engine, play} = require('./browser');
+const {BASE, engine, play, signIn} = require('./browser');
 
 const GUIDE = 'KI verstehen und nutzen: der Einstieg';
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
@@ -156,6 +156,51 @@ const flows = [
         assert.equal(await heading(reader), 'Understand and use AI: start here');
         assert.equal(await reader.getAttribute('html', 'data-theme'), after);
         assert.equal(await reader.getAttribute('html', 'lang'), 'en');
+    }],
+    ['the open language list covers what is behind it', async ({browser}) => {
+        for (const [theme, viewport] of [['dark', {width: 1280, height: 800}], ['light', {width: 1280, height: 800}], ['dark', {width: 390, height: 800}]]) {
+            // An editor has a second row of links right below the list.
+            const page = await signIn(browser, 'editor', {viewport, hasTouch: viewport.width < 500});
+            await page.evaluate(value => localStorage.setItem('mentoroai-theme', `mentoroai-${value}`), theme);
+            await page.goto(`${BASE}/de/`);
+            const list = page.locator('header select[name=language]');
+            const colours = await list.evaluate(select => {
+                const canvas = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
+                const alpha = style => {
+                    canvas.clearRect(0, 0, 1, 1);
+                    canvas.fillStyle = style.backgroundColor;
+                    canvas.fillRect(0, 0, 1, 1);
+                    return canvas.getImageData(0, 0, 1, 1).data[3];
+                };
+                return {
+                    options: [...select.options].map(option => alpha(getComputedStyle(option))),
+                    list: CSS.supports('appearance: base-select') ? alpha(getComputedStyle(select, '::picker(select)')) : 255,
+                };
+            });
+            assert.deepEqual(colours, {options: [255, 255], list: 255}, theme);
+            for (const option of ['option:checked', 'option:not(:checked)']) {
+                assert(await contrast(page, `header select[name=language] ${option}`) >= 4.5, `${theme} ${option}`);
+            }
+            await page.context().close();
+        }
+    }],
+    ['the language is chosen with the keyboard and by touch', async ({reader, phone}) => {
+        // Only where the page draws the list: Playwright cannot reach into the system's own.
+        if (!await reader.evaluate(() => CSS.supports('appearance: base-select'))) return;
+        await reader.goto(`${BASE}/de/prompts/`);
+        await reader.focus('header select[name=language]');
+        await reader.keyboard.press('Space');
+        await reader.waitForSelector('header select[name=language]:open');
+        await reader.keyboard.press('Escape');
+        await reader.waitForSelector('header select[name=language]:not(:open)');
+        await reader.keyboard.press('Space');
+        await reader.keyboard.press('ArrowDown');
+        await Promise.all([reader.waitForNavigation(), reader.keyboard.press('Enter')]);
+        assert.equal(path(reader), '/en/prompts/');
+        await phone.goto(`${BASE}/en/prompts/`);
+        await phone.tap('header select[name=language]');
+        await Promise.all([phone.waitForNavigation(), phone.tap('header select[name=language] option[value=de]')]);
+        assert.equal(path(phone), '/de/prompts/');
     }],
     ['the menu on a phone works with the keyboard', async ({phone}) => {
         await phone.goto(`${BASE}/de/`);

@@ -43,7 +43,8 @@ Readers (`readers.js`):
 2. A newcomer reaches the starter guide; its outline leads through it
 3. Guide and tool found by search and category; nothing found leads on
 4. A prompt and an example in a guide are copied
-5. Language and colours are switched and stay
+5. Language and colours are switched and stay; the open language list hides
+   nothing and works with keyboard and touch
 6. The menu on a phone with the keyboard; a message blocks nothing
 7. 17 pages at 320 to 1920 pixels; reading without JavaScript
 

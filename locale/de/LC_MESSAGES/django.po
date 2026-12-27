@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:36+0100\n"
+"POT-Creation-Date: 2026-12-27 15:50+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -70,7 +70,7 @@ msgstr "Pay-as-you-go / nutzungsbasiert"
 
 #: catalog/models.py:38
 msgid "One-time license / lifetime deal"
-msgstr "Einmalige Lizenz / lebenslanger Vertrag"
+msgstr "Einmalige Lizenz / lebenslange Nutzung"
 
 #: catalog/models.py:39
 msgid "Open-source / self-hosted"
@@ -122,8 +122,8 @@ msgid ""
 "Discover AI tools for productivity, marketing, coding, creatives and more to"
 " find the best match for your needs."
 msgstr ""
-"Entdecke KI-Tools für Produktivität, Marketing, Codierung, Creatives und "
-"mehr, um die beste Lösung für deine Bedürfnisse zu finden."
+"Entdecke KI-Tools für Produktivität, Marketing, Programmierung, Kreatives "
+"und mehr, um die beste Lösung für deine Bedürfnisse zu finden."
 
 #: catalog/views.py:102 catalog/views.py:200 search/presentation.py:30
 #: search/templates/search/results.html:61 templates/base.html:248
@@ -201,7 +201,7 @@ msgstr "Reihenfolge, in der Tools in diesem Vergleich angezeigt werden."
 
 #: compare/models.py:336
 msgid "Label / heading"
-msgstr "Etikett / Überschrift"
+msgstr "Bezeichnung / Überschrift"
 
 #: compare/models.py:339
 msgid "Optional headline for this tool within the comparison."
@@ -241,15 +241,15 @@ msgstr "Alles Einzigartige, Grenzfälle oder wichtige Vorbehalte."
 
 #: compare/models.py:364
 msgid "Tool comparison entry"
-msgstr "Tool-Vergleich Eintrag"
+msgstr "Eintrag im Tool-Vergleich"
 
 #: compare/models.py:365
 msgid "Tool comparison entries"
-msgstr "Tool-Vergleich Einträge"
+msgstr "Einträge im Tool-Vergleich"
 
 #: compare/views.py:252 templates/compare/comparison_list.html:5
 msgid "AI tool comparisons"
-msgstr "KI Tool-Vergleiche"
+msgstr "KI-Tool-Vergleiche"
 
 #: compare/views.py:254 templates/compare/comparison_list.html:6
 msgid ""
@@ -280,11 +280,11 @@ msgstr ""
 "Anwendungsfälle und ein Glossar, das dir hilft, dich in der modernen KI-Welt"
 " zurechtzufinden."
 
-#: content/views/legal.py:44 templates/legal/legal_notice.html:5
+#: content/views/legal.py:45 templates/legal/legal_notice.html:5
 msgid "Legal Notice – MentoroAI"
 msgstr "Impressum – MentoroAI"
 
-#: content/views/legal.py:46
+#: content/views/legal.py:47
 msgid ""
 "Legal notice (Impressum) for MentoroAI with information according to § 5 TMG"
 " and contact details."
@@ -292,11 +292,11 @@ msgstr ""
 "Rechtlicher Hinweis (Impressum) für MentoroAI mit Informationen gemäß § 5 "
 "TMG und Kontaktdaten."
 
-#: content/views/legal.py:53 templates/legal/privacy_policy.html:5
+#: content/views/legal.py:54 templates/legal/privacy_policy.html:5
 msgid "Privacy Policy – MentoroAI"
 msgstr "Datenschutzerklärung – MentoroAI"
 
-#: content/views/legal.py:55
+#: content/views/legal.py:56
 msgid ""
 "Privacy policy for MentoroAI explaining data processing, cookies, analytics "
 "and your rights under GDPR."
@@ -304,11 +304,11 @@ msgstr ""
 "Datenschutzrichtlinie für MentoroAI, die Datenverarbeitung, Cookies, "
 "Analysen und Ihre Rechte gemäß der DSGVO erläutert."
 
-#: content/views/legal.py:62 templates/legal/cookie_policy.html:5
+#: content/views/legal.py:63 templates/legal/cookie_policy.html:5
 msgid "Cookie Policy – MentoroAI"
 msgstr "Cookie-Richtlinie – MentoroAI"
 
-#: content/views/legal.py:64
+#: content/views/legal.py:65
 msgid ""
 "Cookie policy for MentoroAI describing the types of cookies used, consent "
 "management and control options."
@@ -316,11 +316,11 @@ msgstr ""
 "Cookie-Richtlinie für MentoroAI beschreibt die Arten von verwendeten "
 "Cookies, die Einwilligungsverwaltung und Kontrolloptionen."
 
-#: content/views/legal.py:71 templates/legal/terms_of_use.html:5
+#: content/views/legal.py:72 templates/legal/terms_of_use.html:5
 msgid "Terms of Use – MentoroAI"
 msgstr "Nutzungsbedingungen – MentoroAI"
 
-#: content/views/legal.py:73
+#: content/views/legal.py:74
 msgid ""
 "Terms of use for MentoroAI outlining scope, use of content, user accounts, "
 "liability and changes."
@@ -328,11 +328,11 @@ msgstr ""
 "Nutzungsbedingungen für MentoroAI, die den Umfang, die Nutzung von Inhalten,"
 " Benutzerkonten, Haftung und Änderungen umreißen."
 
-#: content/views/legal.py:80 templates/legal/copyright.html:5
+#: content/views/legal.py:81 templates/legal/copyright.html:5
 msgid "Copyright & Licenses – MentoroAI"
 msgstr "Urheberrecht & Lizenzen – MentoroAI"
 
-#: content/views/legal.py:82
+#: content/views/legal.py:83
 msgid ""
 "Information on copyright, open-source license (GPLv3) and use of content and"
 " trademarks for MentoroAI."
@@ -630,7 +630,7 @@ msgstr "Leitfaden-Abschnitt"
 
 #: guides/models.py:242
 msgid "Guide Sections"
-msgstr "Leitfaden Abschnitte"
+msgstr "Leitfaden-Abschnitte"
 
 #: guides/models.py:326
 msgid "Teaser"
@@ -638,11 +638,11 @@ msgstr "Teaser"
 
 #: guides/models.py:334
 msgid "Guide Item"
-msgstr "Leitfaden Item"
+msgstr "Leitfaden-Eintrag"
 
 #: guides/models.py:335
 msgid "Guide Items"
-msgstr "Leitfaden Items"
+msgstr "Leitfaden-Einträge"
 
 #: guides/models.py:371
 msgid "Either content_object (content_type + object_id) OR a URL."
@@ -651,7 +651,7 @@ msgstr ""
 
 #: guides/views.py:95
 msgid "AI guides · MentoroAI"
-msgstr "KI Leitfäden · MentoroAI"
+msgstr "KI-Leitfäden · MentoroAI"
 
 #: guides/views.py:97
 msgid ""
@@ -753,7 +753,7 @@ msgstr "Prompts"
 
 #: prompts/views.py:91
 msgid "AI prompts · MentoroAI"
-msgstr "KI Prompts · MentoroAI"
+msgstr "KI-Prompts · MentoroAI"
 
 #: prompts/views.py:92
 msgid ""
@@ -1265,7 +1265,7 @@ msgstr "Anbieter"
 
 #: studio/forms/reference.py:51 templates/partials/_tool_card.html:33
 msgid "Website"
-msgstr "Webseite"
+msgstr "Website"
 
 #: studio/forms/reference.py:52
 msgid "Logo"
@@ -1655,7 +1655,7 @@ msgstr ""
 "Dieses Bild kann nicht verwendet werden. Bitte lade eine JPG-, PNG- oder "
 "WebP-Datei hoch."
 
-#: studio/views/media.py:92
+#: studio/views/media.py:92 templates/ops/seo_check.html:69
 msgid "Image"
 msgstr "Bild"
 
@@ -1889,8 +1889,8 @@ msgid ""
 "The page you tried to access could not be understood. The link may be broken or\n"
 "                    incomplete."
 msgstr ""
-"Die Seite, auf die du zugreifen wolltest, konnte nicht gefunden werden. Der "
-"Link kann defekt oder unvollständig sein."
+"Die Anfrage an diese Seite war nicht verständlich. Der Link kann defekt oder"
+" unvollständig sein."
 
 #: templates/400.html:24 templates/403.html:23 templates/404.html:30
 #: templates/500.html:23
@@ -1903,7 +1903,7 @@ msgstr "Leitfäden durchsuchen"
 
 #: templates/403.html:5
 msgid "Access denied – MentoroAI"
-msgstr "Zugriff verweigert - MentoroAI"
+msgstr "Zugriff verweigert – MentoroAI"
 
 #: templates/403.html:11
 msgid "Error 403"
@@ -1930,7 +1930,7 @@ msgstr "Wenn du glaubst, dass dies ein Fehler ist, kontaktiere uns bitte."
 
 #: templates/404.html:5
 msgid "Page not found – MentoroAI"
-msgstr "Seite nicht gefunden - MentoroAI"
+msgstr "Seite nicht gefunden – MentoroAI"
 
 #: templates/404.html:11
 msgid "Error 404"
@@ -1963,7 +1963,7 @@ msgstr ""
 
 #: templates/500.html:5
 msgid "Internal server error – MentoroAI"
-msgstr "Interner Serverfehler - MentoroAI"
+msgstr "Interner Serverfehler – MentoroAI"
 
 #: templates/500.html:11
 msgid "Error 500"
@@ -1971,7 +1971,7 @@ msgstr "Fehler 500"
 
 #: templates/500.html:14
 msgid "Something went wrong on our side."
-msgstr "Auf unserer Seite ist etwas schief gelaufen."
+msgstr "Bei uns ist etwas schiefgelaufen."
 
 #: templates/500.html:18
 msgid ""
@@ -1999,7 +1999,7 @@ msgstr "Authentifizierung durch Drittanbieter"
 
 #: templates/account/3rdparty.html:18
 msgid "Continue with third-party login"
-msgstr "Mit Drittanbieter-Login fortfahren"
+msgstr "Mit Anmeldung über Drittanbieter fortfahren"
 
 #: templates/account/3rdparty.html:22
 msgid ""
@@ -2024,7 +2024,7 @@ msgstr ""
 
 #: templates/account/3rdparty.html:40
 msgid "Continue by confirming your external login."
-msgstr "Fahre fort, indem du dein externes Login bestätigst."
+msgstr "Fahre fort, indem du deine externe Anmeldung bestätigst."
 
 #: templates/account/3rdparty.html:49 templates/account/reauthenticate.html:38
 #: templates/studio/partials/dialogs.html:6
@@ -2035,7 +2035,7 @@ msgstr "Weiter"
 #: templates/account/verification_sent.html:45
 #: templates/account/verified_email_required.html:41
 msgid "Back to login"
-msgstr "Zurück zum Login"
+msgstr "Zurück zur Anmeldung"
 
 #: templates/account/dashboard.html:5
 msgid "Account dashboard"
@@ -2098,7 +2098,8 @@ msgstr "Passwort ändern"
 
 #: templates/account/dashboard.html:60
 msgid "Set a password in addition to social login."
-msgstr "Lege zusätzlich zum sozialen Login ein Passwort fest."
+msgstr ""
+"Lege zusätzlich zur Anmeldung über einen Drittanbieter ein Passwort fest."
 
 #: templates/account/dashboard.html:61 templates/account/password_set.html:5
 #: templates/account/password_set.html:44
@@ -2168,7 +2169,7 @@ msgstr "E-Mail-Adresse ändern"
 
 #: templates/account/email_change.html:17
 msgid "Change your e-mail address"
-msgstr "E-Mail-Adressen ändern"
+msgstr "Ändere deine E-Mail-Adresse"
 
 #: templates/account/email_change.html:20
 msgid "Update the e-mail address used for your MentoroAI account."
@@ -2225,7 +2226,7 @@ msgstr "Anmelden"
 
 #: templates/account/login.html:10
 msgid "Login for MentoroAI."
-msgstr "Login für MentoroAI."
+msgstr "Anmeldung bei MentoroAI."
 
 #: templates/account/login.html:16
 msgid "Welcome back"
@@ -2281,7 +2282,7 @@ msgstr "Abmelden"
 
 #: templates/account/logout.html:10
 msgid "Logout for MentoroAI."
-msgstr "Logout für MentoroAI."
+msgstr "Abmeldung von MentoroAI."
 
 #: templates/account/logout.html:19
 msgid "Do you really want to logout from MentoroAI?"
@@ -2325,11 +2326,11 @@ msgstr "E-Mail"
 
 #: templates/account/password_reset.html:35
 msgid "Send reset link"
-msgstr "Reset-Link senden"
+msgstr "Link zum Zurücksetzen senden"
 
 #: templates/account/password_reset_done.html:4
 msgid "Password Reset Sent"
-msgstr "Passwort zurücksetzen gesendet"
+msgstr "E-Mail zum Zurücksetzen gesendet"
 
 #: templates/account/password_reset_done.html:14
 #: templates/account/verification_sent.html:25
@@ -2359,11 +2360,11 @@ msgstr ""
 
 #: templates/account/password_reset_from_key.html:25
 msgid "Request a new reset link"
-msgstr "Neuen Reset-Link anfordern"
+msgstr "Neuen Link zum Zurücksetzen anfordern"
 
 #: templates/account/password_reset_from_key_done.html:4
 msgid "Password Reset Complete"
-msgstr "Passwort zurücksetzen abgeschlossen"
+msgstr "Passwort zurückgesetzt"
 
 #: templates/account/password_reset_from_key_done.html:14
 msgid "Password changed"
@@ -2383,8 +2384,8 @@ msgstr "Lege ein Passwort für dein Konto fest"
 #: templates/account/password_set.html:20
 msgid "You signed up using a social login. You can set a local password here."
 msgstr ""
-"Du hast dich mit einem sozialen Login angemeldet. Du kannst hier ein lokales"
-" Passwort festlegen."
+"Du hast dich über einen Drittanbieter registriert. Hier kannst du zusätzlich"
+" ein eigenes Passwort festlegen."
 
 #: templates/account/reauthenticate.html:5
 msgid "Confirm your password"
@@ -2402,6 +2403,10 @@ msgstr "Aus Sicherheitsgründen musst du dein Passwort erneut eingeben."
 msgid "Signup"
 msgstr "Registrieren"
 
+#: templates/account/signup.html:10
+msgid "Signup for MentoroAI."
+msgstr "Registrierung bei MentoroAI."
+
 #: templates/account/signup.html:16
 msgid "Create your MentoroAI account"
 msgstr "Erstelle dein MentoroAI-Konto"
@@ -2409,20 +2414,19 @@ msgstr "Erstelle dein MentoroAI-Konto"
 #: templates/account/signup.html:18
 msgid "Create an account to create content for guides, prompts and use cases."
 msgstr ""
-"Erstelle ein Konto, um Inhalte für Leitfäden, Prompts und Anwendungsfälle zu"
-" erstellen."
+"Erstelle ein Konto, um Leitfäden, Prompts und Anwendungsfälle zu schreiben."
 
 #: templates/account/signup.html:48
 msgid "Sign up with Google"
-msgstr "Mit Google anmelden"
+msgstr "Mit Google registrieren"
 
 #: templates/account/signup.html:61
 msgid "Sign up with GitHub"
-msgstr "Mit GitHub anmelden"
+msgstr "Mit GitHub registrieren"
 
 #: templates/account/signup.html:69
 msgid "or sign up with e-mail"
-msgstr "Oder mit E-Mail anmelden"
+msgstr "oder mit E-Mail registrieren"
 
 #: templates/account/signup.html:89
 msgid ""
@@ -2438,15 +2442,15 @@ msgstr "Ich habe bereits ein Benutzerkonto"
 
 #: templates/account/signup_closed.html:5
 msgid "Signups closed"
-msgstr "Anmeldungen geschlossen"
+msgstr "Registrierung geschlossen"
 
 #: templates/account/signup_closed.html:21
 msgid ""
 "We are not accepting new signups without invitation at the moment. Please "
 "try again later."
 msgstr ""
-"Wir akzeptieren derzeit keine neuen Anmeldungen ohne Einladung. Bitte "
-"versuche es später noch einmal."
+"Neue Registrierungen sind derzeit nur mit Einladung möglich. Bitte versuche "
+"es später noch einmal."
 
 #: templates/account/signup_closed.html:23
 #: templates/partials/_entry_cards.html:17
@@ -2649,7 +2653,7 @@ msgstr "Cookie-Einstellungen"
 msgid "Terms of Use"
 msgstr "Nutzungsbedingungen"
 
-#: templates/base.html:292
+#: templates/base.html:292 templates/partials/_seo_meta.html:46
 msgid "Copyright"
 msgstr "Urheberrecht"
 
@@ -2688,7 +2692,7 @@ msgstr "Empfohlenes Tool"
 
 #: templates/catalog/tool_detail.html:27
 msgid "Vendor website"
-msgstr "Webseite des Anbieters"
+msgstr "Website des Anbieters"
 
 #: templates/catalog/tool_detail.html:34
 msgid "Pricing"
@@ -2725,7 +2729,7 @@ msgstr "Filter:"
 
 #: templates/catalog/tool_list.html:21
 msgid "Search tools …"
-msgstr "Suche Tools …"
+msgstr "Tools durchsuchen …"
 
 #: templates/catalog/tool_list.html:32
 msgid "Only with Free-Tier"
@@ -2737,7 +2741,7 @@ msgid "Reset filters"
 msgstr "Filter zurücksetzen"
 
 #: templates/catalog/tool_list.html:42
-#: templates/compare/comparison_list.html:30
+#: templates/compare/comparison_list.html:30 templates/ops/seo_check.html:30
 msgid "Reset"
 msgstr "Zurücksetzen"
 
@@ -2771,7 +2775,7 @@ msgstr "Detaillierter Vergleich"
 
 #: templates/compare/comparison_detail.html:53
 msgid "Limitations"
-msgstr "Limitierungen"
+msgstr "Einschränkungen"
 
 #: templates/compare/comparison_detail.html:59
 msgid "Special notes"
@@ -2783,7 +2787,7 @@ msgstr "Verwandte Vergleiche"
 
 #: templates/compare/comparison_list.html:15
 msgid "Search comparisons…"
-msgstr "Suche Vergleiche..."
+msgstr "Vergleiche durchsuchen …"
 
 #: templates/compare/comparison_list.html:36
 #: templates/guides/guide_list.html:9 templates/prompts/prompt_list.html:8
@@ -3104,7 +3108,7 @@ msgid ""
 "Prompt – a command or question given to an AI model describing what output "
 "to generate."
 msgstr ""
-"Prompt - ein Befehl oder eine Frage, die einem KI-Modell gegeben wird, das "
+"Prompt – ein Befehl oder eine Frage, die einem KI-Modell gegeben wird, das "
 "beschreibt, welche Ausgabe generiert werden soll."
 
 #: templates/content/what-to-find.html:54
@@ -3113,7 +3117,7 @@ msgstr "Zum Glossar"
 
 #: templates/content/what-to-find.html:62
 msgid "Guides – Learn & apply step by step"
-msgstr "Leitfäden - Lernen und Schritt für Schritt anwenden"
+msgstr "Leitfäden – Lernen und Schritt für Schritt anwenden"
 
 #: templates/content/what-to-find.html:66
 msgid ""
@@ -3123,7 +3127,7 @@ msgid ""
 "                    "
 msgstr ""
 "\n"
-"Lehrtexte, die ein Thema von Grund auf erklären - praktisch und leicht zu befolgen.\n"
+"Lehrtexte, die ein Thema von Grund auf erklären – praktisch und leicht zu befolgen.\n"
 "Sie kombinieren Wissen, Motivation und umsetzbare Schritte."
 
 #: templates/content/what-to-find.html:74
@@ -3140,7 +3144,7 @@ msgstr "Tipps, Fallstudien und häufige Fehler"
 
 #: templates/content/what-to-find.html:77
 msgid "Hands-on tone, often including screenshots or example prompts"
-msgstr "Praktischer Ton, oft mit Screenshots oder Beispielaufforderungen"
+msgstr "Praktischer Ton, oft mit Screenshots oder Beispiel-Prompts"
 
 #: templates/content/what-to-find.html:81
 msgid "How to use AI effectively, safely, and confidently."
@@ -3148,7 +3152,7 @@ msgstr "Wie man KI effektiv, sicher und selbstbewusst nutzt."
 
 #: templates/content/what-to-find.html:83
 msgid "Audience:"
-msgstr "Publikum:"
+msgstr "Zielgruppe:"
 
 #: templates/content/what-to-find.html:84
 msgid "Beginners, learners, and curious users."
@@ -3158,7 +3162,7 @@ msgstr "Anfänger, Lernende und neugierige Benutzer."
 #: templates/content/what-to-find.html:128
 #: templates/content/what-to-find.html:164
 msgid "Distinction:"
-msgstr "Unterscheidung:"
+msgstr "Abgrenzung:"
 
 #: templates/content/what-to-find.html:88
 msgid ""
@@ -3168,15 +3172,15 @@ msgid ""
 "                    "
 msgstr ""
 "\n"
-"Leitfäden erklären und begleiten - sie sind keine direkten Beispiele, sondern strukturiertes Lernen oder Anwendungs-Tutorials."
+"Leitfäden erklären und begleiten – sie sind keine direkten Beispiele, sondern strukturiertes Lernen oder Anwendungs-Tutorials."
 
 #: templates/content/what-to-find.html:96
 msgid ""
 "Guide: “Save time with AI in everyday office tasks – reports, emails & "
 "meetings.”"
 msgstr ""
-"Leitfaden: \"Spare Zeit mit KI bei alltäglichen Büroaufgaben - Berichte, "
-"E-Mails und Meetings.\""
+"Leitfaden: „Spare Zeit mit KI bei alltäglichen Büroaufgaben – Berichte, "
+"E-Mails und Meetings.“"
 
 #: templates/content/what-to-find.html:100
 msgid "Explore Guides"
@@ -3194,7 +3198,7 @@ msgid ""
 "                    "
 msgstr ""
 "\n"
-"Sofort verwendbare Eingabevorlagen (\"Prompts\") für verschiedene Ziele, zugeschnitten auf die Aufgabe und Publikum."
+"Sofort verwendbare Eingabevorlagen („Prompts“) für verschiedene Ziele, zugeschnitten auf Aufgabe und Zielgruppe."
 
 #: templates/content/what-to-find.html:119
 msgid "Title (e.g. “Create a structured email summary”)"
@@ -3206,7 +3210,7 @@ msgstr "Beschreibung des Verwendungszwecks"
 
 #: templates/content/what-to-find.html:121
 msgid "Prompt text (formatted and copy-friendly)"
-msgstr "Prompt Text (formatiert und kopierfreundlich)"
+msgstr "Prompt-Text (formatiert und kopierfreundlich)"
 
 #: templates/content/what-to-find.html:122
 msgid "Example outputs or variations"
@@ -3214,7 +3218,7 @@ msgstr "Beispielausgaben oder Variationen"
 
 #: templates/content/what-to-find.html:126
 msgid "Start right away – with a well-crafted input."
-msgstr "Lege gleich los - mit einer gut formulierten Eingabe."
+msgstr "Lege gleich los – mit einer gut formulierten Eingabe."
 
 #: templates/content/what-to-find.html:130
 msgid ""
@@ -3225,7 +3229,7 @@ msgid ""
 msgstr ""
 "\n"
 "Prompts sind Werkzeuge (Textbausteine), Leitfäden sind Erklärungen,\n"
-"Und Anwendungsfälle sind Beispiele aus der Praxis."
+"und Anwendungsfälle sind Beispiele aus der Praxis."
 
 #: templates/content/what-to-find.html:138
 msgid ""
@@ -3237,7 +3241,7 @@ msgstr ""
 
 #: templates/content/what-to-find.html:142
 msgid "Browse Prompts"
-msgstr "Weitere Prompts"
+msgstr "Prompts erkunden"
 
 #: templates/content/what-to-find.html:148
 msgid "Use Cases – Real-world examples"
@@ -3261,7 +3265,7 @@ msgstr "Vorteile, Einschränkungen und Erfolgsfaktoren"
 
 #: templates/content/what-to-find.html:158
 msgid "Optionally: links to related tools or prompts"
-msgstr "Optional: Links zu verwandten Tools oder Eingabeaufforderungen"
+msgstr "Optional: Links zu verwandten Tools oder Prompts"
 
 #: templates/content/what-to-find.html:162
 msgid "How does AI create value in my field or daily life?"
@@ -3280,8 +3284,8 @@ msgid ""
 "Use Case: \"Summarizing insurance reports with AI – saving 60 %% of "
 "processing time.\""
 msgstr ""
-"Anwendungsfall: \"Versicherungsberichte mit KI zusammenfassen - 60 %% der "
-"Bearbeitungszeit sparen.\""
+"Anwendungsfall: „Versicherungsberichte mit KI zusammenfassen – 60 %% der "
+"Bearbeitungszeit sparen.“"
 
 #: templates/content/what-to-find.html:175
 msgid "Explore Use Cases"
@@ -3305,7 +3309,7 @@ msgstr "Screenshots oder Beispiel-Workflows"
 
 #: templates/content/what-to-find.html:191
 msgid "Links to the official website or app"
-msgstr "Links zur offiziellen Webseite oder App"
+msgstr "Links zur offiziellen Website oder App"
 
 #: templates/content/what-to-find.html:192
 msgid "Comparative overview with similar tools"
@@ -3323,7 +3327,7 @@ msgid ""
 "                    "
 msgstr ""
 "\n"
-"ChatGPT - ein Sprachmodell von OpenAI für die Textgenerierung, ideal für die Erstellung von Ideen, Entwürfen und Analysen."
+"ChatGPT – ein Sprachmodell von OpenAI für die Textgenerierung, ideal für die Erstellung von Ideen, Entwürfen und Analysen."
 
 #: templates/content/what-to-find.html:207
 msgid "Explore Tools"
@@ -3389,7 +3393,7 @@ msgstr "Erklärungen von Begriffen aus dem Bereich der KI"
 #: templates/glossary/glossary_list.html:11
 #: templates/glossary/glossary_list.html:13
 msgid "Search term..."
-msgstr "Suchbegriff..."
+msgstr "Suchbegriff …"
 
 #: templates/glossary/glossary_list.html:20
 msgid "Terms by letter"
@@ -4712,7 +4716,7 @@ msgstr ""
 
 #: templates/newsletter/emails/confirm_body.html:17
 msgid "To unsubscribe at any time, click here:"
-msgstr "Um sich jederzeit abzumelden, klicke bitte hier:"
+msgstr "Um dich jederzeit abzumelden, klicke hier:"
 
 #: templates/newsletter/emails/confirm_body.txt:4
 msgid ""
@@ -4724,7 +4728,7 @@ msgstr ""
 
 #: templates/newsletter/emails/confirm_body.txt:9
 msgid "To unsubscribe at any time, visit:"
-msgstr "Um sich jederzeit abzumelden, besuche:"
+msgstr "Um dich jederzeit abzumelden, besuche:"
 
 #: templates/newsletter/emails/confirm_subject.txt:1
 msgid "Confirm your MentoroAI newsletter subscription"
@@ -4784,13 +4788,13 @@ msgstr ""
 "Du erhältst unseren Newsletter nicht mehr. Du kannst dich jederzeit auf "
 "unserer Website erneut anmelden."
 
+#: templates/ops/seo_check.html:14 templates/ops/seo_check.html:21
+msgid "Check public pages for basic SEO tags."
+msgstr "Prüfung öffentlicher Seiten auf grundlegende SEO-Tags."
+
 #: templates/ops/seo_check.html:20
 msgid "SEO Smoke Test"
 msgstr "SEO Smoke Test"
-
-#: templates/ops/seo_check.html:21
-msgid "Check public pages for basic SEO tags."
-msgstr "Prüfung öffentlicher Seiten auf grundlegende SEO-Tags."
 
 #: templates/ops/seo_check.html:25
 msgid ""
@@ -4879,8 +4883,8 @@ msgstr[1] "%(counter)s Leitfäden"
 msgid ""
 "Ready-made input templates for ChatGPT & Co. - simply copy and get started."
 msgstr ""
-"Fertig vorgefertigte Eingabevorlagen für ChatGPT & Co. - einfach kopieren "
-"und loslegen."
+"Vorgefertigte Eingabevorlagen für ChatGPT & Co. – einfach kopieren und "
+"loslegen."
 
 #: templates/partials/_entry_cards.html:27
 #, python-format
@@ -4897,7 +4901,7 @@ msgstr "Zu den Prompts"
 msgid ""
 "AI tools and platforms presented - with features and areas of application."
 msgstr ""
-"KI-Tools und -Plattformen vorgestellt - mit Funktionen und "
+"KI-Tools und -Plattformen vorgestellt – mit Funktionen und "
 "Anwendungsbereichen."
 
 #: templates/partials/_entry_cards.html:38
@@ -4933,7 +4937,7 @@ msgid ""
 "Others are already using AI - real-world examples from everyday life and "
 "work."
 msgstr ""
-"Andere nutzen KI bereits - Beispiele aus dem Alltag und der Berufswelt."
+"Andere nutzen KI bereits – Beispiele aus dem Alltag und der Berufswelt."
 
 #: templates/partials/_entry_cards.html:60
 #, python-format
@@ -4949,7 +4953,7 @@ msgstr "Zu den Anwendungsfällen"
 #: templates/partials/_entry_cards.html:69
 msgid "AI terms explained simply - understandable, concise and with examples."
 msgstr ""
-"KI-Begriffe einfach erklärt - verständlich, prägnant und mit Beispielen."
+"KI-Begriffe einfach erklärt – verständlich, prägnant und mit Beispielen."
 
 #: templates/partials/_entry_cards.html:72
 msgid "To glossary"
@@ -5010,6 +5014,10 @@ msgstr "Chinesisch"
 #: templates/partials/_language_name.html:2 templates/studio/base.html:71
 msgid "More"
 msgstr "Weitere"
+
+#: templates/partials/_seo_meta.html:45
+msgid "Home"
+msgstr "Startseite"
 
 #: templates/partials/_tool_card.html:18
 msgid "Featured"
@@ -5107,7 +5115,7 @@ msgstr "Start"
 msgid ""
 "MentoroAI is a continuous development\n"
 "            process"
-msgstr "MentoroAI ist ein kontinuierlicher Entwicklungs-Prozess"
+msgstr "MentoroAI wird ständig weiterentwickelt"
 
 #: templates/partials/features_open.html:9
 msgid "Some features may change or be incomplete."
@@ -5123,12 +5131,12 @@ msgstr "Zu GitHub"
 
 #: templates/partials/features_open.html:20
 msgid "What’s coming to MentoroAI"
-msgstr "Was als nächstes auf MentoroAI kommt"
+msgstr "Was als Nächstes auf MentoroAI kommt"
 
 #: templates/partials/features_open.html:23
 msgid "A quick preview of features we’re building next."
 msgstr ""
-"Eine kurze Vorschau auf die Funktionen, die wir als nächstes entwickeln."
+"Eine kurze Vorschau auf die Funktionen, die wir als Nächstes entwickeln."
 
 #: templates/partials/features_open.html:27
 msgid "Discovery & navigation"
@@ -5154,8 +5162,8 @@ msgstr "Qualität & Zugänglichkeit"
 msgid ""
 "A11y passes (focus states, landmarks, color contrast) and keyboard-first UX."
 msgstr ""
-"A11y-Pässe (Fokuszustände, Orientierungspunkte, Farbkontrast) und Tastatur-"
-"First-UX."
+"Prüfungen der Barrierefreiheit (Fokuszustände, Orientierungspunkte, "
+"Farbkontrast) und vollständige Bedienung per Tastatur."
 
 #: templates/partials/features_open.html:37
 msgid "Reading modes: compact vs. comfortable layout."
@@ -5178,16 +5186,16 @@ msgid ""
 "Model picker for each prompt (e.g., GPT-4 class, Claude, Llama) and per-"
 "model tips."
 msgstr ""
-"Modellauswahl für jede Eingabeaufforderung (z. B. GPT-4-Klasse, Claude, "
-"Llama) und Tipps pro Modell."
+"Modellauswahl für jeden Prompt (z. B. GPT-4-Klasse, Claude, Llama) und Tipps"
+" pro Modell."
 
 #: templates/partials/features_open.html:46
 msgid ""
 "Structured prompt templates with variables, examples, and tone/style "
 "presets."
 msgstr ""
-"Strukturierte Eingabeaufforderungsvorlagen mit Variablen, Beispielen und "
-"Ton-/Stilvoreinstellungen."
+"Strukturierte Prompt-Vorlagen mit Variablen, Beispielen und Voreinstellungen"
+" für Ton und Stil."
 
 #: templates/partials/features_open.html:47
 msgid "Guardrails: context hints, do/don’t lists, and input validation."
@@ -5213,7 +5221,7 @@ msgstr "Bildoptimierung und intelligentes Caching."
 
 #: templates/partials/features_open.html:56
 msgid "Offline-friendly error pages and graceful fallbacks."
-msgstr "Offline-freundliche Fehlerseiten und anmutige Fallbacks."
+msgstr "Offline-freundliche Fehlerseiten und sinnvolle Ausweichlösungen."
 
 #: templates/partials/features_open.html:61
 msgid ""
@@ -5225,7 +5233,7 @@ msgstr ""
 
 #: templates/partials/features_open.html:72
 msgid "Close modal"
-msgstr "Modal schließen"
+msgstr "Dialog schließen"
 
 #: templates/partials/pagination.html:3
 msgid "Pagination"
@@ -6989,7 +6997,7 @@ msgstr "Anwendungsfall"
 
 #: usecases/views.py:98
 msgid "AI use cases · MentoroAI"
-msgstr "KI Anwendungsfälle · MentoroAI"
+msgstr "KI-Anwendungsfälle · MentoroAI"
 
 #: usecases/views.py:100
 msgid ""
