@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from search.glossary import GlossaryMatch
 from search.query import NormalizedSearchQuery
 from search.result_types import SearchResult, SearchResultKind
 
@@ -38,12 +39,32 @@ class SearchResponse:
     never a capped candidate list. ``counts`` lists every content type,
     including those that contributed nothing, so a caller can render an
     overview without special-casing absence.
+
+    ``query`` is what the visitor typed. ``answered_query`` is what the results
+    are for: usually the same, but when nothing matched, a corrected spelling
+    or the same words with any of them being enough. A page has to say so.
     """
 
     query: NormalizedSearchQuery
     language_code: str
     results: tuple[SearchResult, ...]
     counts: tuple[SearchKindCount, ...]
+    #: Explained terms, shown apart from the results and never counted as one.
+    glossary: tuple[GlossaryMatch, ...] = ()
+    answered_query: NormalizedSearchQuery | None = None
+
+    def __post_init__(self) -> None:
+        if self.answered_query is None:
+            object.__setattr__(self, "answered_query", self.query)
+
+    @property
+    def is_corrected(self) -> bool:
+        return self.answered_query.value != self.query.value
+
+    @property
+    def names_glossary_term(self) -> bool:
+        """The visitor asked for a term itself, so its explanation comes first."""
+        return any(match.is_named for match in self.glossary)
 
     @property
     def total_count(self) -> int:
@@ -52,7 +73,7 @@ class SearchResponse:
 
     @property
     def is_empty(self) -> bool:
-        return not self.results
+        return not self.results and not self.glossary
 
     def count_for(self, kind: SearchResultKind) -> int:
         for entry in self.counts:

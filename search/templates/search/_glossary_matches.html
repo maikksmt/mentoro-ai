@@ -1,0 +1,17 @@
+{% load i18n search_extras %}
+{% if search_response.glossary %}
+    <section aria-labelledby="search-glossary-heading" class="my-6">
+        <h3 id="search-glossary-heading" class="font-semibold">{% trans "Explained in the glossary" %}</h3>
+        <dl class="mt-2 divide-y divide-base-300 border-y border-base-300">
+            {% for match in search_response.glossary %}
+                <div class="py-3">
+                    <dt><a href="{{ match.url }}" class="link font-medium">{{ match.term|mark_words:search_response.answered_query }}</a></dt>
+                    <dd class="mt-1 text-base-content/80 break-words">{{ match.definition }}</dd>
+                </div>
+            {% endfor %}
+        </dl>
+        <p class="mt-2">
+            <a href="{% url 'glossary:list' %}?q={{ search_response.answered_query.value|urlencode:'' }}" class="link">{% trans "Search the glossary" %}</a>
+        </p>
+    </section>
+{% endif %}

@@ -7,16 +7,19 @@ pagination - a view calls this and renders the response.
 """
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass, replace
 
 from search.adapters.base import SearchAdapter
 from search.exceptions import SearchExecutionError
 from search.fts import resolve_search_config
+from search.glossary import GlossaryMatch, search_glossary
 from search.query import NormalizedSearchQuery, normalize_search_query
 from search.ranking import sort_search_results
 from search.registry import SEARCH_ADAPTERS
 from search.responses import SearchResponse, build_counts, empty_response
 from search.result_types import SearchResult
+from search.spelling import correct_query, public_vocabulary
 
 
 def search_site(
@@ -24,6 +27,8 @@ def search_site(
     raw_query: str | None,
     language_code: str,
     adapters: Iterable[SearchAdapter] = SEARCH_ADAPTERS,
+    glossary: Callable[..., tuple[GlossaryMatch, ...]] = search_glossary,
+    vocabulary: Callable[[str], frozenset[str]] = public_vocabulary,
 ) -> SearchResponse:
     """
     Searches every content type for `raw_query` in `language_code`.
@@ -37,6 +42,10 @@ def search_site(
     A searchable query then validates the language, runs the adapters in
     registry order, and sorts all results together exactly once.
 
+    When nothing answers the query as typed, two more generous readings are
+    tried in turn: a corrected spelling, then any of the words instead of all.
+    The response names the reading it answers, so the page can say so.
+
     Raises SearchExecutionError if any adapter fails or breaks its contract.
     Nothing partial is ever returned: the results already collected are
     discarded and the remaining adapters do not run.
@@ -48,20 +57,73 @@ def search_site(
     # Fails closed on an unsupported language, before any adapter runs.
     resolve_search_config(language_code)
 
+    adapters = tuple(adapters)
+
+    def find(reading: NormalizedSearchQuery) -> _Findings:
+        return _Findings(
+            query=reading,
+            results=_search_adapters(adapters, query=reading, language_code=language_code),
+            glossary=_guarded(
+                "glossary", lambda: glossary(query=reading, language_code=language_code)
+            ),
+        )
+
+    findings = find(query)
+    if not findings.answers:
+        words = _guarded("spelling", lambda: vocabulary(language_code))
+        for reading in _generous_readings(query, words):
+            alternative = find(reading)
+            if alternative.answers:
+                findings = alternative
+                break
+
+    return SearchResponse(
+        query=query,
+        language_code=language_code,
+        results=findings.results,
+        counts=build_counts(findings.results),
+        glossary=findings.glossary,
+        answered_query=findings.query,
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class _Findings:
+    """What one reading of the query turned up."""
+
+    query: NormalizedSearchQuery
+    results: tuple[SearchResult, ...]
+    glossary: tuple[GlossaryMatch, ...]
+
+    @property
+    def answers(self) -> bool:
+        """A word somewhere in a definition is worth showing, but no answer."""
+        return bool(self.results) or any(match.is_named for match in self.glossary)
+
+
+def _generous_readings(
+    query: NormalizedSearchQuery, vocabulary: frozenset[str]
+) -> Iterable[NormalizedSearchQuery]:
+    corrected = correct_query(query, vocabulary)
+    if corrected is not None and corrected.is_searchable:
+        yield corrected
+    if len(query.words) > 1 and not query.has_operators:
+        yield replace(query, any_word=True)
+
+
+def _search_adapters(
+    adapters: tuple[SearchAdapter, ...],
+    *,
+    query: NormalizedSearchQuery,
+    language_code: str,
+) -> tuple[SearchResult, ...]:
     collected: list[SearchResult] = []
     seen: set[tuple[str, int]] = set()
     for adapter in adapters:
         results = _run_adapter(adapter, query=query, language_code=language_code)
         _validate(adapter, results, language_code=language_code, seen=seen)
         collected.extend(results)
-
-    ordered = sort_search_results(collected, query=query)
-    return SearchResponse(
-        query=query,
-        language_code=language_code,
-        results=ordered,
-        counts=build_counts(ordered),
-    )
+    return sort_search_results(collected, query=query)
 
 
 def _run_adapter(
@@ -70,18 +132,24 @@ def _run_adapter(
     query: NormalizedSearchQuery,
     language_code: str,
 ) -> tuple[SearchResult, ...]:
+    """Runs one adapter."""
+    return _guarded(
+        adapter.kind, lambda: adapter.search(query=query, language_code=language_code)
+    )
+
+
+def _guarded[T](source: SearchResultKind | str, run: Callable[[], T]) -> T:
     """
-    Runs one adapter, turning any failure into a SearchExecutionError that
-    names the content type.
+    Turns any failure into a SearchExecutionError that names its source.
 
     The original exception is chained rather than described, so its text -
     which may carry SQL - cannot reach a response. KeyboardInterrupt and
     SystemExit derive from BaseException and pass through untouched.
     """
     try:
-        return adapter.search(query=query, language_code=language_code)
+        return run()
     except Exception as exc:
-        raise SearchExecutionError(adapter.kind, "adapter raised") from exc
+        raise SearchExecutionError(source, "adapter raised") from exc
 
 
 def _validate(

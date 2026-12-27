@@ -13,19 +13,23 @@ the adapter will see it.
 """
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
+from functools import reduce
+from operator import add
 
-from django.contrib.postgres.search import SearchRank, SearchVector
-from django.db.models import Model, QuerySet
+from django.contrib.postgres.search import SearchVector
+from django.db.models import Expression, Model, QuerySet
 
 from core.projections import (
     project_public_content,
     public_content_value,
     public_content_value_expression,
 )
+from search.adapters.published import texts_in
 from search.fts import (
-    SEARCH_RANK_NORMALIZATION,
-    build_search_query,
+    JsonSearchVector,
+    SearchTerms,
     require_postgresql,
     resolve_search_config,
 )
@@ -43,7 +47,8 @@ NEVER_AS_SNIPPET = 999
 class EditorialSearchField:
     """One searchable public field of an editorial model."""
 
-    #: Name of the translated field, resolved through the public projection.
+    #: Name of the translated field, resolved through the public projection -
+    #: or, with ``source``, a name of its own.
     public_field: str
     #: PostgreSQL text search weight: A titles, B summaries, C body text.
     weight: str
@@ -52,6 +57,17 @@ class EditorialSearchField:
     #: Preference as a snippet source when the hit itself offers none.
     #: Lower wins; NEVER_AS_SNIPPET excludes the field entirely.
     snippet_priority: int
+    #: For published text outside the projection: builds the expression for a
+    #: language, a JSON value of texts (see search.adapters.published).
+    source: Callable[[str], Expression] | None = None
+
+    @property
+    def is_quotable(self) -> bool:
+        return self.snippet_priority != NEVER_AS_SNIPPET
+
+
+def _text_alias(field: EditorialSearchField) -> str:
+    return f"text_{field.public_field}"
 
 
 def _rank_alias(field: EditorialSearchField) -> str:
@@ -78,45 +94,38 @@ def search_editorial(
     job, and a silent cap here would make its result count wrong.
     """
     config = resolve_search_config(language_code)
-    search_query = build_search_query(query, config=config)
     require_postgresql()
+    terms = SearchTerms(query, config=config)
 
-    public_expressions = {
-        field.public_field: public_content_value_expression(
-            translation_model, field.public_field, language_code=language_code
+    expressions = {
+        field.public_field: (
+            field.source(language_code)
+            if field.source
+            else public_content_value_expression(
+                translation_model, field.public_field, language_code=language_code
+            )
         )
         for field in fields
     }
 
-    def vector_for(*subset: EditorialSearchField) -> SearchVector:
-        vector = SearchVector(
-            public_expressions[subset[0].public_field],
-            config=config,
-            weight=subset[0].weight,
-        )
-        for field in subset[1:]:
-            vector = vector + SearchVector(
-                public_expressions[field.public_field],
-                config=config,
-                weight=field.weight,
-            )
-        return vector
+    def vector_for(field: EditorialSearchField):
+        expression = expressions[field.public_field]
+        if field.source:
+            return JsonSearchVector(expression, config=config, weight=field.weight)
+        return SearchVector(expression, config=config, weight=field.weight)
 
-    def rank_for(*subset: EditorialSearchField) -> SearchRank:
-        return SearchRank(
-            vector_for(*subset), search_query, normalization=SEARCH_RANK_NORMALIZATION
-        )
+    vectors = {field: vector_for(field) for field in fields}
+    whole = reduce(add, vectors.values())
 
-    # Filtering runs on the @@ match operator, never on rank > 0: ts_rank
-    # awards partial credit for a query the document does not actually
-    # satisfy, so "machine bicycle" would score above zero on a document
-    # containing only "machine" and leak in as a false hit.
-    annotations = {
-        "search_vector": vector_for(*fields),
-        "rank": rank_for(*fields),
-        **{_rank_alias(field): rank_for(field) for field in fields},
-    }
-    matches = queryset.annotate(**annotations).filter(search_vector=search_query)
+    matches = terms.filter(queryset, vector=whole, title=expressions["title"]).annotate(
+        rank=terms.rank(whole),
+        **{_rank_alias(field): terms.field_rank(vectors[field]) for field in fields},
+        **{
+            _text_alias(field): expressions[field.public_field]
+            for field in fields
+            if field.source and field.is_quotable
+        },
+    )
 
     results = [
         _to_result(
@@ -159,13 +168,11 @@ def _snippet_source(
     excerpt (a title); then the remaining fields in snippet_priority order,
     skipping empty ones.
     """
-    if winner.snippet_priority != NEVER_AS_SNIPPET and public_values[winner.public_field]:
+    if winner.is_quotable and public_values[winner.public_field]:
         return public_values[winner.public_field]
 
     for field in sorted(fields, key=lambda f: f.snippet_priority):
-        if field.snippet_priority == NEVER_AS_SNIPPET:
-            continue
-        if public_values[field.public_field]:
+        if field.is_quotable and public_values[field.public_field]:
             return public_values[field.public_field]
     return ""
 
@@ -186,10 +193,13 @@ def _to_result(
     # only search needs them, so they are read through the same public API
     # rather than widening a type shared with the teasers.
     public_values = {
-        field.public_field: public_content_value(
-            obj, field.public_field, language_code=language_code
+        field.public_field: (
+            texts_in(getattr(obj, _text_alias(field)))
+            if field.source
+            else public_content_value(obj, field.public_field, language_code=language_code)
         )
         for field in fields
+        if field.is_quotable
     }
     winner = _strongest_field(obj, fields)
     return SearchResult(

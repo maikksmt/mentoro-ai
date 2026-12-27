@@ -56,15 +56,18 @@ class PromptAdapterTestCase(TestCase):
 
 
 class PromptFieldConfigurationTests(TestCase):
-    def test_indexes_title_intro_body_and_outro(self):
+    def test_indexes_its_texts_tags_and_tools(self):
         self.assertEqual(
             [f.public_field for f in PROMPT_SEARCH_FIELDS],
-            ["title", "intro", "body", "outro"],
+            ["title", "intro", "body", "outro", "tags", "tools"],
         )
 
     def test_weights_follow_the_shared_scheme(self):
         weights = {f.public_field: f.weight for f in PROMPT_SEARCH_FIELDS}
-        self.assertEqual(weights, {"title": "A", "intro": "B", "body": "C", "outro": "C"})
+        self.assertEqual(
+            weights,
+            {"title": "A", "intro": "B", "body": "C", "outro": "C", "tags": "D", "tools": "D"},
+        )
 
     def test_outro_reports_as_body(self):
         outro = next(f for f in PROMPT_SEARCH_FIELDS if f.public_field == "outro")

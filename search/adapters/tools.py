@@ -15,20 +15,17 @@ untouched.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import reduce
+from operator import add
 
 from django.contrib.postgres.aggregates import StringAgg
-from django.contrib.postgres.search import SearchRank, SearchVector
-from django.db.models import OuterRef, Subquery, TextField, Value
+from django.contrib.postgres.search import SearchVector
+from django.db.models import F, OuterRef, Subquery, TextField, Value
 from django.db.models.functions import Coalesce
 
 from catalog.models import CategoryTranslation, Tool, ToolTranslation
 from catalog.projections import project_public_tool
-from search.fts import (
-    SEARCH_RANK_NORMALIZATION,
-    build_search_query,
-    require_postgresql,
-    resolve_search_config,
-)
+from search.fts import SearchTerms, require_postgresql, resolve_search_config
 from search.query import NormalizedSearchQuery
 from search.ranking import sort_search_results
 from search.result_types import SearchMatchedField, SearchResult, SearchResultKind
@@ -130,25 +127,13 @@ class ToolSearchAdapter:
         service's job.
         """
         config = resolve_search_config(language_code)
-        search_query = build_search_query(query, config=config)
         require_postgresql()
-
-        def vector_for(*subset: ToolSearchField) -> SearchVector:
-            vector = SearchVector(
-                subset[0].sql_source, config=config, weight=subset[0].weight
-            )
-            for field in subset[1:]:
-                vector = vector + SearchVector(
-                    field.sql_source, config=config, weight=field.weight
-                )
-            return vector
-
-        def rank_for(*subset: ToolSearchField) -> SearchRank:
-            return SearchRank(
-                vector_for(*subset),
-                search_query,
-                normalization=SEARCH_RANK_NORMALIZATION,
-            )
+        terms = SearchTerms(query, config=config)
+        vectors = {
+            field: SearchVector(field.sql_source, config=config, weight=field.weight)
+            for field in TOOL_SEARCH_FIELDS
+        }
+        whole = reduce(add, vectors.values())
 
         # Querying the translation rows binds the language in the base table
         # and yields exactly one row per tool, so no distinct() is needed and
@@ -171,13 +156,13 @@ class ToolSearchAdapter:
             )
         )
 
-        # Filtering runs on the @@ match operator, never on rank > 0: ts_rank
-        # awards partial credit for a query the document does not satisfy.
-        rows = rows.annotate(
-            search_vector=vector_for(*TOOL_SEARCH_FIELDS),
-            rank=rank_for(*TOOL_SEARCH_FIELDS),
-            **{f"rank_{field.key}": rank_for(field) for field in TOOL_SEARCH_FIELDS},
-        ).filter(search_vector=search_query)
+        rows = terms.filter(rows, vector=whole, title=F("name")).annotate(
+            rank=terms.rank(whole),
+            **{
+                f"rank_{field.key}": terms.field_rank(vectors[field])
+                for field in TOOL_SEARCH_FIELDS
+            },
+        )
 
         results = [
             self._to_result(row, query=query, language_code=language_code)

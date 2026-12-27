@@ -6,7 +6,7 @@
         <header class="mb-5 mt-2">
             <h1 class="page-title">{% trans "Search Mentoro AI" %}</h1>
             <p class="page-lead text-base-content/80 mt-2">
-                {% trans "Find practical AI tools, guides, prompts, use cases, and comparisons." %}
+                {% trans "Find AI tools, guides, prompts, use cases, comparisons, and explained terms." %}
             </p>
         </header>
 
@@ -54,32 +54,61 @@
                 <p class="text-base-content/80">
                     {% trans "Try another search term or use fewer words." %}
                 </p>
-                <p class="mt-4">
-                    <a href="{% url 'glossary:list' %}?q={{ search_response.query.value|urlencode }}" class="btn btn-outline">{% trans "Search the glossary" %}</a>
-                </p>
+                <h2 class="mt-6 font-semibold">{% trans "Or browse a section" %}</h2>
+                <ul class="mt-2 flex flex-wrap gap-2">
+                    <li><a class="btn btn-outline btn-sm touch-target" href="{% url 'guides:list' %}">{% trans "Guides" %}</a></li>
+                    <li><a class="btn btn-outline btn-sm touch-target" href="{% url 'prompts:list' %}">{% trans "Prompts" %}</a></li>
+                    <li><a class="btn btn-outline btn-sm touch-target" href="{% url 'catalog:list' %}">{% trans "Tools" %}</a></li>
+                    <li><a class="btn btn-outline btn-sm touch-target" href="{% url 'usecases:list' %}">{% trans "Use cases" %}</a></li>
+                    <li><a class="btn btn-outline btn-sm touch-target" href="{% url 'compare:index' %}">{% trans "Comparisons" %}</a></li>
+                    <li><a class="btn btn-outline btn-sm touch-target" href="{% url 'glossary:list' %}">{% trans "Glossary" %}</a></li>
+                </ul>
             </div>
 
         {% else %}
             <section aria-labelledby="search-results-heading" class="my-6">
                 <h2 id="search-results-heading" class="section-title">{% trans "Search results" %}</h2>
 
-                <p role="status" class="mt-2 text-base-content/80">
-                    {% blocktrans count counter=search_response.total_count with query=search_response.query.value %}{{ counter }} result for “{{ query }}”{% plural %}{{ counter }} results for “{{ query }}”{% endblocktrans %}
-                </p>
+                {% with answered=search_response.answered_query %}
+                <div role="status" class="mt-2 text-base-content/80">
+                    {% if search_response.is_corrected %}
+                        <p>{% blocktrans with query=search_response.query.value %}No results for “{{ query }}”.{% endblocktrans %}
+                            {% blocktrans with query=answered.value %}Showing results for “{{ query }}” instead.{% endblocktrans %}</p>
+                    {% elif answered.any_word %}
+                        <p>{% trans "Nothing contains all of your words. These results contain at least one of them." %}</p>
+                    {% endif %}
+                    {% if search_response.total_count %}
+                        <p>{% blocktrans count counter=search_response.total_count with query=answered.value %}{{ counter }} result for “{{ query }}”{% plural %}{{ counter }} results for “{{ query }}”{% endblocktrans %}</p>
+                    {% else %}
+                        <p>{% blocktrans with query=answered.value %}“{{ query }}” is explained in the glossary. Other content does not mention it yet.{% endblocktrans %}</p>
+                    {% endif %}
+                </div>
 
+                {% if search_response.names_glossary_term or not search_response.results %}
+                    {% include "search/_glossary_matches.html" %}
+                {% endif %}
+
+                {% if search_response.results %}
                 <h3 class="sr-only">{% trans "Results by type" %}</h3>
                 <ul class="flex flex-wrap gap-2 my-4">
+                    <li>
+                        <a href="?q={{ search_response.query.value|urlencode:'' }}"
+                           class="btn btn-sm touch-target {% if selected_kind %}btn-outline{% else %}btn-neutral{% endif %}"
+                           {% if not selected_kind %}aria-current="true"{% endif %}>{% trans "All" %}: {{ search_response.total_count }}</a>
+                    </li>
                     {% for entry in search_response.counts %}
-                        <li{% if not entry.count %} class="hidden"{% endif %}>
-                            <span class="badge {% search_kind_badge_class entry.kind %}">
-                                {% search_kind_plural_label entry.kind %}: {{ entry.count }}
-                            </span>
-                        </li>
+                        {% if entry.count %}
+                            <li>
+                                <a href="?q={{ search_response.query.value|urlencode:'' }}&amp;type={{ entry.kind }}"
+                                   class="btn btn-sm touch-target {% if selected_kind == entry.kind %}btn-neutral{% else %}btn-outline{% endif %}"
+                                   {% if selected_kind == entry.kind %}aria-current="true"{% endif %}>{% search_kind_plural_label entry.kind %}: {{ entry.count }}</a>
+                            </li>
+                        {% endif %}
                     {% endfor %}
                 </ul>
 
                 <ol class="flex flex-col gap-3">
-                    {% for result in search_response.results %}
+                    {% for result in shown_results %}
                         <li>
                             <article aria-labelledby="search-result-{{ result.kind }}-{{ result.object_id }}"
                                      class="editorial-card">
@@ -91,16 +120,21 @@
                                     </div>
                                     <h3 id="search-result-{{ result.kind }}-{{ result.object_id }}"
                                         class="editorial-card-title break-words">
-                                        <a href="{{ result.url }}" class="card-link">{{ result.title }}</a>
+                                        <a href="{{ result.url }}" class="card-link">{{ result.title|mark_words:answered }}</a>
                                     </h3>
                                     {% if result.summary %}
-                                        <p class="editorial-card-intro break-words">{{ result.summary }}</p>
+                                        <p class="editorial-card-intro break-words">{{ result.summary|mark_words:answered }}</p>
                                     {% endif %}
                                 </div>
                             </article>
                         </li>
                     {% endfor %}
                 </ol>
+                {% if not search_response.names_glossary_term %}
+                    {% include "search/_glossary_matches.html" %}
+                {% endif %}
+                {% endif %}
+                {% endwith %}
             </section>
         {% endif %}
     </div>

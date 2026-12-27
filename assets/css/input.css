@@ -905,6 +905,13 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     margin-bottom: 0.5rem;
 }
 
+/* The searched words in a result: weight and a tint, so that it is not only
+   the colour that sets them apart. */
+.editorial-card mark,
+dl mark {
+    @apply rounded-sm bg-primary/15 text-inherit font-semibold;
+}
+
 .editorial-card-title {
     overflow-wrap: anywhere;
     margin-bottom: 0.375rem;
