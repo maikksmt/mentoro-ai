@@ -3591,6 +3591,7 @@ fieldset.ps-entry > legend {
         order: 3;
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
         justify-content: space-between;
         gap: 0.5rem;
         margin-inline: calc(-1 * var(--page-gutter));
@@ -3609,6 +3610,14 @@ fieldset.ps-entry > legend {
 
     .ps-status {
         bottom: 5rem;
+    }
+}
+
+@media (max-width: 359px) {
+    .ps-views .ps-switch button {
+        gap: 0.25rem;
+        padding-inline: 0.3125rem;
+        font-size: 0.8125rem;
     }
 }
 
