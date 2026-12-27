@@ -134,13 +134,19 @@ class SaveTests(EditingTestCase):
                 data |= {
                     f"{prefix}author": str(self.other_author.pk), f"{prefix}status": "published",
                     f"{prefix}published_at": "2020-01-01", f"{prefix}live_i18n": "{}", f"{prefix}is_published": "1",
-                    f"{prefix}review_note": "x", f"{prefix}review_revision": "1", f"{prefix}language_code": "fr",
+                    f"{prefix}review_note": "x", f"{prefix}review_revision": "1",
+                    f"{prefix}approved_revision": "1", f"{prefix}review_payload_fingerprint": "x",
+                    f"{prefix}live_structure": "{{}}", f"{prefix}live_author": "x", f"{prefix}public_slug": "x", f"{prefix}language_code": "fr",
                     f"{prefix}master": "999",
                 }
             with self.subTest(type=key):
                 self.client.post(url, {**data, "text-title": "Changed"})
                 obj = fresh(obj)
                 self.assertEqual((obj.author, obj.status, obj.published_at, obj.review_note), (self.author, "draft", None, ""))
+                self.assertEqual(
+                    (obj.review_revision_id, obj.approved_revision_id, obj.review_payload_fingerprint, obj.live_structure),
+                    (None, None, "", None),
+                )
                 self.assertEqual(list(obj.get_available_languages()), ["en"])
 
     def test_no_page_runs_a_script_from_the_text(self):

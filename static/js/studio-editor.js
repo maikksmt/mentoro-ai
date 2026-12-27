@@ -109,7 +109,8 @@
     }
 
     var FULL_TOOLBAR = 'styles | bold italic link image | bullist numlist | table codesample blockquote underline | ' +
-        'alignleft aligncenter alignright | undo redo | removeformat charmap emoticons media searchreplace visualblocks code fullscreen';
+        'alignleft aligncenter alignright alignjustify outdent indent | undo redo | removeformat charmap emoticons media ' +
+        'searchreplace visualblocks visualchars wordcount code preview fullscreen';
     var COMPACT_TOOLBAR = 'bold italic | bullist numlist | link image | styles table code fullscreen';
 
     function editorOptions(textarea) {
@@ -123,7 +124,9 @@
             branding: false,
             promotion: false,
             plugins: 'anchor autolink autoresize charmap code codesample emoticons fullscreen image link lists ' +
-                'media searchreplace table visualblocks wordcount',
+                'media preview quickbars searchreplace table visualblocks visualchars wordcount',
+            // The bar next to selected text; inserting stays in the toolbar.
+            quickbars_insert_toolbar: false,
             toolbar: full ? FULL_TOOLBAR : COMPACT_TOOLBAR,
             toolbar_mode: 'sliding',
             min_height: full ? 360 : 170,
