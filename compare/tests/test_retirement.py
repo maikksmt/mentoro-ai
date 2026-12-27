@@ -10,7 +10,7 @@ from unittest import mock
 from django.contrib.auth.models import Group
 from django.core.cache import cache
 from django.core.exceptions import PermissionDenied
-from django.core.management import call_command
+from django.core.management import CommandError, call_command
 from django.test import TestCase
 from django.urls import reverse
 from reversion.models import Version
@@ -204,6 +204,32 @@ class PreservationTests(RetirementTestCase):
         self.assertTrue(data["versions"])
         self.assertEqual(data["links"], [f"guide {guide.pk}: text (en)"])
         self.assertIn("1  comparisons", output.getvalue())
+
+    def test_an_export_can_be_checked_against_the_database(self):
+        self.comparison.translations.filter(language_code="en").update(
+            body='<img src="/media/there.png"> <img src="/media/gone.png"> <img src="https://example.com/x.png">')
+        with tempfile.TemporaryDirectory() as folder, self.settings(MEDIA_ROOT=folder):
+            image, target = Path(folder) / "there.png", Path(folder) / "before.json"
+            image.write_bytes(b"image")
+            call_command("comparison_archive", output=target, stdout=StringIO())
+            data = json.loads(target.read_text("utf-8"))
+            self.assertEqual(set(data["files"]), {"/media/there.png", "/media/gone.png"})
+            self.assertIsNone(data["files"]["/media/gone.png"])
+            for address in data["addresses"]:
+                with self.subTest(address=address):
+                    self.assertEqual(self.client.get(address).status_code, 410)
+            self.assertGreater(len(data["addresses"]), 2)
+            self.assertEqual((data["rights"]["group Author"], data["rights"]["group Editor"]), ([], []))
+            output = StringIO()
+            call_command("comparison_archive", compare=target, stdout=output)
+            self.assertIn("Unchanged", output.getvalue())
+            image.write_bytes(b"other")
+            with self.assertRaisesMessage(CommandError, "files: /media/there.png has changed"):
+                call_command("comparison_archive", compare=target, stdout=StringIO())
+            image.write_bytes(b"image")
+            self.comparison.translations.filter(language_code="de").update(title="Changed")
+            with self.assertRaisesMessage(CommandError, f"comparisons: {self.comparison.pk} has changed"):
+                call_command("comparison_archive", compare=target, stdout=StringIO())
 
     def test_the_published_state_stays_readable_in_the_database(self):
         stored = Comparison.objects.get(pk=self.comparison.pk)

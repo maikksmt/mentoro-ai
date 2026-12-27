@@ -37,11 +37,15 @@ Nothing was deleted, and no migration was added or removed.
 ```bash
 python manage.py comparison_archive                        # what there is
 python manage.py comparison_archive --output archive.json  # everything, as a file
+
+python manage.py comparison_archive --compare archive.json # fails if anything differs from the file
 ```
 
-Both only read. Run the first on the server before and after the release: the
-numbers must be equal. On 27 December 2026 one comparison was public per
-language; drafts and versions can only be counted on the server.
+All of them only read. The release before this one does not have the command, but
+its file runs there, too: [RELEASE_PROMPT_STUDIO.md](RELEASE_PROMPT_STUDIO.md) is
+the procedure for the server, from the inventory before the release to going back.
+On 27 December 2026 one comparison was public per language; drafts and versions
+can only be counted on the server.
 
 **Going back** is a revert of the commits. No data has to be restored.
 
