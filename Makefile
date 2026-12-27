@@ -62,7 +62,7 @@ MANAGE    ?= $(PY) manage.py
   lint format \
   collectstatic build-frontend \
   pip-compile pip-sync \
-  pip-audit bandit security \
+  pip-check pip-audit npm-audit vendor-check bandit security \
   predeploy
 
 # --- Django Checks ---
@@ -144,14 +144,27 @@ pip-compile:
 pip-sync:
 	pip-sync requirements.txt
 
-# --- Security ---
+# --- Security (docs/SECURITY_CHECKS.md) ---
+# Dependency conflicts in the installed environment
+pip-check:
+	$(PY) -m pip check
+
+# Known vulnerabilities; exceptions with a date in scripts/audit_exceptions.toml
 pip-audit:
-	pip-audit --ignore-vuln [GHSA-4xh5-x5gv-qwph]
+	$(PY) scripts/audit_python.py
+
+# All npm packages, development and build tools included, every severity
+npm-audit:
+	$(NPM) audit --include=dev --audit-level=low
+
+# The delivered TinyMCE is the version npm-audit has checked (needs "npm ci")
+vendor-check:
+	$(NPM) run vendor -- --check
 
 bandit:
-	bandit -r .
+	bandit -q -r . -x '*/tests/*,*/tests.py,./e2e,./node_modules,./staticfiles,./venv,./.venv'
 
-security: pip-audit bandit
+security: pip-check pip-audit npm-audit vendor-check bandit
 
 # --- Pre-Deployment Pipeline ---
 # Order: Write Dependencies & sync -> Quality -> i18n -> DB -> Tests -> Frontend/Statics -> Deploy-Checks -> Security

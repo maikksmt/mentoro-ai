@@ -91,6 +91,7 @@ Before merging a feature branch:
    python manage.py check
    python manage.py check --deploy                  # see note below
    python manage.py makemigrations --check --dry-run
+   make security                                    # docs/SECURITY_CHECKS.md
    ```
 
    > `check --deploy` reports SSL/cookie/HSTS/DEBUG warnings when run against

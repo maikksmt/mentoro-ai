@@ -246,3 +246,6 @@ msgstr ""
 # django-allauth has no German text for this one yet.
 msgid "Be patient, you are sending too many requests."
 msgstr "Bitte hab etwas Geduld, du sendest zu viele Anfragen."
+
+msgid "This step has expired. Please start again."
+msgstr "Dieser Schritt ist abgelaufen. Bitte beginne noch einmal von vorn."

@@ -35,6 +35,7 @@ from studio.tests.helpers import (
     public_url,
     signed_in,
 )
+from studio.views.media import thumbnail_url
 
 
 def image_bytes(kind="PNG", size=(20, 20)):
@@ -184,9 +185,9 @@ class ExistingMediaTests(MediaTestCase):
     """Images from before the Studio: Filer entries under their original names
     and files of the old TinyMCE upload without any library entry."""
 
-    def filer_image(self, filename="Büro Foto (1).png", **extra):
+    def filer_image(self, filename="Büro Foto (1).png", content=PNG, **extra):
         image = FilerImage.objects.create(
-            owner=self.author, original_filename=filename, file=SimpleUploadedFile(filename, PNG), **extra
+            owner=self.author, original_filename=filename, file=SimpleUploadedFile(filename, content), **extra
         )
         return FilerImage.objects.get(pk=image.pk)
 
@@ -274,6 +275,15 @@ class ExistingMediaTests(MediaTestCase):
         picker = self.client.get(reverse("studio:media_picker"))
         self.assertNotContains(picker, "secretfile")
         self.assertContains(self.client.get(reverse("studio:media_detail", args=(damaged.pk,))), "lost")
+
+    def test_svg_images_of_the_old_library_are_shown(self):
+        drawing = b'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400"/>'
+        image = self.filer_image("logo.svg", drawing)
+        self.assertRegex(thumbnail_url(image), r"logo.*480x480.*\.svg$")
+        broken = self.filer_image("broken.svg", drawing)
+        Path(broken.file.path).write_bytes(b"not a drawing")
+        self.assertEqual(thumbnail_url(broken), broken.url)
+        self.assertContains(self.client.get(reverse("studio:media")), "logo.svg")
 
     def adopt(self, *arguments):
         output = StringIO()

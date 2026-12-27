@@ -25,8 +25,8 @@ from django.http import Http404, JsonResponse
 from django.shortcuts import redirect
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
+from easy_thumbnails.engine import NoSourceGenerator
 from easy_thumbnails.exceptions import EasyThumbnailsError
-from easy_thumbnails.files import get_thumbnailer
 from filer.models import Image as FilerImage
 from PIL import Image
 
@@ -99,8 +99,10 @@ def store_image(file, *, owner, alt: str = "") -> FilerImage:
 
 def thumbnail_url(image) -> str:
     try:
-        return get_thumbnailer(image.file).get_thumbnail({"size": (480, 480), "upscale": False}).url
-    except (EasyThumbnailsError, OSError, ValueError):
+        # Filer's own thumbnailer: easy-thumbnails alone cannot read SVG images
+        # of the old library without an additional renderer.
+        return image.easy_thumbnails_thumbnailer.get_thumbnail({"size": (480, 480), "upscale": False}).url
+    except (EasyThumbnailsError, NoSourceGenerator, OSError, ValueError):
         # File missing or unreadable: the entry must still be manageable.
         return image.url or ""
 

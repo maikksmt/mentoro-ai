@@ -228,11 +228,17 @@
         };
     }
 
-    // The German texts of TinyMCE say "Sie", the Studio says "du". Added
-    // before its language file they would keep TinyMCE from loading the rest.
+    // The German texts of TinyMCE say "Sie", the Studio says "du"; a few are
+    // empty in its language file. Added before that file they would keep
+    // TinyMCE from loading the rest.
     function sayDu() {
         if (config.language !== 'de') return;
         tinymce.addI18n('de', {
+            'Accordion': 'Akkordeon',
+            'Build with {0}': 'Erstellt mit {0}',
+            "Editor's height: {0} pixels": 'Höhe des Editors: {0} Pixel',
+            "Editor's height: {0} pixels, Editor's width: {1} pixels": 'Höhe des Editors: {0} Pixel, Breite: {1} Pixel',
+            'Select the {0} element': 'Element {0} auswählen',
             'Learn more...': 'Mehr dazu …',
             'Paste is now in plain text mode. Contents will now be pasted as plain text until you toggle this option off.':
                 'Einfügen ist nun im unformatierten Textmodus. Inhalte werden als unformatierter Text eingefügt, bis du diese Einstellung wieder ausschaltest.',

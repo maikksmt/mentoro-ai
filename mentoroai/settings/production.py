@@ -49,6 +49,11 @@ SECURE_HSTS_PRELOAD = env_bool("DJANGO_SECURE_HSTS_PRELOAD", True)
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = os.getenv("DJANGO_SECURE_REFERRER_POLICY", "same-origin")
 
+# django-allauth limits login attempts per client address. It trusts
+# X-Forwarded-For only for as many proxies as named here: one, nginx, which has
+# to set "proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;".
+ALLAUTH_TRUSTED_PROXY_COUNT = int(os.getenv("DJANGO_TRUSTED_PROXY_COUNT", "1"))
+
 # LOGGING
 
 LOGGING = {
