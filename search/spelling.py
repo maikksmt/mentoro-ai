@@ -95,7 +95,7 @@ def _closest(word: str, spellings: dict[str, str]) -> str | None:
     # The first letter is hardly ever wrong, and a different one mostly means a
     # different word: "Motion" is not "Notion".
     distances = {
-        known: _mistakes(folded, known)
+        known: _mistakes(folded, known, wrong_letter=1 if allowed == 2 else 2)
         for known in spellings
         if known[0] == folded[0] and abs(len(known) - len(folded)) <= allowed
     }
@@ -109,15 +109,20 @@ def _closest(word: str, spellings: dict[str, str]) -> str | None:
     return spellings[best]
 
 
-def _mistakes(typed: str, known: str) -> int:
-    """Letters missing, added, wrong or swapped with their neighbour."""
+def _mistakes(typed: str, known: str, *, wrong_letter: int) -> int:
+    """
+    Letters missing, added, wrong or swapped with their neighbour.
+
+    ``wrong_letter`` is what a wrong one counts: in a short word it mostly makes
+    another word ("Nation", "Notion").
+    """
     before: list[int] = []
     previous: list[int] = []
     row = list(range(len(known) + 1))
     for i, letter in enumerate(typed, start=1):
         before, previous, row = previous, row, [i]
         for j, other in enumerate(known, start=1):
-            cost = min(previous[j] + 1, row[j - 1] + 1, previous[j - 1] + (letter != other))
+            cost = min(previous[j] + 1, row[j - 1] + 1, previous[j - 1] + wrong_letter * (letter != other))
             if i > 1 and j > 1 and letter == known[j - 2] and typed[i - 2] == other:
                 cost = min(cost, before[j - 2] + 1)
             row.append(cost)

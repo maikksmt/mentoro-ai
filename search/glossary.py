@@ -18,7 +18,12 @@ from django.utils.translation import override
 from glossary.models import GlossaryTerm
 from search.fts import SearchTerms, require_postgresql, resolve_search_config
 from search.query import NormalizedSearchQuery
-from search.ranking import RANK_PRECISION, begins_a_word, covers_title, determine_title_tier
+from search.ranking import (
+    RANK_PRECISION,
+    begins_a_word,
+    covers_title,
+    determine_title_tier,
+)
 from search.snippets import build_search_snippet
 
 #: More belongs on the glossary's own page, which the block links to.

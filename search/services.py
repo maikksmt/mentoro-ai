@@ -18,7 +18,7 @@ from search.query import NormalizedSearchQuery, normalize_search_query
 from search.ranking import sort_search_results
 from search.registry import SEARCH_ADAPTERS
 from search.responses import SearchResponse, build_counts, empty_response
-from search.result_types import SearchResult
+from search.result_types import SearchResult, SearchResultKind
 from search.spelling import correct_query, public_vocabulary
 
 

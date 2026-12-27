@@ -301,6 +301,7 @@ class CorrectQueryTests(SimpleTestCase):
     def test_a_different_word_is_not_a_mistake(self):
         for text, known in (
             ("Klasse", "lassen"), ("Schatz", "Chat"), ("Gemein", "Gemini"), ("Motion", "Notion"),
+            ("Nation", "Notion"),
         ):
             with self.subTest(text=text):
                 self.assertIsNone(self.correct(text, known))
