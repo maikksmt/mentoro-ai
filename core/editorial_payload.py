@@ -109,7 +109,7 @@ def payload_from_live(obj) -> dict:
             for language, text in sorted((obj.live_i18n or {}).items())
         ],
     }
-    for name in ("tools", "categories", "tags"):
+    for name in ("is_starter", "tools", "categories", "tags"):
         if name in structure:
             payload[name] = structure[name]
     if "sections" in structure:

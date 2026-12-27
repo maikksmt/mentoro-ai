@@ -38,6 +38,8 @@ _EVENTS = (
     ("withdraw_submission", gettext_lazy("Submission taken back")),
     ("archive", gettext_lazy("Archived")),
     ("saved before restoring", gettext_lazy("Saved before restoring")),
+    ("saved before rollback", gettext_lazy("Draft saved before a technical rollback")),
+    ("reset to the published", gettext_lazy("Reset to the published version")),
     ("saved before editing", gettext_lazy("State before the first recorded change")),
     ("restored version", gettext_lazy("Earlier version restored")),
     ("restore", gettext_lazy("Taken out of the archive")),

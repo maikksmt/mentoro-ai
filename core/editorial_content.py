@@ -115,7 +115,7 @@ def editing(obj, *, actor, comment: str, expected_token: str | None = None):
                 if locked.author_id != author_id:
                     raise PermissionDenied("the author of existing content cannot be changed")
                 session.changed = True
-                _return_to_draft(locked)
+                return_to_draft(locked)
                 # Fresh instance: the invalidation works on its own one.
                 session.obj = lock_content(type(locked), locked.pk)
                 reversion.add_to_revision(session.obj)
@@ -176,7 +176,7 @@ def keep_public_version(obj) -> None:
             setattr(obj, name, value)
 
 
-def _return_to_draft(obj) -> None:
+def return_to_draft(obj) -> None:
     """Changed content needs a new review; the live version stays online."""
     status = obj.status
     if status in (EditorialWorkflowMixin.STATUS_REVIEW, EditorialWorkflowMixin.STATUS_APPROVED):

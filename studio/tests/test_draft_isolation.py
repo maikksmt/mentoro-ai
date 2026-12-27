@@ -6,15 +6,18 @@ and requires the pages to be the same byte for byte. Nobody has to think of the
 one place that still reads a current row; the comparison finds it.
 """
 import re
+from io import StringIO
 from unittest.mock import patch
 
 from django.core.cache import cache
+from django.core.management import call_command
 from django.test import Client, TestCase
 from django.utils import translation
 
 from catalog.models import Category
 from compare.models import ComparisonToolEntry
 from core.editorial_content import editing
+from core.editorial_revisions import history, payload_from_version
 from core.editorial_workflow import Refusal, WorkflowRefused
 from core.projections import public_content_url
 from core.services import (
@@ -318,3 +321,38 @@ class InventoryCacheTests(DraftIsolationTestCase):
             with self.captureOnCommitCallbacks(execute=True):
                 act(guide, (ARCHIVE, self.author))
             self.assertEqual(get_public_inventory("en")["counts"]["guides"], 0)
+
+
+class RollbackTests(DraftIsolationTestCase):
+    """The release before the Studio reads structure from the current rows, as
+    content without ``live_structure`` still does here."""
+
+    def test_prepared_data_shows_no_draft_without_the_snapshot(self):
+        objects = [self.publish(key, title="Live", tool=self.shared, tag="Live") for key in MODELS]
+        untouched = self.publish("guides", title="Untouched")
+        urls = [public_url(obj, language) for obj in (*objects, untouched) for language in ("en", "de")]
+        before = photograph(urls)
+        for number, obj in enumerate(objects):
+            self.rewrite_draft(obj)
+            if number % 2:
+                act(obj, (SUBMIT, self.author), (APPROVE, self.editor))
+        titles = [text_of(obj).title for obj in objects]
+        output = StringIO()
+        call_command("prepare_rollback", stdout=output)
+        self.assertIn("4 to reset", output.getvalue())
+        self.assertEqual([text_of(obj).title for obj in objects], titles)
+
+        call_command("prepare_rollback", "--apply", stdout=output)
+        self.assertIn("4 reset", output.getvalue())
+        for obj in objects:
+            obj = fresh(obj)
+            with self.subTest(type=obj._meta.label):
+                self.assertIsNone(obj.live_structure)
+                self.assertEqual((text_of(obj).title, obj.status, obj.author), ("Live en", "draft", self.author))
+                kept = payload_from_version(history(obj)[1])
+                self.assertEqual(kept["translations"][0]["title"], "Draftword title")
+        self.assertEqual(fresh(untouched).status, "published")
+        after = photograph(urls)
+        for url in urls:
+            with self.subTest(url=url):
+                self.assertEqual(*(re.sub(r"\d{4}-\d\d-\d\dT[\d:.+]+", "", page[url][1]) for page in (before, after)))

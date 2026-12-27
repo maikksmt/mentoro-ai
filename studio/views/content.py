@@ -306,11 +306,9 @@ class ContentChangesView(ContentObjectView):
             draft.pop("sections", None)
         if "entries" not in live:
             draft.pop("entries", None)
-        for name in ("tools", "categories", "tags"):
+        for name in ("is_starter", "tools", "categories", "tags"):
             if name not in live:
                 draft.pop(name, None)
-        # Only shown on the page through its position in the guide list.
-        draft.pop("is_starter", None)
         codes = sorted({*languages_of(live), *languages_of(draft)})
         return self.render(
             "content/changes.html",

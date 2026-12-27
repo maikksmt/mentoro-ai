@@ -26,10 +26,11 @@ from taggit.models import Tag, TaggedItem
 
 from catalog.models import Category, Tool
 from core.authz import EditorialActor
-from core.editorial_content import editing, lock_content
+from core.editorial_content import editing, lock_content, return_to_draft
 from core.editorial_payload import (
     SCHEMA,
     build_editorial_payload,
+    payload_from_live,
     translated_field_names,
 )
 
@@ -245,7 +246,7 @@ def restore_version(obj, version, *, actor, expected_token: str | None):
     return session
 
 
-def _keep_current_in_history(obj, *, actor) -> None:
+def _keep_current_in_history(obj, *, actor, comment="saved before restoring") -> None:
     """Content saved outside the Studio may be missing from the history."""
     locked = lock_content(obj._meta.concrete_model, obj.pk)
     current = build_editorial_payload(locked)
@@ -255,9 +256,40 @@ def _keep_current_in_history(obj, *, actor) -> None:
         if all(stored.get(name) == value for name, value in current.items()):
             return
     with reversion.create_revision(atomic=False):
-        reversion.set_user(actor)
-        reversion.set_comment("saved before restoring")
+        if actor is not None:
+            reversion.set_user(actor)
+        reversion.set_comment(comment)
         reversion.add_to_revision(locked)
+
+
+def draft_differs_from_published(obj) -> bool:
+    """Whether the current rows hold anything but the published content."""
+    live, current = payload_from_live(obj), build_editorial_payload(obj)
+    return any(_without_ids(current[name]) != _without_ids(value) for name, value in live.items())
+
+
+def _without_ids(value):
+    if isinstance(value, dict):
+        return {name: _without_ids(part) for name, part in value.items() if name != "id"}
+    return [_without_ids(part) for part in value] if isinstance(value, list) else value
+
+
+def reset_draft_to_published(obj) -> None:
+    """
+    Put the published content back into the current rows.
+
+    Only for rolling the application back to a release that shows current rows
+    on public pages (``prepare_rollback``). The draft is in the history before
+    it is replaced, and no longer in review or approved afterwards.
+    """
+    with transaction.atomic():
+        locked = lock_content(obj._meta.concrete_model, obj.pk)
+        _keep_current_in_history(locked, actor=None, comment="saved before rollback")
+        with reversion.create_revision(atomic=False):
+            reversion.set_comment("reset to the published version")
+            _apply_payload(locked, payload_from_live(locked))
+            return_to_draft(locked)
+            reversion.add_to_revision(lock_content(type(locked), locked.pk))
 
 
 def _apply_payload(obj, payload: dict) -> None:
