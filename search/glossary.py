@@ -18,7 +18,7 @@ from django.utils.translation import override
 from glossary.models import GlossaryTerm
 from search.fts import SearchTerms, require_postgresql, resolve_search_config
 from search.query import NormalizedSearchQuery
-from search.ranking import RANK_PRECISION, covers_title, determine_title_tier
+from search.ranking import RANK_PRECISION, begins_a_word, covers_title, determine_title_tier
 from search.snippets import build_search_snippet
 
 #: More belongs on the glossary's own page, which the block links to.
@@ -38,6 +38,12 @@ class GlossaryMatch:
     is_the_query: bool = False
 
 
+def _is_named(term: str, query: NormalizedSearchQuery) -> bool:
+    """The query begins a word of the term, or is half of it: "fenster" in
+    "Kontextfenster"."""
+    return begins_a_word(query.value, term) or covers_title(term, query, share=0.5)
+
+
 def search_glossary(
     *, query: NormalizedSearchQuery, language_code: str
 ) -> tuple[GlossaryMatch, ...]:
@@ -54,9 +60,13 @@ def search_glossary(
         GlossaryTerm.objects.filter(language=language_code), vector=vector, title=F("term")
     ).annotate(rank=terms.rank(vector))
 
+    named = {row.pk for row in rows if _is_named(row.term, query)}
+    # Letters inside a longer word are no match: "nation" in "Halluzination".
+    matches = [row for row in rows if row.rank or row.pk in named]
+
     def order(row: GlossaryTerm):
-        tier = determine_title_tier(row.term, query)
-        return (-(tier or 0), -round(row.rank, RANK_PRECISION), row.term, row.pk)
+        tier = determine_title_tier(row.term, query) if row.pk in named else 0
+        return (-tier, -round(row.rank, RANK_PRECISION), row.term, row.pk)
 
     with override(language_code):
         return tuple(
@@ -64,8 +74,8 @@ def search_glossary(
                 term=row.term,
                 definition=build_search_snippet(row.short_definition, query=query),
                 url=reverse("glossary:detail", kwargs={"slug": row.slug}),
-                is_named=determine_title_tier(row.term, query) is not None,
+                is_named=row.pk in named,
                 is_the_query=covers_title(row.term, query, share=2 / 3),
             )
-            for row in sorted(rows, key=order)[:MAX_GLOSSARY_MATCHES]
+            for row in sorted(matches, key=order)[:MAX_GLOSSARY_MATCHES]
         )

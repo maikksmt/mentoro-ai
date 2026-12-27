@@ -114,6 +114,24 @@ class SpellingTests(SearchReachTestCase):
 
 
 class QuestionTests(SearchReachTestCase):
+    def test_a_title_counts_more_than_a_category(self):
+        category = Category.objects.create()
+        category.create_translation("de", name="Bilder", slug="bilder")
+        category.tools.add(self.make_tool("otter", "Otter"))
+        self.make("guide", "bilder", title="Bilder mit KI erzeugen")
+        self.assertEqual(self.titles("KI Bilder erstellen")[0], "Bilder mit KI erzeugen")
+
+    def test_email_is_found_however_it_is_written(self):
+        self.make("guide", "post", title="Schreiben", body="<p>Eine E-Mail an den Kunden.</p>")
+        for text in ("email", "Emails", "e-mail", "e mail"):
+            with self.subTest(text=text):
+                self.assertEqual(self.titles(text), ["Schreiben"])
+
+    def test_an_exclusion_leaves_out_what_the_word_would_find(self):
+        self.make("guide", "chat", title="Texte im Chatfenster")
+        self.make("guide", "ohne", title="Texte ohne Hilfe")
+        self.assertEqual(self.titles("texte -chat"), ["Texte ohne Hilfe"])
+
     def test_any_word_is_enough_when_nothing_has_them_all(self):
         response = self.search("Bilder Quastenflosser")
         self.assertTrue(response.answered_query.any_word)
@@ -222,6 +240,15 @@ class GlossaryTests(SearchReachTestCase):
         self.assertFalse(response.names_glossary_term)
         self.assertTrue(self.search("Token").names_glossary_term)
 
+    def test_letters_inside_a_term_or_words_of_a_definition_are_no_explanation(self):
+        GlossaryTerm.objects.create(
+            term="Halluzination", slug="halluzination", language="de", short_definition="Erfundenes."
+        )
+        self.assertTrue(self.search("Nation").is_empty)
+        page = self.client.get("/de/search/", {"q": "Einheit"})
+        self.assertNotContains(page, "wird im Glossar erklärt")
+        self.assertContains(page, 'href="/de/glossary/token/"')
+
     def test_terms_stay_in_their_language(self):
         self.assertTrue(self.search("Embedding").is_empty)
 
@@ -270,6 +297,21 @@ class CorrectQueryTests(SimpleTestCase):
 
     def test_another_ending_is_not_a_mistake(self):
         self.assertIsNone(self.correct("Prompt", "Prompts"))
+
+    def test_a_different_word_is_not_a_mistake(self):
+        for text, known in (
+            ("Klasse", "lassen"), ("Schatz", "Chat"), ("Gemein", "Gemini"), ("Motion", "Notion"),
+        ):
+            with self.subTest(text=text):
+                self.assertIsNone(self.correct(text, known))
+
+    def test_letters_missing_added_wrong_or_swapped(self):
+        for text, known in (
+            ("gemni", "Gemini"), ("tonken", "Token"), ("Perplexety", "Perplexity"),
+            ("chatgtp", "ChatGPT"), ("halusination", "Halluzination"),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(self.correct(text, known), known)
 
     def test_short_words_and_long_questions_are_left_alone(self):
         self.assertIsNone(self.correct("gtp", "GPT4"))

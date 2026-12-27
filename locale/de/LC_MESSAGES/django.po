@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:24+0100\n"
+"POT-Creation-Date: 2026-12-27 13:54+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -302,7 +302,7 @@ msgid ""
 "and your rights under GDPR."
 msgstr ""
 "Datenschutzrichtlinie für MentoroAI, die Datenverarbeitung, Cookies, "
-"Analysen und deine Rechte gemäß der DSGVO erläutert."
+"Analysen und Ihre Rechte gemäß der DSGVO erläutert."
 
 #: content/views/legal.py:62 templates/legal/cookie_policy.html:5
 msgid "Cookie Policy – MentoroAI"
@@ -896,6 +896,11 @@ msgstr[1] "%(counter)s Ergebnisse für „%(query)s“"
 
 #: search/templates/search/results.html:83
 #, python-format
+msgid "No results for “%(query)s”, but these terms may help."
+msgstr "Keine Ergebnisse für „%(query)s“, aber diese Begriffe könnten helfen."
+
+#: search/templates/search/results.html:85
+#, python-format
 msgid ""
 "“%(query)s” is explained in the glossary. Other content does not mention it "
 "yet."
@@ -903,11 +908,11 @@ msgstr ""
 "„%(query)s“ wird im Glossar erklärt. Andere Inhalte erwähnen den Begriff "
 "noch nicht."
 
-#: search/templates/search/results.html:92
+#: search/templates/search/results.html:94
 msgid "Results by type"
 msgstr "Ergebnisse nach Typ"
 
-#: search/templates/search/results.html:97
+#: search/templates/search/results.html:99
 #: templates/glossary/glossary_list.html:22
 #: templates/studio/blueprints/picker.html:3
 #: templates/studio/content/list.html:20 templates/studio/content/list.html:28

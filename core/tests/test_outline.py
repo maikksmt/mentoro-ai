@@ -102,6 +102,12 @@ class ExistingIdTests(SimpleTestCase):
         self.assertIn('<h2 id="two" class="big">Two</h2>', outline["body"])
         self.assertEqual(ids_in(outline["body"]), ["x", "two", "y", "three"])
 
+    def test_a_short_text_loses_ids_that_are_taken_and_gets_no_new_ones(self):
+        outline = build_outline('<h2 id="x">A</h2><h2 id="x">B</h2><h2></h2>')
+        self.assertEqual(outline["entries"], [])
+        self.assertEqual(ids_in(outline["body"]), ["x", "b"])
+        self.assertNotIn("main-content", ids_in(build_outline('<h2 id="main-content">A</h2>')["body"]))
+
     def test_an_id_already_used_in_the_introduction_is_replaced(self):
         outline = build_outline('<h2 id="x">One</h2><h2>B</h2><h2>C</h2>', before='<p id="x">p</p>')
         self.assertEqual(anchors_of(outline)[0], "one")

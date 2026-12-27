@@ -140,18 +140,15 @@ def build_outline(body, sections=(), *, before=None, after=None) -> dict:
         taken |= _Scan(other).ids
 
     entries: list[tuple[str, str]] = []
-    pieces: list[str] = []
-    position = 0
+    edits: list[tuple[_Heading, str]] = []
     for heading in scan.headings:
         if not heading.text:
             continue
         anchor = heading.own_id
         if anchor is None or anchor in RESERVED_IDS:
             anchor = _new_anchor(heading.text, taken)
-            pieces += (html[position:heading.start], _start_tag(heading, anchor))
-            position = heading.end
+            edits.append((heading, anchor))
         entries.append((anchor, heading.text))
-    pieces.append(html[position:])
 
     outlined_sections = []
     for section, section_body in zip(sections or (), section_bodies, strict=True):
@@ -161,14 +158,17 @@ def build_outline(body, sections=(), *, before=None, after=None) -> dict:
         outlined_sections.append({"anchor": anchor, "section": section, "body": section_body})
 
     if len(entries) < MIN_ENTRIES:
-        return {"body": html, "entries": [], "sections": outlined_sections}
-    return {
-        "body": _joined(pieces),
-        "entries": entries,
-        "sections": outlined_sections,
-    }
+        # No new ids, but one that is taken is still replaced.
+        entries = []
+        edits = [edit for edit in edits if any(name == "id" for name, _value in edit[0].attrs)]
+    return {"body": _edited(html, edits), "entries": entries, "sections": outlined_sections}
 
 
-def _joined(pieces: list[str]) -> SafeString:
+def _edited(html: str, edits: list[tuple[_Heading, str]]) -> SafeString:
     """Sanitized HTML, and start tags whose values were escaped again."""
-    return mark_safe("".join(pieces))
+    pieces: list[str] = []
+    position = 0
+    for heading, anchor in edits:
+        pieces += (html[position : heading.start], _start_tag(heading, anchor))
+        position = heading.end
+    return mark_safe("".join((*pieces, html[position:])))

@@ -79,6 +79,8 @@
                     {% endif %}
                     {% if search_response.total_count %}
                         <p>{% blocktrans count counter=search_response.total_count with query=answered.value %}{{ counter }} result for “{{ query }}”{% plural %}{{ counter }} results for “{{ query }}”{% endblocktrans %}</p>
+                    {% elif not search_response.has_named_term %}
+                        <p>{% blocktrans with query=answered.value %}No results for “{{ query }}”, but these terms may help.{% endblocktrans %}</p>
                     {% else %}
                         <p>{% blocktrans with query=answered.value %}“{{ query }}” is explained in the glossary. Other content does not mention it yet.{% endblocktrans %}</p>
                     {% endif %}

@@ -41,6 +41,10 @@ def normalize_text(text: str) -> str:
     return " ".join(without_controls.split())
 
 
+#: "-word": without this word.
+_EXCLUSION = re.compile(r"(?<!\S)-([^\W_]+)")
+
+
 @dataclass(frozen=True, slots=True)
 class NormalizedSearchQuery:
     """
@@ -68,12 +72,16 @@ class NormalizedSearchQuery:
         A quoted phrase or an exclusion: the visitor said exactly what they
         want, so nothing is added to it.
         """
-        return '"' in self.value or bool(re.search(r"(^|\s)-\w", self.value))
+        return '"' in self.value or bool(self.excluded_words)
 
     @property
     def words(self) -> tuple[str, ...]:
-        """The words of the query: letters and digits only, casing kept."""
-        return tuple(re.findall(r"[^\W_]+", self.value))
+        """The words looked for: letters and digits only, casing kept."""
+        return tuple(re.findall(r"[^\W_]+", _EXCLUSION.sub(" ", self.value)))
+
+    @property
+    def excluded_words(self) -> tuple[str, ...]:
+        return tuple(_EXCLUSION.findall(self.value))
 
     @property
     def joined(self) -> str:

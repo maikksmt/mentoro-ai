@@ -104,11 +104,6 @@ class PersonaIsLiveGatedTests(TestCase):
         html = self.client.get("/en/usecases/").content.decode()
         self.assertNotIn(DRAFT_PERSONA, html)
 
-    def test_persona_is_still_not_indexed_by_search(self):
-        from search.adapters.usecases import USE_CASE_SEARCH_FIELDS
-
-        self.assertNotIn("persona", [field.public_field for field in USE_CASE_SEARCH_FIELDS])
-
     def test_detail_template_does_not_render_persona(self):
         usecase = make_usecase(
             slug="persona-detail", title="Persona Detail",

@@ -104,6 +104,16 @@ MIN_INFIX_LENGTH = 5
 MAX_JOINED_WORDS = 3
 
 
+#: Written both ways all the time, and no rule tells PostgreSQL they are one.
+_SPELLINGS = {"email": "e-mail", "emails": "e-mail"}
+
+
+def _lenient_term(word: str) -> str:
+    if other := _SPELLINGS.get(word.lower()):
+        return f"({word}:* | {other})"
+    return f"{word}:*" if len(word) >= MIN_PREFIX_LENGTH else word
+
+
 def build_lenient_query(query: NormalizedSearchQuery, *, config: str) -> SearchQuery | None:
     """
     The same words, understood more generously - or None if the visitor used
@@ -119,7 +129,7 @@ def build_lenient_query(query: NormalizedSearchQuery, *, config: str) -> SearchQ
     words = query.words
     if query.has_operators or not words:
         return None
-    terms = [f"{word}:*" if len(word) >= MIN_PREFIX_LENGTH else word for word in words]
+    terms = [_lenient_term(word) for word in words]
     expression = (" | " if query.any_word else " & ").join(terms)
     if 1 < len(words) <= MAX_JOINED_WORDS and len(query.joined) >= MIN_PREFIX_LENGTH:
         expression = f"({expression}) | {query.joined}:*"
@@ -136,6 +146,9 @@ class SearchTerms:
     def __init__(self, query: NormalizedSearchQuery, *, config: str) -> None:
         self.query = query
         self.exact = build_search_query(query, config=config)
+        for word in query.excluded_words:
+            # As generous as a search for the word: "-chat" leaves out ChatGPT.
+            self.exact &= ~SearchQuery(f"{word}:*", config=config, search_type="raw")
         self.lenient = build_lenient_query(query, config=config)
         self.either = self.exact if self.lenient is None else self.exact | self.lenient
 

@@ -72,11 +72,11 @@ def determine_title_tier(
     if len(joined_needle) >= _MIN_INSIDE_WORD:
         inside = needle in folded or joined_needle in joined_title
     else:
-        inside = _starts_a_word(needle, title)
+        inside = begins_a_word(needle, title)
     return SearchMatchTier.TITLE_CONTAINS if inside else None
 
 
-def _starts_a_word(needle: str, title: str) -> bool:
+def begins_a_word(needle: str, title: str) -> bool:
     """Also where a capital starts one: "GPT" in "ChatGPT"."""
     spaced = re.sub(r"(?<=[a-zäöüß])(?=[A-ZÄÖÜ])", " ", normalize_text(title)).casefold()
     return re.search(rf"(?<!\w){re.escape(needle)}", spaced) is not None
@@ -107,7 +107,9 @@ def determine_match_tier(
     title_tier = determine_title_tier(result.title, query)
     if title_tier is not None:
         return title_tier
-    if result.matched_field is SearchMatchedField.METADATA:
+    if result.matched_field in (SearchMatchedField.TITLE, SearchMatchedField.METADATA):
+        # A title with the words in another order or form counts no less than a
+        # category; their ranks tell the two apart.
         return SearchMatchTier.METADATA
     return SearchMatchTier.FULL_TEXT
 

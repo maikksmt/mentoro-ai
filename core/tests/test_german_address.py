@@ -26,6 +26,9 @@ THIRD_PERSON = {
     "Überschreibe die markierten Beispieltexte. Sie sagen dir",
 }
 
+#: Describes a legal page and keeps its wording.
+LEGAL = {"Datenschutzrichtlinie für MentoroAI"}
+
 #: allauth features this site does not use.
 UNUSED = ("mfa/", "templates/mfa/", "phone")
 
@@ -44,7 +47,7 @@ class GermanAddressTests(SimpleTestCase):
                 ):
                     continue
                 for text in _texts(entry):
-                    if any(text.strip().startswith(start) for start in THIRD_PERSON):
+                    if any(text.strip().startswith(start) for start in THIRD_PERSON | LEGAL):
                         continue
                     with self.subTest(file=path.name, msgid=entry.msgid):
                         self.assertNotRegex(text, FORMAL)
