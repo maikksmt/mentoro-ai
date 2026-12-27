@@ -44,6 +44,14 @@ const flows = [
         assert.equal(await author.locator(`${SECTION} [data-row-title]`).first().textContent(), 'Abschnitt B');
         assert((await author.locator('textarea[data-richtext]').nth(1).inputValue()).includes('Der Haupttext.'));
     }],
+    ['the text editor speaks German and says "du"', async ({author}) => {
+        await richText(author, 1);
+        const [bold, words, help] = await author.evaluate(() =>
+            ['Bold', '{0} words', 'Rich Text Area. Press ALT-0 for help.'].map(text => tinymce.i18n.translate(text)));
+        assert.equal(bold, 'Fett');
+        assert.equal(words, '{0} Wörter');
+        assert(help.includes('Drücke Alt+0'), help);
+    }],
     ['the text editor keeps the page heading out and looks like the site', async ({author}) => {
         const id = await richText(author, 1);
         const result = await author.evaluate(name => {

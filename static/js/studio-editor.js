@@ -214,7 +214,7 @@
                 openImagePicker(function (url, alt) { done(url, {alt: alt}); });
             },
             setup: function (editor) {
-                sayDu();
+                editor.on('ScriptsLoaded', sayDu);
                 editor.on('input change undo redo', function () {
                     if (editor.isDirty()) markDirty();
                 });
@@ -228,8 +228,8 @@
         };
     }
 
-    // The German texts of TinyMCE say "Sie", the Studio says "du". Its language
-    // file is loaded by the time an editor is set up, so these replace it.
+    // The German texts of TinyMCE say "Sie", the Studio says "du". Added
+    // before its language file they would keep TinyMCE from loading the rest.
     function sayDu() {
         if (config.language !== 'de') return;
         tinymce.addI18n('de', {
