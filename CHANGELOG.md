@@ -55,6 +55,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - the German interface says "du" everywhere, on the website, in the Studio and in
   e-mails; legal pages and the cookie dialog keep their wording
 - code blocks are copied exactly as written; prompts are still copied as plain text
+- the language buttons in the Studio switch the interface; before, they led back
+  to the same page in the same language
 - every heading in an outline has an anchor of its own, whatever ids a text holds
 - smaller fonts for Latin text; the complete files load only when needed
 - account, newsletter and error pages have their own browser titles

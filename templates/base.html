@@ -298,7 +298,7 @@
                 <a href="{% url 'newsletter:subscribe' %}" class="site-footer-link">{% trans "Newsletter" %}</a>
                 <a href="https://github.com/maikksmt/mentoro-ai" target="_blank" rel="noopener"
                    class="grid size-10 place-items-center">
-                    <img id="github-logo" alt="GitHub Logo" width="24" height="24"
+                    <img id="github-logo" alt="{% trans "MentoroAI on GitHub" %}" width="24" height="24"
                          src="{% static 'img/github-mark-white.png' %}"
                          srcset="{% static 'img/github-mark-white.svg' %}"/>
                 </a>
@@ -313,9 +313,8 @@
             </p>
 
             <p class="inline-flex items-center gap-1">
-                © {% now "Y" %} MentoroAI – Made with
-                {% heroicon_solid "heart" size=16 class="text-error inline" %}
-                for coding
+                {% heroicon_solid "heart" size=16 class="text-error inline" as heart %}
+                © {% now "Y" %} MentoroAI – {% blocktrans %}Made with {{ heart }} for coding{% endblocktrans %}
             </p>
         </div>
     </div>

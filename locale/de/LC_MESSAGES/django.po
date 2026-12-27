@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:54+0100\n"
+"POT-Creation-Date: 2026-12-27 14:36+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2653,6 +2653,10 @@ msgstr "Nutzungsbedingungen"
 msgid "Copyright"
 msgstr "Urheberrecht"
 
+#: templates/base.html:302
+msgid "MentoroAI on GitHub"
+msgstr "MentoroAI auf GitHub"
+
 #: templates/base.html:308
 msgid ""
 "\n"
@@ -2662,7 +2666,13 @@ msgstr ""
 "\n"
 "Wir verwenden deine Daten nur, um MentoroAI auszuführen und unsere Inhalte zu verbessern. Ausführliche Informationen findest du in unserer"
 
-#: templates/base.html:338 templates/partials/features_open.html:67
+#: templates/base.html:318
+#, python-format
+msgid "Made with %(heart)s for coding"
+msgstr "Mit %(heart)s fürs Coden gemacht"
+
+#: templates/base.html:337 templates/partials/features_open.html:67
+#: templates/partials/features_open.html:72
 #: templates/studio/partials/dialogs.html:11
 #: templates/studio/partials/dialogs.html:18
 msgid "Close"
@@ -5087,7 +5097,7 @@ msgstr "Roadmap anzeigen"
 
 #: templates/partials/breadcrumbs.html:2
 msgid "Breadcrumbs"
-msgstr "Breadcrumbs"
+msgstr "Navigationspfad"
 
 #: templates/partials/breadcrumbs.html:4
 msgid "Start"
@@ -5293,7 +5303,7 @@ msgstr "Google verbinden"
 
 #: templates/socialaccount/snippets/provider_list.html:32
 msgid "Continue with Google"
-msgstr "Continue with Google"
+msgstr "Mit Google fortfahren"
 
 #: templates/socialaccount/snippets/provider_list.html:49
 msgid "Connect GitHub"
@@ -5301,7 +5311,7 @@ msgstr "GitHub verbinden"
 
 #: templates/socialaccount/snippets/provider_list.html:51
 msgid "Continue with GitHub"
-msgstr "Continue with GitHub"
+msgstr "Mit GitHub fortfahren"
 
 #: templates/studio/base.html:9 templates/studio/base.html:47
 msgid "Overview"
@@ -5978,7 +5988,7 @@ msgstr "Fassung auf %(language)s entfernen"
 
 #: templates/studio/content/section.html:5
 msgid "Section"
-msgstr "Section"
+msgstr "Abschnitt"
 
 #: templates/studio/content/section.html:9
 #, python-format

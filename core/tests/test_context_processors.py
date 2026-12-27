@@ -142,7 +142,8 @@ class NavActiveSectionHelperLanguageIsolationTests(TestCase):
                 "usecases",
             )
         finally:
-            translation.deactivate_all()
+            # Not deactivate_all(): that leaves no language at all behind.
+            translation.deactivate()
 
 
 class PublicInventoryContextProcessorTests(TestCase):

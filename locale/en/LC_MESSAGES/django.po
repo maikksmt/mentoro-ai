@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:54+0100\n"
+"POT-Creation-Date: 2026-12-27 14:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2478,6 +2478,10 @@ msgstr ""
 msgid "Copyright"
 msgstr ""
 
+#: templates/base.html:302
+msgid "MentoroAI on GitHub"
+msgstr ""
+
 #: templates/base.html:308
 msgid ""
 "\n"
@@ -2485,7 +2489,13 @@ msgid ""
 "                "
 msgstr ""
 
-#: templates/base.html:338 templates/partials/features_open.html:67
+#: templates/base.html:318
+#, python-format
+msgid "Made with %(heart)s for coding"
+msgstr ""
+
+#: templates/base.html:337 templates/partials/features_open.html:67
+#: templates/partials/features_open.html:72
 #: templates/studio/partials/dialogs.html:11
 #: templates/studio/partials/dialogs.html:18
 msgid "Close"

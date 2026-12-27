@@ -52,6 +52,22 @@ const flows = [
         assert.equal(words, '{0} Wörter');
         assert(help.includes('Drücke Alt+0'), help);
     }],
+    ['the interface language is switched and the text stays in its own', async ({author}) => {
+        await richText(author, 1);
+        const state = () => author.evaluate(() => [
+            location.pathname.split('/')[1], document.documentElement.lang,
+            document.querySelector('form[action*="setlang"] [aria-current]').value,
+        ]);
+        const title = await author.inputValue('[data-title-field], input[name$="title"]');
+        for (const language of ['en', 'de']) {
+            await Promise.all([
+                author.waitForURL(url => url.pathname.startsWith(`/${language}/studio/`)),
+                author.click(`form[action*="setlang"] [value="${language}"]`),
+            ]);
+            assert.deepEqual(await state(), [language, language, language]);
+            assert.equal(await author.inputValue('[data-title-field], input[name$="title"]'), title);
+        }
+    }],
     ['the text editor keeps the page heading out and looks like the site', async ({author}) => {
         const id = await richText(author, 1);
         const result = await author.evaluate(name => {
