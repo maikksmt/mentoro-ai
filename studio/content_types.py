@@ -1,4 +1,4 @@
-"""The four editorial content types, described once for every Studio view."""
+"""The editorial content types, described once for every Studio view."""
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -9,7 +9,6 @@ from django.utils.functional import Promise
 from django.utils.translation import gettext_lazy as _
 
 from compare.models import Comparison
-from compare.preview import build_comparison_draft_preview_context
 from guides.models import Guide
 from guides.presentation import build_draft_guide_context
 from prompts.models import Prompt
@@ -67,18 +66,15 @@ CONTENT_TYPES: tuple[ContentType, ...] = (
         preview_template="usecases/detail.html",
         preview_context=build_draft_usecase_context,
     ),
-    ContentType(
-        key="comparisons",
-        model=Comparison,
-        label=_("Comparison"),
-        label_plural=_("Comparisons"),
-        new_label=_("New comparison"),
-        description=_("Compare AI tools side by side, with strengths and weaknesses."),
-        icon="scale",
-        preview_template="compare/comparison_detail.html",
-        preview_context=build_comparison_draft_preview_context,
-    ),
 )
+
+#: Everything that stores editorial content, including the retired comparisons.
+#: For looking after the data (images in use, audits, rollback), never for a
+#: list, a form or a choice.
+STORED_MODELS: dict[str, type] = {
+    **{spec.key: spec.model for spec in CONTENT_TYPES},
+    "comparisons": Comparison,
+}
 
 _BY_KEY = {spec.key: spec for spec in CONTENT_TYPES}
 _BY_MODEL = {spec.model: spec for spec in CONTENT_TYPES}

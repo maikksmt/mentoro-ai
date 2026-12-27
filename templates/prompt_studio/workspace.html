@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load i18n static prompt_studio %}
+{% comment %}
+    The frame of the editor. Its content is built by static/js/prompt-studio/.
+    Nothing on this page is sent: there is no form with a visitor's text and the
+    page loads no tag manager (`no_tracking`, see PromptStudioView).
+{% endcomment %}
+
+{% block javascript_catalog %}<script src="{% url "project-javascript-catalog" %}" defer></script>{% endblock %}
+
+{% block extra_head %}
+    {% prompt_studio_modules csp_nonce %}
+    <script type="module" src="{% static "js/prompt-studio/main.js" %}"></script>
+{% endblock %}
+
+{% block content %}
+    {% include "partials/breadcrumbs.html" %}
+    {% trans "Write and improve prompts. Your text stays in your browser." as page_lead %}
+    {% include "partials/_prompt_studio_nav.html" with area="create" lead=page_lead %}
+
+    <noscript>
+        <div class="ps-notice">
+            <p>{% trans "Creating and improving prompts needs JavaScript, because your text is processed only in your browser." %}</p>
+            <p><a href="{% url "prompts:list" %}" class="link">{% trans "The templates also work without JavaScript." %}</a></p>
+        </div>
+    </noscript>
+    <p id="ps-loading" class="ps-empty ps-needs-js" role="status">{% trans "The editor is loading. If it does not appear, your browser is too old for it." %}</p>
+
+    {{ studio_data|json_script:"prompt-studio-data" }}
+    <datalist id="ps-tools">{% for tool in tools %}<option value="{{ tool.name }}"></option>{% endfor %}</datalist>
+    <template data-ps-icons>
+        <span data-icon="copy">{% heroicon_outline "document-duplicate" size=18 aria_hidden="true" %}</span>
+        <span data-icon="trash">{% heroicon_outline "trash" size=18 aria_hidden="true" %}</span>
+        <span data-icon="plus">{% heroicon_mini "plus" size=18 aria_hidden="true" %}</span>
+        <span data-icon="up">{% heroicon_mini "chevron-up" size=18 aria_hidden="true" %}</span>
+        <span data-icon="down">{% heroicon_mini "chevron-down" size=18 aria_hidden="true" %}</span>
+        <span data-icon="undo">{% heroicon_outline "arrow-uturn-left" size=18 aria_hidden="true" %}</span>
+        <span data-icon="edit">{% heroicon_outline "pencil-square" size=18 aria_hidden="true" %}</span>
+        <span data-icon="version">{% heroicon_outline "bookmark" size=18 aria_hidden="true" %}</span>
+        <span data-icon="download">{% heroicon_outline "arrow-down-tray" size=18 aria_hidden="true" %}</span>
+        <span data-icon="check">{% heroicon_mini "check" size=20 aria_hidden="true" %}</span>
+        <span data-icon="warning">{% heroicon_mini "exclamation-triangle" size=20 aria_hidden="true" %}</span>
+        <span data-icon="close">{% heroicon_mini "x-mark" size=18 aria_hidden="true" %}</span>
+    </template>
+
+    <div id="prompt-studio" class="ps" data-area="create" data-view="edit" hidden>
+        <div id="ps-resume" class="ps-notice ps-resume" hidden>
+            <p id="ps-resume-text"></p>
+            <button type="button" id="ps-resume-open" class="btn btn-outline btn-sm touch-target">{% trans "Show projects" %}</button>
+        </div>
+
+        <div class="ps-bar">
+            <fieldset class="ps-switch">
+                <legend class="sr-only">{% trans "Extent of the editor" %}</legend>
+                <label><input type="radio" name="ps-level" value="basic" class="sr-only"><span>{% trans "Basic" %}</span></label>
+                <label><input type="radio" name="ps-level" value="advanced" class="sr-only"><span>{% trans "Advanced" %}</span></label>
+            </fieldset>
+            <div class="ps-bar-actions">
+                <button type="button" id="ps-undo" class="btn btn-ghost btn-square" aria-label="{% trans "Undo" %}" title="{% trans "Undo" %}">{% heroicon_outline "arrow-uturn-left" size=20 aria_hidden="true" %}</button>
+                <button type="button" id="ps-redo" class="btn btn-ghost btn-square" aria-label="{% trans "Redo" %}" title="{% trans "Redo" %}">{% heroicon_outline "arrow-uturn-right" size=20 aria_hidden="true" %}</button>
+                <button type="button" id="ps-new" class="btn btn-ghost">{% trans "Start again" %}</button>
+            </div>
+        </div>
+
+        <div class="ps-grid">
+            <section class="ps-editor" aria-labelledby="ps-editor-title">
+                <h2 id="ps-editor-title" class="sr-only">{% trans "Your information" %}</h2>
+                <div id="ps-editor-body" class="ps-stack"></div>
+            </section>
+            <div class="ps-side">
+                <section class="ps-preview" aria-labelledby="ps-preview-title">
+                    <div class="ps-side-head">
+                        <h2 id="ps-preview-title">{% trans "Finished prompt" %}</h2>
+                        <button type="button" class="btn btn-primary" data-ps-copy>{% heroicon_outline "document-duplicate" size=18 aria_hidden="true" %}{% trans "Copy prompt" %}</button>
+                    </div>
+                    <div id="ps-preview-body" class="ps-side-body ps-stack"></div>
+                </section>
+                <section class="ps-review" aria-labelledby="ps-check-title">
+                    <div class="ps-side-head">
+                        <h2 id="ps-check-title" tabindex="-1">{% trans "Check" context "prompt" %}</h2>
+                    </div>
+                    <div id="ps-check-body" class="ps-side-body ps-stack"></div>
+                </section>
+            </div>
+        </div>
+
+        <div class="ps-views">
+            <div class="ps-switch" role="group" aria-label="{% trans "View" %}">
+                <button type="button" data-ps-view="edit" aria-pressed="true">{% trans "Edit" context "prompt" %}</button>
+                <button type="button" data-ps-view="check" aria-pressed="false">{% trans "Check" context "prompt" %} <span class="ps-count" data-ps-count></span></button>
+                <button type="button" data-ps-view="result" aria-pressed="false">{% trans "Prompt" %}</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-square" data-ps-copy aria-label="{% trans "Copy prompt" %}">{% heroicon_outline "document-duplicate" size=20 aria_hidden="true" %}</button>
+        </div>
+
+        <div class="ps-tools">
+            <details id="ps-versions" class="ps-fold">
+                <summary><span class="ps-fold-title">{% trans "Versions and test notes" %}</span><span class="ps-fold-note" data-ps-version-count></span></summary>
+                <div id="ps-versions-body" class="ps-fold-body ps-stack"></div>
+            </details>
+            <details id="ps-meta" class="ps-fold">
+                <summary><span class="ps-fold-title">{% trans "Improve with another AI" %}</span></summary>
+                <div id="ps-meta-body" class="ps-fold-body ps-stack"></div>
+            </details>
+            <details id="ps-files" class="ps-fold">
+                <summary><span class="ps-fold-title">{% trans "Store, download, import" %}</span><span class="ps-fold-note" data-ps-stored-note></span></summary>
+                <div id="ps-files-body" class="ps-fold-body ps-stack"></div>
+            </details>
+            <p class="field-help">
+                {% trans "Do not enter passwords, access keys or confidential data if you want to use the prompt with an external AI service." %}
+                <a href="{% url "legal:privacy" %}" class="link">{% trans "Privacy policy" %}</a>
+            </p>
+        </div>
+
+        <div id="ps-status" class="ps-status" role="status" aria-live="polite"></div>
+        <dialog id="ps-dialog" class="modal" aria-labelledby="ps-dialog-title"></dialog>
+    </div>
+{% endblock %}

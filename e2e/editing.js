@@ -1,7 +1,7 @@
 // Working on long texts and translations, and the reference data an
 // administrator looks after.
 const assert = require('assert');
-const {BASE, engine, play, richText, save, signIn} = require('./browser');
+const {BASE, launch, play, richText, save, signIn} = require('./browser');
 
 const TITLE = '.studio-title-input';
 const SECTION = '[data-row=section]';
@@ -146,7 +146,7 @@ const flows = [
 ];
 
 (async () => {
-    const browser = await engine.launch();
+    const browser = await launch();
     const admin = await signIn(browser, 'super');
     // Pages with unsaved text are left on purpose.
     admin.on('dialog', dialog => dialog.accept().catch(() => {}));

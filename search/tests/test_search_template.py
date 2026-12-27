@@ -100,7 +100,7 @@ class HeadingStructureTests(SearchTemplateTestCase):
     def test_each_result_has_a_unique_heading_id(self):
         html = self.html()
         ids = re.findall(r'id="(search-result-[^"]+)"', html)
-        self.assertEqual(len(ids), 5)
+        self.assertEqual(len(ids), 4)
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_each_result_article_is_labelled_by_its_heading(self):
@@ -117,13 +117,13 @@ class HeadingStructureTests(SearchTemplateTestCase):
     def test_results_use_an_ordered_list_of_articles(self):
         html = self.html()
         self.assertIn("<ol", html)
-        self.assertEqual(len(re.findall(r"<article[\s>]", html)), 5)
+        self.assertEqual(len(re.findall(r"<article[\s>]", html)), 4)
 
 
 class BadgeAndCountTests(SearchTemplateTestCase):
     def test_every_badge_carries_visible_text(self):
         html = self.html()
-        for label in ("Tool", "Guide", "Prompt", "Use case", "Comparison"):
+        for label in ("Tool", "Guide", "Prompt", "Use case"):
             with self.subTest(label=label):
                 self.assertRegex(html, rf'<span class="badge badge-\w+">\s*{label}\s*</span>')
 
@@ -134,7 +134,6 @@ class BadgeAndCountTests(SearchTemplateTestCase):
             "badge-guide",
             "badge-prompt",
             "badge-usecase",
-            "badge-compare",
         ):
             with self.subTest(badge_class=badge_class):
                 self.assertIn(badge_class, html)

@@ -1,6 +1,6 @@
 {% load i18n %}
 {% comment %}
-    The six content areas: one link per card, with the colour and icon each
+    The five content areas: one link per card, with the colour and icon each
     area has everywhere else. An area whose count is 0 steps back but stays
     reachable. The glossary has no count in the public inventory.
 {% endcomment %}
@@ -18,14 +18,14 @@
                 </div>
             </div>
         </a>
-        <a href="{% url 'prompts:list' %}" class="home-entry-card btn-prompt{% if not public_inventory.counts.prompts %} home-entry-card-muted{% endif %}">
+        <a href="{% url 'prompt_studio:workspace' %}" class="home-entry-card btn-prompt">
             <span class="kind-icon">{% include "partials/_kind_icon.html" with kind="prompt" size=22 %}</span>
             <div class="home-entry-card-body">
-                <h3 class="home-entry-card-title">{% trans "Prompts" %}</h3>
-                <p class="home-entry-card-desc">{% trans "Ready-made input templates for ChatGPT & Co. - simply copy and get started." %}</p>
+                <h3 class="home-entry-card-title">{% trans "Prompt Studio" %}</h3>
+                <p class="home-entry-card-desc">{% trans "Write your own prompt, improve an existing one or start from a template - free and without an account." %}</p>
                 <div class="home-entry-card-meta">
-                    <p>{% blocktrans count counter=public_inventory.counts.prompts %}{{ counter }} prompt{% plural %}{{ counter }} prompts{% endblocktrans %}</p>
-                    <span class="home-entry-card-action">{% trans "To the prompts" %}</span>
+                    <p>{% blocktrans count counter=public_inventory.counts.prompts %}{{ counter }} template{% plural %}{{ counter }} templates{% endblocktrans %}</p>
+                    <span class="home-entry-card-action">{% trans "To the Prompt Studio" %}</span>
                 </div>
             </div>
         </a>
@@ -37,17 +37,6 @@
                 <div class="home-entry-card-meta">
                     <p>{% blocktrans count counter=public_inventory.counts.tools %}{{ counter }} AI tool{% plural %}{{ counter }} AI tools{% endblocktrans %}</p>
                     <span class="home-entry-card-action">{% trans "To the tools" %}</span>
-                </div>
-            </div>
-        </a>
-        <a href="{% url 'compare:index' %}" class="home-entry-card btn-compare{% if not public_inventory.counts.comparisons %} home-entry-card-muted{% endif %}">
-            <span class="kind-icon">{% include "partials/_kind_icon.html" with kind="comparison" size=22 %}</span>
-            <div class="home-entry-card-body">
-                <h3 class="home-entry-card-title">{% trans "Comparisons" %}</h3>
-                <p class="home-entry-card-desc">{% trans "Find out which AI tool or model best suits your needs." %}</p>
-                <div class="home-entry-card-meta">
-                    <p>{% blocktrans count counter=public_inventory.counts.comparisons %}{{ counter }} comparison{% plural %}{{ counter }} comparisons{% endblocktrans %}</p>
-                    <span class="home-entry-card-action">{% trans "To the comparisons" %}</span>
                 </div>
             </div>
         </a>

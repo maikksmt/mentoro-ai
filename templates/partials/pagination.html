@@ -3,7 +3,7 @@
     <nav class="pagination-shell" aria-label="{% trans 'Pagination' %}">
         <div class="join">
             {% if page_obj.has_previous %}
-                <a href="?page={{ page_obj.previous_page_number }}{% if category %}&category={{ category|urlencode }}{% endif %}{% if query %}&q={{ query|urlencode }}{% endif %}{% if free %}&free=1{% endif %}{% if letter %}&letter={{ letter|urlencode }}{% endif %}"
+                <a href="?page={{ page_obj.previous_page_number }}{% if category %}&category={{ category|urlencode }}{% endif %}{% if query %}&q={{ query|urlencode }}{% endif %}{% if free %}&free=1{% endif %}{% if letter %}&letter={{ letter|urlencode }}{% endif %}{% if tool %}&tool={{ tool|urlencode }}{% endif %}"
                    class="pagination-link join-item btn"
                    aria-label="{% trans 'Previous Page' %}">{% heroicon_mini "chevron-left" %}
                 </a>
@@ -14,7 +14,7 @@
                 {% trans "Page" context "pagination" %} {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
             </span>
             {% if page_obj.has_next %}
-                <a href="?page={{ page_obj.next_page_number }}{% if category %}&category={{ category|urlencode }}{% endif %}{% if query %}&q={{ query|urlencode }}{% endif %}{% if free %}&free=1{% endif %}{% if letter %}&letter={{ letter|urlencode }}{% endif %}"
+                <a href="?page={{ page_obj.next_page_number }}{% if category %}&category={{ category|urlencode }}{% endif %}{% if query %}&q={{ query|urlencode }}{% endif %}{% if free %}&free=1{% endif %}{% if letter %}&letter={{ letter|urlencode }}{% endif %}{% if tool %}&tool={{ tool|urlencode }}{% endif %}"
                    class="pagination-link join-item btn"
                    aria-label="{% trans 'Next Page' %}">{% heroicon_mini "chevron-right" %}
                 </a>

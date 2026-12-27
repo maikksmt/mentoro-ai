@@ -33,9 +33,6 @@ KIND_PRESENTATIONS: dict[SearchResultKind, KindPresentation] = {
     SearchResultKind.USE_CASE: KindPresentation(
         _("Use case"), _("Use cases"), "badge-usecase"
     ),
-    SearchResultKind.COMPARISON: KindPresentation(
-        _("Comparison"), _("Comparisons"), "badge-compare"
-    ),
 }
 
 

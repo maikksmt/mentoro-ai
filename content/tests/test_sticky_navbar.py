@@ -58,7 +58,7 @@ class NavbarStickyStructureTests(TestCase):
         self.assertNotIn("navbar-spacer", between)
 
     def test_desktop_nav_links_all_present(self):
-        for section in ("Glossary", "Guides", "Prompts", "Use cases", "Tools", "Comparisons"):
+        for section in ("Glossary", "Guides", "Prompt Studio", "Use cases", "Tools"):
             self.assertIn(section, self.html)
 
     def test_home_logo_never_has_btn_active(self):

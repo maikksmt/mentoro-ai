@@ -189,7 +189,6 @@ class SortPrecedenceTests(SimpleTestCase):
                 SearchResultKind.TOOL,
                 SearchResultKind.GUIDE,
                 SearchResultKind.USE_CASE,
-                SearchResultKind.COMPARISON,
                 SearchResultKind.PROMPT,
             ),
         )
@@ -343,7 +342,7 @@ class DeterminismTests(SimpleTestCase):
                   title="ai tools", object_id=1, rank=0.1),
             build(kind=SearchResultKind.PROMPT, object_id=2, rank=0.5),
             build(
-                kind=SearchResultKind.COMPARISON,
+                kind=SearchResultKind.USE_CASE,
                 object_id=4,
                 rank=0.5,
                 published_at=datetime(2026, 1, 1, tzinfo=UTC),

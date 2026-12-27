@@ -85,14 +85,6 @@
                     <button type="button" class="btn btn-dash w-full mt-4" data-add-row="section">{% heroicon_outline "plus" size=18 aria_hidden="true" %}{% trans "Add section" %}</button>
                 </section>
             {% endif %}
-            {% if editor.has_entries %}
-                <section aria-labelledby="entries-heading">
-                    <div class="flex flex-wrap items-center justify-between gap-2"><h2 id="entries-heading" class="studio-h2">{% trans "Compared tools" %}</h2><button type="button" class="btn btn-ghost btn-sm" data-toggle-all="entry" data-text-open="{% trans "Open all" %}" data-text-close="{% trans "Fold all" %}" hidden></button></div>
-                    <p class="studio-help mb-3">{% trans "Shown side by side in this order." %}</p>
-                    <div data-rows="entry" data-template="entry-template" class="space-y-4">{% for entry in editor.entries %}{% include "studio/content/entry.html" %}{% endfor %}</div>
-                    <button type="button" class="btn btn-dash w-full mt-4" data-add-row="entry">{% heroicon_outline "plus" size=18 aria_hidden="true" %}{% trans "Add tool" %}</button>
-                </section>
-            {% endif %}
         </div>
 
         <aside class="studio-editor-side" aria-label="{% trans "Settings and actions" %}">

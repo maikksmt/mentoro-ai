@@ -37,6 +37,7 @@ from core.authz import EditorialActor
 from core.editorial_payload import editorial_fingerprint
 from core.live_structure import build_live_structure
 from core.models.editorial import EditorialWorkflowMixin
+from core.retired import refuse_retired
 from core.review_binding import invalidate_editorial_review_state
 
 
@@ -90,6 +91,7 @@ def editing(obj, *, actor, comment: str, expected_token: str | None = None):
     Change one existing object. ``expected_token=None`` skips the conflict
     check; only pass that after the user explicitly chose to overwrite.
     """
+    refuse_retired(obj)
     session = EditSession(obj=obj)
     try:
         with transaction.atomic():
@@ -126,6 +128,7 @@ def editing(obj, *, actor, comment: str, expected_token: str | None = None):
 @contextmanager
 def creating(model, *, actor, comment: str = "created"):
     """Create one object. The author is always the acting user."""
+    refuse_retired(model)
     if not actor.has_perm("content.create"):
         raise PermissionDenied
     session = EditSession(obj=model(author=actor))

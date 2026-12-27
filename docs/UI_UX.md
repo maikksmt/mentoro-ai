@@ -12,13 +12,14 @@ Design rules are in [`../DESIGN.md`](../DESIGN.md), users and purpose in
 |---|---|---|
 | Frame | header, mobile menu, account row, footer, messages, preview banner | `base.html`, `partials/_nav_links.html` |
 | Entrance | home, "What can I find on MentoroAI?" | `content/` |
-| Lists | guides, prompts, tools (search, free tier, categories), comparisons (search), use cases, glossary (search, letters), search results | `*/…_list.html`, `search/results.html` |
-| Details | guide with sections, prompt, tool, use case, comparison, glossary term | `*/…_detail.html` |
+| Lists | guides, prompts, tools (search, free tier, categories), use cases, glossary (search, letters), search results | `*/…_list.html`, `search/results.html` |
+| Prompt Studio | create, improve, templates | `prompt_studio/`, `prompts/`, `partials/_prompt_studio_nav.html`, `static/js/prompt-studio/` |
+| Details | guide with sections, prompt, tool, use case, glossary term | `*/…_detail.html` |
 | Account | sign in, sign up (open and closed), overview, e-mail, passwords, connections, confirmations | `account/`, `socialaccount/` |
 | Newsletter | subscribe, confirm, unsubscribe, results | `newsletter/` |
 | Legal | legal notice, privacy, cookies, terms, copyright | `legal/` |
-| Errors | 400, 403, 404, 500 | `templates/*.html` |
-| Studio work | overview per role, content lists, choose type, editor for four types, preview, translations, version history, changes, deleted content | `studio/dashboard.html`, `studio/content/` |
+| Errors | 400, 403, 404, 500; 410 for the former comparisons | `templates/*.html` |
+| Studio work | overview per role, content lists, choose type, editor for three types, preview, translations, version history, changes, deleted content | `studio/dashboard.html`, `studio/content/` |
 | Studio review | queue, submitted content with decision | `studio/reviews/` |
 | Studio library | images, image picker, 17 blueprints | `studio/media/`, `studio/blueprints/` |
 | Studio reference data | tools with plans and affiliate data, categories, tags, glossary | `studio/reference/` |

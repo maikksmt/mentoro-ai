@@ -159,16 +159,6 @@ class I18nNextMissingTranslationDoesNotCrashTests(TestCase):
         self.assertTrue(url.startswith("/en/"))
         self.assertNotIn("/de/", url)
 
-    def test_full_page_render_does_not_500_for_en_only_comparison(self):
-        make_comparison(slug="page-render-check", languages=("en",))
-        resp = self.client.get("/en/compare/page-render-check-en/")
-        self.assertEqual(resp.status_code, 200)
-        # Beta 8.11: the "de" switcher option must be the safe placeholder,
-        # never a broken "/de/compare/<en-slug>/" target (see Beta 8.11 fix
-        # to Comparison.get_absolute_url()).
-        self.assertIn('data-next="#"', resp.content.decode())
-        self.assertNotIn('data-next="/de/', resp.content.decode())
-
 
 class I18nNextNoRequestFallbackTests(TestCase):
     def test_missing_request_returns_root_without_crash(self):

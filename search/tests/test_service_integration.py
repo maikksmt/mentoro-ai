@@ -74,7 +74,7 @@ class ServiceIntegrationTestCase(TestCase):
 class MixedResultTests(ServiceIntegrationTestCase):
     def test_one_object_of_every_kind_is_found(self):
         expected = {}
-        for name in ("guide", "prompt", "usecase", "comparison"):
+        for name in ("guide", "prompt", "usecase"):
             obj = self.make_editorial(
                 name, f"mixed-{name}-en", title="Mixedtoken heading"
             )
@@ -85,7 +85,7 @@ class MixedResultTests(ServiceIntegrationTestCase):
         expected[SearchResultKind.TOOL] = tool.pk
 
         response = self.search("Mixedtoken")
-        self.assertEqual(response.total_count, 5)
+        self.assertEqual(response.total_count, 4)
         self.assertEqual(
             {result.kind: result.object_id for result in response.results}, expected
         )
@@ -104,7 +104,6 @@ class MixedResultTests(ServiceIntegrationTestCase):
         for kind in (
             SearchResultKind.PROMPT,
             SearchResultKind.USE_CASE,
-            SearchResultKind.COMPARISON,
         ):
             with self.subTest(kind=kind):
                 self.assertEqual(response.count_for(kind), 0)
@@ -121,7 +120,7 @@ class MixedResultTests(ServiceIntegrationTestCase):
 @postgresql_only
 class LanguageIsolationTests(ServiceIntegrationTestCase):
     def test_service_returns_only_the_requested_language(self):
-        for name in ("guide", "prompt", "usecase", "comparison"):
+        for name in ("guide", "prompt", "usecase"):
             spec = EDITORIAL_SPECS[name]
             publish(
                 spec,
@@ -140,12 +139,12 @@ class LanguageIsolationTests(ServiceIntegrationTestCase):
         )
 
         english = self.search("Englishonly", "en")
-        self.assertEqual(english.total_count, 5)
+        self.assertEqual(english.total_count, 4)
         self.assertTrue(all(r.language_code == "en" for r in english.results))
         self.assertEqual(self.search("Englishonly", "de").total_count, 0)
 
         german = self.search("Deutschonly", "de")
-        self.assertEqual(german.total_count, 5)
+        self.assertEqual(german.total_count, 4)
         self.assertTrue(all(r.language_code == "de" for r in german.results))
         self.assertEqual(self.search("Deutschonly", "en").total_count, 0)
 
@@ -192,7 +191,7 @@ class VisibilityTests(ServiceIntegrationTestCase):
         self.assertEqual(self.search("Scheduledtoken").total_count, 0)
 
     def test_draft_editorial_object_is_excluded(self):
-        for name in ("guide", "prompt", "usecase", "comparison"):
+        for name in ("guide", "prompt", "usecase"):
             spec = EDITORIAL_SPECS[name]
             obj = spec.model.objects.create(
                 status=EditorialWorkflowMixin.STATUS_DRAFT
@@ -214,7 +213,7 @@ class VisibilityTests(ServiceIntegrationTestCase):
         from search.tests.editorial_fixtures import begin_unpublished_revision
 
         expected_visible = set()
-        for name in ("guide", "prompt", "usecase", "comparison"):
+        for name in ("guide", "prompt", "usecase"):
             spec = EDITORIAL_SPECS[name]
             obj = self.make_editorial(
                 name, f"review-{name}-en", title="Reviewtoken heading"
@@ -234,13 +233,13 @@ class VisibilityTests(ServiceIntegrationTestCase):
 @postgresql_only
 class QueryCountTests(ServiceIntegrationTestCase):
     def test_one_query_per_adapter_and_one_for_the_glossary(self):
-        for name in ("guide", "prompt", "usecase", "comparison"):
+        for name in ("guide", "prompt", "usecase"):
             self.make_editorial(name, f"count-{name}-en", title="Counttoken heading")
         make_tool("count-tool", translations={"en": {"name": "Counttoken heading"}})
 
         with CaptureQueriesContext(connection) as captured:
             response = self.search("Counttoken")
-        self.assertEqual(response.total_count, 5)
+        self.assertEqual(response.total_count, 4)
         self.assertEqual(
             len(captured.captured_queries),
             len(SEARCH_ADAPTERS) + 1,
@@ -263,7 +262,7 @@ class QueryCountTests(ServiceIntegrationTestCase):
         from search.tests.editorial_fixtures import make_legacy
 
         legacy_count = 0
-        for name in ("guide", "prompt", "usecase", "comparison"):
+        for name in ("guide", "prompt", "usecase"):
             make_legacy(
                 EDITORIAL_SPECS[name],
                 translations={
@@ -274,7 +273,7 @@ class QueryCountTests(ServiceIntegrationTestCase):
 
         with CaptureQueriesContext(connection) as captured:
             response = self.search("Legacytoken")
-        self.assertEqual(response.total_count, 4)
+        self.assertEqual(response.total_count, 3)
 
         cache_reads = [
             query
@@ -298,7 +297,7 @@ class QueryCountTests(ServiceIntegrationTestCase):
 @postgresql_only
 class ResultContractTests(ServiceIntegrationTestCase):
     def test_every_result_satisfies_the_public_contract(self):
-        for name in ("guide", "prompt", "usecase", "comparison"):
+        for name in ("guide", "prompt", "usecase"):
             self.make_editorial(
                 name,
                 f"contract-{name}-en",
@@ -316,7 +315,7 @@ class ResultContractTests(ServiceIntegrationTestCase):
         )
 
         response = self.search("Contracttoken")
-        self.assertEqual(response.total_count, 5)
+        self.assertEqual(response.total_count, 4)
         translation.activate(settings.LANGUAGE_CODE)
         self.addCleanup(translation.activate, settings.LANGUAGE_CODE)
         for result in response.results:

@@ -59,7 +59,7 @@ based on the current branching and merge rules.
 
 ```
 feat(studio): show missing translations in lists
-fix(compare): correct breadcrumb links
+fix(prompts): correct breadcrumb links
 docs(readme): add project overview
 refactor(content): simplify mixin logic
 chore(ci): add GitHub Actions cache
@@ -137,7 +137,7 @@ Before merging a feature branch:
 | Type    | Example                | Description           |
 |---------|------------------------|-----------------------|
 | Feature | `feature/editor-rbac`  | new module / feature  |
-| Fix     | `fix/compare-links`    | small correction      |
+| Fix     | `fix/prompt-links`    | small correction      |
 | Hotfix  | `hotfix/runtime-error` | urgent production fix |
 
 ---

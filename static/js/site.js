@@ -4,6 +4,16 @@
 
     const texts = document.currentScript.dataset;
 
+    document.querySelector('[data-language-select]')?.addEventListener('change', ({target}) => {
+        const {next} = target.selectedOptions[0].dataset;
+        if (next) target.form.elements.next.value = next;
+        target.form.submit();
+    });
+    document.querySelector('[data-cookie-settings]')?.addEventListener('click', (event) => {
+        event.preventDefault();
+        window.klaro?.show(window.klaroConfig, true);
+    });
+
     // A table or code block wider than the text scrolls in its own frame, which
     // the keyboard has to be able to reach.
     const makeScrollable = (element) => {

@@ -6,7 +6,6 @@ from django.contrib.auth.models import Group, Permission
 from django.db.models import Q, QuerySet
 
 EDITORIAL_APPS: tuple[str, ...] = (
-    "compare",
     "guides",
     "prompts",
     "usecases",

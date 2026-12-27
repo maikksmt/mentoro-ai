@@ -19,7 +19,7 @@ from core.services import (
 
 INVENTORY_TABLES = (
     "catalog_tool", "catalog_category", "guides_guide",
-    "prompts_prompt", "usecases_usecase", "compare_comparison",
+    "prompts_prompt", "usecases_usecase",
 )
 
 
@@ -155,19 +155,19 @@ class PublicInventoryCacheVersionBumpTests(TestCase):
     def setUp(self):
         cache.clear()
 
-    def test_cache_key_uses_v6(self):
-        self.assertEqual(PUBLIC_INVENTORY_CACHE_VERSION, "v6")
+    def test_cache_key_uses_v7(self):
+        self.assertEqual(PUBLIC_INVENTORY_CACHE_VERSION, "v7")
 
-    def test_new_value_is_stored_under_the_v6_key(self):
+    def test_new_value_is_stored_under_the_v7_key(self):
         get_public_inventory("en")
-        self.assertIsNotNone(cache.get("mentoroai:public-inventory:v6:en"))
+        self.assertIsNotNone(cache.get("mentoroai:public-inventory:v7:en"))
 
     def test_stale_v1_entry_is_never_read(self):
         # Simulate a stale pre-deployment cache entry holding the old,
         # semantically wrong (language-independent) prompt count.
         stale_v1_value = {
             "counts": {"tools": 0, "categories": 0, "guides": 0, "prompts": 999,
-                       "usecases": 0, "comparisons": 0},
+                       "usecases": 0},
             "top_categories": [],
             "starter_guide": None,
         }
@@ -192,7 +192,7 @@ class PublicInventoryCacheVersionBumpTests(TestCase):
 
         data = get_public_inventory("en")
 
-        self.assertNotEqual(data["counts"]["comparisons"], 999)
+        self.assertNotIn("comparisons", data["counts"])
         # The stale v2 entry is left untouched (no blanket cache.clear()).
         self.assertEqual(cache.get("mentoroai:public-inventory:v2:en"), stale_v2_value)
 
@@ -201,7 +201,7 @@ class PublicInventoryCacheVersionBumpTests(TestCase):
         # semantically wrong (fallback-inclusive) usecases count.
         stale_v3_value = {
             "counts": {"tools": 0, "categories": 0, "guides": 0, "prompts": 0,
-                       "usecases": 999, "comparisons": 0},
+                       "usecases": 999},
             "top_categories": [],
             "starter_guide": None,
         }
@@ -218,7 +218,7 @@ class PublicInventoryCacheVersionBumpTests(TestCase):
         # semantically wrong (fallback-inclusive) guides count.
         stale_v4_value = {
             "counts": {"tools": 0, "categories": 0, "guides": 999, "prompts": 0,
-                       "usecases": 0, "comparisons": 0},
+                       "usecases": 0},
             "top_categories": [],
             "starter_guide": None,
         }

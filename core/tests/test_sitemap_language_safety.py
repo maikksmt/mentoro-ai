@@ -24,7 +24,6 @@ import re
 from django.test import TestCase
 from django.utils import timezone
 
-from compare.models import Comparison
 from core.models.editorial import EditorialWorkflowMixin
 from guides.models import Guide
 from prompts.models import Prompt
@@ -36,7 +35,6 @@ EDITORIAL_MODELS = (
     ("guide", Guide),
     ("prompt", Prompt),
     ("usecase", UseCase),
-    ("comparison", Comparison),
 )
 
 
@@ -134,13 +132,10 @@ class SitemapReachabilityTests(SitemapMixin, TestCase):
         make_published(Guide, "sm-reach-g-en", ("en",))
         make_published(Prompt, "sm-reach-p-en", ("en",))
         make_published(UseCase, "sm-reach-u-en", ("en",))
-        make_published(Comparison, "sm-reach-c-en", ("en",))
         make_published(Guide, "sm-reach-g-de", ("de",))
         make_published(Prompt, "sm-reach-p-de", ("de",))
         make_published(UseCase, "sm-reach-u-de", ("de",))
-        make_published(Comparison, "sm-reach-c-de", ("de",))
         make_published(Guide, "sm-reach-g-bi", ("en", "de"))
-        make_published(Comparison, "sm-reach-c-bi", ("en", "de"))
 
     def test_every_sitemap_url_returns_200(self):
         for lang in ("en", "de"):

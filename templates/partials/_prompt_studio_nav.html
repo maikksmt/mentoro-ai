@@ -1,0 +1,20 @@
+{# Head and sub-navigation of everything that belongs to the Prompt Studio. `area`: create, improve or templates. `heading`: h1 or p #}
+{% load i18n %}
+<header class="page-head ps-head">
+    <span class="kind-icon kind-prompt">{% include "partials/_kind_icon.html" with kind="prompt" size=24 %}</span>
+    <div>
+        {% if heading == "p" %}
+            <p class="ps-head-name">Prompt Studio</p>
+        {% else %}
+            <h1 class="page-title">{% firstof title "Prompt Studio" %}</h1>
+        {% endif %}
+        {% if lead %}<p class="page-lead">{{ lead }}</p>{% endif %}
+    </div>
+</header>
+<nav class="ps-nav" aria-label="Prompt Studio">
+    <ul>
+        <li><a href="{% url "prompt_studio:workspace" %}#create" data-ps-area="create"{% if area == "create" %} aria-current="page"{% endif %}>{% trans "Create" context "prompt" %}</a></li>
+        <li><a href="{% url "prompt_studio:workspace" %}#improve" data-ps-area="improve"{% if area == "improve" %} aria-current="page"{% endif %}>{% trans "Improve" context "prompt" %}</a></li>
+        <li><a href="{% url "prompts:list" %}"{% if area == "templates" %} aria-current="{% if heading == "p" %}true{% else %}page{% endif %}"{% endif %}>{% trans "Templates" context "prompt" %}</a></li>
+    </ul>
+</nav>

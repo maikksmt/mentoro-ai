@@ -26,7 +26,6 @@ class SearchResultKind(StrEnum):
     GUIDE = "guide"
     PROMPT = "prompt"
     USE_CASE = "usecase"
-    COMPARISON = "comparison"
 
 
 class SearchMatchedField(StrEnum):

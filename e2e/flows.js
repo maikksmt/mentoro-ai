@@ -1,7 +1,7 @@
 // One story from the first draft to the published page and back, played by an
 // author, an editor and visitors. Later steps build on earlier ones.
 const assert = require('assert');
-const {BASE, IMAGE, engine, confirm, play, richText, save, signIn, typeRichText} = require('./browser');
+const {BASE, IMAGE, confirm, launch, play, richText, save, signIn, typeRichText} = require('./browser');
 
 const TITLE = '.studio-title-input';
 const SECTION = '[data-row=section]';
@@ -204,7 +204,7 @@ async function decide(editor, button, note) {
 }
 
 (async () => {
-    const browser = await engine.launch();
+    const browser = await launch();
     const people = {
         browser, author: await signIn(browser, 'neu'), editor: await signIn(browser, 'editor'),
         visitor: await (await browser.newContext()).newPage(),

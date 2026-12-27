@@ -67,17 +67,14 @@ class NavActiveSectionContextProcessorTests(TestCase):
         self.assertEqual(self._section_for("guides:list"), "guides")
         self.assertEqual(self._section_for("guides:detail", slug="x"), "guides")
 
-    def test_prompts_list_and_detail_mark_prompts(self):
-        self.assertEqual(self._section_for("prompts:list"), "prompts")
-        self.assertEqual(self._section_for("prompts:detail", slug="x"), "prompts")
+    def test_prompts_list_and_detail_mark_the_prompt_studio(self):
+        self.assertEqual(self._section_for("prompts:list"), "prompt-studio")
+        self.assertEqual(self._section_for("prompt_studio:workspace"), "prompt-studio")
+        self.assertEqual(self._section_for("prompts:detail", slug="x"), "prompt-studio")
 
     def test_usecases_list_and_detail_mark_usecases(self):
         self.assertEqual(self._section_for("usecases:list"), "usecases")
         self.assertEqual(self._section_for("usecases:detail", slug="x"), "usecases")
-
-    def test_compare_index_and_detail_mark_compare(self):
-        self.assertEqual(self._section_for("compare:index"), "compare")
-        self.assertEqual(self._section_for("compare:detail", slug="x"), "compare")
 
     def test_glossary_list_and_detail_mark_glossary(self):
         self.assertEqual(self._section_for("glossary:list"), "glossary")
@@ -112,7 +109,7 @@ class NavActiveSectionHelperLanguageIsolationTests(TestCase):
         with translation.override("de"):
             self.assertEqual(
                 NavActiveSectionContextProcessorTests()._section_for("prompts:list", language_code="en"),
-                "prompts",
+                "prompt-studio",
             )
 
     def test_ambient_english_target_german_resolves(self):
@@ -186,7 +183,7 @@ class PublicInventoryContextProcessorTests(TestCase):
         with translation.override("en"), CaptureQueriesContext(connection) as ctx:
             public_inventory(request)
         inventory_tables = ("catalog_tool", "catalog_category", "guides_guide",
-                            "prompts_prompt", "usecases_usecase", "compare_comparison")
+                            "prompts_prompt", "usecases_usecase")
         touched = [q for q in ctx.captured_queries if any(t in q["sql"] for t in inventory_tables)]
         self.assertEqual(touched, [])
 

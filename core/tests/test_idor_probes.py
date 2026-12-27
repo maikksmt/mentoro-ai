@@ -258,20 +258,18 @@ class NoPrimaryKeyDerivedRangeTests(SimpleTestCase):
             "prompts/tests/test_draft_preview_permissions.py",
             "guides/tests/test_draft_preview_security.py",
             "usecases/tests/test_draft_preview_permissions.py",
-            "compare/tests/test_draft_preview_permissions.py",
         ):
             with self.subTest(module=expected):
                 self.assertIn(expected, scanned)
 
     def test_every_draft_preview_idor_test_uses_the_bounded_helper(self):
-        """The four modules must reach their probe ids through the shared
+        """The three modules must reach their probe ids through the shared
         helper - an inline replacement loop would satisfy the AST guard above
         while quietly re-inventing an unbounded candidate set."""
         modules = (
             "prompts/tests/test_draft_preview_permissions.py",
             "guides/tests/test_draft_preview_security.py",
             "usecases/tests/test_draft_preview_permissions.py",
-            "compare/tests/test_draft_preview_permissions.py",
         )
         missing = []
         for relative in modules:

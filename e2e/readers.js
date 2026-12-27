@@ -1,13 +1,13 @@
 // What readers do on the website: find, read, copy, switch, on a computer and
 // on a phone, with and without JavaScript.
 const assert = require('assert');
-const {BASE, engine, play, signIn} = require('./browser');
+const {BASE, contrast, launch, openPage, play, refuseCookies, signIn} = require('./browser');
 
 const GUIDE = 'KI verstehen und nutzen: der Einstieg';
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
 const PAGES = [
-    '/de/', '/en/', '/de/guides/', '/de/prompts/', '/de/catalog/', '/de/catalog/chatgpt/', '/de/usecases/', '/de/compare/',
-    '/de/compare/vier-schreibassistenten-im-test-de/', '/de/guides/ki-verstehen-und-nutzen-der-einstieg-de/',
+    '/de/', '/en/', '/de/guides/', '/de/prompts/', '/de/catalog/', '/de/catalog/chatgpt/', '/de/usecases/', '/de/prompt-studio/',
+    '/de/prompts/?tool=chatgpt', '/de/prompts/besprechung-vorbereiten-de/', '/de/guides/ki-verstehen-und-nutzen-der-einstieg-de/',
     '/de/guides/alle-gestaltungsblocke-im-einsatz-de/', '/de/glossary/', '/de/search/?q=KI', '/de/what-to-find/',
     '/de/newsletter/', '/accounts/login/', '/de/legal/privacy/',
 ];
@@ -31,7 +31,7 @@ const flows = [
     }],
     ['a newcomer sees what is offered and reaches the first guide', async ({reader}) => {
         await reader.goto(`${BASE}/de/`);
-        assert.equal(await reader.locator('.home-entry-card').count(), 6);
+        assert.equal(await reader.locator('.home-entry-card').count(), 5);
         await follow(reader, reader.locator('.home-paths a').first());
         assert.equal(await heading(reader), GUIDE);
     }],
@@ -157,6 +157,12 @@ const flows = [
         assert.equal(await reader.getAttribute('html', 'data-theme'), after);
         assert.equal(await reader.getAttribute('html', 'lang'), 'en');
     }],
+    ['the choice about cookies can be changed from the footer', async ({reader}) => {
+        await reader.click('[data-cookie-settings]');
+        await reader.waitForSelector('#klaro .cookie-modal');
+        await reader.click('#klaro .cm-btn-accept');
+        await reader.waitForSelector('#klaro .cookie-modal', {state: 'detached'});
+    }],
     ['the open language list covers what is behind it', async ({browser}) => {
         for (const [theme, viewport] of [['dark', {width: 1280, height: 800}], ['light', {width: 1280, height: 800}], ['dark', {width: 390, height: 800}]]) {
             // An editor has a second row of links right below the list.
@@ -215,8 +221,8 @@ const flows = [
         await phone.evaluate(() => document.querySelector('.brand').focus());
         await phone.waitForSelector('#mobile-nav-trigger[aria-expanded=false]');
         await phone.click('#mobile-nav-trigger');
-        await follow(phone, phone.locator('#mobile-nav-menu a:has-text("Prompts")'));
-        assert.equal(path(phone), '/de/prompts/');
+        await follow(phone, phone.locator('#mobile-nav-menu a:has-text("Prompt Studio")'));
+        assert.equal(path(phone), '/de/prompt-studio/');
     }],
     ['a message does not block the page below it', async ({browser}) => {
         const page = await browser.newPage({viewport: {width: 390, height: 800}, locale: 'de-DE'});
@@ -269,46 +275,8 @@ const flows = [
     }],
 ];
 
-// Contrast of an element's text against its own background.
-function contrast(page, selector) {
-    return page.locator(selector).first().evaluate(async element => {
-        await new Promise(done => setTimeout(done, 400));
-        const canvas = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
-        const luminance = colour => {
-            canvas.fillStyle = colour;
-            canvas.fillRect(0, 0, 1, 1);
-            return Array.from(canvas.getImageData(0, 0, 1, 1).data).slice(0, 3).map(value => value / 255)
-                .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
-                .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
-        };
-        const style = getComputedStyle(element);
-        const [low, high] = [luminance(style.color), luminance(style.backgroundColor)].sort((a, b) => a - b);
-        return (high + 0.05) / (low + 0.05);
-    });
-}
-
-// The consent dialog comes first for every visitor and covers the page.
-async function refuseCookies(page) {
-    await page.goto(`${BASE}/de/`);
-    await page.click('#klaro .cm-btn-decline');
-    await page.waitForSelector('#klaro .cookie-modal', {state: 'detached'});
-}
-
-async function openPage(browser, options) {
-    const context = await browser.newContext({viewport: {width: 1280, height: 900}, locale: 'de-DE', ...options});
-    // Reading the real clipboard needs a permission not every engine has.
-    await context.addInitScript(() => {
-        Object.defineProperty(navigator, 'clipboard', {value: {writeText: async text => { window.copied = text; }}});
-    });
-    const page = await context.newPage();
-    page.setDefaultTimeout(10000);
-    page.problems = [];
-    page.on('pageerror', error => page.problems.push(error.message));
-    return page;
-}
-
 (async () => {
-    const browser = await engine.launch();
+    const browser = await launch();
     const reader = await openPage(browser);
     const phone = await openPage(browser, {viewport: {width: 390, height: 800}, hasTouch: true});
     const failed = await play(flows, {browser, reader, phone}, [reader, phone]);

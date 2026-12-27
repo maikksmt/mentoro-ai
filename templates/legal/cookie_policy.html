@@ -70,11 +70,26 @@
                 <strong>mentoroai-theme</strong> —
                 {% trans "localStorage entry that remembers your selected theme (mentoroai-light or mentoroai-dark)" %}
             </li>
-
         </ul>
 
-        <!-- 3. Consent management + GA4 statistics -->
-        <h3>3. {% trans "Statistics cookies (Google Analytics 4)" %}</h3>
+        <!-- 3. Saved prompt projects (not a cookie) -->
+        <h3>3. {% trans "Saved prompt projects" %}</h3>
+        <p>
+            {% blocktrans %}
+                The Prompt Studio stores something in your browser only after you choose to save a project on your
+                device. It is encrypted with a password you choose, is not sent to MentoroAI and stays until you delete it there or remove the
+                website data in your browser settings.
+            {% endblocktrans %}
+        </p>
+        <ul>
+            <li>
+                <strong>mentoroai-prompt-studio</strong> —
+                {% trans "localStorage entry with the encrypted prompt projects you saved, only if you use this function" %}
+            </li>
+        </ul>
+
+        <!-- 4. Consent management + GA4 statistics -->
+        <h3>4. {% trans "Statistics cookies (Google Analytics 4)" %}</h3>
         <p>
             {% blocktrans %}
                 We use Google Analytics 4 to analyze how our website is used and to improve our content.

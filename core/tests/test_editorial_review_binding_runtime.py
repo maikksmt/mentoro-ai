@@ -170,7 +170,8 @@ class DowngradedVisibilityTests(ReviewBindingRuntimeTestCase):
                 response = self.client.get(
                     reverse(f"{app_label}:detail", args=[f"b2a-never-{app_label}"])
                 )
-                self.assertEqual(response.status_code, 404)
+                # Comparisons are retired: their addresses always answer 410.
+                self.assertEqual(response.status_code, 410 if model is Comparison else 404)
 
     def test_a_draft_with_only_a_legacy_marker_stays_invisible(self):
         """
@@ -234,11 +235,10 @@ class DowngradedVisibilityTests(ReviewBindingRuntimeTestCase):
                 )
 
     def test_the_public_page_serves_the_snapshot_not_the_current_draft(self):
-        for model, app_label, extra, updates in (
-            (Guide, "guides", {}, {}),
-            (Prompt, "prompts", {"outro": "o"}, {}),
-            (UseCase, "usecases", {"outro": "o", "persona": "p"}, {}),
-            (Comparison, "compare", {}, {"live_entries": []}),
+        for model, app_label, extra in (
+            (Guide, "guides", {}),
+            (Prompt, "prompts", {"outro": "o"}),
+            (UseCase, "usecases", {"outro": "o", "persona": "p"}),
         ):
             with self.subTest(model=model._meta.label):
                 self._make(
@@ -249,12 +249,6 @@ class DowngradedVisibilityTests(ReviewBindingRuntimeTestCase):
                     slug=f"b2a-served-{app_label}",
                     extra=extra,
                 )
-                obj = model.objects.get(
-                    translations__slug=f"b2a-served-{app_label}"
-                )
-                if updates:
-                    model.objects.filter(pk=obj.pk).update(**updates)
-
                 response = self.client.get(
                     reverse(f"{app_label}:detail", args=["b2a-live-slug"])
                 )

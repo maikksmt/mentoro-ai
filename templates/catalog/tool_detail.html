@@ -22,11 +22,14 @@
                 <div class="page-lead max-w-[60ch]">{{ object.short_description|richtext|safe }}</div>
             {% endif %}
             {% if object.website %}
-                <p class="mt-5">
+                <p class="mt-5 flex flex-wrap gap-3">
                     <a class="btn btn-primary" href="{{ object.website }}" target="_blank" rel="nofollow noopener">
                         {% trans "Vendor website" %}{% heroicon_micro "arrow-up-right" %}
                     </a>
+                    <a class="btn btn-outline" href="{% url 'prompt_studio:workspace' %}?tool={{ object.slug|urlencode }}">{% trans "Write a prompt for this tool" %}</a>
                 </p>
+            {% else %}
+                <p class="mt-5"><a class="btn btn-outline" href="{% url 'prompt_studio:workspace' %}?tool={{ object.slug|urlencode }}">{% trans "Write a prompt for this tool" %}</a></p>
             {% endif %}
             <dl class="tool-facts">
                 {% if object.free_tier or object.pricing_model %}
@@ -57,6 +60,20 @@
                 <section class="prose reading-column is-start">
                     <h2>{% trans "What this tool can do" %}</h2>
                     {{ object.long_description|richtext|safe }}
+                </section>
+            {% endif %}
+
+            {% if tool_prompts %}
+                <section class="detail-section" aria-labelledby="tool-prompts-title">
+                    <h2 id="tool-prompts-title" class="section-title">{% trans "Suitable prompts" %}</h2>
+                    <div class="card-grid">
+                        {% for item in tool_prompts %}
+                            {% include "partials/_editorial_card.html" with url=item.url title=item.title kind="prompt" date=item.date intro=item.teaser tools=None %}
+                        {% endfor %}
+                    </div>
+                    {% if has_more_prompts %}
+                        <p class="mt-4"><a href="{% url 'prompts:list' %}?tool={{ object.slug|urlencode }}" class="btn btn-outline">{% trans "Show all suitable prompts" %}</a></p>
+                    {% endif %}
                 </section>
             {% endif %}
 

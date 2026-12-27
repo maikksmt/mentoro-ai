@@ -20,7 +20,7 @@ class LongTextMarkupTests(TestCase):
 
     def test_every_row_can_be_folded_and_starts_open(self):
         """Without JavaScript nothing may be hidden, so the server never folds."""
-        for key, count in (("guides", 2), ("comparisons", 2)):
+        for key, count in (("guides", 2),):
             with self.subTest(key=key):
                 page = self.page(make_content(key, self.author))
                 toggles = page.xpath("//button[@data-toggle-row][not(ancestor::template)]")
@@ -31,7 +31,7 @@ class LongTextMarkupTests(TestCase):
                 self.assertFalse(page.xpath("//*[contains(@class, 'is-folded')]"))
 
     def test_the_button_for_all_rows_names_an_existing_list(self):
-        for key in ("guides", "comparisons"):
+        for key in ("guides",):
             with self.subTest(key=key):
                 page = self.page(make_content(key, self.author))
                 (button,) = page.xpath("//button[@data-toggle-all]")

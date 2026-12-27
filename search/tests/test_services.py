@@ -188,7 +188,6 @@ class MergeAndSortTests(SimpleTestCase):
                 guide=(make_result(SearchResultKind.GUIDE, 2),),
                 prompt=(make_result(SearchResultKind.PROMPT, 3),),
                 usecase=(make_result(SearchResultKind.USE_CASE, 4),),
-                comparison=(make_result(SearchResultKind.COMPARISON, 5),),
             )
 
         forward = search_site(
@@ -301,7 +300,6 @@ class FailClosedTests(SimpleTestCase):
         self.assertEqual(len(adapters[0].calls), 1)
         self.assertEqual(len(adapters[1].calls), 1)
         self.assertEqual(adapters[3].calls, [])
-        self.assertEqual(adapters[4].calls, [])
 
     def test_error_names_the_failing_content_type(self):
         adapters = self._adapters_failing_at(1, RuntimeError("boom"))
@@ -440,13 +438,11 @@ class ContractViolationTests(SimpleTestCase):
                         (make_result(SearchResultKind.GUIDE, 2),)),
             broken,
             FakeAdapter(SearchResultKind.USE_CASE),
-            FakeAdapter(SearchResultKind.COMPARISON),
         )
         with self.assertRaises(SearchExecutionError):
             search_site(raw_query="ai tools",
                         language_code="en", adapters=adapters)
         self.assertEqual(adapters[3].calls, [])
-        self.assertEqual(adapters[4].calls, [])
 
 
 class ResponseShapeTests(SimpleTestCase):

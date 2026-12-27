@@ -26,7 +26,6 @@ CONTENT_KIND_ORDER: tuple[SearchResultKind, ...] = (
     SearchResultKind.TOOL,
     SearchResultKind.GUIDE,
     SearchResultKind.USE_CASE,
-    SearchResultKind.COMPARISON,
     SearchResultKind.PROMPT,
 )
 

@@ -1,11 +1,11 @@
 # core/sitemaps.py
 
 from django.contrib.sitemaps import Sitemap
+from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import get_language
+from django.utils.translation import get_language, override
 
 from catalog.models import Tool
-from compare.models import Comparison
 from glossary.models import GlossaryTerm
 from guides.models import Guide
 from prompts.models import Prompt
@@ -32,9 +32,6 @@ class BasePublishableSitemap(Sitemap):
         views hardened in Beta 8.8-8.10.
       - UseCase falls back via parler's use_fallback=True descriptor, same
         result.
-      - Comparison (hardened in Beta 8.11) correctly refuses to substitute
-        and returns "#", which the sitemap framework emitted as the
-        malformed loc "https://<domain>#".
 
     Both were confirmed by reproduction before this fix; robots.txt
     advertises both language sitemaps, so these URLs were served to
@@ -103,30 +100,22 @@ class PromptSitemap(BasePublishableSitemap):
 class UseCaseSitemap(BasePublishableSitemap):
     #: Beta 11.7's local ``items()`` override moved into
     #: ``BasePublishableSitemap`` in Beta 11.11D1 - its reasoning was never
-    #: use-case-specific, and Guide, Prompt and Comparison need it too. See
-    #: the base method for the full contract.
+    #: use-case-specific, and Guide and Prompt need it too. See the base method for the full contract.
     model = UseCase
 
 
-class ComparisonSitemap(BasePublishableSitemap):
-    model = Comparison
+class PromptStudioSitemap(Sitemap):
+    """The workspace itself; its templates are in :class:`PromptSitemap`."""
+
+    changefreq = "monthly"
+    priority = 0.8
 
     def items(self):
-        """
-        Beta 11.9: the same visible_in_language() contract the comparison
-        list, detail, related and search surfaces use - published, or
-        review/approved/rework with both a live revision and a published
-        entry snapshot, and only in languages that actually have a
-        published snapshot.
+        return ["prompt_studio:workspace"]
 
-        Overridden here rather than in BasePublishableSitemap because that
-        base class is shared with Guide and Prompt, whose status rules are
-        out of scope for this slice. The effect is that a comparison being
-        revised keeps its sitemap entry (under its live slug) instead of
-        dropping out and back in on every editing round.
-        """
-        lang = get_language() or DEFAULT_LANG
-        return self.model.objects.visible_in_language(lang)
+    def location(self, item):
+        with override(get_language() or DEFAULT_LANG):
+            return reverse(item)
 
 
 class ToolSitemap(BasePublishableSitemap):

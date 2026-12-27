@@ -14,7 +14,6 @@ from django.core.cache import cache
 from django.test import TestCase
 from django.utils import timezone
 
-from compare.models import Comparison
 from core.models.editorial import EditorialWorkflowMixin
 from core.services import get_public_inventory
 from guides.models import Guide
@@ -26,7 +25,6 @@ SURFACES = (
     ("guides", Guide, "guides"),
     ("prompts", Prompt, "prompts"),
     ("usecases", UseCase, "usecases"),
-    ("comparisons", Comparison, "compare"),
 )
 
 

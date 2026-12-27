@@ -9,7 +9,7 @@ more before it can be published; what is online stays online meanwhile.
 from django.core.management.base import BaseCommand
 
 from core.editorial_workflow import unproven_reviews
-from studio.content_types import CONTENT_TYPES
+from studio.content_types import STORED_MODELS
 
 
 class Command(BaseCommand):
@@ -17,8 +17,8 @@ class Command(BaseCommand):
 
     def handle(self, **options):
         total = 0
-        for spec in CONTENT_TYPES:
-            for obj in unproven_reviews(spec.model):
+        for key, model in STORED_MODELS.items():
+            for obj in unproven_reviews(model):
                 total += 1
-                self.stdout.write(f"{spec.key} {obj.pk}: {obj.status}, author {obj.author_id}, {obj}")
+                self.stdout.write(f"{key} {obj.pk}: {obj.status}, author {obj.author_id}, {obj}")
         self.stdout.write(f"{total} to be submitted again.")

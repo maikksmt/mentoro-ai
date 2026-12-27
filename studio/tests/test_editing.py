@@ -197,7 +197,7 @@ class SaveTests(EditingTestCase):
 
 class ConflictTests(EditingTestCase):
     def test_older_page_does_not_overwrite_a_newer_version(self):
-        obj = make_content("comparisons", self.author)
+        obj = make_content("usecases", self.author)
         url, first = self.open(obj)
         _, second = self.open(obj)
         self.client.post(url, {**first, "text-title": "From tab one"})
@@ -304,40 +304,6 @@ class GuideRowTests(EditingTestCase):
         self.assertEqual(list(obj.categories.all()), [category])
 
 
-class ComparisonRowTests(EditingTestCase):
-    def test_add_reorder_and_remove_tools(self):
-        tools = [make_tool(name) for name in ("One", "Two", "Three")]
-        obj = make_content("comparisons", self.author, tools=tools[:2], languages=("en", "de"))
-        first, second = obj.tool_entries.order_by("position")
-        url, data = self.open(obj)
-        data["entry"] = ["new-x", str(second.pk), str(first.pk)]
-        data |= {"entry-new-x-tool": str(tools[2].pk), "entry-new-x-label": "Fresh"}
-        self.assertEqual(self.client.post(url, data).status_code, 302)
-        entries = list(fresh(obj).tool_entries.order_by("position"))
-        self.assertEqual([entry.tool for entry in entries], [tools[2], tools[1], tools[0]])
-        self.assertEqual(text_of(entries[1], "de").label, "Label 1 de")
-        self.assertEqual([entry.pk for entry in entries[1:]], [second.pk, first.pk])
-
-        url, data = self.open(obj)
-        data["entry"] = data["entry"][:1]
-        self.client.post(url, data)
-        self.assertEqual([entry.tool for entry in fresh(obj).tool_entries.all()], [tools[2]])
-
-    def test_the_same_tool_twice_is_refused(self):
-        tool = make_tool()
-        obj = make_content("comparisons", self.author, tools=[tool])
-        url, data = self.open(obj)
-        data["entry"] += ["new-x"]
-        self.assertEqual(self.client.post(url, {**data, "entry-new-x-tool": str(tool.pk)}).status_code, 422)
-
-    def test_foreign_entries_are_refused(self):
-        obj, foreign = make_content("comparisons", self.author), make_content("comparisons", self.other_author)
-        url, data = self.open(obj)
-        entry = foreign.tool_entries.first()
-        self.assertEqual(self.client.post(url, {**data, "entry": [str(entry.pk)]}).status_code, 400)
-        self.assertEqual(foreign.tool_entries.count(), 2)
-
-
 class StatusAfterEditingTests(EditingTestCase):
     def test_any_real_change_reopens_reviewed_or_published_content(self):
         for key in MODELS:
@@ -379,9 +345,6 @@ class StatusAfterEditingTests(EditingTestCase):
                 if key == "guides":
                     data["section"] = [*data["section"][1:], "new-s"]
                     data["section-new-s-title"] = "SECRET section"
-                elif key == "comparisons":
-                    data["entry"] = ["new-s"]
-                    data |= {"entry-new-s-tool": str(extra.pk), "entry-new-s-label": "SECRET"}
                 if "settings-tools" in data:
                     data["settings-tools"] = [str(extra.pk)]
                 self.assertEqual(self.client.post(url, data).status_code, 302)

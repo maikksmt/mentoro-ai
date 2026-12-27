@@ -1,7 +1,7 @@
 """
 Order and structure of the homepage.
 
-Since the UI/UX revision the six areas stand first, as a compact directory:
+Since the UI/UX revision the content areas stand first, as a compact directory:
 someone new has to see what MentoroAI offers before a list of recent texts
 makes sense. The current content follows directly after them, before the
 author and roadmap blocks. What follows describes the earlier slice that
@@ -30,7 +30,6 @@ from django.test import TestCase
 from django.utils import timezone, translation
 
 from catalog.models import Category, Tool
-from compare.models import Comparison
 from core.models.editorial import EditorialWorkflowMixin
 from guides.models import Guide
 
@@ -143,7 +142,7 @@ class HomeSectionOrderTests(TestCase):
 
 
 class HomeEntryCardStructureTests(TestCase):
-    """All six entry cards share one corrected structure."""
+    """All entry cards share one corrected structure."""
 
     def setUp(self):
         cache.clear()
@@ -153,12 +152,12 @@ class HomeEntryCardStructureTests(TestCase):
         self.assertEqual(resp.status_code, 200)
         html = resp.content.decode()
         cards = ENTRY_CARD_RE.findall(html)
-        self.assertEqual(len(cards), 6, "expected exactly six entry cards")
+        self.assertEqual(len(cards), 5, "expected exactly five entry cards")
         return cards
 
     def test_no_nested_button_inside_the_card_link(self):
         """Every card used to be <a ...><button>...</button></a> - invalid
-        interactive nesting on all six."""
+        interactive nesting on all of them."""
         for card in self._cards():
             with self.subTest(card=card[:80]):
                 self.assertNotIn("<button", card)
@@ -184,7 +183,7 @@ class HomeEntryCardStructureTests(TestCase):
 
     def test_glossary_card_uses_the_same_structure_class_as_the_others(self):
         """Glossary was the odd one out: no bg class and no count line, which
-        made it visibly shorter than its five siblings."""
+        made it visibly shorter than its siblings."""
         cards = self._cards()
         glossary = next(c for c in cards if 'href="/en/glossary/"' in c)
         for marker in ("home-entry-card", "home-entry-card-body",
@@ -221,10 +220,10 @@ class HomeEmptyAreaTests(TestCase):
         return ENTRY_CARD_RE.findall(html)
 
     def test_zero_count_area_is_visually_recessed(self):
-        # No comparisons exist in this test database.
-        comparisons = next(c for c in self._cards() if 'href="/en/compare/"' in c)
-        self.assertIn("0 comparisons", comparisons)
-        self.assertIn("home-entry-card-muted", comparisons)
+        # No use cases exist in this test database.
+        usecases = next(c for c in self._cards() if 'href="/en/usecases/"' in c)
+        self.assertIn("0 use cases", usecases)
+        self.assertIn("home-entry-card-muted", usecases)
 
     def test_stocked_area_is_not_recessed(self):
         with translation.override("en"):
@@ -240,28 +239,28 @@ class HomeEmptyAreaTests(TestCase):
         self.assertIn("1 guide", guides)
         self.assertNotIn("home-entry-card-muted", guides)
 
-    def test_recession_is_generic_not_hardcoded_to_comparisons(self):
+    def test_recession_is_generic_not_hardcoded(self):
         """Any area at 0 gets the muted treatment - it is driven by the
         existing count, not by a per-area special case."""
         cards = self._cards()
-        # Fresh DB: guides, prompts, use cases and comparisons are all 0.
-        for label in ('href="/en/guides/"', 'href="/en/prompts/"',
-                      'href="/en/usecases/"', 'href="/en/compare/"'):
+        # Fresh DB: guides and use cases are 0. The Prompt Studio is useful
+        # without any template, so its card never steps back.
+        for label in ('href="/en/guides/"', 'href="/en/usecases/"'):
             with self.subTest(label=label):
                 card = next(c for c in cards if label in c)
                 self.assertIn("home-entry-card-muted", card)
 
     def test_zero_area_is_still_reachable(self):
         """Recessed, not removed: the link must still resolve."""
-        comparisons = next(c for c in self._cards() if 'href="/en/compare/"' in c)
-        href = re.search(r'href="([^"]+)"', comparisons).group(1)
+        usecases = next(c for c in self._cards() if 'href="/en/usecases/"' in c)
+        href = re.search(r'href="([^"]+)"', usecases).group(1)
         self.assertEqual(self.client.get(href).status_code, 200)
 
     def test_zero_state_is_not_conveyed_by_colour_alone(self):
         """The visible "0 ..." count carries the meaning; the muted surface
         only reinforces it."""
-        comparisons = next(c for c in self._cards() if 'href="/en/compare/"' in c)
-        self.assertIn("0 comparisons", comparisons)
+        usecases = next(c for c in self._cards() if 'href="/en/usecases/"' in c)
+        self.assertIn("0 use cases", usecases)
 
 
 class HomeInventoryStillDynamicTests(TestCase):
@@ -284,22 +283,6 @@ class HomeInventoryStillDynamicTests(TestCase):
 
         html = self.client.get("/en/").content.decode()
         self.assertIn("1 guide<", html)
-
-    def test_comparison_count_reflects_real_data(self):
-        html = self.client.get("/en/").content.decode()
-        self.assertIn("0 comparisons", html)
-
-        c = Comparison.objects.create(
-            status=EditorialWorkflowMixin.STATUS_PUBLISHED, published_at=timezone.now()
-        )
-        c.create_translation("en", title="C", intro="i", body="b", slug="dyn-cmp-en")
-        cache.clear()
-
-        html = self.client.get("/en/").content.decode()
-        self.assertIn("1 comparison<", html)
-        cards = ENTRY_CARD_RE.findall(html)
-        comparisons_card = next(x for x in cards if 'href="/en/compare/"' in x)
-        self.assertNotIn("home-entry-card-muted", comparisons_card)
 
 
 class HomeLinkIntegrityTests(TestCase):

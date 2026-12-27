@@ -39,6 +39,7 @@ from django.utils.translation import gettext as _
 from catalog.models import Tool
 from core.editorial_preview import build_preview_seo_meta, has_saved_translation
 from core.projections import NO_PUBLIC_URL, public_content_url
+from core.retired import is_retired
 from core.seo.utils import seo_text
 from core.services import related_guides, to_teaser_item
 
@@ -70,13 +71,16 @@ def _link_url(item: GuideItem, language_code: str) -> str | None:
 
     A linked page can be archived, withdrawn or deleted, or not be published
     in this language, long after the guide was. Such a link is left out
-    instead of leading nowhere or giving away a draft's address.
+    instead of leading nowhere or giving away a draft's address. The same goes
+    for a page whose content type is no longer offered.
     """
     if item.url:
         return item.url
     if not (item.content_type_id and item.object_id):
         return "#"
     model = item.content_type.model_class()
+    if is_retired(model):
+        return None
     if model is Tool:
         target = Tool.objects.public().filter(pk=item.object_id).first()
         return target.get_absolute_url() if target else None

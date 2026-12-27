@@ -3,6 +3,7 @@
     <div class="max-w-5xl mx-auto">
         <div class="detail-reading-header">
             {% include "partials/breadcrumbs.html" %}
+            {% include "partials/_prompt_studio_nav.html" with area="templates" heading="p" %}
         </div>
         <article class="prose reading-column">
             <header class="mb-6">
@@ -24,6 +25,12 @@
                 {% trans "Prompt" as prompt_label %}
                 {% trans "Copy prompt" as copy_prompt_label %}
                 {% include "partials/copy_block.html" with content=display_body label=prompt_label copy_label=copy_prompt_label %}
+                {% if workspace_url %}
+                    <p class="not-prose mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <a href="{{ workspace_url }}" class="btn btn-outline">{% heroicon_outline "pencil-square" size=18 aria_hidden="true" %}{% trans "Adapt in the Prompt Studio" %}</a>
+                        <span class="text-sm">{% trans "Opens a private copy. This template stays unchanged." %}</span>
+                    </p>
+                {% endif %}
             </section>
             {% if display_outro %}
                 <section>

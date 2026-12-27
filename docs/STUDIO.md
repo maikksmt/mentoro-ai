@@ -1,5 +1,9 @@
 # MentoroAI Studio
 
+> Comparisons are retired since the Prompt Studio and no longer part of the
+> Studio. Where the history below names them, it describes the state at the time.
+> See [COMPARISONS_RETIREMENT.md](COMPARISONS_RETIREMENT.md).
+
 MentoroAI Studio is where all editorial work happens: writing, translating,
 reviewing, publishing, catalogue, glossary and media. It lives at `/de/studio/`
 and `/en/studio/` and replaces the Django Admin for editorial work completely,
@@ -69,7 +73,7 @@ Decisions worth knowing before you change something:
   conflict and keeps their input.
 - **Editing never changes the public page.** A change to approved or published
   content becomes a draft. Visitors keep the published version until the next
-  publication, including sections, links, tools and comparison entries.
+  publication, including sections, links and tools.
 - **No language fallback while writing.** A missing translation is shown as
   missing. Interface language and content language are independent.
 - **One rich text rule.** TinyMCE filters in the editor, every output passes the
@@ -108,7 +112,7 @@ Decisions worth knowing before you change something:
 | Function | Before | Studio |
 |---|---|---|
 | Guides with sections and links | Admin form with nested inlines | `studio:content_edit`, one page |
-| Prompts, use cases, comparisons | Admin forms | `studio:content_edit` |
+| Prompts, use cases | Admin forms | `studio:content_edit` |
 | Translations | Admin language tabs | language tabs with status |
 | My content, review queue | Workspace pages, status only | `studio:content`, `studio:reviews` |
 | Reading a submission | Admin draft preview, one language at a time | `studio:review`, read-only, all languages and nested rows |
@@ -129,7 +133,7 @@ edit form for revisions, and filer's folder and permission management.
 
 | Content | Versions recorded | History page, comparison, restore | Recovery after deletion |
 |---|---|---|---|
-| Guides, prompts, use cases, comparisons | yes, with everything that belongs to them | yes, as a draft | yes |
+| Guides, prompts, use cases | yes, with everything that belongs to them | yes, as a draft | yes |
 | Tools with pricing plans and affiliate data | yes, since the Studio | yes, **effective on the website at once** | no |
 | Categories, glossary terms | yes, since the Studio | yes, **effective on the website at once** | no |
 | Tags | no | no | no |
@@ -141,7 +145,7 @@ affiliate data are versions of their tool, not a history of their own. An entry
 from before the Studio gets its old state recorded at its first change.
 
 **What a restore does.** The draft becomes exactly the chosen version: texts in
-all languages, sections, links, compared tools, order, relations and tags.
+all languages, sections, links, order, relations and tags.
 Whatever was added later is removed from the draft, including languages; this is
 what the revert in the admin did as well. The current draft is saved in the
 history first. Different from the admin: status, approval, author and
@@ -206,8 +210,7 @@ ordinary content afterwards: no marker, no special element, no reference back.
 - **Where there is no button.** Link texts, the short description of a tool and
   the prompt itself: visitors see or copy plain text there.
 - **Width.** Cards and columns decide by the space they get whether they stand
-  side by side, not by the size of the screen. That is why they also work inside
-  a comparison card.
+  side by side, not by the size of the screen.
 - **Older content** with blocks copied from the former examples is unchanged; its
   classes stay in the stylesheet (`@source inline` in `assets/css/input.css`).
 

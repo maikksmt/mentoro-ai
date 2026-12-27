@@ -203,7 +203,7 @@ class ExistingMediaTests(MediaTestCase):
 
     def test_old_tinymce_images_survive_editing_publishing_and_restoring(self):
         address = self.tinymce_file()
-        for key in ("guides", "prompts", "usecases", "comparisons"):
+        for key in ("guides", "prompts", "usecases"):
             obj = make_content(key, self.author)
             edit(self.client, obj, body=f'<p><img src="{address}" alt="Old"></p>')
             old = history(obj).first()
