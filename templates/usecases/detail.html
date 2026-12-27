@@ -1,115 +1,52 @@
 {% extends "base.html" %}
-{% load i18n richtext %}
+{% load i18n richtext outline %}
 
 {% block content %}
-    <div class="max-w-5xl mx-auto">
-        <div class="detail-reading-header">
-            {% include "partials/breadcrumbs.html" %}
+    {% outline display_body before=display_intro after=display_outro as text %}
+    <article class="max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}">
+        <div class="detail-head">
+            <div class="detail-reading-header">
+                {% include "partials/breadcrumbs.html" %}
+            </div>
+            <div class="prose reading-column">
+                <header class="mb-6">
+                    <h1 class="page-title">{{ display_title }}</h1>
+                    {% include "partials/_detail_meta.html" with author=object.author %}
+                </header>
+                {% if display_intro %}<div class="page-lead">{{ display_intro|richtext|safe }}</div>{% endif %}
+            </div>
         </div>
+        {% if text.entries %}{% include "partials/_outline.html" with entries=text.entries %}{% endif %}
+        <div class="detail-body">
+            <div class="prose reading-column">
+                {% if display_body %}<div>{{ text.body }}</div>{% endif %}
+                {% if display_outro %}<div>{{ display_outro|richtext|safe }}</div>{% endif %}
+            </div>
+        </div>
+    </article>
 
-        <article class="prose reading-column">
-            <header class="mb-6">
-                <h1 class="page-title">{{ display_title }}</h1>
-                <div class="mt-2 flex flex-wrap items-center gap-3 text-sm text-base-content/80">
-                    {% if object.reading_time %}
-                        <span class="inline-flex items-center gap-1">
-                            {% heroicon_outline "clock" size=16 %} {% blocktrans %}Reading time: {% endblocktrans %}
-                            {{ object.reading_time }}&nbsp;min
-                        </span>
-                    {% endif %}
-                    {% if object.published_at %}
-                        <time datetime="{{ object.published_at|date:'c' }}" class="inline-flex items-center gap-1 whitespace-nowrap">
-                            {% heroicon_outline "calendar-days" size=16 %}{% trans "Published: " %} {{ object.published_at|date:"d.m.Y" }}
-                        </time>
-                        {% if object.public_updated_at %}
-                            <time datetime="{{ object.public_updated_at|date:'c' }}" class="inline-flex items-center gap-1 whitespace-nowrap">
-                                {% trans "Last Updated: " %} {{ object.public_updated_at|date:"d.m.Y" }}
-                            </time>
-                        {% endif %}
-                    {% endif %}
-                </div>
-                {% if object.author %}
-                    <div>
-                        <div class="text-sm text-base-content/80 inline-flex items-center gap-1">
-                            {% heroicon_outline "user" size=16 %} {% trans "Author: " %}
-                            <span>{{ object.author.get_full_name|default:object.author.username }}</span>
-                        </div>
-                    </div>
-                {% endif %}
-            </header>
-
-            {% if display_intro %}
-                <section class="page-lead my-6">
-                    {{ display_intro|richtext|safe }}
-                </section>
-            {% endif %}
-
-            {% if display_body %}
-                <section class="my-6">
-                    <div>{{ display_body|richtext|safe }}</div>
-                </section>
-            {% endif %}
-
-            {% if display_outro %}
-                <section>
-                    {{ display_outro|richtext|safe }}
-                </section>
-            {% endif %}
-        </article>
-
-        {# Beta 11.11D4B: `tools` is the pre-filtered public list built by the
-           view (public detail) or the preview context builder - never the raw
-           `object.tools.all` M2M, which could link to a 404 tool detail. #}
+    <div class="max-w-5xl mx-auto">
+        {% comment %}
+            `tools` is the public list built by the view or the preview - never
+            the raw `object.tools.all`, which could link to a 404 tool page.
+        {% endcomment %}
         {% if tools %}
-            <section class="mt-10">
-                <h2 class="section-title mb-4">{% trans "Tools used" %}</h2>
-                <div class="grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            <section class="detail-section">
+                <h2 class="section-title">{% trans "Tools used" %}</h2>
+                <div class="card-grid">
                     {% for t in tools %}
-                        <a href="{% url 'catalog:detail' slug=t.slug %}"
-                           class="card border rounded-md hover:shadow-xl transition-shadow h-full">
-                            <div class="card-body">
-                                <div class="flex items-center gap-3">
-                                    <div class="avatar">
-                                        {% if t.logo %}
-                                            <div class="w-10 h-10 rounded-full">
-                                                <img src="{{ t.logo.url }}" alt="{{ t.name }}" loading="lazy" decoding="async" width="40" height="40">
-                                            </div>
-                                        {% else %}
-                                            <div class="w-10 h-10 rounded-full ring-1 ring-base-300">
-                                                <div class="flex h-full w-full items-center justify-center bg-base-200 text-lg font-semibold">
-                                                    {{ t.name|first|upper }}
-                                                </div>
-                                            </div>
-                                        {% endif %}
-                                    </div>
-                                    <div>
-                                        <h3 class="font-semibold leading-tight">{{ t.name }}</h3>
-                                        {% if t.vendor %}<p class="text-sm opacity-70">{{ t.vendor }}</p>{% endif %}
-                                    </div>
-                                </div>
-                                {% if t.short_description %}
-                                    <p class="opacity-80 mt-3 line-clamp-2">{{ t.short_description|richtext|safe|truncatewords_html:12 }}</p>{% endif %}
-                                <div class="card-actions mt-4 justify-between items-center">
-                                    {% if t.rating %}
-                                        <span class="badge badge-primary badge-outline"
-                                              aria-label="{% trans "Rating" %}">{{ t.rating }}★
-                                        </span>
-                                    {% endif %}
-                                    <span class="btn btn-sm btn-block btn-primary">{% trans "Details" %}</span>
-                                </div>
-                            </div>
-                        </a>
+                        {% include "partials/_tool_card.html" %}
                     {% endfor %}
                 </div>
             </section>
         {% endif %}
 
         {% if similar %}
-            <section class="mt-10">
-                <h2 class="section-title mb-4">{% trans "Similar use cases" %}</h2>
-                <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <section class="detail-section">
+                <h2 class="section-title">{% trans "Similar use cases" %}</h2>
+                <div class="card-grid">
                     {% for item in similar %}
-                        {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.badge|lower date=item.date intro=item.teaser %}
+                        {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.badge|lower date=item.date intro=item.teaser tools=None %}
                     {% endfor %}
                 </div>
             </section>

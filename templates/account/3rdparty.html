@@ -11,18 +11,14 @@
 {% endblock %}
 
 {% block content %}
-    <div class="container mx-auto max-w-md p-4">
+    <div class="form-page">
 
-        <div class="flex flex-col items-center mb-6 gap-2">
-            <div class="rounded-full bg-primary/10 p-3">
-                {% heroicon_outline "finger-print" class="w-6 h-6 text-primary" %}
-            </div>
-
-            <h1 class="text-2xl font-bold text-center">
+        <div class="mb-6">
+            <h1 class="page-title">
                 {% trans "Continue with third-party login" %}
             </h1>
 
-            <p class="text-sm opacity-70 text-center">
+            <p class="form-page-text">
                 {% blocktrans %}
                     This action requires you to authenticate again with your connected
                     third-party account (such as Google or GitHub).
@@ -30,26 +26,26 @@
             </p>
         </div>
 
-        <div class="card bg-base-100 shadow">
-            <div class="card-body space-y-4">
+        <div class="form-panel">
+            <div class="form-panel-body">
 
                 {% if provider %}
-                    <p class="text-sm opacity-70 text-center">
+                    <p class="form-page-text">
                         {% blocktrans with provider_name=provider.name %}
                             Continue by confirming your {{ provider_name }} login.
                         {% endblocktrans %}
                     </p>
                 {% else %}
-                    <p class="text-sm opacity-70 text-center">
+                    <p class="form-page-text">
                         {% trans "Continue by confirming your external login." %}
                     </p>
                 {% endif %}
 
-                <form method="post" action="">
+                <form method="post" action="" class="space-y-4">
                     {% csrf_token %}
 
                     <button type="submit" class="btn btn-primary w-full">
-                        {% heroicon_outline "arrow-right-on-rectangle" class="w-5 h-5 mr-2" %}
+                        {% heroicon_outline "arrow-right-on-rectangle" class="w-5 h-5" %}
                         <span>{% trans "Continue" %}</span>
                     </button>
                 </form>

@@ -32,9 +32,35 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - images in texts need a description, or the mark as decorative, before a text
   can be submitted for review or published; published pages stay as they are
 - browser tests of the editorial cycle (`e2e/run.sh`)
+- an outline for long guides and use cases, built while the page renders; a copy
+  button for examples in texts; a search on the home page
+- in the Studio, sections and compared tools fold from four on, and the original
+  stays beside the translation on wide screens
+- the search finds parts of names ("chat" finds ChatGPT), other spellings, typing
+  errors and questions; it reads guide sections, comparison entries, linked tools,
+  categories, tags and personas, explains glossary terms and narrows by type
+- licence texts and sources of all fonts, and a script that builds the reduced
+  files (`static/fonts/README.md`)
+- `DESIGN.md`, `PRODUCT.md` and `docs/UI_UX.md`: design system, product context,
+  overview of pages, journeys and findings
+- browser tests for readers, long texts and reference data, run with Chromium,
+  Firefox and WebKit on every pull request
 
 ### Changed
 
+- one design system for website and Studio: colours for light and dark, type,
+  cards, lists, forms, header and footer; pages fit from 320 pixels on,
+  also with text twice as large
+- the home page starts with what MentoroAI offers; current content follows
+- the German interface says "du" everywhere, on the website, in the Studio and in
+  e-mails; legal pages and the cookie dialog keep their wording
+- code blocks are copied exactly as written; prompts are still copied as plain text
+- the language buttons in the Studio switch the interface; before, they led back
+  to the same page in the same language
+- every heading in an outline has an anchor of its own, whatever ids a text holds
+- smaller fonts for Latin text; the complete files load only when needed
+- account, newsletter and error pages have their own browser titles
+- tags no longer need a web address; it is derived from the name
 - editorial roles: authors and editors work on their own content, editors
   additionally review submitted content of others, admins manage everything
 - the Django Admin is reserved for technical administration; editorial models

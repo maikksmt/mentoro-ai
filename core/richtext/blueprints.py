@@ -100,6 +100,10 @@ LABELS = (
     gettext_noop("Key takeaway"),
 )
 
+#: Example texts of earlier versions. A draft may still contain one, and it is
+#: as unfinished as it was: add a text here whenever its wording changes.
+FORMER_EXAMPLES = frozenset({"Beschreiben Sie, was das Bild zeigt"})
+
 #: ``img/example.svg``, also under the hashed name of the static files storage.
 _EXAMPLE_IMAGE = re.compile(r"/img/example(?:\.[0-9a-f]+)?\.svg(?:$|[?#])")
 #: What the editor stores for "Image is decorative". An empty ``alt`` alone
@@ -158,7 +162,7 @@ class _Texts(HTMLParser):
 
 @cache
 def placeholder_texts() -> frozenset[str]:
-    """Every example text and image description, in all languages."""
+    """Every example text and image description, in all languages, also former ones."""
     found: set[str] = set()
     for language, _name in settings.LANGUAGES:
         with translation.override(language):
@@ -168,7 +172,7 @@ def placeholder_texts() -> frozenset[str]:
             # An icon is no text, even where Unicode calls it a letter (ℹ).
             texts = {text for text in parsed.texts if len(text) > 3}
             found |= (texts - labels) | set(parsed.descriptions)
-    return frozenset(found)
+    return frozenset(found) | FORMER_EXAMPLES
 
 
 def count_placeholders(html) -> int:

@@ -7,13 +7,19 @@ to the current translation only where no snapshot exists at all. A draft
 title, intro, body or slug is never a search source and never reaches a
 result.
 
-Linked tools and categories stay out - no guide in the project carries either,
-and the public semantics of a tool name belongs to the tool adapter.
+The sections hold most of what a long guide says. They, the categories and the
+names of linked tools come from the published snapshot as well - see
+:mod:`search.adapters.published`.
 """
 from __future__ import annotations
 
 from guides.models import Guide, GuideTranslation
-from search.adapters.editorial import EditorialSearchField, search_editorial
+from search.adapters.editorial import (
+    NEVER_AS_SNIPPET,
+    EditorialSearchField,
+    search_editorial,
+)
+from search.adapters.published import guide_categories, guide_sections, linked_tools
 from search.query import NormalizedSearchQuery
 from search.result_types import SearchMatchedField, SearchResult, SearchResultKind
 
@@ -21,6 +27,15 @@ GUIDE_SEARCH_FIELDS: tuple[EditorialSearchField, ...] = (
     EditorialSearchField("title", "A", SearchMatchedField.TITLE, snippet_priority=999),
     EditorialSearchField("intro", "B", SearchMatchedField.SUMMARY, snippet_priority=1),
     EditorialSearchField("body", "C", SearchMatchedField.BODY, snippet_priority=2),
+    EditorialSearchField(
+        "sections", "C", SearchMatchedField.BODY, snippet_priority=3, source=guide_sections
+    ),
+    EditorialSearchField(
+        "categories", "D", SearchMatchedField.METADATA, snippet_priority=NEVER_AS_SNIPPET, source=guide_categories
+    ),
+    EditorialSearchField(
+        "tools", "D", SearchMatchedField.RELATED, snippet_priority=NEVER_AS_SNIPPET, source=linked_tools(Guide)
+    ),
 )
 
 

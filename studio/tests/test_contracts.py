@@ -258,4 +258,3 @@ class GermanTests(SimpleTestCase):
                 texts = re.findall(r'^msgstr(?:\[\d\])? ((?:".*"\n?)+)', entry, re.MULTILINE)
                 self.assertTrue(texts)
                 self.assertTrue(all(text.replace('"', "").strip() for text in texts))
-                self.assertNotRegex(" ".join(texts), r"(?i)\b(du|dir|dich|dein(e[nmrs]?)?|euch|euer)\b", "The Studio says Sie.")

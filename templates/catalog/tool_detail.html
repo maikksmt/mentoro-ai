@@ -6,186 +6,66 @@
     <div class="max-w-5xl mx-auto">
         {% include "partials/breadcrumbs.html" %}
         <article class="mt-4">
-            <header class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                <div class="flex items-start gap-4">
-                    <div class="avatar">
-                        <div class="w-16 h-16 rounded-xl ring ring-base-300 ring-offset-base-100 ring-offset-2">
-                            {% if object.logo %}
-                                <img src="{{ object.logo.url }}" alt="{{ object.name }}" width="64" height="64" decoding="async">
-                            {% else %}
-                                <div class="flex h-full w-full items-center justify-center bg-base-200 text-3xl font-semibold">
-                                    {{ object.name|first|upper }}
-                                </div>
-                            {% endif %}
-                        </div>
-                    </div>
-                    <div>
-                        <h1 class="page-title">
-                            {{ object.name }}
-                        </h1>
-                        {% if object.vendor %}
-                            <p class="mt-1 text-sm text-base-content/80">
-                                {% trans "Vendor" %}: <span class="font-medium">{{ object.vendor }}</span>
-                            </p>
-                        {% endif %}
-                        {% if object.short_description %}
-                            <section class="mt-2">
-                                <p class="text-base text-base-content/80">
-                                    {{ object.short_description|richtext|safe }}
-                                </p>
-                            </section>
-                        {% endif %}
-                        {% if object.website %}
-                            <p class="mt-4">
-                                <a class="btn" href="{{ object.website }}" target="_blank" rel="nofollow noopener">
-                                    {% trans "Vendor website" %}{% heroicon_micro "arrow-up-right" %}
-                                </a>
-                            </p>
-                        {% endif %}
-                    </div>
-                </div>
-
-                <div class="flex flex-col items-start gap-2 text-sm md:items-end">
-                    {% if object.is_featured %}
-                        <span class="badge badge-primary badge-outline uppercase tracking-wide">
-                            {% trans "Featured tool" %}
-                        </span>
-                    {% endif %}
+            <header class="mb-6 flex items-start gap-4 md:gap-5">
+                <span class="tool-logo is-large" aria-hidden="true">
+                    {% if object.logo %}<img src="{{ object.logo.url }}" alt="" width="64" height="64" decoding="async">{% else %}{{ object.name|first|upper }}{% endif %}
+                </span>
+                <div class="min-w-0">
+                    <h1 class="page-title">{{ object.name }}</h1>
+                    <p class="mt-1 text-base-content/80">
+                        {% if object.vendor %}{% trans "Vendor" %}: <span class="font-medium">{{ object.vendor }}</span>{% endif %}
+                        {% if object.is_featured %}<span class="badge badge-tool ml-1">{% trans "Featured tool" %}</span>{% endif %}
+                    </p>
                 </div>
             </header>
-
-            <section class="mb-6 mt-3">
-                <dl class="space-y-2 text-xs">
-                    {% if object.categories.all %}
-                        <div class="flex flex-wrap items-center gap-2">
-                            <dt class="font-semibold uppercase tracking-wide text-[0.65rem] text-base-content/70">
-                                {% trans "Categories" %}
-                            </dt>
-                            <dd class="flex flex-wrap gap-1">
-                                {% for c in object.categories.all %}
-                                    <a href="{% url 'catalog:list' %}?category={{ c.slug }}"
-                                       class="badge badge-tool">
-                                        {{ c.name }}
-                                    </a>
-                                {% endfor %}
-                            </dd>
-                        </div>
-                    {% endif %}
-                    {% if object.free_tier or object.pricing_model %}
-                        <div class="flex flex-wrap items-center gap-2">
-                            <dt class="font-semibold uppercase tracking-wide text-[0.65rem] text-base-content/70">
-                                {% trans "Pricing" %}
-                            </dt>
-                            <dd class="flex flex-wrap gap-1 items-center">
-                                {% if object.free_tier %}
-                                    <span class="badge badge-success badge-sm">
-                                        {% trans "Free Tier" %}
-                                    </span>
-                                {% endif %}
-                                {% if object.pricing_model %}
-                                    <span class="badge badge-outline badge-sm">
-                                        {{ object.get_pricing_model_display }}
-                                    </span>
-                                {% endif %}
-                            </dd>
-                        </div>
-                    {% endif %}
-                    {% if object.language_support %}
-                        <div class="flex flex-wrap items-center gap-2">
-                            <dt class="font-semibold uppercase tracking-wide text-[0.65rem] text-base-content/70">
-                                {% trans "Languages" %}
-                            </dt>
-                            <dd class="flex flex-wrap gap-1">
-                                {% for lang in object.language_support %}
-                                    <span class="badge badge-outline badge-sm">
-                                      {% if lang == "de" %}
-                                          {% trans "German" %}
-                                      {% elif lang == "en" %}
-                                          {% trans "English" %}
-                                      {% elif lang == "fr" %}
-                                          {% trans "French" %}
-                                      {% elif lang == "es" %}
-                                          {% trans "Spanish" %}
-                                      {% elif lang == "it" %}
-                                          {% trans "Italian" %}
-                                      {% elif lang == "pt" %}
-                                          {% trans "Portuguese" %}
-                                      {% elif lang == "nl" %}
-                                          {% trans "Dutch" %}
-                                      {% elif lang == "ja" %}
-                                          {% trans "Japanese" %}
-                                      {% elif lang == "ko" %}
-                                          {% trans "Korean" %}
-                                      {% elif lang == "hi" %}
-                                          {% trans "Hindi" %}
-                                      {% elif lang == "ar" %}
-                                          {% trans "Arabian" %}
-                                      {% elif lang == "tr" %}
-                                          {% trans "Turkish" %}
-                                      {% elif lang == "pl" %}
-                                          {% trans "Polish" %}
-                                      {% elif lang == "ru" %}
-                                          {% trans "Russian" %}
-                                      {% elif lang == "zh" %}
-                                          {% trans "Chinese" %}
-                                      {% elif lang == "+" %}
-                                          {% trans "More" %}
-                                      {% else %}
-                                          {{ lang }}
-                                      {% endif %}
-                                    </span>
-                                {% endfor %}
-                            </dd>
-                        </div>
-                    {% endif %}
-                </dl>
-            </section>
+            {% if object.short_description %}
+                <div class="page-lead max-w-[60ch]">{{ object.short_description|richtext|safe }}</div>
+            {% endif %}
+            {% if object.website %}
+                <p class="mt-5">
+                    <a class="btn btn-primary" href="{{ object.website }}" target="_blank" rel="nofollow noopener">
+                        {% trans "Vendor website" %}{% heroicon_micro "arrow-up-right" %}
+                    </a>
+                </p>
+            {% endif %}
+            <dl class="tool-facts">
+                {% if object.free_tier or object.pricing_model %}
+                    <div>
+                        <dt>{% trans "Pricing" %}</dt>
+                        <dd>
+                            {% if object.pricing_model %}<span>{{ object.get_pricing_model_display }}</span>{% endif %}
+                            {% if object.free_tier %}<span class="fact-free">{% heroicon_mini "check" size=16 %}{% trans "Free Tier" %}</span>{% endif %}
+                        </dd>
+                    </div>
+                {% endif %}
+                {% if object.language_support %}
+                    <div>
+                        <dt>{% trans "Languages" %}</dt>
+                        <dd><span>{% for lang in object.language_support %}{% include "partials/_language_name.html" %}{% if not forloop.last %}, {% endif %}{% endfor %}</span></dd>
+                    </div>
+                {% endif %}
+                {% if object.categories.all %}
+                    <div>
+                        <dt>{% trans "Categories" %}</dt>
+                        <dd>
+                            {% for c in object.categories.all %}<a href="{% url 'catalog:list' %}?category={{ c.slug }}" class="tag-link">{{ c.name }}</a>{% endfor %}
+                        </dd>
+                    </div>
+                {% endif %}
+            </dl>
             {% if object.long_description %}
-                <section class="mb-8 prose reading-column">
+                <section class="prose reading-column is-start">
                     <h2>{% trans "What this tool can do" %}</h2>
                     {{ object.long_description|richtext|safe }}
                 </section>
             {% endif %}
 
             {% if related_tools %}
-                <section class="mt-10">
-                    <h2 class="section-title mb-4">{% trans "Similar tools" %}</h2>
-                    <div class="grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                <section class="detail-section">
+                    <h2 class="section-title">{% trans "Similar tools" %}</h2>
+                    <div class="card-grid">
                         {% for t in related_tools %}
-                            <a href="{% url 'catalog:detail' slug=t.slug %}"
-                               class="card border rounded-md hover:shadow-xl transition-shadow h-full">
-                                <div class="card-body">
-                                    <div class="flex items-center gap-3">
-                                        <div class="avatar">
-                                            {% if t.logo %}
-                                                <div class="w-10 h-10 rounded-full">
-                                                    <img src="{{ t.logo.url }}" alt="{{ t.name }}" loading="lazy" decoding="async" width="40" height="40">
-                                                </div>
-                                            {% else %}
-                                                <div class="w-10 h-10 rounded-full ring-1 ring-base-300">
-                                                    <div class="flex h-full w-full items-center justify-center bg-base-200 text-lg font-semibold">
-                                                        {{ t.name|first|upper }}
-                                                    </div>
-                                                </div>
-                                            {% endif %}
-                                        </div>
-                                        <div>
-                                            <h3 class="font-semibold leading-tight">{{ t.name }}</h3>
-                                            {% if t.vendor %}<p class="text-sm opacity-70">{{ t.vendor }}</p>{% endif %}
-                                        </div>
-                                    </div>
-                                    {% if t.short_description %}
-                                        <p class="opacity-80 mt-3 line-clamp-2">{{ t.short_description|richtext|safe|truncatewords_html:12 }}</p>{% endif %}
-                                    <div class="card-actions mt-4 justify-between items-center">
-                                        {% if t.rating %}
-                                            <span class="badge badge-primary badge-outline"
-                                                  aria-label="{% trans "Rating" %}">{{ t.rating }}★
-                                            </span>
-                                        {% endif %}
-                                        <span class="btn btn-sm btn-block btn-primary">{% trans "Details" %}</span>
-                                    </div>
-                                </div>
-                            </a>
+                            {% include "partials/_tool_card.html" %}
                         {% endfor %}
                     </div>
                 </section>

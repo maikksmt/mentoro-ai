@@ -1,0 +1,8 @@
+{# The six content areas, in the same order everywhere. #}
+{% load i18n %}
+{% include "partials/_nav_link.html" with section="guides" url_name="guides:list" kind="guide" label=_("Guides") %}
+{% include "partials/_nav_link.html" with section="prompts" url_name="prompts:list" kind="prompt" label=_("Prompts") %}
+{% include "partials/_nav_link.html" with section="catalog" url_name="catalog:list" kind="tool" label=_("Tools") %}
+{% include "partials/_nav_link.html" with section="compare" url_name="compare:index" kind="comparison" label=_("Comparisons") %}
+{% include "partials/_nav_link.html" with section="usecases" url_name="usecases:list" kind="usecase" label=_("Use cases") %}
+{% include "partials/_nav_link.html" with section="glossary" url_name="glossary:list" kind="glossary" label=_("Glossary") %}

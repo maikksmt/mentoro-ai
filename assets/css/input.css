@@ -1,7 +1,19 @@
 @import "tailwindcss";
 
+/* Tests, tools and documents name classes too, but no page is built from them. */
+@source not "../../e2e";
+@source not "../../docs";
+@source not "../../**/tests/**";
+@source not "../../*.md";
+@source not "../../static/js/klaro";
+
 @plugin "@tailwindcss/typography";
-@plugin "daisyui";
+/* Parts no page uses. Tailwind finds their names as ordinary words in the
+   code and would otherwise ship them. */
+@plugin "daisyui" {
+    exclude: calendar, carousel, chat, countdown, diff, dock, fab, filter, hero, mask, mockup, radialprogress, range,
+        rating, stack, stat, steps, timeline, validator;
+}
 
 @plugin "daisyui/theme" {
     name: "mentoroai-light";
@@ -9,25 +21,25 @@
     prefersdark: false;
     color-scheme: "light";
     --color-base-100: oklch(100% 0 0);
-    --color-base-200: oklch(93% 0 0);
-    --color-base-300: oklch(87% 0 0);
+    --color-base-200: oklch(96.8% 0.004 260);
+    --color-base-300: oklch(89% 0.009 260);
     --color-base-content: oklch(22.389% 0.031 278.072);
     --color-primary: oklch(48% 0.17 241.966);
     --color-primary-content: oklch(100% 0 0);
-    --color-secondary: oklch(55% 0.046 257.417);
+    --color-secondary: oklch(47% 0.046 257.417);
     --color-secondary-content: oklch(100% 0 0);
     --color-accent: oklch(48% 0.14 184.704);
     --color-accent-content: oklch(100% 0 0);
-    --color-neutral: oklch(0% 0 0);
+    --color-neutral: oklch(27% 0.025 265);
     --color-neutral-content: oklch(100% 0 0);
-    --color-info: oklch(60% 0.126 221.723);
+    --color-info: oklch(50% 0.11 230);
     --color-info-content: oklch(100% 0 0);
-    --color-success: oklch(62% 0.194 149.214);
+    --color-success: oklch(47% 0.12 150);
     --color-success-content: oklch(100% 0 0);
     --color-warning: oklch(85% 0.199 91.936);
     --color-warning-content: oklch(0% 0 0);
-    --color-error: oklch(70% 0.191 22.216);
-    --color-error-content: oklch(0% 0 0);
+    --color-error: oklch(52% 0.19 25);
+    --color-error-content: oklch(100% 0 0);
     --radius-selector: 0.5rem;
     --radius-field: 0.5rem;
     --radius-box: 0.75rem;
@@ -44,26 +56,26 @@
     default: false;
     prefersdark: false;
     color-scheme: "dark";
-    --color-base-100: oklch(24.353% 0 0);
-    --color-base-200: oklch(17% 0 0);
-    --color-base-300: oklch(9% 0 0);
-    --color-base-content: oklch(84.87% 0 0);
-    --color-primary: oklch(60% 0.17 241.966);
+    --color-base-100: oklch(21.5% 0.012 265);
+    --color-base-200: oklch(26% 0.014 265);
+    --color-base-300: oklch(37% 0.016 265);
+    --color-base-content: oklch(90% 0.006 265);
+    --color-primary: oklch(74% 0.125 241.966);
     --color-primary-content: oklch(16% 0.05 241.966);
-    --color-secondary: oklch(64.092% 0.027 229.389);
+    --color-secondary: oklch(74% 0.027 229.389);
     --color-secondary-content: oklch(12.818% 0.005 229.389);
-    --color-accent: oklch(55% 0.16 184.704);
+    --color-accent: oklch(74% 0.11 184.704);
     --color-accent-content: oklch(14% 0.04 184.704);
-    --color-neutral: oklch(27.441% 0.013 253.041);
-    --color-neutral-content: oklch(85.488% 0.002 253.041);
-    --color-info: oklch(62.616% 0.143 240.033);
+    --color-neutral: oklch(32% 0.016 265);
+    --color-neutral-content: oklch(94% 0.004 265);
+    --color-info: oklch(76% 0.1 230);
     --color-info-content: oklch(12.523% 0.028 240.033);
-    --color-success: oklch(70.226% 0.094 156.596);
+    --color-success: oklch(79% 0.11 156.596);
     --color-success-content: oklch(14.045% 0.018 156.596);
-    --color-warning: oklch(77.482% 0.115 81.519);
+    --color-warning: oklch(82% 0.115 81.519);
     --color-warning-content: oklch(15.496% 0.023 81.519);
-    --color-error: oklch(51.61% 0.146 29.674);
-    --color-error-content: oklch(90.322% 0.029 29.674);
+    --color-error: oklch(74% 0.13 25);
+    --color-error-content: oklch(16% 0.03 25);
     --radius-selector: 0.5rem;
     --radius-field: 0.5rem;
     --radius-box: 0.75rem;
@@ -111,13 +123,32 @@
         font-display: swap;
     }
 
-    /* Inter 400–700 */
+    /* Inter 400–700. The -latin files hold what German and English texts need
+       and are a fifth of the size; the browser fetches the complete file only
+       for a page with other characters. */
+    @font-face {
+        font-family: 'Inter';
+        src: url('/static/fonts/inter/Inter-Regular-latin.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-017F, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+2713, U+FEFF, U+FFFD;
+    }
     @font-face {
         font-family: 'Inter';
         src: url('/static/fonts/inter/Inter-Regular.woff2') format('woff2');
         font-weight: 400;
         font-style: normal;
         font-display: swap;
+        unicode-range: U+0180-02C5, U+02C7-02D9, U+02DB, U+02DD-1FFF, U+2070-2073, U+2075-20AB, U+20AD-2121, U+2123-218F, U+2194-2211, U+2213-2214, U+2216-2712, U+2714-FEFE;
+    }
+    @font-face {
+        font-family: 'Inter';
+        src: url('/static/fonts/inter/Inter-Medium-latin.woff2') format('woff2');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-017F, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+2713, U+FEFF, U+FFFD;
     }
     @font-face {
         font-family: 'Inter';
@@ -125,6 +156,15 @@
         font-weight: 500;
         font-style: normal;
         font-display: swap;
+        unicode-range: U+0180-02C5, U+02C7-02D9, U+02DB, U+02DD-1FFF, U+2070-2073, U+2075-20AB, U+20AD-2121, U+2123-218F, U+2194-2211, U+2213-2214, U+2216-2712, U+2714-FEFE;
+    }
+    @font-face {
+        font-family: 'Inter';
+        src: url('/static/fonts/inter/Inter-SemiBold-latin.woff2') format('woff2');
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-017F, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+2713, U+FEFF, U+FFFD;
     }
     @font-face {
         font-family: 'Inter';
@@ -132,6 +172,15 @@
         font-weight: 600;
         font-style: normal;
         font-display: swap;
+        unicode-range: U+0180-02C5, U+02C7-02D9, U+02DB, U+02DD-1FFF, U+2070-2073, U+2075-20AB, U+20AD-2121, U+2123-218F, U+2194-2211, U+2213-2214, U+2216-2712, U+2714-FEFE;
+    }
+    @font-face {
+        font-family: 'Inter';
+        src: url('/static/fonts/inter/Inter-Bold-latin.woff2') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-017F, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+2713, U+FEFF, U+FFFD;
     }
     @font-face {
         font-family: 'Inter';
@@ -139,15 +188,33 @@
         font-weight: 700;
         font-style: normal;
         font-display: swap;
+        unicode-range: U+0180-02C5, U+02C7-02D9, U+02DB, U+02DD-1FFF, U+2070-2073, U+2075-20AB, U+20AD-2121, U+2123-218F, U+2194-2211, U+2213-2214, U+2216-2712, U+2714-FEFE;
     }
 
     /* JetBrains Mono 400–600 */
+    @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('/static/fonts/jetbrains/JetBrainsMono-Regular-latin.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-017F, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+2713, U+FEFF, U+FFFD;
+    }
     @font-face {
         font-family: 'JetBrains Mono';
         src: url('/static/fonts/jetbrains/JetBrainsMono-Regular.woff2') format('woff2');
         font-weight: 400;
         font-style: normal;
         font-display: swap;
+        unicode-range: U+0180-02C5, U+02C7-02D9, U+02DB, U+02DD-1FFF, U+2070-2073, U+2075-20AB, U+20AD-2121, U+2123-218F, U+2194-2211, U+2213-2214, U+2216-2712, U+2714-FEFE;
+    }
+    @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('/static/fonts/jetbrains/JetBrainsMono-SemiBold-latin.woff2') format('woff2');
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-017F, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+2713, U+FEFF, U+FFFD;
     }
     @font-face {
         font-family: 'JetBrains Mono';
@@ -155,6 +222,7 @@
         font-weight: 600;
         font-style: normal;
         font-display: swap;
+        unicode-range: U+0180-02C5, U+02C7-02D9, U+02DB, U+02DD-1FFF, U+2070-2073, U+2075-20AB, U+20AD-2121, U+2123-218F, U+2194-2211, U+2213-2214, U+2216-2712, U+2714-FEFE;
     }
 }
 
@@ -172,11 +240,24 @@
 }
 
 
-/*!* -------------------------------------*/
-/*   3) GLOBAL DEFAULT FONT ASSIGNMENTS*/
-/*--------------------------------------*!*/
+/* ===========================================================
+   3) BASE
+
+   Rules below that style a component are deliberately not wrapped in
+   `@layer components`: the compiled file keeps layers as real cascade
+   layers, and any unlayered rule beats any layered one. DaisyUI and
+   Typography ship unlayered rules, so ours have to be unlayered too.
+
+   The full design system is documented in DESIGN.md.
+   =========================================================== */
 
 @layer base {
+    html {
+        scroll-padding-top: 5.5rem;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
     body {
         font-family: var(--font-sans);
         line-height: 1.65;
@@ -186,247 +267,216 @@
     h1, h2, h3, h4, h5, h6 {
         font-family: var(--font-heading);
         color: inherit;
+        text-wrap: balance;
     }
 
     code, pre {
         font-family: var(--font-mono);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* The focus target of the skip link is the whole page: no ring around it. */
+#main-content:focus {
+    outline: none;
+}
+
+/* Large text on a narrow screen: at 320px and twice the text size, a line
+   holds about eight letters. Nothing here changes a page that has the room.
+
+   - A word breaks only where it would otherwise leave the screen.
+   - Distances measured in text size stop growing at a share of the screen.
+   - Labels and buttons may take a second line. */
+body {
+    overflow-wrap: anywhere;
+}
+
+/* A column of a table would rather shrink to single letters than scroll. */
+table,
+.tox {
+    overflow-wrap: break-word;
+}
+
+:is(h1, h2, h3) {
+    hyphens: auto;
+}
+
+:root {
+    --page-gutter: min(1rem, 5vw);
+}
+
+#main-content,
+.studio-main {
+    padding-inline: var(--page-gutter);
+}
+
+.btn:not(.sr-only),
+.badge {
+    max-width: 100%;
+    height: auto;
+    min-height: var(--size);
+    white-space: normal;
+}
+
+.badge {
+    line-height: 1.25;
+}
+
+.btn-square,
+.btn-circle {
+    flex-shrink: 0;
+}
+
+/* ===========================================================
+   4) TYPOGRAPHY
+   =========================================================== */
+
+.page-title,
+.prose :where(h1) {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 1rem + 3.4vw, 1.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+.page-lead {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+/* Headings from templates and from the rich text share one size per level. */
+.section-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.375rem;
+    line-height: 1.25;
+}
+
+@media (min-width: 768px) {
+    .page-title,
+    .prose :where(h1) {
+        font-size: 2.375rem;
+        line-height: 1.12;
+    }
+
+    .page-lead {
+        font-size: 1.1875rem;
+    }
+
+    .section-title {
+        font-size: 1.625rem;
+    }
+}
+
+/* The reading measure. `ch` is the width of a zero, which is wider than the
+   average letter: 60ch are about 75 characters of running text. Everything on
+   a detail page that belongs to the text - path, title, details, body - uses
+   the same width and the same font size, so it shares one left edge. */
+.reading-column,
+.detail-reading-header {
+    margin-inline: auto;
+}
+
+.reading-column.prose,
+.detail-reading-header {
+    max-width: 60ch;
+}
+
+@media (min-width: 768px) {
+    .reading-column.prose,
+    .detail-reading-header {
+        font-size: 1.0625rem;
+    }
+}
+
+.reading-column.prose.is-start {
+    margin-inline: 0;
+}
+
+/* Same width as the text below in spite of the larger type. */
+@media (min-width: 768px) {
+    .reading-column.prose.page-lead {
+        max-width: 53.7ch;
+        font-size: 1.1875rem;
     }
 }
 
 @layer utilities {
     @supports (color: color-mix(in oklab, red, red)) {
         :root .prose {
-            --tw-prose-body: color-mix(in oklab, var(--color-base-content) 90%, transparent);
-            --tw-prose-lead: color-mix(in oklab, var(--color-base-content) 90%, transparent);
+            --tw-prose-body: color-mix(in oklab, var(--color-base-content) 92%, transparent);
+            --tw-prose-lead: color-mix(in oklab, var(--color-base-content) 92%, transparent);
+            --tw-prose-links: var(--color-primary);
+            --tw-prose-bullets: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+            --tw-prose-counters: color-mix(in oklab, var(--color-base-content) 75%, transparent);
+            --tw-prose-hr: var(--color-base-300);
+            --tw-prose-th-borders: color-mix(in oklab, var(--color-base-content) 35%, transparent);
+            --tw-prose-td-borders: var(--color-base-300);
+            --tw-prose-quote-borders: var(--color-base-300);
+            --tw-prose-captions: color-mix(in oklab, var(--color-base-content) 75%, transparent);
         }
     }
 }
 
-/* ===========================================================
-   Beta 9.4 – Typography hierarchy & reading column
-   Small semantic classes, not a blind h1-h6 override: card-title,
-   footer-title, modal titles and nav text are untouched because
-   none of them carry these classes. `.prose :where(h2/h3)` only
-   resizes headings that are actually inside a `.prose` scope
-   (editorial richtext), using the same zero-specificity :where()
-   trick Tailwind Typography itself uses, so it never fights a
-   directly-applied utility class outside that scope.
-
-   Deliberately NOT wrapped in `@layer components`: this build's
-   compiled output keeps @layer blocks as real CSS cascade layers,
-   and @tailwindcss/typography's own `.prose` rules (e.g. its
-   `max-width: 65ch`) are unlayered. Per the cascade-layers spec,
-   ANY unlayered rule beats ANY layered rule regardless of
-   specificity - a layered `.reading-column.prose` selector still
-   lost to unlayered `.prose` even with higher specificity. Keeping
-   this block unlayered (like the DaisyUI/Typography output it has
-   to compete with) was verified in-browser to be the only way to
-   reliably win the cascade, not just read correctly from source. */
-.page-title {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.875rem; /* 30px */
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+.prose {
 }
 
-@media (min-width: 768px) {
-    .page-title {
-        font-size: 2.5rem; /* 40px */
-        line-height: 1.1;
-    }
+.prose :where(p, li):not(:where([class~="not-prose"] *)) {
+    text-wrap: pretty;
 }
 
-/* Intro/lead paragraph directly under a page or detail title.
-   Sits between the title and the long-form body: a bit larger
-   than body text, but clearly not body text itself. */
-.page-lead {
-    font-size: 1.0625rem; /* 17px */
-    line-height: 1.6;
-}
-
-@media (min-width: 768px) {
-    .page-lead {
-        font-size: 1.1875rem; /* 19px */
-    }
-}
-
-/* Section-level H2 used by template-authored headings that sit
-   outside the prose scope: Related/Similar/Suitable-tools/
-   Detailed-comparison section headings. Matched 1:1 to the
-   .prose h2 size below so a page never shows two different
-   "H2 sizes" depending on whether a heading came from richtext
-   or from the template. */
-.section-title {
-    font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: 1.5rem; /* 24px */
+.prose :where(h2):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    font-size: 1.375rem;
     line-height: 1.25;
 }
 
-@media (min-width: 768px) {
-    .section-title {
-        font-size: 1.75rem; /* 28px */
-    }
-}
-
-/* Reading column: the actual long-form text measure. Width only
-   (no color/spacing side effects) so it composes with .prose
-   instead of replacing it. ch is font-relative on purpose - no
-   hard pixel value - so it stays correct if body copy ever
-   changes size.
-
-   Beta 9.5 fix: this rule always said "centered .detail-shell parent"
-   in the comment above but never actually added the margin that
-   centers it - .reading-column only ever constrained the width, so a
-   block element with a max-width and no margin sits flush at the
-   *start* of its container by default. Inside the wider max-w-5xl
-   shell that left the whole article hugging the left edge with a
-   large empty gap on the right - confirmed from a real screenshot of
-   the German guide detail page in dark mode. margin-inline: auto
-   centers the block; it does not touch text-align, so text inside
-   stays left-aligned exactly as required.
-
-   Written as .reading-column.prose (not .reading-column alone) so
-   its specificity (two classes) beats plain `.prose` should the two
-   ever tie on layer; see the file-level note above for why staying
-   unlayered is what actually makes it win here.
-
-   55ch, not 70ch: the `ch` unit is defined by the width of the "0"
-   glyph, which in Inter is noticeably wider than the average
-   running-text character. Measured against real article text at
-   the actual rendered font, 70ch produced ~84 characters/line -
-   short of the ~68-72 target - while 55ch lands at ~70. Verified
-   at both the 16px mobile and 17px desktop body size. */
-.reading-column {
-    margin-inline: auto;
-}
-
-.reading-column.prose {
-    max-width: 70ch;
-}
-
-/* Beta 9.5: breadcrumb/title/meta/lead sit above the prose article on
-   Guide, Prompt and Use Case (breadcrumbs are a sibling of <article>,
-   not inside it) and, on Comparison, the whole header is outside the
-   narrowed intro/body blocks. .detail-reading-header gives that
-   content the same width and centering as .reading-column so
-   breadcrumb, title and meta land on the same visual axis as the
-   body below them, without pulling in .prose's typography/color
-   overrides (breadcrumbs and the comparison header are plain nav/
-   heading markup, not richtext). The desktop font-size bump matches
-   .reading-column.prose's so both resolve the same `ch` width at the
-   same viewport - without it the two would be computed against
-   different ambient font sizes (16px vs 17px) and drift a few
-   percent apart, reintroducing a small version of the same
-   misalignment this slice fixes. */
-.detail-reading-header {
-    max-width: 55ch;
-    margin-inline: auto;
+.prose :where(h3):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    font-size: 1.1875rem;
+    line-height: 1.3;
 }
 
 @media (min-width: 768px) {
-    .detail-reading-header {
-        font-size: 1.0625rem;
+    .prose :where(h2):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+        font-size: 1.625rem;
+    }
+
+    .prose :where(h3):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+        font-size: 1.3125rem;
     }
 }
 
-/* Heading sizes for headings that render *inside* a .prose scope -
-   both author-written richtext headings (TinyMCE h2/h3) and bare
-   template headings like "What this tool can do". Low-specificity
-   :where() means this never overrides a directly-applied utility
-   class on a heading that sits outside .prose (e.g. the
-   .section-title headings above, which are not inside .prose). */
-.prose :where(h2):not(:where([class~="not-prose"] *)) {
-    font-size: 1.5rem; /* 24px, matches .section-title */
-    line-height: 1.25;
+.prose .btn {
+    text-decoration: none;
 }
 
-.prose :where(h3):not(:where([class~="not-prose"] *)) {
-    font-size: 1.25rem; /* 20px */
-    line-height: 1.25;
+/* Beside its symbol while the text has room for a word, below it otherwise. */
+.prose .alert {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    text-align: start;
+    padding-inline: var(--page-gutter);
 }
 
-@media (min-width: 768px) {
-    .prose :where(h2):not(:where([class~="not-prose"] *)) {
-        font-size: 1.75rem; /* 28px */
-    }
-
-    .prose :where(h3):not(:where([class~="not-prose"] *)) {
-        font-size: 1.375rem; /* 22px */
-    }
+.prose .alert > div {
+    flex: 1 1 8rem;
 }
-
-/* Long-form body copy reads slightly larger on bigger screens. Set
-   on the reading column's own font-size (not body/html) so only
-   article copy grows - nav, cards and footer are untouched, and
-   .prose's own em-based children (p, li, ...) scale with it. */
-@media (min-width: 768px) {
-    .reading-column.prose {
-        font-size: 1.0625rem; /* 17px */
-    }
-}
-
-
-/*!* -------------------------------------*/
-/*   4) TYPE SCALE — Utility-like classes*/
-/*   (Optional, aber für MentoroAI perfekt)*/
-/*--------------------------------------*!*/
-
-/*@layer base {*/
-/*    h1 {*/
-/*        font-size: 2.5rem;*/
-/*        font-weight: 700;*/
-/*        line-height: 1.2;*/
-/*    }*/
-
-/*    h2 {*/
-/*        font-size: 2rem;*/
-/*        font-weight: 600;*/
-/*        line-height: 1.25;*/
-/*    }*/
-
-/*    h3 {*/
-/*        font-size: 1.5rem;*/
-/*        font-weight: 600;*/
-/*        line-height: 1.35;*/
-/*    }*/
-
-/*    h4 {*/
-/*        font-size: 1.25rem;*/
-/*        font-weight: 500;*/
-/*        line-height: 1.4;*/
-/*    }*/
-
-/*    h5 {*/
-/*        font-size: 1.125rem;*/
-/*        font-weight: 500;*/
-/*        line-height: 1.45;*/
-/*    }*/
-
-/*    h6 {*/
-/*        font-size: 1rem;*/
-/*        font-weight: 400;*/
-/*        line-height: 1.5;*/
-/*    }*/
-
-/*    .lead {*/
-/*        font-size: 1.25rem;*/
-/*        line-height: 1.7;*/
-/*        font-weight: 400;*/
-/*    }*/
-
-/*    small {*/
-/*        font-size: 0.875rem;*/
-/*        line-height: 1.55;*/
-/*    }*/
-/*}*/
-
-
-/* -----------------------------------------
-   Richtext / TinyMCE specific
------------------------------------------- */
-
 
 .prose .alert * {
     margin: 0 !important;
@@ -434,7 +484,57 @@
     border: 0 !important;
 }
 
+/* A wide table scrolls inside its own frame instead of widening the page.
+   static/js/site.js adds the frame, so stored content stays as it is. */
+/* The shadows at the edges show that there is more to scroll to. */
+.table-scroll {
+    overflow-x: auto;
+    margin-block: 1.5em;
+    background:
+        linear-gradient(to right, var(--color-base-100) 40%, transparent) left / 2.5rem 100% no-repeat local,
+        linear-gradient(to left, var(--color-base-100) 40%, transparent) right / 2.5rem 100% no-repeat local,
+        linear-gradient(to right, color-mix(in oklab, var(--color-base-content) 22%, transparent), transparent) left / 0.75rem 100% no-repeat scroll,
+        linear-gradient(to left, color-mix(in oklab, var(--color-base-content) 22%, transparent), transparent) right / 0.75rem 100% no-repeat scroll;
+}
 
+/* Examples are mostly prompts, so long lines wrap instead of being cut off. */
+.prose pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.code-frame {
+    position: relative;
+}
+
+.code-frame > .btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+}
+
+.code-frame > pre {
+    padding-top: 3rem;
+}
+
+.prose blockquote {
+    quotes: auto;
+}
+
+:is(.input, .textarea)::placeholder,
+.input input::placeholder {
+    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+}
+
+.table-scroll > table {
+    margin-block: 0;
+    min-width: 32rem;
+}
+
+/* -----------------------------------------
+   Classes published rich text may contain. Stored content keeps them, so
+   they stay in the build even where no template uses them.
+------------------------------------------ */
 /* Basic Layout: flex + grid */
 @source inline("flex inline-flex grid");
 @source inline("{sm:,md:,lg:,xl:,2xl:}{flex,grid}");
@@ -504,91 +604,164 @@
 @source inline("text-{base-content,primary,secondary,accent,info,success,warning,error}");
 @source inline("text-base-content/80");
 
-/* === Globale Basis-Schriftgröße; alles rem-basiert skaliert mit === */
 :root {
-    --font-size-root: 16px;
+    --font-size-root: 100%;
 }
 
 html {
     font-size: var(--font-size-root);
 }
 
-@media (hover: none) {
-    .copy-btn {
-        opacity: 0.8 !important;
-    }
+/* ===========================================================
+   5) CONTENT TYPES
+
+   MentoroAI's signature: each kind of content has one colour and one icon,
+   and both mean the same thing everywhere - entry, card, page head, search
+   result. The colour is dark (light theme) or light (dark theme) enough to
+   carry text; the icon makes sure it never carries meaning alone.
+   =========================================================== */
+
+[data-theme="mentoroai-light"] {
+    --glossary: oklch(47% 0.09 95);
+    --tool: oklch(47% 0.085 205);
+    --guide: oklch(47% 0.19 295);
+    --usecase: oklch(46% 0.11 152);
+    --prompt: oklch(50% 0.15 42);
+    --compare: oklch(48% 0.18 355);
 }
 
-/* Beta 9.3: restoring the 16px root baseline means the navbar's six controls
-   (hamburger, brand logo, search, theme toggle, login, language select)
-   together need ~456px - more than fits on any phone in portrait mode, not
-   just the narrowest ones. Two problems compound this below 640px:
-   1) .navbar-start/.navbar-end are DaisyUI defaults fixed at width:50% each,
-      so the hamburger+logo overflowed their 50% share into .navbar-end,
-      visually overlapping the search icon. Sizing both to their content
-      instead (with the row's own space-between) keeps start-content flush
-      left and end-content flush right.
-   2) Even content-sized, the combined row is still wider than the viewport
-      on phones. Letting the row wrap wraps navbar-end onto its own line
-      below navbar-start - every control stays fully visible and reachable,
-      no control is removed or resized, and nothing is redesigned.
-   Desktop (>640px) is untouched - DaisyUI's 50/50 split already fits there
-   and was never affected by the mobile root override. */
-@media (max-width: 640px) {
+[data-theme="mentoroai-dark"] {
+    --glossary: oklch(82% 0.1 95);
+    --tool: oklch(80% 0.09 205);
+    --guide: oklch(77% 0.12 295);
+    --usecase: oklch(80% 0.12 152);
+    --prompt: oklch(78% 0.12 48);
+    --compare: oklch(77% 0.13 355);
+}
+
+.btn-glossary, .badge-glossary, .kind-glossary, [data-kind="glossary"] { --intent: var(--glossary); }
+.btn-tool, .badge-tool, .kind-tool, [data-kind="tools"] { --intent: var(--tool); }
+.btn-guide, .badge-guide, .kind-guide, [data-kind="guides"] { --intent: var(--guide); }
+.btn-usecase, .badge-usecase, .kind-usecase, [data-kind="usecases"] { --intent: var(--usecase); }
+.btn-prompt, .badge-prompt, .kind-prompt, [data-kind="prompts"] { --intent: var(--prompt); }
+.btn-compare, .badge-compare, .kind-compare, [data-kind="comparisons"] { --intent: var(--compare); }
+
+.badge.badge-glossary,
+.badge.badge-tool,
+.badge.badge-guide,
+.badge.badge-usecase,
+.badge.badge-prompt,
+.badge.badge-compare {
+    border-color: transparent;
+    background-color: color-mix(in oklab, var(--intent) 12%, var(--color-base-100));
+    color: var(--intent);
+    font-weight: 500;
+}
+
+.kind-icon {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-field);
+    background-color: color-mix(in oklab, var(--intent) 13%, var(--color-base-100));
+    color: var(--intent);
+}
+
+.kind-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--intent);
+    font-weight: 600;
+}
+
+/* ===========================================================
+   6) NAVIGATION
+   =========================================================== */
+
+.navbar {
+    flex-wrap: wrap;
+    min-height: 3.75rem;
+    padding: 0.25rem min(0.75rem, 4vw);
+    border-bottom: 1px solid var(--color-base-300);
+    box-shadow: none;
+}
+
+.navbar-start,
+.navbar-end {
+    width: auto;
+}
+
+.navbar-start {
+    margin-right: auto;
+}
+
+.navbar-end {
+    gap: 0.25rem;
+}
+
+.navbar .btn-circle {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+@media (min-width: 1024px) {
     .navbar {
-        justify-content: space-between;
-        flex-wrap: wrap;
+        padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 1rem));
     }
 
     .navbar-start,
     .navbar-end {
-        width: auto;
+        flex: 1 0 0;
+    }
+
+    .navbar-start {
+        margin-right: 0;
+        margin-left: -0.5rem;
     }
 }
 
-/* ===========================================================
-   Beta 9.5 - Unified navigation, mobile surface, footer
-   =========================================================== */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-field);
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
 
-/* Global nav item: the six primary-nav links previously used
-   btn-{category} btn-soft, so every link was a full-color surface
-   (six competing hues visible at once). This slice removes those two
-   classes from the nav templates and adds .global-nav-item alongside
-   the DaisyUI btn-ghost variant instead - inactive links get
-   btn-ghost's own neutral hover for free, and only the *active* link
-   gets a calm, single-brand-color treatment.
+.global-nav-item {
+    font-weight: 500;
+}
 
-   Deliberately unlayered (not @layer components), same reasoning as
-   the .reading-column fix above: DaisyUI's own .btn-active rule sets
-   --btn-bg directly, and this needs to reliably win regardless of
-   which cascade layer DaisyUI's compiled output happens to occupy -
-   verified in-browser, not assumed from source.
-
-   .btn-active itself is left exactly where the existing markup and
-   tests expect it (content/tests/test_navigation.py,
-   test_sticky_navbar.py both assert on the literal "btn-active"
-   string and its position relative to aria-current="page") - this
-   only restyles what that combination looks like for nav items.
-   Category classes/variables are untouched; cards, badges and
-   card-headers elsewhere still use them exactly as before. */
 .global-nav-item.btn-active {
-    background-color: color-mix(in oklab, var(--color-primary) 16%, transparent);
+    border-color: transparent;
+    background-color: color-mix(in oklab, var(--color-primary) 13%, transparent);
     color: var(--color-primary);
 }
 
-/* Mobile dropdown surface: a visible border turns the menu into a
-   clearly bordered panel instead of relying on shadow alone. */
 #mobile-nav-menu {
+    width: min(20rem, calc(100vw - 1.5rem));
     border: 1px solid var(--color-base-300);
 }
 
-/* Scrim behind the open mobile menu. Sits above ordinary page content
-   but below the sticky navbar (z-100) and *far* below dropdown-content
-   (DaisyUI's z-999) - the trigger stays reachable and native <dialog>s
-   (search/roadmap render in the browser's top layer regardless of any
-   z-index) are unaffected either way. Visibility is toggled by the
-   existing mobile-nav script adding/removing one class - no new
-   animation dependency, same 0.2s ease already used for toasts. */
+#mobile-nav-menu .global-nav-item {
+    justify-content: flex-start;
+    gap: 0.75rem;
+    height: 2.75rem;
+    padding-inline: 0.75rem;
+    font-size: 1rem;
+}
+
+#mobile-nav-menu .kind-mark {
+    color: var(--intent);
+}
+
 #mobile-nav-scrim {
     z-index: 90;
     opacity: 0;
@@ -601,8 +774,48 @@ html {
     pointer-events: auto;
 }
 
+.site-footer {
+    margin-top: 4rem;
+    border-top: 1px solid var(--color-base-300);
+    background-color: var(--color-base-200);
+}
 
-/* --- Default (light theme) --- */
+.site-footer-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8rem, 50% - 1.5rem)), 1fr));
+    gap: 2rem 1.5rem;
+}
+
+@media (min-width: 1024px) {
+    .site-footer-links {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8rem, 25% - 1.5rem)), 1fr));
+    }
+}
+
+.site-footer-heading {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+.site-footer-link {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 2rem;
+    padding-block: 0.25rem;
+    line-height: 1.35;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+    color: color-mix(in oklab, var(--color-base-content) 82%, transparent);
+}
+
+.site-footer-link:hover {
+    color: var(--color-base-content);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 html[data-theme='mentoroai-light'] #github-logo {
     content: url("/static/img/github-mark.png");
 }
@@ -611,7 +824,6 @@ html[data-theme='mentoroai-light'] #github-logo[srcset] {
     content: url("/static/img/github-mark.svg");
 }
 
-/* --- Dark theme --- */
 html[data-theme='mentoroai-dark'] #github-logo {
     content: url("/static/img/github-mark-white.png");
 }
@@ -620,396 +832,454 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     content: url("/static/img/github-mark-white.svg");
 }
 
+.breadcrumbs {
+    padding-block: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+}
+
+.breadcrumbs > ul {
+    flex-wrap: wrap;
+    white-space: normal;
+}
+
+.breadcrumbs a {
+    padding-block: 0.125rem;
+}
+
 /* ===========================================================
-   MentoroAI – Category Color Extensions
-   Compatible with DaisyUI v5 / Tailwind v4
+   7) PAGE HEAD AND CARDS
    =========================================================== */
 
-/* === 1) Farbvariablen je Theme === */
-
-/* Light Theme */
-[data-theme="mentoroai-light"] {
-    --glossary: oklch(68% 0.13 120); /* türkis-grün */
-    --tool: oklch(67% 0.16 200); /* Teal */
-    --guide: oklch(62% 0.16 300); /* Violet */
-    --usecase: oklch(68% 0.14 170); /* Mint */
-    --prompt: oklch(70% 0.19 30); /* Orange */
-    --compare: oklch(66% 0.17 280); /* violett-blau */
-    --base-bg: var(--color-base-100);
-    --base-bg-strong: var(--color-base-200);
-    --base-text: var(--color-base-content);
-}
-
-/* Dark Theme */
-[data-theme="mentoroai-dark"] {
-    --glossary: oklch(60% 0.11 120);
-    --tool: oklch(58% 0.13 200);
-    --guide: oklch(54% 0.14 300);
-    --usecase: oklch(60% 0.12 170);
-    --prompt: oklch(62% 0.17 30);
-    --compare: oklch(58% 0.15 280);
-    --base-bg: var(--color-base-200);
-    --base-bg-strong: var(--color-base-300);
-    --base-text: var(--color-base-content);
-}
-
-/* ===========================================================
-   MentoroAI Category Styles (DaisyUI v5 / Tailwind v4)
-   works with variables for each Theme:
-   --glossary, --tool, --guide, --usecase, --prompt, --compare
-   and --base-bg, --base-bg-strong, --base-text
-   =========================================================== */
-
-@layer components {
-    /* 1) Intent-Bindung (eine Klasse → Farbe für alle Komponenten) */
-    .btn-glossary, .badge-glossary, .card-glossary, .card-header-glossary, .alert-glossary {
-        --intent: var(--glossary);
-    }
-
-    .btn-tool, .badge-tool, .card-tool, .card-header-tool, .alert-tool {
-        --intent: var(--tool);
-    }
-
-    .btn-guide, .badge-guide, .card-guide, .card-header-guide, .alert-guide {
-        --intent: var(--guide);
-    }
-
-    .btn-usecase, .badge-usecase, .card-usecase, .card-header-usecase, .alert-usecase {
-        --intent: var(--usecase);
-    }
-
-    .btn-prompt, .badge-prompt, .card-prompt, .card-header-prompt, .alert-prompt {
-        --intent: var(--prompt);
-    }
-
-    .btn-compare, .badge-compare, .card-compare, .card-header-compare, .alert-compare {
-        --intent: var(--compare);
-    }
-
-    /* 2) Buttons – DaisyUI nutzt --btn-color, Varianten bleiben intakt */
-    .btn[class*="btn-"] {
-        --btn-color: var(--intent);
-    }
-
-    /* 3) Cards – sichtbare Bordüre + dezente Body-Tönung */
-    .card[class*="card-"] {
-        @apply border rounded-lg overflow-hidden;
-        border-color: color-mix(in oklab, var(--intent) 80%, var(--base-bg));
-        background: color-mix(in oklab, var(--intent) 40%, var(--base-bg)); /* sehr leicht getönt */
-    }
-
-    /* 3a) Card-Header – gut sichtbare Tönung, angenehmer Verlauf */
-    .card-header-glossary,
-    .card-header-tool,
-    .card-header-guide,
-    .card-header-usecase,
-    .card-header-prompt,
-    .card-header-compare {
-        @apply p-2 font-semibold;
-        border-color: var(--intent);
-        background: linear-gradient(
-                to right,
-                color-mix(in oklab, var(--intent) 22%, var(--base-bg)) 0%,
-                color-mix(in oklab, var(--intent) 12%, var(--base-bg-strong)) 100%
-        );
-        color: oklch(24% 0 0);
-        display: block;
-    }
-
-    /* Optional: Header-Intensität steuerbar (einfach Klasse dazusetzen) */
-    .card-accent-soft .card-header-glossary,
-    .card-accent-soft .card-header-tool,
-    .card-accent-soft .card-header-guide,
-    .card-accent-soft .card-header-usecase,
-    .card-accent-soft .card-header-prompt,
-    .card-accent-soft .card-header-compare {
-        background: linear-gradient(
-                to right,
-                color-mix(in oklab, var(--intent) 18%, var(--base-bg)) 0%,
-                color-mix(in oklab, var(--intent) 10%, var(--base-bg-strong)) 100%
-        );
-    }
-
-    .card-accent-solid .card-header-glossary,
-    .card-accent-solid .card-header-tool,
-    .card-accent-solid .card-header-guide,
-    .card-accent-solid .card-header-usecase,
-    .card-accent-solid .card-header-prompt,
-    .card-accent-solid .card-header-compare {
-        background: linear-gradient(
-                to right,
-                color-mix(in oklab, var(--intent) 28%, var(--base-bg)) 0%,
-                color-mix(in oklab, var(--intent) 16%, var(--base-bg-strong)) 100%
-        );
-    }
-
-    .card-accent-none .card-header-glossary,
-    .card-accent-none .card-header-tool,
-    .card-accent-none .card-header-guide,
-    .card-accent-none .card-header-usecase,
-    .card-accent-none .card-header-prompt,
-    .card-accent-none .card-header-compare {
-        background: var(--base-bg);
-        color: var(--base-text);
-    }
-
-    /* 4) Badges – thematisch getönt */
-    /* Spezifität-Booster pro Kategorie (überstimmt .badge) */
-    .badge.badge-glossary,
-    .badge.badge-tool,
-    .badge.badge-guide,
-    .badge.badge-usecase,
-    .badge.badge-prompt,
-    .badge.badge-compare {
-        background-color: color-mix(in oklab, var(--intent) 20%, var(--base-bg)) !important;
-        border-color: color-mix(in oklab, var(--intent) 60%, var(--base-bg)) !important;
-    }
-
-    /*5) Alerts – universell nutzbar (z.B. .alert.alert-guide)*/
-    .alert[class*="alert-"] {
-        border-color: color-mix(in oklab, var(--intent) 60%, black);
-        background-color: color-mix(in oklab, var(--intent) 18%, var(--base-bg));
-        color: oklch(24% 0 0);
-    }
-}
-
-/* 6) Dark-Mode Feintuning
-   Beta 8.14: NOT wrapped in @media (prefers-color-scheme: dark).
-
-   The base .card-header-* / .alert-* rules above set color: oklch(24% 0 0)
-   (near-black) unconditionally; this block is what restores readable
-   contrast in the dark theme. Gating it on the OS preference meant it only
-   applied when the OS *also* asked for dark - but since Beta 8.3 the theme
-   is an explicit, persisted user choice (localStorage "mentoroai-theme"),
-   so [data-theme="mentoroai-dark"] can be active on a light-preference OS.
-   In that combination the section <h1> rendered oklch(0.24) on an
-   oklch(0.2435) header background - effectively invisible (WCAG 1.4.3
-   failure) on every list page (guides, prompts, use cases, comparisons,
-   tools, glossary), plus the category badges and alerts.
-
-   Keying off [data-theme="mentoroai-dark"] alone also matches the
-   convention this file already uses everywhere else, including the
-   @custom-variant dark definition at the top. */
-[data-theme="mentoroai-dark"] {
-    /* Header/Badge/Alert – kräftigerer Kontrast in Dark */
-
-    .badge.badge-glossary,
-    .badge.badge-tool,
-    .badge.badge-guide,
-    .badge.badge-usecase,
-    .badge.badge-prompt,
-    .badge.badge-compare,
-    .card-header-glossary,
-    .card-header-tool,
-    .card-header-guide,
-    .card-header-usecase,
-    .card-header-prompt,
-    .card-header-compare {
-        background-color: color-mix(in oklab, var(--intent) 80%, black);
-        color: white;
-        border-color: color-mix(in oklab, var(--intent) 65%, black);
-    }
-}
-
-
-/* ===========================================================
-   Verwendung im Template:
-   <a class="btn btn-tool btn-soft">Tools</a>
-   <a class="btn btn-guide btn-outline">Guides</a>
-   <div class="card card-usecase"><div class="card-header-usecase">...</div></div>
-   <span class="badge badge-prompt">Prompt</span>
-   =========================================================== */
-
-/* ===========================================================
-   Beta 9.6 - Unified editorial card family
-
-   One shared visual frame for every redactional teaser/list card
-   (guides, prompts, use cases, comparisons - list pages, homepage
-   latest content, and all four related-content sections), replacing
-   the previous _teaser_card.html/_guideitem_card.html duplicates and
-   four near-identical inline card blocks. Deliberately does not reuse
-   DaisyUI's own `.card`/`.card-body` classes (a fresh, dedicated name
-   avoids ever matching the existing `.card[class*="card-"]` category-
-   color selector above, which requires the literal `.card` class to
-   apply - these elements never carry it).
-
-   Rest state has a visible border and no shadow; hover/focus adds a
-   small, color-only elevation (no transform/scale) - matches the
-   "ruhig" rest / "kleine Elevation" hover pairing from Beta 9.6's
-   design brief. Tool cards, filters and category chips are untouched. */
-.editorial-card {
+.page-head {
     display: flex;
-    flex-direction: column;
+    gap: 0.875rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-head .page-lead {
+    margin-top: 0.375rem;
+    max-width: 60ch;
+    color: color-mix(in oklab, var(--color-base-content) 82%, transparent);
+}
+
+@media (min-width: 768px) {
+    .page-head {
+        gap: 1.125rem;
+        margin-bottom: 2rem;
+    }
+
+    .page-head .kind-icon {
+        width: 3rem;
+        height: 3rem;
+    }
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+}
+
+.card-grid.is-narrow {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+
+.prose .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+
+@media (min-width: 1024px) {
+    .card-grid {
+        gap: 1.25rem;
+    }
+}
+
+/* One frame for every card. The title's link covers the whole card; links
+   inside the card sit above it. */
+.editorial-card,
+.tool-card,
+.home-entry-card {
+    position: relative;
+    display: flex;
     height: 100%;
     border: 1px solid var(--color-base-300);
     border-radius: var(--radius-box);
     background-color: var(--color-base-100);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.editorial-card,
+.tool-card {
+    flex-direction: column;
 }
 
 .editorial-card:hover,
-.editorial-card:focus-within {
-    border-color: color-mix(in oklab, var(--color-primary) 35%, var(--color-base-300));
-    box-shadow: 0 6px 16px -8px color-mix(in oklab, var(--color-base-content) 35%, transparent);
+.tool-card:hover,
+.home-entry-card:hover {
+    border-color: color-mix(in oklab, var(--color-primary) 60%, var(--color-base-300));
+    background-color: color-mix(in oklab, var(--color-primary) 3%, var(--color-base-100));
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .editorial-card {
-        transition: none;
-    }
+.card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-box);
+}
+
+.card-link:focus-visible {
+    outline: none;
+}
+
+.card-link:focus-visible::after {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.card-above {
+    position: relative;
+    z-index: 1;
 }
 
 .editorial-card-body {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
-    padding: 1.25rem;
+    padding: 1.125rem 1.25rem;
 }
 
 .editorial-card-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.375rem 0.5rem;
-    font-size: 0.875rem; /* 14px */
-    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+    gap: 0.25rem 0.625rem;
+    font-size: 0.875rem;
+    color: color-mix(in oklab, var(--color-base-content) 76%, transparent);
+}
+
+.editorial-card-meta:first-child {
     margin-bottom: 0.5rem;
 }
 
-/* 18px matches the card-title size already established in Beta 9.4;
-   kept as an explicit rule here since this card no longer uses
-   DaisyUI's own `.card-title`. */
+/* The searched words in a result: weight and a tint, so that it is not only
+   the colour that sets them apart. */
+.editorial-card mark,
+dl mark {
+    @apply rounded-sm bg-primary/15 text-inherit font-semibold;
+}
+
 .editorial-card-title {
+    overflow-wrap: anywhere;
+    margin-bottom: 0.375rem;
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: 1.125rem;
     line-height: 1.3;
-    margin-bottom: 0.5rem;
+}
+
+.editorial-card:hover .card-link,
+.tool-card:hover .card-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
 }
 
 .editorial-card-intro {
-    font-size: 0.9375rem; /* 15px */
+    font-size: 0.9375rem;
     line-height: 1.5;
-    color: color-mix(in oklab, var(--color-base-content) 85%, transparent);
-    margin-bottom: 0.75rem;
+    color: color-mix(in oklab, var(--color-base-content) 86%, transparent);
 }
 
 .editorial-card-extra {
-    font-size: 0.8125rem; /* 13px */
-    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
-    margin-bottom: 0.75rem;
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
 }
 
-/* Pushes the CTA to the bottom of the flex column regardless of how
-   short the card's content is, so short cards never grow an empty gap
-   above a floating CTA and tall cards in the same grid row still line
-   up their CTAs on one baseline. */
+/* Pinned to the bottom, so the last lines of a row of cards align. */
 .editorial-card-action {
-    margin-top: auto;
-    padding-top: 0.75rem;
     display: flex;
-    justify-content: flex-end;
-    font-size: 0.9375rem;
-    font-weight: 500;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.875rem;
+    font-size: 0.875rem;
+}
+
+.editorial-card-action > a {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-weight: 600;
     color: var(--color-primary);
 }
 
+.tool-card {
+    padding: 1.125rem 1.25rem;
+}
+
+.tool-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.tool-card-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+}
+
+.tool-card-vendor {
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: color-mix(in oklab, var(--color-base-content) 76%, transparent);
+}
+
+.tool-card-text {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.tool-card-languages {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+}
+
+.tool-card-facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem 0.75rem;
+    margin-top: auto;
+    padding-top: 0.875rem;
+    font-size: 0.875rem;
+    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+}
+
+.tool-logo {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    overflow: hidden;
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-field);
+    background-color: var(--color-base-200);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.125rem;
+}
+
+.tool-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #fff;
+}
+
+.tool-logo.is-large {
+    width: 4rem;
+    height: 4rem;
+    font-size: 1.75rem;
+}
+
+.fact-free {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 500;
+    color: var(--color-success);
+}
+
+.tag-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-selector);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: var(--color-base-content);
+    background-color: var(--color-base-100);
+}
+
+.tag-link:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    grid-column: 1 / -1;
+    padding: 1.5rem;
+    border: 1px dashed color-mix(in oklab, var(--color-base-content) 30%, transparent);
+    border-radius: var(--radius-box);
+}
+
 /* ===========================================================
-   Beta 9.7 - Homepage priorities for returning users
+   8) HOME
+   =========================================================== */
 
-   Scoped strictly to the homepage (every selector starts with
-   .home-*), so nothing here can reach list pages, detail pages,
-   tool cards or the Beta 9.6 editorial-card family. Unlayered for
-   the same reason as the Beta 9.4/9.5/9.6 blocks above: this
-   build keeps @layer blocks as real cascade layers and DaisyUI's
-   own component rules behave as unlayered, so a layered override
-   would lose regardless of specificity. */
-
-/* Hero: the previous `hero min-h-[40vh]` grew its empty space with
-   the viewport - 360px of hero at 1440x900 but 432px at 1920x1080 -
-   which pushed "Current content" (the section returning users
-   actually come for) to ~2 viewport heights down on desktop and
-   ~4.3 on mobile. Fixed, responsive padding decouples hero height
-   from viewport height entirely: the hero now costs the same
-   vertical budget on a 1080p monitor as on a laptop. */
 .home-hero {
-    padding-block: 2rem;
-    text-align: center;
+    padding-block: 1.25rem 0.5rem;
 }
 
 @media (min-width: 768px) {
     .home-hero {
-        padding-block: 2.5rem;
+        padding-block: 2.5rem 1rem;
+    }
+
+    .home-hero .page-title {
+        font-size: 2.75rem;
+        max-width: 16ch;
     }
 }
 
-/* Consistent vertical rhythm between homepage sections, replacing
-   the ad-hoc mt-4/mt-8 mix. Homepage-only - the global section
-   spacing used by list and detail pages is untouched. */
+@media (min-width: 1024px) {
+    .home-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 20rem;
+        gap: 4rem;
+        align-items: end;
+    }
+}
+
+.home-paths {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    margin-top: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+    .home-paths {
+        flex-direction: column;
+        gap: 1rem;
+        margin: 0;
+    }
+
+    .home-paths > li + li {
+        padding-top: 1rem;
+        border-top: 1px solid var(--color-base-300);
+    }
+}
+
+.home-path-link {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    width: fit-content;
+    min-height: 2.25rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.home-path-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .home-section {
-    margin-top: 3rem;
+    margin-top: 2.5rem;
 }
 
 @media (min-width: 768px) {
     .home-section {
-        margin-top: 4rem;
+        margin-top: 3.5rem;
     }
 }
 
 .home-section-heading {
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: 1.5rem;
+    font-size: 1.375rem;
     line-height: 1.25;
     margin-bottom: 1rem;
 }
 
 @media (min-width: 768px) {
     .home-section-heading {
-        font-size: 1.75rem;
+        font-size: 1.625rem;
     }
 }
 
-/* Entry cards ("What can I find on MentoroAI?").
-
-   Before: six full-bleed category-colored buttons (btn-glossary,
-   btn-guide, ...) inside DaisyUI `.card` surfaces - visually the
-   loudest band on the page, louder than the actual content it was
-   supposed to point at. Now a calm, neutral surface shared by all
-   six, with the category color reduced to a thin top accent bar.
-   The global category tokens themselves are untouched and still
-   drive badges/headers everywhere else. */
-.home-entry-card {
+.search-field {
     display: flex;
-    flex-direction: column;
-    height: 100%;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid var(--color-base-300);
-    border-radius: var(--radius-box);
-    background-color: var(--color-base-100);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: 36rem;
 }
 
-/* Thin category accent instead of a full-color button surface. */
-.home-entry-card::before {
-    content: "";
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    height: 3px;
-    background-color: var(--intent, var(--color-primary));
+.search-field .input {
+    flex: 1 1 8rem;
+    min-width: 0;
+    height: 3rem;
+    font-size: 1rem;
 }
 
-.home-entry-card:hover,
-.home-entry-card:focus-visible {
-    border-color: color-mix(in oklab, var(--color-primary) 35%, var(--color-base-300));
-    box-shadow: 0 6px 16px -8px color-mix(in oklab, var(--color-base-content) 35%, transparent);
+.search-field .btn {
+    height: 3rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Two columns, then three; one fewer when enlarged text needs the room. */
+.home-entries {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.5rem, 50% - 1rem)), 1fr));
+    gap: 0.625rem;
+}
+
+@media (min-width: 1024px) {
+    .home-entries {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, max(17rem, 33.3% - 1rem)), 1fr));
+        gap: 1rem;
+    }
+}
+
+.home-entry-card {
+    gap: 0.875rem;
+}
+
+@media (max-width: 639px) {
     .home-entry-card {
-        transition: none;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.625rem 0.5rem;
+    }
+
+    .home-entry-card .kind-icon {
+        width: 1.25rem;
+        height: auto;
+        background: none;
+    }
+
+    .home-entry-card-title {
+        font-size: 0.875rem;
+    }
+
+    .home-entry-card-meta {
+        font-size: 0.8125rem;
+    }
+
+    .home-entry-card-desc,
+    .home-entry-card-action {
+        display: none;
+    }
+}
+
+@media (min-width: 640px) {
+    .home-entry-card {
+        padding: 1rem 1.125rem;
     }
 }
 
@@ -1017,91 +1287,96 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
-    padding: 1.25rem;
+    min-width: 0;
+}
+
+.home-entry-card-title,
+.home-entry-card-meta {
+    hyphens: auto;
+}
+
+.home-entry-card-body {
+    overflow-wrap: anywhere;
 }
 
 .home-entry-card-title {
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.3;
-    margin-bottom: 0.5rem;
+    overflow-wrap: anywhere;
 }
 
 .home-entry-card-desc {
+    margin-top: 0.25rem;
     font-size: 0.9375rem;
-    line-height: 1.5;
-    color: color-mix(in oklab, var(--color-base-content) 85%, transparent);
+    line-height: 1.45;
+    color: color-mix(in oklab, var(--color-base-content) 84%, transparent);
 }
 
-/* margin-top:auto pins count+action to the bottom, so the Glossary
-   card - the one entry without a count in public_inventory - shows
-   no visible gap where the other five have their count line, and
-   all six keep the same outer height in a grid row without any
-   invented count query. */
 .home-entry-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 0.75rem;
     margin-top: auto;
-    padding-top: 0.75rem;
-    font-size: 0.8125rem;
-    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+    font-size: 0.875rem;
+    color: color-mix(in oklab, var(--color-base-content) 76%, transparent);
+}
+
+@media (min-width: 640px) {
+    .home-entry-card-meta {
+        flex-direction: column;
+        padding-top: 0.625rem;
+    }
 }
 
 .home-entry-card-action {
-    margin-top: 0.5rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--color-primary);
 }
 
-/* Count 0: the section stays reachable and keeps its taxonomy, but
-   is visibly "still being built" rather than advertised as an
-   equally stocked area. Driven purely by the existing count value
-   (generic - any area that reports 0 gets this), no new query, no
-   new status field, no new copy: the visible "0 ..." count plus a
-   reduced surface and a non-primary action carry the message. */
+/* An area without content stays reachable but steps back. */
 .home-entry-card-muted {
-    background-color: color-mix(in oklab, var(--color-base-200) 60%, var(--color-base-100));
+    background-color: var(--color-base-200);
 }
 
-.home-entry-card-muted::before {
-    background-color: color-mix(in oklab, var(--color-base-content) 25%, transparent);
-}
-
+.home-entry-card-muted .kind-icon,
 .home-entry-card-muted .home-entry-card-action {
-    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
-    font-weight: 400;
+    color: color-mix(in oklab, var(--color-base-content) 76%, transparent);
+    background-color: transparent;
+}
+
+.author-band {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-base-300);
+}
+
+@media (min-width: 1024px) {
+    .author-band {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+    }
 }
 
 /* ===========================================================
-   Beta 9.8 - Catalog filter panel & shared pagination UX
-
-   Scoped to the catalog-, active-filter- and pagination-prefixed classes
-   below - none of these selectors touch .card, .input, .select, .btn or
-   .join themselves, only wrap/space around them, so tool cards, other
-   DaisyUI components and the Beta 9.6 editorial-card family are
-   unaffected. Unlayered for the same cascade-layers reason documented
-   throughout this file: this build keeps @layer blocks as real layers
-   and DaisyUI's own rules behave unlayered. */
+   9) FILTERS AND PAGINATION
+   =========================================================== */
 
 .catalog-filter-panel {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 1rem;
-    margin-block: 1rem;
-    border: 1px solid var(--color-base-300);
-    border-radius: var(--radius-box);
-    background-color: var(--color-base-100);
+    gap: 0.875rem;
+    margin-bottom: 1.25rem;
 }
 
 .catalog-filter-grid {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 0.75rem 1rem;
+    gap: 0.75rem;
 }
 
 .catalog-filter-field {
@@ -1111,109 +1386,138 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 }
 
 .catalog-filter-field-search {
-    flex: 2 1 260px;
+    flex: 1 1 16rem;
+    max-width: 32rem;
 }
 
 .catalog-filter-field-checkbox {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     flex-direction: row;
     align-items: center;
+    gap: 0.5rem;
     min-height: 2.5rem;
     cursor: pointer;
 }
 
 .catalog-filter-label {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+    font-size: 0.875rem;
+    font-weight: 500;
 }
 
 .catalog-filter-actions {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    margin-inline-start: auto;
+    gap: 0.5rem;
 }
 
-.catalog-filter-reset {
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
-    transition: color 0.15s ease;
-}
-
-.catalog-filter-reset:hover,
-.catalog-filter-reset:focus-visible {
-    color: var(--color-primary);
-}
-
-.active-filter-list {
+.filter-chips {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 0.5rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--color-base-300);
-    font-size: 0.875rem;
 }
 
-.active-filter-label {
-    font-weight: 600;
-    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
-}
-
-.active-filter-chip {
+.filter-chip {
     display: inline-flex;
     align-items: center;
-    padding-inline: 0.625rem;
-    padding-block: 0.25rem;
-    border-radius: 999px;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.75rem;
     border: 1px solid var(--color-base-300);
-    background-color: var(--color-base-200);
-    color: var(--color-base-content);
+    border-radius: var(--radius-selector);
+    font-size: 0.9375rem;
+    line-height: 1.3;
 }
 
-.active-filter-clear {
-    font-weight: 500;
-    color: var(--color-primary);
-    margin-inline-start: 0.25rem;
+.filter-chip:hover {
+    border-color: var(--color-primary);
+}
+
+.filter-chip[aria-current="true"] {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
+    font-weight: 600;
+}
+
+/* Many chips take one swipeable line on a phone instead of half the screen. */
+@media (max-width: 639px) {
+    .filter-chips {
+        flex-wrap: nowrap;
+        margin-inline: calc(-1 * var(--page-gutter));
+        padding: 0.25rem var(--page-gutter);
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .filter-chip {
+        flex-shrink: 0;
+        min-height: 2.5rem;
+    }
 }
 
 .catalog-results-summary {
-    font-size: 0.875rem;
-    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
-    margin-block: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9375rem;
+    color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
 }
 
-.catalog-empty-state {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    align-items: flex-start;
-    padding: 1.5rem;
-    border: 1px solid var(--color-base-300);
-    border-radius: var(--radius-box);
+.letter-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.5rem, 1fr));
+    gap: 0.25rem;
+    margin-block: 1rem 1.5rem;
+}
+
+.letter-nav a {
+    display: grid;
+    place-items: center;
+    min-height: 2.5rem;
+    border-radius: var(--radius-selector);
+    font-weight: 500;
+}
+
+.letter-nav a:first-child {
+    grid-column: span 2;
+}
+
+.letter-nav a:hover {
     background-color: var(--color-base-200);
 }
 
-/* Pagination: shared partial used by the catalog and every paginated
-   editorial list (guides/prompts/usecases/comparisons). min-height/
-   min-width always win over a conflicting fixed height from DaisyUI's
-   .btn-sm (CSS box-model rule, not a cascade/specificity question), so
-   this reliably lifts touch targets to ~40px without editing .btn-sm
-   itself or swapping template classes. */
+.letter-nav a[aria-current="true"] {
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
+}
+
+.term-list > li + li {
+    border-top: 1px solid var(--color-base-300);
+}
+
+.term-list a {
+    display: block;
+    padding: 0.875rem 0.5rem;
+    border-radius: var(--radius-selector);
+}
+
+.term-list a:hover {
+    background-color: var(--color-base-200);
+}
+
+.pagination-shell .join {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
 .pagination-shell {
     display: flex;
     justify-content: center;
-    margin-block: 1.5rem;
+    margin-block: 2rem 0.5rem;
 }
 
 .pagination-link,
 .pagination-current {
-    min-height: 2.5rem;
-    min-width: 2.5rem;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    font-variant-numeric: tabular-nums;
 }
 
 .pagination-disabled {
@@ -1221,55 +1525,359 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     opacity: 0.5;
 }
 
-/* ===========================================================
-   Beta 9.9 - Mobile touch targets
-
-   Same min-height/min-width pattern as `.pagination-link`/
-   `.pagination-current` above, generalized into a reusable utility:
-   box-model min-height/min-width always wins over a smaller fixed
-   height from DaisyUI's `.btn-sm`, so this reliably lifts a control's
-   tappable area to ~40px without editing `.btn-sm`/`.btn`/`a` itself
-   or swapping any template's existing size modifier. Applied only to
-   the specific controls identified in the Beta 9.9 mobile-usability
-   audit (header login/logout, glossary letter nav and pagination,
-   tool-card Website link, catalog/comparison filter Search & Reset,
-   prompt copy button) - never as a blanket rule on inline text links,
-   breadcrumbs or compact metadata badges. */
+/* A minimum size beats the fixed height of DaisyUI's small sizes. */
 .touch-target {
     min-height: 2.5rem;
     min-width: 2.5rem;
 }
 
+/* ===========================================================
+   10) DETAIL PAGES
+   =========================================================== */
+
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+}
+
+.detail-meta > * {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.detail-section {
+    margin-top: 3rem;
+}
+
+.detail-section > .section-title {
+    margin-bottom: 1rem;
+}
+
+/* Text with a table of contents: beside the text where there is room, folded
+   between introduction and text where there is not. */
+@media (min-width: 1024px) {
+    .detail-with-toc {
+        display: grid;
+        grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        column-gap: 2.5rem;
+        align-items: start;
+    }
+
+    .detail-with-toc > .detail-head,
+    .detail-with-toc > .detail-body {
+        grid-column: 2;
+    }
+
+    .detail-with-toc > .toc {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        position: sticky;
+        top: 5rem;
+        max-height: calc(100vh - 6rem);
+        overflow-y: auto;
+    }
+}
+
+.toc {
+    font-size: 0.9375rem;
+}
+
+.toc summary {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.toc a {
+    display: block;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius-selector);
+    line-height: 1.35;
+    color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+}
+
+.toc a:hover {
+    background-color: var(--color-base-200);
+    color: var(--color-base-content);
+}
+
+.toc a[aria-current="true"] {
+    background-color: color-mix(in oklab, var(--color-primary) 11%, transparent);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+    .toc {
+        max-width: 60ch;
+        margin: 1.5rem auto;
+        border: 1px solid var(--color-base-300);
+        border-radius: var(--radius-box);
+    }
+
+    .toc summary {
+        padding: 0.75rem 1rem;
+    }
+
+    .toc ol {
+        padding: 0 0.25rem 0.5rem;
+    }
+
+    .toc a {
+        padding-block: 0.625rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .toc summary {
+        padding: 0 0.75rem 0.375rem;
+    }
+
+    .toc.is-fixed summary {
+        list-style: none;
+        cursor: default;
+    }
+
+    .toc.is-fixed summary::-webkit-details-marker {
+        display: none;
+    }
+}
+
+.tool-facts {
+    display: grid;
+    gap: 0.75rem;
+    margin-block: 1.75rem 2rem;
+    padding-block: 1rem;
+    border-block: 1px solid var(--color-base-300);
+}
+
+.tool-facts dt {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.tool-facts dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .tool-facts > div {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 1fr);
+        align-items: baseline;
+    }
+}
+
+.area-overview {
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-base-300);
+}
+
+.area-overview h2 {
+    margin-top: 0;
+}
+
+.area-overview h3 {
+    margin-block: 1rem 0.25rem;
+    font-size: 1rem;
+}
+
+.area-overview :is(p, ul) {
+    margin-block: 0.25rem;
+}
+
+/* Compared tools stand side by side, and each aspect starts on the same line
+   in every column. Every entry always has all six rows. */
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+    gap: 1rem;
+}
+
+.compare-entry {
+    padding: 1.125rem 1.25rem;
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-box);
+}
+
+.compare-entry > * + *:not(:empty) {
+    margin-top: 1rem;
+}
+
+.compare-entry .prose {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+}
+
+.compare-entry .prose > :first-child {
+    margin-top: 0;
+}
+
+.compare-entry .prose > :last-child {
+    margin-bottom: 0;
+}
+
+@media (min-width: 720px) {
+    @supports (grid-template-rows: subgrid) {
+        .compare-entry {
+            display: grid;
+            grid-row: span 6;
+            grid-template-rows: subgrid;
+            row-gap: 0;
+        }
+    }
+}
+
+.compare-aspect {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-bottom: 0.375rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+/* ===========================================================
+   11) ACCOUNT PAGES, MESSAGES
+   =========================================================== */
+
+.form-page {
+    max-width: 26rem;
+    margin-inline: auto;
+    padding-block: 1rem;
+}
+
+.form-page :is(.input, .select, .textarea) {
+    width: 100%;
+    font-size: 1rem;
+}
+
+.form-panel-body > * + * {
+    margin-top: 1rem;
+}
+
+.error-page {
+    max-width: 40rem;
+    margin-inline: auto;
+    padding-block: 2rem 4rem;
+}
+
+.account-page {
+    max-width: 44rem;
+    margin-inline: auto;
+    padding-block: 1rem;
+}
+
+.account-page > section {
+    margin-top: 2.5rem;
+}
+
+.account-page .input {
+    width: 100%;
+    font-size: 1rem;
+}
+
+.account-heading {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.account-facts,
+.account-actions {
+    margin-top: 0.75rem;
+    border-block: 1px solid var(--color-base-300);
+}
+
+.account-facts > div,
+.account-actions > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding-block: 0.75rem;
+}
+
+.account-facts > div + div,
+.account-actions > li + li {
+    border-top: 1px solid var(--color-base-300);
+}
+
+.account-facts dd {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.account-actions span {
+    flex: 1 1 16rem;
+}
+
+.form-page-text {
+    margin-top: 0.375rem;
+    color: color-mix(in oklab, var(--color-base-content) 82%, transparent);
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+}
+
+.field-help {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+}
+
+.errorlist {
+    margin-top: 0.375rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-error);
+}
+
+.input, .textarea, .select, .checkbox, .radio, .file-input {
+    border-color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+}
+
+.select-ghost {
+    border-color: transparent;
+}
+
+.checkbox {
+    border-radius: 0.25rem;
+}
+
 @keyframes fade-in {
-    0% {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
 }
 
 @keyframes fade-out {
-    0% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-    100% {
-        opacity: 0;
-        transform: translateY(8px);
-    }
+    from { opacity: 1; }
+    to { opacity: 0; }
 }
 
 .animate-fade-in {
-    animation: fade-in 0.3s ease-out forwards;
+    animation: fade-in 0.2s ease-out both;
 }
 
 .animate-fade-out {
-    animation: fade-out 0.5s ease-in forwards;
+    animation: fade-out 0.3s ease-in both;
 }
-
 
 /* ===========================================================
    MentoroAI Studio
@@ -1277,12 +1885,6 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
    tokens so light and dark follow automatically. Prefixed `studio-`;
    the public site uses none of them.
    =========================================================== */
-/* The dark theme's line colour is darker than its surface and all but
-   invisible. In the Studio, lines separate rows and fields. */
-[data-theme="mentoroai-dark"] .studio {
-    --color-base-300: color-mix(in oklab, var(--color-base-content) 24%, var(--color-base-100));
-}
-
 .studio-frame {
     display: flex;
     min-height: 100vh;
@@ -1316,8 +1918,9 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 .studio-topbar {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.5rem;
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem min(0.75rem, 4vw);
     border-bottom: 1px solid var(--color-base-300);
 }
 
@@ -1331,7 +1934,7 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 .studio-main {
     flex: 1;
     min-width: 0;
-    padding: 1.25rem 1rem 4rem;
+    padding-block: 1.25rem 4rem;
     outline: none;
 }
 
@@ -1392,6 +1995,10 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 .studio-menu-link svg,
 .studio-side-link svg {
     flex-shrink: 0;
+}
+
+.studio-menu-link svg {
+    color: var(--intent, inherit);
 }
 
 .studio-menu-link:hover,
@@ -1616,11 +2223,6 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     background: color-mix(in oklab, var(--color-primary) 6%, transparent);
 }
 
-.studio-choice-icon {
-    color: var(--color-primary);
-    margin-top: 0.125rem;
-}
-
 .studio-empty {
     padding: 2.5rem 1.25rem;
     border: 1px dashed color-mix(in oklab, var(--color-base-content) 30%, transparent);
@@ -1646,7 +2248,6 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 .studio-lang.is-missing {
     border-style: dashed;
     font-weight: 400;
-    text-decoration: line-through;
     color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
 }
 
@@ -1706,7 +2307,7 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 
 .studio-more-filters-body {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
     gap: 0.75rem;
     margin-top: 0.75rem;
 }
@@ -1753,8 +2354,8 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    margin: -1.25rem -1rem 1.25rem;
-    padding: 0.625rem 1rem;
+    margin: -1.25rem calc(-1 * var(--page-gutter)) 1.25rem;
+    padding: 0.625rem var(--page-gutter);
     background: var(--color-base-100);
     border-bottom: 1px solid var(--color-base-300);
 }
@@ -1812,13 +2413,70 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 
 .studio-editor-grid {
     display: grid;
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem 2rem;
+}
+
+.studio-editor-side > * + * {
+    margin-top: 1rem;
+}
+
+.studio-reference-body {
+    max-height: 32rem;
+    overflow-y: auto;
 }
 
 @media (min-width: 1200px) {
     .studio-editor-grid {
-        grid-template-columns: minmax(0, 1fr) 19rem;
+        grid-template-columns: minmax(0, 1fr) 20rem;
+        grid-template-rows: auto 1fr;
         align-items: start;
+    }
+
+    .studio-editor-grid > .studio-editor-side {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+
+    .studio-reference,
+    .studio-editor-main {
+        grid-column: 1;
+    }
+
+    /* Translating: while the reference is open it stays beside the text, and
+       the settings, which apply to all languages, move below. */
+    .studio-editor-grid:has(> .studio-reference[open]) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: none;
+    }
+
+    .studio-editor-grid:has(> .studio-reference[open]) > .studio-reference {
+        grid-column: 2;
+        grid-row: 1;
+        position: sticky;
+        top: 4.5rem;
+    }
+
+    .studio-editor-grid:has(> .studio-reference[open]) > .studio-editor-main {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .studio-editor-grid:has(> .studio-reference[open]) > .studio-editor-side {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        align-items: start;
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .studio-editor-grid:has(> .studio-reference[open]) > .studio-editor-side > * {
+        margin-top: 0;
+    }
+
+    .studio-reference-body {
+        max-height: calc(100vh - 9rem);
     }
 }
 
@@ -1917,7 +2575,7 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.375rem 0.5rem 0.375rem 1rem;
+    padding: 0.25rem 0.5rem 0.25rem 0.75rem;
     border-bottom: 1px solid var(--color-base-300);
     background: color-mix(in oklab, var(--color-base-200) 50%, transparent);
     border-radius: inherit;
@@ -1925,8 +2583,74 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     border-bottom-right-radius: 0;
 }
 
+.studio-rowcard-toggle {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 0.375rem;
+    min-width: 0;
+    min-height: 2.5rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+}
+
+.studio-rowcard-chevron {
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+}
+
+.studio-rowcard.is-folded > .studio-rowcard-head .studio-rowcard-chevron {
+    transform: rotate(-90deg);
+}
+
+.studio-rowcard.is-folded > .studio-rowcard-head {
+    border-bottom: 0;
+    border-radius: inherit;
+}
+
+.studio-rowcard.is-folded > .studio-rowcard-body {
+    display: none;
+}
+
 .studio-rowcard-body {
     padding: 1rem;
+}
+
+/* The space the editor will need, so nothing jumps when it starts: its
+   builder hides the field for a moment before the editor is there. */
+.studio-control:has(> textarea[data-richtext]) {
+    min-height: 170px;
+}
+
+.studio-control:has(> textarea[data-richtext="full"]) {
+    min-height: 360px;
+}
+
+.studio textarea[data-richtext] {
+    width: 100%;
+    height: 170px;
+}
+
+.studio-control:has(> .is-waiting) {
+    position: relative;
+}
+
+.studio-control:has(> .is-waiting):not(:has(> .tox))::before {
+    position: absolute;
+    top: 0.75rem;
+    left: 1rem;
+    font-size: 0.875rem;
+    color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
+    content: attr(data-loading);
+}
+
+.studio textarea[data-richtext].is-waiting {
+    color: transparent;
+}
+
+.studio textarea[data-richtext="full"] {
+    height: 360px;
 }
 
 .studio-rowcard.is-removed > .studio-rowcard-body,
@@ -1935,7 +2659,7 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     display: none;
 }
 
-.studio-rowcard.is-removed > .studio-rowcard-head > span {
+.studio-rowcard.is-removed > .studio-rowcard-head .studio-rowcard-toggle {
     text-decoration: line-through;
 }
 
@@ -2039,7 +2763,7 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 
 .studio-media-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
     gap: 0.75rem;
 }
 
@@ -2166,15 +2890,30 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     background-color: var(--color-base-200);
 }
 
-.studio :is(.input, .textarea)::placeholder {
-    color: color-mix(in oklab, var(--color-base-content) 72%, transparent);
-}
-
-[data-theme="mentoroai-dark"] .studio .btn-error {
-    color: #fff;
-}
-
 /* The bar normally closes the gap to the top of the page; not over a message. */
 .studio [data-messages]:not(:empty) ~ form .studio-editor-bar {
     margin-top: 0;
+}
+
+/* The consent dialog takes the site's font and, in the dark, its surfaces.
+   Texts, choices and the colours of the three buttons stay as they are. */
+.klaro {
+    --font-family: var(--font-sans);
+    --title-font-family: var(--font-heading);
+    --border-radius: var(--radius-field);
+}
+
+[data-theme="mentoroai-dark"] .klaro {
+    --dark1: var(--color-base-200);
+    --light1: var(--color-base-content);
+    --light2: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+    --light3: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+}
+
+[data-theme="mentoroai-dark"] .klaro .cookie-modal :is(.cm-required, .cm-powered-by a) {
+    color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+}
+
+[data-theme="mentoroai-dark"] .klaro .cookie-modal .cm-body a {
+    color: var(--color-success);
 }

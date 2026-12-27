@@ -3,31 +3,23 @@
     <nav class="pagination-shell" aria-label="{% trans 'Pagination' %}">
         <div class="join">
             {% if page_obj.has_previous %}
-                <!-- @formatter:off -->
-                <a href="?page={{ page_obj.previous_page_number }}{% if category %}&category={{ category|urlencode }}{% endif %}{% if query %}&q={{ query|urlencode }}{% endif %}{% if free %}&free=1{% endif %}"
-                   class="pagination-link join-item btn btn-sm"
-                   aria-label="{% trans 'Previous Page' %}">{% heroicon_mini "chevron-double-left" %}
+                <a href="?page={{ page_obj.previous_page_number }}{% if category %}&category={{ category|urlencode }}{% endif %}{% if query %}&q={{ query|urlencode }}{% endif %}{% if free %}&free=1{% endif %}{% if letter %}&letter={{ letter|urlencode }}{% endif %}"
+                   class="pagination-link join-item btn"
+                   aria-label="{% trans 'Previous Page' %}">{% heroicon_mini "chevron-left" %}
                 </a>
-                <!-- @formatter:on -->
             {% else %}
-                <span class="pagination-link pagination-disabled join-item btn btn-sm btn-disabled" aria-disabled="true">
-                    {% heroicon_mini "chevron-double-left" %}
-                </span>
+                <span class="pagination-link pagination-disabled join-item btn btn-disabled" aria-disabled="true">{% heroicon_mini "chevron-left" %}</span>
             {% endif %}
-            <span class="pagination-current join-item btn btn-sm btn-ghost pointer-events-none" aria-current="page">
-                {% trans "Site" %} {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+            <span class="pagination-current join-item btn btn-ghost pointer-events-none" aria-current="page">
+                {% trans "Page" context "pagination" %} {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
             </span>
             {% if page_obj.has_next %}
-                <!-- @formatter:off -->
-                <a href="?page={{ page_obj.next_page_number }}{% if category %}&category={{ category|urlencode }}{% endif %}{% if query %}&q={{ query|urlencode }}{% endif %}{% if free %}&free=1{% endif %}"
-                   class="pagination-link join-item btn btn-sm"
-                   aria-label="{% trans 'Next Page' %}">{% heroicon_mini "chevron-double-right" %}
+                <a href="?page={{ page_obj.next_page_number }}{% if category %}&category={{ category|urlencode }}{% endif %}{% if query %}&q={{ query|urlencode }}{% endif %}{% if free %}&free=1{% endif %}{% if letter %}&letter={{ letter|urlencode }}{% endif %}"
+                   class="pagination-link join-item btn"
+                   aria-label="{% trans 'Next Page' %}">{% heroicon_mini "chevron-right" %}
                 </a>
-                <!-- @formatter:on -->
             {% else %}
-                <span class="pagination-link pagination-disabled join-item btn btn-sm btn-disabled" aria-disabled="true">
-                    {% heroicon_mini "chevron-double-right" %}
-                </span>
+                <span class="pagination-link pagination-disabled join-item btn btn-disabled" aria-disabled="true">{% heroicon_mini "chevron-right" %}</span>
             {% endif %}
         </div>
     </nav>

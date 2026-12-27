@@ -1,16 +1,10 @@
 """
 Comparison search adapter.
 
-Compared tool names are deliberately not indexed yet, even though
-"ChatGPT vs Claude" is an obvious search intent. Reaching them means joining
-the tools M2M, restricting to the requested language's tool translation and
-excluding tools whose published_at lies in the future - and the public
-semantics of a tool name (parler falls back across languages for tools by
-design) is exactly what the tool adapter still has to decide. Binding it here
-first would commit that decision from the wrong side.
-
-ComparisonToolEntry's label/summary/pros/cons/special stay out for the same
-reason, plus a second translation join for two comparisons.
+"ChatGPT vs Claude" is what people type, so the names of the compared tools
+count like a summary, and what the comparison says about each tool like body
+text. Only tools that are public and translated in the requested language are
+included, as on the page itself - see :mod:`search.adapters.published`.
 
 This adapter is independent of the language-hardened comparison list search in
 compare/views.py; that view is untouched.
@@ -18,7 +12,12 @@ compare/views.py; that view is untouched.
 from __future__ import annotations
 
 from compare.models import Comparison, ComparisonTranslation
-from search.adapters.editorial import EditorialSearchField, search_editorial
+from search.adapters.editorial import (
+    NEVER_AS_SNIPPET,
+    EditorialSearchField,
+    search_editorial,
+)
+from search.adapters.published import comparison_entries, comparison_tools
 from search.query import NormalizedSearchQuery
 from search.result_types import SearchMatchedField, SearchResult, SearchResultKind
 
@@ -26,6 +25,12 @@ COMPARISON_SEARCH_FIELDS: tuple[EditorialSearchField, ...] = (
     EditorialSearchField("title", "A", SearchMatchedField.TITLE, snippet_priority=999),
     EditorialSearchField("intro", "B", SearchMatchedField.SUMMARY, snippet_priority=1),
     EditorialSearchField("body", "C", SearchMatchedField.BODY, snippet_priority=2),
+    EditorialSearchField(
+        "tools", "B", SearchMatchedField.METADATA, snippet_priority=NEVER_AS_SNIPPET, source=comparison_tools
+    ),
+    EditorialSearchField(
+        "entries", "C", SearchMatchedField.BODY, snippet_priority=3, source=comparison_entries
+    ),
 )
 
 

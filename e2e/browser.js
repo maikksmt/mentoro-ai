@@ -1,5 +1,9 @@
 // Shared by the flows and the screenshots.
-const {chromium} = require('playwright');
+const assert = require('assert');
+const playwright = require('playwright');
+
+// chromium, firefox or webkit
+const engine = playwright[process.env.E2E_BROWSER || 'chromium'];
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8010';
 const PASSWORD = 'studio-test-1';
@@ -15,7 +19,14 @@ async function signIn(browser, name, options = {}) {
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
     page.problems = [];
-    page.on('console', message => { if (message.type() === 'error') page.problems.push(message.text()); });
+    // Leaving a page while its editors load makes TinyMCE complain in Firefox
+    // and WebKit. A file that is really missing shows up as a response.
+    page.on('console', message => {
+        if (message.type() === 'error' && !/^Failed to load (plugin|theme|model|language|icons)/.test(message.text())) page.problems.push(message.text());
+    });
+    page.on('response', response => {
+        if (response.status() >= 400 && response.url().includes('/static/')) page.problems.push(`${response.status()} ${response.url()}`);
+    });
     page.on('pageerror', error => page.problems.push(error.message));
     await page.goto(`${BASE}/accounts/login/`);
     await page.fill('[name=login]', `${name}@example.test`);
@@ -40,6 +51,8 @@ async function typeRichText(page, index, text) {
 
 // Opens the library from the toolbar of that editor and takes a blueprint.
 async function insertBlueprint(page, id, key) {
+    // The cursor arrives a moment after the key that moved it.
+    await page.waitForTimeout(100);
     await page.locator(`.tox-tinymce:has(#${id}_ifr) button[data-mce-name=blueprint]`).click();
     await page.click(`#blueprint-dialog [data-blueprint=${key}]`);
     await page.waitForSelector('#blueprint-dialog:not([open])', {state: 'attached'});
@@ -53,4 +66,22 @@ async function confirm(page) {
     await submitWith(page, '#confirm-ok');
 }
 
-module.exports = {BASE, IMAGE, chromium, confirm, insertBlueprint, richText, save, signIn, submitWith, typeRichText};
+// Plays the flows in order; later ones may build on earlier ones. Whatever a
+// browser reports in its console counts as a failure.
+async function play(flows, people, pages) {
+    let failed = 0;
+    for (const [name, flow] of flows) {
+        try {
+            await flow(people);
+            assert.deepEqual(pages.flatMap(page => page.problems.splice(0)), []);
+            console.log(`ok      ${name}`);
+        } catch (error) {
+            for (const page of pages) page.problems.length = 0;
+            console.log(`FAILED  ${name}\n${error.stack}`);
+            failed = 1;
+        }
+    }
+    return failed;
+}
+
+module.exports = {BASE, IMAGE, confirm, engine, insertBlueprint, play, richText, save, signIn, submitWith, typeRichText};

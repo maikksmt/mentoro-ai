@@ -1,5 +1,5 @@
 """
-Beta 8.7: homepage fact line and entry-card counts, all sourced from
+Beta 8.7: counts on the homepage area cards, all sourced from
 public_inventory (no hardcoded or independently-queried numbers).
 """
 from django.core.cache import cache
@@ -45,7 +45,7 @@ class HomeFactLineTests(TestCase):
     def _home(self):
         return self.client.get(reverse("content:home"))
 
-    def test_fact_line_shows_real_tool_guide_category_numbers(self):
+    def test_areas_show_real_tool_and_guide_numbers(self):
         cat = make_category(slug="fact-line")
         make_tool(slug="t1", categories=[cat])
         make_guide(slug="g1")
@@ -54,7 +54,6 @@ class HomeFactLineTests(TestCase):
         html = resp.content.decode()
         self.assertIn("1 AI tool", html)
         self.assertIn("1 guide", html)
-        self.assertIn("1 category", html)
 
     def test_fact_line_has_no_hardcoded_count(self):
         resp = self._home()
@@ -88,20 +87,18 @@ class HomeFactLineTests(TestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertIn("0 guides", resp.content.decode())
 
-    def test_entry_cards_use_same_inventory_data_as_fact_line(self):
+    def test_each_count_is_shown_once(self):
+        """The hero used to repeat the numbers of the area cards."""
         make_guide(slug="card-check")
-        resp = self._home()
-        html = resp.content.decode()
-        # The fact line's "1 guide" and the Guides card's own count must
-        # both be present and mutually consistent (same public_inventory).
-        self.assertEqual(html.count("1 guide<"), 2)  # hero fact line + card
+        html = self._home().content.decode()
+        self.assertEqual(html.count("1 guide<"), 1)
 
     def test_glossary_card_has_no_invented_count(self):
         # Glossary is deliberately outside the confirmed inventory scope
         # (tools/categories/guides/prompts/usecases/comparisons only).
         resp = self._home()
         html = resp.content.decode()
-        start = html.find('aria-label="Go to Glossary list"')
+        start = html.index('class="home-entry-card btn-glossary')
         end = html.find("</a>", start)
         glossary_card_html = html[start:end]
         self.assertNotIn("opacity-70", glossary_card_html)

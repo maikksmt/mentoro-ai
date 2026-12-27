@@ -66,22 +66,11 @@ class UseCaseAdapterTestCase(TestCase):
 
 
 class UseCaseFieldConfigurationTests(TestCase):
-    def test_indexes_title_intro_body_and_outro(self):
+    def test_indexes_its_texts_persona_and_tools(self):
         self.assertEqual(
             [f.public_field for f in USE_CASE_SEARCH_FIELDS],
-            ["title", "intro", "body", "outro"],
+            ["title", "intro", "body", "outro", "persona", "tools"],
         )
-
-    def test_persona_is_not_indexed(self):
-        self.assertNotIn(
-            "persona", [f.public_field for f in USE_CASE_SEARCH_FIELDS]
-        )
-
-    def test_persona_is_snapshotted_but_still_deliberately_unindexed(self):
-        # Beta 11.7 added persona to the snapshot so the public use-case card
-        # can render it live-gated. Search deliberately did not follow.
-        self.assertIn("persona", UseCase.LIVE_SNAPSHOT_FIELDS)
-        self.assertNotIn("persona", [f.public_field for f in USE_CASE_SEARCH_FIELDS])
 
     def test_adapter_kind(self):
         self.assertIs(UseCaseSearchAdapter.kind, SearchResultKind.USE_CASE)
@@ -96,12 +85,18 @@ class UseCasePersonaTests(UseCaseAdapterTestCase):
             public_content_value(use_case, "persona", language_code="en"), ""
         )
 
-    def test_persona_text_is_not_searchable(self):
+    def test_published_persona_is_searchable(self):
+        use_case = self.make("persona-public-en")
+        use_case.live_i18n["en"]["persona"] = "Personatoken"
+        use_case.save()
+        self.assertIn(use_case.pk, self.ids("Personatoken"))
+
+    def test_draft_persona_is_not_searchable(self):
         use_case = self.make("persona-search-en")
         edit_without_publishing(use_case, language_code="en", persona="Personaneedle")
         self.assertNotIn(use_case.pk, self.ids("Personaneedle"))
 
-    def test_no_result_reports_a_metadata_match(self):
+    def test_a_text_hit_does_not_report_a_metadata_match(self):
         use_case = self.make("persona-matched-en", intro="Contains introtoken")
         result = next(r for r in self.search("introtoken") if r.object_id == use_case.pk)
         self.assertIsNot(result.matched_field, SearchMatchedField.METADATA)

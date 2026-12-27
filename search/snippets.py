@@ -85,6 +85,21 @@ def _snap_to_word_bounds(
     return start, end
 
 
+def _first_occurrence(text: str, query: NormalizedSearchQuery) -> re.Match[str] | None:
+    """
+    Where to look: at the query as typed, else at its longest word. A long word
+    says the most about what someone is looking for.
+    """
+    match = re.search(re.escape(query.value), text, re.IGNORECASE)
+    if match:
+        return match
+    for word in sorted(query.words, key=len, reverse=True):
+        match = re.search(rf"(?<!\w){re.escape(word)}", text, re.IGNORECASE)
+        if match:
+            return match
+    return None
+
+
 def build_search_snippet(
     source: str | None,
     *,
@@ -93,7 +108,7 @@ def build_search_snippet(
 ) -> str:
     """
     Builds a plain-text excerpt of `source` centred on the first occurrence of
-    `query`, at most `max_length` characters including ellipses.
+    `query`, or else of its longest word that occurs, at most `max_length` characters including ellipses.
 
     Falls back to the beginning of the text when the query does not occur
     literally - a result matched through a category, a tool name or a stemmed
@@ -124,7 +139,7 @@ def build_search_snippet(
     if len(text) <= max_length:
         return text
 
-    match = re.search(re.escape(query.value), text, re.IGNORECASE)
+    match = _first_occurrence(text, query)
     if match:
         slack = max(0, max_length - (match.end() - match.start()))
         start = max(0, match.start() - slack // 2)

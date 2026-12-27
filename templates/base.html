@@ -32,9 +32,12 @@
     <link rel="apple-touch-icon-precomposed" href="{% static 'img/apple-touch-icon-precomposed-180.png' %}">
     <link rel="icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
     <link rel="shortcut icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
-    <link rel="preload" href="{% static 'css/output.css' %}" as="style">
     <link href="{% static 'css/output.css' %}" rel="stylesheet" type="text/css">
+    <script src="{% static 'js/site.js' %}" defer
+        data-copy="{% trans "Copy" %}" data-copied="{% trans "Copied" %}" data-copy-error="{% trans "Error" %}"
+        data-scroll-label="{% trans "Scrollable content" %}"></script>
 
+    {% block title %}<title>{% if seo and seo.title %}{{ seo.title }}{% else %}{{ SITE_NAME|default:"MentoroAI" }}{% endif %}</title>{% endblock %}
     {% include "partials/_seo_meta.html" %}
     <script src="{% url 'javascript-catalog' %}" async></script>
     <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"
@@ -104,74 +107,35 @@
 {% endif %}
 
 <!-- Navbar -->
-<div class="navbar bg-base-100 shadow-sm z-100 lg:sticky lg:top-0">
+<header class="navbar bg-base-100 shadow-sm z-100 lg:sticky lg:top-0">
     <div class="navbar-start">
         <div id="mobile-nav-dropdown" class="dropdown">
-            <button type="button" id="mobile-nav-trigger" class="btn btn-ghost lg:hidden"
+            <button type="button" id="mobile-nav-trigger" class="btn btn-ghost btn-circle lg:hidden"
                     aria-controls="mobile-nav-menu" aria-expanded="false"
                     aria-label="{% trans "Mobile menu" %}">
-                {% heroicon_solid "bars-3" size=28 %}{% heroicon_solid "chevron-down" size=18 %}
+                {% heroicon_outline "bars-3" size=26 %}
             </button>
             <ul id="mobile-nav-menu" tabindex="-1"
-                class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-                <li class="my-1"><a href="{% url 'glossary:list' %}"
-                                    {% if nav_active_section == "glossary" %}aria-current="page"{% endif %}
-                                    class="btn btn-ghost global-nav-item btn-xl text-base-content text-lg{% if nav_active_section == "glossary" %} btn-active{% endif %}">{% trans "Glossary" %}</a>
-                </li>
-                <li class="my-1"><a href="{% url 'guides:list' %}"
-                                    {% if nav_active_section == "guides" %}aria-current="page"{% endif %}
-                                    class="btn btn-ghost global-nav-item btn-xl text-base-content text-lg{% if nav_active_section == "guides" %} btn-active{% endif %}">{% trans "Guides" %}</a>
-                </li>
-                <li class="my-1"><a href="{% url 'prompts:list' %}"
-                                    {% if nav_active_section == "prompts" %}aria-current="page"{% endif %}
-                                    class="btn btn-ghost global-nav-item btn-xl text-base-content text-lg{% if nav_active_section == "prompts" %} btn-active{% endif %}">{% trans "Prompts" %}</a>
-                </li>
-                <li class="my-1"><a href="{% url 'usecases:list' %}"
-                                    {% if nav_active_section == "usecases" %}aria-current="page"{% endif %}
-                                    class="btn btn-ghost global-nav-item btn-xl text-base-content text-lg{% if nav_active_section == "usecases" %} btn-active{% endif %}">{% trans "Use cases" %}</a>
-                </li>
-                <li class="my-1"><a href="{% url 'catalog:list' %}"
-                                    {% if nav_active_section == "catalog" %}aria-current="page"{% endif %}
-                                    class="btn btn-ghost global-nav-item btn-xl text-base-content text-lg{% if nav_active_section == "catalog" %} btn-active{% endif %}">{% trans "Tools" %}</a>
-                </li>
-                <li class="my-1"><a href="{% url 'compare:index' %}"
-                                    {% if nav_active_section == "compare" %}aria-current="page"{% endif %}
-                                    class="btn btn-ghost global-nav-item btn-xl text-base-content text-lg{% if nav_active_section == "compare" %} btn-active{% endif %}">{% trans "Comparisons" %}</a>
+                class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 p-2 shadow-lg">
+                {% include "partials/_nav_links.html" with mobile=True %}
+                <li class="sm:hidden mt-2 border-t border-base-300 pt-2">
+                    {% if request.user.is_authenticated %}
+                        <a href="{% url 'account_logout' %}" class="btn btn-ghost btn-block global-nav-item">{% heroicon_outline "arrow-left-on-rectangle" size=20 %}{% trans "Logout" %}</a>
+                    {% else %}
+                        <a href="{% url 'account_login' %}" class="btn btn-ghost btn-block global-nav-item">{% heroicon_outline "arrow-right-on-rectangle" size=20 %}{% trans "Login" %}</a>
+                    {% endif %}
                 </li>
             </ul>
         </div>
         <a href="{% url 'content:home' %}"
            {% if nav_active_section == "home" %}aria-current="page"{% endif %}
-           class="btn btn-ghost text-xl font-bold">MentoroAI</a>
+           class="brand">MentoroAI</a>
     </div>
-    <div class="navbar-center hidden lg:flex">
-        <ul class="menu menu-horizontal px-1 gap-1">
-            <li><a href="{% url 'glossary:list' %}"
-                                {% if nav_active_section == "glossary" %}aria-current="page"{% endif %}
-                                class="btn btn-sm xl:btn-md btn-ghost global-nav-item text-base-content{% if nav_active_section == "glossary" %} btn-active{% endif %}">{% trans "Glossary" %}</a>
-            </li>
-            <li><a href="{% url 'guides:list' %}"
-                                {% if nav_active_section == "guides" %}aria-current="page"{% endif %}
-                                class="btn btn-sm xl:btn-md btn-ghost global-nav-item text-base-content{% if nav_active_section == "guides" %} btn-active{% endif %}">{% trans "Guides" %}</a>
-            </li>
-            <li><a href="{% url 'prompts:list' %}"
-                                {% if nav_active_section == "prompts" %}aria-current="page"{% endif %}
-                                class="btn btn-sm xl:btn-md btn-ghost global-nav-item text-base-content{% if nav_active_section == "prompts" %} btn-active{% endif %}">{% trans "Prompts" %}</a>
-            </li>
-            <li><a href="{% url 'usecases:list' %}"
-                                {% if nav_active_section == "usecases" %}aria-current="page"{% endif %}
-                                class="btn btn-sm xl:btn-md btn-ghost global-nav-item text-base-content{% if nav_active_section == "usecases" %} btn-active{% endif %}">{% trans "Use cases" %}</a>
-            </li>
-            <li><a href="{% url 'catalog:list' %}"
-                                {% if nav_active_section == "catalog" %}aria-current="page"{% endif %}
-                                class="btn btn-sm xl:btn-md btn-ghost global-nav-item text-base-content{% if nav_active_section == "catalog" %} btn-active{% endif %}">{% trans "Tools" %}</a>
-            </li>
-            <li><a href="{% url 'compare:index' %}"
-                                {% if nav_active_section == "compare" %}aria-current="page"{% endif %}
-                                class="btn btn-sm xl:btn-md btn-ghost global-nav-item text-base-content{% if nav_active_section == "compare" %} btn-active{% endif %}">{% trans "Comparisons" %}</a>
-            </li>
+    <nav class="navbar-center hidden lg:flex" aria-label="{% trans "Main navigation" %}">
+        <ul class="menu menu-horizontal px-1 gap-0.5">
+            {% include "partials/_nav_links.html" %}
         </ul>
-    </div>
+    </nav>
     <div class="navbar-end">
         {% comment %}
             This control sits in navbar-end, which carries no lg: prefix, so it
@@ -190,7 +154,7 @@
             </svg>
         </a>
         <!-- Theme Swap -->
-        <label class="swap swap-rotate theme-swap btn btn-ghost btn-circle mx-2">
+        <label class="swap swap-rotate theme-swap btn btn-ghost btn-circle">
             <input type="checkbox" aria-label="{% trans 'Toggle theme' %}"/>
             <!-- sun icon (light) -->
             <svg class="swap-on h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
@@ -205,10 +169,10 @@
         </label>
 
         {% if request.user.is_authenticated %}
-            <a href="{% url 'account_logout' %}" class="btn btn-sm btn-outline btn-secondary touch-target mr-2"
+            <a href="{% url 'account_logout' %}" class="btn btn-sm btn-ghost touch-target max-sm:hidden"
                aria-label="{% trans "Logout" %}">{% trans 'Logout' %}</a>
         {% else %}
-            <a href="{% url 'account_login' %}" class="btn btn-sm btn-outline btn-secondary touch-target mr-2"
+            <a href="{% url 'account_login' %}" class="btn btn-sm btn-ghost touch-target max-sm:hidden"
                aria-label="{% trans "Login" %}">{% trans 'Login' %}</a>
         {% endif %}
 
@@ -217,7 +181,7 @@
             {% csrf_token %}
             <input name="next" type="hidden" value="{{ request.get_full_path }}"/>
             <select name="language" aria-label="{% trans 'Language select' %}"
-                    class="field-sizing-fixed w-16 select"
+                    class="field-sizing-fixed w-16 select select-ghost"
                     onchange="(function(sel){
                             var form = sel.form;
                             var opt = sel.options[sel.selectedIndex];
@@ -238,7 +202,7 @@
             </select>
         </form>
     </div>
-</div>
+</header>
 <div id="mobile-nav-scrim" class="fixed inset-0 bg-black/40 lg:hidden" aria-hidden="true"></div>
 <!-- Account and Studio links -->
 {% if is_preview %}
@@ -247,53 +211,53 @@
         {% if preview_edit_url %}<a href="{{ preview_edit_url }}" class="link">{% trans "Back to the editor" %}</a>{% endif %}
     </div>
 {% elif request.user.is_authenticated %}
-    <div class="w-full flex justify-end items-center gap-2 px-4 pt-2 text-sm">
+    <nav class="w-full max-w-7xl mx-auto flex flex-wrap justify-end items-center gap-1 px-4 pt-2 text-sm" aria-label="{% trans "Your account" %}">
         <a href="{% url 'account_dashboard' %}"
-           class="btn btn-xs btn-outline">{% trans "Dashboard" %}</a>
+           class="btn btn-sm btn-ghost">{% trans "Dashboard" %}</a>
         {% if studio_nav.has_access %}
-            <a href="{% url 'studio:dashboard' %}" class="btn btn-xs btn-primary">{% trans "Studio" %}</a>
+            <a href="{% url 'studio:dashboard' %}" class="btn btn-sm btn-primary">{% trans "Studio" %}</a>
         {% endif %}
         {% if studio_nav.has_role %}
-            <a href="{% url 'studio:content' %}" class="btn btn-xs btn-outline">{% trans "My content" %}{% if studio_nav.unread_count %}
+            <a href="{% url 'studio:content' %}" class="btn btn-sm btn-ghost">{% trans "My content" %}{% if studio_nav.unread_count %}
                 <span class="badge badge-primary badge-xs"><span aria-hidden="true">{% if studio_nav.unread_count > 99 %}99+{% else %}{{ studio_nav.unread_count }}{% endif %}</span><span class="sr-only">{{ studio_nav.unread_count }} {% trans "new review results" %}</span></span>{% endif %}</a>
         {% endif %}
         {% if studio_nav.is_editor %}
-            <a href="{% url 'studio:reviews' %}" class="btn btn-xs btn-outline">{% trans "Reviews" %}{% if studio_nav.review_count %}
+            <a href="{% url 'studio:reviews' %}" class="btn btn-sm btn-ghost">{% trans "Reviews" %}{% if studio_nav.review_count %}
                 <span class="badge badge-primary badge-xs"><span aria-hidden="true">{% if studio_nav.review_count > 99 %}99+{% else %}{{ studio_nav.review_count }}{% endif %}</span><span class="sr-only">{{ studio_nav.review_count }} {% trans "open reviews" %}</span></span>{% endif %}</a>
         {% endif %}
-    </div>
+    </nav>
 {% endif %}
 
 <!-- Page container -->
-<main id="main-content" tabindex="-1" class="p-4 w-full max-w-7xl mx-auto mb-auto lg:scroll-mt-16 xl:scroll-mt-18">
+<main id="main-content" tabindex="-1" class="py-4 w-full max-w-7xl mx-auto mb-auto lg:scroll-mt-16 xl:scroll-mt-18">
     {% block content %}{% endblock %}
 </main>
 
 
 <!-- Footer -->
-<footer class="bg-base-300 text-base-content">
-    <div class="max-w-7xl mx-auto p-3 md:p-4 lg:p-6 space-y-6">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 text-sm pt-2">
+<footer class="site-footer">
+    <div class="max-w-7xl mx-auto px-(--page-gutter) py-8 space-y-8">
+        <div class="site-footer-links text-sm">
             <nav aria-labelledby="footer-explore-heading">
                 <p id="footer-explore-heading"
-                    class="footer-title text-xs font-bold uppercase tracking-wider text-base-content/60 mb-3">{% trans "Explore" %}</p>
-                <ul class="space-y-2.5 mb-3">
-                    <li><a href="{% url 'catalog:list' %}" class="link link-hover">{% trans "Tools" %}</a></li>
-                    <li><a href="{% url 'guides:list' %}" class="link link-hover">{% trans "Guides" %}</a></li>
-                    <li><a href="{% url 'prompts:list' %}" class="link link-hover">{% trans "Prompts" %}</a></li>
-                    <li><a href="{% url 'usecases:list' %}" class="link link-hover">{% trans "Use cases" %}</a></li>
-                    <li><a href="{% url 'compare:index' %}" class="link link-hover">{% trans "Comparisons" %}</a></li>
-                    <li><a href="{% url 'glossary:list' %}" class="link link-hover">{% trans "Glossary" %}</a></li>
+                    class="site-footer-heading">{% trans "Explore" %}</p>
+                <ul>
+                    <li><a href="{% url 'guides:list' %}" class="site-footer-link">{% trans "Guides" %}</a></li>
+                    <li><a href="{% url 'prompts:list' %}" class="site-footer-link">{% trans "Prompts" %}</a></li>
+                    <li><a href="{% url 'catalog:list' %}" class="site-footer-link">{% trans "Tools" %}</a></li>
+                    <li><a href="{% url 'compare:index' %}" class="site-footer-link">{% trans "Comparisons" %}</a></li>
+                    <li><a href="{% url 'usecases:list' %}" class="site-footer-link">{% trans "Use cases" %}</a></li>
+                    <li><a href="{% url 'glossary:list' %}" class="site-footer-link">{% trans "Glossary" %}</a></li>
                 </ul>
             </nav>
 
             {% if public_inventory.top_categories %}
                 <nav aria-labelledby="footer-categories-heading">
                     <p id="footer-categories-heading"
-                        class="footer-title text-xs font-bold uppercase tracking-wider text-base-content/60 mb-3">{% trans "Browse categories" %}</p>
-                    <ul class="space-y-2.5 mb-3">
+                        class="site-footer-heading">{% trans "Browse categories" %}</p>
+                    <ul>
                         {% for cat in public_inventory.top_categories %}
-                            <li><a href="{{ cat.url }}" class="link link-hover">{{ cat.name }}</a></li>
+                            <li><a href="{{ cat.url }}" class="site-footer-link">{{ cat.name }}</a></li>
                         {% endfor %}
                     </ul>
                 </nav>
@@ -301,40 +265,40 @@
 
             <nav aria-labelledby="footer-starter-heading">
                 <p id="footer-starter-heading"
-                    class="footer-title text-xs font-bold uppercase tracking-wider text-base-content/60 mb-3">{% trans "Start here" %}</p>
-                <ul class="space-y-2.5 mb-3">
+                    class="site-footer-heading">{% trans "Start here" %}</p>
+                <ul>
                     {% if public_inventory.starter_guide %}
                         <li>
                             <a href="{{ public_inventory.starter_guide.url }}"
-                               class="link link-hover">{{ public_inventory.starter_guide.title }}</a>
+                               class="site-footer-link">{{ public_inventory.starter_guide.title }}</a>
                         </li>
                     {% endif %}
                     <li><a href="{% url 'what-to-find' %}"
-                           class="link link-hover">{% trans "What can I find on MentoroAI?" %}</a></li>
+                           class="site-footer-link">{% trans "What can I find on MentoroAI?" %}</a></li>
                 </ul>
             </nav>
 
             <nav aria-labelledby="footer-legal-heading">
                 <p id="footer-legal-heading"
-                    class="footer-title text-xs font-bold uppercase tracking-wider text-base-content/60 mb-3">{% trans "Legal" %}</p>
-                <ul class="space-y-2.5 mb-3">
-                    <li><a href="{% url 'legal:legal-notice' %}" class="link link-hover">{% trans "Legal notice" %}</a></li>
-                    <li><a href="{% url 'legal:privacy' %}" class="link link-hover">{% trans "Privacy policy" %}</a></li>
-                    <li><a href="{% url 'legal:cookies' %}" class="link link-hover">Cookies</a></li>
-                    {% if not is_preview %}<li><a href="#" class="link link-hover"
+                    class="site-footer-heading">{% trans "Legal" %}</p>
+                <ul>
+                    <li><a href="{% url 'legal:legal-notice' %}" class="site-footer-link">{% trans "Legal notice" %}</a></li>
+                    <li><a href="{% url 'legal:privacy' %}" class="site-footer-link">{% trans "Privacy policy" %}</a></li>
+                    <li><a href="{% url 'legal:cookies' %}" class="site-footer-link">Cookies</a></li>
+                    {% if not is_preview %}<li><a href="#" class="site-footer-link"
                            onclick="klaro.show(klaroConfig, true); return false;">{% trans "Cookie-Settings" %}</a></li>{% endif %}
-                    <li><a href="{% url 'legal:terms-of-use' %}" class="link link-hover">{% trans "Terms of Use" %}</a></li>
-                    <li><a href="{% url 'legal:copyright' %}" class="link link-hover">{% trans "Copyright" %}</a></li>
+                    <li><a href="{% url 'legal:terms-of-use' %}" class="site-footer-link">{% trans "Terms of Use" %}</a></li>
+                    <li><a href="{% url 'legal:copyright' %}" class="site-footer-link">{% trans "Copyright" %}</a></li>
                 </ul>
             </nav>
         </div>
 
-        <div class="flex flex-col items-center gap-4 text-xs opacity-80 border-t border-base-content/10 pt-6">
+        <div class="flex flex-col items-center gap-4 text-sm text-base-content/80 border-t border-base-300 pt-6">
             <div class="flex items-center gap-4">
-                <a href="{% url 'newsletter:subscribe' %}" class="link link-hover">{% trans "Newsletter" %}</a>
+                <a href="{% url 'newsletter:subscribe' %}" class="site-footer-link">{% trans "Newsletter" %}</a>
                 <a href="https://github.com/maikksmt/mentoro-ai" target="_blank" rel="noopener"
-                   class="flex items-center justify-center">
-                    <img id="github-logo" alt="GitHub Logo" width="24" height="24"
+                   class="grid size-10 place-items-center">
+                    <img id="github-logo" alt="{% trans "MentoroAI on GitHub" %}" width="24" height="24"
                          src="{% static 'img/github-mark-white.png' %}"
                          srcset="{% static 'img/github-mark-white.svg' %}"/>
                 </a>
@@ -343,15 +307,14 @@
                 {% blocktrans %}
                     We only use your data to run MentoroAI and improve our content. For full details, see our
                 {% endblocktrans %}
-                <a href="{% url 'legal:privacy' %}" class="link link-hover">
+                <a href="{% url 'legal:privacy' %}" class="link">
                     {% trans "Privacy policy" %}.
                 </a>
             </p>
 
             <p class="inline-flex items-center gap-1">
-                © {% now "Y" %} MentoroAI – Made with
-                {% heroicon_solid "heart" size=16 class="text-red-500 inline" %}
-                for coding
+                {% heroicon_solid "heart" size=16 class="text-error inline" as heart %}
+                © {% now "Y" %} MentoroAI – {% blocktrans %}Made with {{ heart }} for coding{% endblocktrans %}
             </p>
         </div>
     </div>
@@ -359,17 +322,18 @@
 
 
 {% if messages %}
-    <div id="toast-container" class="toast toast-end fixed top-4 right-4 z-[9999] pointer-events-auto">
+    <div id="toast-container" role="status" class="toast toast-end fixed top-4 bottom-auto right-4 z-[9999] pointer-events-none">
         {% for message in messages %}
-            <div class="alert shadow-lg animate-fade-in z-900
+            <div class="alert shadow-lg animate-fade-in z-900 pointer-events-auto
                  {% if message.tags == 'success' %}alert-success
                  {% elif message.tags == 'error' %}alert-error
                  {% elif message.tags == 'warning' %}alert-warning
                  {% else %}alert-info{% endif %}"
-                 data-toast-duration="3500">
+                 {% if message.tags != "error" %}data-toast-duration="8000"{% endif %}>
 
                 {% heroicon_outline "information-circle" class="w-5 h-5" %}
                 <span>{{ message }}</span>
+                <button type="button" class="btn btn-ghost btn-sm btn-circle" data-toast-close aria-label="{% trans "Close" %}">{% heroicon_mini "x-mark" size=18 %}</button>
             </div>
         {% endfor %}
     </div>
@@ -380,12 +344,18 @@
         const toasts = document.querySelectorAll("#toast-container .alert");
 
         toasts.forEach((toast) => {
-            const duration = parseInt(toast.dataset.toastDuration || "5000", 10);
-
-            setTimeout(() => {
+            const close = () => {
                 toast.classList.add("animate-fade-out");
-                setTimeout(() => toast.remove(), 500); // nach Fade-Out entfernen
-            }, duration);
+                setTimeout(() => toast.remove(), 300);
+            };
+            toast.querySelector("[data-toast-close]").addEventListener("click", close);
+
+            // Errors stay until they are closed; everything else leaves by itself,
+            // but not while someone points at it or has focus in it.
+            const duration = parseInt(toast.dataset.toastDuration || "0", 10);
+            if (!duration) return;
+            const leave = () => toast.matches(":hover, :focus-within") ? setTimeout(leave, 1000) : close();
+            setTimeout(leave, duration);
         });
     });
 </script>
@@ -479,6 +449,11 @@
             closeMenu();
         });
 
+        // Tabbing past the last entry must not leave the focus under the menu.
+        container.addEventListener('focusout', (e) => {
+            if (isMenuOpen() && e.relatedTarget && !container.contains(e.relatedTarget)) closeMenu();
+        });
+
         document.addEventListener('keydown', (e) => {
             if (e.key !== 'Escape' || !isMenuOpen()) return;
             closeMenu({focusTrigger: true});
@@ -523,6 +498,14 @@
                 .trim();
         }
 
+        // Code is copied character by character: indentation, blank lines and
+        // spaces at the end of a line can all mean something.
+        function codeText(root) {
+            const node = root.cloneNode(true);
+            node.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+            return node.textContent;
+        }
+
         async function copy(text) {
             try {
                 await navigator.clipboard.writeText(text);
@@ -549,7 +532,7 @@
             const source = wrapper?.querySelector('[data-copy-source]');
             if (!source) return;
 
-            const text = htmlToPrettyText(source);
+            const text = source.matches('pre') ? codeText(source) : htmlToPrettyText(source);
             const label = btn.querySelector('.copy-label');
             const defaultLabel = btn.dataset.copyDefaultLabel || (label ? label.textContent : 'Copy');
             const successLabel = btn.dataset.copySuccess || defaultLabel;
@@ -557,10 +540,11 @@
             const ok = await copy(text);
 
             if (label) label.textContent = ok ? successLabel : errorLabel;
-            btn.classList.add(ok ? 'text-success' : 'text-error');
+            btn.classList.replace('btn-neutral', ok ? 'btn-success' : 'btn-error');
             setTimeout(() => {
                 if (label) label.textContent = defaultLabel;
-                btn.classList.remove('text-success', 'text-error');
+                btn.classList.remove('btn-success', 'btn-error');
+                btn.classList.add('btn-neutral');
             }, 1400);
         });
     })();

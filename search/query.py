@@ -5,6 +5,7 @@ Pure Python: no database, no request, no active language, no Django models.
 """
 from __future__ import annotations
 
+import re
 import unicodedata
 from dataclasses import dataclass
 from enum import StrEnum
@@ -40,6 +41,10 @@ def normalize_text(text: str) -> str:
     return " ".join(without_controls.split())
 
 
+#: "-word": without this word.
+_EXCLUSION = re.compile(r"(?<!\S)-([^\W_]+)")
+
+
 @dataclass(frozen=True, slots=True)
 class NormalizedSearchQuery:
     """
@@ -53,10 +58,38 @@ class NormalizedSearchQuery:
 
     value: str
     issue: SearchQueryIssue | None
+    #: True asks for results with any of the words instead of all of them. The
+    #: service turns to it only when nothing contains them all.
+    any_word: bool = False
 
     @property
     def is_searchable(self) -> bool:
         return self.issue is None
+
+    @property
+    def has_operators(self) -> bool:
+        """
+        A quoted phrase or an exclusion: the visitor said exactly what they
+        want, so nothing is added to it.
+        """
+        return '"' in self.value or bool(self.excluded_words)
+
+    @property
+    def words(self) -> tuple[str, ...]:
+        """The words looked for: letters and digits only, casing kept."""
+        return tuple(re.findall(r"[^\W_]+", _EXCLUSION.sub(" ", self.value)))
+
+    @property
+    def excluded_words(self) -> tuple[str, ...]:
+        return tuple(_EXCLUSION.findall(self.value))
+
+    @property
+    def joined(self) -> str:
+        """
+        All words as one, lower case: "Chat GPT", "chat-gpt" and "ChatGPT" are
+        the same name to the person typing it.
+        """
+        return "".join(self.words).lower()
 
 
 def normalize_search_query(raw_query: str | None) -> NormalizedSearchQuery:

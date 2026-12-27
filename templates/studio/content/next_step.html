@@ -61,7 +61,7 @@
                     <button class="studio-side-link w-full" form="translation-form" formaction="{% url 'studio:translation_delete' spec.key obj.pk language %}" data-needs-saved
                             data-confirm="{% blocktrans with language=language|language_label %}Remove the {{ language }} version?{% endblocktrans %}" data-confirm-text="{% trans "If it is online, it disappears from the website immediately. The version history keeps its texts." %}" data-confirm-ok="{% trans "Remove" %}">{% heroicon_outline "language" size=18 aria_hidden="true" %}{% blocktrans with language=language|language_label %}Remove {{ language }} version{% endblocktrans %}</button>
                 {% endif %}
-                <a class="studio-side-link" href="{% url 'studio:content_delete' spec.key obj.pk %}">{% heroicon_outline "trash" size=18 aria_hidden="true" %}{% trans "Delete permanently" %}</a>
+                <a class="studio-side-link text-error" href="{% url 'studio:content_delete' spec.key obj.pk %}">{% heroicon_outline "trash" size=18 aria_hidden="true" %}{% trans "Delete permanently" %}</a>
             {% endif %}
         </div>
     {% endif %}

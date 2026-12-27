@@ -379,6 +379,16 @@ class TagForm(StyledModelForm):
         model = Tag
         fields = ("name", "slug")
         labels = {"name": _("Name"), "slug": _("Web address")}  # noqa: RUF012
+        help_texts = {"slug": SLUG_HELP}  # noqa: RUF012
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["slug"].required = False
+
+    def clean_slug(self):
+        return self.cleaned_data["slug"] or self.instance.slug or free_slug(
+            Tag, self.cleaned_data.get("name", ""), exclude_pk=self.instance.pk, fallback="tag",
+        )[:100]
 
 
 class TagEditor(ReferenceEditor):

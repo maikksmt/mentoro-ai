@@ -14,12 +14,17 @@ The one public cache in this project is
 there is no use-case detail cache, related-content cache or template
 fragment cache.
 """
+from unittest import skipUnless
+
 from django.conf import settings
 from django.core.cache import cache
+from django.db import connection
 from django.test import TestCase
 from django.utils import translation
 
 from core.services import get_public_inventory
+from search.adapters.usecases import UseCaseSearchAdapter
+from search.query import normalize_search_query
 from usecases.models import UseCase
 from usecases.tests.live_visibility_fixtures import (
     make_usecase,
@@ -104,10 +109,25 @@ class PersonaIsLiveGatedTests(TestCase):
         html = self.client.get("/en/usecases/").content.decode()
         self.assertNotIn(DRAFT_PERSONA, html)
 
-    def test_persona_is_still_not_indexed_by_search(self):
-        from search.adapters.usecases import USE_CASE_SEARCH_FIELDS
+    @skipUnless(connection.vendor == "postgresql", "requires PostgreSQL full-text search")
+    def test_search_finds_the_published_persona_and_never_the_draft(self):
+        """Search indexes persona, and only what the snapshot holds."""
+        usecase = make_usecase(
+            slug="persona-search", title="Persona Search",
+            persona="Livepersona", author=self.author,
+        )
+        publish(usecase, self.author)
+        save_draft_edit(usecase, "en", persona="Draftpersona")
+        start_review_round(usecase, self.author)
 
-        self.assertNotIn("persona", [field.public_field for field in USE_CASE_SEARCH_FIELDS])
+        def found(text):
+            results = UseCaseSearchAdapter().search(
+                query=normalize_search_query(text), language_code="en"
+            )
+            return [result.object_id for result in results]
+
+        self.assertEqual(found("Livepersona"), [usecase.pk])
+        self.assertEqual(found("Draftpersona"), [])
 
     def test_detail_template_does_not_render_persona(self):
         usecase = make_usecase(

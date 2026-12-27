@@ -1,7 +1,8 @@
-# Browser tests of the Studio
+# Browser tests
 
-They play the editorial cycle in a real browser: an author writes, an editor
-reviews, visitors look at the site. `flows.js` and `blueprints.js` check it,
+They play what people do in a real browser: readers find and copy, an author
+writes, an editor reviews, an administrator looks after tools and categories.
+`readers.js`, `flows.js`, `blueprints.js` and `editing.js` check it,
 `screenshots.js` takes pictures for a design review.
 
 ## Running
@@ -16,7 +17,9 @@ npm install --no-save playwright && npx playwright install chromium
 global installation works too: `export NODE_PATH=$(npm root -g)`.)
 
 ```bash
-e2e/run.sh                              # all flows, about a minute
+e2e/run.sh                              # all flows, about three minutes
+e2e/run.sh flows "readers editing"      # only some parts
+E2E_BROWSER=firefox e2e/run.sh          # another engine: firefox or webkit
 e2e/run.sh screenshots /tmp/pictures    # the pictures; add names to take only some
 e2e/run.sh serve                        # the site with demo data, to click through
 ```
@@ -26,9 +29,32 @@ development data. The database (`mentoroai_e2e`, or what `E2E_DATABASE_URL`
 names) is created when missing and **emptied at every start**; names that do
 not end in `_e2e` are refused. The port is 8010 (`E2E_PORT`).
 
-People and content are invented and described in `demo_data.py`.
+People and content are invented and described in `demo_data.py`; `showcase.py`
+adds long and varied content, among it a guide with all 17 blueprints.
+
+On GitHub, `.github/workflows/browsers.yml` runs all parts with Chromium, Firefox
+and WebKit for every pull request to `dev`.
 
 ## The flows
+
+Readers (`readers.js`):
+
+1. Refusing cookies with one click, and the choice is kept
+2. A newcomer reaches the starter guide; its outline leads through it
+3. Guide and tool found by search and category; nothing found leads on
+4. A prompt and an example in a guide are copied
+5. Language and colours are switched and stay
+6. The menu on a phone with the keyboard; a message blocks nothing
+7. 17 pages at 320 to 1920 pixels; reading without JavaScript
+
+Long texts and reference data (`editing.js`):
+
+1. Folded sections: open, remember, move, save, errors open them
+2. The original beside the translation
+3. The page stays still while editors start (Chromium only)
+4. Plan, category and tag in the Studio; 12 pages at six widths
+
+The editorial cycle (`flows.js`):
 
 1. A new guide with sections, moved by keyboard, and a link found by search
 2. Everything is there after reopening

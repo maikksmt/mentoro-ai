@@ -1,0 +1,4 @@
+{# One main navigation link: section, url_name, label, kind; mobile = with icon #}
+<li><a href="{% url url_name %}"
+       {% if nav_active_section == section %}aria-current="page"{% endif %}
+       class="btn {% if mobile %}btn-block{% else %}btn-sm xl:btn-md{% endif %} btn-ghost global-nav-item text-base-content{% if nav_active_section == section %} btn-active{% endif %}">{% if mobile %}<span class="kind-mark kind-{% if kind == "comparison" %}compare{% else %}{{ kind }}{% endif %}">{% include "partials/_kind_icon.html" %}</span>{% endif %}{{ label }}</a></li>

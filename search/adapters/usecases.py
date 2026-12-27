@@ -1,18 +1,19 @@
 """
 Use case search adapter.
 
-``persona`` is deliberately not indexed. Beta 11.7 added it to
-UseCase.LIVE_SNAPSHOT_FIELDS, so it now does have a published
-representation - but only for objects published since then, and indexing a
-new field changes result ranking and snippets. That is a search decision,
-not a visibility one, and stays out of this slice.
-
-Linked tools stay out until the tool adapter settles how public tool names
-resolve across languages.
+``persona`` says who a use case is for ("Lehrkräfte"), which is how many
+people look for one. It is read from the published snapshot; content published
+before Beta 11.7 carries none there and is simply not found through it until it
+is published again.
 """
 from __future__ import annotations
 
-from search.adapters.editorial import EditorialSearchField, search_editorial
+from search.adapters.editorial import (
+    NEVER_AS_SNIPPET,
+    EditorialSearchField,
+    search_editorial,
+)
+from search.adapters.published import linked_tools
 from search.query import NormalizedSearchQuery
 from search.result_types import SearchMatchedField, SearchResult, SearchResultKind
 from usecases.models import UseCase, UseCaseTranslation
@@ -22,6 +23,12 @@ USE_CASE_SEARCH_FIELDS: tuple[EditorialSearchField, ...] = (
     EditorialSearchField("intro", "B", SearchMatchedField.SUMMARY, snippet_priority=1),
     EditorialSearchField("body", "C", SearchMatchedField.BODY, snippet_priority=2),
     EditorialSearchField("outro", "C", SearchMatchedField.BODY, snippet_priority=3),
+    EditorialSearchField(
+        "persona", "B", SearchMatchedField.METADATA, snippet_priority=NEVER_AS_SNIPPET
+    ),
+    EditorialSearchField(
+        "tools", "D", SearchMatchedField.RELATED, snippet_priority=NEVER_AS_SNIPPET, source=linked_tools(UseCase)
+    ),
 )
 
 

@@ -62,10 +62,10 @@
             {% if studio_nav.reference_links %}
                 <p class="studio-menu-title">{% trans "Catalogue and glossary" %}</p>
                 <ul class="studio-menu">
-                    {% if "tools" in studio_nav.reference_links %}{% include "studio/partials/nav_link.html" with key="tools" url_name="studio:tools" icon="cpu-chip" label=_("AI tools") %}{% endif %}
+                    {% if "tools" in studio_nav.reference_links %}{% include "studio/partials/nav_link.html" with key="tools" url_name="studio:tools" icon="wrench-screwdriver" label=_("AI tools") %}{% endif %}
                     {% if "categories" in studio_nav.reference_links %}{% include "studio/partials/nav_link.html" with key="categories" url_name="studio:categories" icon="folder" label=_("Categories") %}{% endif %}
                     {% if "tags" in studio_nav.reference_links %}{% include "studio/partials/nav_link.html" with key="tags" url_name="studio:tags" icon="tag" label=_("Tags") %}{% endif %}
-                    {% if "glossary" in studio_nav.reference_links %}{% include "studio/partials/nav_link.html" with key="glossary" url_name="studio:glossary" icon="academic-cap" label=_("Glossary") %}{% endif %}
+                    {% if "glossary" in studio_nav.reference_links %}{% include "studio/partials/nav_link.html" with key="glossary" url_name="studio:glossary" icon="language" label=_("Glossary") %}{% endif %}
                 </ul>
             {% endif %}
             <p class="studio-menu-title">{% trans "More" %}</p>
@@ -93,8 +93,8 @@
                 <form action="{% url 'set_language' %}" method="post" class="join" aria-label="{% trans "Interface language" %}">
                     {% csrf_token %}
                     <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                    <button name="language" value="de" class="btn btn-sm join-item{% if LANGUAGE_CODE == 'de' %} btn-active{% endif %}" {% if LANGUAGE_CODE == 'de' %}aria-current="true"{% endif %} lang="de" aria-label="Oberfläche auf Deutsch">DE</button>
-                    <button name="language" value="en" class="btn btn-sm join-item{% if LANGUAGE_CODE == 'en' %} btn-active{% endif %}" {% if LANGUAGE_CODE == 'en' %}aria-current="true"{% endif %} lang="en" aria-label="Interface in English">EN</button>
+                    <button name="language" value="de" class="btn btn-sm join-item{% if LANGUAGE_CODE == 'de' %} btn-active{% endif %}" {% if LANGUAGE_CODE == 'de' %}aria-current="true"{% endif %} lang="de" aria-label="DE – Oberfläche auf Deutsch">DE</button>
+                    <button name="language" value="en" class="btn btn-sm join-item{% if LANGUAGE_CODE == 'en' %} btn-active{% endif %}" {% if LANGUAGE_CODE == 'en' %}aria-current="true"{% endif %} lang="en" aria-label="EN – Interface in English">EN</button>
                 </form>
                 <a href="{% url 'content:home' %}" class="link link-hover ml-auto">{% trans "To the website" %}</a>
             </div>

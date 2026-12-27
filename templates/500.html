@@ -5,22 +5,20 @@
 {% block title %}<title>{% trans "Internal server error – MentoroAI" %}</title>{% endblock %}
 
 {% block content %}
-    <section class="hero min-h-[60vh]">
-        <div class="hero-content text-center max-w-2xl flex flex-col items-center">
+    <section class="error-page">
+        <div>
 
-            <div class="badge badge-error badge-outline mb-4">
-                {% trans "Error 500" %}
-            </div>
+            <p class="text-base-content/80">{% trans "Error 500" %}</p>
 
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">
+            <h1 class="page-title mt-1">
                 {% trans "Something went wrong on our side." %}
             </h1>
 
-            <p class="text-base md:text-lg text-base-content/70 mb-6">
+            <p class="page-lead mt-3">
                 {% blocktrans %}An unexpected error occurred. Our team has been notified and is looking into it.{% endblocktrans %}
             </p>
 
-            <div class="flex flex-wrap justify-center gap-3">
+            <div class="mt-6 flex flex-wrap gap-3">
                 <a href="{% url 'content:home' %}" class="btn btn-primary">
                     {% trans "Go to homepage" %}
                 </a>
@@ -29,7 +27,7 @@
                 </button>
             </div>
 
-            <p class="mt-8 text-sm text-base-content/60">
+            <p class="mt-6 text-base-content/80">
                 {% trans "If this continues, feel free to contact us and describe what you were doing before the error happened." %}
             </p>
 

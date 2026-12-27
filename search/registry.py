@@ -6,9 +6,9 @@ set of searchable content types is a product decision, and it should be
 readable in one place instead of assembled at runtime. Adapters are stateless,
 so module-level instances are safe to share.
 
-The glossary is deliberately absent. It is a separate content model with its
-own search surface, and mixing 142 term definitions per language into a result
-list of roughly 60 editorial objects would drown them.
+The glossary is deliberately absent. Mixing 142 term definitions per language
+into a result list of roughly 60 editorial objects would drown them; its terms
+appear in a block of their own instead - see :mod:`search.glossary`.
 """
 from __future__ import annotations
 

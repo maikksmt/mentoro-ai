@@ -1,7 +1,7 @@
 // Blueprints from the library to the published page: inserted at the cursor of
 // the right editor, edited like text, held back while examples are left.
 const assert = require('assert');
-const {BASE, IMAGE, chromium, confirm, insertBlueprint, richText, save, signIn} = require('./browser');
+const {BASE, IMAGE, engine, confirm, insertBlueprint, play, richText, save, signIn} = require('./browser');
 
 const KEYS = [
     'image_left_text_right', 'image_right_text_left', 'image_top_text_bottom', 'cards_2col', 'cards_3col', 'cols_2',
@@ -15,7 +15,11 @@ const COLUMNS = {cards_2col: 2, cards_3col: 3, cols_2: 2, cols_3: 3, cols_4: 4, 
 const create = (page, type, language = 'de') => page.goto(`${BASE}/de/studio/content/${type}/new/?content=${language}`);
 const content = (page, id) => page.evaluate(name => tinymce.get(name).getContent(), id);
 const body = (page, id) => page.frameLocator(`#${id}_ifr`).locator('body');
-const undoWith = (page, key) => page.keyboard.press(`Control+${key}`);
+// WebKit presents itself as a Mac, where TinyMCE listens to the command key.
+const undoWith = async (page, key) => {
+    const mac = await page.evaluate(() => tinymce.Env.os.isMacOS());
+    await page.keyboard.press(`${mac ? 'Meta' : 'Control'}+${key}`);
+};
 
 async function setContent(page, id, html) {
     await page.evaluate(([name, value]) => {
@@ -24,6 +28,27 @@ async function setContent(page, id, html) {
         editor.undoManager.clear();
         editor.undoManager.add();
     }, [id, html]);
+}
+
+// Puts the cursor into a paragraph with keys and makes sure it has arrived.
+async function cursorTo(page, id, paragraph, keys, offset) {
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+        await paragraph.click();
+        for (const key of keys) await page.keyboard.press(key);
+        await page.waitForTimeout(150);
+        if (await page.evaluate(name => tinymce.get(name).selection.getSel().focusOffset, id) === offset) return;
+    }
+}
+
+// The toolbar beside an image moves while the text around it still settles, so
+// a click that comes too early is repeated, as a person would.
+async function useImageToolbar(page, image, button, opened) {
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+        await image.click();
+        await page.locator(`.tox-pop button[data-mce-name=${button}]`).click();
+        if (await page.locator(opened).first().waitFor({timeout: 3000}).then(() => true, () => false)) return;
+    }
+    throw new Error(`${button} opened nothing`);
 }
 
 // The library opens the image dialog for blocks with an image.
@@ -78,19 +103,16 @@ const flows = [
         await author.keyboard.type('Mein Tipp');
         assert.match(await text(), /^Vorher Tipp Mein Tipp nachher\. Ende\.$/);
 
-        await undoWith(author, 'z');
-        await undoWith(author, 'z');
+        // Engines divide typing into one or two steps.
+        for (let i = 0; i < 3 && await text() !== 'Vorher nachher. Ende.'; i += 1) await undoWith(author, 'z');
         assert.equal(await text(), 'Vorher nachher. Ende.');
-        await undoWith(author, 'y');
-        await undoWith(author, 'y');
+        for (let i = 0; i < 3 && !/Mein Tipp nachher/.test(await text()); i += 1) await undoWith(author, 'y');
         assert.match(await text(), /Mein Tipp nachher/);
 
         // Selected text is kept; at the edges no empty paragraphs appear.
         for (const [key, expected] of [['Home', ['DIV', 'P', 'H2', 'P']], ['End', ['P', 'DIV', 'H2', 'P']], ['Shift+End', ['P', 'DIV', 'H2', 'P']]]) {
             await setContent(author, id, '<p>Eins</p><h2>Zwei</h2><p>Drei</p>');
-            await first.click();
-            await author.keyboard.press('Home');
-            await author.keyboard.press(key);
+            await cursorTo(author, id, first, ['Home', key], key === 'Home' ? 0 : 4);
             await insertBlueprint(author, id, 'callout_note');
             assert.deepEqual(await body(author, id).evaluate(e => Array.from(e.children).map(c => c.nodeName)), expected, key);
             assert.match(await text(), /Eins.*Zwei Drei/);
@@ -189,9 +211,7 @@ const flows = [
         const examples = body(author, id).locator('img[src*="/img/example"]');
         assert.equal(await examples.count(), 3);
         for (let index = 0; index < 3; index += 1) {
-            await images.nth(index).click();
-            await author.locator('.tox-pop button[data-mce-name=chooseimage]').click();
-            await author.waitForSelector('#image-dialog[open] [data-picker-upload]');
+            await useImageToolbar(author, images.nth(index), 'chooseimage', '#image-dialog[open] [data-picker-upload]');
             if (index === 0) {
                 await author.locator('#image-dialog input[type=file]').setInputFiles({name: 'pic.png', mimeType: 'image/png', buffer: IMAGE});
                 await author.locator('[data-picker-upload] button').click();
@@ -202,8 +222,7 @@ const flows = [
         }
         assert.equal(await examples.count(), 0);
         // The library knew no description, so the example still asks for one.
-        await images.first().click();
-        await author.locator('.tox-pop button[data-mce-name=describeimage]').click();
+        await useImageToolbar(author, images.first(), 'describeimage', '.tox-dialog .tox-textfield');
         await author.locator('.tox-dialog .tox-textfield').nth(1).fill('Ein blaues Rechteck');
         await author.locator('.tox-dialog__footer button').last().click();
         assert.equal(await images.first().getAttribute('alt'), 'Ein blaues Rechteck');
@@ -273,17 +292,12 @@ const flows = [
         const image = body(author, id).locator('img');
         const note = author.locator('[data-placeholder-note]:visible');
         const choose = async open => {
-            if (open) {
-                await image.click();
-                await author.locator('.tox-pop button[data-mce-name=chooseimage]').click();
-            }
+            if (open) await useImageToolbar(author, image, 'chooseimage', '#image-dialog[open] [data-pick]');
             await author.locator('#image-dialog[open] [data-pick]').first().click();
             await author.waitForSelector('#image-dialog:not([open])', {state: 'attached'});
         };
         const describe = async change => {
-            await image.click();
-            await author.locator('.tox-pop button[data-mce-name=describeimage]').click();
-            await author.waitForSelector('.tox-dialog');
+            await useImageToolbar(author, image, 'describeimage', '.tox-dialog');
             await change(author.locator('.tox-dialog input[data-mce-name=alt]'), author.locator('.tox-dialog .tox-checkbox').first());
             await author.locator('.tox-dialog__footer button').last().click();
             await author.waitForSelector('.tox-dialog', {state: 'detached'});
@@ -352,23 +366,12 @@ function contrastProblems(count) {
 }
 
 (async () => {
-    const browser = await chromium.launch();
+    const browser = await engine.launch();
     const [author, editor] = await Promise.all([signIn(browser, 'neu'), signIn(browser, 'editor')]);
     const people = {author, editor, visitor: await (await browser.newContext()).newPage()};
     // Pages with unsaved text are left on purpose.
     author.on('dialog', dialog => dialog.accept().catch(() => {}));
-    let failed = false;
-    for (const [name, flow] of flows) {
-        try {
-            await flow(people);
-            assert.deepEqual(author.problems.splice(0), [], 'errors in the browser console');
-            console.log(`ok      ${name}`);
-        } catch (error) {
-            console.log(`FAILED  ${name}\n${error.stack}`);
-            failed = true;
-            break;
-        }
-    }
+    const failed = await play(flows, people, [author]);
     await browser.close();
-    process.exit(failed ? 1 : 0);
+    process.exit(failed);
 })();

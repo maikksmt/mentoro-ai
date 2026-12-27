@@ -233,7 +233,7 @@ class VisibilityTests(ServiceIntegrationTestCase):
 
 @postgresql_only
 class QueryCountTests(ServiceIntegrationTestCase):
-    def test_one_query_per_adapter(self):
+    def test_one_query_per_adapter_and_one_for_the_glossary(self):
         for name in ("guide", "prompt", "usecase", "comparison"):
             self.make_editorial(name, f"count-{name}-en", title="Counttoken heading")
         make_tool("count-tool", translations={"en": {"name": "Counttoken heading"}})
@@ -243,8 +243,8 @@ class QueryCountTests(ServiceIntegrationTestCase):
         self.assertEqual(response.total_count, 5)
         self.assertEqual(
             len(captured.captured_queries),
-            len(SEARCH_ADAPTERS),
-            "expected exactly one query per adapter and none for counts",
+            len(SEARCH_ADAPTERS) + 1,
+            "expected exactly one query per adapter, one for the glossary and none for counts",
         )
 
     def test_legacy_records_add_no_extra_content_query(self):
@@ -284,8 +284,8 @@ class QueryCountTests(ServiceIntegrationTestCase):
         content_queries = len(captured.captured_queries) - len(cache_reads)
         self.assertEqual(
             content_queries,
-            len(SEARCH_ADAPTERS),
-            "content queries must stay at one per adapter",
+            len(SEARCH_ADAPTERS) + 1,
+            "content queries must stay at one per adapter and one for the glossary",
         )
         self.assertEqual(len(cache_reads), 2 * legacy_count)
 

@@ -3,7 +3,7 @@
     <ul>
         <li><a href="{% url 'content:home' %}">{% trans "Start" %}</a></li>
         {% for name, url in crumbs %} {% if forloop.last %}
-            <li class="text-base-content/80" aria-current="page">{{ name|truncatechars:38 }}</li>
+            <li aria-current="page"{% if forloop.counter > 1 %} class="max-sm:sr-only"{% endif %}>{{ name|truncatechars:38 }}</li>
         {% else %}
             <li><a href="{{ url }}">{{ name|truncatewords:3 }}</a></li>
         {% endif %} {% endfor %}

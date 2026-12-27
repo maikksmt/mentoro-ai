@@ -152,6 +152,8 @@
             language_url: config.languageUrl || undefined,
             menubar: false,
             branding: false,
+            // A path of HTML tags means nothing to authors.
+            elementpath: false,
             promotion: false,
             plugins: 'anchor autolink autoresize charmap code codesample emoticons fullscreen image link lists ' +
                 'media preview quickbars searchreplace table visualblocks visualchars wordcount',
@@ -160,6 +162,9 @@
             quickbars_image_toolbar: 'chooseimage describeimage | alignleft aligncenter alignright',
             toolbar: toolbarFor(textarea, full),
             toolbar_mode: 'sliding',
+            // The height reserved by .studio-control; without it the editor
+            // starts at 400px and jumps when it has measured its text.
+            height: full ? 360 : 170,
             min_height: full ? 360 : 170,
             max_height: full ? 900 : 480,
             autoresize_bottom_margin: 16,
@@ -209,6 +214,7 @@
                 openImagePicker(function (url, alt) { done(url, {alt: alt}); });
             },
             setup: function (editor) {
+                editor.on('ScriptsLoaded', sayDu);
                 editor.on('input change undo redo', function () {
                     if (editor.isDirty()) markDirty();
                 });
@@ -220,6 +226,33 @@
                 });
             }
         };
+    }
+
+    // The German texts of TinyMCE say "Sie", the Studio says "du". Added
+    // before its language file they would keep TinyMCE from loading the rest.
+    function sayDu() {
+        if (config.language !== 'de') return;
+        tinymce.addI18n('de', {
+            'Learn more...': 'Mehr dazu …',
+            'Paste is now in plain text mode. Contents will now be pasted as plain text until you toggle this option off.':
+                'Einfügen ist nun im unformatierten Textmodus. Inhalte werden als unformatierter Text eingefügt, bis du diese Einstellung wieder ausschaltest.',
+            'Paste your embed code below:': 'Füge deinen Einbettungscode unten ein:',
+            'Press the Up and Down arrow keys to resize the editor.': 'Ändere die Größe des Editors mit den Pfeiltasten „Aufwärts“ und „Abwärts“.',
+            'Press the arrow keys to resize the editor.': 'Ändere die Größe des Editors mit den Pfeiltasten.',
+            'Rich Text Area. Press ALT-0 for help.': 'Rich-Text-Bereich. Drücke Alt+0 für Hilfe.',
+            'Rich Text Area. Press ALT-F9 for menu. Press ALT-F10 for toolbar. Press ALT-0 for help':
+                'Rich-Text-Bereich. Drücke Alt+F9 für das Menü, Alt+F10 für die Symbolleiste und Alt+0 für Hilfe.',
+            'The URL you entered seems to be an email address. Do you want to add the required mailto: prefix?':
+                'Diese URL scheint eine E-Mail-Adresse zu sein. Möchtest du das dazu benötigte mailto: voranstellen?',
+            'The URL you entered seems to be an external link. Do you want to add the required http:// prefix?':
+                'Diese URL scheint ein externer Link zu sein. Möchtest du das dazu benötigte http:// voranstellen?',
+            'To open the popup, press Shift+Enter': 'Drücke Umschalt+Eingabe, um das Popup-Fenster zu öffnen.',
+            'You are using {0}': 'Du verwendest {0}',
+            'You have unsaved changes are you sure you want to navigate away?':
+                'Die Änderungen wurden noch nicht gespeichert. Möchtest du diese Seite wirklich verlassen?',
+            "Your browser doesn't support direct access to the clipboard. Please use the Ctrl+X/C/V keyboard shortcuts instead.":
+                'Dein Browser erlaubt keinen direkten Zugriff auf die Zwischenablage. Bitte benutze die Tastenkombinationen Strg+X/C/V.'
+        });
     }
 
     function isDark() {
@@ -250,6 +283,8 @@
 
     function watchEditors(root) {
         root.querySelectorAll('textarea[data-richtext]').forEach(function (textarea) {
+            // Until its editor starts, the field shows no HTML source.
+            textarea.classList.toggle('is-waiting', Boolean(window.tinymce));
             observer.observe(textarea);
         });
     }
@@ -300,6 +335,7 @@
         var row = holder.firstElementChild;
         list.append(row);
         renumber(list);
+        updateToggleAll(list);
         watchEditors(row);
         markDirty();
         var first = row.querySelector('.studio-rowcard-body input:not([type=hidden]), .studio-rowcard-body select');
@@ -321,6 +357,87 @@
         markDirty();
     }
 
+    // Folding: a long guide or comparison becomes a list of its parts, which is
+    // easier to survey, sort and work through. The fields stay in the form.
+    var FOLD_FROM = 4;
+    var foldKey = 'studio-open:' + window.location.pathname;
+
+    function rowBody(row) { return row.querySelector(':scope > .studio-rowcard-body'); }
+
+    function isOpen(row) { return !row.classList.contains('is-folded'); }
+
+    function setOpen(row, open) {
+        row.classList.toggle('is-folded', !open);
+        var toggle = row.querySelector(':scope > .studio-rowcard-head [data-toggle-row]');
+        if (toggle) toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    function openAround(node) {
+        for (var row = node.closest('[data-row]'); row; row = row.parentElement.closest('[data-row]')) setOpen(row, true);
+    }
+
+    function updateToggleAll(list) {
+        var button = form.querySelector('[data-toggle-all="' + CSS.escape(list.dataset.rows) + '"]');
+        if (!button) return;
+        var rows = rowsOf(list).filter(function (row) { return !row.classList.contains('is-removed'); });
+        button.hidden = rows.length < 2;
+        button.dataset.opens = rows.every(isOpen) ? '' : 'yes';
+        button.textContent = button.dataset.opens ? button.dataset.textOpen : button.dataset.textClose;
+    }
+
+    // Sections and the links inside them are numbered independently, so the
+    // key alone would be ambiguous.
+    function foldName(row) { return row.dataset.row + ':' + row.dataset.key; }
+
+    function rememberOpen() {
+        var states = {};
+        form.querySelectorAll('[data-toggle-row]').forEach(function (toggle) {
+            var row = toggle.closest('[data-row]');
+            states[foldName(row)] = isOpen(row);
+        });
+        try {
+            window.sessionStorage.setItem(foldKey, JSON.stringify(states));
+        } catch (e) {
+            // Only a convenience.
+        }
+    }
+
+    function setUpFolding() {
+        var remembered = {};
+        try {
+            remembered = JSON.parse(window.sessionStorage.getItem(foldKey)) || {};
+        } catch (e) {
+            // As if nothing had been remembered.
+        }
+        form.querySelectorAll('[data-rows]').forEach(function (list) {
+            var rows = rowsOf(list).filter(function (row) { return row.querySelector(':scope > .studio-rowcard-head [data-toggle-row]'); });
+            rows.forEach(function (row) {
+                // Rows saved for the first time have a new key: they get the default.
+                var known = remembered[foldName(row)];
+                var open = typeof known === 'boolean' ? known : rows.length < FOLD_FROM;
+                // Whatever needs attention is never hidden.
+                setOpen(row, open || Boolean(rowBody(row).querySelector('[data-field-error]')));
+            });
+            updateToggleAll(list);
+        });
+    }
+
+    form.addEventListener('click', function (event) {
+        var toggle = event.target.closest('[data-toggle-row]');
+        var all = event.target.closest('[data-toggle-all]');
+        if (toggle) {
+            var row = toggle.closest('[data-row]');
+            setOpen(row, !isOpen(row));
+            updateToggleAll(row.parentElement);
+            rememberOpen();
+        } else if (all) {
+            var list = form.querySelector('[data-rows="' + CSS.escape(all.dataset.toggleAll) + '"]');
+            rowsOf(list).forEach(function (row) { setOpen(row, Boolean(all.dataset.opens)); });
+            updateToggleAll(list);
+            rememberOpen();
+        }
+    });
+
     function removeRow(row) {
         editorsIn(row).forEach(function (editor) { editor.save(); editor.remove(); });
         row.classList.add('is-removed');
@@ -338,6 +455,7 @@
             controls.forEach(function (control) { control.disabled = false; });
             row.classList.remove('is-removed');
             note.remove();
+            updateToggleAll(row.parentElement);
             watchEditors(row);
             renumber(row.parentElement);
             row.querySelector('[data-remove-row]').focus();
@@ -345,6 +463,7 @@
         note.append(undo);
         row.append(note);
         renumber(row.parentElement);
+        updateToggleAll(row.parentElement);
         markDirty();
         undo.focus();
     }
@@ -560,6 +679,8 @@
         onPick = callback;
         pickerQuery = '';
         imageDialog.showModal();
+        // Safari may leave the focus in the editor; Escape would not close it.
+        imageDialog.querySelector('button').focus();
         loadImages(1);
     }
 
@@ -869,12 +990,26 @@
 
     // --- start -----------------------------------------------------------------------------
     document.querySelectorAll('[data-rows]').forEach(renumber);
+    setUpFolding();
+    // The reference translation stays open from one text to the next.
+    form.querySelectorAll('[data-remember]').forEach(function (details) {
+        var key = 'studio-' + details.dataset.remember;
+        try {
+            details.open = window.localStorage.getItem(key) === 'open';
+            details.addEventListener('toggle', function () {
+                window.localStorage.setItem(key, details.open ? 'open' : 'closed');
+            });
+        } catch (e) {
+            // Without storage it simply starts folded.
+        }
+    });
     watchEditors(form);
     if (form.hasAttribute('data-dirty-start')) {
         markDirty();
         var problem = form.querySelector('[aria-invalid=true]');
         var details = problem && problem.closest('details');
         if (details) details.open = true;
+        if (problem) openAround(problem);
         var message = form.querySelector('[data-form-error]');
         if (message) message.focus();
     }

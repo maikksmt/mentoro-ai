@@ -108,12 +108,11 @@ class FooterStructureTests(TestCase):
 
     def test_mobile_and_desktop_share_the_same_markup(self):
         # No separate mobile/desktop footer templates - responsive behavior
-        # is CSS-only (grid-cols-2 on mobile already, lg:grid-cols-4 on
+        # is CSS-only (.site-footer-links: two columns, four on
         # desktop), so a single server-rendered response already contains
         # everything for every viewport.
         html = self._footer_html()
-        self.assertIn("grid-cols-2", html)
-        self.assertIn("lg:grid-cols-4", html)
+        self.assertEqual(html.count("site-footer-links"), 1)
 
 
 class FooterExploreGroupTests(TestCase):

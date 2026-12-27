@@ -142,3 +142,4 @@ node_modules/
 
 *.sh
 !/e2e/run.sh
+!/scripts/subset_fonts.sh

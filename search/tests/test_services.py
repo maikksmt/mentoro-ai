@@ -8,6 +8,7 @@ access outright, so any accidental query here fails the test rather than
 passing unnoticed.
 """
 from datetime import UTC, datetime, timedelta
+from functools import partial
 
 from django.test import SimpleTestCase
 
@@ -15,9 +16,13 @@ from search.exceptions import SearchExecutionError
 from search.query import SearchQueryIssue
 from search.responses import SearchResponse
 from search.result_types import SearchMatchedField, SearchResult, SearchResultKind
-from search.services import search_site
+from search.services import search_site as search_everything
 
-# UTC = UTC
+#: The glossary and the spelling vocabulary read the database, so they are
+#: empty here; test_search_reach covers both.
+search_site = partial(
+    search_everything, glossary=lambda **kwargs: (), vocabulary=lambda language: frozenset()
+)
 
 
 def make_result(
@@ -131,7 +136,7 @@ class LanguageTests(SimpleTestCase):
             self.assertEqual(adapter.calls, [])
 
     def test_language_is_passed_to_every_adapter(self):
-        adapters = adapters_for()
+        adapters = adapters_for(tool=(make_result(SearchResultKind.TOOL, 1, language_code="de"),))
         search_site(raw_query="ai tools",
                     language_code="de", adapters=adapters)
         for adapter in adapters:
@@ -140,8 +145,8 @@ class LanguageTests(SimpleTestCase):
 
 
 class MergeAndSortTests(SimpleTestCase):
-    def test_every_adapter_is_called_exactly_once(self):
-        adapters = adapters_for()
+    def test_every_adapter_is_called_exactly_once_when_something_is_found(self):
+        adapters = adapters_for(tool=(make_result(SearchResultKind.TOOL, 1),))
         search_site(raw_query="ai tools",
                     language_code="en", adapters=adapters)
         for adapter in adapters:

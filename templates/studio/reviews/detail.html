@@ -12,9 +12,9 @@
         <section aria-labelledby="content-heading"><h2 id="content-heading" class="studio-h2 mb-3">{% trans "Submitted content" %}</h2><div class="studio-panel" lang="{{ language }}">{% include "studio/partials/blocks.html" with blocks=document %}</div></section>
         <a class="btn studio-jump" href="#decision">{% heroicon_outline "arrow-down" size=18 aria_hidden="true" %}{% trans "Go to the decision" %}</a>
     </div>
-    <aside><form method="post" class="studio-panel lg:sticky lg:top-4" id="decision">
+    <aside aria-labelledby="decision-heading"><form method="post" class="studio-panel lg:sticky lg:top-4" id="decision">
         {% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="content_language" value="{{ language }}">
-        <h2 class="studio-h3">{% trans "Your decision" %}</h2>
+        <h2 id="decision-heading" class="studio-h3">{% trans "Your decision" %}</h2>
         <p class="studio-help mt-1">{% if row.languages|length > 1 %}{% trans "Applies to all language versions." %} {% endif %}{% trans "After approval, the author publishes." %}</p>
         {% if obj.review_note %}<details class="studio-details mt-3"><summary>{% trans "Previous feedback" %}</summary><p class="studio-details-body whitespace-pre-line">{{ obj.review_note }}</p></details>{% endif %}
         <div class="studio-field mt-4">

@@ -1,7 +1,7 @@
 // One story from the first draft to the published page and back, played by an
 // author, an editor and visitors. Later steps build on earlier ones.
 const assert = require('assert');
-const {BASE, IMAGE, chromium, confirm, richText, save, signIn, typeRichText} = require('./browser');
+const {BASE, IMAGE, engine, confirm, play, richText, save, signIn, typeRichText} = require('./browser');
 
 const TITLE = '.studio-title-input';
 const SECTION = '[data-row=section]';
@@ -43,6 +43,30 @@ const flows = [
         assert.equal(await author.inputValue(TITLE), 'E2E Leitfaden');
         assert.equal(await author.locator(`${SECTION} [data-row-title]`).first().textContent(), 'Abschnitt B');
         assert((await author.locator('textarea[data-richtext]').nth(1).inputValue()).includes('Der Haupttext.'));
+    }],
+    ['the text editor speaks German and says "du"', async ({author}) => {
+        await richText(author, 1);
+        const [bold, words, help] = await author.evaluate(() =>
+            ['Bold', '{0} words', 'Rich Text Area. Press ALT-0 for help.'].map(text => tinymce.i18n.translate(text)));
+        assert.equal(bold, 'Fett');
+        assert.equal(words, '{0} Wörter');
+        assert(help.includes('Drücke Alt+0'), help);
+    }],
+    ['the interface language is switched and the text stays in its own', async ({author}) => {
+        await richText(author, 1);
+        const state = () => author.evaluate(() => [
+            location.pathname.split('/')[1], document.documentElement.lang,
+            document.querySelector('form[action*="setlang"] [aria-current]').value,
+        ]);
+        const title = await author.inputValue('[data-title-field], input[name$="title"]');
+        for (const language of ['en', 'de']) {
+            await Promise.all([
+                author.waitForURL(url => url.pathname.startsWith(`/${language}/studio/`)),
+                author.click(`form[action*="setlang"] [value="${language}"]`),
+            ]);
+            assert.deepEqual(await state(), [language, language, language]);
+            assert.equal(await author.inputValue('[data-title-field], input[name$="title"]'), title);
+        }
     }],
     ['the text editor keeps the page heading out and looks like the site', async ({author}) => {
         const id = await richText(author, 1);
@@ -180,24 +204,12 @@ async function decide(editor, button, note) {
 }
 
 (async () => {
-    const browser = await chromium.launch();
+    const browser = await engine.launch();
     const people = {
         browser, author: await signIn(browser, 'neu'), editor: await signIn(browser, 'editor'),
         visitor: await (await browser.newContext()).newPage(),
     };
-    let failed = false;
-    for (const [name, flow] of flows) {
-        try {
-            await flow(people);
-            const problems = people.author.problems.splice(0);
-            assert.deepEqual(problems, [], 'errors in the browser console');
-            console.log(`ok      ${name}`);
-        } catch (error) {
-            console.log(`FAILED  ${name}\n${error.stack}`);
-            failed = true;
-            break;
-        }
-    }
+    const failed = await play(flows, people, [people.author]);
     await browser.close();
-    process.exit(failed ? 1 : 0);
+    process.exit(failed);
 })();
