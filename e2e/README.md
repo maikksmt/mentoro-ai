@@ -55,5 +55,6 @@ Blueprints (`blueprints.js`):
 7. An image from the library, with its description
 8. The same blocks in editor, preview, review and on the site
 9. 1280, 820, 390 and 320 pixels; contrast in both themes
+10. An image without a description is held back, a decorative one is not
 
 Every flow also fails when the author's browser console reports an error.

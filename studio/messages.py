@@ -26,4 +26,5 @@ REFUSED = {
     Refusal.STARTER_CONFLICT: _("Another guide is already published as the starter guide. Remove the setting there first, or here."),
     Refusal.SLUG_CONFLICT: _("The web address is already used by another published page. Please change it."),
     Refusal.PLACEHOLDERS: _("Example texts or images from a blueprint are still in the content. Please replace or remove them first. “Next step” shows where they are."),
+    Refusal.IMAGE_DESCRIPTION: _("An image has no description. Please describe what it shows, or mark it as decorative if it adds no information. “Next step” shows where it is."),
 }

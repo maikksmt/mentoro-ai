@@ -168,7 +168,7 @@ ordinary content afterwards: no marker, no special element, no reference back.
 | Part | Where |
 |---|---|
 | Markup, the only copy | `templates/content/richtext_snippets/<key>.html` |
-| Names, categories, order, check for examples | `core/richtext/blueprints.py` |
+| Names, categories, order, check for examples and image descriptions | `core/richtext/blueprints.py` |
 | Dialog | `studio:blueprint_picker`, `templates/studio/blueprints/` |
 | Inserting and editing | “blueprints” in `static/js/studio-editor.js` |
 
@@ -183,6 +183,15 @@ ordinary content afterwards: no marker, no special element, no reference back.
   languages and nested rows; “Next step” lists the places. Tools have no review,
   so saving them is refused instead. The check compares texts, so it needs no
   markup and ends as soon as the author has written something else.
+- **Images need a description.** Wherever an image comes from: without a
+  description a text can be saved, but not submitted, approved or published.
+  Clearing the example description is not enough. An image that adds no
+  information is marked as decorative in the image dialog; that is stored as
+  `role="presentation"` with an empty `alt`, visitors get the empty `alt`. An
+  empty `alt` alone counts as missing, because nobody can tell whether it was
+  meant. What is online stays online and unchanged; its next version has to
+  describe such images or mark them. Tools refuse only images that were not
+  already stored without a description.
 - **Where there is no button.** Link texts, the short description of a tool and
   the prompt itself: visitors see or copy plain text there.
 - **Width.** Cards and columns decide by the space they get whether they stand
@@ -280,7 +289,7 @@ and should happen first. See the acceptance report and the pull request.
 | `studio/tests/test_reference.py` | tools, plans, affiliate data, categories, tags, glossary |
 | `studio/tests/test_media.py` | upload checks, visibility, deletion |
 | `studio/tests/test_draft_isolation.py` | every public page stays identical, byte for byte, while drafts change; related content, starter guide, addresses, rollback |
-| `studio/tests/test_blueprints.py` | the library, sanitizer, stylesheet, languages, which fields offer it, examples in the workflow, same block in preview, review and public page |
+| `studio/tests/test_blueprints.py` | the library, sanitizer, stylesheet, languages, which fields offer it, examples and image descriptions in the workflow, same block in preview, review and public page |
 | `studio/tests/test_contracts.py` | promises across the Studio: reading writes nothing, never published content is nowhere, locks, text editor settings, German texts |
 | `core/tests/test_publish_marker.py` | publishing is one unit and leaves nothing behind when it fails |
 | `studio/tests/test_audit_admin_access.py` | staff status audit |

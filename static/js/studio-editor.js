@@ -713,10 +713,14 @@
     function chooseImage(editor, image) {
         openImagePicker(function (url, alt) {
             editor.undoManager.transact(function () {
+                var changed = image.getAttribute('src') !== url;
                 editor.dom.setAttribs(image, {src: url, 'data-mce-src': url, width: null, height: null});
                 // Without a description in the library the example stays and
-                // reminds the author to write one.
-                if (alt) editor.dom.setAttrib(image, 'alt', alt);
+                // reminds the author to write one. What was said about the
+                // previous image does not hold for this one.
+                if (alt || (changed && !isPlaceholder(image.alt))) {
+                    editor.dom.setAttribs(image, {alt: alt || null, role: null});
+                }
             });
             editor.focus();
             editor.selection.select(image);
@@ -810,7 +814,7 @@
         });
     }
 
-    // --- example texts that still have to be replaced
+    // --- what is still to do: example texts, images without a description
     function isPlaceholder(text) {
         return placeholders.has(text.replace(/\s+/g, ' ').trim());
     }
@@ -834,8 +838,10 @@
         var frame = editor.getWin();
         var texts = placeholderNodes(editor, editor.getBody());
         var count = texts.length;
+        var undescribed = 0;
         editor.getBody().querySelectorAll('img').forEach(function (image) {
             count += EXAMPLE_IMAGE.test(image.getAttribute('src')) + isPlaceholder(image.alt);
+            undescribed += !image.alt.trim() && !/^(presentation|none)$/i.test(image.getAttribute('role') || '');
         });
         if (frame.CSS && frame.CSS.highlights) {
             var highlight = new frame.Highlight();
@@ -854,8 +860,11 @@
             note.dataset.placeholderNote = '';
             textarea.closest('.studio-field').append(note);
         }
-        note.hidden = !count;
-        note.textContent = strings.placeholders + count;
+        note.hidden = !count && !undescribed;
+        note.textContent = [
+            count ? strings.placeholders + count : '',
+            undescribed ? strings.undescribed + undescribed : ''
+        ].filter(Boolean).join(' · ');
     }
 
     // --- start -----------------------------------------------------------------------------

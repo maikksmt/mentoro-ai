@@ -10,14 +10,14 @@ from __future__ import annotations
 
 import html
 import re
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 
 from django.utils.translation import gettext as _
 
 from catalog.models import Category, Tool
-from core.richtext.blueprints import count_placeholders
+from core.richtext.blueprints import count_placeholders, undescribed_images
 
 RICHTEXT = {"intro", "body", "outro", "teaser", "summary", "pros", "cons", "special"}
 
@@ -56,11 +56,20 @@ def build_document(payload: dict, language: str) -> list[Block]:
 
 def placeholder_places(payload: dict) -> list[tuple[str, str, int]]:
     """Where example texts of a blueprint are left: language, field, number."""
+    return _places(payload, count_placeholders)
+
+
+def undescribed_image_places(payload: dict) -> list[tuple[str, str, int]]:
+    """Where images without a description are: language, field, number."""
+    return _places(payload, lambda text: len(undescribed_images(text)))
+
+
+def _places(payload: dict, count_in: Callable[[str], int]) -> list[tuple[str, str, int]]:
     return [
         (language, " · ".join(filter(None, (block.group, block.label))), count)
         for language in languages_of(payload)
         for block in build_document(payload, language)
-        if block.kind == "html" and (count := count_placeholders(block.value))
+        if block.kind == "html" and (count := count_in(block.value))
     ]
 
 

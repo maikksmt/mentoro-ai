@@ -29,6 +29,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - blueprints: 17 layout blocks that are inserted from the text editor with a
   visual library and edited like text; example texts and images are highlighted
   and cannot be submitted for review or published
+- images in texts need a description, or the mark as decorative, before a text
+  can be submitted for review or published; published pages stay as they are
 - browser tests of the editorial cycle (`e2e/run.sh`)
 
 ### Changed

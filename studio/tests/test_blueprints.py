@@ -22,6 +22,7 @@ from core.richtext.blueprints import (
     blueprint_html,
     count_placeholders,
     placeholder_texts,
+    undescribed_images,
 )
 from studio.tests.helpers import (
     APPROVE,
@@ -47,6 +48,9 @@ from studio.tests.helpers import (
 KEYS = [blueprint.key for blueprint in BLUEPRINTS]
 LANGUAGES = [code for code, _name in settings.LANGUAGES]
 CARDS = blueprint_html("cards_3col", "en")
+IMAGE_KEYS = [key for key in KEYS if "<img" in blueprint_html(key, "en")]
+#: What the image dialog of the editor stores for "Image is decorative".
+DECORATIVE = 'alt="" role="presentation"'
 
 
 def finished(markup: str) -> str:
@@ -135,6 +139,42 @@ class PlaceholderTests(SimpleTestCase):
         ):
             with self.subTest(markup=markup):
                 self.assertEqual(count_placeholders(markup), number)
+
+
+class ImageDescriptionTests(SimpleTestCase):
+    def test_what_counts(self):
+        for number, markup in (
+            (1, '<img src="/media/a.png">'),
+            (1, '<img src="/media/a.png" alt="">'),
+            (1, '<img src="/media/a.png" alt>'),
+            (1, '<img src="/media/a.png" alt=" &nbsp;\n">'),
+            (1, '<img src="/media/a.png" alt="" title="A title is no description">'),
+            (1, '<figure><img src="/media/a.png" alt=""><figcaption>Neither is a caption</figcaption></figure>'),
+            (1, '<img src="/media/a.png" alt="" role="img">'),
+            (2, '<img src="/media/a.png" alt=""><img src="/media/b.png" alt="A cat"><img src="/media/a.png">'),
+            (0, '<img src="/media/a.png" alt="A cat">'),
+            (0, f'<img src="/media/a.png" {DECORATIVE}>'),
+            (0, '<IMG SRC="/media/a.png" ALT="" ROLE="None">'),
+            (0, "<p>&lt;img src=x&gt; is how images are written</p>"),
+            (0, ""),
+            (0, None),
+        ):
+            with self.subTest(markup=markup):
+                self.assertEqual(len(undescribed_images(markup)), number)
+
+    def test_an_emptied_example_is_not_a_finished_block(self):
+        self.assertEqual(len(IMAGE_KEYS), 3)
+        for key in IMAGE_KEYS:
+            for language in LANGUAGES:
+                with self.subTest(key=key, language=language):
+                    done = finished(blueprint_html(key, language))
+                    self.assertEqual(undescribed_images(done), [])
+                    emptied = done.replace('alt="Own picture"', 'alt=""')
+                    self.assertEqual(count_placeholders(emptied), 0)
+                    self.assertEqual(undescribed_images(emptied), ["/media/images/own.png"])
+
+    def test_visitors_get_an_empty_alt_for_a_decorative_image(self):
+        self.assertHTMLEqual(render_content(f'<img src="/a.png" {DECORATIVE}>'), '<img src="/a.png" alt="">')
 
 
 class PickerTests(TestCase):
@@ -238,6 +278,83 @@ class WorkflowTests(TestCase):
                 with mock.patch("core.editorial_workflow.has_placeholders", return_value=True):
                     self.assertEqual(self.refusal(obj, PUBLISH, self.author), Refusal.PLACEHOLDERS)
 
+    def test_an_image_block_without_description_stays_a_draft(self):
+        client = signed_in(self.author)
+        field = {"prompts": "outro"}
+        for key, blueprint in zip(MODELS, IMAGE_KEYS + IMAGE_KEYS[:1], strict=True):
+            with self.subTest(key):
+                name = field.get(key, "body")
+                block = finished(blueprint_html(blueprint, "en"))
+                obj = make_content(key, self.author)
+                for left in (' alt=""', ' alt="  "', ""):
+                    edit(client, obj, **{name: block.replace(' alt="Own picture"', left)})
+                    self.assertEqual(self.refusal(obj, SUBMIT, self.author), Refusal.IMAGE_DESCRIPTION)
+                page = press(client, obj, SUBMIT) and client.get(url_for("content_edit", obj))
+                self.assertContains(page, "An image has no description")
+                self.assertContains(page, 'id="image-places"')
+                self.assertNotContains(page, 'id="placeholder-places"')
+                self.assertEqual(fresh(obj).status, "draft")
+
+                edit(client, obj, **{name: block})
+                self.assertNotContains(client.get(url_for("content_edit", obj)), 'id="image-places"')
+                press(client, obj, SUBMIT)
+                self.assertEqual(fresh(obj).status, "review")
+
+    def test_a_decorative_image_goes_all_the_way(self):
+        client = signed_in(self.author)
+        block = finished(blueprint_html(IMAGE_KEYS[0], "en")).replace('alt="Own picture"', DECORATIVE)
+        obj = make_content("guides", self.author)
+        edit(client, obj, body=block)
+        self.assertIn('role="presentation"', text_of(obj).body)
+        obj = act(obj, (SUBMIT, self.author), (APPROVE, self.editor), (PUBLISH, self.author))
+        page = html.fromstring(self.client.get(public_url(obj)).content.decode())
+        self.assertEqual(page.xpath("//img[@src='/media/images/own.png']/@alt"), [""])
+
+    def test_images_in_nested_rows_and_other_languages_count_too(self):
+        guide = make_content("guides", self.author, languages=("en", "de"))
+        guide.sections.first().translations.filter(language_code="de").update(body='<img src="/a.png" alt="">')
+        self.assertEqual(self.refusal(guide, SUBMIT, self.author), Refusal.IMAGE_DESCRIPTION)
+        page = signed_in(self.author).get(url_for("content_edit", guide) + "?content=en")
+        self.assertContains(page, "German: Section 1 · Main text (1)")
+
+        comparison = make_content("comparisons", self.author)
+        comparison.tool_entries.first().translations.update(pros='<img src="/a.png">')
+        self.assertEqual(self.refusal(comparison, SUBMIT, self.author), Refusal.IMAGE_DESCRIPTION)
+
+        guide = make_content("guides", self.author, title="How <img src=x> works")
+        self.assertEqual(act(guide, (SUBMIT, self.author)).status, "review")
+
+    def test_approval_and_publication_check_descriptions_again(self):
+        for key in MODELS:
+            with self.subTest(key):
+                obj = make_submitted(key, self.author)
+                with mock.patch("core.editorial_workflow.has_undescribed_images", return_value=True):
+                    self.assertEqual(self.refusal(obj, APPROVE, self.editor), Refusal.IMAGE_DESCRIPTION)
+                obj = act(obj, (APPROVE, self.editor))
+                with mock.patch("core.editorial_workflow.has_undescribed_images", return_value=True):
+                    self.assertEqual(self.refusal(obj, PUBLISH, self.author), Refusal.IMAGE_DESCRIPTION)
+
+    def test_what_was_published_before_the_check_stays_online(self):
+        """Its next version has to describe the image, or say it is decorative."""
+        client = signed_in(self.author)
+        old = '<p>Old text</p><img src="/media/old.png" alt="">'
+        obj = make_content("guides", self.author)
+        edit(client, obj, body=old)
+        with mock.patch("core.editorial_workflow.has_undescribed_images", return_value=False):
+            obj = act(obj, (SUBMIT, self.author), (APPROVE, self.editor), (PUBLISH, self.author))
+        before = self.visible(obj)
+        self.assertIn("/media/old.png", before)
+
+        self.assertContains(client.get(url_for("content_edit", obj)), 'id="image-places"')
+        edit(client, obj, body=old.replace("Old text", "New text"))
+        self.assertIn("New text", text_of(obj).body)
+        self.assertEqual(self.refusal(obj, SUBMIT, self.author), Refusal.IMAGE_DESCRIPTION)
+        self.assertEqual(self.visible(obj), before)
+
+        edit(client, obj, body=old.replace("Old text", "New text").replace('alt=""', DECORATIVE))
+        act(obj, (SUBMIT, self.author), (APPROVE, self.editor), (PUBLISH, self.author))
+        self.assertIn("New text", self.visible(obj))
+
     def test_visitors_see_nothing_until_the_next_publication(self):
         client = signed_in(self.author)
         obj = make_published("guides", self.author, self.editor)
@@ -304,3 +421,24 @@ class ToolTests(TestCase):
         client.post(url, {**data, name: finished(blueprint_html("infobox_tip", "en"))})
         self.assertIn("Written by the author", tool.translations.get(language_code="en").long_description)
         self.assertContains(self.client.get(public_url(tool)), "Written by the author")
+
+    def test_images_need_a_description_unless_they_were_online_without(self):
+        client, tool = signed_in(self.admin), make_tool()
+
+        def stored():
+            return tool.translations.get(language_code="en").long_description
+
+        url = reverse("studio:tools_edit", args=(tool.pk,)) + "?content=en"
+        old, new = '<p>Old</p><img src="/media/old.png">', '<img src="/media/new.png" alt="">'
+        tool.translations.filter(language_code="en").update(long_description=old)
+        data = form_data(client.get(url))
+        (name,) = [name for name in data if name.endswith("long_description")]
+
+        client.post(url, {**data, name: old.replace("Old", "Changed")})
+        self.assertIn("Changed", stored())
+        data = form_data(client.get(url))
+        response = client.post(url, {**data, name: old + new})
+        self.assertContains(response, "1 image has no description", status_code=response.status_code)
+        self.assertNotIn("new.png", stored())
+        client.post(url, {**data, name: old + new.replace('alt=""', DECORATIVE)})
+        self.assertIn("new.png", stored())

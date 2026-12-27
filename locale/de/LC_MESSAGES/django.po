@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 03:12+0100\n"
+"POT-Creation-Date: 2026-12-27 04:10+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,7 +44,7 @@ msgstr "Slug"
 msgid "Category"
 msgstr "Kategorie"
 
-#: catalog/models.py:23 studio/documents.py:142 studio/forms/content.py:157
+#: catalog/models.py:23 studio/documents.py:151 studio/forms/content.py:157
 #: studio/forms/reference.py:53 studio/views/reference.py:436
 #: templates/catalog/tool_detail.html:62 templates/catalog/tool_list.html:136
 #: templates/studio/base.html:66
@@ -145,7 +145,7 @@ msgstr ""
 "Aufgaben zu optimieren."
 
 #: compare/models.py:141 guides/models.py:82 guides/models.py:235
-#: guides/models.py:325 prompts/models.py:65 studio/documents.py:69
+#: guides/models.py:325 prompts/models.py:65 studio/documents.py:78
 #: studio/forms/content.py:44 templates/ops/seo_check.html:41
 #: templates/studio/content/list.html:42 usecases/models.py:99
 msgid "Title"
@@ -205,7 +205,7 @@ msgstr "Etikett / Überschrift"
 msgid "Optional headline for this tool within the comparison."
 msgstr "Optionale Überschrift für dieses Tool im Vergleich."
 
-#: compare/models.py:342 studio/documents.py:77 studio/forms/content.py:52
+#: compare/models.py:342 studio/documents.py:86 studio/forms/content.py:52
 msgid "Summary"
 msgstr "Zusammenfassung"
 
@@ -594,7 +594,7 @@ msgstr ""
 "Verstehen Sie Schlüsselbegriffe in KI, maschinellem Lernen und "
 "Datenwissenschaft mit klaren, anfängerfreundlichen Definitionen."
 
-#: guides/models.py:91 studio/documents.py:146 studio/forms/content.py:159
+#: guides/models.py:91 studio/documents.py:155 studio/forms/content.py:159
 msgid "Starter guide"
 msgstr "Starter Leitfaden"
 
@@ -605,7 +605,7 @@ msgstr ""
 "Homepage verwendet."
 
 #: guides/models.py:99 search/presentation.py:31 studio/content_types.py:40
-#: studio/views/content.py:427 templates/partials/_editorial_card.html:7
+#: studio/views/content.py:436 templates/partials/_editorial_card.html:7
 msgid "Guide"
 msgstr "Leitfaden"
 
@@ -734,7 +734,7 @@ msgid "Select the AI tool for which this prompt has been optimized."
 msgstr "Wähle das KI-Tool aus, für das dieser Prompt optimiert wurde."
 
 #: prompts/models.py:81 prompts/views.py:203 search/presentation.py:32
-#: studio/content_types.py:51 studio/views/content.py:427
+#: studio/content_types.py:51 studio/views/content.py:436
 #: templates/partials/_editorial_card.html:9
 #: templates/prompts/prompt_detail.html:52
 msgid "Prompt"
@@ -773,7 +773,7 @@ msgid "Tools"
 msgstr "Tools"
 
 #: search/presentation.py:34 studio/content_types.py:62
-#: studio/views/content.py:427 templates/partials/_editorial_card.html:11
+#: studio/views/content.py:436 templates/partials/_editorial_card.html:11
 #: usecases/views.py:222
 msgid "Use case"
 msgstr "Anwendungsfall"
@@ -785,7 +785,7 @@ msgid "Use cases"
 msgstr "Anwendungsfälle"
 
 #: search/presentation.py:37 studio/content_types.py:73
-#: studio/views/content.py:428 templates/partials/_editorial_card.html:13
+#: studio/views/content.py:437 templates/partials/_editorial_card.html:13
 msgid "Comparison"
 msgstr "Vergleich"
 
@@ -901,117 +901,117 @@ msgstr "Neuer Vergleich"
 msgid "Compare AI tools side by side, with strengths and weaknesses."
 msgstr "KI-Tools nebeneinander vergleichen, mit Stärken und Schwächen."
 
-#: studio/documents.py:70 studio/forms/content.py:45
+#: studio/documents.py:79 studio/forms/content.py:45
 #: studio/forms/reference.py:49 studio/forms/reference.py:261
 #: studio/forms/reference.py:307 studio/forms/reference.py:381
 #: templates/studio/content/editor.html:110
 msgid "Web address"
 msgstr "Webadresse"
 
-#: studio/documents.py:71 studio/forms/content.py:46
+#: studio/documents.py:80 studio/forms/content.py:46
 msgid "Audience"
 msgstr "Zielgruppe"
 
-#: studio/documents.py:72 studio/forms/content.py:47
+#: studio/documents.py:81 studio/forms/content.py:47
 msgid "Introduction"
 msgstr "Einleitung"
 
-#: studio/documents.py:73 studio/forms/content.py:48
+#: studio/documents.py:82 studio/forms/content.py:48
 msgid "Main text"
 msgstr "Haupttext"
 
-#: studio/documents.py:74 studio/forms/content.py:49
+#: studio/documents.py:83 studio/forms/content.py:49
 msgid "Closing"
 msgstr "Abschluss"
 
-#: studio/documents.py:75 studio/forms/content.py:50
+#: studio/documents.py:84 studio/forms/content.py:50
 msgid "Short text"
 msgstr "Kurztext"
 
-#: studio/documents.py:76 studio/forms/content.py:51
-#: templates/studio/partials/editor_assets.html:29
+#: studio/documents.py:85 studio/forms/content.py:51
+#: templates/studio/partials/editor_assets.html:30
 msgid "Heading"
 msgstr "Überschrift"
 
-#: studio/documents.py:78 studio/forms/content.py:53
+#: studio/documents.py:87 studio/forms/content.py:53
 #: templates/compare/comparison_detail.html:84
 msgid "Strengths"
 msgstr "Stärken"
 
-#: studio/documents.py:79 studio/forms/content.py:54
+#: studio/documents.py:88 studio/forms/content.py:54
 msgid "Weaknesses"
 msgstr "Schwächen"
 
-#: studio/documents.py:80 studio/forms/content.py:55
+#: studio/documents.py:89 studio/forms/content.py:55
 msgid "Special features"
 msgstr "Besonderheiten"
 
-#: studio/documents.py:112
+#: studio/documents.py:121
 msgid "Order of sections"
 msgstr "Reihenfolge der Abschnitte"
 
-#: studio/documents.py:117
+#: studio/documents.py:126
 #, python-format
 msgid "Section %(number)s"
 msgstr "Abschnitt %(number)s"
 
-#: studio/documents.py:121
+#: studio/documents.py:130
 #, python-format
 msgid "%(section)s, link %(number)s"
 msgstr "%(section)s, Link %(number)s"
 
-#: studio/documents.py:123
+#: studio/documents.py:132
 msgid "Target"
 msgstr "Ziel"
 
-#: studio/documents.py:125
+#: studio/documents.py:134
 msgid "Visibility"
 msgstr "Sichtbarkeit"
 
-#: studio/documents.py:125
+#: studio/documents.py:134
 msgid "hidden"
 msgstr "ausgeblendet"
 
-#: studio/documents.py:130
+#: studio/documents.py:139
 msgid "Order of tools"
 msgstr "Reihenfolge der Tools"
 
-#: studio/documents.py:131 studio/documents.py:135
+#: studio/documents.py:140 studio/documents.py:144
 msgid "deleted tool"
 msgstr "gelöschtes Tool"
 
-#: studio/documents.py:140 studio/forms/content.py:156
+#: studio/documents.py:149 studio/forms/content.py:156
 #: studio/views/reference.py:384 templates/studio/base.html:65
 msgid "AI tools"
 msgstr "KI-Tools"
 
-#: studio/documents.py:144 studio/forms/content.py:158
+#: studio/documents.py:153 studio/forms/content.py:158
 #: studio/forms/reference.py:54 studio/views/reference.py:473
 #: templates/studio/base.html:67
 msgid "Tags"
 msgstr "Schlagwörter"
 
-#: studio/documents.py:146 studio/reference_documents.py:34
+#: studio/documents.py:155 studio/reference_documents.py:34
 msgid "yes"
 msgstr "ja"
 
-#: studio/documents.py:161 studio/documents.py:165
+#: studio/documents.py:170 studio/documents.py:174
 msgid "Note"
 msgstr "Notiz"
 
-#: studio/documents.py:161
+#: studio/documents.py:170
 msgid "not recorded in this version"
 msgstr "in dieser Version nicht aufgezeichnet"
 
-#: studio/documents.py:165 studio/reference_documents.py:45
+#: studio/documents.py:174 studio/reference_documents.py:45
 msgid "not translated yet"
 msgstr "noch nicht übersetzt"
 
-#: studio/documents.py:172
+#: studio/documents.py:181
 msgid "(not translated)"
 msgstr "(nicht übersetzt)"
 
-#: studio/documents.py:182
+#: studio/documents.py:191
 msgid "no longer available"
 msgstr "nicht mehr verfügbar"
 
@@ -1098,7 +1098,7 @@ msgstr "KI-Tools, die in diesem Anwendungsfall vorkommen."
 msgid "Headline of this section."
 msgstr "Überschrift dieses Abschnitts."
 
-#: studio/forms/content.py:227 templates/studio/partials/editor_assets.html:32
+#: studio/forms/content.py:227 templates/studio/partials/editor_assets.html:33
 msgid "Text"
 msgstr "Text"
 
@@ -1144,7 +1144,7 @@ msgstr "Wählen Sie eine Seite auf MentoroAI oder geben Sie eine Adresse ein."
 msgid "Please enter a link text."
 msgstr "Bitte geben Sie einen Linktext ein."
 
-#: studio/forms/content.py:356 studio/views/content.py:428
+#: studio/forms/content.py:356 studio/views/content.py:437
 msgid "AI tool"
 msgstr "KI-Tool"
 
@@ -1152,7 +1152,7 @@ msgstr "KI-Tool"
 msgid "This tool is already part of the comparison."
 msgstr "Dieses Tool ist bereits Teil des Vergleichs."
 
-#: studio/forms/fields.py:85
+#: studio/forms/fields.py:88
 #, python-format
 msgid ""
 "%(count)d example from a blueprint is still in the text. Please replace or "
@@ -1166,6 +1166,21 @@ msgstr[0] ""
 msgstr[1] ""
 "%(count)d Beispiele aus einer Blaupause stehen noch im Text. Bitte ersetzen "
 "oder entfernen Sie sie."
+
+#: studio/forms/fields.py:94
+#, python-format
+msgid ""
+"%(count)d image has no description. Please describe what it shows, or mark "
+"it as decorative."
+msgid_plural ""
+"%(count)d images have no description. Please describe what they show, or "
+"mark them as decorative."
+msgstr[0] ""
+"%(count)d Bild hat keine Beschreibung. Bitte beschreiben Sie, was es zeigt, "
+"oder kennzeichnen Sie es als dekorativ."
+msgstr[1] ""
+"%(count)d Bilder haben keine Beschreibung. Bitte beschreiben Sie, was sie "
+"zeigen, oder kennzeichnen Sie sie als dekorativ."
 
 #: studio/forms/reference.py:26
 msgid ""
@@ -1335,7 +1350,7 @@ msgstr "Wieder in Ihren Entwürfen."
 msgid "You cannot do this with this content."
 msgstr "Das ist mit diesem Inhalt nicht möglich."
 
-#: studio/messages.py:20 studio/views/content.py:394
+#: studio/messages.py:20 studio/views/content.py:403
 #: studio/views/reference.py:324 studio/views/revisions.py:121
 msgid ""
 "Something changed since you opened this page. Please check the current state"
@@ -1399,6 +1414,15 @@ msgstr ""
 "Der Inhalt enthält noch Beispieltexte oder Beispielbilder aus einer "
 "Blaupause. Bitte ersetzen oder entfernen Sie sie zuerst. Unter „Nächster "
 "Schritt“ sehen Sie, wo sie stehen."
+
+#: studio/messages.py:29
+msgid ""
+"An image has no description. Please describe what it shows, or mark it as "
+"decorative if it adds no information. “Next step” shows where it is."
+msgstr ""
+"Ein Bild hat keine Beschreibung. Bitte beschreiben Sie, was es zeigt, oder "
+"kennzeichnen Sie es als dekorativ, wenn es keine Information enthält. Unter "
+"„Nächster Schritt“ sehen Sie, wo es steht."
 
 #: studio/reference_documents.py:34
 msgid "no"
@@ -1485,35 +1509,35 @@ msgstr "gespeichert, nicht online"
 msgid "nobody"
 msgstr "niemand"
 
-#: studio/views/content.py:134 templates/studio/content/next_step.html:29
+#: studio/views/content.py:143 templates/studio/content/next_step.html:36
 msgid "Review"
 msgstr "Prüfen"
 
-#: studio/views/content.py:135 templates/studio/content/next_step.html:19
+#: studio/views/content.py:144 templates/studio/content/next_step.html:26
 msgid "Submit"
 msgstr "Einreichen"
 
-#: studio/views/content.py:135 templates/studio/content/next_step.html:24
+#: studio/views/content.py:144 templates/studio/content/next_step.html:31
 msgid "Publish"
 msgstr "Veröffentlichen"
 
-#: studio/views/content.py:135 templates/studio/content/next_step.html:33
+#: studio/views/content.py:144 templates/studio/content/next_step.html:40
 #: templates/studio/reviews/detail.html:27
 msgid "Approve"
 msgstr "Freigeben"
 
-#: studio/views/content.py:143
+#: studio/views/content.py:152
 #, python-format
 msgid "Nothing was saved yet: %(count)d field needs your attention."
 msgid_plural "Nothing was saved yet: %(count)d fields need your attention."
 msgstr[0] "Noch nicht gespeichert: %(count)d Feld muss korrigiert werden."
 msgstr[1] "Noch nicht gespeichert: %(count)d Felder müssen korrigiert werden."
 
-#: studio/views/content.py:188
+#: studio/views/content.py:197
 msgid "Saved as a draft."
 msgstr "Als Entwurf gespeichert."
 
-#: studio/views/content.py:220
+#: studio/views/content.py:229
 msgid ""
 "Saved as a draft. The published version stays online until you publish "
 "again."
@@ -1521,7 +1545,7 @@ msgstr ""
 "Als Entwurf gespeichert. Die veröffentlichte Fassung bleibt online, bis Sie "
 "erneut veröffentlichen."
 
-#: studio/views/content.py:222
+#: studio/views/content.py:231
 msgid ""
 "Saved. Because the content changed, it is a draft again and needs a new "
 "review."
@@ -1529,33 +1553,33 @@ msgstr ""
 "Gespeichert. Weil sich der Inhalt geändert hat, ist er wieder ein Entwurf "
 "und braucht eine neue Prüfung."
 
-#: studio/views/content.py:225 studio/views/media.py:228
+#: studio/views/content.py:234 studio/views/media.py:228
 #: studio/views/reference.py:195
 msgid "Saved."
 msgstr "Gespeichert."
 
-#: studio/views/content.py:227
+#: studio/views/content.py:236
 msgid "Nothing changed, everything is already saved."
 msgstr "Es gab keine Änderungen, alles ist bereits gespeichert."
 
-#: studio/views/content.py:265
+#: studio/views/content.py:274
 msgid "Taken back. You can continue editing."
 msgstr "Zurückgeholt. Sie können weiter daran arbeiten."
 
-#: studio/views/content.py:307
+#: studio/views/content.py:316
 msgid "This language version is not online."
 msgstr "Diese Sprachfassung ist nicht online."
 
-#: studio/views/content.py:368
+#: studio/views/content.py:377
 #, python-format
 msgid "“%(title)s” was deleted."
 msgstr "„%(title)s“ wurde gelöscht."
 
-#: studio/views/content.py:384
+#: studio/views/content.py:393
 msgid "The last language version cannot be removed."
 msgstr "Die letzte Sprachfassung kann nicht entfernt werden."
 
-#: studio/views/content.py:396
+#: studio/views/content.py:405
 msgid "Language version removed."
 msgstr "Sprachfassung entfernt."
 
@@ -5435,7 +5459,7 @@ msgstr "Was möchten Sie schreiben?"
 #: templates/studio/content/delete.html:3
 #: templates/studio/content/delete.html:6
 #: templates/studio/content/delete.html:11
-#: templates/studio/content/next_step.html:57
+#: templates/studio/content/next_step.html:64
 msgid "Delete permanently"
 msgstr "Endgültig löschen"
 
@@ -5845,7 +5869,21 @@ msgstr ""
 "Hier stehen noch Texte oder Bilder aus einer Blaupause. Sie dürfen nicht "
 "online gehen."
 
-#: templates/studio/content/next_step.html:13
+#: templates/studio/content/next_step.html:15
+msgid "Describe the images"
+msgstr "Bilder beschreiben"
+
+#: templates/studio/content/next_step.html:16
+msgid ""
+"These images have no description. Select the image, choose “Description and "
+"size” and write what it shows. If it adds no information, mark it as "
+"decorative."
+msgstr ""
+"Diese Bilder haben keine Beschreibung. Wählen Sie das Bild aus, klicken Sie "
+"auf „Beschreibung und Größe“ und schreiben Sie, was es zeigt. Enthält es "
+"keine Information, kennzeichnen Sie es als dekorativ."
+
+#: templates/studio/content/next_step.html:20
 msgid ""
 "This was submitted before reviews recorded their exact content. Please take "
 "it back and submit it again."
@@ -5853,7 +5891,7 @@ msgstr ""
 "Diese Fassung wurde eingereicht, bevor Prüfungen den genauen Inhalt "
 "festhielten. Bitte ziehen Sie sie zurück und reichen Sie sie erneut ein."
 
-#: templates/studio/content/next_step.html:15
+#: templates/studio/content/next_step.html:22
 msgid ""
 "This was approved before approvals recorded their exact content. Please "
 "submit it once more, then you can publish it."
@@ -5862,20 +5900,20 @@ msgstr ""
 "festhielten. Bitte reichen Sie sie noch einmal ein, danach können Sie sie "
 "veröffentlichen."
 
-#: templates/studio/content/next_step.html:15
+#: templates/studio/content/next_step.html:22
 msgid "When you have revised the text, submit it again."
 msgstr "Wenn Sie den Text überarbeitet haben, reichen Sie ihn erneut ein."
 
-#: templates/studio/content/next_step.html:15
+#: templates/studio/content/next_step.html:22
 msgid "Finished? An editor reviews your text, then you publish it."
 msgstr ""
 "Fertig? Die Redaktion prüft Ihren Text, danach veröffentlichen Sie ihn."
 
-#: templates/studio/content/next_step.html:17
+#: templates/studio/content/next_step.html:24
 msgid "Submit for review?"
 msgstr "Zur Prüfung einreichen?"
 
-#: templates/studio/content/next_step.html:18
+#: templates/studio/content/next_step.html:25
 msgid ""
 "Your changes are saved and submitted. All language versions are reviewed and"
 " later published together."
@@ -5883,106 +5921,106 @@ msgstr ""
 "Ihre Änderungen werden gespeichert und eingereicht. Alle Sprachfassungen "
 "werden gemeinsam geprüft und später gemeinsam veröffentlicht."
 
-#: templates/studio/content/next_step.html:18
+#: templates/studio/content/next_step.html:25
 #, python-format
 msgid "There is no %(language)s version."
 msgstr "Es gibt keine Fassung auf %(language)s."
 
-#: templates/studio/content/next_step.html:18
+#: templates/studio/content/next_step.html:25
 #, python-format
 msgid "The %(language)s version still looks incomplete."
 msgstr "Die Fassung auf %(language)s wirkt noch unvollständig."
 
-#: templates/studio/content/next_step.html:19
+#: templates/studio/content/next_step.html:26
 msgid "Submit for review"
 msgstr "Zur Prüfung einreichen"
 
-#: templates/studio/content/next_step.html:22
+#: templates/studio/content/next_step.html:29
 msgid "Approved. Publish it whenever you like."
 msgstr "Freigegeben. Veröffentlichen Sie, wann Sie möchten."
 
-#: templates/studio/content/next_step.html:24
+#: templates/studio/content/next_step.html:31
 msgid "Publish now?"
 msgstr "Jetzt veröffentlichen?"
 
-#: templates/studio/content/next_step.html:24
+#: templates/studio/content/next_step.html:31
 msgid "The approved version goes online immediately, in all its languages."
 msgstr "Die freigegebene Fassung geht sofort online, in allen ihren Sprachen."
 
-#: templates/studio/content/next_step.html:28
+#: templates/studio/content/next_step.html:35
 msgid "Waiting for a decision."
 msgstr "Wartet auf eine Entscheidung."
 
-#: templates/studio/content/next_step.html:31
+#: templates/studio/content/next_step.html:38
 msgid "As an administrator you may approve your own content."
 msgstr "Als Administrator dürfen Sie eigene Inhalte freigeben."
 
-#: templates/studio/content/next_step.html:33
+#: templates/studio/content/next_step.html:40
 msgid "Approve your own content?"
 msgstr "Eigenen Inhalt freigeben?"
 
-#: templates/studio/content/next_step.html:33
+#: templates/studio/content/next_step.html:40
 msgid "Nobody else has checked it."
 msgstr "Niemand sonst hat ihn geprüft."
 
-#: templates/studio/content/next_step.html:35
+#: templates/studio/content/next_step.html:42
 msgid "An editor will decide. The result appears on your overview."
 msgstr "Die Redaktion entscheidet. Das Ergebnis erscheint in Ihrer Übersicht."
 
-#: templates/studio/content/next_step.html:38
+#: templates/studio/content/next_step.html:45
 msgid "Everything is published. Edit the text to start a new version."
 msgstr ""
 "Alles ist veröffentlicht. Bearbeiten Sie den Text, um eine neue Fassung zu "
 "beginnen."
 
-#: templates/studio/content/next_step.html:40
+#: templates/studio/content/next_step.html:47
 msgid "Move back to drafts"
 msgstr "Zurück zu den Entwürfen"
 
-#: templates/studio/content/next_step.html:44
+#: templates/studio/content/next_step.html:51
 msgid "Take it back?"
 msgstr "Zurückholen?"
 
-#: templates/studio/content/next_step.html:44
+#: templates/studio/content/next_step.html:51
 msgid "The content becomes a draft again and needs a new review later."
 msgstr ""
 "Der Inhalt wird wieder zum Entwurf und braucht später eine neue Prüfung."
 
-#: templates/studio/content/next_step.html:44
+#: templates/studio/content/next_step.html:51
 msgid "Take back"
 msgstr "Zurückholen"
 
-#: templates/studio/content/next_step.html:44
+#: templates/studio/content/next_step.html:51
 msgid "Take back into draft"
 msgstr "In den Entwurf zurückholen"
 
-#: templates/studio/content/next_step.html:50
+#: templates/studio/content/next_step.html:57
 msgid "Archive this content?"
 msgstr "Diesen Inhalt archivieren?"
 
-#: templates/studio/content/next_step.html:50
+#: templates/studio/content/next_step.html:57
 msgid ""
 "It goes offline immediately. You can bring it back as a draft at any time."
 msgstr ""
 "Er geht sofort offline. Sie können ihn jederzeit als Entwurf zurückholen."
 
-#: templates/studio/content/next_step.html:50
+#: templates/studio/content/next_step.html:57
 msgid ""
 "It moves out of your lists. You can bring it back as a draft at any time."
 msgstr ""
 "Er verschwindet aus Ihren Listen. Sie können ihn jederzeit als Entwurf "
 "zurückholen."
 
-#: templates/studio/content/next_step.html:50
+#: templates/studio/content/next_step.html:57
 msgid "Archive"
 msgstr "Archivieren"
 
-#: templates/studio/content/next_step.html:55
+#: templates/studio/content/next_step.html:62
 #, python-format
 msgid "Remove the %(language)s version?"
 msgstr "Fassung auf %(language)s entfernen?"
 
-#: templates/studio/content/next_step.html:55
+#: templates/studio/content/next_step.html:62
 msgid ""
 "If it is online, it disappears from the website immediately. The version "
 "history keeps its texts."
@@ -5990,14 +6028,14 @@ msgstr ""
 "Falls sie online ist, verschwindet sie sofort von der Website. Im "
 "Versionsverlauf bleiben ihre Texte erhalten."
 
-#: templates/studio/content/next_step.html:55
+#: templates/studio/content/next_step.html:62
 #: templates/studio/partials/row_tools.html:6
 #: templates/studio/reference/affiliate.html:3
 #: templates/studio/reference/tier.html:3
 msgid "Remove"
 msgstr "Entfernen"
 
-#: templates/studio/content/next_step.html:55
+#: templates/studio/content/next_step.html:62
 #, python-format
 msgid "Remove %(language)s version"
 msgstr "Fassung auf %(language)s entfernen"
@@ -6692,14 +6730,18 @@ msgid "Still to replace (highlighted): "
 msgstr "Noch zu ersetzen (markiert): "
 
 #: templates/studio/partials/editor_assets.html:28
+msgid "Images without a description: "
+msgstr "Bilder ohne Beschreibung: "
+
+#: templates/studio/partials/editor_assets.html:29
 msgid "Headings"
 msgstr "Überschriften"
 
-#: templates/studio/partials/editor_assets.html:30
+#: templates/studio/partials/editor_assets.html:31
 msgid "Paragraph"
 msgstr "Absatz"
 
-#: templates/studio/partials/editor_assets.html:31
+#: templates/studio/partials/editor_assets.html:32
 msgid "Blocks"
 msgstr "Blöcke"
 

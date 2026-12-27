@@ -102,6 +102,11 @@ LABELS = (
 
 #: ``img/example.svg``, also under the hashed name of the static files storage.
 _EXAMPLE_IMAGE = re.compile(r"/img/example(?:\.[0-9a-f]+)?\.svg(?:$|[?#])")
+#: What the editor stores for "Image is decorative". An empty ``alt`` alone
+#: does not say whether the author decided that or only cleared the field.
+_DECORATIVE = {"presentation", "none"}
+#: Values of a content payload that are plain text, whatever they look like.
+_PLAIN = {"title", "slug", "persona", "label", "url", "tags"}
 #: Formatting inside a sentence does not end it.
 _INLINE = {"a", "b", "code", "em", "i", "s", "strong", "sub", "sup", "u"}
 
@@ -120,6 +125,7 @@ class _Texts(HTMLParser):
         self.texts: list[str] = []
         self.descriptions: list[str] = []
         self.images: list[str] = []
+        self.undescribed: list[str] = []
         self._open = ""
         self.feed(html)
         self.close()
@@ -135,8 +141,12 @@ class _Texts(HTMLParser):
             self._flush()
         if tag == "img":
             values = dict(attrs)
-            self.images.append(values.get("src") or "")
-            self.descriptions.append(" ".join((values.get("alt") or "").split()))
+            source = values.get("src") or ""
+            description = " ".join((values.get("alt") or "").split())
+            self.images.append(source)
+            self.descriptions.append(description)
+            if not description and (values.get("role") or "").strip().lower() not in _DECORATIVE:
+                self.undescribed.append(source)
 
     def handle_endtag(self, tag):
         if tag not in _INLINE:
@@ -173,12 +183,19 @@ def count_placeholders(html) -> int:
     )
 
 
+def undescribed_images(html) -> list[str]:
+    """Addresses of the images in ``html`` that have neither a description nor
+    the mark for decorative images."""
+    return _Texts(html).undescribed if html and "<" in html else []
+
+
 def _strings(value) -> Iterator[str]:
     if isinstance(value, str):
         yield value
     elif isinstance(value, dict):
-        for child in value.values():
-            yield from _strings(child)
+        for name, child in value.items():
+            if name not in _PLAIN:
+                yield from _strings(child)
     elif isinstance(value, list):
         for child in value:
             yield from _strings(child)
@@ -188,3 +205,7 @@ def has_placeholders(payload: dict) -> bool:
     """For a whole content payload (``core.editorial_payload``): all languages,
     sections, links and comparison entries."""
     return any(count_placeholders(text) for text in _strings(payload))
+
+
+def has_undescribed_images(payload: dict) -> bool:
+    return any(undescribed_images(text) for text in _strings(payload))

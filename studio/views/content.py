@@ -31,11 +31,17 @@ from core.editorial_workflow import (
     workflow_token,
 )
 from core.projections import public_content_value_expression
-from core.richtext.blueprints import has_placeholders
+from core.richtext.blueprints import has_placeholders, has_undescribed_images
 from core.services import forget_public_inventory
 from studio.access import ContentObjectView, EditorialView
 from studio.content_types import CONTENT_TYPES, get_content_type
-from studio.documents import build_document, compare, languages_of, placeholder_places
+from studio.documents import (
+    build_document,
+    compare,
+    languages_of,
+    placeholder_places,
+    undescribed_image_places,
+)
 from studio.forms.content import (
     LINK_MODELS,
     ContentEditor,
@@ -96,11 +102,13 @@ class EditorMixin:
         actions = available_actions(self.actor, obj) if saved else ()
         row = build_row(self.spec, obj) if saved else None
         others = [code for code in CONTENT_LANGUAGES if code != editor.language]
-        reference, places = None, []
+        reference, places, image_places = None, [], []
         if saved:
             payload = build_editorial_payload(obj)
             if has_placeholders(payload):
                 places = placeholder_places(payload)
+            if has_undescribed_images(payload):
+                image_places = undescribed_image_places(payload)
             code = next((c for c in others if c in languages_of(payload)), None)
             if code:
                 reference = {"language": code, "blocks": build_document(payload, code)}
@@ -115,6 +123,7 @@ class EditorMixin:
                 "languages": CONTENT_LANGUAGES,
                 "reference": reference,
                 "placeholder_places": places,
+                "image_places": image_places,
                 "token": token or (content_token(obj) if saved else ""),
                 "workflow_token": workflow_token(obj) if saved else "",
                 "actions": actions,

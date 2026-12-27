@@ -10,6 +10,13 @@
             <ul class="list-disc ml-5 mt-1">{% for code, place, count in placeholder_places %}<li>{{ code|language_label }}: {{ place }} ({{ count }})</li>{% endfor %}</ul>
         </div>
     {% endif %}
+    {% if image_places %}
+        <div class="studio-callout is-warning mt-2 mb-0" id="image-places">
+            <p class="font-semibold">{% trans "Describe the images" %}</p>
+            <p class="mt-1">{% trans "These images have no description. Select the image, choose “Description and size” and write what it shows. If it adds no information, mark it as decorative." %}</p>
+            <ul class="list-disc ml-5 mt-1">{% for code, place, count in image_places %}<li>{{ code|language_label }}: {{ place }} ({{ count }})</li>{% endfor %}</ul>
+        </div>
+    {% endif %}
     {% if needs_new_review and obj.status == "review" %}<p class="studio-help mt-1">{% trans "This was submitted before reviews recorded their exact content. Please take it back and submit it again." %}</p>{% endif %}
     {% if "submit_for_review" in actions %}
         <p class="studio-help mt-1">{% if needs_new_review %}{% trans "This was approved before approvals recorded their exact content. Please submit it once more, then you can publish it." %}{% elif obj.status == "rework" %}{% trans "When you have revised the text, submit it again." %}{% else %}{% trans "Finished? An editor reviews your text, then you publish it." %}{% endif %}</p>

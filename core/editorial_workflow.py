@@ -28,7 +28,7 @@ from core.review_binding import (
     validate_approved_binding,
     validate_review_binding,
 )
-from core.richtext.blueprints import has_placeholders
+from core.richtext.blueprints import has_placeholders, has_undescribed_images
 from core.services import forget_public_inventory
 from prompts.models import Prompt
 from prompts.review_approval import PromptReviewApprovalError, approve_prompt_review
@@ -50,6 +50,7 @@ class Refusal(StrEnum):
     STARTER_CONFLICT = "starter_conflict"
     SLUG_CONFLICT = "slug_conflict"
     PLACEHOLDERS = "placeholders"
+    IMAGE_DESCRIPTION = "image_description"
 
 
 class WorkflowRefused(Exception):
@@ -73,7 +74,8 @@ _OFFERED = {
     "archived": (EditorialAction.RESTORE_TO_DRAFT,),
 }
 
-#: Example texts and images of a blueprint must not get any further than a draft.
+#: Example texts and images of a blueprint, and images nobody described, must
+#: not get any further than a draft. What is online already stays there.
 _TOWARDS_VISITORS = (EditorialAction.SUBMIT_FOR_REVIEW, EditorialAction.APPROVE, EditorialAction.PUBLISH)
 
 _REFUSALS = {
@@ -152,8 +154,12 @@ def perform(obj, action: EditorialAction, *, actor, token: str, note: str = ""):
                 raise WorkflowRefused(Refusal.NOTE_REQUIRED)
             if action == EditorialAction.SUBMIT_FOR_REVIEW and incomplete_languages(locked):
                 raise WorkflowRefused(Refusal.INCOMPLETE)
-            if action in _TOWARDS_VISITORS and has_placeholders(build_editorial_payload(locked)):
-                raise WorkflowRefused(Refusal.PLACEHOLDERS)
+            if action in _TOWARDS_VISITORS:
+                payload = build_editorial_payload(locked)
+                if has_placeholders(payload):
+                    raise WorkflowRefused(Refusal.PLACEHOLDERS)
+                if has_undescribed_images(payload):
+                    raise WorkflowRefused(Refusal.IMAGE_DESCRIPTION)
             if action == EditorialAction.PUBLISH:
                 if _starter_conflict(locked):
                     raise WorkflowRefused(Refusal.STARTER_CONFLICT)

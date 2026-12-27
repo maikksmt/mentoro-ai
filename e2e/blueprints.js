@@ -266,6 +266,63 @@ const flows = [
             assert.deepEqual(weak, [], `contrast in ${theme}`);
         }
     }],
+    ['an image without a description holds the content back, a decorative one does not', async ({author}) => {
+        await create(author, 'guides');
+        await author.fill(TITLE, 'Bildbeschreibungen');
+        const id = await richText(author, 1);
+        const image = body(author, id).locator('img');
+        const note = author.locator('[data-placeholder-note]:visible');
+        const choose = async open => {
+            if (open) {
+                await image.click();
+                await author.locator('.tox-pop button[data-mce-name=chooseimage]').click();
+            }
+            await author.locator('#image-dialog[open] [data-pick]').first().click();
+            await author.waitForSelector('#image-dialog:not([open])', {state: 'attached'});
+        };
+        const describe = async change => {
+            await image.click();
+            await author.locator('.tox-pop button[data-mce-name=describeimage]').click();
+            await author.waitForSelector('.tox-dialog');
+            await change(author.locator('.tox-dialog input[data-mce-name=alt]'), author.locator('.tox-dialog .tox-checkbox').first());
+            await author.locator('.tox-dialog__footer button').last().click();
+            await author.waitForSelector('.tox-dialog', {state: 'detached'});
+        };
+        const submit = async () => {
+            await author.click(NEXT);
+            await confirm(author);
+            return author.textContent('main');
+        };
+        await insertBlueprint(author, id, 'image_left_text_right');
+        await choose(false);
+        await author.evaluate(name => {
+            const editor = tinymce.get(name);
+            editor.undoManager.transact(() => editor.getBody().querySelectorAll('p, strong').forEach(node => {
+                if (node.textContent.trim() && !node.querySelector('img, strong')) node.textContent = 'Eigener Text';
+            }));
+        }, id);
+
+        await describe(alt => alt.fill(''));
+        await author.waitForFunction(() => /ohne Beschreibung: 1$/.test(document.querySelector('[data-placeholder-note]:not([hidden])')?.textContent));
+        await save(author);
+        assert((await submit()).includes('Ein Bild hat keine Beschreibung'));
+        assert.match(await author.textContent('#image-places'), /Deutsch: Haupttext \(1\)/);
+        assert.equal(await author.locator('#placeholder-places').count(), 0);
+
+        await richText(author, 1);
+        await describe((alt, decorative) => decorative.click());
+        await note.waitFor({state: 'hidden'});
+        // Decided for this image only: the next one is asked about again.
+        await author.evaluate(name => tinymce.get(name).getBody().querySelector('img').setAttribute('src', '/static/img/apple-touch-icon-120.png'), id);
+        await choose(true);
+        await note.waitFor();
+        await describe((alt, decorative) => decorative.click());
+        await save(author);
+        assert.match(await author.locator(`#${id}`).inputValue(), /<img[^>]+role="presentation"/);
+        assert.equal(await author.locator('#image-places').count(), 0);
+        await submit();
+        assert.equal(await author.locator(NEXT).count(), 0);
+    }],
 ];
 
 // Runs in the page: texts below 4.5:1 on their background.

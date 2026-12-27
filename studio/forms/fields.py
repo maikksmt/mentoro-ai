@@ -1,13 +1,15 @@
 """Shared form building blocks: consistent widgets, rich text and web addresses."""
 from __future__ import annotations
 
+from collections import Counter
+
 from django import forms
 from django.template.loader import render_to_string
 from django.utils.safestring import mark_safe
 from django.utils.text import slugify
 from django.utils.translation import ngettext
 
-from core.richtext.blueprints import count_placeholders
+from core.richtext.blueprints import count_placeholders, undescribed_images
 from core.text import visible_text
 
 
@@ -76,14 +78,21 @@ def clean_richtext(value: str) -> str:
     return value if visible_text(value).strip() else ""
 
 
-def clean_public_richtext(value: str) -> str:
+def clean_public_richtext(value: str, before: str = "") -> str:
     """For texts that are online as soon as they are saved: there is no review
-    to catch a forgotten example text."""
+    to catch a forgotten example text or image description. Images that had no
+    description in the text ``before`` do not stand in the way of a change."""
     value = clean_richtext(value)
     if count := count_placeholders(value):
         raise forms.ValidationError(ngettext(
             "%(count)d example from a blueprint is still in the text. Please replace or remove it.",
             "%(count)d examples from a blueprint are still in the text. Please replace or remove them.",
+            count,
+        ) % {"count": count})
+    if count := (Counter(undescribed_images(value)) - Counter(undescribed_images(before))).total():
+        raise forms.ValidationError(ngettext(
+            "%(count)d image has no description. Please describe what it shows, or mark it as decorative.",
+            "%(count)d images have no description. Please describe what they show, or mark them as decorative.",
             count,
         ) % {"count": count})
     return value

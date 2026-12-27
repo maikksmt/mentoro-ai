@@ -14,8 +14,8 @@ and does not exist under the same name any more.
 | New: publishing as one unit (`core/tests/test_publish_marker.py`) | +5 |
 | New or renamed in kept files | +29 |
 | **After the removal of the admin** | **3,361** |
-| New: blueprints (`studio/tests/test_blueprints.py`) | +19 |
-| **Now** | **3,380** |
+| New: blueprints (`studio/tests/test_blueprints.py`) | +28 |
+| **Now** | **3,389** |
 
 Earlier reports named 4,024 and 3,285. Both left out the 9 tests in
 `api/tests.py`, which lie outside the `tests` packages: 4,024 + 9 = 4,033. The

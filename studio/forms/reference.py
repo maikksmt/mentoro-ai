@@ -103,10 +103,10 @@ class ToolTextForm(StyledModelForm):
         }
 
     def clean_short_description(self):
-        return clean_public_richtext(self.cleaned_data["short_description"])
+        return clean_public_richtext(self.cleaned_data["short_description"], self.initial.get("short_description"))
 
     def clean_long_description(self):
-        return clean_public_richtext(self.cleaned_data["long_description"])
+        return clean_public_richtext(self.cleaned_data["long_description"], self.initial.get("long_description"))
 
 
 class TierForm(StyledModelForm):
