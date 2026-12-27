@@ -499,6 +499,14 @@
                 .trim();
         }
 
+        // Code is copied character by character: indentation, blank lines and
+        // spaces at the end of a line can all mean something.
+        function codeText(root) {
+            const node = root.cloneNode(true);
+            node.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+            return node.textContent;
+        }
+
         async function copy(text) {
             try {
                 await navigator.clipboard.writeText(text);
@@ -525,7 +533,7 @@
             const source = wrapper?.querySelector('[data-copy-source]');
             if (!source) return;
 
-            const text = htmlToPrettyText(source);
+            const text = source.matches('pre') ? codeText(source) : htmlToPrettyText(source);
             const label = btn.querySelector('.copy-label');
             const defaultLabel = btn.dataset.copyDefaultLabel || (label ? label.textContent : 'Copy');
             const successLabel = btn.dataset.copySuccess || defaultLabel;

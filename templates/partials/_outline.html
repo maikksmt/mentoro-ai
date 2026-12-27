@@ -4,7 +4,7 @@
     <summary>{% trans "On this page" %}</summary>
     <nav aria-label="{% trans "On this page" %}">
         <ol>
-            {% for anchor, text in entries %}<li><a href="#{{ anchor }}">{{ text }}</a></li>{% endfor %}
+            {% for anchor, text in entries %}<li><a href="#{{ anchor|urlencode:"" }}">{{ text }}</a></li>{% endfor %}
         </ol>
     </nav>
 </details>

@@ -27,8 +27,8 @@
     });
     document.querySelectorAll('.prose pre').forEach((block) => {
         frames.push(block);
-        // Examples in a text can be copied like the prompts themselves; the
-        // click is handled where the prompt button's is.
+        // Examples in a text can be copied, too. The click is handled where the
+        // prompt button's is, which copies a <pre> unchanged.
         if (block.closest('.copy-block')) return;
         const frame = document.createElement('div');
         frame.className = 'copy-block code-frame';

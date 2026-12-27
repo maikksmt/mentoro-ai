@@ -1,11 +1,14 @@
 """Parts every detail page shares: author and dates, and the outline."""
 from __future__ import annotations
 
+import re
+
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.utils import timezone, translation
 
 from core.models.editorial import EditorialWorkflowMixin
+from core.richtext.outline import RESERVED_IDS
 from guides.models import Guide, GuideSection
 
 
@@ -47,3 +50,9 @@ class DetailPageTests(TestCase):
 
     def test_a_short_guide_has_none(self):
         self.assertNotIn("data-outline", self._html(self._guide(sections=1)))
+
+    def test_every_id_of_the_page_frame_is_reserved(self):
+        html = self._html(self._guide(author=get_user_model().objects.create_user("ada")))
+        frame = set(re.findall(r'\sid="([^"]+)"', html))
+        self.assertIn("main-content", frame)
+        self.assertEqual(frame - RESERVED_IDS, set())

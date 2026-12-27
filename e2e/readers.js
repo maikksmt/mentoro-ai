@@ -56,6 +56,24 @@ const flows = [
         await follow(reader, reader.locator('#full-list a'));
         assert(await reader.locator('.term-list li').count() > 0);
     }],
+    ['a part of a name, another spelling and a typing error find the tool', async ({reader}) => {
+        for (const text of ['chat', 'gpt', 'chat gpt', 'chatgtp']) {
+            await reader.goto(`${BASE}/de/search/?q=${encodeURIComponent(text)}`);
+            assert.equal((await reader.locator('.editorial-card .card-link').first().textContent()).trim(), 'ChatGPT', text);
+        }
+        assert.match(await reader.textContent('main [role=status]'), /chatgtp.*ChatGPT/s);
+    }],
+    ['results are narrowed to one type, and a term is explained', async ({reader}) => {
+        await reader.goto(`${BASE}/de/search/?q=chat`);
+        const all = await reader.locator('ol .editorial-card').count();
+        await follow(reader, reader.locator('main a[href*="type=tool"]'));
+        const tools = await reader.locator('ol .editorial-card').count();
+        assert(tools > 0 && tools < all);
+        assert.equal(await reader.inputValue('#search-input'), 'chat');
+        await reader.goto(`${BASE}/de/search/?q=Token`);
+        await follow(reader, reader.locator('#search-glossary-heading ~ dl a').first());
+        assert.equal(await heading(reader), 'Token');
+    }],
     ['a tool is found with category and search, and the filter can be undone', async ({reader}) => {
         await reader.goto(`${BASE}/de/catalog/`);
         const all = await reader.locator('.tool-card').count();
@@ -75,7 +93,7 @@ const flows = [
         await reader.goto(`${BASE}/de/prompts/besprechung-vorbereiten-de/`);
         await reader.click('.copy-btn');
         await reader.waitForSelector('.copy-btn:has-text("Kopiert")');
-        assert((await reader.evaluate(() => window.copied)).includes('Besprechung vorbereiten'));
+        assert.equal(await reader.evaluate(() => window.copied), PROMPT);
         assert(await contrast(reader, '.copy-btn') >= 4.5);
         await reader.waitForSelector('.copy-btn:has-text("Prompt kopieren")');
     }],
@@ -85,6 +103,43 @@ const flows = [
         await reader.locator('.code-frame button').first().click();
         await reader.waitForFunction(() => window.copied);
         assert.equal((await reader.evaluate(() => window.copied)).trim().slice(0, 40), text.slice(0, 40));
+    }],
+    ['copied code keeps every space and blank line', async ({reader}) => {
+        const examples = [
+            'def greet(name):\n    text = """Hallo,\n\n  eingerückt   mit Abständen\n"""\n\n\n'
+                + '    if name != "":\n        return text + name\n    return text\n',
+            'model:\n  name: test\n  prompt: |\n    Zeile eins\n\n      Zeile drei\n  tags:\n    - a\n    - b\n',
+            'for f in *.txt; do\n\tgrep -c "a  b" "$f" \\\n\t  && echo \'<ok>\'\ndone\n',
+        ];
+        await reader.goto(`${BASE}/de/guides/sprungmarken-und-codebeispiele-de/`);
+        for (const [index, code] of examples.entries()) {
+            await reader.evaluate(() => { window.copied = null; });
+            await reader.locator('.code-frame button').nth(index).click();
+            await reader.waitForFunction(() => window.copied);
+            assert.equal(await reader.evaluate(() => window.copied), code);
+        }
+    }],
+    ['every entry of the outline leads to its own heading', async ({reader}) => {
+        await reader.goto(`${BASE}/de/guides/sprungmarken-und-codebeispiele-de/`);
+        const links = reader.locator('[data-outline] a');
+        const targets = await links.evaluateAll(all => all.map(link => {
+            const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+            return [link.textContent.trim(), target && target.textContent.trim()];
+        }));
+        assert.equal(targets.length, 8);
+        targets.forEach(([entry, heading]) => assert.equal(heading, entry));
+        const ids = await reader.locator('[id]').evaluateAll(all => all.map(element => element.id));
+        assert.deepEqual(ids.filter((id, index) => ids.indexOf(id) !== index), []);
+        // The browser itself follows them, encoded characters included.
+        for (const name of ['Über uns', 'Noch einmal Preise']) {
+            await links.filter({hasText: name}).click();
+            assert.equal(await reader.evaluate(() => document.querySelector(':target').textContent), name);
+        }
+        // Links an author wrote still lead where they did.
+        await reader.locator('.content a', {hasText: 'Preisen'}).click();
+        assert.equal(await reader.evaluate(() => document.querySelector(':target').textContent), 'Kosten im Überblick');
+        await reader.locator('.content a', {hasText: 'über uns'}).click();
+        assert.equal(await reader.evaluate(() => document.querySelector(':target').textContent), 'Über uns');
     }],
     ['language and colours are switched and stay', async ({reader}) => {
         await reader.goto(`${BASE}/de/guides/ki-verstehen-und-nutzen-der-einstieg-de/`);

@@ -2,7 +2,7 @@
 {% load i18n richtext outline %}
 
 {% block content %}
-    {% outline display_body as text %}
+    {% outline display_body before=display_intro after=display_outro as text %}
     <article class="max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}">
         <div class="detail-head">
             <div class="detail-reading-header">

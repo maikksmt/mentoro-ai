@@ -46,6 +46,27 @@ TABLE = {
 CODE = ("<pre><code>Rolle: Du bist Redakteurin für ein Kundenmagazin.\nZiel: Fasse den Text in fünf Sätzen zusammen.\n"
         "Format: Fließtext, keine Aufzählung, kein Fazit am Ende, keine Superlative und keine Werbesprache.\n</code></pre>")
 
+# Examples in which every space and blank line matters. e2e/readers.js compares
+# what the copy button yields with them.
+EXAMPLES = {
+    "python": (
+        'def greet(name):\n    text = """Hallo,\n\n  eingerückt   mit Abständen\n"""\n\n\n'
+        '    if name != "":\n        return text + name\n    return text\n'
+    ),
+    "yaml": "model:\n  name: test\n  prompt: |\n    Zeile eins\n\n      Zeile drei\n  tags:\n    - a\n    - b\n",
+    "shell": "for f in *.txt; do\n\tgrep -c \"a  b\" \"$f\" \\\n\t  && echo '<ok>'\ndone\n",
+}
+# Texts that already carry ids: later ones, repeated ones, one of the page and
+# one with characters that a link has to encode.
+MARKED_TEXT = (
+    '<p>Zu den <a href="#preise">Preisen</a> und <a href="#%C3%BCber-uns">über uns</a>.</p>'
+    '<h2>Preise</h2><p>Erster Text.</p>'
+    '<h2 id="preise">Kosten im Überblick</h2><p>Zweiter Text.</p>'
+    '<h2 id="über-uns">Über uns</h2><p>Dritter Text.</p>'
+    '<h2 id="preise">Noch einmal Preise</h2><p>Vierter Text.</p>'
+    '<h2 id="toast-container">Hinweise</h2>'
+)
+
 SECTIONS = (
     ("Was ein Sprachmodell kann und was nicht", "What a language model can and cannot do",
      ("<p>Ein Sprachmodell setzt Text fort. Es wählt Wort für Wort, was nach allem bisher Geschriebenen wahrscheinlich ist. "
@@ -173,6 +194,11 @@ def create():
             german, english, "Schritt für Schritt, mit Beispielen aus der Praxis und ohne Vorkenntnisse.", body,
             "<h2>Before you start</h2><p>Pick one task you do every week.</p>" + TABLE["en"],
         )), *online)
+
+    marked = MARKED_TEXT + "".join(f"<h2>{name}</h2><pre>{escape(code)}</pre>" for name, code in EXAMPLES.items())
+    _steps(_content(Guide, writer, **_both(
+        "Sprungmarken und Codebeispiele", "Anchors and code samples", "Zum Prüfen der Darstellung.", marked,
+    )), *online)
 
     # Every blueprint as visitors see it. Their example texts are replaced by
     # finished ones, because the workflow refuses to publish the examples.

@@ -2,7 +2,7 @@
 {% load i18n richtext outline %}
 
 {% block content %}
-    {% outline display_body display_sections as text %}
+    {% outline display_body display_sections before=display_intro as text %}
     <article class="max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}">
         <div class="detail-head">
             <div class="detail-reading-header">
@@ -26,8 +26,8 @@
                 {% for entry in text.sections %}
                     <section class="mt-10">
                         <h2 id="{{ entry.anchor }}">{{ entry.section.title }}</h2>
-                        {% if entry.section.body %}
-                            <div>{{ entry.section.body|richtext|safe }}</div>
+                        {% if entry.body %}
+                            <div>{{ entry.body }}</div>
                         {% endif %}
                         {% if entry.section.items %}
                             <div class="card-grid not-prose">
