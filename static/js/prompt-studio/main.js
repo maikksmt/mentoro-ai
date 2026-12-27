@@ -144,6 +144,8 @@ const app = {
             if (store()) say(gettext('Stored on this device. Changes are stored as well.'));
         } else {
             slot().stored = false;
+            // From now on only this page has it, so leaving asks again.
+            slot().safe = null;
             app.storage.remove(app.project.id);
             say(gettext('Removed from this device. The project stays open here.'));
         }
@@ -160,6 +162,8 @@ const app = {
 
     /** Open a project in the area it belongs to. Resolves with false if the visitor keeps the current one. */
     async openProject(project, { stored = false } = {}) {
+        // What was typed a moment ago is not in the storage yet.
+        if (slot().stored) store();
         if (!await mayReplace(project.mode)) return false;
         open(project.mode, project, { stored });
         location.hash = project.mode === 'improve' ? 'improve' : 'create';

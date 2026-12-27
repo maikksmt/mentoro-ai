@@ -331,7 +331,16 @@ const flows = [
         await page.check('#ps-store');
         await page.reload();
         await page.click('#ps-resume-open');
-        await page.locator('.ps-stored li', {hasText: 'Erstes Projekt'}).locator('button', {hasText: 'Öffnen'}).click();
+        const first = page.locator('.ps-stored li', {hasText: 'Erstes Projekt'}).locator('button', {hasText: 'Öffnen'});
+        await page.locator('.ps-stored li', {hasText: 'Ohne Namen'}).locator('button', {hasText: 'Öffnen'}).click();
+        // Opening another project right after typing loses nothing.
+        await page.locator('#ps-field-task').evaluate((input, button) => {
+            input.value = 'Zweites, eben noch ergänzt';
+            input.dispatchEvent(new Event('input', {bubbles: true}));
+            button.click();
+        }, await first.elementHandle());
+        await says(page, 'Projekt geöffnet');
+        assert((await stored(page)).includes('Zweites, eben noch ergänzt'));
         assert((await output(page)).includes(`Geändert ${SECRET}`));
         await openFold(page, 'ps-files');
         await page.locator('.ps-stored li', {hasText: 'Erstes Projekt'}).locator('.ps-icon-button').click();
@@ -344,6 +353,13 @@ const flows = [
         await page.waitForFunction(() => !document.querySelector('.ps-stored li'));
         assert.equal(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY), null);
         assert(!(await page.isChecked('#ps-store')));
+        // A project that is no longer stored is not left behind silently.
+        await fill(page, {task: 'Nur noch hier'});
+        await page.check('#ps-store');
+        await page.uncheck('#ps-store');
+        await page.locator('.ps-nav a', {hasText: 'Vorlagen'}).click();
+        await answer(page, 'Hier bleiben');
+        assert.equal(await page.inputValue('#ps-field-task'), 'Nur noch hier');
     }],
     ['damaged, foreign and hostile files change nothing', async ({page}) => {
         await studio(page);

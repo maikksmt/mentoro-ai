@@ -2944,6 +2944,12 @@ dl mark {
     font-weight: 600;
 }
 
+/* Keeps the footer below the screen, so that nothing jumps when the editor
+   takes this place. */
+#ps-loading {
+    min-height: 100vh;
+}
+
 /* Without JavaScript the explanation above it is enough. */
 @media (scripting: none) {
     .ps-needs-js {

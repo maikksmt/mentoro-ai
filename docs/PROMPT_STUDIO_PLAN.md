@@ -97,45 +97,61 @@ The production database is not reachable from the development environment.
 
 ## Acceptance matrix
 
-The column "Proof" names the test or document. It is filled in with the
-implementation; an empty cell means not yet met.
+The column "Proof" names the test or document. The issues hold the full wording.
 
 ### #227
 
 | | Criterion | Proof |
 |---|---|---|
-| A1 | One menu item, three areas, shared sub-navigation | |
-| A2 | Create, improve, templates; basic and advanced; profiles; targets; blocks; variables; live output | |
-| A3 | Start structure per profile, content gaps documented, sources for hints, neutral and free-text target | |
-| A4 | Rule check, suggestions, original, versions, undo | |
-| A5 | Test notes, reusable templates, import, export, copy, order for an external AI | |
-| A6 | No private data leaves the browser; storage only on request; full deletion; error cases | |
-| A7 | Library complete, language-safe and publication-safe; addresses unchanged | |
-| A8 | Comparisons retired everywhere, 410, data kept | |
-| A9 | German and English, separate prompt language, responsive, accessible | |
-| A10 | Unit, Django and browser tests | |
-| A11 | Full CI, documented test changes, performance, screenshots | |
-| A12 | Pull request to `dev`, no merge, no deployment | |
+| A1 | One menu item, three areas, shared sub-navigation | `e2e/prompt-studio.js`: one entry in the menu; `prompts/tests/test_tool_assignment.py`: area navigation on every page |
+| A2 | Create, improve, templates; basic and advanced; profiles; targets; blocks; variables; live output | `prompt_studio/tests/js/model`, `compose`, `rules`; `e2e/prompt-studio.js`: newcomer, developer, fields follow the area of use, tool and model |
+| A3 | Start structure per profile, content gaps documented, sources for hints, neutral and free-text target | `static/js/prompt-studio/profiles.js`, `targets.js` (source, version and date per hint, checked by `prompt_studio/tests/js/rules`); gaps in [PROMPT_STUDIO.md](PROMPT_STUDIO.md) |
+| A4 | Rule check, suggestions, original, versions, undo | `prompt_studio/tests/js/rules`, `improve`; `e2e/prompt-studio.js`: suggestion applied and taken back, revision beside the original |
+| A5 | Test notes, reusable templates, import, export, copy, order for an external AI | `prompt_studio/tests/js/transfer`, `improve`; `e2e/prompt-studio.js`: template with variables, test note, order for another AI |
+| A6 | No private data leaves the browser; storage only on request; full deletion; error cases | `e2e/prompt-studio.js`: nothing leaves the browser, stored projects, damaged files, no clipboard and no storage; `prompt_studio/tests/test_workspace.py`: content security policy, no tag manager |
+| A7 | Library complete, language-safe and publication-safe; addresses unchanged | `prompt_studio/tests/test_workspace.py`: published text only, drafts stay private; unchanged tests of `prompts/` |
+| A8 | Comparisons retired everywhere, 410, data kept | `compare/tests/test_retirement.py`; [COMPARISONS_RETIREMENT.md](COMPARISONS_RETIREMENT.md) |
+| A9 | German and English, separate prompt language, responsive, accessible | `core/tests/test_translations.py`, `test_german_address.py`; `e2e/prompt-studio.js`: keyboard, names and references, phone, every width with 200 % text |
+| A10 | Unit, Django and browser tests | 68 JavaScript tests, 3,138 Django tests, browser flows in Chromium, Firefox and WebKit |
+| A11 | Full CI, documented test changes, performance, screenshots | CI of the pull request; test changes in [COMPARISONS_RETIREMENT.md](COMPARISONS_RETIREMENT.md); measurements below |
+| A12 | Pull request to `dev`, no merge, no deployment | Pull request to `dev` |
 
 ### #24 and #23
 
 | | Criterion | Proof |
 |---|---|---|
-| B1 | List without filter unchanged | |
-| B2 | Filter returns exactly the published assignments in the language, once each | |
-| B3 | No drafts, archived or hidden tools in options or results | |
-| B4 | Pagination, reset, no hits, invalid slug | |
-| C1 | Up to six published prompts on the tool page, stable order | |
-| C2 | Draft changes invisible until published | |
-| C3 | Hidden without prompts; link to the filtered list with more than six | |
-| C4 | Similar tools and tool facts unchanged | |
+| B1 | List without filter unchanged | unchanged tests in `prompts/tests/test_views_public.py` |
+| B2 | Filter returns exactly the published assignments in the language, once each | `prompts/tests/test_tool_assignment.py`: each once, language versions kept apart |
+| B3 | No drafts, archived or hidden tools in options or results | same file: public tools with a public prompt; unknown or hidden tool |
+| B4 | Pagination, reset, no hits, invalid slug | same file: paging keeps the filter, empty result with a way back, no indexable address |
+| C1 | Up to six published prompts on the tool page, stable order | same file: up to six and the way to the rest |
+| C2 | Draft changes invisible until published | same file: a draft is neither added nor removed |
+| C3 | Hidden without prompts; link to the filtered list with more than six | same file: nothing suitable means no section; up to six and the way to the rest |
+| C4 | Similar tools and tool facts unchanged | unchanged tests in `catalog/tests/` |
 
 ### #127
 
 | | Criterion | Proof |
 |---|---|---|
-| D1 | Complete German and English text | |
-| D2 | Three or more original before/after examples and a reusable template | |
-| D3 | Step-by-step process with criteria, limits, privacy | |
-| D4 | Sources and links checked | |
+| D1 | Complete German and English text | drafts handed to the project owner, not part of the repository |
+| D2 | Three or more original before/after examples and a reusable template | three before/after examples and a template in both drafts |
+| D3 | Step-by-step process with criteria, limits, privacy | in both drafts |
+| D4 | Sources and links checked | checked on 27 December 2026 |
 | D5 | Studio preview, editorial review, release | by the editors |
+
+Not covered: the examples of the guide were not run with real assistants, and
+nothing was tested on physical phones or with a real screen reader.
+
+## Measurements
+
+Local server, Chromium, 390 px wide, uncompressed sizes, 27 December 2026.
+
+| Page | Requests | Size | JavaScript | Layout shift | Database queries |
+|---|---|---|---|---|---|
+| `/de/prompt-studio/` | 40 | 951 KB | 497 KB | 0 | 2 |
+| `/de/prompts/` | 16 | 772 KB | 290 KB | 0 | 5, with filter 6 |
+| `/de/guides/` for comparison | 15 | 725 KB | 290 KB | 0 | |
+
+The modules of the workspace are 212 KB, 58 KB with gzip. With 1,500 lines of
+context, updating the prompt takes less than 20 ms after a typing pause.
+The query counts leave out the cache table and do not grow with the content.
