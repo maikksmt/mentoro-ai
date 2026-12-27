@@ -99,6 +99,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - wrong or uneven German texts, such as "Mit Google anmelden" on the sign-up page
 - `manage.py` commands warn when compiled translations are missing or older than
   their sources (`mentoroai.W001`)
+- the notice and counter for review results disappear once nothing is left to do,
+  for example because the approved content was published
 
 ### Removed
 
