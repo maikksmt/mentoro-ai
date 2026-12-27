@@ -63,7 +63,7 @@ Relevance: **A** blocks or misleads, **B** costs time or trust, **C** polish.
 | 11 | Long prompts inside guides cut off, no way to copy them | readers | B | wrapped, copy button |
 | 12 | Nothing found, and no way on | newcomers | B | leads to the glossary with the same word |
 | 13 | "Create an account" led to "closed" | newcomers | B | says so before the click |
-| 14 | "du" and "Sie" mixed | German readers | B | "Sie" throughout |
+| 14 | "du" and "Sie" mixed | German readers | B | "du" throughout, legal pages and cookie dialog unchanged |
 | 15 | A long guide was one endless form | authors | A | sections fold from four on, errors open them |
 | 16 | The original stood above the translation, out of sight while writing | translators | A | beside the text, stays open |
 | 17 | The page jumped while editors started (shift up to 0.23) | authors | B | at most 0.04 |
@@ -72,12 +72,25 @@ Relevance: **A** blocks or misleads, **B** costs time or trust, **C** polish.
 | 20 | Tags needed a web address, categories did not | administrators | C | derived from the name |
 | 21 | Fonts of 370 to 590 KB for a first visit | mobile connections | B | about 100 KB for Latin text |
 | 22 | Account, newsletter and sign-in pages had the browser title "MentoroAI" | tabs, screen readers | C | each has its own |
+| 23 | The search knew whole words only ("chat" missed ChatGPT) and not the sections of guides | readers | A | parts of names, typing errors, questions, all published text, glossary |
+| 24 | Pages wider than the screen at 320 px with text twice as large | low vision | A | fixed, tested on website and Studio |
+| 25 | An outline could lead to another element with the same id | readers | B | anchors avoid every id of the page |
+| 26 | Copied code lost blank lines and spaces | readers | A | copied unchanged |
 
 Suggestions that change what the product does, and were therefore left alone:
-glossary terms in the site search; search and filters for guides, prompts and use
-cases; a level (beginner, advanced) for guides; an explanation of the tool
+search and filters on the lists of guides, prompts and use cases; a level (beginner, advanced) for guides; an explanation of the tool
 ratings; public pricing plans; drawn icons instead of emoji in the blueprints; a
 shorter "What can I find" page.
+
+### How the search answers
+
+All words have to match; the beginning of a word is enough. If nothing matches, a
+corrected spelling is tried, then any of the words, and the page says which. Words
+in quotes and exclusions (`-word`) are taken literally. A title made up mostly of
+the search words comes first, then titles that contain them, then text by
+relevance. Terms of the glossary stand in a block of their own. Everything is read
+from the published snapshots (`search/adapters/published.py`); corrections come
+from public titles, tool names and terms only (`search/spelling.py`).
 
 ## 4. Functions that have to survive every redesign
 
@@ -89,6 +102,7 @@ shorter "What can I find" page.
 | Language switch leads to the same content or its list | `core/tests/test_views_i18n_set_language.py`, `e2e/readers.js` |
 | Title, description, canonical, hreflang, structured data | `*/tests/test_seo*`, `core/tests/test_seo_alternates.py` |
 | Rich text is sanitized once and nowhere bypassed | `core/tests/test_richtext_contract.py`, `core/tests/test_outline.py` |
+| The search finds published text only, in one language | `search/tests/` |
 | Consent before statistics; previews load neither | `content/tests/test_klaro_config.py`, `e2e/readers.js` |
 | Roles, ownership, address guessing | `studio/tests/test_access.py`, `core/tests/test_idor_probes.py` |
 | Review, approval, publication, withdrawal | `studio/tests/test_workflow.py`, `e2e/flows.js` |

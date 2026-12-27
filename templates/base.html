@@ -229,14 +229,14 @@
 {% endif %}
 
 <!-- Page container -->
-<main id="main-content" tabindex="-1" class="p-4 w-full max-w-7xl mx-auto mb-auto lg:scroll-mt-16 xl:scroll-mt-18">
+<main id="main-content" tabindex="-1" class="py-4 w-full max-w-7xl mx-auto mb-auto lg:scroll-mt-16 xl:scroll-mt-18">
     {% block content %}{% endblock %}
 </main>
 
 
 <!-- Footer -->
 <footer class="site-footer">
-    <div class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+    <div class="max-w-7xl mx-auto px-(--page-gutter) py-8 space-y-8">
         <div class="site-footer-links text-sm">
             <nav aria-labelledby="footer-explore-heading">
                 <p id="footer-explore-heading"

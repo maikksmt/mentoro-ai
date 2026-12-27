@@ -3,7 +3,7 @@
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
 {% if rights.add %}{% include "studio/partials/page_head.html" with heading=title action_url=new_url action_label=new_label %}{% else %}{% include "studio/partials/page_head.html" with heading=title %}{% endif %}
-<form method="get" role="search" class="studio-filters"><div class="grow min-w-48"><label class="studio-filter-label" for="q">{% trans "Search" %}</label><input id="q" type="search" name="q" value="{{ q }}" class="input w-full"></div><button class="btn">{% trans "Search" %}</button></form>
+<form method="get" role="search" class="studio-filters"><div class="grow min-w-[min(12rem,100%)]"><label class="studio-filter-label" for="q">{% trans "Search" %}</label><input id="q" type="search" name="q" value="{{ q }}" class="input w-full"></div><button class="btn">{% trans "Search" %}</button></form>
 <p class="text-sm text-base-content/70 mb-2" role="status">{% blocktrans count total=page.paginator.count %}{{ total }} entry{% plural %}{{ total }} entries{% endblocktrans %}{% if q %} · <a class="link" href="?">{% trans "Clear search" %}</a>{% endif %}</p>
 {% if entries %}
 <ul class="studio-list">{% for entry in entries %}

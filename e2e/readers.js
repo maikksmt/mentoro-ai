@@ -12,6 +12,11 @@ const PAGES = [
     '/de/newsletter/', '/accounts/login/', '/de/legal/privacy/',
 ];
 
+// A prompt as the copy button has always turned it into plain text.
+const PROMPT = 'Du bist Expertin für klare Sprache. Besprechung vorbereiten.\n\nBeachte dabei:\n\n- Zielgruppe: [Zielgruppe]\n'
+    + '- Länge: höchstens [Anzahl] Wörter\n- Ton: freundlich und sachlich\nStelle zuerst Rückfragen, wenn dir Angaben fehlen.\n\n'
+    + 'Text:\n[Text einfügen]';
+
 const heading = page => page.textContent('h1').then(text => text.trim());
 const path = page => new URL(page.url()).pathname;
 const follow = (page, link) => Promise.all([page.waitForNavigation(), link.click()]);
@@ -51,9 +56,8 @@ const flows = [
     }],
     ['a search without a result offers a way on', async ({reader}) => {
         await reader.goto(`${BASE}/de/search/?q=Quastenflosser`);
-        await follow(reader, reader.locator('main a:has-text("Im Glossar suchen")'));
-        assert((await reader.textContent('main')).includes('Keine Treffer'));
-        await follow(reader, reader.locator('#full-list a'));
+        assert((await reader.textContent('main')).includes('Keine Ergebnisse'));
+        await follow(reader, reader.locator('main a', {hasText: 'Glossar'}));
         assert(await reader.locator('.term-list li').count() > 0);
     }],
     ['a part of a name, another spelling and a typing error find the tool', async ({reader}) => {
@@ -193,6 +197,18 @@ const flows = [
                 const excess = await reader.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
                 if (excess > 0) wide.push(`${url} at ${width}: ${excess}`);
             }
+        }
+        assert.deepEqual(wide, []);
+        await reader.setViewportSize({width: 1280, height: 900});
+    }],
+    ['nor is one at 320 pixels with text twice as large', async ({reader}) => {
+        const wide = [];
+        await reader.setViewportSize({width: 320, height: 640});
+        for (const url of [...PAGES, '/de/search/?q=Token', '/de/search/?q=Quastenflosser', '/de/usecases/']) {
+            await reader.goto(BASE + url);
+            await reader.addStyleTag({content: 'html { font-size: 200% !important; }'});
+            const excess = await reader.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+            if (excess > 0) wide.push(`${url}: ${excess}`);
         }
         assert.deepEqual(wide, []);
         await reader.setViewportSize({width: 1280, height: 900});

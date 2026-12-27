@@ -10,7 +10,7 @@
 {% endif %}
 
 <form method="get" class="studio-filters" role="search" aria-label="{% trans "Filter content" %}" data-autosubmit>
-    <div class="grow min-w-48">
+    <div class="grow min-w-[min(12rem,100%)]">
         <label class="studio-filter-label" for="f-q">{% trans "Search" %}</label>
         <input id="f-q" type="search" name="q" value="{{ filters.q }}" class="input w-full" placeholder="{% trans "Title or introduction" %}">
     </div>

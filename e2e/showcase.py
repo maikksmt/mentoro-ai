@@ -7,6 +7,7 @@ blueprint, enough entries for a second page. Written by a person of its own, so
 the lists of the other demo authors stay as they are.
 """
 import uuid
+from html import escape
 
 from django.contrib.contenttypes.models import ContentType
 from django.core.files.base import ContentFile

@@ -213,6 +213,15 @@ class GlossaryTests(SearchReachTestCase):
         self.assertFalse(response.is_empty)
         self.assertEqual(response.glossary[0].url, "/de/glossary/token/")
 
+    def test_a_term_that_only_begins_with_the_query_does_not_come_first(self):
+        GlossaryTerm.objects.create(
+            term="Chatbot", slug="chatbot", language="de", short_definition="Ein Programm."
+        )
+        response = self.search("chat")
+        self.assertEqual([m.term for m in response.glossary], ["Chatbot"])
+        self.assertFalse(response.names_glossary_term)
+        self.assertTrue(self.search("Token").names_glossary_term)
+
     def test_terms_stay_in_their_language(self):
         self.assertTrue(self.search("Embedding").is_empty)
 

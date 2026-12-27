@@ -64,7 +64,7 @@ class SearchResponse:
     @property
     def names_glossary_term(self) -> bool:
         """The visitor asked for a term itself, so its explanation comes first."""
-        return any(match.is_named for match in self.glossary)
+        return any(match.is_the_query for match in self.glossary)
 
     @property
     def total_count(self) -> int:

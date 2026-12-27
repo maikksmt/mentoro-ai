@@ -112,16 +112,18 @@ def determine_match_tier(
     return SearchMatchTier.FULL_TEXT
 
 
-def _is_mostly_the_query(result: SearchResult, query: NormalizedSearchQuery) -> bool:
+def covers_title(title: str, query: NormalizedSearchQuery, *, share: float) -> bool:
     """
+    Whether the query makes up at least this share of a title it occurs in.
+
     "chat" is most of "ChatGPT" and a small part of "ChatGPT, Claude and Gemini
     compared". Someone who types it is far more likely to mean the former.
     """
-    title_length = len("".join(re.findall(r"[^\W_]+", result.title)))
+    length = len("".join(re.findall(r"[^\W_]+", title)))
     return bool(
         query.joined
-        and determine_title_tier(result.title, query) is not None
-        and len(query.joined) * 3 >= title_length
+        and determine_title_tier(title, query) is not None
+        and len(query.joined) >= length * share
     )
 
 
@@ -153,7 +155,7 @@ def _sort_key(
     more recent result and the whole key stays ascending in one pass.
     """
     return (
-        not _is_mostly_the_query(result, query),
+        not covers_title(result.title, query, share=1 / 3),
         -int(determine_match_tier(result, query)),
         -round(result.rank, RANK_PRECISION),
         _NEWEST - _recency(result),

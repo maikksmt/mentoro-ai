@@ -110,7 +110,8 @@ uses `.studio-warn`.
 **Headings:** DM Sans. **Text and interface:** Inter. **Code:** JetBrains Mono.
 All fonts are served from the site. The Latin part of Inter and JetBrains Mono is
 split off (`*-latin.woff2`, about 20 and 11 KB per weight); the complete files
-load only when a page contains other characters.
+load only when a page contains other characters. Sources, licences and how the
+reduced files are built: `static/fonts/README.md`.
 
 ### Hierarchy
 

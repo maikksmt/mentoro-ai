@@ -18,7 +18,7 @@ from django.utils.translation import override
 from glossary.models import GlossaryTerm
 from search.fts import SearchTerms, require_postgresql, resolve_search_config
 from search.query import NormalizedSearchQuery
-from search.ranking import RANK_PRECISION, determine_title_tier
+from search.ranking import RANK_PRECISION, covers_title, determine_title_tier
 from search.snippets import build_search_snippet
 
 #: More belongs on the glossary's own page, which the block links to.
@@ -34,6 +34,8 @@ class GlossaryMatch:
     url: str
     #: The term itself was searched for, not a word in its explanation.
     is_named: bool
+    #: Little more than what was typed: "token", not "Chatbot" for "chat".
+    is_the_query: bool = False
 
 
 def search_glossary(
@@ -63,6 +65,7 @@ def search_glossary(
                 definition=build_search_snippet(row.short_definition, query=query),
                 url=reverse("glossary:detail", kwargs={"slug": row.slug}),
                 is_named=determine_title_tier(row.term, query) is not None,
+                is_the_query=covers_title(row.term, query, share=2 / 3),
             )
             for row in sorted(rows, key=order)[:MAX_GLOSSARY_MATCHES]
         )

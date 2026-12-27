@@ -294,6 +294,52 @@
     outline: none;
 }
 
+/* Large text on a narrow screen: at 320px and twice the text size, a line
+   holds about eight letters. Nothing here changes a page that has the room.
+
+   - A word breaks only where it would otherwise leave the screen.
+   - Distances measured in text size stop growing at a share of the screen.
+   - Labels and buttons may take a second line. */
+body {
+    overflow-wrap: anywhere;
+}
+
+/* A column of a table would rather shrink to single letters than scroll. */
+table,
+.tox {
+    overflow-wrap: break-word;
+}
+
+:is(h1, h2, h3) {
+    hyphens: auto;
+}
+
+:root {
+    --page-gutter: min(1rem, 5vw);
+}
+
+#main-content,
+.studio-main {
+    padding-inline: var(--page-gutter);
+}
+
+.btn:not(.sr-only),
+.badge {
+    max-width: 100%;
+    height: auto;
+    min-height: var(--size);
+    white-space: normal;
+}
+
+.badge {
+    line-height: 1.25;
+}
+
+.btn-square,
+.btn-circle {
+    flex-shrink: 0;
+}
+
 /* ===========================================================
    4) TYPOGRAPHY
    =========================================================== */
@@ -306,7 +352,6 @@
     line-height: 1.15;
     letter-spacing: -0.015em;
     text-wrap: balance;
-    overflow-wrap: break-word;
 }
 
 .page-lead {
@@ -390,7 +435,6 @@
 }
 
 .prose {
-    overflow-wrap: break-word;
 }
 
 .prose :where(p, li):not(:where([class~="not-prose"] *)) {
@@ -419,6 +463,19 @@
 
 .prose .btn {
     text-decoration: none;
+}
+
+/* Beside its symbol while the text has room for a word, below it otherwise. */
+.prose .alert {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    text-align: start;
+    padding-inline: var(--page-gutter);
+}
+
+.prose .alert > div {
+    flex: 1 1 8rem;
 }
 
 .prose .alert * {
@@ -627,7 +684,7 @@ html {
 .navbar {
     flex-wrap: wrap;
     min-height: 3.75rem;
-    padding: 0.25rem 0.75rem;
+    padding: 0.25rem min(0.75rem, 4vw);
     border-bottom: 1px solid var(--color-base-300);
     box-shadow: none;
 }
@@ -725,13 +782,13 @@ html {
 
 .site-footer-links {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(max(8rem, 50% - 1.5rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8rem, 50% - 1.5rem)), 1fr));
     gap: 2rem 1.5rem;
 }
 
 @media (min-width: 1024px) {
     .site-footer-links {
-        grid-template-columns: repeat(auto-fill, minmax(max(8rem, 25% - 1.5rem), 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8rem, 25% - 1.5rem)), 1fr));
     }
 }
 
@@ -1159,12 +1216,13 @@ dl mark {
 
 .search-field {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     max-width: 36rem;
 }
 
 .search-field .input {
-    flex: 1 1 auto;
+    flex: 1 1 8rem;
     min-width: 0;
     height: 3rem;
     font-size: 1rem;
@@ -1177,13 +1235,13 @@ dl mark {
 /* Two columns, then three; one fewer when enlarged text needs the room. */
 .home-entries {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(max(8.5rem, 50% - 1rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.5rem, 50% - 1rem)), 1fr));
     gap: 0.625rem;
 }
 
 @media (min-width: 1024px) {
     .home-entries {
-        grid-template-columns: repeat(auto-fill, minmax(max(17rem, 33.3% - 1rem), 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, max(17rem, 33.3% - 1rem)), 1fr));
         gap: 1rem;
     }
 }
@@ -1384,8 +1442,8 @@ dl mark {
 @media (max-width: 639px) {
     .filter-chips {
         flex-wrap: nowrap;
-        margin-inline: -1rem;
-        padding: 0.25rem 1rem;
+        margin-inline: calc(-1 * var(--page-gutter));
+        padding: 0.25rem var(--page-gutter);
         overflow-x: auto;
         scrollbar-width: none;
     }
@@ -1860,8 +1918,9 @@ dl mark {
 .studio-topbar {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.5rem;
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem min(0.75rem, 4vw);
     border-bottom: 1px solid var(--color-base-300);
 }
 
@@ -1875,7 +1934,7 @@ dl mark {
 .studio-main {
     flex: 1;
     min-width: 0;
-    padding: 1.25rem 1rem 4rem;
+    padding-block: 1.25rem 4rem;
     outline: none;
 }
 
@@ -2248,7 +2307,7 @@ dl mark {
 
 .studio-more-filters-body {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
     gap: 0.75rem;
     margin-top: 0.75rem;
 }
@@ -2295,8 +2354,8 @@ dl mark {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    margin: -1.25rem -1rem 1.25rem;
-    padding: 0.625rem 1rem;
+    margin: -1.25rem calc(-1 * var(--page-gutter)) 1.25rem;
+    padding: 0.625rem var(--page-gutter);
     background: var(--color-base-100);
     border-bottom: 1px solid var(--color-base-300);
 }
@@ -2704,7 +2763,7 @@ dl mark {
 
 .studio-media-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
     gap: 0.75rem;
 }
 

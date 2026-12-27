@@ -136,6 +136,10 @@ const flows = [
                 await admin.setViewportSize({width, height: 900});
                 if (await overflow(admin) > 0) wide.push(`${url} at ${width}`);
             }
+            // Text twice as large on the smallest screen.
+            await admin.setViewportSize({width: 320, height: 640});
+            await admin.addStyleTag({content: 'html { font-size: 200% !important; }'});
+            if (await overflow(admin) > 0) wide.push(`${url} at 320 with large text`);
         }
         assert.deepEqual(wide, []);
     }],
