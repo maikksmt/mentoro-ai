@@ -53,6 +53,17 @@ Decisions worth knowing before you change something:
 - **Explicit saving, no autosave.** A save creates a version and can reopen a
   review, so it must be a decision. `Ctrl/Cmd+S` saves, leaving with unsaved
   changes warns.
+- **Long texts fold.** From four sections or tools on, the editor starts as a
+  list of headings that can be opened, moved and searched at a glance. The fields
+  stay in the form, so saving is not affected. What was open is remembered for
+  the browser tab; a problem in a folded row opens it. Without JavaScript
+  everything is open.
+- **The original stays beside the translation.** From 1200px the reference takes
+  the place of the settings, which apply to all languages and move below. Whether
+  it is open is remembered in the browser.
+- **Editors get their space before they start** (`.studio-control`), so that the
+  page does not jump. Their height is set in `studio-editor.js` and `input.css`;
+  change both.
 - **Pages know what they were based on.** Every form carries a token. If the
   content changed in the meantime, nothing is overwritten; the person sees the
   conflict and keeps their input.
@@ -290,6 +301,7 @@ and should happen first. See the acceptance report and the pull request.
 | `studio/tests/test_media.py` | upload checks, visibility, deletion |
 | `studio/tests/test_draft_isolation.py` | every public page stays identical, byte for byte, while drafts change; related content, starter guide, addresses, rollback |
 | `studio/tests/test_blueprints.py` | the library, sanitizer, stylesheet, languages, which fields offer it, examples and image descriptions in the workflow, same block in preview, review and public page |
+| `studio/tests/test_long_texts.py` | the markup that folding and the reference view need |
 | `studio/tests/test_contracts.py` | promises across the Studio: reading writes nothing, never published content is nowhere, locks, text editor settings, German texts |
 | `core/tests/test_publish_marker.py` | publishing is one unit and leaves nothing behind when it fails |
 | `studio/tests/test_audit_admin_access.py` | staff status audit |

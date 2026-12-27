@@ -16,9 +16,9 @@
     {% if t.free_tier or t.pricing_model or t.rating or t.is_featured %}
         <div class="tool-card-facts">
             {% if t.is_featured and full %}<span class="font-medium">{% trans "Featured" %}</span>{% endif %}
-            {% if t.free_tier and t.pricing_model != "free" %}<span class="fact-free">{% heroicon_mini "check" size=16 %}{% trans "Free Tier" %}</span>{% endif %}
-            {% if t.pricing_model == "free" %}<span class="fact-free">{% heroicon_mini "check" size=16 %}{{ t.get_pricing_model_display }}</span>{% elif t.pricing_model %}<span>{{ t.get_pricing_model_display }}</span>{% endif %}
+            {% if t.pricing_model == "free" %}<span class="fact-free">{% heroicon_mini "check" size=16 %}{{ t.get_pricing_model_display }}</span>{% elif t.free_tier %}<span class="fact-free">{% heroicon_mini "check" size=16 %}{% trans "Free Tier" %}</span>{% endif %}
             {% if t.rating %}<span class="inline-flex items-center gap-1">{% heroicon_mini "star" size=16 %}<span class="sr-only">{% trans "Rating" %} </span>{{ t.rating }}</span>{% endif %}
+            {% if t.pricing_model and t.pricing_model != "free" %}<span>{{ t.get_pricing_model_display }}</span>{% endif %}
         </div>
     {% endif %}
     {% if full and t.language_support %}
