@@ -10,6 +10,8 @@ class SeoMixin:
         "q",
         "search",
         "sort",
+        "template",
+        "tool",
     })
 
     def _robots_for_request(self, request) -> str:

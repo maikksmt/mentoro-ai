@@ -39,7 +39,7 @@
 
     {% block title %}<title>{% if seo and seo.title %}{{ seo.title }}{% else %}{{ SITE_NAME|default:"MentoroAI" }}{% endif %}</title>{% endblock %}
     {% include "partials/_seo_meta.html" %}
-    <script src="{% url 'javascript-catalog' %}" async></script>
+    {% block javascript_catalog %}<script src="{% url 'javascript-catalog' %}" async></script>{% endblock %}
     <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"
             integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz"
             crossorigin="anonymous" defer></script>
@@ -77,6 +77,7 @@
             }
         </script>
 
+        {% if not no_tracking %}
         <!-- Google Tag Manager -->
         <script>(function (w, d, s, l, i) {
             w[l] = w[l] || [];
@@ -92,6 +93,7 @@
             f.parentNode.insertBefore(j, f);
         })(window, document, 'script', 'dataLayer', 'GTM-TVCTJB6R');</script>
         <!-- End Google Tag Manager -->
+        {% endif %}
     {% endif %}
 </head>
 <body class="flex flex-col min-h-screen justify-between bg-base-100 text-base-content">
@@ -99,7 +101,7 @@
    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:btn focus:btn-primary">
     {% trans "Skip to main content" %}
 </a>
-{% if not debug and not is_preview %}
+{% if not debug and not is_preview and not no_tracking %}
     <!-- Google Tag Manager (noscript) -->
     <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVCTJB6R"

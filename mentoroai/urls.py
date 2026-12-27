@@ -20,7 +20,7 @@ from core.sitemaps import (
     ToolSitemap,
     UseCaseSitemap,
 )
-from core.views_i18n import set_language_smart
+from core.views_i18n import ProjectCatalog, set_language_smart
 
 sitemaps = {
     "guides": GuideSitemap,
@@ -46,10 +46,13 @@ urlpatterns = [
 ]
 
 urlpatterns += i18n_patterns(
+    # Below the language prefix, so it speaks the language of the page.
+    path("jsi18n/", ProjectCatalog.as_view(), name="project-javascript-catalog"),
     path("", include(("content.urls", "content"), namespace="content")),
     path("guides/", include("guides.urls", namespace="guides")),
     path("glossary/", include("glossary.urls", namespace="glossary")),
     path("prompts/", include("prompts.urls", namespace="prompts")),
+    path("prompt-studio/", include("prompt_studio.urls", namespace="prompt_studio")),
     path("usecases/", include("usecases.urls", namespace="usecases")),
     path("catalog/", include("catalog.urls")),
     path("compare/", include("compare.urls")),

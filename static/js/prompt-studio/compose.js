@@ -113,13 +113,17 @@ function sectionText(section, { compact, plain }) {
     return plain ? `${section.title}:\n${section.text}` : `## ${section.title}\n\n${section.text}`;
 }
 
-function joinSections(sections, project) {
+/** The sections with `rendered`: exactly the text they contribute to the prompt. */
+function renderSections(sections, project) {
+    const options = { compact: project.style === 'compact', plain: project.output === 'plain' };
     // A task on its own speaks for itself and needs no title.
-    if (sections.length === 1 && sections[0].key === 'task') return sections[0].text;
-    const compact = project.style === 'compact';
-    const options = { compact, plain: project.output === 'plain' };
-    const texts = sections.map((section) => sectionText(section, options));
-    if (!compact) return texts.join('\n\n');
+    const alone = sections.length === 1 && sections[0].key === 'task';
+    return sections.map((section) => ({ ...section, rendered: alone ? section.text : sectionText(section, options) }));
+}
+
+function joinRendered(sections, project) {
+    const texts = sections.map(({ rendered }) => rendered);
+    if (project.style !== 'compact') return texts.join('\n\n');
     // Several lines need air around them, single lines do not.
     return texts.reduce((all, text, index) => {
         if (!index) return text;
@@ -131,23 +135,21 @@ function joinSections(sections, project) {
 /**
  * The finished prompt.
  *
- * `messages` has one entry, or two for an API prompt: lasting instructions and
- * the single request. `text` is all of it.
+ * `messages` has one entry, or two for an API prompt: lasting instructions
+ * ("system") and the single request ("user"). `text` is all of it.
  */
 export function compose(project, { filled = false } = {}) {
     if (project.free !== null) {
         const text = filled ? filler(project.variables)(project.free) : project.free;
-        return { text, messages: [{ role: 'user', text }], sections: [], free: true };
+        return { text, messages: text ? [{ role: 'user', text, sections: [] }] : [], free: true };
     }
     const sections = sectionsOf(project, { filled }).filter((section) => !section.off);
-    if (project.target.mode === 'api') {
-        const messages = ['system', 'user']
-            .map((role) => ({ role, text: joinSections(sections.filter((section) => section.role === role), project) }))
-            .filter(({ text }) => text);
-        return { text: messages.map(({ text }) => text).join('\n\n'), messages, sections, free: false };
-    }
-    const text = joinSections(sections, project);
-    return { text, messages: text ? [{ role: 'user', text }] : [], sections, free: false };
+    const roles = project.target.mode === 'api' ? ['system', 'user'] : [null];
+    const messages = roles.map((role) => {
+        const own = renderSections(sections.filter((section) => !role || section.role === role), project);
+        return { role: role || 'user', text: joinRendered(own, project), sections: own };
+    }).filter(({ text }) => text);
+    return { text: messages.map(({ text }) => text).join('\n\n'), messages, free: false };
 }
 
 /** Every text in which a variable can be used. Material is data and left out. */

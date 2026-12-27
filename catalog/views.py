@@ -6,7 +6,9 @@ from django.utils.translation import gettext as _
 from django.views.generic import DetailView, ListView
 
 from core.seo.utils import absolute_url, get_og_image, localized_alternates, seo_text
+from core.services import to_teaser_item
 from core.views import SeoMixin
+from prompts.public import prompts_for_tool
 
 from .models import Category, Tool
 
@@ -112,12 +114,21 @@ class ToolDetailView(SeoMixin, DetailView):
     context_object_name = "object"
     slug_field = "slug"
     slug_url_kwarg = "slug"
+    MAX_PROMPTS = 6
 
     def _related_tools(self, obj: Tool):
         lang = get_language()
         qs = Tool.objects.public().language(lang).exclude(pk=obj.pk)
         qs = qs.filter(categories__in=obj.categories.all())
         return qs.distinct()[:3]
+
+    def _prompts(self, obj: Tool) -> dict:
+        """The newest published prompts for this tool, and whether there are more."""
+        found = list(prompts_for_tool(obj, get_language())[: self.MAX_PROMPTS + 1])
+        return {
+            "tool_prompts": [to_teaser_item(prompt, "prompt") for prompt in found[: self.MAX_PROMPTS]],
+            "has_more_prompts": len(found) > self.MAX_PROMPTS,
+        }
 
     def get_object(self, queryset=None):
         slug = self.kwargs["slug"]
@@ -196,6 +207,7 @@ class ToolDetailView(SeoMixin, DetailView):
         ctx.update(
             {
                 "related_tools": self._related_tools(obj),
+                **self._prompts(obj),
                 "crumbs": [
                     (_("Tools"), reverse("catalog:list")),
                     (obj.safe_translation_getter("name", any_language=True), self.request.path),

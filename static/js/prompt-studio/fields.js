@@ -104,7 +104,6 @@ export const FIELDS = [
         heading: { en: 'Material', de: 'Ausgangsmaterial' },
         label: () => gettext('Source material'),
         help: () => gettext('Text, code or data to work with. It is marked as data in the prompt.'),
-        example: () => gettext('Paste the text, code or table here.'),
     },
     {
         key: 'audience', kind: 'line', group: 'style', api: 'system',

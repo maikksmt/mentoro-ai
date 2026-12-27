@@ -1,7 +1,7 @@
 // The eleven areas of use.
 //
 //   basic      fields shown at once, in this order
-//   advanced   further fields that fit; every other field stays reachable
+//   advanced   further fields that fit
 //   labels     what a general field is called here
 //   examples   example texts of the inputs in this profile
 //   headings   section titles that differ from the general ones

@@ -110,6 +110,7 @@ INSTALLED_APPS = [
     "guides",
     "glossary",
     "prompts",
+    "prompt_studio",
     "usecases",
     "newsletter",
     "search",

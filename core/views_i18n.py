@@ -9,6 +9,24 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import check_for_language
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import require_POST
+from django.views.i18n import JavaScriptCatalog
+
+
+class ProjectCatalog(JavaScriptCatalog):
+    """
+    The project's own JavaScript texts, without those of installed packages.
+
+    Its address carries the language prefix: the language is that of the page
+    and not a guess from cookies or the browser, and each language is cached
+    under its own address.
+    """
+
+    def get_paths(self, packages):
+        return settings.LOCALE_PATHS
+
+    @classmethod
+    def as_view(cls, **initkwargs):
+        return cache_control(public=True, max_age=600)(super().as_view(**initkwargs))
 
 
 def _safe_redirect_url(request, url: str) -> str | None:
