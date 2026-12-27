@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 05:43+0100\n"
+"POT-Creation-Date: 2026-12-27 05:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -121,7 +121,7 @@ msgid ""
 msgstr ""
 
 #: catalog/views.py:102 catalog/views.py:200 search/presentation.py:30
-#: templates/base.html:250 templates/content/what-to-find.html:24
+#: templates/base.html:248 templates/content/what-to-find.html:24
 #: templates/partials/_editorial_card.html:47
 #: templates/partials/_entry_cards.html:35 templates/partials/_nav_links.html:5
 msgid "Tools"
@@ -246,7 +246,7 @@ msgid ""
 msgstr ""
 
 #: compare/views.py:288 compare/views.py:412 search/presentation.py:37
-#: studio/content_types.py:74 templates/base.html:251
+#: studio/content_types.py:74 templates/base.html:249
 #: templates/content/what-to-find.html:25
 #: templates/partials/_entry_cards.html:46 templates/partials/_nav_links.html:6
 #: templates/studio/base.html:58
@@ -575,7 +575,7 @@ msgstr ""
 
 #: guides/models.py:100 guides/presentation.py:266 guides/views.py:115
 #: guides/views.py:205 search/presentation.py:31 studio/content_types.py:41
-#: templates/base.html:248 templates/content/what-to-find.html:21
+#: templates/base.html:246 templates/content/what-to-find.html:21
 #: templates/guides/guide_list.html:6 templates/partials/_entry_cards.html:13
 #: templates/partials/_nav_links.html:3 templates/studio/base.html:55
 msgid "Guides"
@@ -631,7 +631,7 @@ msgstr ""
 msgid "Reason (optional)"
 msgstr ""
 
-#: newsletter/views.py:25 templates/base.html:301
+#: newsletter/views.py:25 templates/base.html:299
 msgid "Newsletter"
 msgstr ""
 
@@ -695,7 +695,7 @@ msgstr ""
 
 #: prompts/models.py:82 prompts/presentation.py:103 prompts/views.py:111
 #: prompts/views.py:202 search/presentation.py:32 studio/content_types.py:52
-#: templates/base.html:249 templates/content/what-to-find.html:22
+#: templates/base.html:247 templates/content/what-to-find.html:22
 #: templates/partials/_entry_cards.html:24 templates/partials/_nav_links.html:4
 #: templates/prompts/prompt_list.html:5 templates/studio/base.html:56
 msgid "Prompts"
@@ -721,7 +721,7 @@ msgstr ""
 msgid "Use case"
 msgstr ""
 
-#: search/presentation.py:34 studio/content_types.py:63 templates/base.html:252
+#: search/presentation.py:34 studio/content_types.py:63 templates/base.html:250
 #: templates/partials/_entry_cards.html:57 templates/partials/_nav_links.html:7
 #: templates/studio/base.html:57
 msgid "Use cases"
@@ -747,7 +747,7 @@ msgid "What are you looking for?"
 msgstr ""
 
 #: search/templates/search/results.html:23 templates/404.html:25
-#: templates/base.html:152 templates/catalog/tool_list.html:14
+#: templates/base.html:150 templates/catalog/tool_list.html:14
 #: templates/catalog/tool_list.html:36
 #: templates/compare/comparison_list.html:11
 #: templates/compare/comparison_list.html:28 templates/content/home.html:22
@@ -1609,7 +1609,7 @@ msgstr ""
 msgid "Prompts and tools stay, they just lose this tag."
 msgstr ""
 
-#: studio/views/reference.py:503 templates/base.html:253
+#: studio/views/reference.py:503 templates/base.html:251
 #: templates/content/what-to-find.html:20
 #: templates/partials/_entry_cards.html:68 templates/partials/_nav_links.html:8
 #: templates/studio/base.html:68
@@ -2022,8 +2022,8 @@ msgstr ""
 
 #: templates/account/login.html:4 templates/account/login.html:94
 #: templates/account/password_reset_from_key_done.html:20
-#: templates/base.html:127 templates/base.html:179
-#: templates/partials/author_info_card.html:44
+#: templates/base.html:125 templates/base.html:177
+#: templates/partials/author_info_card.html:43
 msgid "Login"
 msgstr ""
 
@@ -2076,8 +2076,8 @@ msgid "New registrations are currently closed"
 msgstr ""
 
 #: templates/account/logout.html:4 templates/account/logout.html:17
-#: templates/account/logout.html:29 templates/base.html:125
-#: templates/base.html:176
+#: templates/account/logout.html:29 templates/base.html:123
+#: templates/base.html:174
 msgid "Logout"
 msgstr ""
 
@@ -2315,123 +2315,123 @@ msgstr ""
 msgid "Manage e-mail addresses"
 msgstr ""
 
-#: templates/base.html:39 templates/partials/copy_block.html:3
+#: templates/base.html:37 templates/partials/copy_block.html:3
 msgid "Copy"
 msgstr ""
 
-#: templates/base.html:39 templates/partials/copy_block.html:4
+#: templates/base.html:37 templates/partials/copy_block.html:4
 msgid "Copied"
 msgstr ""
 
-#: templates/base.html:39 templates/partials/copy_block.html:5
+#: templates/base.html:37 templates/partials/copy_block.html:5
 msgid "Error"
 msgstr ""
 
-#: templates/base.html:40
+#: templates/base.html:38
 msgid "Scrollable content"
 msgstr ""
 
-#: templates/base.html:100 templates/studio/base.html:18
+#: templates/base.html:98 templates/studio/base.html:18
 msgid "Skip to main content"
 msgstr ""
 
-#: templates/base.html:117
+#: templates/base.html:115
 msgid "Mobile menu"
 msgstr ""
 
-#: templates/base.html:136
+#: templates/base.html:134
 msgid "Main navigation"
 msgstr ""
 
-#: templates/base.html:161
+#: templates/base.html:159
 msgid "Toggle theme"
 msgstr ""
 
-#: templates/base.html:186
+#: templates/base.html:184
 msgid "Language select"
 msgstr ""
 
-#: templates/base.html:213
+#: templates/base.html:211
 msgid "Preview of the saved draft. Visitors cannot see this page."
 msgstr ""
 
-#: templates/base.html:214
+#: templates/base.html:212
 msgid "Back to the editor"
 msgstr ""
 
-#: templates/base.html:217 templates/studio/base.html:84
+#: templates/base.html:215 templates/studio/base.html:84
 msgid "Your account"
 msgstr ""
 
-#: templates/base.html:219
+#: templates/base.html:217
 msgid "Dashboard"
 msgstr ""
 
-#: templates/base.html:221 templates/studio/base.html:44
+#: templates/base.html:219 templates/studio/base.html:44
 msgid "Studio"
 msgstr ""
 
-#: templates/base.html:224 templates/studio/base.html:54
+#: templates/base.html:222 templates/studio/base.html:54
 #: templates/studio/content/list.html:3 templates/studio/content/list.html:9
 msgid "My content"
 msgstr ""
 
-#: templates/base.html:225 templates/studio/base.html:47
+#: templates/base.html:223 templates/studio/base.html:47
 msgid "new review results"
 msgstr ""
 
-#: templates/base.html:228 templates/studio/base.html:49
+#: templates/base.html:226 templates/studio/base.html:49
 #: templates/studio/reviews/detail.html:6 templates/studio/reviews/queue.html:3
 #: templates/studio/reviews/queue.html:5
 msgid "Reviews"
 msgstr ""
 
-#: templates/base.html:229 templates/studio/base.html:49
+#: templates/base.html:227 templates/studio/base.html:49
 msgid "open reviews"
 msgstr ""
 
-#: templates/base.html:246
+#: templates/base.html:244
 msgid "Explore"
 msgstr ""
 
-#: templates/base.html:260
+#: templates/base.html:258
 msgid "Browse categories"
 msgstr ""
 
-#: templates/base.html:271 templates/partials/_editorial_card.html:20
+#: templates/base.html:269 templates/partials/_editorial_card.html:20
 msgid "Start here"
 msgstr ""
 
-#: templates/base.html:280 templates/content/what-to-find.html:4
+#: templates/base.html:278 templates/content/what-to-find.html:4
 #: templates/partials/_entry_cards.html:8
 msgid "What can I find on MentoroAI?"
 msgstr ""
 
-#: templates/base.html:286
+#: templates/base.html:284
 msgid "Legal"
 msgstr ""
 
-#: templates/base.html:288
+#: templates/base.html:286
 msgid "Legal notice"
 msgstr ""
 
-#: templates/base.html:289 templates/base.html:314
+#: templates/base.html:287 templates/base.html:312
 msgid "Privacy policy"
 msgstr ""
 
-#: templates/base.html:292
+#: templates/base.html:290
 msgid "Cookie-Settings"
 msgstr ""
 
-#: templates/base.html:293 templates/legal/terms_of_use.html:10
+#: templates/base.html:291 templates/legal/terms_of_use.html:10
 msgid "Terms of Use"
 msgstr ""
 
-#: templates/base.html:294
+#: templates/base.html:292
 msgid "Copyright"
 msgstr ""
 
-#: templates/base.html:310
+#: templates/base.html:308
 msgid ""
 "\n"
 "                    We only use your data to run MentoroAI and improve our "
@@ -2439,7 +2439,7 @@ msgid ""
 "                "
 msgstr ""
 
-#: templates/base.html:340 templates/partials/features_open.html:68
+#: templates/base.html:338 templates/partials/features_open.html:67
 #: templates/studio/partials/dialogs.html:11
 #: templates/studio/partials/dialogs.html:18
 msgid "Close"
@@ -4624,19 +4624,13 @@ msgstr ""
 msgid "Join as an author for free"
 msgstr ""
 
-#: templates/partials/author_info_card.html:41
-#: templates/partials/features_open.html:15
-msgid "Go to external project github discussions page"
-msgstr ""
-
-#: templates/partials/author_info_card.html:41
+#: templates/partials/author_info_card.html:40
 msgid ""
 "Go to\n"
 "                        Github"
 msgstr ""
 
-#: templates/partials/author_info_card.html:48
-#: templates/partials/author_info_card.html:49
+#: templates/partials/author_info_card.html:47
 msgid "View roadmap"
 msgstr ""
 
@@ -4662,99 +4656,99 @@ msgstr ""
 msgid "Please provide feedback, suggestions or ideas on Github Discussions"
 msgstr ""
 
-#: templates/partials/features_open.html:16
+#: templates/partials/features_open.html:15
 msgid "Go to Github"
 msgstr ""
 
-#: templates/partials/features_open.html:21
+#: templates/partials/features_open.html:20
 msgid "What’s coming to MentoroAI"
 msgstr ""
 
-#: templates/partials/features_open.html:24
+#: templates/partials/features_open.html:23
 msgid "A quick preview of features we’re building next."
 msgstr ""
 
-#: templates/partials/features_open.html:28
+#: templates/partials/features_open.html:27
 msgid "Discovery & navigation"
 msgstr ""
 
-#: templates/partials/features_open.html:30
+#: templates/partials/features_open.html:29
 msgid ""
 "Filters and tags on top of unified search across Tools, Guides, Prompts, Use-"
 "Cases and Comparisons."
 msgstr ""
 
-#: templates/partials/features_open.html:31
+#: templates/partials/features_open.html:30
 msgid "RSS/Atom feeds for new and updated content."
 msgstr ""
 
-#: templates/partials/features_open.html:35
+#: templates/partials/features_open.html:34
 msgid "Quality & accessibility"
 msgstr ""
 
-#: templates/partials/features_open.html:37
+#: templates/partials/features_open.html:36
 msgid ""
 "A11y passes (focus states, landmarks, color contrast) and keyboard-first UX."
 msgstr ""
 
-#: templates/partials/features_open.html:38
+#: templates/partials/features_open.html:37
 msgid "Reading modes: compact vs. comfortable layout."
 msgstr ""
 
-#: templates/partials/features_open.html:39
+#: templates/partials/features_open.html:38
 msgid "Glossary hover cards for terms used in content."
 msgstr ""
 
-#: templates/partials/features_open.html:43
+#: templates/partials/features_open.html:42
 msgid "Prompt Studio"
 msgstr ""
 
-#: templates/partials/features_open.html:44
+#: templates/partials/features_open.html:43
 msgid "planned"
 msgstr ""
 
-#: templates/partials/features_open.html:46
+#: templates/partials/features_open.html:45
 msgid ""
 "Model picker for each prompt (e.g., GPT-4 class, Claude, Llama) and per-"
 "model tips."
 msgstr ""
 
-#: templates/partials/features_open.html:47
+#: templates/partials/features_open.html:46
 msgid ""
 "Structured prompt templates with variables, examples, and tone/style presets."
 msgstr ""
 
-#: templates/partials/features_open.html:48
+#: templates/partials/features_open.html:47
 msgid "Guardrails: context hints, do/don’t lists, and input validation."
 msgstr ""
 
-#: templates/partials/features_open.html:49
+#: templates/partials/features_open.html:48
 msgid "One-click copy, shareable links, and export (Markdown/JSON)."
 msgstr ""
 
-#: templates/partials/features_open.html:50
+#: templates/partials/features_open.html:49
 msgid "Execution notes: record outputs to compare iterations."
 msgstr ""
 
-#: templates/partials/features_open.html:54
+#: templates/partials/features_open.html:53
 msgid "Performance & reliability"
 msgstr ""
 
-#: templates/partials/features_open.html:56
+#: templates/partials/features_open.html:55
 msgid "Image optimization and smart caching."
 msgstr ""
 
-#: templates/partials/features_open.html:57
+#: templates/partials/features_open.html:56
 msgid "Offline-friendly error pages and graceful fallbacks."
 msgstr ""
 
-#: templates/partials/features_open.html:62
+#: templates/partials/features_open.html:61
 msgid ""
 "Heads-up: Priorities may shift based on user feedback. If a feature is "
 "critical for you, please tell us!"
 msgstr ""
 
-#: templates/partials/features_open.html:73
+#: templates/partials/features_open.html:72
 msgid "Close modal"
 msgstr ""
 

@@ -81,7 +81,7 @@
 
                     <div>
                         <div class="flex items-baseline justify-between gap-3"><label class="field-label" for="{{ form.password.id_for_label }}">{% trans "Password" %}</label>
-                            <a class="link link-hover text-sm"
+                            <a class="link link-hover text-sm" id="{{ form.password.id_for_label }}_helptext"
                                href="{% url 'account_reset_password' %}">
                                 {% trans "Forgot your password?" %}
                             </a></div>
