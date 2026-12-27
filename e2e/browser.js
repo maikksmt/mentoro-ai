@@ -15,14 +15,26 @@ const IMAGE = Buffer.from(
     '4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4LgDLYsCMBjXQYwAAAAASUVORK5CYII=', 'base64');
 
 // Google gets no requests from the tests, so that they never show up in the
-// statistics of the site.
+// statistics of the site. The address is dropped inside the page, because
+// catching requests turns off the cache of the browser: every page would load
+// its fonts and scripts again, and leaving it early aborts them.
+const GOOGLE = /^https:\/\/([\w-]+\.)*(googletagmanager|google-analytics|doubleclick|google)\.\w+\//;
+
 async function launch() {
     const browser = await engine.launch();
     const newContext = browser.newContext.bind(browser);
-    browser.newContext = async options => {
+    browser.newContext = async (options = {}) => {
         const context = await newContext(options);
-        await context.route(/^https:\/\/([\w-]+\.)*(googletagmanager|google-analytics|doubleclick|google)\.\w+\//,
-            route => route.fulfill({status: 200, contentType: 'text/javascript', body: ''}));
+        if (options.javaScriptEnabled === false) await context.route(GOOGLE, route => route.fulfill({status: 200, body: ''}));
+        else {
+            await context.addInitScript(({source}) => {
+                const google = new RegExp(source);
+                const {get, set} = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, 'src');
+                Object.defineProperty(HTMLScriptElement.prototype, 'src', {
+                    configurable: true, enumerable: true, get, set(value) { if (!google.test(value)) set.call(this, value); },
+                });
+            }, {source: GOOGLE.source});
+        }
         return context;
     };
     browser.newPage = async options => (await browser.newContext(options)).newPage();
@@ -35,12 +47,9 @@ async function signIn(browser, name, options = {}) {
     page.setDefaultTimeout(10000);
     page.problems = [];
     // Leaving a page while its editors load makes TinyMCE complain in Firefox
-    // and WebKit, and Firefox reports the fonts it no longer needs as aborted
-    // (0x804B0002): answering Google above turns its cache off, so every page
-    // loads them again. A file that is really missing shows up as a response.
+    // and WebKit. A file that is really missing shows up as a response.
     page.on('console', message => {
-        const left = /^Failed to load (plugin|theme|model|language|icons)|downloadable font: download failed .* status=2152398850 /;
-        if (message.type() === 'error' && !left.test(message.text())) page.problems.push(message.text());
+        if (message.type() === 'error' && !/^Failed to load (plugin|theme|model|language|icons)/.test(message.text())) page.problems.push(message.text());
     });
     page.on('response', response => {
         if (response.status() >= 400 && response.url().includes('/static/')) page.problems.push(`${response.status()} ${response.url()}`);
