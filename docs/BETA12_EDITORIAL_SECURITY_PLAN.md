@@ -522,5 +522,14 @@ Refinements within the contract:
   in review. Preview, editor, changes and history stay closed.
 - Every action carries a token of the content it was decided on. An outdated or
   repeated request changes nothing.
-- The published structure (sections, links, tools, tags) is frozen like the text,
-  so editing cannot change a public page.
+- The published structure (sections, links, tools, categories, tags, starter
+  setting) is frozen like the text, so editing cannot change a public page. This
+  holds for related content, search, sitemaps and language links too
+  (`test_draft_isolation.py`).
+- Rights follow from group and superuser status alone. Neither direct Django
+  permissions nor `is_staff` add an editorial right
+  (`test_access.PermissionCombinationTests`).
+- Withdrawing, deleting and removing a language check for conflicts like every
+  other action.
+- Approvals from before the implementation that do not record their content are
+  not trusted; the content is submitted again (`STUDIO.md`, section 7).

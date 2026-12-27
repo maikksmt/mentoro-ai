@@ -10,15 +10,15 @@ and does not exist under the same name any more.
 | Before the Studio, as the test loader counts them | 4,033 |
 | Removed or renamed | −888 |
 | Kept unchanged | 3,145 |
-| New: Studio | +179 |
+| New: Studio | +182 |
 | New: publishing as one unit (`core/tests/test_publish_marker.py`) | +5 |
 | New or renamed in kept files | +29 |
-| **Now** | **3,358** |
+| **Now** | **3,361** |
 
 Earlier reports named 4,024 and 3,285. Both left out the 9 tests in
 `api/tests.py`, which lie outside the `tests` packages: 4,024 + 9 = 4,033. The
 3,285 (3,294 with them) were counted before the follow-up review; it added
-64 tests.
+67 tests.
 
 The number is smaller for one reason. The old tests checked the same rule once
 per surface (admin form, admin bulk action, editorial workspace) and once per

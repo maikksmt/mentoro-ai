@@ -105,14 +105,59 @@ Decisions worth knowing before you change something:
 | Preview | Admin URL | `studio:content_preview` |
 | Comparing with the published version | Admin diff | `studio:content_changes` |
 | History, restore, recovery | reversion admin | `studio:content_history`, `studio:deleted` |
-| Tools, pricing plans, affiliate data | Admin | `studio:tools` |
-| Categories, tags, glossary | Admin | `studio:categories`, `studio:tags`, `studio:glossary` |
+| Tools, pricing plans, affiliate data | Admin, with a plain change log | `studio:tools`, now with a usable version history |
+| Categories, tags, glossary | Admin, with a plain change log | `studio:categories`, `studio:tags`, `studio:glossary`; version history for categories and glossary |
 | Images | filer admin, TinyMCE upload view | `studio:media` and the picker in the editor |
 | Layout examples | `/editorial/layout-examples/` | `studio:layout_examples` |
 
 Deliberately not carried over: bulk workflow actions (each decision is bound to
 one reviewed version), manual editing of author and publication date, the raw
 edit form for revisions, and filer's folder and permission management.
+
+### Version history: recorded and usable
+
+| Content | Versions recorded | History page, comparison, restore | Recovery after deletion |
+|---|---|---|---|
+| Guides, prompts, use cases, comparisons | yes, with everything that belongs to them | yes, as a draft | yes |
+| Tools with pricing plans and affiliate data | yes, since the Studio | yes, **effective on the website at once** | no |
+| Categories, glossary terms | yes, since the Studio | yes, **effective on the website at once** | no |
+| Tags | no | no | no |
+| Images | no; older content versions keep pointing at the file | no | no |
+
+Catalogue and glossary have no draft, neither before nor now, so a restored
+version is public immediately; the page says so before. Pricing plans and
+affiliate data are versions of their tool, not a history of their own. An entry
+from before the Studio gets its old state recorded at its first change.
+
+**What a restore does.** The draft becomes exactly the chosen version: texts in
+all languages, sections, links, compared tools, order, relations and tags.
+Whatever was added later is removed from the draft, including languages; this is
+what the revert in the admin did as well. The current draft is saved in the
+history first. Different from the admin: status, approval, author and
+publication never come back with a version. The result is a draft and needs a
+review, and the public page does not change, not even for a language the draft no
+longer has.
+
+Old versions may lack something. What was recorded as empty is restored as
+empty. What was never recorded (tags of prompts before the Studio, nested rows
+in the oldest versions) is kept as it is and named on the page. Tools,
+categories, tags and linked pages that were deleted in the meantime are named
+and left out.
+
+### Images
+
+`studio:media` works with the files that are there already: images from filer
+and from the former TinyMCE upload (`media/tinymce/`). Every form of their
+addresses keeps working and counts as use, in drafts, published versions,
+older versions, catalogue and glossary. An image in use cannot be deleted; one
+that only older versions show needs a confirmation. TinyMCE files that filer does
+not know appear in the library after `adopt_tinymce_images --apply`. The command
+adds entries and never touches a file.
+
+**The library is not access control.** It decides who finds an image in the
+Studio. The file itself is served to anybody who knows its address, before
+publication too. This was the same before the Studio. The names are random; do
+not upload anything confidential.
 
 ## 5. Addresses
 
@@ -133,26 +178,61 @@ has no `live_structure` yet; its public page keeps working as before, and the
 published structure is captured right before its first edit in the Studio.
 Existing reviews produce no notifications in hindsight.
 
-Version history also covers catalogue and glossary now, because the admin's own
-change log no longer records them.
-
 ## 7. Rollout
 
 1. Back up the database.
 2. Deploy the code, then `python manage.py migrate`. This also refreshes the
-   permissions of the groups Author, Editor and Admin.
+   permissions of the groups Author, Editor and Admin. Then
+   `python manage.py audit_review_bindings` lists reviews and approvals from before
+   the Studio that do not say which content they refer to. It changes nothing (see
+   below).
 3. `python manage.py compilemessages`, `npm run build`, `collectstatic`.
 4. Optional: `python manage.py audit_admin_access` lists authors and editors who
    still have `is_staff`. It changes nothing. `--revoke <id> …` removes the flag
    from exactly the accounts you name.
-5. Check with one account per role: open the Studio, write a draft, submit,
+5. Optional: `python manage.py adopt_tinymce_images` shows which old images the
+   library does not know yet; `--apply` adds them.
+6. Check with one account per role: open the Studio, write a draft, submit,
    approve, publish.
 
-Going back: deploy the previous version. The added table and columns do not
-disturb it and can stay. Content edited in the Studio meanwhile is ordinary
-content.
+### Reviews from before the Studio
 
-`/ops/seo-check/` is unchanged and still asks for `is_staff`.
+Guides, use cases and comparisons used to be approved without a record of what
+exactly was approved. No migration invents one:
+
+- **Approved, not published:** cannot be published. The author sees why and
+  submits again with one click.
+- **In review:** guides, use cases and comparisons are bound to what the reviewer
+  sees when approving. A prompt without a valid binding goes back to the author.
+- **Published:** stays online unchanged.
+
+### Going back to a release before the Studio
+
+Not without preparation. The earlier release reads sections, links and tools from
+the draft rows, so it would show **unfinished drafts to visitors** and lose
+languages that were removed from a draft. With the new release still installed:
+
+```bash
+python manage.py prepare_rollback           # what would change
+python manage.py prepare_rollback --apply   # then deploy the old release
+```
+
+It saves open drafts in the version history and puts the published state back
+into the rows. Nobody should edit in between. The added table and columns can
+stay. After returning to the Studio the drafts can be restored from the history.
+This was tried with `39c4da6` against data edited in the Studio.
+
+### SEO check
+
+`/ops/seo-check/` is a technical page. It now asks for technical admin access (the
+same rule as the Django Admin) instead of `is_staff` alone, so authors and editors
+with a leftover flag stay out.
+
+### Before the next production release
+
+Independent of the Studio: `pip-audit` reports known vulnerabilities in packages
+the project already uses. Their update was deliberately not part of this change
+and should happen first. See the acceptance report and the pull request.
 
 ## 8. Tests
 
@@ -164,11 +244,22 @@ content.
 | `studio/tests/test_revisions.py` | history, restore, recovery, language versions |
 | `studio/tests/test_reference.py` | tools, plans, affiliate data, categories, tags, glossary |
 | `studio/tests/test_media.py` | upload checks, visibility, deletion |
+| `studio/tests/test_draft_isolation.py` | every public page stays identical, byte for byte, while drafts change; related content, starter guide, addresses, rollback |
+| `studio/tests/test_contracts.py` | promises across the Studio: reading writes nothing, never published content is nowhere, locks, text editor settings, German texts |
+| `core/tests/test_publish_marker.py` | publishing is one unit and leaves nothing behind when it fails |
 | `studio/tests/test_audit_admin_access.py` | staff status audit |
+
+What became of every test of the removed admin: [`STUDIO_TEST_PARITY.md`](STUDIO_TEST_PARITY.md).
+Browser tests and screenshots, one command each: [`e2e/README.md`](../e2e/README.md).
 
 ## 9. Known limits
 
-- Tags of a prompt are not part of its version history.
+- Tags have no history of their own; a deleted tool, category, term or tag cannot
+  be recovered in the interface.
 - Files other than images can no longer be managed in the interface.
-- Restoring a version never removes a language that was added later.
+- Uploaded files are public for anybody who knows the address.
+- A starter guide is replaced in two steps: publish the current one without the
+  setting, then publish the new one with it.
+- The first save of a text from another source can change its notation (`ä` or
+  `&auml;`); the comparison then says that only the formatting differs.
 - Links in the content check addresses when saving, not continuously.

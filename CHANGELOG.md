@@ -20,9 +20,13 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - a counter for open reviews and a notice for authors when their content was
   approved or needs changes
 - conflict detection: a page opened earlier no longer overwrites a newer version
-- version history for tools, categories and glossary terms
+- version history with comparison and restore for tools (with pricing and
+  affiliate data), categories and glossary terms
 - `audit_admin_access`, a command listing editorial accounts that still have
   staff status
+- `audit_review_bindings`, `adopt_tinymce_images` and `prepare_rollback`,
+  commands for the rollout; without `--apply` they only report
+- browser tests of the editorial cycle (`e2e/run.sh`)
 
 ### Changed
 
@@ -32,7 +36,13 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   were removed from it for all roles
 - the Editorial Workspace became part of the Studio, its addresses redirect
 - editing published content leaves the public page untouched until the next
-  publication, now including sections, links, tools and tags
+  publication, now including sections, links, tools and tags, and everywhere:
+  related content, starter guide, search, sitemaps and language links
+- restoring a version brings the content back exactly, as a draft; status and
+  approval do not come back with it
+- content approved earlier without a record of the approved version has to be
+  submitted again before it can be published
+- the SEO check asks for technical admin access instead of staff status alone
 
 ### Removed
 
