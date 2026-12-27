@@ -35,9 +35,12 @@ async function signIn(browser, name, options = {}) {
     page.setDefaultTimeout(10000);
     page.problems = [];
     // Leaving a page while its editors load makes TinyMCE complain in Firefox
-    // and WebKit. A file that is really missing shows up as a response.
+    // and WebKit, and Firefox reports the fonts it no longer needs as aborted
+    // (0x804B0002): answering Google above turns its cache off, so every page
+    // loads them again. A file that is really missing shows up as a response.
     page.on('console', message => {
-        if (message.type() === 'error' && !/^Failed to load (plugin|theme|model|language|icons)/.test(message.text())) page.problems.push(message.text());
+        const left = /^Failed to load (plugin|theme|model|language|icons)|downloadable font: download failed .* status=2152398850 /;
+        if (message.type() === 'error' && !left.test(message.text())) page.problems.push(message.text());
     });
     page.on('response', response => {
         if (response.status() >= 400 && response.url().includes('/static/')) page.problems.push(`${response.status()} ${response.url()}`);

@@ -742,8 +742,8 @@ msgid ""
 "Version saved in this project. It is lost with the page unless you store or"
 " download the project."
 msgstr ""
-"Version in diesem Projekt gespeichert. Sie geht mit der Seite verloren, "
-"wenn du das Projekt nicht speicherst oder herunterlädst."
+"Version in diesem Projekt gespeichert. Mit der Seite geht auch diese "
+"Version verloren, wenn du das Projekt nicht speicherst oder herunterlädst."
 
 #: static/js/prompt-studio/main.js:115
 msgid "Before the revision"
@@ -1378,8 +1378,8 @@ msgid ""
 "They are often not available. A short reason and checkable intermediate "
 "results help more."
 msgstr ""
-"Sie sind oft nicht verfügbar. Eine kurze Begründung und prüfbare "
-"Zwischenergebnisse helfen mehr."
+"Oft sind diese Gedanken nicht verfügbar. Eine kurze Begründung und prüfbare"
+" Zwischenergebnisse helfen mehr."
 
 #: static/js/prompt-studio/rules.js:351
 msgid "Defined more than once: {names}"
@@ -1983,8 +1983,8 @@ msgid ""
 "They are still part of the prompt. Keep them as a section of your own, or "
 "remove them."
 msgstr ""
-"Sie gehören weiterhin zum Prompt. Behalte sie als eigenen Abschnitt oder "
-"entferne sie."
+"Diese Einträge gehören weiterhin zum Prompt. Behalte sie als eigenen "
+"Abschnitt oder entferne sie."
 
 #: static/js/prompt-studio/ui/editor.js:291
 msgid "Keep as own section"
@@ -2083,8 +2083,8 @@ msgid ""
 "This prompt also contains entries from the advanced editor. They are kept "
 "and stay part of the text."
 msgstr ""
-"Dieser Prompt enthält auch Einträge aus dem erweiterten Editor. Sie bleiben"
-" erhalten und gehören weiterhin zum Text."
+"Dieser Prompt enthält auch Einträge aus dem erweiterten Editor. Alle "
+"bleiben erhalten und gehören weiterhin zum Text."
 
 #: static/js/prompt-studio/ui/files-panel.js:10
 msgid "The file is larger than 5 MB."
@@ -2143,7 +2143,7 @@ msgstr ""
 
 #: static/js/prompt-studio/ui/files-panel.js:47
 msgid "File created. It stays on your device."
-msgstr "Datei erstellt. Sie bleibt auf deinem Gerät."
+msgstr "Datei erstellt. Der Inhalt bleibt auf deinem Gerät."
 
 #: static/js/prompt-studio/ui/files-panel.js:55
 msgid "Project imported."

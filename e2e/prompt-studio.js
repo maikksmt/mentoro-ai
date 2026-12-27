@@ -336,10 +336,12 @@ const flows = [
         await openFold(page, 'ps-files');
         await page.locator('.ps-stored li', {hasText: 'Erstes Projekt'}).locator('.ps-icon-button').click();
         await answer(page, 'Löschen');
+        // The answer arrives a moment after the dialog has closed.
+        await page.waitForFunction(() => document.querySelectorAll('.ps-stored li').length === 1);
         assert(!(await stored(page) || '').includes(SECRET));
-        assert.equal(await page.locator('.ps-stored li').count(), 1);
         await page.click('#ps-stored-clear');
         await answer(page, 'Alle löschen');
+        await page.waitForFunction(() => !document.querySelector('.ps-stored li'));
         assert.equal(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY), null);
         assert(!(await page.isChecked('#ps-store')));
     }],
