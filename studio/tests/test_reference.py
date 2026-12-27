@@ -207,6 +207,14 @@ class CategoryAndTagTests(ReferenceTestCase):
         self.assertFalse(Category.objects.exists())
         self.assertTrue(Tool.objects.filter(pk=tool.pk).exists())
 
+    def test_a_tag_needs_no_web_address(self):
+        """Like categories: left empty, it comes from the name."""
+        url = reverse("studio:tags_new")
+        self.assertEqual(self.save(url, settings__name="Long Texts").status_code, 302)
+        self.assertEqual(Tag.objects.get().slug, "long-texts")
+        self.save(url, settings__name="Long texts!")
+        self.assertEqual(Tag.objects.get(name="Long texts!").slug, "long-texts-2")
+
     def test_tag_rename_and_delete(self):
         prompt = make_content("prompts", self.author)
         prompt.tags.add("Mail")

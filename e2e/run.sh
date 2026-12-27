@@ -1,6 +1,8 @@
 #!/bin/bash
-# Browser tests of the Studio against a database of their own.
-#   e2e/run.sh                      all flows
+# Browser tests of website and Studio against a database of their own.
+#   e2e/run.sh                      all flows; E2E_BROWSER=firefox or webkit
+#                                   uses another engine
+#   e2e/run.sh flows readers        only one part: readers, flows, blueprints, editing
 #   e2e/run.sh screenshots <dir>    screenshots of the important pages; names
 #                                   after the folder select some of them
 #   e2e/run.sh serve                only start the site with the demo data
@@ -31,7 +33,7 @@ for _ in $(seq 60); do
 done
 
 case "${1:-flows}" in
-    flows) node e2e/flows.js && node e2e/blueprints.js ;;
+    flows) for part in ${2:-readers flows blueprints editing}; do node "e2e/$part.js" || exit 1; done ;;
     screenshots) node e2e/screenshots.js "${2:-e2e-screenshots}" "${@:3}" ;;
     serve) echo "$E2E_BASE_URL/de/studio/ (stop with Ctrl+C)"; wait $server ;;
     *) echo "Unknown: $1"; exit 2 ;;

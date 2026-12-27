@@ -47,7 +47,7 @@
         {% if categories %}
             <nav class="filter-chips" aria-label="{% trans "Categories" %}">
                 <a href="?{% if q %}q={{ q|urlencode }}{% endif %}{% if free %}{% if q %}&{% endif %}free=1{% endif %}"
-                   class="filter-chip" {% if not active_cat %}aria-current="true"{% endif %}>{% trans "All categories" %}</a>
+                   class="filter-chip" {% if not category %}aria-current="true"{% endif %}>{% trans "All categories" %}</a>
                 {% for cat in categories %}
                     <a href="?category={{ cat.slug }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if free %}&free=1{% endif %}"
                        class="filter-chip" {% if active_cat.slug == cat.slug %}aria-current="true"{% endif %}>{{ cat.name }}</a>
@@ -58,7 +58,7 @@
     </section>
 
     <p class="catalog-results-summary">
-        {% blocktrans count counter=page_obj.paginator.count %}{{ counter }} tool found{% plural %}{{ counter }} tools found{% endblocktrans %}
+        {% blocktrans count counter=page_obj.paginator.count %}{{ counter }} tool found{% plural %}{{ counter }} tools found{% endblocktrans %}{% if active_cat %} · {{ active_cat.name }}{% endif %}
     </p>
 
     <div class="card-grid">

@@ -152,6 +152,8 @@
             language_url: config.languageUrl || undefined,
             menubar: false,
             branding: false,
+            // A path of HTML tags means nothing to authors.
+            elementpath: false,
             promotion: false,
             plugins: 'anchor autolink autoresize charmap code codesample emoticons fullscreen image link lists ' +
                 'media preview quickbars searchreplace table visualblocks visualchars wordcount',
@@ -349,32 +351,42 @@
     function updateToggleAll(list) {
         var button = form.querySelector('[data-toggle-all="' + CSS.escape(list.dataset.rows) + '"]');
         if (!button) return;
-        var rows = rowsOf(list);
+        var rows = rowsOf(list).filter(function (row) { return !row.classList.contains('is-removed'); });
         button.hidden = rows.length < 2;
         button.dataset.opens = rows.every(isOpen) ? '' : 'yes';
         button.textContent = button.dataset.opens ? button.dataset.textOpen : button.dataset.textClose;
     }
 
+    // Sections and the links inside them are numbered independently, so the
+    // key alone would be ambiguous.
+    function foldName(row) { return row.dataset.row + ':' + row.dataset.key; }
+
     function rememberOpen() {
-        var open = Array.from(form.querySelectorAll('[data-row]')).filter(isOpen).map(function (row) { return row.dataset.key; });
+        var states = {};
+        form.querySelectorAll('[data-toggle-row]').forEach(function (toggle) {
+            var row = toggle.closest('[data-row]');
+            states[foldName(row)] = isOpen(row);
+        });
         try {
-            window.sessionStorage.setItem(foldKey, JSON.stringify(open));
+            window.sessionStorage.setItem(foldKey, JSON.stringify(states));
         } catch (e) {
             // Only a convenience.
         }
     }
 
     function setUpFolding() {
-        var remembered = null;
+        var remembered = {};
         try {
-            remembered = JSON.parse(window.sessionStorage.getItem(foldKey));
+            remembered = JSON.parse(window.sessionStorage.getItem(foldKey)) || {};
         } catch (e) {
             // As if nothing had been remembered.
         }
         form.querySelectorAll('[data-rows]').forEach(function (list) {
             var rows = rowsOf(list).filter(function (row) { return row.querySelector(':scope > .studio-rowcard-head [data-toggle-row]'); });
             rows.forEach(function (row) {
-                var open = remembered ? remembered.indexOf(row.dataset.key) !== -1 : rows.length < FOLD_FROM;
+                // Rows saved for the first time have a new key: they get the default.
+                var known = remembered[foldName(row)];
+                var open = typeof known === 'boolean' ? known : rows.length < FOLD_FROM;
                 // Whatever needs attention is never hidden.
                 setOpen(row, open || Boolean(rowBody(row).querySelector('[data-field-error]')));
             });
@@ -415,6 +427,7 @@
             controls.forEach(function (control) { control.disabled = false; });
             row.classList.remove('is-removed');
             note.remove();
+            updateToggleAll(row.parentElement);
             watchEditors(row);
             renumber(row.parentElement);
             row.querySelector('[data-remove-row]').focus();
@@ -422,6 +435,7 @@
         note.append(undo);
         row.append(note);
         renumber(row.parentElement);
+        updateToggleAll(row.parentElement);
         markDirty();
         undo.focus();
     }

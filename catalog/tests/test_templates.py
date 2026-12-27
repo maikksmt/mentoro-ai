@@ -123,3 +123,28 @@ class ToolLogoImageAttributeTests(TestCase):
         self.assertNotIn('height="auto"', tag)
         self.assertNotIn('width="0"', tag)
         self.assertNotIn('height="0"', tag)
+
+
+class ToolCardFactTests(TestCase):
+    """What a reader compares tools by has to be on the card."""
+
+    def _card(self, **fields):
+        tool = Tool.objects.create(slug="facts", website="https://example.com/", **fields)
+        tool.create_translation("en", name="Facts", short_description="s", long_description="l")
+        html = self.client.get("/en/catalog/").content.decode()
+        start = html.index('<article class="tool-card">')
+        return html[start:html.index("</article>", start)]
+
+    def test_free_tier_and_pricing_model_are_both_shown(self):
+        card = self._card(free_tier=True, pricing_model="freemium")
+        self.assertIn("Free Tier", card)
+        self.assertIn("Freemium", card)
+
+    def test_a_completely_free_tool_is_marked_as_free_once(self):
+        card = self._card(free_tier=True, pricing_model="free")
+        self.assertRegex(card, r'fact-free">.*?Completely free')
+        self.assertNotIn("Free Tier", card)
+
+    def test_three_languages_and_the_number_of_further_ones(self):
+        card = " ".join(self._card(language_support=["de", "en", "fr", "es", "it"]).split())
+        self.assertIn("German, English, French +2", card)

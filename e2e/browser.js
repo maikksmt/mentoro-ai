@@ -1,5 +1,9 @@
 // Shared by the flows and the screenshots.
-const {chromium} = require('playwright');
+const assert = require('assert');
+const playwright = require('playwright');
+
+// chromium, firefox or webkit
+const engine = playwright[process.env.E2E_BROWSER || 'chromium'];
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8010';
 const PASSWORD = 'studio-test-1';
@@ -53,4 +57,20 @@ async function confirm(page) {
     await submitWith(page, '#confirm-ok');
 }
 
-module.exports = {BASE, IMAGE, chromium, confirm, insertBlueprint, richText, save, signIn, submitWith, typeRichText};
+// Plays the flows in order; later ones may build on earlier ones. Whatever a
+// browser reports in its console counts as a failure.
+async function play(flows, people, pages) {
+    for (const [name, flow] of flows) {
+        try {
+            await flow(people);
+            for (const page of pages) assert.deepEqual(page.problems.splice(0), [], 'errors in the browser console');
+            console.log(`ok      ${name}`);
+        } catch (error) {
+            console.log(`FAILED  ${name}\n${error.stack}`);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+module.exports = {BASE, IMAGE, confirm, engine, insertBlueprint, play, richText, save, signIn, submitWith, typeRichText};

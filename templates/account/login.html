@@ -95,6 +95,7 @@
                         </button>
                     </div>
 
+                    {% if ACCOUNT_SIGNUP_ENABLED %}
                     <div class="divider text-sm">{% trans "New to MentoroAI?" %}</div>
 
                     <a class="btn btn-outline w-full"
@@ -102,6 +103,9 @@
                         {% heroicon_outline "user-plus" class="w-5 h-5" %}
                         <span>{% trans "Create a free account" %}</span>
                     </a>
+                    {% else %}
+                        <p class="field-help">{% trans "New registrations are currently closed" %}.</p>
+                    {% endif %}
                 </form>
             </div>
         </div>

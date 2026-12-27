@@ -429,9 +429,44 @@
 
 /* A wide table scrolls inside its own frame instead of widening the page.
    static/js/site.js adds the frame, so stored content stays as it is. */
+/* The shadows at the edges show that there is more to scroll to. */
 .table-scroll {
     overflow-x: auto;
     margin-block: 1.5em;
+    background:
+        linear-gradient(to right, var(--color-base-100) 40%, transparent) left / 2.5rem 100% no-repeat local,
+        linear-gradient(to left, var(--color-base-100) 40%, transparent) right / 2.5rem 100% no-repeat local,
+        linear-gradient(to right, color-mix(in oklab, var(--color-base-content) 22%, transparent), transparent) left / 0.75rem 100% no-repeat scroll,
+        linear-gradient(to left, color-mix(in oklab, var(--color-base-content) 22%, transparent), transparent) right / 0.75rem 100% no-repeat scroll;
+}
+
+/* Examples are mostly prompts, so long lines wrap instead of being cut off. */
+.prose pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.code-frame {
+    position: relative;
+}
+
+.code-frame > .btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+}
+
+.code-frame > pre {
+    padding-top: 3rem;
+}
+
+.prose blockquote {
+    quotes: auto;
+}
+
+:is(.input, .textarea)::placeholder,
+.input input::placeholder {
+    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
 }
 
 .table-scroll > table {
@@ -513,7 +548,7 @@
 @source inline("text-base-content/80");
 
 :root {
-    --font-size-root: 16px;
+    --font-size-root: 100%;
 }
 
 html {
@@ -590,6 +625,7 @@ html {
    =========================================================== */
 
 .navbar {
+    flex-wrap: wrap;
     min-height: 3.75rem;
     padding: 0.25rem 0.75rem;
     border-bottom: 1px solid var(--color-base-300);
@@ -887,7 +923,7 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 /* Pinned to the bottom, so the last lines of a row of cards align. */
 .editorial-card-action {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
     gap: 0.75rem;
     margin-top: auto;
@@ -929,6 +965,12 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     margin-top: 0.75rem;
     font-size: 0.9375rem;
     line-height: 1.5;
+}
+
+.tool-card-languages {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
 }
 
 .tool-card-facts {
@@ -1200,6 +1242,7 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 
 @media (min-width: 640px) {
     .home-entry-card-meta {
+        flex-direction: column;
         padding-top: 0.625rem;
     }
 }
@@ -1506,11 +1549,14 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 @media (min-width: 1024px) {
     .toc summary {
         padding: 0 0.75rem 0.375rem;
+    }
+
+    .toc.is-fixed summary {
         list-style: none;
         cursor: default;
     }
 
-    .toc summary::-webkit-details-marker {
+    .toc.is-fixed summary::-webkit-details-marker {
         display: none;
     }
 }
@@ -2112,7 +2158,6 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
 .studio-lang.is-missing {
     border-style: dashed;
     font-weight: 400;
-    text-decoration: line-through;
     color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
 }
 
@@ -2497,6 +2542,19 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     height: 170px;
 }
 
+.studio-control:has(> .is-waiting) {
+    position: relative;
+}
+
+.studio-control:has(> .is-waiting):not(:has(> .tox))::before {
+    position: absolute;
+    top: 0.75rem;
+    left: 1rem;
+    font-size: 0.875rem;
+    color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
+    content: attr(data-loading);
+}
+
 .studio textarea[data-richtext].is-waiting {
     color: transparent;
 }
@@ -2742,11 +2800,30 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     background-color: var(--color-base-200);
 }
 
-.studio :is(.input, .textarea)::placeholder {
-    color: color-mix(in oklab, var(--color-base-content) 72%, transparent);
-}
-
 /* The bar normally closes the gap to the top of the page; not over a message. */
 .studio [data-messages]:not(:empty) ~ form .studio-editor-bar {
     margin-top: 0;
+}
+
+/* The consent dialog takes the site's font and, in the dark, its surfaces.
+   Texts, choices and the colours of the three buttons stay as they are. */
+.klaro {
+    --font-family: var(--font-sans);
+    --title-font-family: var(--font-heading);
+    --border-radius: var(--radius-field);
+}
+
+[data-theme="mentoroai-dark"] .klaro {
+    --dark1: var(--color-base-200);
+    --light1: var(--color-base-content);
+    --light2: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+    --light3: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+}
+
+[data-theme="mentoroai-dark"] .klaro .cookie-modal :is(.cm-required, .cm-powered-by a) {
+    color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+}
+
+[data-theme="mentoroai-dark"] .klaro .cookie-modal .cm-body a {
+    color: var(--color-success);
 }

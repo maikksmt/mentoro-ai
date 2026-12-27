@@ -54,6 +54,9 @@
                 <p class="text-base-content/80">
                     {% trans "Try another search term or use fewer words." %}
                 </p>
+                <p class="mt-4">
+                    <a href="{% url 'glossary:list' %}?q={{ search_response.query.value|urlencode }}" class="btn btn-outline">{% trans "Search the glossary" %}</a>
+                </p>
             </div>
 
         {% else %}

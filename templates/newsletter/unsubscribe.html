@@ -17,7 +17,7 @@
             <div>
                 <label class="field-label" for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
                 {{ form.email }}
-                {% if form.email.errors %}<p class="errorlist" role="alert">{{ form.email.errors|join:", " }}</p>{% endif %}
+                {% if form.email.errors %}<p id="{{ form.email.auto_id }}_error" class="errorlist" role="alert">{{ form.email.errors|join:", " }}</p>{% endif %}
             </div>
             <div>
                 <label class="field-label" for="{{ form.reason.id_for_label }}">{{ form.reason.label }}</label>

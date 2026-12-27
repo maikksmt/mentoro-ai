@@ -35,8 +35,11 @@
     <link rel="preload" href="{% static 'fonts/inter/Inter-Regular-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{% static 'fonts/dm-sans/dm-sans-latin-700-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link href="{% static 'css/output.css' %}" rel="stylesheet" type="text/css">
-    <script src="{% static 'js/site.js' %}" defer></script>
+    <script src="{% static 'js/site.js' %}" defer
+        data-copy="{% trans "Copy" %}" data-copied="{% trans "Copied" %}" data-copy-error="{% trans "Error" %}"
+        data-scroll-label="{% trans "Scrollable content" %}"></script>
 
+    {% block title %}<title>{% if seo and seo.title %}{{ seo.title }}{% else %}{{ SITE_NAME|default:"MentoroAI" }}{% endif %}</title>{% endblock %}
     {% include "partials/_seo_meta.html" %}
     <script src="{% url 'javascript-catalog' %}" async></script>
     <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"
@@ -322,9 +325,9 @@
 
 
 {% if messages %}
-    <div id="toast-container" role="status" class="toast toast-end fixed top-4 right-4 z-[9999] pointer-events-auto">
+    <div id="toast-container" role="status" class="toast toast-end fixed top-4 bottom-auto right-4 z-[9999] pointer-events-none">
         {% for message in messages %}
-            <div class="alert shadow-lg animate-fade-in z-900
+            <div class="alert shadow-lg animate-fade-in z-900 pointer-events-auto
                  {% if message.tags == 'success' %}alert-success
                  {% elif message.tags == 'error' %}alert-error
                  {% elif message.tags == 'warning' %}alert-warning
@@ -449,6 +452,11 @@
             closeMenu();
         });
 
+        // Tabbing past the last entry must not leave the focus under the menu.
+        container.addEventListener('focusout', (e) => {
+            if (isMenuOpen() && e.relatedTarget && !container.contains(e.relatedTarget)) closeMenu();
+        });
+
         document.addEventListener('keydown', (e) => {
             if (e.key !== 'Escape' || !isMenuOpen()) return;
             closeMenu({focusTrigger: true});
@@ -527,10 +535,11 @@
             const ok = await copy(text);
 
             if (label) label.textContent = ok ? successLabel : errorLabel;
-            btn.classList.add(ok ? 'text-success' : 'text-error');
+            btn.classList.replace('btn-neutral', ok ? 'btn-success' : 'btn-error');
             setTimeout(() => {
                 if (label) label.textContent = defaultLabel;
-                btn.classList.remove('text-success', 'text-error');
+                btn.classList.remove('btn-success', 'btn-error');
+                btn.classList.add('btn-neutral');
             }, 1400);
         });
     })();

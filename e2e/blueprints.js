@@ -1,7 +1,7 @@
 // Blueprints from the library to the published page: inserted at the cursor of
 // the right editor, edited like text, held back while examples are left.
 const assert = require('assert');
-const {BASE, IMAGE, chromium, confirm, insertBlueprint, richText, save, signIn} = require('./browser');
+const {BASE, IMAGE, engine, confirm, insertBlueprint, richText, save, signIn} = require('./browser');
 
 const KEYS = [
     'image_left_text_right', 'image_right_text_left', 'image_top_text_bottom', 'cards_2col', 'cards_3col', 'cols_2',
@@ -352,7 +352,7 @@ function contrastProblems(count) {
 }
 
 (async () => {
-    const browser = await chromium.launch();
+    const browser = await engine.launch();
     const [author, editor] = await Promise.all([signIn(browser, 'neu'), signIn(browser, 'editor')]);
     const people = {author, editor, visitor: await (await browser.newContext()).newPage()};
     // Pages with unsaved text are left on purpose.

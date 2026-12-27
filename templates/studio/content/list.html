@@ -67,9 +67,10 @@
     <div class="studio-empty"><p>{% trans "Nothing matches these filters." %}</p></div>
 {% else %}
     <div class="studio-empty">
-        <p class="font-heading font-semibold text-lg text-base-content">{% trans "Nothing here yet" %}</p>
+        <p class="font-heading font-semibold text-lg text-base-content">{% if actor.is_admin and filters.scope == "mine" %}{% trans "You have not written anything here yet" %}{% else %}{% trans "Nothing here yet" %}{% endif %}</p>
         <p class="mt-1">{% if spec %}{{ spec.description }}{% else %}{% trans "Everything you write appears in this list." %}{% endif %}</p>
         <a class="btn btn-primary mt-4" href="{% if spec %}{% url 'studio:content_new' spec.key %}{% else %}{% url 'studio:content_choose' %}{% endif %}">{% if spec %}{{ spec.new_label }}{% else %}{% trans "Create content" %}{% endif %}</a>
+        {% if actor.is_admin and filters.scope == "mine" %}<a class="btn mt-4" href="{% query_with scope='all' author='' %}">{% trans "Show everybody's content" %}</a>{% endif %}
     </div>
 {% endif %}
 {% endblock %}

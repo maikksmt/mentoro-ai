@@ -2,11 +2,18 @@
 (function () {
     'use strict';
 
+    const texts = document.currentScript.dataset;
+
     // A table or code block wider than the text scrolls in its own frame, which
     // the keyboard has to be able to reach.
     const makeScrollable = (element) => {
-        if (element.scrollWidth > element.clientWidth + 1) element.tabIndex = 0;
-        else element.removeAttribute('tabindex');
+        if (element.scrollWidth > element.clientWidth + 1) {
+            element.tabIndex = 0;
+            element.setAttribute('role', 'region');
+            element.setAttribute('aria-label', texts.scrollLabel);
+        } else {
+            ['tabindex', 'role', 'aria-label'].forEach((name) => element.removeAttribute(name));
+        }
     };
 
     const frames = [];
@@ -18,7 +25,28 @@
         frame.append(table);
         frames.push(frame);
     });
-    document.querySelectorAll('.prose pre').forEach((block) => frames.push(block));
+    document.querySelectorAll('.prose pre').forEach((block) => {
+        frames.push(block);
+        // Examples in a text can be copied like the prompts themselves; the
+        // click is handled where the prompt button's is.
+        if (block.closest('.copy-block')) return;
+        const frame = document.createElement('div');
+        frame.className = 'copy-block code-frame';
+        block.replaceWith(frame);
+        block.dataset.copySource = '';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn btn-neutral btn-sm';
+        button.dataset.copyDefaultLabel = texts.copy;
+        button.dataset.copySuccess = texts.copied;
+        button.dataset.copyError = texts.copyError;
+        button.setAttribute('aria-live', 'polite');
+        const label = document.createElement('span');
+        label.className = 'copy-label';
+        label.textContent = texts.copy;
+        button.append(label);
+        frame.append(button, block);
+    });
     if (frames.length) {
         const observer = new ResizeObserver((entries) => entries.forEach((entry) => makeScrollable(entry.target)));
         frames.forEach((frame) => observer.observe(frame));
@@ -29,10 +57,16 @@
     const outline = document.querySelector('[data-outline]');
     if (!outline) return;
     const wide = window.matchMedia('(min-width: 1024px)');
-    wide.addEventListener('change', () => {
+    const summary = outline.querySelector('summary');
+    const fit = () => {
+        // Beside the text the title is only a title, not a control.
         outline.open = wide.matches;
-    });
-    outline.querySelector('summary').addEventListener('click', (event) => {
+        outline.classList.toggle('is-fixed', wide.matches);
+        summary.tabIndex = wide.matches ? -1 : 0;
+    };
+    wide.addEventListener('change', fit);
+    fit();
+    summary.addEventListener('click', (event) => {
         if (wide.matches) event.preventDefault();
     });
 

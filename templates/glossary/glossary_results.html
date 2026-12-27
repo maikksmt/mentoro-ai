@@ -15,5 +15,5 @@
         {% endfor %}
     </ul>
 {% else %}
-    <p class="py-3 text-base-content/80">{% blocktrans %}No hits.{% endblocktrans %}</p>
+    <p class="py-3 text-base-content/80">{% blocktrans %}No hits.{% endblocktrans %}{% if not compact %} <a href="{% url 'glossary:list' %}" class="link">{% trans "Show all terms" %}</a>{% endif %}</p>
 {% endif %}
