@@ -83,6 +83,23 @@ const flows = [
         assert(result.classes.includes('reading-column'));
         for (const plugin of ['preview', 'visualchars', 'quickbars', 'table']) assert(result.plugins.includes(plugin), plugin);
     }],
+    ['the text uses the whole field, the preview the width of the site', async ({author}) => {
+        const id = await richText(author, 1);
+        const field = await author.evaluate(name => {
+            const editor = tinymce.get(name);
+            editor.focus();
+            const {left, right} = editor.getBody().getBoundingClientRect();
+            const view = editor.getWin();
+            return {left, right: view.document.documentElement.clientWidth - right, outline: view.getComputedStyle(editor.getBody()).outlineStyle};
+        }, id);
+        assert.deepEqual(field, {left: 16, right: 16, outline: 'none'});
+        await author.evaluate(name => tinymce.get(name).execCommand('mcePreview'), id);
+        const body = author.frameLocator('.tox-dialog iframe').locator('body.reading-column');
+        await body.waitFor();
+        assert.notEqual(await body.evaluate(element => getComputedStyle(element).maxWidth), 'none');
+        await author.keyboard.press('Escape');
+        await author.waitForSelector('.tox-dialog', {state: 'detached'});
+    }],
     ['an image goes into the text', async ({author}) => {
         await author.goto(editorUrl);
         const id = await typeRichText(author, 1, ' ');
