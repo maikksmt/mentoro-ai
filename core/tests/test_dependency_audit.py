@@ -1,6 +1,7 @@
 """The rules of scripts/audit_python.py, without asking the network."""
 import datetime
 import importlib.util
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -63,3 +64,11 @@ class DeliveredScriptsTests(SimpleTestCase):
             with self.subTest(tag=tag):
                 self.assertRegex(tag, r'integrity="sha384-[\w+/=]{64}"')
                 self.assertIn('crossorigin="anonymous"', tag)
+
+
+class CdnVersionTests(SimpleTestCase):
+    def test_htmx_of_the_page_is_the_version_npm_audit_checks(self):
+        root = Path(settings.BASE_DIR)
+        checked = json.loads((root / "package.json").read_text())["devDependencies"]["htmx.org"]
+        page = (root / "templates" / "base.html").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"npm/htmx\.org@([^/]+)/", page), [checked])

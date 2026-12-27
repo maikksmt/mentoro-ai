@@ -2,6 +2,7 @@ import hashlib
 import logging
 from dataclasses import dataclass
 
+from allauth.account.adapter import get_adapter
 from django.core.cache import cache
 
 logger = logging.getLogger(__name__)
@@ -29,13 +30,10 @@ RATE_LIMITS = NewsletterRateLimitConfig()
 
 def get_client_ip(request) -> str:
     """
-    Erwartet, dass nginx/proxy X-Forwarded-For korrekt setzt.
-    Nimmt die erste IP aus XFF, sonst REMOTE_ADDR.
+    Dieselbe Adresse wie beim Login (ALLAUTH_TRUSTED_PROXY_COUNT). Der erste
+    Eintrag in X-Forwarded-For kommt vom Client selbst und ist fälschbar.
     """
-    forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    if forwarded_for:
-        return forwarded_for.split(",")[0].strip()
-    return request.META.get("REMOTE_ADDR", "").strip() or "unknown"
+    return get_adapter(request).get_client_ip(request)
 
 
 def _increment_or_init(key: str, timeout: int) -> int:

@@ -15,6 +15,7 @@ IGNORE := \
     -i "htmlcov/**" \
     -i "coverage/**" \
     -i "**/site-packages/**" \
+    -i "static/tinymce/**" \
     -i "**/*.html.py" \
     -i "**/*.txt.py" \
     -i "requirements*.txt"
@@ -162,7 +163,7 @@ vendor-check:
 	$(NPM) run vendor -- --check
 
 bandit:
-	bandit -q -r . -x '*/tests/*,*/tests.py,./e2e,./node_modules,./staticfiles,./venv,./.venv'
+	$(PY) -m bandit -q -r . -x '*/tests/*,*/tests.py,./e2e,./node_modules,./staticfiles,./venv,./.venv'
 
 security: pip-check pip-audit npm-audit vendor-check bandit
 

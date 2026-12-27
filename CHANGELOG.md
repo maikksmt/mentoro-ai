@@ -101,8 +101,10 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `X-Forwarded-For` (`DJANGO_TRUSTED_PROXY_COUNT`, default 1)
 - Klaro is loaded with a checksum
 - removed because nothing uses them: django-imagekit, django-fsm-2-admin,
-  django-tinymce, autoprefixer, postcss, the forms and line-clamp plugins, and a
-  macOS program of Tailwind; svglib, reportlab and pycairo are no longer needed
+  django-tinymce, autoprefixer, postcss, and the forms and line-clamp plugins;
+  svglib, reportlab and pycairo are no longer needed
+- newsletter sign-ups are limited by the same client address as logins; before,
+  a client could make one up
 - `make security` and a GitHub workflow check Python and npm packages, dependency
   conflicts, the delivered TinyMCE and our own code (`docs/SECURITY_CHECKS.md`)
 

@@ -16,8 +16,8 @@ class ToggleSignupAccountAdapter(DefaultAccountAdapter):
         """
         Without X-Forwarded-For and with a Unix socket between nginx and the
         application no address is known, and allauth would refuse every login.
-        Everybody then shares one rate limit instead, as before allauth 65.14.2:
-        stricter, never looser.
+        Everybody then shares one rate limit instead, as before allauth 65.14.2.
+        That still slows down guessing, but one client can use up the limit for all.
         """
         try:
             return super().get_client_ip(request)

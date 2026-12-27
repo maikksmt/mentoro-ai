@@ -24,9 +24,10 @@ REQUIREMENTS = ROOT / "requirements.txt"
 def run_pip_audit() -> list[dict]:
     """The packages pip-audit has looked at; raises when the audit is incomplete."""
     # --no-deps: requirements.txt names every package, also the indirect ones.
+    # osv: knows advisories that are missing in the data of PyPI.
     result = subprocess.run(  # nosec B603  # fixed arguments, no shell
         [sys.executable, "-m", "pip_audit", "--strict", "--requirement", str(REQUIREMENTS),
-         "--no-deps", "--disable-pip", "--progress-spinner", "off", "--format", "json", "--aliases", "on"],
+         "--no-deps", "--disable-pip", "--vulnerability-service", "osv", "--progress-spinner", "off", "--format", "json", "--aliases", "on"],
         capture_output=True, text=True, check=False,
     )
     # 0: nothing found, 1: something found - or an error, then without a report.
