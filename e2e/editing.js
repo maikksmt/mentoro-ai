@@ -38,7 +38,9 @@ const flows = [
     ['folded sections are moved, opened together, and saved with their texts', async ({admin}) => {
         const titles = () => admin.locator(`${SECTION} > .studio-rowcard-head [data-row-title]`).allTextContents();
         const before = await titles();
-        await admin.locator(`${SECTION} > .studio-rowcard-head [data-move=down]`).nth(3).click();
+        await admin.locator(`${SECTION} > .studio-rowcard-head [data-move=down]`).nth(3).press('Enter');
+        const moved = await titles();
+        assert.deepEqual([moved[3], moved[4]], [before[4], before[3]]);
         await admin.click('[data-toggle-all=section]');
         assert.equal(await folded(admin), 0);
         await admin.click('[data-toggle-all=section]');
@@ -46,8 +48,7 @@ const flows = [
         await save(admin);
         await ready(admin);
         const after = await titles();
-        assert.deepEqual([after[3], after[4]], [before[4], before[3]]);
-        assert.deepEqual([...after].sort(), [...before].sort());
+        assert.deepEqual(after, moved, 'the new order was saved');
         await admin.click('[data-toggle-all=section]');
         const id = await richText(admin, 4);
         assert((await admin.evaluate(name => tinymce.get(name).getContent({format: 'text'}), id)).trim());
