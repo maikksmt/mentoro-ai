@@ -242,3 +242,7 @@ msgid "Enter a phone number including country code (e.g. +1 for the US)."
 msgstr ""
 "Gib eine Telefonnummer einschließlich Ländervorwahl ein (z. B. +49 für "
 "Deutschland)."
+
+# django-allauth has no German text for this one yet.
+msgid "Be patient, you are sending too many requests."
+msgstr "Bitte hab etwas Geduld, du sendest zu viele Anfragen."

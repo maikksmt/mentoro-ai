@@ -11,7 +11,7 @@
     {{ block.super }}
     <meta name="robots" content="noindex,follow">
     {% with canonical=request.build_absolute_uri %}
-        <meta name="description" content="Interner SEO Smoke Test für Titel, Description, Canonical, OG, Hreflang.">
+        <meta name="description" content="{% trans "Check public pages for basic SEO tags." %}">
         {% with seo_canonical=canonical %}{% endwith %}
     {% endwith %}
 {% endblock %}
@@ -27,7 +27,7 @@
             <textarea name="paths" rows="8" class="textarea textarea-bordered w-full">{{ raw_paths }}</textarea>
             <div class="mt-3">
                 <button class="btn btn-primary">{% trans "Check" %}</button>
-                <a class="btn btn-ghost ml-2" href="" title="Reset">Reset</a>
+                <a class="btn btn-ghost ml-2" href="" >{% trans "Reset" %}</a>
             </div>
         </form>
 
@@ -66,7 +66,7 @@
                             </td>
                             <td class="align-top">
                                 {% if r.extracted.og_image %}
-                                    <a href="{{ r.extracted.og_image }}" class="link">Bild</a>{% else %}—{% endif %}
+                                    <a href="{{ r.extracted.og_image }}" class="link">{% trans "Image" %}</a>{% else %}—{% endif %}
                             </td>
                             <td class="align-top">
                                 {% if r.extracted.hreflang and r.extracted.hreflang|length > 0 %}

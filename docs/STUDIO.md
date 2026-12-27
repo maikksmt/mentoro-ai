@@ -241,7 +241,11 @@ Existing reviews produce no notifications in hindsight.
    `python manage.py audit_review_bindings` lists reviews and approvals from before
    the Studio that do not say which content they refer to. It changes nothing (see
    below).
-3. `python manage.py compilemessages`, `npm run build`, `collectstatic`.
+3. `python manage.py compilemessages`, `npm run build`, `collectstatic`, then restart
+   the server: it reads the translations once, when it starts. The compiled `.mo`
+   files are not in the repository. Without this step new texts appear in English.
+   `python manage.py check` warns (`mentoroai.W001`) when they are missing or older
+   than the `.po` files.
 4. Optional: `python manage.py audit_admin_access` lists authors and editors who
    still have `is_staff`. It changes nothing. `--revoke <id> …` removes the flag
    from exactly the accounts you name.

@@ -7,7 +7,7 @@
     {{ block.super }}
     <meta name="robots" content="noindex,follow">
     {% with canonical=request.build_absolute_uri %}{% with seo_canonical=canonical %}{% endwith %}{% endwith %}
-    <meta name="description" content="signup for MentoroAI.">
+    <meta name="description" content="{% trans 'Signup for MentoroAI.' %}">
 {% endblock %}
 
 {% block content %}

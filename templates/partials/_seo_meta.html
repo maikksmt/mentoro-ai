@@ -42,5 +42,5 @@
     {{ seo.json_ld|jsonld|safe }}
     </script>
 {% endif %}
-<link rel="start" title="Startseite" href="https://www.mentoro-ai.com/">
-<link rel="copyright" title="Impressum" href="{% url 'legal:copyright' %}">
+<link rel="start" title="{% trans "Home" %}" href="https://www.mentoro-ai.com/">
+<link rel="copyright" title="{% trans "Copyright" %}" href="{% url 'legal:copyright' %}">

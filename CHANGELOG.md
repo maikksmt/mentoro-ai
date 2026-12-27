@@ -53,7 +53,7 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   also with text twice as large
 - the home page starts with what MentoroAI offers; current content follows
 - the German interface says "du" everywhere, on the website, in the Studio and in
-  e-mails; legal pages and the cookie dialog keep their wording
+  e-mails and in the cookie dialog; legal pages keep their wording
 - code blocks are copied exactly as written; prompts are still copied as plain text
 - the language buttons in the Studio switch the interface; before, they led back
   to the same page in the same language
@@ -74,6 +74,15 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - content approved earlier without a record of the approved version has to be
   submitted again before it can be published
 - the SEO check asks for technical admin access instead of staff status alone
+
+### Fixed
+
+- the open language list in the header is opaque and marks the current language
+- browser titles and descriptions of legal pages follow the language of the page;
+  a missing page says so in its title
+- wrong or uneven German texts, such as "Mit Google anmelden" on the sign-up page
+- `manage.py` commands warn when compiled translations are missing or older than
+  their sources (`mentoroai.W001`)
 
 ### Removed
 
