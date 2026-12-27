@@ -35,7 +35,14 @@ adds long and varied content, among it a guide with all 17 blueprints.
 On GitHub, `.github/workflows/browsers.yml` runs all parts with Chromium, Firefox
 and WebKit for every pull request to `dev`.
 
+`e2e/rehearse-release.sh` is not one of them: it carries out
+[the release procedure](../docs/RELEASE_PROMPT_STUDIO.md) with the demo data and makes
+its steps fail.
+
 ## The flows
+
+82 for each browser: 21 readers, 27 Prompt Studio, 15 editorial cycle, 10
+blueprints, 9 long texts. The lists below sum them up.
 
 Readers (`readers.js`):
 

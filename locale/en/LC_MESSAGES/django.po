@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 21:34+0100\n"
+"POT-Creation-Date: 2026-12-27 23:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -120,7 +120,7 @@ msgid ""
 msgstr ""
 
 #: catalog/views.py:104 catalog/views.py:212 search/presentation.py:30
-#: search/templates/search/results.html:61 templates/base.html:246
+#: search/templates/search/results.html:61 templates/base.html:245
 #: templates/content/what-to-find.html:24
 #: templates/partials/_editorial_card.html:45
 #: templates/partials/_entry_cards.html:35 templates/partials/_nav_links.html:5
@@ -614,7 +614,7 @@ msgstr ""
 msgid "Reason (optional)"
 msgstr ""
 
-#: newsletter/views.py:25 templates/base.html:295
+#: newsletter/views.py:25 templates/base.html:294
 msgid "Newsletter"
 msgstr ""
 
@@ -688,8 +688,7 @@ msgid "Prompt"
 msgstr ""
 
 #: prompts/models.py:82 prompts/presentation.py:103 search/presentation.py:32
-#: search/templates/search/results.html:60 studio/content_types.py:51
-#: templates/studio/base.html:56
+#: studio/content_types.py:51 templates/studio/base.html:56
 msgid "Prompts"
 msgstr ""
 
@@ -707,8 +706,7 @@ msgstr ""
 msgid "Templates"
 msgstr ""
 
-#: prompts/views.py:172 templates/base.html:245
-#: templates/prompts/prompt_list.html:5
+#: prompts/views.py:172 templates/prompts/prompt_list.html:5
 msgid "Prompt templates"
 msgstr ""
 
@@ -723,7 +721,7 @@ msgid "Use case"
 msgstr ""
 
 #: search/presentation.py:34 search/templates/search/results.html:62
-#: studio/content_types.py:62 templates/base.html:247
+#: studio/content_types.py:62 templates/base.html:246
 #: templates/partials/_entry_cards.html:46 templates/partials/_nav_links.html:6
 #: templates/studio/base.html:57
 msgid "Use cases"
@@ -797,8 +795,15 @@ msgstr ""
 msgid "Or browse a section"
 msgstr ""
 
+#: search/templates/search/results.html:60 templates/base.html:244
+#: templates/content/what-to-find.html:22
+#: templates/legal/privacy_policy.html:283
+#: templates/partials/_entry_cards.html:24 templates/partials/_nav_links.html:4
+msgid "Prompt Studio"
+msgstr ""
+
 #: search/templates/search/results.html:63 studio/views/reference.py:503
-#: templates/base.html:248 templates/content/what-to-find.html:20
+#: templates/base.html:247 templates/content/what-to-find.html:20
 #: templates/partials/_entry_cards.html:57 templates/partials/_nav_links.html:7
 #: templates/studio/base.html:67
 msgid "Glossary"
@@ -2425,55 +2430,49 @@ msgstr ""
 msgid "Explore"
 msgstr ""
 
-#: templates/base.html:244 templates/content/what-to-find.html:22
-#: templates/legal/privacy_policy.html:283
-#: templates/partials/_entry_cards.html:24 templates/partials/_nav_links.html:4
-msgid "Prompt Studio"
-msgstr ""
-
-#: templates/base.html:255
+#: templates/base.html:254
 msgid "Browse categories"
 msgstr ""
 
-#: templates/base.html:266 templates/partials/_editorial_card.html:18
+#: templates/base.html:265 templates/partials/_editorial_card.html:18
 msgid "Start here"
 msgstr ""
 
-#: templates/base.html:275 templates/content/what-to-find.html:4
+#: templates/base.html:274 templates/content/what-to-find.html:4
 #: templates/partials/_entry_cards.html:8
 msgid "What can I find on MentoroAI?"
 msgstr ""
 
-#: templates/base.html:281
+#: templates/base.html:280
 msgid "Legal"
 msgstr ""
 
-#: templates/base.html:283
+#: templates/base.html:282
 msgid "Legal notice"
 msgstr ""
 
-#: templates/base.html:284 templates/base.html:308
+#: templates/base.html:283 templates/base.html:307
 #: templates/prompt_studio/workspace.html:111
 msgid "Privacy policy"
 msgstr ""
 
-#: templates/base.html:286
+#: templates/base.html:285
 msgid "Cookie-Settings"
 msgstr ""
 
-#: templates/base.html:287 templates/legal/terms_of_use.html:10
+#: templates/base.html:286 templates/legal/terms_of_use.html:10
 msgid "Terms of Use"
 msgstr ""
 
-#: templates/base.html:288 templates/partials/_seo_meta.html:46
+#: templates/base.html:287 templates/partials/_seo_meta.html:46
 msgid "Copyright"
 msgstr ""
 
-#: templates/base.html:298
+#: templates/base.html:297
 msgid "MentoroAI on GitHub"
 msgstr ""
 
-#: templates/base.html:304
+#: templates/base.html:303
 msgid ""
 "\n"
 "                    We only use your data to run MentoroAI and improve our "
@@ -2481,12 +2480,12 @@ msgid ""
 "                "
 msgstr ""
 
-#: templates/base.html:314
+#: templates/base.html:313
 #, python-format
 msgid "Made with %(heart)s for coding"
 msgstr ""
 
-#: templates/base.html:333 templates/partials/features_open.html:56
+#: templates/base.html:332 templates/partials/features_open.html:56
 #: templates/partials/features_open.html:61
 #: templates/studio/partials/dialogs.html:11
 #: templates/studio/partials/dialogs.html:18
@@ -2637,27 +2636,23 @@ msgstr ""
 msgid "Write or improve a prompt"
 msgstr ""
 
-#: templates/content/home.html:35
-msgid "Find a prompt template"
-msgstr ""
-
-#: templates/content/home.html:43
+#: templates/content/home.html:42
 msgid "Current content"
 msgstr ""
 
-#: templates/content/home.html:48
+#: templates/content/home.html:47
 msgid "No published content yet."
 msgstr ""
 
-#: templates/content/home.html:55
+#: templates/content/home.html:54
 msgid "Recommended for you"
 msgstr ""
 
-#: templates/content/home.html:67
+#: templates/content/home.html:66
 msgid "Featured Tools"
 msgstr ""
 
-#: templates/content/home.html:68
+#: templates/content/home.html:67
 msgid "Discover AI Tools"
 msgstr ""
 
@@ -2851,8 +2846,8 @@ msgstr ""
 #: templates/content/what-to-find.html:33
 #: templates/content/what-to-find.html:63
 #: templates/content/what-to-find.html:108
-#: templates/content/what-to-find.html:144
-#: templates/content/what-to-find.html:178
+#: templates/content/what-to-find.html:143
+#: templates/content/what-to-find.html:177
 msgid "Purpose:"
 msgstr ""
 
@@ -2865,8 +2860,8 @@ msgstr ""
 #: templates/content/what-to-find.html:36
 #: templates/content/what-to-find.html:71
 #: templates/content/what-to-find.html:111
-#: templates/content/what-to-find.html:147
-#: templates/content/what-to-find.html:181
+#: templates/content/what-to-find.html:146
+#: templates/content/what-to-find.html:180
 msgid "Content:"
 msgstr ""
 
@@ -2889,8 +2884,8 @@ msgstr ""
 #: templates/content/what-to-find.html:44
 #: templates/content/what-to-find.html:79
 #: templates/content/what-to-find.html:118
-#: templates/content/what-to-find.html:155
-#: templates/content/what-to-find.html:189
+#: templates/content/what-to-find.html:154
+#: templates/content/what-to-find.html:188
 msgid "Focus:"
 msgstr ""
 
@@ -2901,8 +2896,8 @@ msgstr ""
 #: templates/content/what-to-find.html:47
 #: templates/content/what-to-find.html:93
 #: templates/content/what-to-find.html:129
-#: templates/content/what-to-find.html:163
-#: templates/content/what-to-find.html:192
+#: templates/content/what-to-find.html:162
+#: templates/content/what-to-find.html:191
 msgid "Example:"
 msgstr ""
 
@@ -2960,7 +2955,7 @@ msgstr ""
 
 #: templates/content/what-to-find.html:85
 #: templates/content/what-to-find.html:121
-#: templates/content/what-to-find.html:158
+#: templates/content/what-to-find.html:157
 msgid "Distinction:"
 msgstr ""
 
@@ -3026,83 +3021,79 @@ msgid ""
 "items with an asterisk.”"
 msgstr ""
 
-#: templates/content/what-to-find.html:136
-msgid "Browse templates"
-msgstr ""
-
-#: templates/content/what-to-find.html:142
+#: templates/content/what-to-find.html:141
 msgid "Use Cases – Real-world examples"
 msgstr ""
 
-#: templates/content/what-to-find.html:145
+#: templates/content/what-to-find.html:144
 msgid "Illustrate where and how AI is used in real-life situations."
 msgstr ""
 
-#: templates/content/what-to-find.html:149
+#: templates/content/what-to-find.html:148
 msgid "Description of a specific application or industry"
 msgstr ""
 
-#: templates/content/what-to-find.html:150
+#: templates/content/what-to-find.html:149
 msgid "Problem → AI solution → Result"
 msgstr ""
 
-#: templates/content/what-to-find.html:151
+#: templates/content/what-to-find.html:150
 msgid "Benefits, limitations, and success factors"
 msgstr ""
 
-#: templates/content/what-to-find.html:152
+#: templates/content/what-to-find.html:151
 msgid "Optionally: links to related tools or prompts"
 msgstr ""
 
-#: templates/content/what-to-find.html:156
+#: templates/content/what-to-find.html:155
 msgid "How does AI create value in my field or daily life?"
 msgstr ""
 
-#: templates/content/what-to-find.html:160
+#: templates/content/what-to-find.html:159
 msgid ""
 "A use case shows what’s possible – a guide explains how to do it yourself."
 msgstr ""
 
-#: templates/content/what-to-find.html:165
+#: templates/content/what-to-find.html:164
 #, python-format
 msgid ""
 "Use Case: \"Summarizing insurance reports with AI – saving 60 %% of "
 "processing time.\""
 msgstr ""
 
-#: templates/content/what-to-find.html:169
+#: templates/content/what-to-find.html:168
 msgid "Explore Use Cases"
 msgstr ""
 
-#: templates/content/what-to-find.html:176
+#: templates/content/what-to-find.html:175
 msgid "Tools – Discover AI apps & platforms"
 msgstr ""
 
-#: templates/content/what-to-find.html:179
+#: templates/content/what-to-find.html:178
 msgid "Introducing and classifying AI tools, apps, and platforms."
 msgstr ""
 
-#: templates/content/what-to-find.html:183
+#: templates/content/what-to-find.html:182
 msgid "Short description, main functions, and typical use cases"
 msgstr ""
 
-#: templates/content/what-to-find.html:184
+#: templates/content/what-to-find.html:183
 msgid "Screenshots or sample workflows"
 msgstr ""
 
-#: templates/content/what-to-find.html:185
+#: templates/content/what-to-find.html:184
 msgid "Links to the official website or app"
 msgstr ""
 
-#: templates/content/what-to-find.html:186
+#: templates/content/what-to-find.html:185
 msgid "Suitable prompt templates"
 msgstr ""
 
-#: templates/content/what-to-find.html:190
+#: templates/content/what-to-find.html:189
 msgid "What can this tool do, and when is it worth using?"
 msgstr ""
 
-#: templates/content/what-to-find.html:194
+#: templates/content/what-to-find.html:193
 msgid ""
 "\n"
 "                        ChatGPT – a language model by OpenAI for text "
@@ -3111,7 +3102,7 @@ msgid ""
 "                    "
 msgstr ""
 
-#: templates/content/what-to-find.html:201
+#: templates/content/what-to-find.html:200
 msgid "Explore Tools"
 msgstr ""
 

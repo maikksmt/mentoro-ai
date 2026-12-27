@@ -104,7 +104,7 @@ The column "Proof" names the test or document. The issues hold the full wording.
 
 | | Criterion | Proof |
 |---|---|---|
-| A1 | One menu item, three areas, shared sub-navigation | `e2e/prompt-studio.js`: one entry in the menu; `prompts/tests/test_tool_assignment.py`: area navigation on every page |
+| A1 | One menu item, three areas, shared sub-navigation | `e2e/prompt-studio.js`: one entry in the menu; `content/tests/test_footer.py`: one entry in footer, home page, topic overview and search; `prompts/tests/test_tool_assignment.py`: area navigation on every page |
 | A2 | Create, improve, templates; basic and advanced; profiles; targets; blocks; variables; live output | `prompt_studio/tests/js/model`, `compose`, `rules`; `e2e/prompt-studio.js`: newcomer, developer, fields follow the area of use, tool and model |
 | A3 | Start structure per profile, content gaps documented, sources for hints, neutral and free-text target | `static/js/prompt-studio/profiles.js`, `targets.js` (source, version and date per hint, checked by `prompt_studio/tests/js/rules`); gaps in [PROMPT_STUDIO.md](PROMPT_STUDIO.md) |
 | A4 | Rule check, suggestions, original, versions, undo | `prompt_studio/tests/js/rules`, `improve`; `e2e/prompt-studio.js`: suggestion applied and taken back, revision beside the original |
@@ -113,7 +113,7 @@ The column "Proof" names the test or document. The issues hold the full wording.
 | A7 | Library complete, language-safe and publication-safe; addresses unchanged | `prompt_studio/tests/test_workspace.py`: published text only, drafts stay private; unchanged tests of `prompts/` |
 | A8 | Comparisons retired everywhere, 410, data kept | `compare/tests/test_retirement.py`; [COMPARISONS_RETIREMENT.md](COMPARISONS_RETIREMENT.md) |
 | A9 | German and English, separate prompt language, responsive, accessible | `core/tests/test_translations.py`, `test_german_address.py`; `e2e/prompt-studio.js`: keyboard, names and references, phone, every width with 200 % text |
-| A10 | Unit, Django and browser tests | 83 JavaScript tests, 3,141 Django tests, browser flows in Chromium, Firefox and WebKit |
+| A10 | Unit, Django and browser tests | 83 JavaScript tests, 3,142 Django tests, browser flows in Chromium, Firefox and WebKit |
 | A11 | Full CI, documented test changes, performance, screenshots | CI of the pull request; test changes in [COMPARISONS_RETIREMENT.md](COMPARISONS_RETIREMENT.md); measurements below |
 | A12 | Pull request to `dev`, no merge, no deployment | Pull request to `dev` |
 

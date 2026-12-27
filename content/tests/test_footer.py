@@ -8,6 +8,7 @@ from django.core.cache import cache
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import override
 
 from catalog.models import Category, Tool
 from guides.models import Guide
@@ -125,7 +126,6 @@ class FooterExploreGroupTests(TestCase):
         footer = html[html.find("<!-- Footer -->"):]
         self.assertIn(reverse("catalog:list"), footer)
         self.assertIn(reverse("guides:list"), footer)
-        self.assertIn(reverse("prompts:list"), footer)
         self.assertIn(reverse("usecases:list"), footer)
         self.assertIn(reverse("prompt_studio:workspace"), footer)
         self.assertNotIn(reverse("compare:index"), footer)
@@ -135,6 +135,22 @@ class FooterExploreGroupTests(TestCase):
         explore_start = footer.find('id="footer-explore-heading"')
         explore_end = footer.find("</nav>", explore_start)
         self.assertNotIn("/en/", footer[explore_start:explore_end])
+
+    def test_the_prompt_studio_is_the_only_way_to_the_prompts(self):
+        """One entry per page; the templates follow in the navigation of the area (#227)."""
+        for language in ("de", "en"):
+            with override(language):
+                studio, library = reverse("prompt_studio:workspace"), reverse("prompts:list")
+                pages = [f"/{language}/", reverse("what-to-find"), reverse("search:results") + "?q=xyzxyzxyz"]
+            for address in pages:
+                with self.subTest(address=address):
+                    html = self.client.get(address).content.decode()
+                    footer = html[html.index("<!-- Footer -->"):]
+                    self.assertEqual(footer.count(f'href="{studio}"'), 1)
+                    self.assertIn(f'href="{studio}"', html[:html.index("<!-- Footer -->")])
+                    self.assertNotIn(f'href="{library}"', html)
+            with self.subTest(address=studio):
+                self.assertContains(self.client.get(studio), f'<a href="{library}"')
 
 
 class FooterCategoriesTests(TestCase):

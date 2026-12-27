@@ -52,7 +52,7 @@ that this happened, and the plain format was never released.
 | Way | Judgement |
 |---|---|
 | Encryption with a password the visitor chooses | **chosen.** Other pages and scripts see only cipher text; works with the present hosting |
-| An origin of its own, such as a subdomain | the strongest separation, also against the limits below. Needs a domain, a certificate, hosting and a way to hand over templates: a decision of the owner |
+| An origin of its own, such as a subdomain | the strongest separation, also against the limits below. Needs a domain, a certificate, hosting and a way to hand over templates. The owner decided against it on 27 December 2026 |
 | Encryption with a key the browser keeps, also a non-extractable one in IndexedDB | no: every page of the origin could use the same key |
 | IndexedDB, `sessionStorage`, another key name | no separation within an origin; `sessionStorage` would also not outlive the tab |
 | No analytics on the whole site | would remove the present reader, but changes the strategy for analytics: not decided here |
@@ -69,7 +69,7 @@ stored, how many and roughly how large. A script that is not merely curious but
 hostile and runs on another page could delete them or imitate the editor and ask
 for the password; the CSP of one page cannot prevent what happens on another.
 Weak passwords can be guessed by whoever has a copy. Only an origin of its own
-would close the first two. A project file that a visitor downloads is plain text.
+would close the first two; they are accepted. A project file that a visitor downloads is plain text.
 
 ### Storing, deleting and several tabs
 
@@ -142,6 +142,13 @@ another origin, of a newer version or with anything the schema does not know are
 refused, and the open project stays as it is. Changing the shape of a project
 means: raise the version, add a migration in `transfer.js`, extend the schema.
 
+## Ways into the area
+
+Menu, footer, home page, "What to find" and the empty search each have one entry,
+"Prompt Studio". The templates follow in the navigation of the area. Links to the
+list or to a single template stand only where the context calls for them: search
+results, current content, tool pages, guides, and for visitors without JavaScript.
+
 ## Tools and prompts
 
 `prompts/public.py` answers "which published prompts belong to this tool" for
@@ -193,6 +200,9 @@ finished templates, to be written in the MentoroAI Studio.
 | AI agents and project work | none |
 | Data and structured output | none |
 | Images and visual design | none |
+
+The guide "How to Improve Your Prompts" (#127) is published in both languages. Neither
+it nor the missing templates hold back the release of the Prompt Studio.
 
 A suggestion for the order: writing, summarising, programming, research. They
 are the tasks the existing guides and use cases already talk about.
