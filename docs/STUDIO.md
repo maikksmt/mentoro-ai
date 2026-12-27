@@ -40,7 +40,7 @@ Do not add an `admin.py` for editorial content, catalogue, glossary or media.
 | Content | `core/editorial_content.py`, `core/editorial_payload.py` | saving text, structure and relations as one change; fingerprint of the content |
 | Published state | `core/live_structure.py`, `live_i18n`, `live_entries` | what visitors see, independent of the draft |
 | Versions | `core/editorial_revisions.py`, `core/reversion_registration.py` | history, restore, recovery |
-| Notifications | `core/editorial_notifications.py`, `core/models` | review results for the author |
+| Notifications | `core/editorial_notifications.py`, `core/models` | review results for the author, shown while they leave something to do |
 | Lists and numbers | `studio/queries.py` | one queryset each for lists, dashboard, queue and badges |
 | Forms and views | `studio/forms`, `studio/views` | input, messages, redirects |
 | Display | `templates/studio`, `static/js/studio*.js`, `.studio-*` in `assets/css/input.css` | interface |
