@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 05:51+0100\n"
+"POT-Creation-Date: 2026-12-27 06:42+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5262,6 +5262,7 @@ msgid ""
 msgstr "Zu GitHub"
 
 #: templates/partials/author_info_card.html:47
+#: templates/partials/author_info_card.html:48
 msgid "View roadmap"
 msgstr "Roadmap anzeigen"
 

@@ -43,7 +43,8 @@
             <a href="{% url 'account_login' %}" class="btn btn-outline">{% trans 'Login' %}</a>
         {% endif %}
         <button type="button" class="btn btn-ghost" onclick="featuresmodal.showModal()"
-                aria-haspopup="dialog" aria-controls="featuresmodal">
+                aria-haspopup="dialog" aria-controls="featuresmodal"
+                aria-label="{% trans "View roadmap" %}">
             {% heroicon_outline "map" size=20 %}{% trans "View roadmap" %}
         </button>
     </div>
