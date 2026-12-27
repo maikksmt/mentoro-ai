@@ -7,7 +7,8 @@ class CoreConfig(AppConfig):
     name = "core"
 
     def ready(self):
-        import core.authz  # noqa: F401
+        import core.authz
+        import core.checks  # noqa: F401
         from core.reversion_registration import register_editorial_reversion_models
 
         # Version history belongs to the content, not to a user interface:

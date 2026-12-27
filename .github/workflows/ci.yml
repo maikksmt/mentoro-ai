@@ -71,7 +71,7 @@ jobs:
 
       - name: Fail if makemessages produced changes
         run: |
-          git diff || (echo "makemessages produced changes. Please run locally and commit the updated .po files." && exit 1)
+          git diff --exit-code || (echo "makemessages produced changes. Please run locally and commit the updated .po files." && exit 1)
 
       - name: Compile messages
         run: make compilemessages

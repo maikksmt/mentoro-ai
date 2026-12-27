@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:36+0100\n"
+"POT-Creation-Date: 2026-12-27 15:50+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -265,51 +265,51 @@ msgid ""
 "and a glossary to help you navigate the modern AI world."
 msgstr ""
 
-#: content/views/legal.py:44 templates/legal/legal_notice.html:5
+#: content/views/legal.py:45 templates/legal/legal_notice.html:5
 msgid "Legal Notice – MentoroAI"
 msgstr ""
 
-#: content/views/legal.py:46
+#: content/views/legal.py:47
 msgid ""
 "Legal notice (Impressum) for MentoroAI with information according to § 5 TMG"
 " and contact details."
 msgstr ""
 
-#: content/views/legal.py:53 templates/legal/privacy_policy.html:5
+#: content/views/legal.py:54 templates/legal/privacy_policy.html:5
 msgid "Privacy Policy – MentoroAI"
 msgstr ""
 
-#: content/views/legal.py:55
+#: content/views/legal.py:56
 msgid ""
 "Privacy policy for MentoroAI explaining data processing, cookies, analytics "
 "and your rights under GDPR."
 msgstr ""
 
-#: content/views/legal.py:62 templates/legal/cookie_policy.html:5
+#: content/views/legal.py:63 templates/legal/cookie_policy.html:5
 msgid "Cookie Policy – MentoroAI"
 msgstr ""
 
-#: content/views/legal.py:64
+#: content/views/legal.py:65
 msgid ""
 "Cookie policy for MentoroAI describing the types of cookies used, consent "
 "management and control options."
 msgstr ""
 
-#: content/views/legal.py:71 templates/legal/terms_of_use.html:5
+#: content/views/legal.py:72 templates/legal/terms_of_use.html:5
 msgid "Terms of Use – MentoroAI"
 msgstr ""
 
-#: content/views/legal.py:73
+#: content/views/legal.py:74
 msgid ""
 "Terms of use for MentoroAI outlining scope, use of content, user accounts, "
 "liability and changes."
 msgstr ""
 
-#: content/views/legal.py:80 templates/legal/copyright.html:5
+#: content/views/legal.py:81 templates/legal/copyright.html:5
 msgid "Copyright & Licenses – MentoroAI"
 msgstr ""
 
-#: content/views/legal.py:82
+#: content/views/legal.py:83
 msgid ""
 "Information on copyright, open-source license (GPLv3) and use of content and"
 " trademarks for MentoroAI."
@@ -1556,7 +1556,7 @@ msgstr ""
 msgid "This is not a usable image. Please upload a JPG, PNG or WebP file."
 msgstr ""
 
-#: studio/views/media.py:92
+#: studio/views/media.py:92 templates/ops/seo_check.html:69
 msgid "Image"
 msgstr ""
 
@@ -2245,6 +2245,10 @@ msgstr ""
 msgid "Signup"
 msgstr ""
 
+#: templates/account/signup.html:10
+msgid "Signup for MentoroAI."
+msgstr ""
+
 #: templates/account/signup.html:16
 msgid "Create your MentoroAI account"
 msgstr ""
@@ -2474,7 +2478,7 @@ msgstr ""
 msgid "Terms of Use"
 msgstr ""
 
-#: templates/base.html:292
+#: templates/base.html:292 templates/partials/_seo_meta.html:46
 msgid "Copyright"
 msgstr ""
 
@@ -2560,7 +2564,7 @@ msgid "Reset filters"
 msgstr ""
 
 #: templates/catalog/tool_list.html:42
-#: templates/compare/comparison_list.html:30
+#: templates/compare/comparison_list.html:30 templates/ops/seo_check.html:30
 msgid "Reset"
 msgstr ""
 
@@ -4289,12 +4293,12 @@ msgid ""
 "our website."
 msgstr ""
 
-#: templates/ops/seo_check.html:20
-msgid "SEO Smoke Test"
+#: templates/ops/seo_check.html:14 templates/ops/seo_check.html:21
+msgid "Check public pages for basic SEO tags."
 msgstr ""
 
-#: templates/ops/seo_check.html:21
-msgid "Check public pages for basic SEO tags."
+#: templates/ops/seo_check.html:20
+msgid "SEO Smoke Test"
 msgstr ""
 
 #: templates/ops/seo_check.html:25
@@ -4504,6 +4508,10 @@ msgstr ""
 
 #: templates/partials/_language_name.html:2 templates/studio/base.html:71
 msgid "More"
+msgstr ""
+
+#: templates/partials/_seo_meta.html:45
+msgid "Home"
 msgstr ""
 
 #: templates/partials/_tool_card.html:18

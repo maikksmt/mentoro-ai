@@ -34,24 +34,34 @@ var klaroConfig = {
             privacyPolicyUrl: '/de/legal/privacy/',
             privacyPolicy: {
                 name: 'Datenschutzerklärung',
-                text: 'Mehr Informationen finden Sie in unserer Datenschutzerklärung',
+                text: 'Mehr Informationen findest du in unserer Datenschutzerklärung',
                 // text: 'Mehr Informationen findest du in unserer {privacyPolicy}.',
             },
             consentModal: {
                 title: 'Datenschutzeinstellungen',
                 description:
-                    'Hier können Sie auswählen, welche Arten von Cookies und Diensten Sie zulassen möchten. Sie können ihre Auswahl später jederzeit ändern.',
+                    'Hier kannst du auswählen, welche Arten von Cookies und Diensten du zulassen möchtest. Du kannst deine Auswahl später jederzeit ändern.',
             },
             consentNotice: {
-                title: 'Wir respektieren ihre Privatsphäre',
+                title: 'Wir respektieren deine Privatsphäre',
                 description:
-                    'Wir verwenden Cookies für grundlegende Funktionen, Statistik und optionale Dienste. Sie können ihre Auswahl jederzeit anpassen.',
+                    'Wir verwenden Cookies für grundlegende Funktionen, Statistik und optionale Dienste. Du kannst deine Auswahl jederzeit anpassen.',
+                changeDescription: 'Seit deinem letzten Besuch hat sich etwas geändert. Bitte prüfe deine Auswahl.',
                 learnMore: 'Einstellungen öffnen',
             },
             purposes: {
                 necessary: 'Notwendig',
                 statistics: 'Statistik',
                 marketing: 'Marketing',
+            },
+            // Klaro's own German texts say "Sie".
+            service: {
+                disableAll: {
+                    description: 'Mit diesem Schalter kannst du alle Dienste aktivieren oder deaktivieren.',
+                },
+                optOut: {
+                    description: 'Dieser Dienst wird standardmäßig geladen (du kannst ihn aber abschalten)',
+                },
             },
             ok: 'Alle akzeptieren',
             acceptSelected: 'Auswahl speichern',
@@ -128,7 +138,7 @@ var klaroConfig = {
                 de: {
                     title: 'Google Analytics',
                     description:
-                        'Hilft uns zu verstehen, wie Besucher unsere Website nutzen. Ihre IP-Adresse wird anonymisiert.',
+                        'Hilft uns zu verstehen, wie Besucher unsere Website nutzen. Deine IP-Adresse wird anonymisiert.',
                 },
                 en: {
                     title: 'Google Analytics',
