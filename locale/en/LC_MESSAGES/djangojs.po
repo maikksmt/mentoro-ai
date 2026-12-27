@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 18:52+0100\n"
+"POT-Creation-Date: 2026-12-27 19:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -716,85 +716,85 @@ msgstr ""
 msgid "Stored on this device. Changes are stored as well."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:148
+#: static/js/prompt-studio/main.js:150
 msgid "Removed from this device. The project stays open here."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:157
+#: static/js/prompt-studio/main.js:159
 msgid "Deleted from this device."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:175
+#: static/js/prompt-studio/main.js:179
 msgid "Project opened."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:179
+#: static/js/prompt-studio/main.js:183
 msgid "The stored project is damaged and cannot be opened."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:191
+#: static/js/prompt-studio/main.js:195
 msgid "Replace the current prompt?"
 msgstr ""
 
-#: static/js/prompt-studio/main.js:192
+#: static/js/prompt-studio/main.js:196
 msgid "The prompt in \"Improve\" is not stored and would be lost."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:193
+#: static/js/prompt-studio/main.js:197
 msgid "The prompt in \"Create\" is not stored and would be lost."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:194
+#: static/js/prompt-studio/main.js:198
 msgid "Replace"
 msgstr ""
 
-#: static/js/prompt-studio/main.js:278
+#: static/js/prompt-studio/main.js:282
 msgid "Start again?"
 msgstr ""
 
-#: static/js/prompt-studio/main.js:279
+#: static/js/prompt-studio/main.js:283
 msgid ""
 "This project with all its versions and notes is not stored and would be lost."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:280
+#: static/js/prompt-studio/main.js:284
 msgid "Start again"
 msgstr ""
 
-#: static/js/prompt-studio/main.js:308
+#: static/js/prompt-studio/main.js:312
 msgid "Leave the Prompt Studio?"
 msgstr ""
 
-#: static/js/prompt-studio/main.js:308
+#: static/js/prompt-studio/main.js:312
 msgid "Your work is not stored and is lost when you leave this page."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:309
+#: static/js/prompt-studio/main.js:313
 msgid "Store on this device and leave"
 msgstr ""
 
-#: static/js/prompt-studio/main.js:310
+#: static/js/prompt-studio/main.js:314
 msgid "Leave without storing"
 msgstr ""
 
-#: static/js/prompt-studio/main.js:311
+#: static/js/prompt-studio/main.js:315
 msgid "Stay here"
 msgstr ""
 
-#: static/js/prompt-studio/main.js:386
+#: static/js/prompt-studio/main.js:390
 msgid "This template is not available. You can start with an empty prompt."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:387
+#: static/js/prompt-studio/main.js:391
 msgid ""
 "This tool is not in the catalogue. The prompt stays independent of a tool."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:388
+#: static/js/prompt-studio/main.js:392
 msgid "Copy of \"{title}\". The published template stays unchanged."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:392
+#: static/js/prompt-studio/main.js:396
 msgid "{count} project is stored on this device."
 msgid_plural "{count} projects are stored on this device."
 msgstr[0] ""
