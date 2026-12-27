@@ -133,10 +133,15 @@
         });
     }
 
-    var FULL_TOOLBAR = 'styles | bold italic link image | bullist numlist | table codesample blockquote underline | ' +
+    var FULL_TOOLBAR = 'blueprint | styles | bold italic link image | bullist numlist | table codesample blockquote underline | ' +
         'alignleft aligncenter alignright alignjustify outdent indent | undo redo | removeformat charmap emoticons media ' +
         'searchreplace visualblocks visualchars wordcount code preview fullscreen';
-    var COMPACT_TOOLBAR = 'bold italic | bullist numlist | link image | styles table code fullscreen';
+    var COMPACT_TOOLBAR = 'blueprint | bold italic | bullist numlist | link image | styles table code fullscreen';
+
+    function toolbarFor(textarea, full) {
+        var toolbar = full ? FULL_TOOLBAR : COMPACT_TOOLBAR;
+        return 'blueprints' in textarea.dataset ? toolbar : toolbar.replace('blueprint | ', '');
+    }
 
     function editorOptions(textarea) {
         var full = textarea.dataset.richtext === 'full';
@@ -152,7 +157,8 @@
                 'media preview quickbars searchreplace table visualblocks visualchars wordcount',
             // The bar next to selected text; inserting stays in the toolbar.
             quickbars_insert_toolbar: false,
-            toolbar: full ? FULL_TOOLBAR : COMPACT_TOOLBAR,
+            quickbars_image_toolbar: 'chooseimage describeimage | alignleft aligncenter alignright',
+            toolbar: toolbarFor(textarea, full),
             toolbar_mode: 'sliding',
             min_height: full ? 360 : 170,
             max_height: full ? 900 : 480,
@@ -207,6 +213,7 @@
                     if (editor.isDirty()) markDirty();
                 });
                 editor.addShortcut('meta+s', 'Save', save);
+                setupBlocks(editor);
                 editor.on('init', function () {
                     editor.getDoc().documentElement.lang = textarea.closest('[lang]').lang;
                     editor.getDoc().documentElement.dataset.theme = document.documentElement.dataset.theme;
@@ -597,6 +604,259 @@
             );
         }
     });
+
+    // --- blueprints ---------------------------------------------------------------------------
+    // Ready-made layout blocks. The server delivers them with example texts in
+    // the language of the content; from then on they are ordinary content.
+    var blueprintDialog = document.getElementById('blueprint-dialog');
+    var blueprintBody = blueprintDialog.querySelector('[data-blueprint-body]');
+    var placeholders = new Set(JSON.parse(document.getElementById('studio-placeholders').textContent));
+    var EXAMPLE_IMAGE = /\/img\/example(\.[0-9a-f]+)?\.svg([?#]|$)/;
+    // The editor that opened the dialog, and where its cursor was.
+    var blueprintTarget = null;
+
+    function openBlueprints(editor) {
+        blueprintTarget = {editor: editor, bookmark: editor.selection.getBookmark(2, true)};
+        blueprintDialog.showModal();
+        if (blueprintBody.querySelector('[data-blueprint]')) return;
+        blueprintBody.textContent = '';
+        fetch(config.blueprintsUrl, {credentials: 'same-origin'})
+            .then(function (response) {
+                if (!response.ok || response.redirected) throw new Error('blueprints');
+                return response.text();
+            })
+            .then(function (html) { blueprintBody.innerHTML = html; })
+            .catch(function () { blueprintBody.textContent = strings.loadFailed; });
+    }
+
+    blueprintDialog.addEventListener('click', function (event) {
+        var filter = event.target.closest('[data-blueprint-filter]');
+        var card = event.target.closest('.studio-blueprint');
+        if (filter) {
+            blueprintBody.querySelectorAll('[data-blueprint-filter]').forEach(function (button) {
+                button.setAttribute('aria-pressed', String(button === filter));
+            });
+            blueprintBody.querySelectorAll('[data-category]').forEach(function (item) {
+                item.hidden = Boolean(filter.dataset.blueprintFilter) && item.dataset.category !== filter.dataset.blueprintFilter;
+            });
+        } else if (card) {
+            blueprintDialog.close();
+            insertBlueprint(blueprintTarget, card.querySelector('[data-blueprint-html]').innerHTML);
+        }
+    });
+
+    function insertBlueprint(target, html) {
+        var editor = target.editor;
+        var block;
+        editor.focus();
+        editor.selection.moveToBookmark(target.bookmark);
+        // Selected text stays; the block goes behind it.
+        editor.selection.collapse(false);
+        editor.undoManager.transact(function () {
+            block = placeBlock(editor, html);
+        });
+        var image = block.querySelector('img');
+        if (image) {
+            editor.selection.select(image);
+            chooseImage(editor, image);
+        } else {
+            selectPlaceholder(editor, block);
+        }
+        block.scrollIntoView({block: 'nearest'});
+        editor.nodeChanged();
+    }
+
+    // Between two paragraphs, or in the middle of one, which is then divided.
+    // Never inside a heading, list, table or another block.
+    function placeBlock(editor, html) {
+        var body = editor.getBody();
+        var holder = editor.getDoc().createElement('div');
+        holder.innerHTML = window.tinymce.html.Serializer({}, editor.schema).serialize(editor.parser.parse(html));
+        var block = holder.firstElementChild;
+        var place = topBlock(editor, editor.selection.getEnd());
+        if (!place) {
+            body.append(block);
+        } else if (editor.dom.isEmpty(place)) {
+            place.replaceWith(block);
+        } else if (place.nodeName !== 'P') {
+            place.after(block);
+        } else {
+            var range = editor.selection.getRng().cloneRange();
+            range.setEndAfter(place);
+            var rest = range.extractContents().firstElementChild;
+            place.after(block);
+            if (rest && !editor.dom.isEmpty(rest)) block.after(rest);
+            if (editor.dom.isEmpty(place)) place.remove();
+        }
+        if (!block.nextElementSibling) {
+            // Room to continue writing. Left empty, it is not saved.
+            block.after(emptyParagraph(editor));
+            editor.studioAddedParagraph = true;
+        }
+        return block;
+    }
+
+    function topBlock(editor, node) {
+        var body = editor.getBody();
+        while (node && node !== body && node.parentNode !== body) node = node.parentNode;
+        return node === body ? null : node;
+    }
+
+    function emptyParagraph(editor) {
+        return editor.dom.create('p', {}, '<br data-mce-bogus="1">');
+    }
+
+    function isBlueprint(editor, node) {
+        return node.nodeType === 1 && node.classList.contains('not-prose') && node.parentNode === editor.getBody();
+    }
+
+    function chooseImage(editor, image) {
+        openImagePicker(function (url, alt) {
+            editor.undoManager.transact(function () {
+                editor.dom.setAttribs(image, {src: url, 'data-mce-src': url, width: null, height: null});
+                // Without a description in the library the example stays and
+                // reminds the author to write one.
+                if (alt) editor.dom.setAttrib(image, 'alt', alt);
+            });
+            editor.focus();
+            editor.selection.select(image);
+            editor.nodeChanged();
+        });
+    }
+
+    function setupBlocks(editor) {
+        var ui = editor.ui.registry;
+        function withBlock(change) {
+            return function () {
+                var block = topBlock(editor, editor.selection.getStart());
+                if (block) editor.undoManager.transact(function () { change(block); });
+                editor.focus();
+                editor.nodeChanged();
+            };
+        }
+        function addParagraph(place) {
+            return withBlock(function (block) {
+                var paragraph = place === 'before' ? block.previousElementSibling : block.nextElementSibling;
+                if (!paragraph || paragraph.nodeName !== 'P' || !editor.dom.isEmpty(paragraph)) {
+                    paragraph = emptyParagraph(editor);
+                    block[place](paragraph);
+                }
+                editor.selection.setCursorLocation(paragraph, 0);
+            });
+        }
+        ui.addButton('blueprint', {
+            icon: 'template', text: strings.blueprint, tooltip: strings.blueprint,
+            onAction: function () { openBlueprints(editor); }
+        });
+        ui.addButton('blockbefore', {text: strings.textBefore, onAction: addParagraph('before')});
+        ui.addButton('blockafter', {text: strings.textAfter, onAction: addParagraph('after')});
+        ui.addButton('blockremove', {
+            icon: 'remove', tooltip: strings.removeBlueprint,
+            onAction: withBlock(function (block) {
+                var next = block.nextElementSibling || block.previousElementSibling || emptyParagraph(editor);
+                block.replaceWith.apply(block, next.parentNode ? [] : [next]);
+                editor.selection.setCursorLocation(next, 0);
+            })
+        });
+        ui.addContextToolbar('blueprint', {
+            predicate: function (node) { return isBlueprint(editor, node); },
+            items: 'blockbefore blockafter | blockremove', position: 'node', scope: 'node'
+        });
+        ui.addButton('chooseimage', {
+            icon: 'gallery', text: strings.chooseImage,
+            onAction: function () { chooseImage(editor, editor.selection.getNode()); }
+        });
+        ui.addButton('describeimage', {
+            icon: 'edit-block', tooltip: strings.describeImage,
+            onAction: function () { editor.execCommand('mceImage'); }
+        });
+
+        // Enter in a list with icons: the new line gets the icon as well.
+        editor.on('NewBlock', function (event) {
+            var item = editor.dom.getParent(event.newBlock, 'li.flex');
+            var previous = item && item.previousElementSibling;
+            var icon = previous && previous.firstElementChild;
+            if (!icon || icon.nodeName !== 'SPAN' || previous.children.length < 2) return;
+            if (item.querySelector('p')) {
+                // The line was divided: only the icon is missing.
+                if (item.firstElementChild.nodeName !== 'SPAN') item.prepend(icon.cloneNode(true));
+                return;
+            }
+            var line = icon.nextElementSibling.cloneNode(false);
+            line.innerHTML = '<br data-mce-bogus="1">';
+            item.replaceChildren(icon.cloneNode(true), line);
+            editor.selection.setCursorLocation(line, 0);
+        });
+        editor.on('GetContent', function (event) {
+            if (event.save && editor.studioAddedParagraph) event.content = event.content.replace(/(\s*<p>&nbsp;<\/p>)+\s*$/, '');
+        });
+        // Typing anywhere in an example text replaces all of it.
+        editor.on('keydown', function (event) {
+            var shortcut = (event.ctrlKey || event.metaKey) && !event.altKey;
+            // 229: on-screen keyboards do not say which character follows.
+            if (shortcut || !(event.key.length === 1 || event.keyCode === 229)) return;
+            var range = editor.selection.getRng();
+            var node = range.startContainer;
+            if (range.collapsed && node.nodeType === Node.TEXT_NODE && isPlaceholder(node.data)) editor.selection.select(node);
+        });
+        var scheduled = false;
+        editor.on('init input change undo redo SetContent', function () {
+            if (scheduled) return;
+            scheduled = true;
+            window.requestAnimationFrame(function () {
+                scheduled = false;
+                if (!editor.removed) showPlaceholders(editor);
+            });
+        });
+    }
+
+    // --- example texts that still have to be replaced
+    function isPlaceholder(text) {
+        return placeholders.has(text.replace(/\s+/g, ' ').trim());
+    }
+
+    function placeholderNodes(editor, root) {
+        var walker = editor.getDoc().createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        var found = [];
+        while (walker.nextNode()) {
+            if (isPlaceholder(walker.currentNode.data)) found.push(walker.currentNode);
+        }
+        return found;
+    }
+
+    function selectPlaceholder(editor, root) {
+        var node = placeholderNodes(editor, root)[0];
+        if (node) editor.selection.select(node);
+    }
+
+    // Highlighted without touching the content, so nothing of it is ever saved.
+    function showPlaceholders(editor) {
+        var frame = editor.getWin();
+        var texts = placeholderNodes(editor, editor.getBody());
+        var count = texts.length;
+        editor.getBody().querySelectorAll('img').forEach(function (image) {
+            count += EXAMPLE_IMAGE.test(image.getAttribute('src')) + isPlaceholder(image.alt);
+        });
+        if (frame.CSS && frame.CSS.highlights) {
+            var highlight = new frame.Highlight();
+            texts.forEach(function (node) {
+                var range = editor.getDoc().createRange();
+                range.selectNodeContents(node);
+                highlight.add(range);
+            });
+            frame.CSS.highlights.set('studio-placeholder', highlight);
+        }
+        var textarea = editor.getElement();
+        var note = textarea.closest('.studio-field').querySelector('[data-placeholder-note]');
+        if (!note) {
+            note = document.createElement('p');
+            note.className = 'text-sm mt-1.5 studio-warn';
+            note.dataset.placeholderNote = '';
+            textarea.closest('.studio-field').append(note);
+        }
+        note.hidden = !count;
+        note.textContent = strings.placeholders + count;
+    }
 
     // --- start -----------------------------------------------------------------------------
     document.querySelectorAll('[data-rows]').forEach(renumber);

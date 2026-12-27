@@ -5,15 +5,23 @@ from django import forms
 from django.template.loader import render_to_string
 from django.utils.safestring import mark_safe
 from django.utils.text import slugify
+from django.utils.translation import ngettext
 
+from core.richtext.blueprints import count_placeholders
 from core.text import visible_text
 
 
 class RichTextWidget(forms.Textarea):
-    """A text area ``static/js/studio-editor.js`` turns into TinyMCE."""
+    """A text area ``static/js/studio-editor.js`` turns into TinyMCE.
 
-    def __init__(self, *, size: str = "full"):
-        super().__init__(attrs={"data-richtext": size, "rows": 6 if size == "compact" else 14})
+    ``blueprints=False`` is for fields whose layout never reaches visitors
+    because only their plain text is shown."""
+
+    def __init__(self, *, size: str = "full", blueprints: bool = True):
+        attrs = {"data-richtext": size, "rows": 6 if size == "compact" else 14}
+        if blueprints:
+            attrs["data-blueprints"] = ""
+        super().__init__(attrs=attrs)
 
 
 class SplitChoices(forms.CheckboxSelectMultiple):
@@ -66,3 +74,16 @@ def clean_richtext(value: str) -> str:
     if any(tag in value.lower() for tag in ("<img", "<table", "<hr", "<iframe", "<video")):
         return value
     return value if visible_text(value).strip() else ""
+
+
+def clean_public_richtext(value: str) -> str:
+    """For texts that are online as soon as they are saved: there is no review
+    to catch a forgotten example text."""
+    value = clean_richtext(value)
+    if count := count_placeholders(value):
+        raise forms.ValidationError(ngettext(
+            "%(count)d example from a blueprint is still in the text. Please replace or remove it.",
+            "%(count)d examples from a blueprint are still in the text. Please replace or remove them.",
+            count,
+        ) % {"count": count})
+    return value

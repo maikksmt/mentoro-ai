@@ -1,7 +1,8 @@
 #!/bin/bash
 # Browser tests of the Studio against a database of their own.
 #   e2e/run.sh                      all flows
-#   e2e/run.sh screenshots <dir>    screenshots of the important pages
+#   e2e/run.sh screenshots <dir>    screenshots of the important pages; names
+#                                   after the folder select some of them
 #   e2e/run.sh serve                only start the site with the demo data
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -30,8 +31,8 @@ for _ in $(seq 60); do
 done
 
 case "${1:-flows}" in
-    flows) node e2e/flows.js ;;
-    screenshots) node e2e/screenshots.js "${2:-e2e-screenshots}" ;;
+    flows) node e2e/flows.js && node e2e/blueprints.js ;;
+    screenshots) node e2e/screenshots.js "${2:-e2e-screenshots}" "${@:3}" ;;
     serve) echo "$E2E_BASE_URL/de/studio/ (stop with Ctrl+C)"; wait $server ;;
     *) echo "Unknown: $1"; exit 2 ;;
 esac

@@ -22,9 +22,10 @@
             <li>{% trans "Use headings in order: heading 2 first, then heading 3 below it." %}</li>
             <li>{% trans "Give links a text that says where they lead, not “click here”." %}</li>
             <li>{% trans "Describe every image, so people who cannot see it get the same information." %}</li>
+            <li>{% trans "Use “Insert blueprint” in the text editor for notices, cards, columns and images with text." %}</li>
             <li>{% trans "Test prompts yourself before you share them." %}</li>
         </ul>
-        <a class="btn mt-4" href="{% url 'studio:layout_examples' %}">{% heroicon_outline "squares-2x2" size=18 aria_hidden="true" %}{% trans "Layout examples to copy" %}</a></section>
+        <a class="btn mt-4" href="{% url 'studio:layout_examples' %}">{% heroicon_outline "squares-2x2" size=18 aria_hidden="true" %}{% trans "See all blueprints" %}</a></section>
     <section aria-labelledby="saving"><h2 id="saving" class="studio-h2">{% trans "Saving and versions" %}</h2>
         <p>{% trans "Your text is stored when you press Save or Ctrl+S (⌘S on a Mac). The Studio warns you before you leave with unsaved changes, and tells you if somebody else saved in the meantime. Every saved version stays in the version history and can be restored." %}</p></section>
     {% if actor.is_editor %}<section aria-labelledby="reviewing"><h2 id="reviewing" class="studio-h2">{% trans "Reviewing" %}</h2>

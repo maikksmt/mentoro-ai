@@ -1,4 +1,4 @@
-{% load static i18n %}
+{% load static i18n studio %}
 {% get_current_language as LANGUAGE_CODE %}
 <script src="{% static 'tinymce/tinymce.min.js' %}" defer></script>
 <script src="{% static 'js/studio-editor.js' %}" defer
@@ -7,7 +7,9 @@
         data-content-css="{% static 'css/output.css' %},{% static 'css/tinymce-editor.css' %}"
         data-upload-url="{% url 'studio:media_upload' %}"
         data-picker-url="{% url 'studio:media_picker' %}"
+        data-blueprints-url="{% url 'studio:blueprint_picker' %}?content={{ language }}"
         data-links-url="{% url 'studio:link_targets' %}?content={{ language }}"></script>
+{% placeholder_texts as placeholders %}{{ placeholders|json_script:"studio-placeholders" }}
 <script id="studio-strings" type="application/json">{
     "uploadFailed": "{% filter escapejs %}{% trans "The image could not be uploaded." %}{% endfilter %}",
     "loadFailed": "{% filter escapejs %}{% trans "That did not work. Please try again." %}{% endfilter %}",
@@ -16,6 +18,13 @@
     "removed": "{% filter escapejs %}{% trans "Removed. It is deleted when you save." %}{% endfilter %}",
     "undo": "{% filter escapejs %}{% trans "Undo" %}{% endfilter %}",
     "saveFirst": "{% filter escapejs %}{% trans "Please save your changes first." %}{% endfilter %}",
+    "blueprint": "{% filter escapejs %}{% trans "Insert blueprint" %}{% endfilter %}",
+    "textBefore": "{% filter escapejs %}{% trans "Text above" %}{% endfilter %}",
+    "textAfter": "{% filter escapejs %}{% trans "Text below" %}{% endfilter %}",
+    "removeBlueprint": "{% filter escapejs %}{% trans "Remove block" %}{% endfilter %}",
+    "chooseImage": "{% filter escapejs %}{% trans "Choose image" %}{% endfilter %}",
+    "describeImage": "{% filter escapejs %}{% trans "Description and size" %}{% endfilter %}",
+    "placeholders": "{% filter escapejs %}{% trans "Still to replace (highlighted): " %}{% endfilter %}",
     "headings": "{% filter escapejs %}{% trans "Headings" %}{% endfilter %}",
     "heading": "{% filter escapejs %}{% trans "Heading" %}{% endfilter %}",
     "paragraph": "{% filter escapejs %}{% trans "Paragraph" %}{% endfilter %}",

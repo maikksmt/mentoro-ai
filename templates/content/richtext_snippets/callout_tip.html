@@ -1,10 +1,8 @@
-<div class="not-prose alert alert-info my-6">
+{% load i18n %}
+<div class="not-prose alert alert-soft alert-info text-base-content my-6">
     <span class="text-2xl">💡</span>
-    <div>
-        <p class="font-semibold text-base">Tip</p>
-        <p class="text-base">
-            Start with one concrete problem – for example “summarise my notes” –
-            instead of trying to use AI for everything at once.
-        </p>
+    <div class="min-w-0">
+        <p class="font-semibold text-base">{% trans "Tip" %}</p>
+        <p class="text-base">{% trans "A tip that saves readers time or trouble, in one or two sentences." %}</p>
     </div>
 </div>

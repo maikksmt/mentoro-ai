@@ -22,11 +22,13 @@ from core.editorial_actions import (
     apply_editorial_action,
 )
 from core.editorial_content import lock_content, workflow_token
+from core.editorial_payload import build_editorial_payload
 from core.review_binding import (
     invalidate_editorial_review_state,
     validate_approved_binding,
     validate_review_binding,
 )
+from core.richtext.blueprints import has_placeholders
 from core.services import forget_public_inventory
 from prompts.models import Prompt
 from prompts.review_approval import PromptReviewApprovalError, approve_prompt_review
@@ -47,6 +49,7 @@ class Refusal(StrEnum):
     INCOMPLETE = "incomplete"
     STARTER_CONFLICT = "starter_conflict"
     SLUG_CONFLICT = "slug_conflict"
+    PLACEHOLDERS = "placeholders"
 
 
 class WorkflowRefused(Exception):
@@ -69,6 +72,9 @@ _OFFERED = {
     "published": (EditorialAction.ARCHIVE,),
     "archived": (EditorialAction.RESTORE_TO_DRAFT,),
 }
+
+#: Example texts and images of a blueprint must not get any further than a draft.
+_TOWARDS_VISITORS = (EditorialAction.SUBMIT_FOR_REVIEW, EditorialAction.APPROVE, EditorialAction.PUBLISH)
 
 _REFUSALS = {
     "permission_denied": Refusal.PERMISSION,
@@ -146,6 +152,8 @@ def perform(obj, action: EditorialAction, *, actor, token: str, note: str = ""):
                 raise WorkflowRefused(Refusal.NOTE_REQUIRED)
             if action == EditorialAction.SUBMIT_FOR_REVIEW and incomplete_languages(locked):
                 raise WorkflowRefused(Refusal.INCOMPLETE)
+            if action in _TOWARDS_VISITORS and has_placeholders(build_editorial_payload(locked)):
+                raise WorkflowRefused(Refusal.PLACEHOLDERS)
             if action == EditorialAction.PUBLISH:
                 if _starter_conflict(locked):
                     raise WorkflowRefused(Refusal.STARTER_CONFLICT)

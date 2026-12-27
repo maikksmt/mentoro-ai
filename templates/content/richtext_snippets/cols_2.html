@@ -1,14 +1,11 @@
-<div class="not-prose grid gap-6 md:grid-cols-2 my-8">
-    <div class="space-y-2">
-        <p class="text-lg font-semibold">What AI is good at</p>
-        <p>
-            Pattern recognition, language, images, routine tasks, fast suggestions.
-        </p>
+{% load i18n %}
+<div class="not-prose flex flex-wrap gap-6 my-8">
+    <div class="min-w-0 grow hyphens-auto basis-[calc((26rem-100%)*999)] space-y-2">
+        <p class="text-lg font-semibold">{% trans "Heading of column 1" %}</p>
+        <p>{% trans "Text of this column in one or two sentences." %}</p>
     </div>
-    <div class="space-y-2">
-        <p class="text-lg font-semibold">What humans are good at</p>
-        <p>
-            Context, values, empathy, long-term thinking and responsibility.
-        </p>
+    <div class="min-w-0 grow hyphens-auto basis-[calc((26rem-100%)*999)] space-y-2">
+        <p class="text-lg font-semibold">{% trans "Heading of column 2" %}</p>
+        <p>{% trans "Text of this column in one or two sentences." %}</p>
     </div>
 </div>

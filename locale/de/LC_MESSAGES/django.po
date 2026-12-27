@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 01:11+0100\n"
+"POT-Creation-Date: 2026-12-27 03:12+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,10 +40,11 @@ msgid "Slug"
 msgstr "Slug"
 
 #: catalog/models.py:22 glossary/models.py:16
+#: templates/studio/blueprints/picker.html:2
 msgid "Category"
 msgstr "Kategorie"
 
-#: catalog/models.py:23 studio/documents.py:131 studio/forms/content.py:151
+#: catalog/models.py:23 studio/documents.py:142 studio/forms/content.py:157
 #: studio/forms/reference.py:53 studio/views/reference.py:436
 #: templates/catalog/tool_detail.html:62 templates/catalog/tool_list.html:136
 #: templates/studio/base.html:66
@@ -144,7 +145,7 @@ msgstr ""
 "Aufgaben zu optimieren."
 
 #: compare/models.py:141 guides/models.py:82 guides/models.py:235
-#: guides/models.py:325 prompts/models.py:65 studio/documents.py:58
+#: guides/models.py:325 prompts/models.py:65 studio/documents.py:69
 #: studio/forms/content.py:44 templates/ops/seo_check.html:41
 #: templates/studio/content/list.html:42 usecases/models.py:99
 msgid "Title"
@@ -204,7 +205,7 @@ msgstr "Etikett / Überschrift"
 msgid "Optional headline for this tool within the comparison."
 msgstr "Optionale Überschrift für dieses Tool im Vergleich."
 
-#: compare/models.py:342 studio/documents.py:66 studio/forms/content.py:52
+#: compare/models.py:342 studio/documents.py:77 studio/forms/content.py:52
 msgid "Summary"
 msgstr "Zusammenfassung"
 
@@ -354,6 +355,199 @@ msgstr "Redaktionelle Benachrichtigung"
 msgid "Editorial notifications"
 msgstr "Redaktionelle Benachrichtigungen"
 
+#: core/richtext/blueprints.py:48
+msgid "Image and text"
+msgstr "Bild und Text"
+
+#: core/richtext/blueprints.py:49
+msgid "Cards"
+msgstr "Karten"
+
+#: core/richtext/blueprints.py:50
+msgid "Columns"
+msgstr "Spalten"
+
+#: core/richtext/blueprints.py:51
+msgid "Notices"
+msgstr "Hinweise"
+
+#: core/richtext/blueprints.py:52
+msgid "Info boxes"
+msgstr "Infoboxen"
+
+#: core/richtext/blueprints.py:53
+msgid "Lists"
+msgstr "Listen"
+
+#: core/richtext/blueprints.py:54
+msgid "Openers"
+msgstr "Auftakt"
+
+#: core/richtext/blueprints.py:58
+msgid "Image left, text right"
+msgstr "Bild links, Text rechts"
+
+#: core/richtext/blueprints.py:59
+msgid "Explains a picture or screenshot right beside it."
+msgstr "Erklärt ein Bild oder einen Screenshot direkt daneben."
+
+#: core/richtext/blueprints.py:60
+msgid "Image right, text left"
+msgstr "Bild rechts, Text links"
+
+#: core/richtext/blueprints.py:61
+msgid "When the text matters more than the picture."
+msgstr "Wenn der Text wichtiger ist als das Bild."
+
+#: core/richtext/blueprints.py:62
+msgid "Image above, text below"
+msgstr "Bild oben, Text unten"
+
+#: core/richtext/blueprints.py:63
+msgid "For diagrams and pictures that need the full width."
+msgstr "Für Diagramme und Bilder, die die ganze Breite brauchen."
+
+#: core/richtext/blueprints.py:64
+msgid "Two cards with lists"
+msgstr "Zwei Karten mit Listen"
+
+#: core/richtext/blueprints.py:65
+msgid "Puts two sides next to each other, such as pros and cons."
+msgstr "Stellt zwei Seiten gegenüber, zum Beispiel Vor- und Nachteile."
+
+#: core/richtext/blueprints.py:66
+msgid "Three cards"
+msgstr "Drei Karten"
+
+#: core/richtext/blueprints.py:67
+msgid "Three equal points, such as benefits or options."
+msgstr "Drei gleichwertige Punkte, zum Beispiel Vorteile oder Möglichkeiten."
+
+#: core/richtext/blueprints.py:68
+msgid "Two columns"
+msgstr "Zwei Spalten"
+
+#: core/richtext/blueprints.py:69
+msgid "Two short texts that belong together, without a frame."
+msgstr "Zwei kurze Texte, die zusammengehören, ohne Rahmen."
+
+#: core/richtext/blueprints.py:70
+msgid "Three columns"
+msgstr "Drei Spalten"
+
+#: core/richtext/blueprints.py:71
+msgid "Three steps or aspects at a glance."
+msgstr "Drei Schritte oder Aspekte auf einen Blick."
+
+#: core/richtext/blueprints.py:72
+msgid "Four columns"
+msgstr "Vier Spalten"
+
+#: core/richtext/blueprints.py:73
+msgid "Four keywords with a very short explanation each."
+msgstr "Vier Stichworte mit je einer sehr kurzen Erklärung."
+
+#: core/richtext/blueprints.py:74
+msgid "Notice"
+msgstr "Hinweis"
+
+#: core/richtext/blueprints.py:75
+msgid "Background readers should know, without urgency."
+msgstr "Hintergrundwissen für Leser, ohne Dringlichkeit."
+
+#: core/richtext/blueprints.py:76
+msgid "Tip, highlighted"
+msgstr "Tipp, hervorgehoben"
+
+#: core/richtext/blueprints.py:77
+msgid "A tip that should catch the eye while skimming."
+msgstr "Ein Tipp, der beim Überfliegen auffallen soll."
+
+#: core/richtext/blueprints.py:78
+msgid "Warning box"
+msgstr "Warnung"
+
+#: core/richtext/blueprints.py:79
+msgid "Risks such as data loss, privacy or costs. Use it sparingly."
+msgstr ""
+"Risiken wie Datenverlust, Datenschutz oder Kosten. Bitte sparsam einsetzen."
+
+#: core/richtext/blueprints.py:80
+msgid "Tip, framed"
+msgstr "Tipp, gerahmt"
+
+#: core/richtext/blueprints.py:81
+msgid "A quieter tip that adds to the text."
+msgstr "Ein ruhigerer Tipp, der den Text ergänzt."
+
+#: core/richtext/blueprints.py:82
+msgid "Example box"
+msgstr "Beispiel"
+
+#: core/richtext/blueprints.py:83
+msgid "Sets a sample prompt or a situation apart from the explanation."
+msgstr "Hebt einen Beispiel-Prompt oder eine Situation von der Erklärung ab."
+
+#: core/richtext/blueprints.py:84
+msgid "Key takeaway box"
+msgstr "Merksatz"
+
+#: core/richtext/blueprints.py:85
+msgid "The most important sentence, at the end of a section."
+msgstr "Der wichtigste Satz am Ende eines Abschnitts."
+
+#: core/richtext/blueprints.py:86
+msgid "Checklist"
+msgstr "Checkliste"
+
+#: core/richtext/blueprints.py:87
+msgid "Things readers can tick off one after the other."
+msgstr "Punkte, die Leser nacheinander abhaken können."
+
+#: core/richtext/blueprints.py:88
+msgid "List with icons"
+msgstr "Liste mit Symbolen"
+
+#: core/richtext/blueprints.py:89
+msgid "Several points with a heading and an explanation each."
+msgstr "Mehrere Punkte mit je einer Überschrift und Erklärung."
+
+#: core/richtext/blueprints.py:90
+msgid "Mini hero"
+msgstr "Mini-Hero"
+
+#: core/richtext/blueprints.py:91
+msgid "Opens a new part of a long text. Not a replacement for a heading."
+msgstr ""
+"Eröffnet einen neuen Teil eines langen Textes. Kein Ersatz für eine "
+"Überschrift."
+
+#: core/richtext/blueprints.py:96
+#: templates/content/richtext_snippets/callout_note.html:5
+msgid "Good to know"
+msgstr "Gut zu wissen"
+
+#: core/richtext/blueprints.py:97
+#: templates/content/richtext_snippets/callout_tip.html:5
+#: templates/content/richtext_snippets/infobox_tip.html:3
+msgid "Tip"
+msgstr "Tipp"
+
+#: core/richtext/blueprints.py:98
+#: templates/content/richtext_snippets/callout_warning.html:5
+msgid "Warning"
+msgstr "Achtung"
+
+#: core/richtext/blueprints.py:99
+#: templates/content/richtext_snippets/infobox_example.html:3
+msgid "Example"
+msgstr "Beispiel"
+
+#: core/richtext/blueprints.py:100
+#: templates/content/richtext_snippets/infobox_key_takeaway.html:3
+msgid "Key takeaway"
+msgstr "Das Wichtigste"
+
 #: core/seo/context.py:13
 msgid ""
 "MentoroAI provides curated AI guides, prompts, tool overviews, comparisons, "
@@ -400,7 +594,7 @@ msgstr ""
 "Verstehen Sie Schlüsselbegriffe in KI, maschinellem Lernen und "
 "Datenwissenschaft mit klaren, anfängerfreundlichen Definitionen."
 
-#: guides/models.py:91 studio/documents.py:135 studio/forms/content.py:153
+#: guides/models.py:91 studio/documents.py:146 studio/forms/content.py:159
 msgid "Starter guide"
 msgstr "Starter Leitfaden"
 
@@ -411,7 +605,7 @@ msgstr ""
 "Homepage verwendet."
 
 #: guides/models.py:99 search/presentation.py:31 studio/content_types.py:40
-#: studio/views/content.py:423 templates/partials/_editorial_card.html:7
+#: studio/views/content.py:427 templates/partials/_editorial_card.html:7
 msgid "Guide"
 msgstr "Leitfaden"
 
@@ -540,7 +734,7 @@ msgid "Select the AI tool for which this prompt has been optimized."
 msgstr "Wähle das KI-Tool aus, für das dieser Prompt optimiert wurde."
 
 #: prompts/models.py:81 prompts/views.py:203 search/presentation.py:32
-#: studio/content_types.py:51 studio/views/content.py:423
+#: studio/content_types.py:51 studio/views/content.py:427
 #: templates/partials/_editorial_card.html:9
 #: templates/prompts/prompt_detail.html:52
 msgid "Prompt"
@@ -579,7 +773,7 @@ msgid "Tools"
 msgstr "Tools"
 
 #: search/presentation.py:34 studio/content_types.py:62
-#: studio/views/content.py:423 templates/partials/_editorial_card.html:11
+#: studio/views/content.py:427 templates/partials/_editorial_card.html:11
 #: usecases/views.py:222
 msgid "Use case"
 msgstr "Anwendungsfall"
@@ -591,7 +785,7 @@ msgid "Use cases"
 msgstr "Anwendungsfälle"
 
 #: search/presentation.py:37 studio/content_types.py:73
-#: studio/views/content.py:424 templates/partials/_editorial_card.html:13
+#: studio/views/content.py:428 templates/partials/_editorial_card.html:13
 msgid "Comparison"
 msgstr "Vergleich"
 
@@ -707,117 +901,117 @@ msgstr "Neuer Vergleich"
 msgid "Compare AI tools side by side, with strengths and weaknesses."
 msgstr "KI-Tools nebeneinander vergleichen, mit Stärken und Schwächen."
 
-#: studio/documents.py:59 studio/forms/content.py:45
+#: studio/documents.py:70 studio/forms/content.py:45
 #: studio/forms/reference.py:49 studio/forms/reference.py:261
 #: studio/forms/reference.py:307 studio/forms/reference.py:381
 #: templates/studio/content/editor.html:110
 msgid "Web address"
 msgstr "Webadresse"
 
-#: studio/documents.py:60 studio/forms/content.py:46
+#: studio/documents.py:71 studio/forms/content.py:46
 msgid "Audience"
 msgstr "Zielgruppe"
 
-#: studio/documents.py:61 studio/forms/content.py:47
+#: studio/documents.py:72 studio/forms/content.py:47
 msgid "Introduction"
 msgstr "Einleitung"
 
-#: studio/documents.py:62 studio/forms/content.py:48
+#: studio/documents.py:73 studio/forms/content.py:48
 msgid "Main text"
 msgstr "Haupttext"
 
-#: studio/documents.py:63 studio/forms/content.py:49
+#: studio/documents.py:74 studio/forms/content.py:49
 msgid "Closing"
 msgstr "Abschluss"
 
-#: studio/documents.py:64 studio/forms/content.py:50
+#: studio/documents.py:75 studio/forms/content.py:50
 msgid "Short text"
 msgstr "Kurztext"
 
-#: studio/documents.py:65 studio/forms/content.py:51
-#: templates/studio/partials/editor_assets.html:20
+#: studio/documents.py:76 studio/forms/content.py:51
+#: templates/studio/partials/editor_assets.html:29
 msgid "Heading"
 msgstr "Überschrift"
 
-#: studio/documents.py:67 studio/forms/content.py:53
+#: studio/documents.py:78 studio/forms/content.py:53
 #: templates/compare/comparison_detail.html:84
 msgid "Strengths"
 msgstr "Stärken"
 
-#: studio/documents.py:68 studio/forms/content.py:54
+#: studio/documents.py:79 studio/forms/content.py:54
 msgid "Weaknesses"
 msgstr "Schwächen"
 
-#: studio/documents.py:69 studio/forms/content.py:55
+#: studio/documents.py:80 studio/forms/content.py:55
 msgid "Special features"
 msgstr "Besonderheiten"
 
-#: studio/documents.py:101
+#: studio/documents.py:112
 msgid "Order of sections"
 msgstr "Reihenfolge der Abschnitte"
 
-#: studio/documents.py:106
+#: studio/documents.py:117
 #, python-format
 msgid "Section %(number)s"
 msgstr "Abschnitt %(number)s"
 
-#: studio/documents.py:110
+#: studio/documents.py:121
 #, python-format
 msgid "%(section)s, link %(number)s"
 msgstr "%(section)s, Link %(number)s"
 
-#: studio/documents.py:112
+#: studio/documents.py:123
 msgid "Target"
 msgstr "Ziel"
 
-#: studio/documents.py:114
+#: studio/documents.py:125
 msgid "Visibility"
 msgstr "Sichtbarkeit"
 
-#: studio/documents.py:114
+#: studio/documents.py:125
 msgid "hidden"
 msgstr "ausgeblendet"
 
-#: studio/documents.py:119
+#: studio/documents.py:130
 msgid "Order of tools"
 msgstr "Reihenfolge der Tools"
 
-#: studio/documents.py:120 studio/documents.py:124
+#: studio/documents.py:131 studio/documents.py:135
 msgid "deleted tool"
 msgstr "gelöschtes Tool"
 
-#: studio/documents.py:129 studio/forms/content.py:150
+#: studio/documents.py:140 studio/forms/content.py:156
 #: studio/views/reference.py:384 templates/studio/base.html:65
 msgid "AI tools"
 msgstr "KI-Tools"
 
-#: studio/documents.py:133 studio/forms/content.py:152
+#: studio/documents.py:144 studio/forms/content.py:158
 #: studio/forms/reference.py:54 studio/views/reference.py:473
 #: templates/studio/base.html:67
 msgid "Tags"
 msgstr "Schlagwörter"
 
-#: studio/documents.py:135 studio/reference_documents.py:34
+#: studio/documents.py:146 studio/reference_documents.py:34
 msgid "yes"
 msgstr "ja"
 
-#: studio/documents.py:150 studio/documents.py:154
+#: studio/documents.py:161 studio/documents.py:165
 msgid "Note"
 msgstr "Notiz"
 
-#: studio/documents.py:150
+#: studio/documents.py:161
 msgid "not recorded in this version"
 msgstr "in dieser Version nicht aufgezeichnet"
 
-#: studio/documents.py:154 studio/reference_documents.py:45
+#: studio/documents.py:165 studio/reference_documents.py:45
 msgid "not translated yet"
 msgstr "noch nicht übersetzt"
 
-#: studio/documents.py:161
+#: studio/documents.py:172
 msgid "(not translated)"
 msgstr "(nicht übersetzt)"
 
-#: studio/documents.py:171
+#: studio/documents.py:182
 msgid "no longer available"
 msgstr "nicht mehr verfügbar"
 
@@ -867,19 +1061,19 @@ msgstr "Der Prompt selbst, genau so, wie Leser ihn kopieren sollen."
 msgid "Optional: how to adapt the prompt, or what to watch out for."
 msgstr "Freiwillig: wie man den Prompt anpasst oder worauf man achten sollte."
 
-#: studio/forms/content.py:114 studio/forms/reference.py:350
+#: studio/forms/content.py:117 studio/forms/reference.py:350
 msgid "This address is already in use. Please choose another one."
 msgstr "Diese Adresse wird bereits verwendet. Bitte wählen Sie eine andere."
 
-#: studio/forms/content.py:182
+#: studio/forms/content.py:188
 msgid "Helps readers find the guide."
 msgstr "Hilft Lesern, den Leitfaden zu finden."
 
-#: studio/forms/content.py:183
+#: studio/forms/content.py:189
 msgid "AI tools the guide deals with."
 msgstr "KI-Tools, um die es im Leitfaden geht."
 
-#: studio/forms/content.py:184
+#: studio/forms/content.py:190
 msgid ""
 "Shown first in the guide list and linked on the homepage. Only one published"
 " guide can be the starter guide."
@@ -888,75 +1082,90 @@ msgstr ""
 "verlinkt. Nur ein veröffentlichter Leitfaden kann der Einstiegsleitfaden "
 "sein."
 
-#: studio/forms/content.py:195
+#: studio/forms/content.py:201
 msgid "AI tools this prompt was written for."
 msgstr "KI-Tools, für die dieser Prompt geschrieben wurde."
 
-#: studio/forms/content.py:196 studio/forms/reference.py:63
+#: studio/forms/content.py:202 studio/forms/reference.py:63
 msgid "Keywords, separated by commas."
 msgstr "Schlagwörter, durch Kommas getrennt."
 
-#: studio/forms/content.py:206
+#: studio/forms/content.py:212
 msgid "AI tools used in this use case."
 msgstr "KI-Tools, die in diesem Anwendungsfall vorkommen."
 
-#: studio/forms/content.py:220
+#: studio/forms/content.py:226
 msgid "Headline of this section."
 msgstr "Überschrift dieses Abschnitts."
 
-#: studio/forms/content.py:221 templates/studio/partials/editor_assets.html:23
+#: studio/forms/content.py:227 templates/studio/partials/editor_assets.html:32
 msgid "Text"
 msgstr "Text"
 
-#: studio/forms/content.py:225
+#: studio/forms/content.py:231
 msgid "Link text"
 msgstr "Linktext"
 
-#: studio/forms/content.py:226
+#: studio/forms/content.py:232
 msgid "Taken from the linked page if you leave it empty."
 msgstr "Wird von der verlinkten Seite übernommen, wenn das Feld leer bleibt."
 
-#: studio/forms/content.py:260
+#: studio/forms/content.py:266
 msgid "Address of another website"
 msgstr "Adresse einer anderen Website"
 
-#: studio/forms/content.py:263
+#: studio/forms/content.py:269
 msgid "Show on the page"
 msgstr "Auf der Seite anzeigen"
 
-#: studio/forms/content.py:290
+#: studio/forms/content.py:296
 msgid "Page that is not online"
 msgstr "Seite, die nicht online ist"
 
-#: studio/forms/content.py:305
+#: studio/forms/content.py:311
 msgid "Please choose the linked page again."
 msgstr "Bitte wählen Sie die verlinkte Seite erneut aus."
 
-#: studio/forms/content.py:308
+#: studio/forms/content.py:314
 msgid "Only pages that are online can be linked."
 msgstr "Es können nur Seiten verlinkt werden, die online sind."
 
-#: studio/forms/content.py:320
+#: studio/forms/content.py:326
 msgid "Choose either a page on MentoroAI or an address, not both."
 msgstr ""
 "Wählen Sie entweder eine Seite auf MentoroAI oder eine Adresse, nicht "
 "beides."
 
-#: studio/forms/content.py:322
+#: studio/forms/content.py:328
 msgid "Choose a page on MentoroAI or enter an address."
 msgstr "Wählen Sie eine Seite auf MentoroAI oder geben Sie eine Adresse ein."
 
-#: studio/forms/content.py:327
+#: studio/forms/content.py:333
 msgid "Please enter a link text."
 msgstr "Bitte geben Sie einen Linktext ein."
 
-#: studio/forms/content.py:350 studio/views/content.py:424
+#: studio/forms/content.py:356 studio/views/content.py:428
 msgid "AI tool"
 msgstr "KI-Tool"
 
-#: studio/forms/content.py:544
+#: studio/forms/content.py:550
 msgid "This tool is already part of the comparison."
 msgstr "Dieses Tool ist bereits Teil des Vergleichs."
+
+#: studio/forms/fields.py:85
+#, python-format
+msgid ""
+"%(count)d example from a blueprint is still in the text. Please replace or "
+"remove it."
+msgid_plural ""
+"%(count)d examples from a blueprint are still in the text. Please replace or"
+" remove them."
+msgstr[0] ""
+"%(count)d Beispiel aus einer Blaupause steht noch im Text. Bitte ersetzen "
+"oder entfernen Sie es."
+msgstr[1] ""
+"%(count)d Beispiele aus einer Blaupause stehen noch im Text. Bitte ersetzen "
+"oder entfernen Sie sie."
 
 #: studio/forms/reference.py:26
 msgid ""
@@ -1126,7 +1335,7 @@ msgstr "Wieder in Ihren Entwürfen."
 msgid "You cannot do this with this content."
 msgstr "Das ist mit diesem Inhalt nicht möglich."
 
-#: studio/messages.py:20 studio/views/content.py:390
+#: studio/messages.py:20 studio/views/content.py:394
 #: studio/views/reference.py:324 studio/views/revisions.py:121
 msgid ""
 "Something changed since you opened this page. Please check the current state"
@@ -1181,6 +1390,15 @@ msgid ""
 msgstr ""
 "Die Webadresse wird bereits von einer anderen veröffentlichten Seite "
 "verwendet. Bitte ändern Sie sie."
+
+#: studio/messages.py:28
+msgid ""
+"Example texts or images from a blueprint are still in the content. Please "
+"replace or remove them first. “Next step” shows where they are."
+msgstr ""
+"Der Inhalt enthält noch Beispieltexte oder Beispielbilder aus einer "
+"Blaupause. Bitte ersetzen oder entfernen Sie sie zuerst. Unter „Nächster "
+"Schritt“ sehen Sie, wo sie stehen."
 
 #: studio/reference_documents.py:34
 msgid "no"
@@ -1263,39 +1481,39 @@ msgstr "online"
 msgid "saved, not online"
 msgstr "gespeichert, nicht online"
 
-#: studio/templatetags/studio.py:43
+#: studio/templatetags/studio.py:55
 msgid "nobody"
 msgstr "niemand"
 
-#: studio/views/content.py:130 templates/studio/content/next_step.html:22
+#: studio/views/content.py:134 templates/studio/content/next_step.html:29
 msgid "Review"
 msgstr "Prüfen"
 
-#: studio/views/content.py:131 templates/studio/content/next_step.html:12
+#: studio/views/content.py:135 templates/studio/content/next_step.html:19
 msgid "Submit"
 msgstr "Einreichen"
 
-#: studio/views/content.py:131 templates/studio/content/next_step.html:17
+#: studio/views/content.py:135 templates/studio/content/next_step.html:24
 msgid "Publish"
 msgstr "Veröffentlichen"
 
-#: studio/views/content.py:131 templates/studio/content/next_step.html:26
+#: studio/views/content.py:135 templates/studio/content/next_step.html:33
 #: templates/studio/reviews/detail.html:27
 msgid "Approve"
 msgstr "Freigeben"
 
-#: studio/views/content.py:139
+#: studio/views/content.py:143
 #, python-format
 msgid "Nothing was saved yet: %(count)d field needs your attention."
 msgid_plural "Nothing was saved yet: %(count)d fields need your attention."
 msgstr[0] "Noch nicht gespeichert: %(count)d Feld muss korrigiert werden."
 msgstr[1] "Noch nicht gespeichert: %(count)d Felder müssen korrigiert werden."
 
-#: studio/views/content.py:184
+#: studio/views/content.py:188
 msgid "Saved as a draft."
 msgstr "Als Entwurf gespeichert."
 
-#: studio/views/content.py:216
+#: studio/views/content.py:220
 msgid ""
 "Saved as a draft. The published version stays online until you publish "
 "again."
@@ -1303,7 +1521,7 @@ msgstr ""
 "Als Entwurf gespeichert. Die veröffentlichte Fassung bleibt online, bis Sie "
 "erneut veröffentlichen."
 
-#: studio/views/content.py:218
+#: studio/views/content.py:222
 msgid ""
 "Saved. Because the content changed, it is a draft again and needs a new "
 "review."
@@ -1311,37 +1529,37 @@ msgstr ""
 "Gespeichert. Weil sich der Inhalt geändert hat, ist er wieder ein Entwurf "
 "und braucht eine neue Prüfung."
 
-#: studio/views/content.py:221 studio/views/media.py:228
+#: studio/views/content.py:225 studio/views/media.py:228
 #: studio/views/reference.py:195
 msgid "Saved."
 msgstr "Gespeichert."
 
-#: studio/views/content.py:223
+#: studio/views/content.py:227
 msgid "Nothing changed, everything is already saved."
 msgstr "Es gab keine Änderungen, alles ist bereits gespeichert."
 
-#: studio/views/content.py:261
+#: studio/views/content.py:265
 msgid "Taken back. You can continue editing."
 msgstr "Zurückgeholt. Sie können weiter daran arbeiten."
 
-#: studio/views/content.py:303
+#: studio/views/content.py:307
 msgid "This language version is not online."
 msgstr "Diese Sprachfassung ist nicht online."
 
-#: studio/views/content.py:364
+#: studio/views/content.py:368
 #, python-format
 msgid "“%(title)s” was deleted."
 msgstr "„%(title)s“ wurde gelöscht."
 
-#: studio/views/content.py:380
+#: studio/views/content.py:384
 msgid "The last language version cannot be removed."
 msgstr "Die letzte Sprachfassung kann nicht entfernt werden."
 
-#: studio/views/content.py:392
+#: studio/views/content.py:396
 msgid "Language version removed."
 msgstr "Sprachfassung entfernt."
 
-#: studio/views/dashboard.py:61
+#: studio/views/dashboard.py:64
 msgid "Feedback marked as read."
 msgstr "Feedback als gelesen markiert."
 
@@ -2657,6 +2875,164 @@ msgstr "Ausgewählte Tools"
 msgid "View roadmap"
 msgstr "Roadmap anzeigen"
 
+#: templates/content/richtext_snippets/callout_note.html:6
+msgid "The point readers should keep in mind, in one or two sentences."
+msgstr "Das sollten Leser im Hinterkopf behalten, in ein bis zwei Sätzen."
+
+#: templates/content/richtext_snippets/callout_tip.html:6
+msgid "A tip that saves readers time or trouble, in one or two sentences."
+msgstr "Ein Tipp, der Lesern Zeit oder Ärger spart, in ein bis zwei Sätzen."
+
+#: templates/content/richtext_snippets/callout_warning.html:6
+msgid "What can go wrong, and how readers avoid it."
+msgstr "Was schiefgehen kann und wie Leser es vermeiden."
+
+#: templates/content/richtext_snippets/cards_2col.html:4
+#: templates/content/richtext_snippets/cards_3col.html:4
+msgid "Heading of card 1"
+msgstr "Überschrift der Karte 1"
+
+#: templates/content/richtext_snippets/cards_2col.html:6
+#: templates/content/richtext_snippets/cards_2col.html:14
+msgid "First point of this list"
+msgstr "Erster Punkt dieser Liste"
+
+#: templates/content/richtext_snippets/cards_2col.html:7
+#: templates/content/richtext_snippets/cards_2col.html:15
+msgid "Second point of this list"
+msgstr "Zweiter Punkt dieser Liste"
+
+#: templates/content/richtext_snippets/cards_2col.html:8
+#: templates/content/richtext_snippets/cards_2col.html:16
+msgid "Third point of this list"
+msgstr "Dritter Punkt dieser Liste"
+
+#: templates/content/richtext_snippets/cards_2col.html:12
+#: templates/content/richtext_snippets/cards_3col.html:8
+msgid "Heading of card 2"
+msgstr "Überschrift der Karte 2"
+
+#: templates/content/richtext_snippets/cards_3col.html:5
+#: templates/content/richtext_snippets/cards_3col.html:9
+#: templates/content/richtext_snippets/cards_3col.html:13
+msgid "One thought in one or two sentences."
+msgstr "Ein Gedanke in ein bis zwei Sätzen."
+
+#: templates/content/richtext_snippets/cards_3col.html:12
+msgid "Heading of card 3"
+msgstr "Überschrift der Karte 3"
+
+#: templates/content/richtext_snippets/checklist.html:5
+msgid "First step readers can tick off"
+msgstr "Erster Schritt zum Abhaken"
+
+#: templates/content/richtext_snippets/checklist.html:9
+msgid "Second step readers can tick off"
+msgstr "Zweiter Schritt zum Abhaken"
+
+#: templates/content/richtext_snippets/checklist.html:13
+msgid "Third step readers can tick off"
+msgstr "Dritter Schritt zum Abhaken"
+
+#: templates/content/richtext_snippets/cols_2.html:4
+#: templates/content/richtext_snippets/cols_3.html:4
+#: templates/content/richtext_snippets/cols_4.html:4
+msgid "Heading of column 1"
+msgstr "Überschrift der Spalte 1"
+
+#: templates/content/richtext_snippets/cols_2.html:5
+#: templates/content/richtext_snippets/cols_2.html:9
+#: templates/content/richtext_snippets/cols_3.html:5
+#: templates/content/richtext_snippets/cols_3.html:9
+#: templates/content/richtext_snippets/cols_3.html:13
+msgid "Text of this column in one or two sentences."
+msgstr "Text dieser Spalte in ein bis zwei Sätzen."
+
+#: templates/content/richtext_snippets/cols_2.html:8
+#: templates/content/richtext_snippets/cols_3.html:8
+#: templates/content/richtext_snippets/cols_4.html:8
+msgid "Heading of column 2"
+msgstr "Überschrift der Spalte 2"
+
+#: templates/content/richtext_snippets/cols_3.html:12
+#: templates/content/richtext_snippets/cols_4.html:12
+msgid "Heading of column 3"
+msgstr "Überschrift der Spalte 3"
+
+#: templates/content/richtext_snippets/cols_4.html:5
+#: templates/content/richtext_snippets/cols_4.html:9
+#: templates/content/richtext_snippets/cols_4.html:13
+#: templates/content/richtext_snippets/cols_4.html:17
+msgid "Three to five words or a short sentence."
+msgstr "Drei bis fünf Wörter oder ein kurzer Satz."
+
+#: templates/content/richtext_snippets/cols_4.html:16
+msgid "Heading of column 4"
+msgstr "Überschrift der Spalte 4"
+
+#: templates/content/richtext_snippets/icon_list.html:6
+msgid "Heading of point 1"
+msgstr "Überschrift von Punkt 1"
+
+#: templates/content/richtext_snippets/icon_list.html:7
+#: templates/content/richtext_snippets/icon_list.html:14
+#: templates/content/richtext_snippets/icon_list.html:21
+msgid "Explanation of this point in one sentence."
+msgstr "Erklärung dieses Punktes in einem Satz."
+
+#: templates/content/richtext_snippets/icon_list.html:13
+msgid "Heading of point 2"
+msgstr "Überschrift von Punkt 2"
+
+#: templates/content/richtext_snippets/icon_list.html:20
+msgid "Heading of point 3"
+msgstr "Überschrift von Punkt 3"
+
+#: templates/content/richtext_snippets/image_left_text_right.html:4
+#: templates/content/richtext_snippets/image_right_text_left.html:8
+#: templates/content/richtext_snippets/image_top_text_bottom.html:4
+msgid "Describe what the image shows"
+msgstr "Beschreiben Sie, was das Bild zeigt"
+
+#: templates/content/richtext_snippets/image_left_text_right.html:7
+#: templates/content/richtext_snippets/image_right_text_left.html:4
+msgid "The key message next to the image"
+msgstr "Die Kernaussage neben dem Bild"
+
+#: templates/content/richtext_snippets/image_left_text_right.html:8
+#: templates/content/richtext_snippets/image_right_text_left.html:5
+#: templates/content/richtext_snippets/image_top_text_bottom.html:8
+msgid "What the image shows and why it matters, in two or three sentences."
+msgstr "Was das Bild zeigt und warum es wichtig ist, in zwei bis drei Sätzen."
+
+#: templates/content/richtext_snippets/image_top_text_bottom.html:7
+msgid "The key message below the image"
+msgstr "Die Kernaussage unter dem Bild"
+
+#: templates/content/richtext_snippets/infobox_example.html:4
+msgid "A concrete example, such as a prompt or an everyday situation."
+msgstr "Ein konkretes Beispiel, etwa ein Prompt oder eine Alltagssituation."
+
+#: templates/content/richtext_snippets/infobox_key_takeaway.html:4
+msgid "The one sentence readers should remember."
+msgstr "Der eine Satz, den Leser sich merken sollen."
+
+#: templates/content/richtext_snippets/infobox_tip.html:4
+msgid "A practical tip for readers who want to go one step further."
+msgstr "Ein praktischer Tipp für Leser, die einen Schritt weitergehen wollen."
+
+#: templates/content/richtext_snippets/mini_hero.html:3
+msgid "Topic in one or two words"
+msgstr "Thema in ein bis zwei Wörtern"
+
+#: templates/content/richtext_snippets/mini_hero.html:4
+msgid "A short sentence that opens the next part"
+msgstr "Ein kurzer Satz, der den nächsten Teil eröffnet"
+
+#: templates/content/richtext_snippets/mini_hero.html:5
+msgid "What follows and why it is worth reading, in two sentences."
+msgstr "Was folgt und warum sich das Lesen lohnt, in zwei Sätzen."
+
 #: templates/content/what-to-find.html:11
 msgid "Overview and distinction of content areas on MentoroAI"
 msgstr "Überblick und Abgrenzung der Inhaltsbereiche auf MentoroAI"
@@ -3046,6 +3422,7 @@ msgid "Show all terms"
 msgstr "Alle Begriffe anzeigen"
 
 #: templates/glossary/glossary_list.html:27
+#: templates/studio/blueprints/picker.html:3
 #: templates/studio/content/list.html:20 templates/studio/content/list.html:28
 #: templates/studio/content/list.html:31 templates/studio/content/list.html:37
 #: templates/studio/content/list.html:47 templates/studio/reviews/queue.html:7
@@ -4877,6 +5254,7 @@ msgstr ""
 
 #: templates/partials/features_open.html:68
 #: templates/studio/partials/dialogs.html:11
+#: templates/studio/partials/dialogs.html:18
 msgid "Close"
 msgstr "Schließen"
 
@@ -5017,7 +5395,7 @@ msgid "Deleted content"
 msgstr "Gelöschte Inhalte"
 
 #: templates/studio/base.html:76 templates/studio/help.html:3
-#: templates/studio/help.html:5 templates/studio/layout_examples.html:7
+#: templates/studio/help.html:5 templates/studio/layout_examples.html:6
 msgid "Help and style guide"
 msgstr "Hilfe und Redaktionsleitfaden"
 
@@ -5057,7 +5435,7 @@ msgstr "Was möchten Sie schreiben?"
 #: templates/studio/content/delete.html:3
 #: templates/studio/content/delete.html:6
 #: templates/studio/content/delete.html:11
-#: templates/studio/content/next_step.html:50
+#: templates/studio/content/next_step.html:57
 msgid "Delete permanently"
 msgstr "Endgültig löschen"
 
@@ -5149,12 +5527,6 @@ msgstr ""
 " die neuesten Änderungen zu sehen."
 
 #: templates/studio/content/editor.html:24
-#: templates/studio/layout_examples.html:140
-#: templates/studio/layout_examples.html:169
-#: templates/studio/layout_examples.html:197
-#: templates/studio/layout_examples.html:225
-#: templates/studio/layout_examples.html:253
-#: templates/studio/layout_examples.html:567
 msgid "Preview"
 msgstr "Vorschau"
 
@@ -5462,7 +5834,18 @@ msgstr ""
 "Speichern Sie Ihren Text als Entwurf. Bis Sie ihn zur Prüfung einreichen, "
 "sehen ihn nur Sie und die Administratoren."
 
-#: templates/studio/content/next_step.html:6
+#: templates/studio/content/next_step.html:8
+msgid "Replace the examples first"
+msgstr "Zuerst die Beispiele ersetzen"
+
+#: templates/studio/content/next_step.html:9
+msgid ""
+"Texts or images from a blueprint are left here. They must not go online."
+msgstr ""
+"Hier stehen noch Texte oder Bilder aus einer Blaupause. Sie dürfen nicht "
+"online gehen."
+
+#: templates/studio/content/next_step.html:13
 msgid ""
 "This was submitted before reviews recorded their exact content. Please take "
 "it back and submit it again."
@@ -5470,7 +5853,7 @@ msgstr ""
 "Diese Fassung wurde eingereicht, bevor Prüfungen den genauen Inhalt "
 "festhielten. Bitte ziehen Sie sie zurück und reichen Sie sie erneut ein."
 
-#: templates/studio/content/next_step.html:8
+#: templates/studio/content/next_step.html:15
 msgid ""
 "This was approved before approvals recorded their exact content. Please "
 "submit it once more, then you can publish it."
@@ -5479,20 +5862,20 @@ msgstr ""
 "festhielten. Bitte reichen Sie sie noch einmal ein, danach können Sie sie "
 "veröffentlichen."
 
-#: templates/studio/content/next_step.html:8
+#: templates/studio/content/next_step.html:15
 msgid "When you have revised the text, submit it again."
 msgstr "Wenn Sie den Text überarbeitet haben, reichen Sie ihn erneut ein."
 
-#: templates/studio/content/next_step.html:8
+#: templates/studio/content/next_step.html:15
 msgid "Finished? An editor reviews your text, then you publish it."
 msgstr ""
 "Fertig? Die Redaktion prüft Ihren Text, danach veröffentlichen Sie ihn."
 
-#: templates/studio/content/next_step.html:10
+#: templates/studio/content/next_step.html:17
 msgid "Submit for review?"
 msgstr "Zur Prüfung einreichen?"
 
-#: templates/studio/content/next_step.html:11
+#: templates/studio/content/next_step.html:18
 msgid ""
 "Your changes are saved and submitted. All language versions are reviewed and"
 " later published together."
@@ -5500,106 +5883,106 @@ msgstr ""
 "Ihre Änderungen werden gespeichert und eingereicht. Alle Sprachfassungen "
 "werden gemeinsam geprüft und später gemeinsam veröffentlicht."
 
-#: templates/studio/content/next_step.html:11
+#: templates/studio/content/next_step.html:18
 #, python-format
 msgid "There is no %(language)s version."
 msgstr "Es gibt keine Fassung auf %(language)s."
 
-#: templates/studio/content/next_step.html:11
+#: templates/studio/content/next_step.html:18
 #, python-format
 msgid "The %(language)s version still looks incomplete."
 msgstr "Die Fassung auf %(language)s wirkt noch unvollständig."
 
-#: templates/studio/content/next_step.html:12
+#: templates/studio/content/next_step.html:19
 msgid "Submit for review"
 msgstr "Zur Prüfung einreichen"
 
-#: templates/studio/content/next_step.html:15
+#: templates/studio/content/next_step.html:22
 msgid "Approved. Publish it whenever you like."
 msgstr "Freigegeben. Veröffentlichen Sie, wann Sie möchten."
 
-#: templates/studio/content/next_step.html:17
+#: templates/studio/content/next_step.html:24
 msgid "Publish now?"
 msgstr "Jetzt veröffentlichen?"
 
-#: templates/studio/content/next_step.html:17
+#: templates/studio/content/next_step.html:24
 msgid "The approved version goes online immediately, in all its languages."
 msgstr "Die freigegebene Fassung geht sofort online, in allen ihren Sprachen."
 
-#: templates/studio/content/next_step.html:21
+#: templates/studio/content/next_step.html:28
 msgid "Waiting for a decision."
 msgstr "Wartet auf eine Entscheidung."
 
-#: templates/studio/content/next_step.html:24
+#: templates/studio/content/next_step.html:31
 msgid "As an administrator you may approve your own content."
 msgstr "Als Administrator dürfen Sie eigene Inhalte freigeben."
 
-#: templates/studio/content/next_step.html:26
+#: templates/studio/content/next_step.html:33
 msgid "Approve your own content?"
 msgstr "Eigenen Inhalt freigeben?"
 
-#: templates/studio/content/next_step.html:26
+#: templates/studio/content/next_step.html:33
 msgid "Nobody else has checked it."
 msgstr "Niemand sonst hat ihn geprüft."
 
-#: templates/studio/content/next_step.html:28
+#: templates/studio/content/next_step.html:35
 msgid "An editor will decide. The result appears on your overview."
 msgstr "Die Redaktion entscheidet. Das Ergebnis erscheint in Ihrer Übersicht."
 
-#: templates/studio/content/next_step.html:31
+#: templates/studio/content/next_step.html:38
 msgid "Everything is published. Edit the text to start a new version."
 msgstr ""
 "Alles ist veröffentlicht. Bearbeiten Sie den Text, um eine neue Fassung zu "
 "beginnen."
 
-#: templates/studio/content/next_step.html:33
+#: templates/studio/content/next_step.html:40
 msgid "Move back to drafts"
 msgstr "Zurück zu den Entwürfen"
 
-#: templates/studio/content/next_step.html:37
+#: templates/studio/content/next_step.html:44
 msgid "Take it back?"
 msgstr "Zurückholen?"
 
-#: templates/studio/content/next_step.html:37
+#: templates/studio/content/next_step.html:44
 msgid "The content becomes a draft again and needs a new review later."
 msgstr ""
 "Der Inhalt wird wieder zum Entwurf und braucht später eine neue Prüfung."
 
-#: templates/studio/content/next_step.html:37
+#: templates/studio/content/next_step.html:44
 msgid "Take back"
 msgstr "Zurückholen"
 
-#: templates/studio/content/next_step.html:37
+#: templates/studio/content/next_step.html:44
 msgid "Take back into draft"
 msgstr "In den Entwurf zurückholen"
 
-#: templates/studio/content/next_step.html:43
+#: templates/studio/content/next_step.html:50
 msgid "Archive this content?"
 msgstr "Diesen Inhalt archivieren?"
 
-#: templates/studio/content/next_step.html:43
+#: templates/studio/content/next_step.html:50
 msgid ""
 "It goes offline immediately. You can bring it back as a draft at any time."
 msgstr ""
 "Er geht sofort offline. Sie können ihn jederzeit als Entwurf zurückholen."
 
-#: templates/studio/content/next_step.html:43
+#: templates/studio/content/next_step.html:50
 msgid ""
 "It moves out of your lists. You can bring it back as a draft at any time."
 msgstr ""
 "Er verschwindet aus Ihren Listen. Sie können ihn jederzeit als Entwurf "
 "zurückholen."
 
-#: templates/studio/content/next_step.html:43
+#: templates/studio/content/next_step.html:50
 msgid "Archive"
 msgstr "Archivieren"
 
-#: templates/studio/content/next_step.html:48
+#: templates/studio/content/next_step.html:55
 #, python-format
 msgid "Remove the %(language)s version?"
 msgstr "Fassung auf %(language)s entfernen?"
 
-#: templates/studio/content/next_step.html:48
+#: templates/studio/content/next_step.html:55
 msgid ""
 "If it is online, it disappears from the website immediately. The version "
 "history keeps its texts."
@@ -5607,14 +5990,14 @@ msgstr ""
 "Falls sie online ist, verschwindet sie sofort von der Website. Im "
 "Versionsverlauf bleiben ihre Texte erhalten."
 
-#: templates/studio/content/next_step.html:48
+#: templates/studio/content/next_step.html:55
 #: templates/studio/partials/row_tools.html:6
 #: templates/studio/reference/affiliate.html:3
 #: templates/studio/reference/tier.html:3
 msgid "Remove"
 msgstr "Entfernen"
 
-#: templates/studio/content/next_step.html:48
+#: templates/studio/content/next_step.html:55
 #, python-format
 msgid "Remove %(language)s version"
 msgstr "Fassung auf %(language)s entfernen"
@@ -5911,18 +6294,26 @@ msgstr ""
 "dieselben Informationen bekommen."
 
 #: templates/studio/help.html:25
+msgid ""
+"Use “Insert blueprint” in the text editor for notices, cards, columns and "
+"images with text."
+msgstr ""
+"Nutzen Sie „Blaupause einfügen“ im Texteditor für Hinweise, Karten, Spalten "
+"und Bilder mit Text."
+
+#: templates/studio/help.html:26
 msgid "Test prompts yourself before you share them."
 msgstr "Testen Sie Prompts selbst, bevor Sie sie teilen."
 
-#: templates/studio/help.html:27
-msgid "Layout examples to copy"
-msgstr "Layout-Beispiele zum Kopieren"
-
 #: templates/studio/help.html:28
+msgid "See all blueprints"
+msgstr "Alle Blaupausen ansehen"
+
+#: templates/studio/help.html:29
 msgid "Saving and versions"
 msgstr "Speichern und Versionen"
 
-#: templates/studio/help.html:29
+#: templates/studio/help.html:30
 msgid ""
 "Your text is stored when you press Save or Ctrl+S (⌘S on a Mac). The Studio "
 "warns you before you leave with unsaved changes, and tells you if somebody "
@@ -5935,11 +6326,11 @@ msgstr ""
 "inzwischen gespeichert hat. Jede gespeicherte Version bleibt im "
 "Versionsverlauf und lässt sich wiederherstellen."
 
-#: templates/studio/help.html:30
+#: templates/studio/help.html:31
 msgid "Reviewing"
 msgstr "Prüfen"
 
-#: templates/studio/help.html:31
+#: templates/studio/help.html:32
 msgid ""
 "You see exactly what was submitted and can approve it or ask for changes "
 "with an explanation. You cannot edit other people's texts, and you cannot "
@@ -5950,190 +6341,139 @@ msgstr ""
 "bearbeiten, und eigene können Sie nur als Administrator freigeben."
 
 #: templates/studio/layout_examples.html:3
-msgid "Layout templates for rich text"
-msgstr "Layoutvorlagen für Rich Text"
+#: templates/studio/layout_examples.html:6
+msgid "Blueprints"
+msgstr "Blaupausen"
 
-#: templates/studio/layout_examples.html:8
-msgid "Rich text layout templates"
-msgstr "Rich-Text-Layoutvorlagen"
+#: templates/studio/layout_examples.html:9
+msgid ""
+"Blueprints are ready-made blocks such as cards, notices or an image beside a"
+" text. You insert them while writing and change them like any other text. "
+"You do not need HTML."
+msgstr ""
+"Blaupausen sind fertige Bausteine wie Karten, Hinweise oder ein Bild neben "
+"einem Text. Sie fügen sie beim Schreiben ein und ändern sie wie jeden "
+"anderen Text. HTML brauchen Sie dafür nicht."
 
 #: templates/studio/layout_examples.html:10
-msgid "Use these examples as copy & paste templates in TinyMCE HTML mode."
-msgstr ""
-"Verwenden Sie diese Beispiele als Copy & Paste-Vorlagen im TinyMCE HTML-"
-"Modus."
+msgid "How to use them"
+msgstr "So funktioniert es"
 
 #: templates/studio/layout_examples.html:12
 msgid ""
-"\n"
-"                In the editor: switch to <strong>&quot;&lt;&nbsp;&gt;&quot; &nbsp;HTML Source Code</strong>, insert the desired\n"
-"                code, and customize the content (text, icons, images)."
+"Place the cursor where the block should appear and choose “Insert blueprint”"
+" in the toolbar of the text."
 msgstr ""
-"\n"
-"Im Editor: Wechseln Sie zu <strong>&quot;&lt;&nbsp;&gt;&quot; &nbsp;HTML-Quellcode</strong>, fügen Sie den gewünschten\n"
-"Code ein und passen Sie den Inhalt (Text, Symbole, Bilder) an."
+"Setzen Sie den Cursor dorthin, wo der Baustein erscheinen soll, und wählen "
+"Sie in der Werkzeugleiste des Textes „Blaupause einfügen“."
 
-#: templates/studio/layout_examples.html:19
-msgid "Notice for authors"
-msgstr "Hinweis für Autoren"
+#: templates/studio/layout_examples.html:13
+msgid ""
+"Choose a block. If it has an image, the image library opens right away."
+msgstr ""
+"Wählen Sie einen Baustein. Hat er ein Bild, öffnet sich gleich die "
+"Bildauswahl."
+
+#: templates/studio/layout_examples.html:14
+msgid ""
+"Type over the highlighted example texts. They tell you what belongs there."
+msgstr ""
+"Überschreiben Sie die markierten Beispieltexte. Sie sagen Ihnen, was dort "
+"hingehört."
+
+#: templates/studio/layout_examples.html:15
+msgid "Click into the block to add text above or below it, or to remove it."
+msgstr ""
+"Klicken Sie in den Baustein, um darüber oder darunter Text zu ergänzen oder "
+"ihn zu entfernen."
+
+#: templates/studio/layout_examples.html:17
+msgid ""
+"While example texts or example images are left, the content can be saved but"
+" not submitted for review."
+msgstr ""
+"Solange Beispieltexte oder Beispielbilder übrig sind, können Sie den Inhalt "
+"speichern, aber nicht zur Prüfung einreichen."
+
+#: templates/studio/layout_examples.html:18
+msgid "Using them well"
+msgstr "Gut eingesetzt"
+
+#: templates/studio/layout_examples.html:20
+msgid ""
+"One block per section is usually enough. If everything stands out, nothing "
+"does."
+msgstr ""
+"Ein Baustein pro Abschnitt reicht meist. Wenn alles hervorsticht, fällt "
+"nichts mehr auf."
+
+#: templates/studio/layout_examples.html:21
+msgid ""
+"Texts in blocks are not headings. Structure your content with heading 2 and "
+"3 outside of them."
+msgstr ""
+"Texte in Bausteinen sind keine Überschriften. Gliedern Sie Ihren Inhalt "
+"außerhalb davon mit Überschrift 2 und 3."
 
 #: templates/studio/layout_examples.html:22
-msgid ""
-"\n"
-"                        In TinyMCE, you can work freely with HTML and use the approved TailwindCSS and DaisyUI utilities.\n"
-"                        Here is an overview of the most useful building blocks for layouts in guides and rich text content:\n"
-"                    "
-msgstr ""
-"\n"
-"In TinyMCE können Sie frei mit HTML arbeiten und die genehmigten TailwindCSS und DaisyUI Elemente verwenden.\n"
-"Hier ist eine Übersicht über die nützlichsten Bausteine für Layouts in Leitfäden und Rich-Text Inhalten:"
+msgid "Every image needs a description of what it shows."
+msgstr "Jedes Bild braucht eine Beschreibung dessen, was es zeigt."
 
-#: templates/studio/layout_examples.html:32
+#: templates/studio/layout_examples.html:23
+msgid ""
+"On small screens, columns and cards move below each other by themselves."
+msgstr ""
+"Auf kleinen Bildschirmen rücken Spalten und Karten von selbst untereinander."
+
+#: templates/studio/layout_examples.html:25
+msgid ""
+"Link texts, the short description of a tool and the prompt itself have no "
+"blueprints: visitors see or copy only their plain text."
+msgstr ""
+"Für Linktexte, die Kurzbeschreibung eines Tools und den Prompt selbst gibt "
+"es keine Blaupausen: Besucher sehen oder kopieren dort nur den reinen Text."
+
+#: templates/studio/layout_examples.html:44
+msgid "For experts: classes for the HTML view"
+msgstr "Für Fortgeschrittene: Klassen für die HTML-Ansicht"
+
+#: templates/studio/layout_examples.html:46
+msgid ""
+"The source code view of the editor stays available. These classes are part "
+"of the stylesheet and may be used there. Most of them also work with "
+"prefixes such as sm:, md: and lg:."
+msgstr ""
+"Die Quelltext-Ansicht des Editors bleibt verfügbar. Diese Klassen gehören "
+"zum Stylesheet und dürfen dort verwendet werden. Die meisten funktionieren "
+"auch mit Präfixen wie sm:, md: und lg:."
+
+#: templates/studio/layout_examples.html:51
 msgid "Layout"
 msgstr "Layout"
 
-#: templates/studio/layout_examples.html:59
+#: templates/studio/layout_examples.html:78
 msgid "(for images)"
 msgstr "(Für Bilder)"
 
-#: templates/studio/layout_examples.html:66
+#: templates/studio/layout_examples.html:85
 msgid "Typography & lists"
 msgstr "Typografie & Listen"
 
-#: templates/studio/layout_examples.html:84
+#: templates/studio/layout_examples.html:103
 msgid "(for list items)"
 msgstr "(Für Listenelemente)"
 
-#: templates/studio/layout_examples.html:88
+#: templates/studio/layout_examples.html:107
 msgid "(for colored bullets)"
 msgstr "(Für farbige Bullets)"
 
-#: templates/studio/layout_examples.html:95
+#: templates/studio/layout_examples.html:114
 msgid "DaisyUI components & visual style"
 msgstr "DaisyUI-Komponenten & visueller Stil"
 
-#: templates/studio/layout_examples.html:99
+#: templates/studio/layout_examples.html:118
 msgid "(for small CTAs only)"
 msgstr "(Nur für kleine CTAs)"
-
-#: templates/studio/layout_examples.html:124
-msgid ""
-"\n"
-"                        Tip: Most classes also work with responsive prefixes such as <code>sm:</code>, <code>md:</code>,\n"
-"                        <code>lg:</code>. For complex layouts (image–text combinations, info boxes, cards) you can use the\n"
-"                        ready-made snippets below and only adapt the content.\n"
-"                    "
-msgstr ""
-"\n"
-"Tipp: Die meisten Klassen arbeiten auch mit responsiven Präfixen wie <code>sm:</code>, <code>md:</code>,\n"
-"<Code>lg:</code>. Für komplexe Layouts (Bild-Text-Kombinationen, Info-Boxen, Karten) können Sie die\n"
-"Fertige Beispiele unten nutzen und passen Sie nur den Inhalt an."
-
-#: templates/studio/layout_examples.html:136
-msgid "Image on the left / Text on the right"
-msgstr "Bild links / Text rechts"
-
-#: templates/studio/layout_examples.html:151
-#: templates/studio/layout_examples.html:180
-#: templates/studio/layout_examples.html:208
-#: templates/studio/layout_examples.html:236
-#: templates/studio/layout_examples.html:264
-#: templates/studio/layout_examples.html:294
-#: templates/studio/layout_examples.html:317
-#: templates/studio/layout_examples.html:340
-#: templates/studio/layout_examples.html:371
-#: templates/studio/layout_examples.html:394
-#: templates/studio/layout_examples.html:417
-#: templates/studio/layout_examples.html:448
-#: templates/studio/layout_examples.html:471
-#: templates/studio/layout_examples.html:503
-#: templates/studio/layout_examples.html:526
-#: templates/studio/layout_examples.html:549
-#: templates/studio/layout_examples.html:578
-msgid "HTML to copy"
-msgstr "HTML zum Kopieren"
-
-#: templates/studio/layout_examples.html:165
-msgid "Image on the right / Text on the left"
-msgstr "Bild rechts / Text links"
-
-#: templates/studio/layout_examples.html:193
-msgid "Image above / Text below"
-msgstr "Bild oben / Text unten"
-
-#: templates/studio/layout_examples.html:221
-msgid "3 cards side by side"
-msgstr "3 Karten nebeneinander"
-
-#: templates/studio/layout_examples.html:249
-msgid "2 cards side by side"
-msgstr "2 Karten nebeneinander"
-
-#: templates/studio/layout_examples.html:277
-msgid "Callouts: Tip / Note / Warning"
-msgstr "Callouts: Tipp / Hinweis / Warnung"
-
-#: templates/studio/layout_examples.html:283
-msgid "Preview (Tip)"
-msgstr "Vorschau (Tipp)"
-
-#: templates/studio/layout_examples.html:306
-msgid "Preview (Note)"
-msgstr "Vorschau (Anmerkung)"
-
-#: templates/studio/layout_examples.html:329
-msgid "Preview (Warning)"
-msgstr "Vorschau (Warnung)"
-
-#: templates/studio/layout_examples.html:354
-msgid "2-/3-/4-column sections"
-msgstr "2-/3-/4-Spalten Abschnitte"
-
-#: templates/studio/layout_examples.html:360
-msgid "Preview (2 Columns)"
-msgstr "Vorschau (2 Spalten)"
-
-#: templates/studio/layout_examples.html:383
-msgid "Preview (3 Columns)"
-msgstr "Vorschau (3 Spalten)"
-
-#: templates/studio/layout_examples.html:406
-msgid "Preview (4 Columns)"
-msgstr "Vorschau (4 Spalten)"
-
-#: templates/studio/layout_examples.html:431
-msgid "Icon-List &amp; Checklist"
-msgstr "Icon Liste &amp; Checkliste"
-
-#: templates/studio/layout_examples.html:437
-msgid "Preview (Icon List)"
-msgstr "Vorschau (Icon Liste)"
-
-#: templates/studio/layout_examples.html:460
-msgid "Preview (Checklist)"
-msgstr "Vorschau (Checkliste)"
-
-#: templates/studio/layout_examples.html:485
-msgid ""
-"Info boxes: Tip / Example / Key\n"
-"                    takeaway"
-msgstr "Info-Boxen: Tipp / Beispiel / Key takeaway"
-
-#: templates/studio/layout_examples.html:492
-msgid "Preview (Info Tip)"
-msgstr "Vorschau (Info-Tipp)"
-
-#: templates/studio/layout_examples.html:515
-msgid "Preview (Example)"
-msgstr "Vorschau (Beispiel)"
-
-#: templates/studio/layout_examples.html:538
-msgid "Preview (Key Takeaway)"
-msgstr "Vorschau (Key Takeaway)"
-
-#: templates/studio/layout_examples.html:563
-msgid "Mini-Hero / Subheading"
-msgstr "Mini-Hero / Untertitel"
 
 #: templates/studio/media/detail.html:10
 msgid ""
@@ -6282,47 +6622,84 @@ msgid "Online since %(date)s"
 msgstr "Online seit %(date)s"
 
 #: templates/studio/partials/dialogs.html:11
+#: templates/studio/partials/editor_assets.html:21
+msgid "Insert blueprint"
+msgstr "Blaupause einfügen"
+
+#: templates/studio/partials/dialogs.html:12
+msgid ""
+"The block appears where your cursor was. Then replace the example texts by "
+"typing over them."
+msgstr ""
+"Der Baustein erscheint dort, wo Ihr Cursor stand. Danach überschreiben Sie "
+"die Beispieltexte."
+
+#: templates/studio/partials/dialogs.html:18
 msgid "Choose an image"
 msgstr "Bild auswählen"
 
-#: templates/studio/partials/editor_assets.html:12
+#: templates/studio/partials/editor_assets.html:14
 msgid "The image could not be uploaded."
 msgstr "Das Bild konnte nicht hochgeladen werden."
 
-#: templates/studio/partials/editor_assets.html:13
+#: templates/studio/partials/editor_assets.html:15
 msgid "That did not work. Please try again."
 msgstr "Das hat nicht funktioniert. Bitte versuchen Sie es erneut."
 
-#: templates/studio/partials/editor_assets.html:14
+#: templates/studio/partials/editor_assets.html:16
 msgid "Nothing found. Only pages that are online can be linked."
 msgstr ""
 "Nichts gefunden. Es können nur Seiten verlinkt werden, die online sind."
 
-#: templates/studio/partials/editor_assets.html:15
+#: templates/studio/partials/editor_assets.html:17
 msgid "Results: "
 msgstr "Treffer: "
 
-#: templates/studio/partials/editor_assets.html:16
+#: templates/studio/partials/editor_assets.html:18
 msgid "Removed. It is deleted when you save."
 msgstr "Entfernt. Wird beim Speichern gelöscht."
 
-#: templates/studio/partials/editor_assets.html:17
+#: templates/studio/partials/editor_assets.html:19
 msgid "Undo"
 msgstr "Rückgängig"
 
-#: templates/studio/partials/editor_assets.html:18
+#: templates/studio/partials/editor_assets.html:20
 msgid "Please save your changes first."
 msgstr "Bitte speichern Sie zuerst Ihre Änderungen."
 
-#: templates/studio/partials/editor_assets.html:19
+#: templates/studio/partials/editor_assets.html:22
+msgid "Text above"
+msgstr "Text darüber"
+
+#: templates/studio/partials/editor_assets.html:23
+msgid "Text below"
+msgstr "Text darunter"
+
+#: templates/studio/partials/editor_assets.html:24
+msgid "Remove block"
+msgstr "Baustein entfernen"
+
+#: templates/studio/partials/editor_assets.html:25
+msgid "Choose image"
+msgstr "Bild wählen"
+
+#: templates/studio/partials/editor_assets.html:26
+msgid "Description and size"
+msgstr "Beschreibung und Größe"
+
+#: templates/studio/partials/editor_assets.html:27
+msgid "Still to replace (highlighted): "
+msgstr "Noch zu ersetzen (markiert): "
+
+#: templates/studio/partials/editor_assets.html:28
 msgid "Headings"
 msgstr "Überschriften"
 
-#: templates/studio/partials/editor_assets.html:21
+#: templates/studio/partials/editor_assets.html:30
 msgid "Paragraph"
 msgstr "Absatz"
 
-#: templates/studio/partials/editor_assets.html:22
+#: templates/studio/partials/editor_assets.html:31
 msgid "Blocks"
 msgstr "Blöcke"
 
@@ -6591,6 +6968,107 @@ msgid ""
 msgstr ""
 "Praktische KI-Anwendungsfälle mit klaren Beispielen, Vorteilen und "
 "Anleitungen für geschäftliche Aufgaben, Forschung und kreative Arbeit."
+
+#~ msgid "Layout examples to copy"
+#~ msgstr "Layout-Beispiele zum Kopieren"
+
+#~ msgid "Layout templates for rich text"
+#~ msgstr "Layoutvorlagen für Rich Text"
+
+#~ msgid "Rich text layout templates"
+#~ msgstr "Rich-Text-Layoutvorlagen"
+
+#~ msgid "Use these examples as copy & paste templates in TinyMCE HTML mode."
+#~ msgstr ""
+#~ "Verwenden Sie diese Beispiele als Copy & Paste-Vorlagen im TinyMCE HTML-"
+#~ "Modus."
+
+#~ msgid ""
+#~ "\n"
+#~ "                In the editor: switch to <strong>&quot;&lt;&nbsp;&gt;&quot; &nbsp;HTML Source Code</strong>, insert the desired\n"
+#~ "                code, and customize the content (text, icons, images)."
+#~ msgstr ""
+#~ "\n"
+#~ "Im Editor: Wechseln Sie zu <strong>&quot;&lt;&nbsp;&gt;&quot; &nbsp;HTML-Quellcode</strong>, fügen Sie den gewünschten\n"
+#~ "Code ein und passen Sie den Inhalt (Text, Symbole, Bilder) an."
+
+#~ msgid "Notice for authors"
+#~ msgstr "Hinweis für Autoren"
+
+#~ msgid ""
+#~ "\n"
+#~ "                        In TinyMCE, you can work freely with HTML and use the approved TailwindCSS and DaisyUI utilities.\n"
+#~ "                        Here is an overview of the most useful building blocks for layouts in guides and rich text content:\n"
+#~ "                    "
+#~ msgstr ""
+#~ "\n"
+#~ "In TinyMCE können Sie frei mit HTML arbeiten und die genehmigten TailwindCSS und DaisyUI Elemente verwenden.\n"
+#~ "Hier ist eine Übersicht über die nützlichsten Bausteine für Layouts in Leitfäden und Rich-Text Inhalten:"
+
+#~ msgid ""
+#~ "\n"
+#~ "                        Tip: Most classes also work with responsive prefixes such as <code>sm:</code>, <code>md:</code>,\n"
+#~ "                        <code>lg:</code>. For complex layouts (image–text combinations, info boxes, cards) you can use the\n"
+#~ "                        ready-made snippets below and only adapt the content.\n"
+#~ "                    "
+#~ msgstr ""
+#~ "\n"
+#~ "Tipp: Die meisten Klassen arbeiten auch mit responsiven Präfixen wie <code>sm:</code>, <code>md:</code>,\n"
+#~ "<Code>lg:</code>. Für komplexe Layouts (Bild-Text-Kombinationen, Info-Boxen, Karten) können Sie die\n"
+#~ "Fertige Beispiele unten nutzen und passen Sie nur den Inhalt an."
+
+#~ msgid "HTML to copy"
+#~ msgstr "HTML zum Kopieren"
+
+#~ msgid "3 cards side by side"
+#~ msgstr "3 Karten nebeneinander"
+
+#~ msgid "2 cards side by side"
+#~ msgstr "2 Karten nebeneinander"
+
+#~ msgid "Callouts: Tip / Note / Warning"
+#~ msgstr "Callouts: Tipp / Hinweis / Warnung"
+
+#~ msgid "Preview (Tip)"
+#~ msgstr "Vorschau (Tipp)"
+
+#~ msgid "Preview (Note)"
+#~ msgstr "Vorschau (Anmerkung)"
+
+#~ msgid "Preview (Warning)"
+#~ msgstr "Vorschau (Warnung)"
+
+#~ msgid "2-/3-/4-column sections"
+#~ msgstr "2-/3-/4-Spalten Abschnitte"
+
+#~ msgid "Preview (3 Columns)"
+#~ msgstr "Vorschau (3 Spalten)"
+
+#~ msgid "Preview (4 Columns)"
+#~ msgstr "Vorschau (4 Spalten)"
+
+#~ msgid "Icon-List &amp; Checklist"
+#~ msgstr "Icon Liste &amp; Checkliste"
+
+#~ msgid "Preview (Icon List)"
+#~ msgstr "Vorschau (Icon Liste)"
+
+#~ msgid "Preview (Checklist)"
+#~ msgstr "Vorschau (Checkliste)"
+
+#~ msgid ""
+#~ "Info boxes: Tip / Example / Key\n"
+#~ "                    takeaway"
+#~ msgstr "Info-Boxen: Tipp / Beispiel / Key takeaway"
+
+#~ msgid "Preview (Info Tip)"
+#~ msgstr "Vorschau (Info-Tipp)"
+
+#~ msgid "Preview (Example)"
+#~ msgstr "Vorschau (Beispiel)"
+
+#~ msgid "Mini-Hero / Subheading"
+#~ msgstr "Mini-Hero / Untertitel"
 
 #~ msgid ""
 #~ "This cannot be undone. No content uses it, but older versions in the history"
@@ -6997,9 +7475,6 @@ msgstr ""
 #~ msgid "Live (published)"
 #~ msgstr "Live (veröffentlicht)"
 
-#~ msgid "Sections with changes"
-#~ msgstr "Abschnitte mit Änderungen"
-
 #~ msgid "added"
 #~ msgstr "Zusätzlich"
 
@@ -7166,9 +7641,6 @@ msgstr ""
 
 #~ msgid "Transition not available on this object."
 #~ msgstr "Übergang für dieses Objekt nicht verfügbar."
-
-#~ msgid "Typ"
-#~ msgstr "Typ"
 
 #~ msgid "Titel"
 #~ msgstr "Titel"
@@ -7868,9 +8340,6 @@ msgstr ""
 
 #~ msgid "OK"
 #~ msgstr "OK"
-
-#~ msgid "Open menu"
-#~ msgstr "Menü öffnen"
 
 #~ msgid "Level"
 #~ msgstr "Level"

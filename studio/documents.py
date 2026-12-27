@@ -17,6 +17,7 @@ from difflib import SequenceMatcher
 from django.utils.translation import gettext as _
 
 from catalog.models import Category, Tool
+from core.richtext.blueprints import count_placeholders
 
 RICHTEXT = {"intro", "body", "outro", "teaser", "summary", "pros", "cons", "special"}
 
@@ -51,6 +52,16 @@ def build_document(payload: dict, language: str) -> list[Block]:
     """The content in exactly ``language``. What has no text there is absent
     or marked as untranslated - never filled from another language."""
     return list(_blocks(payload, language, _Names(payload)))
+
+
+def placeholder_places(payload: dict) -> list[tuple[str, str, int]]:
+    """Where example texts of a blueprint are left: language, field, number."""
+    return [
+        (language, " · ".join(filter(None, (block.group, block.label))), count)
+        for language in languages_of(payload)
+        for block in build_document(payload, language)
+        if block.kind == "html" and (count := count_placeholders(block.value))
+    ]
 
 
 def _labels() -> dict:

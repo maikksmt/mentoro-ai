@@ -25,4 +25,5 @@ REFUSED = {
     Refusal.INCOMPLETE: _("Every language version needs at least a title and all required details before it can be submitted."),
     Refusal.STARTER_CONFLICT: _("Another guide is already published as the starter guide. Remove the setting there first, or here."),
     Refusal.SLUG_CONFLICT: _("The web address is already used by another published page. Please change it."),
+    Refusal.PLACEHOLDERS: _("Example texts or images from a blueprint are still in the content. Please replace or remove them first. “Next step” shows where they are."),
 }

@@ -6,6 +6,13 @@
         <form method="dialog" class="modal-action"><button class="btn" value="cancel">{% trans "Cancel" %}</button><button class="btn btn-primary" value="ok" id="confirm-ok">{% trans "Continue" %}</button></form>
     </div>
 </dialog>
+<dialog id="blueprint-dialog" class="modal" aria-labelledby="blueprint-title">
+    <div class="modal-box max-w-5xl">
+        <div class="flex items-center justify-between gap-2 mb-1"><h2 id="blueprint-title" class="studio-h2">{% trans "Insert blueprint" %}</h2><form method="dialog"><button class="btn btn-ghost btn-square btn-sm" aria-label="{% trans "Close" %}">{% heroicon_outline "x-mark" size=20 aria_hidden="true" %}</button></form></div>
+        <p class="studio-help mb-4">{% trans "The block appears where your cursor was. Then replace the example texts by typing over them." %}</p>
+        <div data-blueprint-body></div>
+    </div>
+</dialog>
 <dialog id="image-dialog" class="modal" aria-labelledby="image-title">
     <div class="modal-box max-w-4xl">
         <div class="flex items-center justify-between gap-2 mb-3"><h2 id="image-title" class="studio-h2">{% trans "Choose an image" %}</h2><form method="dialog"><button class="btn btn-ghost btn-square btn-sm" aria-label="{% trans "Close" %}">{% heroicon_outline "x-mark" size=20 aria_hidden="true" %}</button></form></div>

@@ -11,6 +11,7 @@ urlpatterns = [
     path("feedback/read/", dashboard.AcknowledgeNotificationsView.as_view(), name="feedback_read"),
     path("help/", dashboard.HelpView.as_view(), name="help"),
     path("help/layouts/", dashboard.LayoutExamplesView.as_view(), name="layout_examples"),
+    path("blueprints/", dashboard.BlueprintPickerView.as_view(), name="blueprint_picker"),
     # Content
     path("content/", content.ContentListView.as_view(), name="content"),
     path("content/new/", content.ChooseTypeView.as_view(), name="content_choose"),

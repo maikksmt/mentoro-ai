@@ -1,15 +1,10 @@
-{% load static %}
+{% load i18n static %}
 <div class="not-prose my-8 space-y-4">
     <div class="flex justify-center">
-        <img src="{% static 'img/example.svg' %}" alt="Descriptive alt text" class="rounded-xl shadow max-h-56 object-contain">
+        <img src="{% static 'img/example.svg' %}" alt="{% trans "Describe what the image shows" %}" class="rounded-xl shadow max-h-80 object-contain">
     </div>
     <div class="space-y-2">
-        <p class="text-lg font-semibold text-center">
-            One picture – one key idea.
-        </p>
-        <p class="text-center">
-            Use visuals to anchor complex concepts: a simple diagram can often explain
-            more than a long paragraph of text.
-        </p>
+        <p class="text-lg font-semibold text-center">{% trans "The key message below the image" %}</p>
+        <p class="text-center">{% trans "What the image shows and why it matters, in two or three sentences." %}</p>
     </div>
 </div>

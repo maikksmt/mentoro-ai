@@ -2,15 +2,18 @@ from __future__ import annotations
 
 from django.contrib import messages
 from django.db.models import Q
+from django.http import Http404
 from django.shortcuts import redirect
+from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 
 from core.editorial_notifications import acknowledge, unread_notifications
 from core.models import EditorialWorkflowNotification
+from core.richtext.blueprints import BLUEPRINTS, CATEGORIES
 from studio.access import EditorialView, StudioView
 from studio.content_types import CONTENT_TYPES, content_type_for
 from studio.queries import recent_rows, review_count, review_rows, status_counts
-from studio.state import best_title
+from studio.state import CONTENT_LANGUAGES, best_title
 
 
 def feedback_entries(user, limit: int = 10):
@@ -73,7 +76,25 @@ class LayoutExamplesView(StudioView):
     nav = "help"
 
     def get(self, request):
-        return self.render("layout_examples.html")
+        groups = [
+            (key, name, [blueprint for blueprint in BLUEPRINTS if blueprint.category == key])
+            for key, name in CATEGORIES.items()
+        ]
+        return self.render("layout_examples.html", {"groups": groups, "language": get_language()})
+
+
+class BlueprintPickerView(StudioView):
+    """The library inside the editor's dialog, with example texts in the
+    language of the content."""
+
+    def get(self, request):
+        language = request.GET.get("content")
+        if language not in CONTENT_LANGUAGES:
+            raise Http404
+        return self.render(
+            "blueprints/picker.html",
+            {"blueprints": BLUEPRINTS, "categories": CATEGORIES.items(), "language": language},
+        )
 
 
 def authors():

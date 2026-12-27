@@ -108,7 +108,7 @@ Decisions worth knowing before you change something:
 | Tools, pricing plans, affiliate data | Admin, with a plain change log | `studio:tools`, now with a usable version history |
 | Categories, tags, glossary | Admin, with a plain change log | `studio:categories`, `studio:tags`, `studio:glossary`; version history for categories and glossary |
 | Images | filer admin, TinyMCE upload view | `studio:media` and the picker in the editor |
-| Layout examples | `/editorial/layout-examples/` | `studio:layout_examples` |
+| Layout examples | `/editorial/layout-examples/`, HTML to copy | “Insert blueprint” in the text editor; `studio:layout_examples` explains and shows them |
 
 Deliberately not carried over: bulk workflow actions (each decision is bound to
 one reviewed version), manual editing of author and publication date, the raw
@@ -158,6 +158,41 @@ adds entries and never touches a file.
 Studio. The file itself is served to anybody who knows its address, before
 publication too. This was the same before the Studio. The names are random; do
 not upload anything confidential.
+
+### Blueprints
+
+Seventeen layout blocks (image with text, cards, columns, notices, info boxes,
+lists, an opener) are inserted from the toolbar of the text editor. They are
+ordinary content afterwards: no marker, no special element, no reference back.
+
+| Part | Where |
+|---|---|
+| Markup, the only copy | `templates/content/richtext_snippets/<key>.html` |
+| Names, categories, order, check for examples | `core/richtext/blueprints.py` |
+| Dialog | `studio:blueprint_picker`, `templates/studio/blueprints/` |
+| Inserting and editing | “blueprints” in `static/js/studio-editor.js` |
+
+- **Position.** At the cursor; a paragraph is divided there. Inside a heading, a
+  list, a table or another block the new one goes behind it. Existing text is
+  never replaced, not even a selection. One step for undo.
+- **Language.** Example texts come in the language of the content, whatever the
+  interface is set to.
+- **Examples do not go online.** Texts, images and image descriptions of a
+  blueprint are highlighted in the editor and counted below it. A draft can be
+  saved with them, but submitting, approving and publishing are refused, for all
+  languages and nested rows; “Next step” lists the places. Tools have no review,
+  so saving them is refused instead. The check compares texts, so it needs no
+  markup and ends as soon as the author has written something else.
+- **Where there is no button.** Link texts, the short description of a tool and
+  the prompt itself: visitors see or copy plain text there.
+- **Width.** Cards and columns decide by the space they get whether they stand
+  side by side, not by the size of the screen. That is why they also work inside
+  a comparison card.
+- **Older content** with blocks copied from the former examples is unchanged; its
+  classes stay in the stylesheet (`@source inline` in `assets/css/input.css`).
+
+To add one: write the template with translated texts, add it to `BLUEPRINTS`,
+`make makemessages`, translate, `npm run build`. The tests check the rest.
 
 ## 5. Addresses
 
@@ -245,6 +280,7 @@ and should happen first. See the acceptance report and the pull request.
 | `studio/tests/test_reference.py` | tools, plans, affiliate data, categories, tags, glossary |
 | `studio/tests/test_media.py` | upload checks, visibility, deletion |
 | `studio/tests/test_draft_isolation.py` | every public page stays identical, byte for byte, while drafts change; related content, starter guide, addresses, rollback |
+| `studio/tests/test_blueprints.py` | the library, sanitizer, stylesheet, languages, which fields offer it, examples in the workflow, same block in preview, review and public page |
 | `studio/tests/test_contracts.py` | promises across the Studio: reading writes nothing, never published content is nowhere, locks, text editor settings, German texts |
 | `core/tests/test_publish_marker.py` | publishing is one unit and leaves nothing behind when it fails |
 | `studio/tests/test_audit_admin_access.py` | staff status audit |

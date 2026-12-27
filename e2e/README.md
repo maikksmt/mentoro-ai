@@ -1,8 +1,8 @@
 # Browser tests of the Studio
 
 They play the editorial cycle in a real browser: an author writes, an editor
-reviews, visitors look at the site. `flows.js` checks it, `screenshots.js`
-takes pictures for a design review.
+reviews, visitors look at the site. `flows.js` and `blueprints.js` check it,
+`screenshots.js` takes pictures for a design review.
 
 ## Running
 
@@ -16,8 +16,8 @@ npm install --no-save playwright && npx playwright install chromium
 global installation works too: `export NODE_PATH=$(npm root -g)`.)
 
 ```bash
-e2e/run.sh                              # all flows, about half a minute
-e2e/run.sh screenshots /tmp/pictures    # the pictures
+e2e/run.sh                              # all flows, about a minute
+e2e/run.sh screenshots /tmp/pictures    # the pictures; add names to take only some
 e2e/run.sh serve                        # the site with demo data, to click through
 ```
 
@@ -43,5 +43,17 @@ People and content are invented and described in `demo_data.py`.
 11. An earlier version comes back as a draft
 12. Two tabs do not overwrite each other
 13. Readers, other editors and visitors stay outside; editors do not reach the Django Admin
+
+Blueprints (`blueprints.js`):
+
+1. The library shows all 17 and filters them
+2. A block goes where the cursor was; text, selection, undo and redo
+3. Editing a block, a new line in a checklist, text above and below, removing
+4. Every content type and every editor, new rows included, in German and English
+5. All 17 survive saving and reopening
+6. Examples hold the content back
+7. An image from the library, with its description
+8. The same blocks in editor, preview, review and on the site
+9. 1280, 820, 390 and 320 pixels; contrast in both themes
 
 Every flow also fails when the author's browser console reports an error.

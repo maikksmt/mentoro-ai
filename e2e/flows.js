@@ -1,13 +1,7 @@
 // One story from the first draft to the published page and back, played by an
 // author, an editor and visitors. Later steps build on earlier ones.
 const assert = require('assert');
-const {BASE, chromium, confirm, richText, save, signIn, typeRichText} = require('./browser');
-
-const IMAGE = Buffer.from(
-    'iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIAAACwpMoFAAAA7ElEQVR4nO3RAQkAIQDAwPdzGcyIxjKFCOMuwWBjrv3R9b8O4C6D' +
-    '4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyO' +
-    'MzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO' +
-    '4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4LgDLYsCMBjXQYwAAAAASUVORK5CYII=', 'base64');
+const {BASE, IMAGE, chromium, confirm, richText, save, signIn, typeRichText} = require('./browser');
 
 const TITLE = '.studio-title-input';
 const SECTION = '[data-row=section]';

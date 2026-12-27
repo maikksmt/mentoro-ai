@@ -1,14 +1,15 @@
+{% load i18n %}
 <ul class="not-prose space-y-2 my-6">
-    <li class="flex items-center gap-2">
-        <span>✔️</span>
-        <span>Define the task clearly.</span>
+    <li class="flex items-start gap-2">
+        <span class="shrink-0">✔️</span>
+        <p class="min-w-0">{% trans "First step readers can tick off" %}</p>
     </li>
-    <li class="flex items-center gap-2">
-        <span>✔️</span>
-        <span>Add context and examples.</span>
+    <li class="flex items-start gap-2">
+        <span class="shrink-0">✔️</span>
+        <p class="min-w-0">{% trans "Second step readers can tick off" %}</p>
     </li>
-    <li class="flex items-center gap-2">
-        <span>✔️</span>
-        <span>Check results before you use them.</span>
+    <li class="flex items-start gap-2">
+        <span class="shrink-0">✔️</span>
+        <p class="min-w-0">{% trans "Third step readers can tick off" %}</p>
     </li>
 </ul>

@@ -3,6 +3,12 @@ const {chromium} = require('playwright');
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8010';
 const PASSWORD = 'studio-test-1';
+// A small PNG to upload.
+const IMAGE = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIAAACwpMoFAAAA7ElEQVR4nO3RAQkAIQDAwPdzGcyIxjKFCOMuwWBjrv3R9b8O4C6D' +
+    '4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyO' +
+    'MzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO' +
+    '4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4LgDLYsCMBjXQYwAAAAASUVORK5CYII=', 'base64');
 
 async function signIn(browser, name, options = {}) {
     const context = await browser.newContext({viewport: {width: 1280, height: 900}, locale: 'de-DE', ...options});
@@ -32,6 +38,13 @@ async function typeRichText(page, index, text) {
     return id;
 }
 
+// Opens the library from the toolbar of that editor and takes a blueprint.
+async function insertBlueprint(page, id, key) {
+    await page.locator(`.tox-tinymce:has(#${id}_ifr) button[data-mce-name=blueprint]`).click();
+    await page.click(`#blueprint-dialog [data-blueprint=${key}]`);
+    await page.waitForSelector('#blueprint-dialog:not([open])', {state: 'attached'});
+}
+
 const submitWith = (page, selector) => Promise.all([page.waitForNavigation(), page.click(selector)]);
 const save = page => submitWith(page, '[data-save-button]');
 
@@ -40,4 +53,4 @@ async function confirm(page) {
     await submitWith(page, '#confirm-ok');
 }
 
-module.exports = {BASE, chromium, confirm, richText, save, signIn, submitWith, typeRichText};
+module.exports = {BASE, IMAGE, chromium, confirm, insertBlueprint, richText, save, signIn, submitWith, typeRichText};

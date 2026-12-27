@@ -17,7 +17,7 @@ from studio.forms.content import read_keys, translation_row
 from studio.forms.fields import (
     RichTextWidget,
     SplitChoices,
-    clean_richtext,
+    clean_public_richtext,
     free_slug,
     style_fields,
 )
@@ -98,15 +98,15 @@ class ToolTextForm(StyledModelForm):
             "long_description": _("Full description"),
         }
         widgets = {  # noqa: RUF012
-            "short_description": RichTextWidget(size="compact"),
+            "short_description": RichTextWidget(size="compact", blueprints=False),
             "long_description": RichTextWidget(),
         }
 
     def clean_short_description(self):
-        return clean_richtext(self.cleaned_data["short_description"])
+        return clean_public_richtext(self.cleaned_data["short_description"])
 
     def clean_long_description(self):
-        return clean_richtext(self.cleaned_data["long_description"])
+        return clean_public_richtext(self.cleaned_data["long_description"])
 
 
 class TierForm(StyledModelForm):

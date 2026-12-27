@@ -453,6 +453,15 @@
 
 /* Grid-Layouts: 1–4 Spalten */
 @source inline("grid-cols-{1,2,3,4}");
+/* Blueprints. Stored content keeps these classes even if a blueprint changes. */
+/* Cards and columns stand side by side from 26 or 32rem on and below each other
+   in anything narrower - decided by the space they get, not by the screen, so
+   they also fit into a comparison card and the editor. */
+@source inline("basis-[calc((26rem-100%)*999)] basis-[calc((32rem-100%)*999)]");
+@source inline("hyphens-auto flex-wrap shrink-0 min-w-0 grow grow-[2] basis-{40,64}");
+@source inline("md:items-{start,center}");
+@source inline("alert alert-soft alert-{info,success,warning,error}");
+@source inline("not-prose list-disc pl-5 mt-1 space-y-1 uppercase tracking-wide object-contain max-h-{32,48,56,80}");
 @source inline("{sm:,md:,lg:,xl:,2xl:}grid-cols-{1,2,3,4}");
 @source inline("gap-{4,6,8,10,12}");
 @source inline("{sm:,md:,lg:,xl:,2xl:}gap-{4,6,8,10,12}");
@@ -2052,6 +2061,83 @@ html[data-theme='mentoroai-dark'] #github-logo[srcset] {
     aspect-ratio: 4 / 3;
     object-fit: contain;
     background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
+}
+
+/* The blueprint library. A preview is the real block at reduced size; its
+   width before scaling is roughly that of the reading column. */
+.studio-blueprints {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+}
+
+.studio-blueprint {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-field);
+}
+
+.studio-blueprint[hidden] {
+    display: none;
+}
+
+.studio-blueprint:hover,
+.studio-blueprint:focus-within {
+    border-color: var(--color-primary);
+}
+
+.studio-blueprint-preview {
+    position: relative;
+    height: 11rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-base-300);
+    background: var(--color-base-100);
+}
+
+.studio-blueprint-preview > * {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    width: calc((100% - 1.5rem) / 0.42);
+    transform: scale(0.42) translateY(-50%);
+    transform-origin: 0 0;
+}
+
+.studio-blueprint-preview img {
+    max-height: 13rem;
+}
+
+.studio-blueprint-preview .not-prose {
+    margin-block: 0;
+}
+
+.studio-blueprint-pick {
+    cursor: pointer;
+    text-align: left;
+}
+
+/* The whole card is the button. */
+.studio-blueprint-pick::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+}
+
+.studio-blueprint-pick:focus-visible {
+    outline: none;
+}
+
+.studio-blueprint:has(.studio-blueprint-pick:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+[data-blueprint-filter][aria-pressed="true"] {
+    color: var(--color-primary-content);
+    background: var(--color-primary);
 }
 
 /* Soft badges carry status text: tinted surface, normal text colour, so every

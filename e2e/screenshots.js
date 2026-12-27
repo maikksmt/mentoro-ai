@@ -1,9 +1,9 @@
 // Pictures of the pages that matter for a review of the design. They show the
 // demo data; run.sh sets it up freshly each time.
-//   e2e/run.sh screenshots <folder>
+//   e2e/run.sh screenshots <folder> [name ...]
 const fs = require('fs');
 const path = require('path');
-const {BASE, chromium, confirm, richText, save, signIn} = require('./browser');
+const {BASE, chromium, confirm, insertBlueprint, richText, save, signIn} = require('./browser');
 
 const folder = process.argv[2];
 fs.mkdirSync(folder, {recursive: true});
@@ -192,11 +192,110 @@ const studio = address => `${BASE}/de/studio/${address}`;
             await page.waitForURL(/history\/\d+/);
             await shoot(page, '12-tool-version-wiederherstellen', true);
         },
+        async blueprintLibrary() {
+            await Promise.all([
+                ['desktop-hell', DESKTOP, 'light'], ['desktop-dunkel', DESKTOP, 'dark'], ['handy-hell', PHONE, 'light'],
+            ].map(async ([label, viewport, theme]) => {
+                const page = await open('neu', viewport, theme);
+                await visit(page, 'content/guides/new/');
+                const id = await richText(page, 1);
+                await page.locator(`.tox-tinymce:has(#${id}_ifr) button[data-mce-name=blueprint]`).click();
+                await page.waitForSelector('[data-blueprint]');
+                await shoot(page, `13-blaupausen-bibliothek-${label}`);
+            }));
+            const page = await open('autor', {width: 1280, height: 1000});
+            await visit(page, 'help/layouts/');
+            await shoot(page, '13-blaupausen-redaktionsleitfaden', true);
+        },
+        async blueprints() {
+            const page = await open('autor', {width: 1280, height: 1100});
+            await visit(page, 'content/guides/new/');
+            await page.fill('.studio-title-input', 'Mit KI Protokolle schreiben');
+            const id = await richText(page, 1);
+            const body = page.frameLocator(`#${id}_ifr`).locator('body');
+            const steps = [
+                ['callout_tip', ['Laden Sie nur Aufnahmen hoch, mit denen alle Beteiligten einverstanden sind.']],
+                ['cards_3col', ['Aufnehmen', 'Das Gespräch aufzeichnen oder Notizen sammeln.', 'Zusammenfassen', 'Die KI ordnet Themen und Beschlüsse.', 'Prüfen', 'Namen, Zahlen und Zusagen selbst kontrollieren.']],
+                ['checklist', ['Alle Teilnehmenden sind genannt.', 'Jede Aufgabe hat eine verantwortliche Person.', 'Vertrauliches ist entfernt.']],
+                ['infobox_key_takeaway', ['Die KI schreibt den Entwurf, die Verantwortung bleibt bei Ihnen.']],
+            ];
+            await page.evaluate(name => tinymce.get(name).setContent('<h2>So entsteht das Protokoll</h2><p>Ein gutes Protokoll hält fest, was beschlossen wurde und wer was erledigt.</p>'), id);
+            const last = () => body.locator(':scope > p').last();
+            for (const [key, texts] of steps) {
+                await last().click();
+                await page.keyboard.press('End');
+                await insertBlueprint(page, id, key);
+                if (key === 'cards_3col') await shoot(page, '13-blaupause-frisch-eingefuegt');
+                await page.evaluate(([name, values]) => {
+                    const editor = tinymce.get(name);
+                    const known = new Set(JSON.parse(document.getElementById('studio-placeholders').textContent));
+                    editor.undoManager.transact(() => {
+                        const walker = editor.getDoc().createTreeWalker(editor.getBody(), NodeFilter.SHOW_TEXT);
+                        while (walker.nextNode()) if (known.has(walker.currentNode.data.trim())) walker.currentNode.data = values.shift();
+                    });
+                }, [id, [...texts]]);
+            }
+            await last().click();
+            await insertBlueprint(page, id, 'image_left_text_right');
+            await page.waitForSelector('#image-dialog[open] [data-picker-upload]');
+            await page.keyboard.press('Escape');
+            await page.waitForSelector('#image-dialog:not([open])', {state: 'attached'});
+            await body.locator('img').click();
+            await shoot(page, '13-blaupause-mit-beispielbild');
+            await page.click('button[data-confirm*="Prüfung einreichen"], [data-save-button]');
+            await page.waitForURL(/guides\/\d+/);
+            await page.click('button[data-confirm*="Prüfung einreichen"]');
+            await confirm(page);
+            await shoot(page, '13-einreichen-mit-beispielen-gesperrt');
+            const address = page.url().split('/studio/')[1].split('?')[0];
+
+            // Without the unfinished block, all the way to the public page.
+            await richText(page, 1);
+            await body.locator('.not-prose').last().locator('p').last().click();
+            await page.locator('.tox-pop button[data-mce-name=blockremove]').click();
+            await save(page);
+            const dark = await open('autor', {width: 1280, height: 1100}, 'dark');
+            await visit(dark, address);
+            await richText(dark, 1);
+            await dark.frameLocator(`#${id}_ifr`).locator('li p').first().click();
+            await shoot(dark, '13-blaupausen-im-editor-dunkel');
+            const phone = await open('autor', PHONE);
+            await visit(phone, address);
+            await richText(phone, 1);
+            await phone.frameLocator(`#${id}_ifr`).locator('.alert p').last().click();
+            await shoot(phone, '13-blaupausen-im-editor-handy');
+            await page.click('button[data-confirm*="Prüfung einreichen"]');
+            await confirm(page);
+            const editor = await open('editor');
+            await visit(editor, address.replace('content/', 'reviews/'));
+            await shoot(editor, '13-blaupausen-pruefansicht', true);
+            await editor.click('button:has-text("Freigeben")');
+            await editor.waitForURL(url => !/reviews\/guides\/\d/.test(url.href));
+            await visit(page, address);
+            await page.click('button[data-confirm*="veröffentlichen"]');
+            await confirm(page);
+            await page.goto(studio(`${address}public/de/`));
+            const publicUrl = page.url();
+            for (const [label, viewport, theme] of [
+                ['desktop-hell', DESKTOP, 'light'], ['desktop-dunkel', DESKTOP, 'dark'], ['tablet-hell', {width: 820, height: 1100}, 'light'],
+                ['handy-hell', PHONE, 'light'], ['handy-dunkel', PHONE, 'dark'],
+            ]) {
+                const context = await browser.newContext({viewport, deviceScaleFactor: 2});
+                const visitor = await context.newPage();
+                await visitor.goto(publicUrl);
+                await visitor.evaluate(value => localStorage.setItem('mentoroai-theme', `mentoroai-${value}`), theme);
+                await visitor.reload();
+                await visitor.click('.klaro button:has-text("Nur notwendige")').catch(() => {});
+                await visitor.waitForTimeout(400);
+                await shoot(visitor, `13-blaupausen-veroeffentlicht-${label}`, true);
+                await context.close();
+            }
+        },
     };
 
     // Each picture stands for itself; one that fails does not stop the rest.
     let failed = false;
-    const names = Object.keys(shots);
+    const names = Object.keys(shots).filter(name => process.argv.length < 4 || process.argv.slice(3).includes(name));
     for (let index = 0; index < names.length; index += 3) {
         await Promise.all(names.slice(index, index + 3).map(async name => {
             try {

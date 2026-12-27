@@ -68,6 +68,9 @@ PROMPT_HELP = {
     "outro": _("Optional: how to adapt the prompt, or what to watch out for."),
 }
 COMPACT = {"intro", "teaser", "pros", "cons", "special", "summary"}
+#: Shown to visitors as plain text, or copied by them: a layout would be lost
+#: or in the way.
+WITHOUT_BLUEPRINTS = {(GuideItem, "teaser"), (Prompt, "body")}
 RICH = {"intro", "body", "outro", "teaser", "summary", "pros", "cons", "special"}
 
 _KEY = re.compile(r"\A(?:[1-9][0-9]{0,9}|new-[a-z0-9]{1,16})\Z")
@@ -124,7 +127,10 @@ def text_form(model, names, *, base=TextForm, labels=None, help_texts=None):
         labels={name: {**LABELS, **(labels or {})}[name] for name in names},
         help_texts={name: {**HELP, **(help_texts or {})}.get(name, "") for name in names},
         widgets={
-            name: RichTextWidget(size="compact" if name in COMPACT else "full")
+            name: RichTextWidget(
+                size="compact" if name in COMPACT else "full",
+                blueprints=(model, name) not in WITHOUT_BLUEPRINTS,
+            )
             for name in names
             if name in RICH
         },

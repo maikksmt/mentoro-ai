@@ -26,6 +26,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   staff status
 - `audit_review_bindings`, `adopt_tinymce_images` and `prepare_rollback`,
   commands for the rollout; without `--apply` they only report
+- blueprints: 17 layout blocks that are inserted from the text editor with a
+  visual library and edited like text; example texts and images are highlighted
+  and cannot be submitted for review or published
 - browser tests of the editorial cycle (`e2e/run.sh`)
 
 ### Changed
