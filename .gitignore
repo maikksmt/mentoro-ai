@@ -48,6 +48,8 @@ staticfiles/
 *.mo
 *.compiled.js
 *.min.js
+# Copied from npm by "npm run vendor" and delivered as they are.
+!static/tinymce/**/*.min.js
 *.map
 *.bundle.js
 *.lock

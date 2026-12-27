@@ -114,13 +114,13 @@ npm ci && npm run build
 
 ## Dependency Management (pip-tools)
 
-- `make pip-compile` – Kompiliert `requirements.in` → `requirements.txt` (mit Upgrade).
+- `make pip-compile` – Kompiliert `requirements.in` → `requirements.txt`; vorhandene Versionen bleiben.
 - `make pip-sync` – Synchronisiert venv exakt zu `requirements.txt`.
 
 **Raw**
 
 ```bash
-pip-compile requirements.in --output-file=requirements.txt --upgrade
+pip-compile --no-strip-extras --output-file=requirements.txt requirements.in
 pip-sync requirements.txt
 ```
 
@@ -128,16 +128,12 @@ pip-sync requirements.txt
 
 ## Security
 
-- `make pip-audit` – Paketabhängigkeiten auf CVEs prüfen.
+- `make security` – Alle Security-Checks, siehe `docs/SECURITY_CHECKS.md` (vorher `npm ci`).
+- `make pip-check` – Abhängigkeitskonflikte in der Python-Umgebung.
+- `make pip-audit` – Python-Pakete auf bekannte Lücken prüfen; befristete Ausnahmen in `scripts/audit_exceptions.toml`.
+- `make npm-audit` – Alle npm-Pakete prüfen, auch Build-Werkzeuge.
+- `make vendor-check` – Ausgeliefertes TinyMCE entspricht der geprüften Version (`npm run vendor` kopiert es neu).
 - `make bandit` – Statische Sicherheitsanalyse.
-- `make security` – Beide Security-Checks ausführen.
-
-**Raw**
-
-```bash
-pip-audit
-bandit -r .
-```
 
 ---
 

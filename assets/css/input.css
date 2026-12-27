@@ -6,6 +6,7 @@
 @source not "../../**/tests/**";
 @source not "../../*.md";
 @source not "../../static/js/klaro";
+@source not "../../static/tinymce";
 
 @plugin "@tailwindcss/typography";
 /* Parts no page uses. Tailwind finds their names as ordinary words in the

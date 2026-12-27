@@ -35,7 +35,7 @@ class SplitChoices(forms.CheckboxSelectMultiple):
         # Django's default form renderer only knows its own templates. The
         # project's loader is used here instead of changing the renderer for
         # every form on the site.
-        return mark_safe(render_to_string(template_name, context))
+        return mark_safe(render_to_string(template_name, context))  # nosec B308 B703  # an autoescaped template
 
 
 def style_fields(form: forms.BaseForm) -> None:

@@ -1,0 +1,9 @@
+# Known vulnerabilities without a fixed version, accepted for a limited time.
+# Every entry needs the maintainer's approval. The check fails after review_by,
+# and as soon as a fixed version exists. See docs/SECURITY_CHECKS.md.
+
+[[exception]]
+package = "pillow"
+id = "CVE-2026-137940"  # GHSA-rr9w-vmjp-9cg9, moderate
+review_by = 2027-03-31
+reason = "Only ImageMath division can crash; neither this project nor the libraries it uses for images call ImageMath."

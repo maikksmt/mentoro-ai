@@ -47,7 +47,7 @@ def render_content(value) -> SafeString:
     happens only on the sanitized result.
     """
     if not value:
-        return mark_safe("")
+        return mark_safe("")  # nosec B308
     cleaned = bleach.clean(
         value,
         tags=ALLOWED_TAGS,
@@ -56,4 +56,4 @@ def render_content(value) -> SafeString:
         css_sanitizer=CSS_SANITIZER,
         strip=True,
     )
-    return mark_safe(cleaned)
+    return mark_safe(cleaned)  # nosec B308 B703  # result of bleach.clean

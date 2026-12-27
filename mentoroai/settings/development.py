@@ -7,7 +7,7 @@ DEBUG = True
 
 DJANGO_LOG_LEVEL = os.getenv("DJANGO_LOG_LEVEL", "DEBUG")
 
-SECRET_KEY = "dev-unsafe-change-me"
+SECRET_KEY = "dev-unsafe-change-me"  # nosec B105  # never used in production
 
 ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver"]
 
