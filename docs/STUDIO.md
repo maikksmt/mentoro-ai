@@ -61,6 +61,9 @@ Decisions worth knowing before you change something:
 - **The original stays beside the translation.** From 1200px the reference takes
   the place of the settings, which apply to all languages and move below. Whether
   it is open is remembered in the browser.
+- **Text fields are written in at full width.** Type and colours are those of the
+  website, the line length is not; both previews (of the page and in the text editor)
+  show the text as wide as the website does.
 - **Editors get their space before they start** (`.studio-control`), so that the
   page does not jump. Their height is set in `studio-editor.js` and `input.css`;
   change both.

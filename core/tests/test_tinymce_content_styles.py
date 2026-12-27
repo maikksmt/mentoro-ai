@@ -56,6 +56,12 @@ class EditorChromeFileTests(SimpleTestCase):
     def test_no_forced_full_width_override(self):
         self.assertNotIn("max-width:100%", self.rules_lower.replace(" ", ""))
 
+    def test_only_the_editable_body_leaves_the_reading_column(self):
+        # The preview plugin loads the same file and classes, but its body is
+        # not editable: there the text keeps the line length of the website.
+        selectors = re.findall(r"([^{}]+)\{[^}]*max-width", self.rules_lower)
+        self.assertEqual([s.strip() for s in selectors], ["body.reading-column[contenteditable]"])
+
     def test_no_important_declarations_remain(self):
         # All remaining rules are plain editor chrome that must never fight
         # the shared content stylesheet.
@@ -102,7 +108,7 @@ class SharedStylesheetTests(SimpleTestCase):
             self.assertIn("{% static 'css/output.css' %}", file.read())
 
     def test_compiled_public_source_defines_the_reading_column_measure(self):
-        # The parity-critical rule the editor now inherits via body_class.
+        # The rule the preview of the editor inherits via body_class.
         # 60ch of Inter come to about 70 characters per line.
         output_css = _read_static("css/output.css")
         self.assertIn("reading-column", output_css)

@@ -170,7 +170,8 @@
             autoresize_bottom_margin: 16,
             skin: isDark() ? 'oxide-dark' : 'oxide',
             // The same stylesheet and classes the public page uses, so the
-            // text looks here as it will look there.
+            // text looks here as it will look there. Only its width follows
+            // the field (tinymce-editor.css); the preview shows the real one.
             content_css: config.contentCss.split(','),
             body_class: 'prose reading-column richtext-body',
             iframe_aria_text: labelOf(textarea),
