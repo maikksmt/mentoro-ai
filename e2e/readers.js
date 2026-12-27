@@ -6,8 +6,8 @@ const {BASE, engine, play, signIn} = require('./browser');
 const GUIDE = 'KI verstehen und nutzen: der Einstieg';
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
 const PAGES = [
-    '/de/', '/en/', '/de/guides/', '/de/prompts/', '/de/catalog/', '/de/catalog/chatgpt/', '/de/usecases/', '/de/compare/',
-    '/de/compare/vier-schreibassistenten-im-test-de/', '/de/guides/ki-verstehen-und-nutzen-der-einstieg-de/',
+    '/de/', '/en/', '/de/guides/', '/de/prompts/', '/de/catalog/', '/de/catalog/chatgpt/', '/de/usecases/', '/de/prompt-studio/',
+    '/de/prompts/?tool=chatgpt', '/de/prompts/besprechung-vorbereiten-de/', '/de/guides/ki-verstehen-und-nutzen-der-einstieg-de/',
     '/de/guides/alle-gestaltungsblocke-im-einsatz-de/', '/de/glossary/', '/de/search/?q=KI', '/de/what-to-find/',
     '/de/newsletter/', '/accounts/login/', '/de/legal/privacy/',
 ];
@@ -215,8 +215,8 @@ const flows = [
         await phone.evaluate(() => document.querySelector('.brand').focus());
         await phone.waitForSelector('#mobile-nav-trigger[aria-expanded=false]');
         await phone.click('#mobile-nav-trigger');
-        await follow(phone, phone.locator('#mobile-nav-menu a:has-text("Prompts")'));
-        assert.equal(path(phone), '/de/prompts/');
+        await follow(phone, phone.locator('#mobile-nav-menu a:has-text("Prompt Studio")'));
+        assert.equal(path(phone), '/de/prompt-studio/');
     }],
     ['a message does not block the page below it', async ({browser}) => {
         const page = await browser.newPage({viewport: {width: 390, height: 800}, locale: 'de-DE'});

@@ -12,17 +12,16 @@
                             MentoroAI offers different types of content – each format has a clear purpose, its own
                             depth,
                             and addresses specific user needs. The following overview explains the structure, goal,
-                            and focus of the six key content categories.
+                            and focus of the five content areas.
                         {% endblocktrans %}
             </p>
         </header>
         <nav class="flex flex-wrap gap-2" aria-label="{% trans "On this page" %}">
             <a href="#glossary" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-glossary">{% include "partials/_kind_icon.html" with kind="glossary" size=18 %}</span>{% trans "Glossary" %}</a>
             <a href="#guides" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-guide">{% include "partials/_kind_icon.html" with kind="guide" size=18 %}</span>{% trans "Guides" %}</a>
-            <a href="#prompts" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-prompt">{% include "partials/_kind_icon.html" with kind="prompt" size=18 %}</span>{% trans "Prompts" %}</a>
+            <a href="#prompt-studio" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-prompt">{% include "partials/_kind_icon.html" with kind="prompt" size=18 %}</span>{% trans "Prompt Studio" %}</a>
             <a href="#usecases" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-usecase">{% include "partials/_kind_icon.html" with kind="usecase" size=18 %}</span>{% trans "Use Cases" %}</a>
             <a href="#tools" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-tool">{% include "partials/_kind_icon.html" with kind="tool" size=18 %}</span>{% trans "Tools" %}</a>
-            <a href="#comparisons" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-compare">{% include "partials/_kind_icon.html" with kind="comparison" size=18 %}</span>{% trans "Comparisons" %}</a>
         </nav>
 
     <div>
@@ -102,28 +101,22 @@
             </div>
         </article>
 
-        <article id="prompts" class="area-overview">
+        <article id="prompt-studio" class="area-overview">
             <div class="prose max-w-none">
-                <h2 class="flex items-center gap-3"><span class="kind-icon kind-prompt">{% include "partials/_kind_icon.html" with kind="prompt" size=22 %}</span>{% trans "Prompts – Ready-to-use input examples" %}</h2>
+                <h2 class="flex items-center gap-3"><span class="kind-icon kind-prompt">{% include "partials/_kind_icon.html" with kind="prompt" size=22 %}</span>{% trans "Prompt Studio – Write, improve and find prompts" %}</h2>
 
                 <h3>{% trans "Purpose:" %}</h3>
-                <p>
-                    {% blocktrans %}
-                        Immediately usable input templates (“prompts”) for different goals, tailored to task and
-                        audience.
-                    {% endblocktrans %}
-                </p>
+                <p>{% trans "Get from a task to a prompt that works: with your own words, from an existing prompt, or from a template." %}</p>
 
                 <h3>{% trans "Content:" %}</h3>
                 <ul>
-                    <li>{% trans "Title (e.g. “Create a structured email summary”)" %}</li>
-                    <li>{% trans "Description of the intended use" %}</li>
-                    <li>{% trans "Prompt text (formatted and copy-friendly)" %}</li>
-                    <li>{% trans "Example outputs or variations" %}</li>
+                    <li>{% trans "Create: put a prompt together step by step, with a live preview" %}</li>
+                    <li>{% trans "Improve: check an existing prompt, revise it and compare versions" %}</li>
+                    <li>{% trans "Templates: prompts written by our authors, ready to copy or adapt" %}</li>
                 </ul>
 
                 <h3>{% trans "Focus:" %}</h3>
-                <p>{% trans "Start right away – with a well-crafted input." %}</p>
+                <p>{% trans "What you type stays in your browser. No account is needed, and no AI reads along." %}</p>
 
                 <h3>{% trans "Distinction:" %}</h3>
                 <p>
@@ -138,8 +131,9 @@
                     {% trans "Prompt: “Summarize the following email in three sentences and mark open items with an asterisk.”" %}
                 </blockquote>
 
-                <div class="mt-4">
-                    <a href="{% url 'prompts:list' %}" class="btn btn-outline">{% trans "Browse Prompts" %}</a>
+                <div class="not-prose mt-4 flex flex-wrap gap-2">
+                    <a href="{% url 'prompt_studio:workspace' %}" class="btn btn-outline">{% trans "Open the Prompt Studio" %}</a>
+                    <a href="{% url 'prompts:list' %}" class="btn btn-ghost">{% trans "Browse templates" %}</a>
                 </div>
             </div>
         </article>
@@ -189,7 +183,7 @@
                     <li>{% trans "Short description, main functions, and typical use cases" %}</li>
                     <li>{% trans "Screenshots or sample workflows" %}</li>
                     <li>{% trans "Links to the official website or app" %}</li>
-                    <li>{% trans "Comparative overview with similar tools" %}</li>
+                    <li>{% trans "Suitable prompt templates" %}</li>
                 </ul>
 
                 <h3>{% trans "Focus:" %}</h3>
@@ -205,37 +199,6 @@
 
                 <div class="mt-4">
                     <a href="{% url 'catalog:list' %}" class="btn btn-outline">{% trans "Explore Tools" %}</a>
-                </div>
-            </div>
-        </article>
-        <article id="comparisons" class="area-overview">
-            <div class="prose max-w-none">
-                <h2 class="flex items-center gap-3"><span class="kind-icon kind-compare">{% include "partials/_kind_icon.html" with kind="comparison" size=22 %}</span>{% trans "Comparisons – Orientation & decision help" %}</h2>
-
-                <h3>{% trans "Purpose:" %}</h3>
-                <p>
-                    {% blocktrans %}
-                        Compare similar tools, models, or approaches to highlight differences and ideal use cases.
-                    {% endblocktrans %}
-                </p>
-
-                <h3>{% trans "Content:" %}</h3>
-                <ul>
-                    <li>{% trans "Comparison tables (e.g. “ChatGPT vs Claude vs Gemini”)" %}</li>
-                    <li>{% trans "Evaluation by criteria such as price, quality, privacy, strengths / weaknesses" %}</li>
-                    <li>{% trans "Summary and recommendations" %}</li>
-                </ul>
-
-                <h3>{% trans "Focus:" %}</h3>
-                <p>{% trans "Which tool or approach fits my needs best?" %}</p>
-
-                <h3>{% trans "Example:" %}</h3>
-                <blockquote>
-                    {% trans "Comparison: “ChatGPT vs Gemini – Which model works better for office productivity?”" %}
-                </blockquote>
-
-                <div class="mt-4">
-                    <a href="{% url 'compare:index' %}" class="btn btn-outline">{% trans "View Comparisons" %}</a>
                 </div>
             </div>
         </article>

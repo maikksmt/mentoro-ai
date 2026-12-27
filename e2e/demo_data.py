@@ -13,7 +13,6 @@ from django.contrib.contenttypes.models import ContentType
 from django.db import connection, transaction
 
 from catalog.models import Category, PricingTier, Tool
-from compare.models import Comparison, ComparisonToolEntry
 from core.editorial_actions import EditorialAction
 from core.editorial_content import creating
 from core.editorial_workflow import perform, workflow_token
@@ -134,20 +133,6 @@ def create():
         en={"title": "Triage customer requests", "slug": "triage-requests", "persona": "Support teams",
             "intro": "", "body": ""},
     ), submit, approve)
-
-    def entries(comparison):
-        for position, tool in enumerate(tools[:3]):
-            entry = ComparisonToolEntry.objects.create(comparison=comparison, tool=tool, position=position)
-            _texts(entry, de={
-                "label": f"{tool} im Alltag", "summary": "<p>Vielseitig und schnell.</p>",
-                "pros": "<ul><li>Gute Texte</li></ul>", "cons": "<ul><li>Limit im freien Tarif</li></ul>", "special": "",
-            })
-
-    comparison = _content(Comparison, author, entries, de={
-        "title": "ChatGPT, Claude und Gemini im Vergleich", "slug": "chatgpt-claude-gemini",
-        "intro": "<p>Drei Assistenten, ein Alltagstest.</p>", "body": BODY,
-    })
-    _steps(comparison, submit, approve, publish)
 
     _content(Guide, author, de={"title": LONG_TITLE, "slug": "langer-titel", "intro": "", "body": ""})
     for number in range(1, 27):

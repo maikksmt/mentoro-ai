@@ -10,7 +10,6 @@ from __future__ import annotations
 import re
 
 from catalog.models import Tool, ToolTranslation
-from compare.models import Comparison, ComparisonTranslation
 from core.projections import public_content_value_expression
 from glossary.models import GlossaryTerm
 from guides.models import Guide, GuideTranslation
@@ -33,7 +32,6 @@ _EDITORIAL = (
     (Guide, GuideTranslation),
     (Prompt, PromptTranslation),
     (UseCase, UseCaseTranslation),
-    (Comparison, ComparisonTranslation),
 )
 
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from django.contrib.contenttypes.models import ContentType as DjangoContentType
 from django.core.paginator import Paginator
 from django.db.models import (
     CharField,
@@ -266,5 +267,12 @@ def review_rows(actor: EditorialActor, type_key: str = "") -> list[ContentRow]:
 # --- notifications -----------------------------------------------------------
 
 
+def offered_notifications(user):
+    """Unread results for content that still has a place in the Studio."""
+    models = [spec.model for spec in CONTENT_TYPES]
+    types = DjangoContentType.objects.get_for_models(*models).values()
+    return unread_notifications(user).filter(content_type__in=types)
+
+
 def unread_count(actor: EditorialActor) -> int:
-    return unread_notifications(actor.user).count() if actor.has_role else 0
+    return offered_notifications(actor.user).count() if actor.has_role else 0

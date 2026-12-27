@@ -1,7 +1,7 @@
 """
 Shared full-text search for the editorial content types.
 
-Guides, prompts, use cases and comparisons differ only in which public fields
+Guides, prompts and use cases differ only in which public fields
 they expose and how heavily each weighs. Everything else - the published
 ``live_i18n`` revision as the sole search source, the language binding, the
 weighted vector, the match predicate, the rank and the result projection - is

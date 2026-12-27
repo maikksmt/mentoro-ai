@@ -113,10 +113,9 @@ class SearchResultKindTests(SimpleTestCase):
         self.assertEqual(SearchResultKind.GUIDE, "guide")
         self.assertEqual(SearchResultKind.PROMPT, "prompt")
         self.assertEqual(SearchResultKind.USE_CASE, "usecase")
-        self.assertEqual(SearchResultKind.COMPARISON, "comparison")
 
-    def test_covers_exactly_the_five_searchable_types(self):
-        self.assertEqual(len(SearchResultKind), 5)
+    def test_covers_exactly_the_four_searchable_types(self):
+        self.assertEqual(len(SearchResultKind), 4)
 
     def test_is_usable_as_a_plain_string(self):
         self.assertEqual(f"btn-{SearchResultKind.TOOL}", "btn-tool")

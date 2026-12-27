@@ -2,8 +2,7 @@
 The editor's form: one content object, one content language, one submit.
 
 :class:`ContentEditor` bundles the shared settings, the text in the edited
-language and - for guides and comparisons - the nested sections, links and
-tools. It validates and saves them as a unit; permission, locking, conflict
+language and - for guides - the nested sections and links. It validates and saves them as a unit; permission, locking, conflict
 detection and revisions are the job of ``core.editorial_content``.
 
 Nested rows are addressed by *key*: the row's id, or ``new-…`` for a row added
@@ -26,9 +25,10 @@ from django.core.validators import URLValidator
 from django.utils.translation import gettext_lazy as _
 
 from catalog.models import Category, Tool
-from compare.models import Comparison, ComparisonToolEntry
+from compare.models import Comparison
 from core.editorial_revisions import free_positions
 from core.projections import public_content_value
+from core.retired import is_retired
 from guides.models import Guide, GuideItem, GuideSection
 from prompts.models import Prompt
 from studio.forms.fields import (
@@ -48,30 +48,23 @@ LABELS = {
     "body": _("Main text"),
     "outro": _("Closing"),
     "teaser": _("Short text"),
-    "label": _("Heading"),
-    "summary": _("Summary"),
-    "pros": _("Strengths"),
-    "cons": _("Weaknesses"),
-    "special": _("Special features"),
 }
 HELP = {
     "title": _("Say what readers will get. This is the headline and the search result title."),
     "slug": _("Last part of the page's address. Leave empty to derive it from the title."),
     "persona": _("Who is this for? For example: marketing teams, teachers, freelancers."),
     "intro": _("Two or three sentences shown in lists and above the text."),
-    "label": _("Optional. Without it, the tool's name is used."),
-    "summary": _("What this tool is about in the context of this comparison."),
 }
 PROMPT_LABELS = {"body": _("Prompt text"), "outro": _("Tips and variations")}
 PROMPT_HELP = {
     "body": _("The prompt itself, exactly as readers should copy it."),
     "outro": _("Optional: how to adapt the prompt, or what to watch out for."),
 }
-COMPACT = {"intro", "teaser", "pros", "cons", "special", "summary"}
+COMPACT = {"intro", "teaser"}
 #: Shown to visitors as plain text, or copied by them: a layout would be lost
 #: or in the way.
 WITHOUT_BLUEPRINTS = {(GuideItem, "teaser"), (Prompt, "body")}
-RICH = {"intro", "body", "outro", "teaser", "summary", "pros", "cons", "special"}
+RICH = {"intro", "body", "outro", "teaser"}
 
 _KEY = re.compile(r"\A(?:[1-9][0-9]{0,9}|new-[a-z0-9]{1,16})\Z")
 _MAX_ROWS = 200
@@ -215,11 +208,6 @@ EDITORS = {
         ),
         writing=("persona", "intro", "body", "outro"),
     ),
-    Comparison: EditorSpec(
-        settings=settings_form(Comparison, (), {}),
-        text=text_form(Comparison, ("title", "slug", "intro", "body"), base=RootTextForm),
-        writing=("intro", "body"),
-    ),
 }
 
 SectionForm = text_form(
@@ -232,7 +220,9 @@ _ItemTextForm = text_form(
     help_texts={"title": _("Taken from the linked page if you leave it empty.")},
 )
 
-#: link kind -> model, exactly the targets ``GuideItem`` allows
+#: link kind -> model, exactly the targets ``GuideItem`` allows. A saved link to
+#: a retired type stays as it is until somebody changes it; see
+#: :func:`public_link_targets` for what can be chosen.
 LINK_MODELS = {
     "guide": Guide,
     "prompt": Prompt,
@@ -253,6 +243,8 @@ def link_title(kind: str, obj, language: str) -> str:
 def public_link_targets(kind: str, language: str):
     """What a guide may link to: only pages a visitor can open."""
     model = LINK_MODELS[kind]
+    if is_retired(model):
+        return model.objects.none()
     if model is Tool:
         return Tool.objects.public()
     return model.objects.visible_in_language(language)
@@ -293,7 +285,10 @@ class ItemForm(_ItemTextForm):
         obj = candidates.filter(pk=pk).first()
         if obj is None:
             return ""
-        return link_title(kind, obj, self.language) or _("Page that is not online")
+        title = link_title(kind, obj, self.language) or _("Page that is not online")
+        if is_retired(obj):
+            return _("%(title)s (no longer offered, visitors do not see this link)") % {"title": title}
+        return title
 
     @staticmethod
     def _split(value: str):
@@ -342,26 +337,6 @@ class ItemForm(_ItemTextForm):
             item.object_id = item.content_type = None
         item.url = self.cleaned_data["url"] or ""
         item.is_published = self.cleaned_data["is_published"]
-
-
-EntryTextForm = text_form(
-    ComparisonToolEntry, ("label", "summary", "pros", "cons", "special")
-)
-
-
-class EntryForm(EntryTextForm):
-    """One compared tool. The tool is chosen once; swapping it later would
-    leave texts about another tool behind."""
-
-    tool = forms.ModelChoiceField(Tool.objects.none(), label=_("AI tool"))
-
-    def __init__(self, *args, entry: ComparisonToolEntry, **kwargs):
-        self.entry = entry
-        super().__init__(*args, **kwargs)
-        if entry.pk:
-            del self.fields["tool"]
-        else:
-            self.fields["tool"].queryset = Tool.objects.order_by("pk").prefetch_related("translations")
 
 
 # --- nested rows -----------------------------------------------------------------
@@ -439,9 +414,7 @@ class ContentEditor:
         self.text = spec.text(data, instance=translation_row(obj, language), prefix="text")
         self.writing = [self.text[name] for name in spec.writing]
         self.has_sections = hasattr(type(obj), "sections")
-        self.has_entries = hasattr(type(obj), "tool_entries")
         self.sections = self._build_sections() if self.has_sections else []
-        self.entries = self._build_entries() if self.has_entries else []
         self.form_error = ""
 
     @property
@@ -499,22 +472,6 @@ class ContentEditor:
             reference=_other_title(item, self.language),
         )
 
-    def _build_entries(self) -> list[Row]:
-        saved = (
-            self.obj.tool_entries.select_related("tool").order_by("position", "pk")
-            if self.obj.pk
-            else None
-        )
-        return [self.entry_row(key, entry) for key, entry in self._rows("entry", saved, ComparisonToolEntry)]
-
-    def entry_row(self, key: str, entry) -> Row:
-        return Row(
-            key=key,
-            obj=entry,
-            form=EntryForm(self.data, entry=entry, **self._text_kwargs(entry, f"entry-{key}")),
-            reference=_other_title(entry, self.language, "label"),
-        )
-
     # --- blank rows the browser clones ----------------------------------
 
     def blank_section(self) -> Row:
@@ -522,9 +479,6 @@ class ContentEditor:
 
     def blank_item(self) -> Row:
         return self._blank().item_row("section-__section__", "__item__", GuideItem())
-
-    def blank_entry(self) -> Row:
-        return self._blank().entry_row("__entry__", ComparisonToolEntry())
 
     def _blank(self) -> ContentEditor:
         unbound = object.__new__(ContentEditor)
@@ -535,27 +489,13 @@ class ContentEditor:
 
     def is_valid(self) -> bool:
         valid = [self.settings.is_valid(), self.text.is_valid()]
-        valid += [row.is_valid() for row in (*self.sections, *self.entries)]
-        valid.append(self._tools_are_distinct())
+        valid += [row.is_valid() for row in self.sections]
         return all(valid)
-
-    def _tools_are_distinct(self) -> bool:
-        seen, valid = set(), True
-        for row in self.entries:
-            tool = row.obj.tool_id
-            if row.is_new:
-                chosen = getattr(row.form, "cleaned_data", {}).get("tool")
-                tool = chosen.pk if chosen else None
-            if tool and tool in seen:
-                row.form.add_error("tool" if row.is_new else None, _("This tool is already part of the comparison."))
-                valid = False
-            seen.add(tool)
-        return valid
 
     @property
     def error_count(self) -> int:
         forms_ = [self.settings, self.text]
-        for row in (*self.sections, *self.entries):
+        for row in self.sections:
             forms_ += [row.form, *[item.form for item in row.items]]
         return sum(len(form.errors) for form in forms_)
 
@@ -566,8 +506,6 @@ class ContentEditor:
         self._save_text(self.text, obj)
         if self.has_sections:
             self._save_sections(obj)
-        if self.has_entries:
-            self._save_entries(obj)
         obj._translations_cache.clear()
         return obj
 
@@ -600,15 +538,3 @@ class ContentEditor:
                 item.save()
                 if not item_row.untranslated:
                     self._save_text(item_row.form, item)
-
-    def _save_entries(self, comparison) -> None:
-        kept = [row.obj.pk for row in self.entries if row.obj.pk]
-        comparison.tool_entries.exclude(pk__in=kept).delete()
-        for index, row in enumerate(self.entries):
-            entry = row.obj
-            if row.is_new:
-                entry.tool = row.form.cleaned_data["tool"]
-            entry.comparison, entry.position = comparison, index
-            entry.save()
-            if not row.untranslated:
-                self._save_text(row.form, entry)

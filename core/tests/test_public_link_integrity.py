@@ -21,7 +21,6 @@ from django.test import TestCase
 from django.utils import timezone
 
 from catalog.models import Category, Tool
-from compare.models import Comparison
 from core.models.editorial import EditorialWorkflowMixin
 from guides.models import Guide
 from prompts.models import Prompt
@@ -71,7 +70,7 @@ class PublicLinkIntegrityTests(TestCase):
         starter.tools.add(tool)
 
         for kind, model in (
-            ("g", Guide), ("p", Prompt), ("u", UseCase), ("c", Comparison),
+            ("g", Guide), ("p", Prompt), ("u", UseCase),
         ):
             bi = _publish(model, f"li-bi-{kind}", ("en", "de"))
             if hasattr(bi, "tools"):
@@ -134,7 +133,7 @@ class PublicLinkIntegrityTests(TestCase):
                 f"/{lang}/guides/",
                 f"/{lang}/prompts/",
                 f"/{lang}/usecases/",
-                f"/{lang}/compare/",
+                f"/{lang}/prompt-studio/",
                 f"/{lang}/catalog/",
                 f"/{lang}/glossary/",
             ):
@@ -150,7 +149,6 @@ class PublicLinkIntegrityTests(TestCase):
                 f"/{lang}/guides/li-bi-g-{lang}/",
                 f"/{lang}/prompts/li-bi-p-{lang}/",
                 f"/{lang}/usecases/li-bi-u-{lang}/",
-                f"/{lang}/compare/li-bi-c-{lang}/",
             ):
                 with self.subTest(path=path):
                     html = self._assert_page_links_ok(path)

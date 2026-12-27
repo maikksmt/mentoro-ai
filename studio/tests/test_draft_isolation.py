@@ -15,14 +15,12 @@ from django.test import Client, TestCase
 from django.utils import translation
 
 from catalog.models import Category
-from compare.models import ComparisonToolEntry
 from core.editorial_content import editing
 from core.editorial_revisions import history, payload_from_version
 from core.editorial_workflow import Refusal, WorkflowRefused
 from core.projections import public_content_url
 from core.services import (
     get_public_inventory,
-    related_comparisons,
     related_guides,
     related_prompts,
     related_usecases,
@@ -47,8 +45,8 @@ from studio.tests.helpers import (
 )
 
 RELATED = {"guides": related_guides, "prompts": related_prompts,
-           "usecases": related_usecases, "comparisons": related_comparisons}
-LISTS = {"guides": "guides", "prompts": "prompts", "usecases": "usecases", "comparisons": "compare"}
+           "usecases": related_usecases}
+LISTS = {"guides": "guides", "prompts": "prompts", "usecases": "usecases"}
 
 
 def photograph(urls) -> dict[str, tuple[int, str]]:
@@ -104,12 +102,7 @@ class DraftIsolationTestCase(TestCase):
             row.save()
             text_of(draft, "de").delete()
             draft._translations_cache.clear()
-            if hasattr(draft, "tool_entries"):
-                draft.tool_entries.all().delete()
-                entry = ComparisonToolEntry.objects.create(comparison=draft, tool=self.other, position=0)
-                add_text(entry, "en", label="Draftword label", summary="")
-            else:
-                draft.tools.set([self.other])
+            draft.tools.set([self.other])
             if hasattr(draft, "categories"):
                 draft.categories.set([self.other_category])
                 draft.is_starter = starter
@@ -140,8 +133,8 @@ class EveryPublicPageTests(DraftIsolationTestCase):
             surfaces += [f"/{prefix}/", f"/{prefix}/sitemap.xml"]
             surfaces += [f"/{prefix}/{path}/" for path in (*LISTS.values(), "catalog")]
             surfaces += [f"/{prefix}/search/?q={word}" for word in ("Livetitle", "Draftword", "Sharedtool")]
-            surfaces += [f"/{prefix}/compare/?q={word}" for word in ("Livetitle", "Draftword", "Sharedtool", "Othertool")]
-            surfaces += [f"/{prefix}/compare/?category=category-{number}-{prefix}" for number in (0, 1)]
+            surfaces += [f"/{prefix}/prompts/?q={word}" for word in ("Livetitle", "Draftword", "Sharedtool", "Othertool")]
+            surfaces += [f"/{prefix}/prompts/?tool={tool.slug}" for tool in (self.shared, self.other)]
         surfaces += [self.shared.get_absolute_url(), self.other.get_absolute_url()]
 
         before = photograph(old_addresses + surfaces)
@@ -168,9 +161,9 @@ class EveryPublicPageTests(DraftIsolationTestCase):
                 page = self.client.get(public_url(obj))
                 self.assertContains(page, "Draftword title")
                 self.assertNotContains(page, "Livetitle 1")
-        after = photograph(old_addresses[2:4] + ["/en/compare/?q=Draftword", "/en/sitemap.xml", "/de/sitemap.xml"])
+        after = photograph(old_addresses[2:4] + ["/en/prompts/?q=Draftword", "/en/sitemap.xml", "/de/sitemap.xml"])
         self.assertEqual([after[url][0] for url in old_addresses[2:4]], [404, 404])
-        self.assertIn("Draftword title", after["/en/compare/?q=Draftword"][1])
+        self.assertIn("Draftword title", after["/en/prompts/?q=Draftword"][1])
         self.assertIn("draftword-", after["/en/sitemap.xml"][1])
         self.assertNotIn(old_addresses[3], after["/de/sitemap.xml"][1])
 
@@ -339,11 +332,11 @@ class RollbackTests(DraftIsolationTestCase):
         titles = [text_of(obj).title for obj in objects]
         output = StringIO()
         call_command("prepare_rollback", stdout=output)
-        self.assertIn("4 to reset", output.getvalue())
+        self.assertIn("3 to reset", output.getvalue())
         self.assertEqual([text_of(obj).title for obj in objects], titles)
 
         call_command("prepare_rollback", "--apply", stdout=output)
-        self.assertIn("4 reset", output.getvalue())
+        self.assertIn("3 reset", output.getvalue())
         for obj in objects:
             obj = fresh(obj)
             with self.subTest(type=obj._meta.label):

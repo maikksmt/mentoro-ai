@@ -154,7 +154,6 @@ class ResultStateTests(SearchViewTestCase):
             for kind, object_id in (
                 (SearchResultKind.PROMPT, 1),
                 (SearchResultKind.TOOL, 2),
-                (SearchResultKind.COMPARISON, 3),
                 (SearchResultKind.GUIDE, 4),
                 (SearchResultKind.USE_CASE, 5),
             )
@@ -166,7 +165,7 @@ class ResultStateTests(SearchViewTestCase):
             "/en/search/?q=ai%20tools",
             response=make_response(results=mixed_results()),
         )
-        self.assertIn("5 results for", response.content.decode())
+        self.assertIn("4 results for", response.content.decode())
 
     def test_singular_count(self):
         response, _ = self.get(
@@ -185,7 +184,7 @@ class ResultStateTests(SearchViewTestCase):
             response=make_response(results=mixed_results()),
         )
         html = response.content.decode()
-        for label in ("Tools", "Guides", "Prompts", "Use cases", "Comparisons"):
+        for label in ("Tools", "Guides", "Prompts", "Use cases"):
             with self.subTest(label=label):
                 self.assertIn(f"{label}: 1", html)
 
@@ -195,7 +194,7 @@ class ResultStateTests(SearchViewTestCase):
             response=make_response(results=(make_result(SearchResultKind.TOOL, 1),)),
         )
         self.assertContains(response, "Tools: 1")
-        for label in ("Guides", "Prompts", "Use cases", "Comparisons"):
+        for label in ("Guides", "Prompts", "Use cases"):
             with self.subTest(label=label):
                 self.assertNotContains(response, f"{label}: 0")
 
@@ -206,7 +205,7 @@ class ResultStateTests(SearchViewTestCase):
         self.assertEqual(
             {result.kind for result in response.context["shown_results"]}, {SearchResultKind.GUIDE}
         )
-        self.assertContains(response, "All: 5")
+        self.assertContains(response, "All: 4")
 
     def test_an_unknown_or_empty_type_shows_everything(self):
         results = (make_result(SearchResultKind.TOOL, 1),)

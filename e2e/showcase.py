@@ -15,7 +15,6 @@ from django.core.files.storage import default_storage
 from django.db import transaction
 
 from catalog.models import Category, PricingTier, Tool
-from compare.models import Comparison, ComparisonToolEntry
 from core.editorial_actions import EditorialAction
 from core.richtext.blueprints import BLUEPRINTS, blueprint_html
 from e2e.demo_data import _content, _person, _steps, _texts
@@ -76,7 +75,7 @@ SECTIONS = (
      "<ul><li>Zahlen, Daten und Zitate</li><li>Rechtliche und medizinische Fragen</li></ul>")),
     ("Ein Werkzeug auswählen", "Choose a tool",
      ("<p>Für den Anfang reicht ein kostenloser Tarif. Wichtiger als der Name ist, dass du regelmäßig damit arbeitest. "
-     "Eine Gegenüberstellung findest du in den <a href='/de/compare/'>Vergleichen</a>.</p>")),
+     "Eine Übersicht findest du unter <a href='/de/catalog/'>Tools</a>.</p>")),
     ("Die erste Anfrage schreiben", "Write your first request",
      "<p>Eine gute Anfrage besteht aus vier Bausteinen. Du brauchst nicht immer alle, aber sie helfen, wenn eine Antwort "
      "nicht passt.</p>" + TABLE["de"] + "<p>Als vollständige Anfrage sieht das so aus:</p>" + CODE),
@@ -225,29 +224,6 @@ def create():
             "<h2>Ausgangslage</h2><p>Zwei Stunden Nacharbeit nach jeder Besprechung.</p><h2>Vorgehen</h2>" + CODE
             + "<h2>Ergebnis</h2><p>Die Nacharbeit dauert noch zwanzig Minuten. Geprüft wird weiterhin von Hand.</p>",
             persona=(persona, persona_en),
-        )), *online)
-
-    for german, english, chosen in (
-        ("Bildgeneratoren für Einsteiger", "Image generators for beginners", tools[3:4] + tools[7:9]),
-        ("Recherche mit Quellen: Perplexity oder ChatGPT?", "Research with sources: Perplexity or ChatGPT?", [tools[5], tools[0]]),
-        ("Vier Schreibassistenten im Test", "Four writing assistants tested", tools[:3] + tools[6:7]),
-    ):
-        def entries(comparison, chosen=chosen):
-            for position, tool in enumerate(chosen):
-                entry = ComparisonToolEntry.objects.create(comparison=comparison, tool=tool, position=position)
-                longer = "" if position else " Auch lange Vorlagen bleiben beim Umschreiben vollständig erhalten."
-                _texts(entry, de={
-                    "label": ("Der Allrounder", "Für lange Texte", "Für Google-Nutzer", "Für Teams")[position],
-                    "summary": f"<p>{TOOL_TEXT.get(str(tool), 'Solide Ergebnisse bei wiederkehrenden Aufgaben.')}{longer}</p>",
-                    "pros": "<ul><li>Schneller Einstieg</li><li>Gute Ergebnisse auf Deutsch</li>"
-                            + ("<li>Große Auswahl an Vorlagen und Erweiterungen</li>" if not position else "") + "</ul>",
-                    "cons": "<ul><li>Limit im kostenlosen Tarif</li></ul>",
-                    "special": "<p>Datenverarbeitung lässt sich in den Einstellungen begrenzen.</p>" if position == 1 else "",
-                }, en={"label": "All-rounder", "summary": "<p>Solid results.</p>", "pros": "<ul><li>Easy start</li></ul>",
-                       "cons": "<ul><li>Limits in the free plan</li></ul>", "special": ""})
-        _steps(_content(Comparison, writer, entries, **_both(
-            german, english, "Gleiche Aufgaben, gleiche Vorlagen: So schneiden die Werkzeuge im Alltag ab.",
-            "<h2>So haben wir getestet</h2><p>Drei Aufgaben aus dem Büroalltag, jeweils dreimal wiederholt.</p>",
         )), *online)
 
     for german, english, definition, category in TERMS:

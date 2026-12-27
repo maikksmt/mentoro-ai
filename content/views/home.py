@@ -33,7 +33,7 @@ class HomePageView(SeoMixin, TemplateView):
         alts = localized_alternates(self.request, "content:home")
         title = _("AI tools, guides & usecases for beginners and professionals")
         description = _(
-            "MentoroAI offers AI tutorials, guides, prompts, tool comparisons, use cases and a glossary to help you navigate the modern AI world."
+            "MentoroAI offers AI guides, a free Prompt Studio, prompt templates, AI tools, use cases and a glossary to help you navigate the modern AI world."
         )
         # anchor = Guide.published.order_by("-published_at").first()
         # recommended_items = (

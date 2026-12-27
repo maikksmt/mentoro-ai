@@ -64,9 +64,9 @@ class PageLanguageTests(TestCase):
     def test_homepage_is_german(self):
         self.client.force_login(get_user_model().objects.create_user("reader", "reader@example.test", "pw"))
         page = self.client.get("/de/").content.decode()
-        for german in ("Schon mit KI vertraut?", "Prompt finden", "Tools vergleichen", "Abmelden"):
+        for german in ("Schon mit KI vertraut?", "Prompt schreiben oder verbessern", "Prompt-Vorlage finden", "Abmelden"):
             self.assertIn(german, page)
-        for english in ("Already working with AI?", "Find a prompt", "Compare tools", "Logout"):
+        for english in ("Already working with AI?", "Write or improve a prompt", "Find a prompt template", "Logout"):
             self.assertNotIn(english, page)
 
     def test_legal_pages_have_a_title_in_the_language_of_the_page(self):

@@ -3,7 +3,7 @@ Beta 10.9 correction: "Aktuelle Inhalte" showed intros cut mid-word with no
 "..." - e.g. "persoenlicher Assis", "bis zur individuel", "Assistent
 beruecksichtig" - and adjacent rich-text blocks glued together
 ("moechten.Erfahre"). Root cause: core.services.teaser_for_guide() and its
-prompt/usecase/comparison siblings pre-cut the text themselves with
+prompt/usecase siblings pre-cut the text themselves with
 strip_tags(src)[:160], a blind slice with no word-boundary check and no
 marker. That text was already short enough that the card's own `summarize`
 filter (fixed earlier in this same slice for guides/list.html and friends)
@@ -19,7 +19,6 @@ import re
 from django.test import TestCase
 from django.utils import timezone, translation
 
-from compare.models import Comparison
 from core.models.editorial import EditorialWorkflowMixin
 from guides.models import Guide
 from prompts.models import Prompt
@@ -54,13 +53,6 @@ LONG_USECASE_INTRO = (
     "einen klar formulierten Berichtsentwurf mit Handlungsempfehlungen "
     "erstellt.</p>"
 )
-LONG_COMPARISON_INTRO = (
-    "<p>Zwei beliebte KI-Assistenten im direkten Vergleich für den "
-    "Büroalltag.</p><p>Wir schauen uns Preis, Funktionsumfang, "
-    "Datenschutzeinstellungen und Integration in bestehende Werkzeuge genau "
-    "an, damit die Entscheidung leichter fällt, welches Werkzeug tatsächlich "
-    "zu den eigenen Anforderungen passt.</p>"
-)
 SHORT_GUIDE_INTRO = "<p>Kurzer Einstieg.</p>"
 
 
@@ -90,14 +82,6 @@ def make_usecase(slug, intro):
     return u
 
 
-def make_comparison(slug, intro):
-    c = Comparison.objects.create(
-        status=EditorialWorkflowMixin.STATUS_PUBLISHED, published_at=timezone.now()
-    )
-    c.create_translation("de", title=f"Titel {slug}", intro=intro, body="b", slug=slug)
-    return c
-
-
 class LatestContentTruncationTests(TestCase):
     """Renders /de/ for real - the actual view, the actual template, the
     actual teaser pipeline - rather than the isolated card partial."""
@@ -107,7 +91,6 @@ class LatestContentTruncationTests(TestCase):
         cls.guide = make_guide("lc-trunc-guide", LONG_GUIDE_INTRO)
         cls.prompt = make_prompt("lc-trunc-prompt", LONG_PROMPT_INTRO)
         cls.usecase = make_usecase("lc-trunc-usecase", LONG_USECASE_INTRO)
-        cls.comparison = make_comparison("lc-trunc-comparison", LONG_COMPARISON_INTRO)
         cls.short_guide = make_guide("lc-trunc-short-guide", SHORT_GUIDE_INTRO)
 
     def setUp(self):
@@ -146,17 +129,10 @@ class LatestContentTruncationTests(TestCase):
         last_word = text[:-3].rstrip().rsplit(" ", 1)[-1]
         self.assertIn(last_word, LONG_USECASE_INTRO)
 
-    def test_long_comparison_intro_ends_with_the_marker_on_a_whole_word(self):
-        _, intros = self.cards()
-        _, text = self.intro_of(intros, "Titel lc-trunc-comparison")
-        self.assertTrue(text.endswith("..."), text)
-        last_word = text[:-3].rstrip().rsplit(" ", 1)[-1]
-        self.assertIn(last_word, LONG_COMPARISON_INTRO)
-
     def test_no_typographic_ellipsis_on_editorial_cards(self):
         _, intros = self.cards()
         for title in (
-            "lc-trunc-guide", "lc-trunc-prompt", "lc-trunc-usecase", "lc-trunc-comparison",
+            "lc-trunc-guide", "lc-trunc-prompt", "lc-trunc-usecase",
         ):
             with self.subTest(title=title):
                 _, text = self.intro_of(intros, f"Titel {title}")
@@ -187,7 +163,7 @@ class LatestContentTruncationTests(TestCase):
     def test_adjacent_blocks_are_not_glued_together(self):
         _, intros = self.cards()
         for title in (
-            "lc-trunc-guide", "lc-trunc-prompt", "lc-trunc-usecase", "lc-trunc-comparison",
+            "lc-trunc-guide", "lc-trunc-prompt", "lc-trunc-usecase",
         ):
             with self.subTest(title=title):
                 _, text = self.intro_of(intros, f"Titel {title}")
@@ -212,7 +188,7 @@ class LatestContentTruncationTests(TestCase):
 
     def test_intro_carries_no_raw_html(self):
         _, intros = self.cards()
-        for title in ("lc-trunc-guide", "lc-trunc-prompt", "lc-trunc-usecase", "lc-trunc-comparison"):
+        for title in ("lc-trunc-guide", "lc-trunc-prompt", "lc-trunc-usecase"):
             with self.subTest(title=title):
                 _, text = self.intro_of(intros, f"Titel {title}")
                 self.assertNotIn("<p>", text)

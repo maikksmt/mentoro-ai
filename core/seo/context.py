@@ -10,7 +10,7 @@ def defaults(request) -> SeoMeta:
     return SeoMeta(
         title=getattr(settings, "SITE_NAME", "Site"),
         description=_(
-            "MentoroAI provides curated AI guides, prompts, tool overviews, comparisons, and a clear glossary to help you work productively with modern AI technologies."),
+            "MentoroAI provides curated AI guides, a free Prompt Studio, prompt templates, tool overviews, and a clear glossary to help you work productively with modern AI technologies."),
         date="",
         author="",
         canonical=canonical,

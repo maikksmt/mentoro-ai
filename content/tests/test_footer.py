@@ -119,7 +119,7 @@ class FooterExploreGroupTests(TestCase):
     def setUp(self):
         cache.clear()
 
-    def test_all_six_explore_links_present_with_correct_language_urls(self):
+    def test_all_explore_links_present_with_correct_language_urls(self):
         resp = self.client.get("/de/")
         html = resp.content.decode()
         footer = html[html.find("<!-- Footer -->"):]
@@ -127,7 +127,8 @@ class FooterExploreGroupTests(TestCase):
         self.assertIn(reverse("guides:list"), footer)
         self.assertIn(reverse("prompts:list"), footer)
         self.assertIn(reverse("usecases:list"), footer)
-        self.assertIn(reverse("compare:index"), footer)
+        self.assertIn(reverse("prompt_studio:workspace"), footer)
+        self.assertNotIn(reverse("compare:index"), footer)
         self.assertIn(reverse("glossary:list"), footer)
         # All URLs above already carry the /de/ prefix from reverse() under
         # the active language; double-check none accidentally use /en/.

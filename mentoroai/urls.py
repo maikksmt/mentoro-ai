@@ -11,12 +11,12 @@ from django.views.i18n import JavaScriptCatalog
 from accounts.views import AccountDashboardView
 from content.views.seo_check import seo_check_view
 from core.sitemaps import (
-    ComparisonSitemap,
     GlossaryIndexSitemap,
     GlossaryTermSitemap,
     GuideSitemap,
     LegalSitemap,
     PromptSitemap,
+    PromptStudioSitemap,
     ToolSitemap,
     UseCaseSitemap,
 )
@@ -24,9 +24,9 @@ from core.views_i18n import ProjectCatalog, set_language_smart
 
 sitemaps = {
     "guides": GuideSitemap,
+    "prompt-studio": PromptStudioSitemap,
     "prompts": PromptSitemap,
     "usecases": UseCaseSitemap,
-    "comparisons": ComparisonSitemap,
     "tools": ToolSitemap,
     "glossary-index": GlossaryIndexSitemap,
     "glossary-terms": GlossaryTermSitemap,
@@ -55,6 +55,7 @@ urlpatterns += i18n_patterns(
     path("prompt-studio/", include("prompt_studio.urls", namespace="prompt_studio")),
     path("usecases/", include("usecases.urls", namespace="usecases")),
     path("catalog/", include("catalog.urls")),
+    # Retired; answers 410
     path("compare/", include("compare.urls")),
     path("search/", include("search.urls", namespace="search")),
     path("what-to-find/", TemplateView.as_view(template_name="content/what-to-find.html"), name="what-to-find"),

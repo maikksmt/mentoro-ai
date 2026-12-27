@@ -628,7 +628,6 @@ html {
     --guide: oklch(47% 0.19 295);
     --usecase: oklch(46% 0.11 152);
     --prompt: oklch(50% 0.15 42);
-    --compare: oklch(48% 0.18 355);
 }
 
 [data-theme="mentoroai-dark"] {
@@ -637,7 +636,6 @@ html {
     --guide: oklch(77% 0.12 295);
     --usecase: oklch(80% 0.12 152);
     --prompt: oklch(78% 0.12 48);
-    --compare: oklch(77% 0.13 355);
 }
 
 .btn-glossary, .badge-glossary, .kind-glossary, [data-kind="glossary"] { --intent: var(--glossary); }
@@ -645,14 +643,12 @@ html {
 .btn-guide, .badge-guide, .kind-guide, [data-kind="guides"] { --intent: var(--guide); }
 .btn-usecase, .badge-usecase, .kind-usecase, [data-kind="usecases"] { --intent: var(--usecase); }
 .btn-prompt, .badge-prompt, .kind-prompt, [data-kind="prompts"] { --intent: var(--prompt); }
-.btn-compare, .badge-compare, .kind-compare, [data-kind="comparisons"] { --intent: var(--compare); }
 
 .badge.badge-glossary,
 .badge.badge-tool,
 .badge.badge-guide,
 .badge.badge-usecase,
-.badge.badge-prompt,
-.badge.badge-compare {
+.badge.badge-prompt {
     border-color: transparent;
     background-color: color-mix(in oklab, var(--intent) 12%, var(--color-base-100));
     color: var(--intent);
@@ -1696,57 +1692,6 @@ dl mark {
 
 .area-overview :is(p, ul) {
     margin-block: 0.25rem;
-}
-
-/* Compared tools stand side by side, and each aspect starts on the same line
-   in every column. Every entry always has all six rows. */
-.compare-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
-    gap: 1rem;
-}
-
-.compare-entry {
-    padding: 1.125rem 1.25rem;
-    border: 1px solid var(--color-base-300);
-    border-radius: var(--radius-box);
-}
-
-.compare-entry > * + *:not(:empty) {
-    margin-top: 1rem;
-}
-
-.compare-entry .prose {
-    font-size: 0.9375rem;
-    line-height: 1.55;
-}
-
-.compare-entry .prose > :first-child {
-    margin-top: 0;
-}
-
-.compare-entry .prose > :last-child {
-    margin-bottom: 0;
-}
-
-@media (min-width: 720px) {
-    @supports (grid-template-rows: subgrid) {
-        .compare-entry {
-            display: grid;
-            grid-row: span 6;
-            grid-template-rows: subgrid;
-            row-gap: 0;
-        }
-    }
-}
-
-.compare-aspect {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    margin-bottom: 0.375rem;
-    font-size: 0.9375rem;
-    font-weight: 600;
 }
 
 /* ===========================================================

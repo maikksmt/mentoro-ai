@@ -280,6 +280,23 @@
             <a href="{% url 'legal:cookies' %}">{% trans "Cookie Policy" %}</a>
         </p>
 
+        <h3>{% trans "Prompt Studio" %}</h3>
+        <p>
+            {% blocktrans %}
+                What you write, paste or import in the Prompt Studio is processed only in your browser. It is not
+                sent to MentoroAI or to an AI provider. By default nothing is kept: when you close or reload the
+                page, your text is gone. We do not load Google Tag Manager or Google Analytics on this page.
+            {% endblocktrans %}
+        </p>
+        <p>
+            {% blocktrans %}
+                Only if you decide to save a project on your device do we store it in your browser via localStorage
+                (key "mentoroai-prompt-studio"). We cannot access it. It stays there until you delete individual projects
+                or all of them in the Prompt Studio, or remove the website data in your browser settings. Everyone
+                who uses the same browser profile can read it.
+            {% endblocktrans %}
+        </p>
+
         <h3>{% trans "Consent management (Klaro)" %}</h3>
         <p>
             {% blocktrans %}

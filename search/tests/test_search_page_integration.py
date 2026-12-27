@@ -29,7 +29,7 @@ postgresql_only = skipUnless(
 PAST = timedelta(days=1)
 FUTURE = timedelta(days=30)
 EDITORIAL_SPECS = {spec.name: spec for spec in ADAPTER_SPECS}
-EDITORIAL_NAMES = ("guide", "prompt", "usecase", "comparison")
+EDITORIAL_NAMES = ("guide", "prompt", "usecase")
 
 
 def make_tool(slug, *, translations, published_at=None):
@@ -65,7 +65,7 @@ class SearchPageIntegrationTestCase(TestCase):
 
 @postgresql_only
 class MixedResultsTests(SearchPageIntegrationTestCase):
-    def test_all_five_content_types_appear(self):
+    def test_all_four_content_types_appear(self):
         for name in EDITORIAL_NAMES:
             self.make_editorial(name, f"page-{name}-en", title="Pagetoken heading")
         make_tool("page-tool", translations={"en": {"name": "Pagetoken heading"}})
@@ -73,8 +73,8 @@ class MixedResultsTests(SearchPageIntegrationTestCase):
         response = self.client.get("/en/search/", {"q": "Pagetoken"})
         html = response.content.decode()
         self.assertEqual(response.status_code, 200)
-        self.assertIn("5 results for", html)
-        for label in ("Tools", "Guides", "Prompts", "Use cases", "Comparisons"):
+        self.assertIn("4 results for", html)
+        for label in ("Tools", "Guides", "Prompts", "Use cases"):
             with self.subTest(label=label):
                 self.assertIn(f"{label}: 1", html)
 
@@ -128,14 +128,14 @@ class LanguageIsolationTests(SearchPageIntegrationTestCase):
         )
 
         english = self.client.get("/en/search/", {"q": "Englishonly"}).content.decode()
-        self.assertIn("5 results for", english)
+        self.assertIn("4 results for", english)
         german_for_english = self.client.get(
             "/de/search/", {"q": "Englishonly"}
         ).content.decode()
         self.assertIn("Keine Ergebnisse für", german_for_english)
 
         german = self.client.get("/de/search/", {"q": "Deutschonly"}).content.decode()
-        self.assertIn("5 Ergebnisse für", german)
+        self.assertIn("4 Ergebnisse für", german)
 
     def test_english_only_tool_does_not_leak_into_german(self):
         make_tool("leak-tool", translations={"en": {"name": "Fallbacktoken Studio"}})

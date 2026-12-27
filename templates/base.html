@@ -247,9 +247,9 @@
                     class="site-footer-heading">{% trans "Explore" %}</p>
                 <ul>
                     <li><a href="{% url 'guides:list' %}" class="site-footer-link">{% trans "Guides" %}</a></li>
-                    <li><a href="{% url 'prompts:list' %}" class="site-footer-link">{% trans "Prompts" %}</a></li>
+                    <li><a href="{% url 'prompt_studio:workspace' %}" class="site-footer-link">{% trans "Prompt Studio" %}</a></li>
+                    <li><a href="{% url 'prompts:list' %}" class="site-footer-link">{% trans "Prompt templates" %}</a></li>
                     <li><a href="{% url 'catalog:list' %}" class="site-footer-link">{% trans "Tools" %}</a></li>
-                    <li><a href="{% url 'compare:index' %}" class="site-footer-link">{% trans "Comparisons" %}</a></li>
                     <li><a href="{% url 'usecases:list' %}" class="site-footer-link">{% trans "Use cases" %}</a></li>
                     <li><a href="{% url 'glossary:list' %}" class="site-footer-link">{% trans "Glossary" %}</a></li>
                 </ul>

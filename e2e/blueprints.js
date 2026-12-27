@@ -152,7 +152,7 @@ const flows = [
     }],
     ['every type, every editor, also new rows, in the language of the content', async ({author}) => {
         const example = {de: 'Der eine Satz, den Leser sich merken sollen.', en: 'The one sentence readers should remember.'};
-        for (const [type, language, rows] of [['guides', 'de', 'section'], ['guides', 'en', 'section'], ['prompts', 'en'], ['usecases', 'de'], ['comparisons', 'en', 'entry']]) {
+        for (const [type, language, rows] of [['guides', 'de', 'section'], ['guides', 'en', 'section'], ['prompts', 'en'], ['usecases', 'de']]) {
             await create(author, type, language);
             if (rows) {
                 await author.click(`[data-add-row=${rows}]`);
@@ -160,7 +160,7 @@ const flows = [
             }
             const areas = author.locator('textarea[data-blueprints]');
             const ids = await areas.evaluateAll(all => all.map(area => area.id));
-            assert.equal(ids.length, {guides: 4, prompts: 2, usecases: 3, comparisons: 10}[type]);
+            assert.equal(ids.length, {guides: 4, prompts: 2, usecases: 3}[type]);
             for (const [index, name] of ids.entries()) {
                 await author.evaluate(field => document.getElementById(field).closest('.studio-field').scrollIntoView(), name);
                 await author.waitForFunction(field => tinymce.get(field) && tinymce.get(field).initialized, name);

@@ -72,11 +72,6 @@ const studio = address => `${BASE}/de/studio/${address}`;
             await visit(page, await find(page, 'Besser prompten'));
             await wholePage(page, '04-leitfaden-abschnitte-und-links');
         },
-        async comparison() {
-            const page = await open('autor');
-            await visit(page, await find(page, 'ChatGPT, Claude'));
-            await wholePage(page, '05-vergleich-mehrere-tools');
-        },
         async translation() {
             const page = await open('autor');
             await visit(page, `${await find(page, 'Besser prompten')}?content=en`);

@@ -4,6 +4,7 @@ sent back. That way a test notices when page and form handling drift apart."""
 from __future__ import annotations
 
 import itertools
+from unittest import mock
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
@@ -23,7 +24,8 @@ from usecases.models import UseCase
 SUBMIT, APPROVE, REWORK = "submit_for_review", "approve", "request_rework"
 PUBLISH, ARCHIVE, RESTORE = "publish", "archive", "restore_to_draft"
 
-MODELS = {"guides": Guide, "prompts": Prompt, "usecases": UseCase, "comparisons": Comparison}
+#: The content types the Studio offers
+MODELS = {"guides": Guide, "prompts": Prompt, "usecases": UseCase}
 _counter = itertools.count(1)
 
 
@@ -62,8 +64,7 @@ def add_text(obj, language, **values):
 
 def make_content(key, author, *, title="First title", languages=("en",), children=True, tools=()):
     """A draft like the Studio saves it, nested rows and first revision included."""
-    model = MODELS[key]
-    with creating(model, actor=author) as session:
+    with creating(MODELS[key], actor=author) as session:
         obj = session.obj
         obj.save()
         for language in languages:
@@ -72,7 +73,7 @@ def make_content(key, author, *, title="First title", languages=("en",), childre
             if key == "usecases":
                 text["persona"] = f"Persona {language}"
             add_text(obj, language, **text)
-        if tools and key != "comparisons":
+        if tools:
             obj.tools.set(tools)
         if children and key == "guides":
             for number in (1, 2):
@@ -81,11 +82,28 @@ def make_content(key, author, *, title="First title", languages=("en",), childre
                 for language in languages:
                     add_text(section, language, title=f"Section {number} {language}", body="<p>Text</p>")
                     add_text(item, language, title=f"Link {number} {language}", teaser="")
-        if children and key == "comparisons":
+    return fresh(obj)
+
+
+def make_stored_comparison(author, *, title="First title", languages=("en",), tools=(), published_by=None):
+    """
+    A comparison from the time they could still be written: the rows, texts and
+    versions that are in the database today. Published if ``published_by`` (an
+    editor) is given.
+    """
+    with mock.patch("core.retired.RETIRED_MODELS", frozenset()):
+        with creating(Comparison, actor=author) as session:
+            obj = session.obj
+            obj.save()
+            for language in languages:
+                add_text(obj, language, title=f"{title} {language}", slug=f"comparisons-{next(_counter)}-{language}",
+                         intro=f"<p>Intro {language}</p>", body=f"<p>Body {language}</p>")
             for number, tool in enumerate(tools or (make_tool(), make_tool())):
                 entry = ComparisonToolEntry.objects.create(comparison=obj, tool=tool, position=number)
                 for language in languages:
                     add_text(entry, language, label=f"Label {number} {language}", summary="<p>Sum</p>")
+        if published_by:
+            return act(obj, (SUBMIT, author), (APPROVE, published_by), (PUBLISH, author))
     return fresh(obj)
 
 

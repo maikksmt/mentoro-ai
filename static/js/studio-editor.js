@@ -336,7 +336,7 @@
         var key = 'new-' + Date.now().toString(36) + counter.toString(36);
         var html = document.getElementById(list.dataset.template).innerHTML;
         var section = list.closest('[data-row="section"]');
-        html = html.replace(/__(section|item|entry|tier|affiliate)__/g, function (match, kind) {
+        html = html.replace(/__(section|item|tier|affiliate)__/g, function (match, kind) {
             return kind === 'section' && section ? section.dataset.key : key;
         });
         var holder = document.createElement('div');
