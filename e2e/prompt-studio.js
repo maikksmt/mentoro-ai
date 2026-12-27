@@ -672,6 +672,8 @@ const flows = [
         await openFold(page, 'ps-files');
         await page.click('#ps-stored-clear');
         await answer(page, 'Delete all');
+        // The later flows share this page and start with an empty storage.
+        await page.waitForFunction(key => localStorage.getItem(key) === null, STORAGE_KEY);
     }],
     ['the finished text can be edited freely and the form comes back', async ({page}) => {
         await studio(page);
