@@ -3560,6 +3560,12 @@ fieldset.ps-entry > legend {
     padding-block: 0.5rem;
 }
 
+.ps-password-problem {
+    min-height: 1.5rem;
+    margin-top: 0.75rem;
+    font-weight: 500;
+}
+
 .ps-views {
     display: none;
 }

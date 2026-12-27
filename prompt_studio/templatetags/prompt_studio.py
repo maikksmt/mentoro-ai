@@ -6,7 +6,7 @@ from pathlib import Path
 from django import template
 from django.conf import settings
 from django.templatetags.static import static
-from django.utils.html import json_script
+from django.utils.html import format_html, json_script
 from django.utils.safestring import mark_safe
 
 register = template.Library()
@@ -22,7 +22,7 @@ def _modules() -> tuple[str, ...]:
 
 
 @register.simple_tag
-def prompt_studio_modules():
+def prompt_studio_modules(nonce: str = ""):
     """
     The import map of the editor.
 
@@ -32,5 +32,7 @@ def prompt_studio_modules():
     """
     imports = {f"{settings.STATIC_URL}{name}": static(name) for name in _modules()}
     # json_script escapes the content; only the type of the element changes.
-    markup = json_script({"imports": imports}).replace("application/json", "importmap", 1)
+    markup = json_script({"imports": imports}).replace(
+        'type="application/json"', format_html('type="importmap" nonce="{}"', nonce), 1,
+    )
     return mark_safe(markup)  # nosec B308 B703

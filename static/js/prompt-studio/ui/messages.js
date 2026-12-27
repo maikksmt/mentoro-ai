@@ -1,6 +1,7 @@
 // Status messages, the clipboard and the one dialog.
 
-import { gettext } from '../i18n.js';
+import { fill, gettext } from '../i18n.js';
+import { PASSWORD_LENGTH } from '../storage.js';
 import { byId, button, h, icon } from './dom.js';
 
 let timer;
@@ -77,5 +78,76 @@ export function ask(title, text, choices, cancel = gettext('Cancel')) {
         ));
         dialog.addEventListener('close', () => resolve(answer), { once: true });
         dialog.showModal();
+    });
+}
+
+/**
+ * Ask for the password of the storage. `create` chooses a new one. `submit`
+ * gets it and answers with a problem to show, or with null. Resolves with
+ * whether that worked. There is no form: a form could be sent.
+ */
+export function askPassword(create, submit) {
+    const dialog = byId('ps-dialog');
+    return new Promise((resolve) => {
+        let done = false;
+        const input = (id, label) => {
+            const element = h('input', { id, type: 'password', class: 'input w-full', autocomplete: create ? 'new-password' : 'current-password',
+                'aria-describedby': 'ps-password-problem', onkeydown: (event) => {
+                    if (event.key !== 'Enter' || event.isComposing) return;
+                    event.preventDefault();
+                    confirm();
+                } });
+            return { element, field: h('div', { class: 'ps-field mt-4' }, h('label', { htmlFor: id, class: 'field-label' }, label), element) };
+        };
+        const password = input('ps-password', gettext('Password'));
+        const again = create ? input('ps-password-again', gettext('Repeat the password')) : null;
+        const problem = h('p', { id: 'ps-password-problem', class: 'ps-password-problem', role: 'alert' });
+        const ok = button(create ? gettext('Set password and store') : gettext('Unlock'), () => confirm(), { style: 'btn-primary', id: 'ps-password-ok' });
+        const refuse = (text, { element } = password) => {
+            problem.textContent = text;
+            element.setAttribute('aria-invalid', 'true');
+            element.focus();
+        };
+        async function confirm() {
+            if (ok.disabled) return;
+            const { value } = password.element;
+            [password, again].forEach((entry) => entry?.element.removeAttribute('aria-invalid'));
+            if (create && [...value].length < PASSWORD_LENGTH) {
+                refuse(fill(gettext('Use at least {count} characters, for example several words.'), { count: PASSWORD_LENGTH }));
+                return;
+            }
+            if (create && again.element.value !== value) {
+                refuse(gettext('The two entries are different.'), again);
+                return;
+            }
+            problem.textContent = gettext('One moment …');
+            ok.disabled = true;
+            const answer = await submit(value);
+            ok.disabled = false;
+            if (answer) refuse(answer);
+            else {
+                done = true;
+                dialog.close();
+            }
+        }
+        const show = h('label', { class: 'ps-check mt-2' }, h('input', { type: 'checkbox', class: 'checkbox checkbox-sm', id: 'ps-password-show',
+            onchange: (event) => [password, again].forEach((entry) => { if (entry) entry.element.type = event.target.checked ? 'text' : 'password'; }) }),
+        gettext('Show password'));
+        dialog.replaceChildren(h(
+            'div', { class: 'modal-box' },
+            h('h2', { id: 'ps-dialog-title', class: 'section-title' }, create ? gettext('Choose a password for your projects') : gettext('Unlock your stored projects')),
+            h('p', { class: 'mt-2' }, create
+                ? gettext('Your projects are encrypted with it before they are stored in this browser. It is not saved anywhere: without it nobody can open them again, and we cannot reset it.')
+                : gettext('Enter the password you chose for this browser. If you have forgotten it, you can only delete the stored projects.')),
+            password.field, again?.field, show, problem,
+            h('div', { class: 'ps-dialog-actions' }, ok, button(gettext('Cancel'), () => dialog.close(), { id: 'ps-password-cancel' })),
+        ));
+        dialog.addEventListener('close', () => {
+            // The password does not stay behind in the page.
+            dialog.replaceChildren();
+            resolve(done);
+        }, { once: true });
+        dialog.showModal();
+        password.element.focus();
     });
 }

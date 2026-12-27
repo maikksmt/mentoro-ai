@@ -160,7 +160,10 @@ export function createEditor(app, container) {
                     textInput(`ps-example-${index}-output`, gettext('Desired answer'), (project) => project.examples[index]?.output ?? '',
                         (project, value) => change(index, { output: value })(project), { rows: 3 })),
                 iconButton(fill(gettext('Remove example {number}'), { number: index + 1 }), 'trash',
-                    () => app.update((project) => ({ ...project, examples: removeAt(project.examples, index) }))))),
+                    () => {
+                        app.update((project) => ({ ...project, examples: removeAt(project.examples, index) }));
+                        app.sayRemoved();
+                    }))),
             examples.length < LIMITS.examples ? button(gettext('Add example'), () => {
                 app.update((project) => ({ ...project, examples: [...project.examples, { input: '', output: '' }] }));
                 document.getElementById(`ps-example-${examples.length}-input`)?.focus();
@@ -181,7 +184,10 @@ export function createEditor(app, container) {
                     textInput(`ps-section-${id}-text`, gettext('Text'), read(id, 'text'), (project, value) => write(id, { text: value })(project),
                         { rows: 4, className: 'is-wide' })),
                 iconButton(fill(gettext('Remove section "{title}"'), { title: title || index + 1 }), 'trash',
-                    () => app.update((project) => ({ ...project, sections: project.sections.filter((section) => section.id !== id) }))))),
+                    () => {
+                        app.update((project) => ({ ...project, sections: project.sections.filter((section) => section.id !== id) }));
+                        app.sayRemoved();
+                    }))),
             sections.length < LIMITS.sections ? button(gettext('Add section'), () => {
                 app.update((project) => addSection(project));
                 document.getElementById(`ps-section-${app.project.sections.at(-1).id}-title`)?.focus();
@@ -230,7 +236,10 @@ export function createEditor(app, container) {
                         onchange: (event) => app.update(write(index, { required: event.target.checked })),
                     }), gettext('Needs a value before use'))),
                 iconButton(fill(gettext('Remove variable {name}'), { name: variable.name }), 'trash',
-                    () => app.update((project) => ({ ...project, variables: removeAt(project.variables, index) }))))),
+                    () => {
+                        app.update((project) => ({ ...project, variables: removeAt(project.variables, index) }));
+                        app.sayRemoved();
+                    }))),
             variables.length < LIMITS.variables ? h('div', {},
                 h('label', { htmlFor: 'ps-variable-new', class: 'field-label' }, gettext('Name of a new variable')),
                 h('div', { class: 'ps-inline' }, nameInput, button(gettext('Add'), add, { style: 'btn-outline', iconName: 'plus' })),
@@ -289,9 +298,18 @@ export function createEditor(app, container) {
                     h('p', {}, h('strong', {}, `${label}: `), fieldValue(app.project, key)),
                     h('div', { class: 'ps-inline' },
                         FIELD_BY_KEY[key].heading ? button(gettext('Keep as own section'),
-                            () => app.update((project) => fieldToSection(project, key, FIELD_BY_KEY[key].heading[project.promptLanguage])),
+                            () => {
+                                const before = app.project;
+                                app.update((project) => fieldToSection(project, key, FIELD_BY_KEY[key].heading[project.promptLanguage]));
+                                if (app.project === before) {
+                                    app.say(gettext('There is no room for another section of your own. Remove one first; the entry stays where it is.'), { problem: true });
+                                }
+                            },
                             { style: 'btn-outline btn-sm', 'aria-label': fill(gettext('Keep "{field}" as own section'), { field: label }) }) : null,
-                        button(gettext('Remove'), () => app.update((project) => setField(project, key, '')),
+                        button(gettext('Remove'), () => {
+                            app.update((project) => setField(project, key, ''));
+                            app.sayRemoved();
+                        },
                             { style: 'btn-ghost btn-sm', 'aria-label': fill(gettext('Remove "{field}"'), { field: label }) })));
             })));
     }

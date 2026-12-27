@@ -291,9 +291,11 @@
         <p>
             {% blocktrans %}
                 Only if you decide to save a project on your device do we store it in your browser via localStorage
-                (key "mentoroai-prompt-studio"). We cannot access it. It stays there until you delete individual projects
-                or all of them in the Prompt Studio, or remove the website data in your browser settings. Everyone
-                who uses the same browser profile can read it.
+                (key "mentoroai-prompt-studio"). Before that, your browser encrypts it with a password you choose. The
+                password is not stored and not sent to us, so we cannot restore it. Other pages of this website, where
+                Google Tag Manager can be active, share this storage. Without the password they see only that
+                encrypted projects exist, how many and how large. It stays there until you delete individual projects
+                or all of them in the Prompt Studio, or remove the website data in your browser settings.
             {% endblocktrans %}
         </p>
 

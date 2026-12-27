@@ -11,13 +11,17 @@ export function createImprovePanel(app, container) {
     const chosen = new Set(['clarity', 'complete', 'contradictions']);
     const output = h('pre', { class: 'ps-text', tabindex: 0, 'aria-label': gettext('Order for the other AI') });
     const feedback = h('textarea', { id: 'ps-meta-feedback', class: 'textarea ps-textarea w-full', rows: 3, maxlength: LIMITS.text, autocomplete: 'off',
-        oninput: () => update() });
-    const answer = h('textarea', { id: 'ps-meta-answer', class: 'textarea ps-textarea w-full', rows: 4, maxlength: LIMITS.text, autocomplete: 'off' });
+        oninput: () => { app.drafts.feedback = feedback.value; update(); } });
+    const answer = h('textarea', { id: 'ps-meta-answer', class: 'textarea ps-textarea w-full', rows: 4, maxlength: LIMITS.text, autocomplete: 'off',
+        oninput: () => { app.drafts.answer = answer.value; } });
     const copyButton = button(gettext('Copy order'), () => app.copy(output.textContent, {
         source: output, done: gettext('Order copied. Paste it into an AI tool of your choice.'),
     }), { style: 'btn-outline', iconName: 'copy', id: 'ps-meta-copy' });
 
     function update() {
+        // Each area has its own.
+        if (feedback.value !== app.drafts.feedback) feedback.value = app.drafts.feedback;
+        if (answer.value !== app.drafts.answer) answer.value = app.drafts.answer;
         const sameLanguage = document.documentElement.lang === app.project.promptLanguage;
         const empty = !compose(app.project).text;
         output.textContent = empty ? '' : buildMetaPrompt(app.project, {
@@ -47,18 +51,20 @@ export function createImprovePanel(app, container) {
             if (!answer.value.trim()) {
                 app.say(gettext('Paste the revised prompt first.'), { problem: true });
                 answer.focus();
-            } else if (await app.useRevision(answer.value)) answer.value = '';
+            } else if (await app.useRevision(answer.value)) {
+                app.drafts.answer = '';
+                update();
+            }
         }, { style: 'btn-outline', id: 'ps-meta-use' })),
     );
 
     return {
         render: update,
         useFeedback(text) {
-            feedback.value = [feedback.value.trim(), text].filter(Boolean).join('\n\n');
+            app.drafts.feedback = [feedback.value.trim(), text].filter(Boolean).join('\n\n');
             update();
             feedback.focus();
             feedback.scrollIntoView({ block: 'center' });
         },
-        hasDraft: () => Boolean(feedback.value.trim() || answer.value.trim()),
     };
 }

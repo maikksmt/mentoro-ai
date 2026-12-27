@@ -8,7 +8,7 @@ import { buildMetaPrompt, CRITERIA } from '../../../static/js/prompt-studio/meta
 import { changeTarget, createProject, fieldValue, LIMITS, setField, startImproving } from '../../../static/js/prompt-studio/model.js';
 import { detectSections, splitIntoFields } from '../../../static/js/prompt-studio/structure.js';
 import {
-    addTest, addVersion, emptyTest, isSaved, keepCurrent, openVersion, removeTest, removeVersion, renameVersion,
+    addTest, addVersion, canKeep, emptyTest, isSaved, keepCurrent, openVersion, removeTest, removeVersion, renameVersion,
 } from '../../../static/js/prompt-studio/versions.js';
 import { project } from './helpers.mjs';
 
@@ -123,4 +123,33 @@ test('the order for another AI contains prompt, target, criteria and feedback', 
     assert.ok(!text.includes('Widersprüchliche'));
     CRITERIA.forEach((entry) => assert.ok(entry.text.en && entry.text.de));
     assert.ok(!buildMetaPrompt(project({ task: 'x' })).includes('Written for'));
+});
+
+test('whether the current state can be left behind is known beforehand', () => {
+    let current = project({ task: '0' });
+    for (let index = 0; index < LIMITS.versions; index += 1) current = addVersion(setField(current, 'task', String(index)));
+    assert.ok(canKeep(current), 'the last state is a version already');
+    const changed = setField(current, 'task', 'new');
+    assert.equal(canKeep(changed), false);
+    assert.ok(canKeep(removeVersion(changed, changed.versions[0].id)));
+});
+
+test('a full list of notes and an impossible date change nothing for the worse', () => {
+    let current = addVersion(project({ task: 'A' }));
+    const [{ id }] = current.versions;
+    current = addTest(current, id, { ...emptyTest('20266-01-01'), system: 'x'.repeat(2_000), note: 'n' });
+    assert.equal(current.versions[0].tests[0].date, '');
+    assert.equal(current.versions[0].tests[0].system.length, LIMITS.line);
+    for (let index = 1; index < LIMITS.tests; index += 1) current = addTest(current, id, emptyTest('2026-12-27'));
+    assert.deepEqual(addTest(current, id, emptyTest('2026-12-27')), current);
+});
+
+test('a new identity applies to every step of the history', () => {
+    const history = createHistory({ id: 'a', step: 1 });
+    history.push({ id: 'a', step: 2 });
+    history.push({ id: 'a', step: 3 });
+    history.undo();
+    history.rewrite((state) => ({ ...state, id: 'b' }));
+    assert.deepEqual([history.current, history.undo(), history.redo(), history.redo()],
+        [{ id: 'b', step: 2 }, { id: 'b', step: 1 }, { id: 'b', step: 2 }, { id: 'b', step: 3 }]);
 });

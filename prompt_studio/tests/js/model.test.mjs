@@ -10,6 +10,7 @@ import {
 import { fieldsOf, PROFILES } from '../../../static/js/prompt-studio/profiles.js';
 import { compose } from '../../../static/js/prompt-studio/compose.js';
 import { ENVIRONMENTS, FAMILIES, hintsFor, MODE_BY_KEY, targetName } from '../../../static/js/prompt-studio/targets.js';
+import { splitIntoFields } from '../../../static/js/prompt-studio/structure.js';
 import { project } from './helpers.mjs';
 
 test('a new project is empty, neutral and not stored anywhere', () => {
@@ -88,10 +89,28 @@ test('changing the area of use keeps everything and names what is no longer offe
 });
 
 test('an unused field can become a section of its own without loss', () => {
-    const image = changeProfile(project({ textType: '  E-mail\n    indented' }, { profile: 'writing' }), 'image');
-    const moved = fieldToSection(image, 'textType', 'Type of text');
-    assert.equal(fieldValue(moved, 'textType'), '');
+    const image = changeProfile(project({ priorKnowledge: '  E-mail\n    indented' }, { profile: 'learning' }), 'image');
+    const moved = fieldToSection(image, 'priorKnowledge', 'Prior knowledge');
+    assert.equal(fieldValue(moved, 'priorKnowledge'), '');
     assert.equal(moved.sections[0].text, '  E-mail\n    indented');
+});
+
+test('without room for another section the field keeps its text', () => {
+    let full = project({ priorKnowledge: 'Stays' });
+    for (let index = 0; index < LIMITS.sections; index += 1) full = addSection(full, { title: String(index) });
+    const after = fieldToSection(full, 'priorKnowledge', 'Prior knowledge');
+    assert.equal(after, full);
+    assert.equal(fieldValue(after, 'priorKnowledge'), 'Stays');
+    // With one place left it works.
+    const room = fieldToSection({ ...full, sections: full.sections.slice(1) }, 'priorKnowledge', 'Prior knowledge');
+    assert.equal(room.sections.at(-1).text, 'Stays');
+});
+
+test('several lines fit into an input of one line without running into each other', () => {
+    assert.equal(fieldValue(project({ role: 'Reviewer\r\n\n  for beginners' }), 'role'), 'Reviewer; for beginners');
+    const split = splitIntoFields(project({ base: '## Role\n- strict\n- kind\n\n## Task\nOne\nTwo' }, { mode: 'improve' }));
+    assert.equal(fieldValue(split, 'role'), 'strict; kind');
+    assert.equal(fieldValue(split, 'task'), 'One\nTwo');
 });
 
 test('switching between basic and advanced changes neither text nor prompt', () => {

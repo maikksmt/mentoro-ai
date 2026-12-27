@@ -29,6 +29,12 @@ export function createHistory(initial, { now = () => Date.now() } = {}) {
             lastTag = tag;
             lastTime = time;
         },
+        /** Change every state at once, which is no step of its own. */
+        rewrite(change) {
+            past = past.map(change);
+            future = future.map(change);
+            present = change(present);
+        },
         undo() {
             if (past.length) {
                 future = [present, ...future];

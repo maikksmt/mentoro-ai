@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 19:13+0100\n"
+"POT-Creation-Date: 2026-12-27 21:34+0100\n"
 "PO-Revision-Date: 2025-12-18 14:24+0100\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -208,7 +208,8 @@ msgstr "Vorwissen"
 #: static/js/prompt-studio/fields.js:56
 msgid "I know basic arithmetic, but no probability theory."
 msgstr ""
-"Ich beherrsche die Grundrechenarten, aber keine Wahrscheinlichkeitsrechnung."
+"Ich beherrsche die Grundrechenarten, aber keine "
+"Wahrscheinlichkeitsrechnung."
 
 #: static/js/prompt-studio/fields.js:61
 msgid "Period"
@@ -547,7 +548,8 @@ msgstr "Vorgaben und Grenzen"
 
 #: static/js/prompt-studio/fields.js:302
 msgid "What must be considered, what must not happen? One per line."
-msgstr "Was ist zu beachten, was darf nicht passieren? Eine Angabe pro Zeile."
+msgstr ""
+"Was ist zu beachten, was darf nicht passieren? Eine Angabe pro Zeile."
 
 #: static/js/prompt-studio/fields.js:303
 msgid ""
@@ -577,8 +579,8 @@ msgstr "Nicht erlaubte Aktionen"
 msgid ""
 "A prompt is a request. Real limits are set in the permissions of the tool."
 msgstr ""
-"Ein Prompt ist eine Bitte. Echte Grenzen legst du in den Berechtigungen des "
-"Tools fest."
+"Ein Prompt ist eine Bitte. Echte Grenzen legst du in den Berechtigungen des"
+" Tools fest."
 
 #: static/js/prompt-studio/fields.js:316
 msgid ""
@@ -647,7 +649,7 @@ msgid "Language of the answer"
 msgstr "Sprache der Antwort"
 
 #: static/js/prompt-studio/fields.js:367
-#: static/js/prompt-studio/ui/editor.js:349
+#: static/js/prompt-studio/ui/editor.js:367
 msgid "English"
 msgstr "Englisch"
 
@@ -699,11 +701,23 @@ msgstr ""
 "Geänderte Dateien\n"
 "Kurzer Bericht mit Testergebnissen"
 
-#: static/js/prompt-studio/main.js:83
+#: static/js/prompt-studio/main.js:77
+msgid "Removed. \"Undo\" brings it back."
+msgstr "Entfernt. Mit „Rückgängig“ holst du es zurück."
+
+#: static/js/prompt-studio/main.js:95
+#: static/js/prompt-studio/ui/versions-panel.js:110
+msgid ""
+"The list of versions is full. Delete one first, so that nothing is lost."
+msgstr ""
+"Die Versionsliste ist voll. Lösche zuerst eine Version, damit nichts "
+"verloren geht."
+
+#: static/js/prompt-studio/main.js:102
 msgid "Before returning to the original"
 msgstr "Vor der Rückkehr zum Original"
 
-#: static/js/prompt-studio/main.js:86
+#: static/js/prompt-studio/main.js:105
 msgid ""
 "The original is the working version again. The previous state is kept as a "
 "version."
@@ -711,142 +725,164 @@ msgstr ""
 "Das Original ist wieder die Arbeitsfassung. Der bisherige Stand bleibt als "
 "Version erhalten."
 
-#: static/js/prompt-studio/main.js:90
+#: static/js/prompt-studio/main.js:110
 msgid "Freely edited text"
 msgstr "Frei bearbeiteter Text"
 
-#: static/js/prompt-studio/main.js:91
+#: static/js/prompt-studio/main.js:111
 msgid "Back to the form. The freely edited text is kept as a version."
 msgstr ""
 "Zurück zum Formular. Der frei bearbeitete Text bleibt als Version erhalten."
 
-#: static/js/prompt-studio/main.js:96
+#: static/js/prompt-studio/main.js:116
 msgid "This state is already saved as a version."
 msgstr "Dieser Stand ist bereits als Version gespeichert."
 
-#: static/js/prompt-studio/main.js:100
-#: static/js/prompt-studio/ui/versions-panel.js:140
+#: static/js/prompt-studio/main.js:120
+#: static/js/prompt-studio/ui/versions-panel.js:156
 msgid "The list of versions is full. Delete one to save another."
 msgstr ""
 "Die Versionsliste ist voll. Lösche eine Version, um eine weitere zu "
 "speichern."
 
-#: static/js/prompt-studio/main.js:104
+#: static/js/prompt-studio/main.js:124
 msgid "Version saved."
 msgstr "Version gespeichert."
 
-#: static/js/prompt-studio/main.js:105
+#: static/js/prompt-studio/main.js:125
 msgid ""
-"Version saved in this project. It is lost with the page unless you store or "
-"download the project."
+"Version saved in this project. It is lost with the page unless you store or"
+" download the project."
 msgstr ""
-"Version in diesem Projekt gespeichert. Mit der Seite geht auch diese Version "
-"verloren, wenn du das Projekt nicht speicherst oder herunterlädst."
+"Version in diesem Projekt gespeichert. Mit der Seite geht auch diese "
+"Version verloren, wenn du das Projekt nicht speicherst oder herunterlädst."
 
-#: static/js/prompt-studio/main.js:115
+#: static/js/prompt-studio/main.js:136
 msgid "Before the revision"
 msgstr "Vor der Überarbeitung"
 
-#: static/js/prompt-studio/main.js:129
+#: static/js/prompt-studio/main.js:150
 msgid ""
 "The revised prompt is the working version. The previous state is kept as a "
 "version."
 msgstr ""
-"Der überarbeitete Prompt ist die Arbeitsfassung. Der bisherige Stand bleibt "
-"als Version erhalten."
+"Der überarbeitete Prompt ist die Arbeitsfassung. Der bisherige Stand bleibt"
+" als Version erhalten."
 
-#: static/js/prompt-studio/main.js:144
-msgid "Stored on this device. Changes are stored as well."
-msgstr "Auf diesem Gerät gespeichert. Änderungen werden ebenfalls gespeichert."
+#: static/js/prompt-studio/main.js:179
+msgid "Stored on this device, encrypted. Changes are stored as well."
+msgstr ""
+"Auf diesem Gerät gespeichert, verschlüsselt. Änderungen werden ebenfalls "
+"gespeichert."
 
-#: static/js/prompt-studio/main.js:150
+#: static/js/prompt-studio/main.js:181
 msgid "Removed from this device. The project stays open here."
 msgstr "Von diesem Gerät entfernt. Das Projekt bleibt hier geöffnet."
 
-#: static/js/prompt-studio/main.js:159
+#: static/js/prompt-studio/main.js:188
 msgid "Deleted from this device."
 msgstr "Von diesem Gerät gelöscht."
 
-#: static/js/prompt-studio/main.js:179
-msgid "Project opened."
-msgstr "Projekt geöffnet."
-
-#: static/js/prompt-studio/main.js:183
+#: static/js/prompt-studio/main.js:204
 msgid "The stored project is damaged and cannot be opened."
 msgstr "Das gespeicherte Projekt ist beschädigt und lässt sich nicht öffnen."
 
-#: static/js/prompt-studio/main.js:195
+#: static/js/prompt-studio/main.js:209
+msgid "Project opened."
+msgstr "Projekt geöffnet."
+
+#: static/js/prompt-studio/main.js:217
+msgid ""
+"Texts you have not added yet are not part of the project: a pasted prompt, "
+"feedback, the answer of an AI or a test note. They are lost."
+msgstr ""
+"Texte, die du noch nicht hinzugefügt hast, gehören nicht zum Projekt und "
+"gehen verloren: ein eingefügter Prompt, Rückmeldungen, die Antwort einer KI"
+" oder eine Testnotiz."
+
+#: static/js/prompt-studio/main.js:226
 msgid "Replace the current prompt?"
 msgstr "Aktuellen Prompt ersetzen?"
 
-#: static/js/prompt-studio/main.js:196
+#: static/js/prompt-studio/main.js:227
 msgid "The prompt in \"Improve\" is not stored and would be lost."
 msgstr ""
 "Der Prompt unter „Verbessern“ ist nicht gespeichert und ginge verloren."
 
-#: static/js/prompt-studio/main.js:197
+#: static/js/prompt-studio/main.js:228
 msgid "The prompt in \"Create\" is not stored and would be lost."
-msgstr "Der Prompt unter „Erstellen“ ist nicht gespeichert und ginge verloren."
+msgstr ""
+"Der Prompt unter „Erstellen“ ist nicht gespeichert und ginge verloren."
 
-#: static/js/prompt-studio/main.js:198
+#: static/js/prompt-studio/main.js:229
 msgid "Replace"
 msgstr "Ersetzen"
 
-#: static/js/prompt-studio/main.js:282
+#: static/js/prompt-studio/main.js:274
+msgid ""
+"It could not be deleted and is still on this device. Try again, or delete "
+"the website data in the settings of your browser."
+msgstr ""
+"Es konnte nicht gelöscht werden und liegt weiterhin auf diesem Gerät. "
+"Versuch es noch einmal oder lösche die Websitedaten in den Einstellungen "
+"deines Browsers."
+
+#: static/js/prompt-studio/main.js:355
 msgid "Start again?"
 msgstr "Neu beginnen?"
 
-#: static/js/prompt-studio/main.js:283
+#: static/js/prompt-studio/main.js:356
 msgid ""
-"This project with all its versions and notes is not stored and would be lost."
+"This project with all its versions and notes is not stored and would be "
+"lost."
 msgstr ""
 "Dieses Projekt mit allen Versionen und Notizen ist nicht gespeichert und "
 "ginge verloren."
 
-#: static/js/prompt-studio/main.js:284
+#: static/js/prompt-studio/main.js:357
 msgid "Start again"
 msgstr "Neu beginnen"
 
-#: static/js/prompt-studio/main.js:312
+#: static/js/prompt-studio/main.js:387
 msgid "Leave the Prompt Studio?"
 msgstr "Prompt Studio verlassen?"
 
-#: static/js/prompt-studio/main.js:312
+#: static/js/prompt-studio/main.js:387
 msgid "Your work is not stored and is lost when you leave this page."
 msgstr ""
 "Deine Arbeit ist nicht gespeichert und geht verloren, wenn du diese Seite "
 "verlässt."
 
-#: static/js/prompt-studio/main.js:313
+#: static/js/prompt-studio/main.js:388
 msgid "Store on this device and leave"
 msgstr "Auf diesem Gerät speichern und verlassen"
 
-#: static/js/prompt-studio/main.js:314
+#: static/js/prompt-studio/main.js:389
 msgid "Leave without storing"
 msgstr "Ohne Speichern verlassen"
 
-#: static/js/prompt-studio/main.js:315
+#: static/js/prompt-studio/main.js:390
 msgid "Stay here"
 msgstr "Hier bleiben"
 
-#: static/js/prompt-studio/main.js:390
+#: static/js/prompt-studio/main.js:468
 msgid "This template is not available. You can start with an empty prompt."
 msgstr ""
 "Diese Vorlage ist nicht verfügbar. Du kannst mit einem leeren Prompt "
 "beginnen."
 
-#: static/js/prompt-studio/main.js:391
+#: static/js/prompt-studio/main.js:469
 msgid ""
 "This tool is not in the catalogue. The prompt stays independent of a tool."
 msgstr ""
 "Dieses Tool ist nicht im Katalog. Der Prompt bleibt unabhängig von einem "
 "Tool."
 
-#: static/js/prompt-studio/main.js:392
+#: static/js/prompt-studio/main.js:470
 msgid "Copy of \"{title}\". The published template stays unchanged."
 msgstr "Kopie von „{title}“. Die veröffentlichte Vorlage bleibt unverändert."
 
-#: static/js/prompt-studio/main.js:396
+#: static/js/prompt-studio/main.js:473
 msgid "{count} project is stored on this device."
 msgid_plural "{count} projects are stored on this device."
 msgstr[0] "{count} Projekt ist auf diesem Gerät gespeichert."
@@ -976,7 +1012,8 @@ msgstr "Produkt, Unternehmen, Anlass"
 
 #: static/js/prompt-studio/profiles.js:109
 msgid "Write the invitation to our information evening about solar panels."
-msgstr "Schreib die Einladung zu unserem Informationsabend über Solaranlagen."
+msgstr ""
+"Schreib die Einladung zu unserem Informationsabend über Solaranlagen."
 
 #: static/js/prompt-studio/profiles.js:110
 msgid "Craft business with eight employees, free event in the workshop."
@@ -1036,7 +1073,8 @@ msgstr "Ergänze einen CSV-Export auf der Berichtsseite."
 #: static/js/prompt-studio/profiles.js:149
 msgid "The page already lists the reports. An export exists only as PDF."
 msgstr ""
-"Die Seite listet die Berichte bereits auf. Einen Export gibt es nur als PDF."
+"Die Seite listet die Berichte bereits auf. Einen Export gibt es nur als "
+"PDF."
 
 #: static/js/prompt-studio/profiles.js:150
 msgid ""
@@ -1180,7 +1218,8 @@ msgstr "Lösungen unterscheiden sich je nach Sprache und Version."
 
 #: static/js/prompt-studio/rules.js:154
 msgid ""
-"Only the difference between actual and expected behaviour describes an error."
+"Only the difference between actual and expected behaviour describes an "
+"error."
 msgstr ""
 "Erst der Unterschied zwischen tatsächlichem und erwartetem Verhalten "
 "beschreibt einen Fehler."
@@ -1239,7 +1278,8 @@ msgstr "Der Zweck beeinflusst Bildaufbau und Detailgrad."
 
 #: static/js/prompt-studio/rules.js:168
 msgid "The format has to fit the place where the picture is used."
-msgstr "Das Format muss zu der Stelle passen, an der das Bild verwendet wird."
+msgstr ""
+"Das Format muss zu der Stelle passen, an der das Bild verwendet wird."
 
 #: static/js/prompt-studio/rules.js:201
 msgid "\"{field}\" is empty."
@@ -1290,8 +1330,8 @@ msgstr "„{first}“ und „{second}“ stehen nebeneinander."
 #: static/js/prompt-studio/rules.js:268
 msgid "If both are meant, say which part should be short and which detailed."
 msgstr ""
-"Wenn beides gemeint ist, sag, welcher Teil kurz und welcher ausführlich sein "
-"soll."
+"Wenn beides gemeint ist, sag, welcher Teil kurz und welcher ausführlich "
+"sein soll."
 
 #: static/js/prompt-studio/rules.js:273
 msgid "At least {min} and at most {max} {unit} exclude each other."
@@ -1323,11 +1363,11 @@ msgstr "Reine Daten und eine Erklärung werden zugleich verlangt."
 
 #: static/js/prompt-studio/rules.js:297
 msgid ""
-"Text around the data breaks automatic processing. Put the explanation into a "
-"field of its own."
+"Text around the data breaks automatic processing. Put the explanation into "
+"a field of its own."
 msgstr ""
-"Text neben den Daten stört die automatische Verarbeitung. Gib der Erklärung "
-"ein eigenes Feld."
+"Text neben den Daten stört die automatische Verarbeitung. Gib der Erklärung"
+" ein eigenes Feld."
 
 #: static/js/prompt-studio/rules.js:309
 msgid "This looks like a password or an access key."
@@ -1335,8 +1375,8 @@ msgstr "Das sieht nach einem Passwort oder Zugangsschlüssel aus."
 
 #: static/js/prompt-studio/rules.js:310
 msgid ""
-"Remove it before you give the prompt to an AI service, and use a placeholder "
-"instead."
+"Remove it before you give the prompt to an AI service, and use a "
+"placeholder instead."
 msgstr ""
 "Entferne es, bevor du den Prompt an einen KI-Dienst gibst, und setze einen "
 "Platzhalter ein."
@@ -1357,7 +1397,8 @@ msgstr "Der Prompt verweist auf einen Text, der nicht da ist."
 
 #: static/js/prompt-studio/rules.js:327
 msgid "Add it as source material, or as a variable in a template."
-msgstr "Ergänze ihn als Ausgangsmaterial, in einer Vorlage auch als Variable."
+msgstr ""
+"Ergänze ihn als Ausgangsmaterial, in einer Vorlage auch als Variable."
 
 #: static/js/prompt-studio/rules.js:333
 msgid "The prompt asks for the internal thoughts of the AI."
@@ -1368,8 +1409,8 @@ msgid ""
 "They are often not available. A short reason and checkable intermediate "
 "results help more."
 msgstr ""
-"Oft sind diese Gedanken nicht verfügbar. Eine kurze Begründung und prüfbare "
-"Zwischenergebnisse helfen mehr."
+"Oft sind diese Gedanken nicht verfügbar. Eine kurze Begründung und prüfbare"
+" Zwischenergebnisse helfen mehr."
 
 #: static/js/prompt-studio/rules.js:351
 msgid "Defined more than once: {names}"
@@ -1385,11 +1426,11 @@ msgstr "Noch ohne Wert: {names}"
 
 #: static/js/prompt-studio/rules.js:359
 msgid ""
-"In the filled-in prompt the placeholder stays visible. In a template that is "
-"intended."
+"In the filled-in prompt the placeholder stays visible. In a template that "
+"is intended."
 msgstr ""
-"Im ausgefüllten Prompt bleibt der Platzhalter sichtbar. In einer Vorlage ist "
-"das gewollt."
+"Im ausgefüllten Prompt bleibt der Platzhalter sichtbar. In einer Vorlage "
+"ist das gewollt."
 
 #: static/js/prompt-studio/rules.js:365
 msgid "Used, but not in the list of variables: {names}"
@@ -1397,7 +1438,8 @@ msgstr "Verwendet, aber nicht in der Variablenliste: {names}"
 
 #: static/js/prompt-studio/rules.js:366
 msgid "In the list you can explain it and give it a value."
-msgstr "In der Liste kannst du die Variable erklären und ihr einen Wert geben."
+msgstr ""
+"In der Liste kannst du die Variable erklären und ihr einen Wert geben."
 
 #: static/js/prompt-studio/rules.js:373
 msgid "In the list, but not used: {names}"
@@ -1517,8 +1559,8 @@ msgstr ""
 
 #: static/js/prompt-studio/targets.js:51
 msgid ""
-"Limits in a prompt are guidance. Set firm ones with permission rules, hooks "
-"or the sandbox."
+"Limits in a prompt are guidance. Set firm ones with permission rules, hooks"
+" or the sandbox."
 msgstr ""
 "Grenzen im Prompt geben nur die Richtung vor. Feste Grenzen setzt du mit "
 "Berechtigungsregeln, Hooks oder der Sandbox."
@@ -1548,7 +1590,8 @@ msgstr ""
 
 #: static/js/prompt-studio/targets.js:78
 msgid ""
-"\"@\" followed by a path adds the content of a file or folder to the prompt."
+"\"@\" followed by a path adds the content of a file or folder to the "
+"prompt."
 msgstr ""
 "„@“ mit einem Pfad dahinter fügt den Inhalt einer Datei oder eines Ordners "
 "in den Prompt ein."
@@ -1567,8 +1610,8 @@ msgstr ""
 
 #: static/js/prompt-studio/targets.js:98
 msgid ""
-"GitHub recommends a clear description of the problem and complete acceptance "
-"criteria."
+"GitHub recommends a clear description of the problem and complete "
+"acceptance criteria."
 msgstr ""
 "GitHub empfiehlt eine klare Beschreibung des Problems und vollständige "
 "Abnahmekriterien."
@@ -1579,11 +1622,11 @@ msgstr "Sag, welche Dateien geändert werden müssen."
 
 #: static/js/prompt-studio/targets.js:100
 msgid ""
-"How to build and test the project belongs in the custom instructions of the "
-"repository."
+"How to build and test the project belongs in the custom instructions of the"
+" repository."
 msgstr ""
-"Wie das Projekt gebaut und getestet wird, gehört in die benutzerdefinierten "
-"Anweisungen des Repositorys."
+"Wie das Projekt gebaut und getestet wird, gehört in die benutzerdefinierten"
+" Anweisungen des Repositorys."
 
 #: static/js/prompt-studio/targets.js:117
 msgid "Anthropic recommends three to five examples if format or tone matter."
@@ -1593,7 +1636,8 @@ msgstr ""
 
 #: static/js/prompt-studio/targets.js:118
 msgid ""
-"Say why a requirement exists. The reason helps Claude to apply it correctly."
+"Say why a requirement exists. The reason helps Claude to apply it "
+"correctly."
 msgstr ""
 "Sag, warum es eine Vorgabe gibt. Die Begründung hilft Claude, sie richtig "
 "anzuwenden."
@@ -1603,9 +1647,11 @@ msgid "Describe the result rather than every single step."
 msgstr "Beschreibe lieber das Ergebnis als jeden einzelnen Schritt."
 
 #: static/js/prompt-studio/targets.js:135
-msgid "In the OpenAI API, lasting instructions go into the developer message."
+msgid ""
+"In the OpenAI API, lasting instructions go into the developer message."
 msgstr ""
-"In der OpenAI-API gehören dauerhafte Anweisungen in die Developer-Nachricht."
+"In der OpenAI-API gehören dauerhafte Anweisungen in die Developer-"
+"Nachricht."
 
 #: static/js/prompt-studio/targets.js:148
 msgid "Google recommends always including a few examples."
@@ -1621,8 +1667,8 @@ msgid ""
 "In the API, size, quality and transparent background are settings of the "
 "request, not words in the prompt."
 msgstr ""
-"In der API sind Größe, Qualität und transparenter Hintergrund Einstellungen "
-"der Anfrage, keine Wörter im Prompt."
+"In der API sind Größe, Qualität und transparenter Hintergrund Einstellungen"
+" der Anfrage, keine Wörter im Prompt."
 
 #: static/js/prompt-studio/targets.js:162
 msgid ""
@@ -1634,19 +1680,19 @@ msgstr ""
 
 #: static/js/prompt-studio/targets.js:174
 msgid ""
-"Google recommends describing the wanted scene (\"an empty street\") instead "
-"of excluding things (\"no cars\")."
+"Google recommends describing the wanted scene (\"an empty street\") instead"
+" of excluding things (\"no cars\")."
 msgstr ""
-"Google empfiehlt, die gewünschte Szene zu beschreiben („eine leere Straße“), "
-"statt etwas auszuschließen („keine Autos“)."
+"Google empfiehlt, die gewünschte Szene zu beschreiben („eine leere "
+"Straße“), statt etwas auszuschließen („keine Autos“)."
 
 #: static/js/prompt-studio/targets.js:175
 msgid ""
-"Terms from photography such as \"wide-angle shot\" or \"macro shot\" control "
-"the picture."
+"Terms from photography such as \"wide-angle shot\" or \"macro shot\" "
+"control the picture."
 msgstr ""
-"Fotografische Begriffe wie „Weitwinkelaufnahme“ oder „Makroaufnahme“ steuern "
-"das Bild."
+"Fotografische Begriffe wie „Weitwinkelaufnahme“ oder „Makroaufnahme“ "
+"steuern das Bild."
 
 #: static/js/prompt-studio/targets.js:176
 msgid "Say what the picture is for. The purpose influences the result."
@@ -1715,8 +1761,8 @@ msgstr "Hinweise erscheinen hier, sobald du etwas schreibst."
 
 #: static/js/prompt-studio/ui/check.js:89
 msgid ""
-"The rules found nothing that is missing. Whether the prompt works shows when "
-"you try it."
+"The rules found nothing that is missing. Whether the prompt works shows "
+"when you try it."
 msgstr ""
 "Die Regeln haben nichts gefunden, das fehlt. Ob der Prompt funktioniert, "
 "zeigt sich beim Ausprobieren."
@@ -1743,8 +1789,8 @@ msgid ""
 "Checked by fixed rules, not by an AI. Rules find gaps; they do not "
 "understand your text."
 msgstr ""
-"Geprüft mit festen Regeln, nicht von einer KI. Regeln finden Lücken; deinen "
-"Text verstehen sie nicht."
+"Geprüft mit festen Regeln, nicht von einer KI. Regeln finden Lücken; deinen"
+" Text verstehen sie nicht."
 
 #: static/js/prompt-studio/ui/editor.js:18
 msgid "Attention"
@@ -1839,48 +1885,47 @@ msgstr "Gewünschte Antwort"
 msgid "Remove example {number}"
 msgstr "Beispiel {number} entfernen"
 
-#: static/js/prompt-studio/ui/editor.js:164
+#: static/js/prompt-studio/ui/editor.js:167
 msgid "Add example"
 msgstr "Beispiel hinzufügen"
 
-#: static/js/prompt-studio/ui/editor.js:176
+#: static/js/prompt-studio/ui/editor.js:179
 msgid "Own sections"
 msgstr "Eigene Abschnitte"
 
-#: static/js/prompt-studio/ui/editor.js:179
+#: static/js/prompt-studio/ui/editor.js:182
 msgid "Heading"
 msgstr "Überschrift"
 
-#: static/js/prompt-studio/ui/editor.js:181
+#: static/js/prompt-studio/ui/editor.js:184
 #: static/js/prompt-studio/ui/preview.js:57
 msgid "Text"
 msgstr "Text"
 
-#: static/js/prompt-studio/ui/editor.js:183
+#: static/js/prompt-studio/ui/editor.js:186
 msgid "Remove section \"{title}\""
 msgstr "Abschnitt „{title}“ entfernen"
 
-#: static/js/prompt-studio/ui/editor.js:185
+#: static/js/prompt-studio/ui/editor.js:191
 msgid "Add section"
 msgstr "Abschnitt hinzufügen"
 
-#: static/js/prompt-studio/ui/editor.js:197
+#: static/js/prompt-studio/ui/editor.js:203
 msgid "topic"
 msgstr "thema"
 
-#: static/js/prompt-studio/ui/editor.js:202
-msgid ""
-"A name starts with a letter and has only letters, digits, \"-\" and \"_\"."
+#: static/js/prompt-studio/ui/editor.js:208
+msgid "A name starts with a letter and has only letters, digits, \"-\" and \"_\"."
 msgstr ""
 "Ein Name beginnt mit einem Buchstaben und enthält nur Buchstaben, Ziffern, "
 "„-“ und „_“."
 
-#: static/js/prompt-studio/ui/editor.js:216
+#: static/js/prompt-studio/ui/editor.js:222
 #: static/js/prompt-studio/ui/preview.js:84
 msgid "Variables"
 msgstr "Variablen"
 
-#: static/js/prompt-studio/ui/editor.js:218
+#: static/js/prompt-studio/ui/editor.js:224
 msgid ""
 "Write {{topic}} in any field. Here you give it a value and can use the "
 "prompt again with another one."
@@ -1888,83 +1933,83 @@ msgstr ""
 "Schreib {{thema}} in ein beliebiges Feld. Hier gibst du der Variable einen "
 "Wert und kannst den Prompt mit einem anderen Wert wiederverwenden."
 
-#: static/js/prompt-studio/ui/editor.js:222
+#: static/js/prompt-studio/ui/editor.js:228
 msgid "Value"
 msgstr "Wert"
 
-#: static/js/prompt-studio/ui/editor.js:224
+#: static/js/prompt-studio/ui/editor.js:230
 msgid "Meaning"
 msgstr "Bedeutung"
 
-#: static/js/prompt-studio/ui/editor.js:226
+#: static/js/prompt-studio/ui/editor.js:232
 msgid "Example value"
 msgstr "Beispielwert"
 
-#: static/js/prompt-studio/ui/editor.js:231
+#: static/js/prompt-studio/ui/editor.js:237
 msgid "Needs a value before use"
 msgstr "Braucht vor der Verwendung einen Wert"
 
-#: static/js/prompt-studio/ui/editor.js:232
+#: static/js/prompt-studio/ui/editor.js:238
 msgid "Remove variable {name}"
 msgstr "Variable {name} entfernen"
 
-#: static/js/prompt-studio/ui/editor.js:235
+#: static/js/prompt-studio/ui/editor.js:244
 msgid "Name of a new variable"
 msgstr "Name einer neuen Variable"
 
-#: static/js/prompt-studio/ui/editor.js:236
+#: static/js/prompt-studio/ui/editor.js:245
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: static/js/prompt-studio/ui/editor.js:237
+#: static/js/prompt-studio/ui/editor.js:246
 msgid "Letters, digits, \"-\" and \"_\"."
 msgstr "Buchstaben, Ziffern, „-“ und „_“."
 
-#: static/js/prompt-studio/ui/editor.js:249
+#: static/js/prompt-studio/ui/editor.js:258
 msgid "Goes to: {field}"
 msgstr "Kommt in: {field}"
 
-#: static/js/prompt-studio/ui/editor.js:250
+#: static/js/prompt-studio/ui/editor.js:259
 msgid "Insert"
 msgstr "Einfügen"
 
-#: static/js/prompt-studio/ui/editor.js:252
+#: static/js/prompt-studio/ui/editor.js:261
 msgid "Added to \"{field}\"."
 msgstr "In „{field}“ eingefügt."
 
-#: static/js/prompt-studio/ui/editor.js:253
+#: static/js/prompt-studio/ui/editor.js:262
 msgid "Insert \"{name}\""
 msgstr "„{name}“ einfügen"
 
-#: static/js/prompt-studio/ui/editor.js:255
+#: static/js/prompt-studio/ui/editor.js:264
 msgid "Text blocks"
 msgstr "Textbausteine"
 
-#: static/js/prompt-studio/ui/editor.js:256
+#: static/js/prompt-studio/ui/editor.js:265
 msgid "Each block is added to a field, where you can change it."
 msgstr "Jeder Baustein kommt in ein Feld, in dem du ihn ändern kannst."
 
-#: static/js/prompt-studio/ui/editor.js:258
+#: static/js/prompt-studio/ui/editor.js:267
 msgid "More text blocks"
 msgstr "Weitere Textbausteine"
 
-#: static/js/prompt-studio/ui/editor.js:267
+#: static/js/prompt-studio/ui/editor.js:276
 msgid "Order of the sections"
 msgstr "Reihenfolge der Abschnitte"
 
-#: static/js/prompt-studio/ui/editor.js:273
+#: static/js/prompt-studio/ui/editor.js:282
 msgid "Move \"{title}\" up"
 msgstr "„{title}“ nach oben"
 
-#: static/js/prompt-studio/ui/editor.js:274
+#: static/js/prompt-studio/ui/editor.js:283
 msgid "Move \"{title}\" down"
 msgstr "„{title}“ nach unten"
 
-#: static/js/prompt-studio/ui/editor.js:284
+#: static/js/prompt-studio/ui/editor.js:293
 msgid "Entries this area of use has no field for"
 msgstr "Einträge, für die dieser Einsatzbereich kein Feld hat"
 
-#: static/js/prompt-studio/ui/editor.js:285
+#: static/js/prompt-studio/ui/editor.js:294
 msgid ""
 "They are still part of the prompt. Keep them as a section of your own, or "
 "remove them."
@@ -1972,81 +2017,90 @@ msgstr ""
 "Diese Einträge gehören weiterhin zum Prompt. Behalte sie als eigenen "
 "Abschnitt oder entferne sie."
 
-#: static/js/prompt-studio/ui/editor.js:291
+#: static/js/prompt-studio/ui/editor.js:300
 msgid "Keep as own section"
 msgstr "Als eigenen Abschnitt behalten"
 
-#: static/js/prompt-studio/ui/editor.js:293
+#: static/js/prompt-studio/ui/editor.js:305
+msgid ""
+"There is no room for another section of your own. Remove one first; the "
+"entry stays where it is."
+msgstr ""
+"Es ist kein Platz für einen weiteren eigenen Abschnitt. Entferne zuerst "
+"einen. Der Eintrag bleibt, wo er ist."
+
+#: static/js/prompt-studio/ui/editor.js:308
 msgid "Keep \"{field}\" as own section"
 msgstr "„{field}“ als eigenen Abschnitt behalten"
 
-#: static/js/prompt-studio/ui/editor.js:294
+#: static/js/prompt-studio/ui/editor.js:309
 msgid "Remove"
 msgstr "Entfernen"
 
-#: static/js/prompt-studio/ui/editor.js:295
+#: static/js/prompt-studio/ui/editor.js:313
 msgid "Remove \"{field}\""
 msgstr "„{field}“ entfernen"
 
-#: static/js/prompt-studio/ui/editor.js:304
+#: static/js/prompt-studio/ui/editor.js:322
 msgid "{count} section with a known heading was found."
 msgid_plural "{count} sections with known headings were found."
 msgstr[0] "{count} Abschnitt mit bekannter Überschrift wurde gefunden."
 msgstr[1] "{count} Abschnitte mit bekannten Überschriften wurden gefunden."
 
-#: static/js/prompt-studio/ui/editor.js:306
+#: static/js/prompt-studio/ui/editor.js:324
 msgid "Move into fields"
 msgstr "In Felder übernehmen"
 
-#: static/js/prompt-studio/ui/editor.js:308
+#: static/js/prompt-studio/ui/editor.js:326
 msgid ""
-"Sections moved into fields. Everything else is still in the working version."
+"Sections moved into fields. Everything else is still in the working "
+"version."
 msgstr ""
 "Abschnitte in Felder übernommen. Alles andere steht weiterhin in der "
 "Arbeitsfassung."
 
-#: static/js/prompt-studio/ui/editor.js:314
-#: static/js/prompt-studio/ui/editor.js:315
+#: static/js/prompt-studio/ui/editor.js:332
+#: static/js/prompt-studio/ui/editor.js:333
 msgid "Original"
 msgstr "Original"
 
-#: static/js/prompt-studio/ui/editor.js:314
+#: static/js/prompt-studio/ui/editor.js:332
 msgid "stays unchanged"
 msgstr "bleibt unverändert"
 
-#: static/js/prompt-studio/ui/editor.js:317
+#: static/js/prompt-studio/ui/editor.js:335
 msgid "Copy original"
 msgstr "Original kopieren"
 
-#: static/js/prompt-studio/ui/editor.js:318
+#: static/js/prompt-studio/ui/editor.js:336
 msgid "Back to the original"
 msgstr "Zurück zum Original"
 
-#: static/js/prompt-studio/ui/editor.js:329
+#: static/js/prompt-studio/ui/editor.js:347
 msgid "Your existing prompt"
 msgstr "Dein vorhandener Prompt"
 
-#: static/js/prompt-studio/ui/editor.js:330
+#: static/js/prompt-studio/ui/editor.js:348
 msgid "Check prompt"
 msgstr "Prompt prüfen"
 
-#: static/js/prompt-studio/ui/editor.js:333
+#: static/js/prompt-studio/ui/editor.js:351
 msgid "Paste a prompt first."
 msgstr "Füge zuerst einen Prompt ein."
 
-#: static/js/prompt-studio/ui/editor.js:346
+#: static/js/prompt-studio/ui/editor.js:364
 msgid "Area of use"
 msgstr "Einsatzbereich"
 
-#: static/js/prompt-studio/ui/editor.js:349
+#: static/js/prompt-studio/ui/editor.js:367
 msgid "Language of the prompt"
 msgstr "Sprache des Prompts"
 
-#: static/js/prompt-studio/ui/editor.js:349
+#: static/js/prompt-studio/ui/editor.js:367
 msgid "German"
 msgstr "Deutsch"
 
-#: static/js/prompt-studio/ui/editor.js:358
+#: static/js/prompt-studio/ui/editor.js:376
 msgid ""
 "You are editing the finished text freely. Changes in these fields have no "
 "effect until you return to the form."
@@ -2054,26 +2108,26 @@ msgstr ""
 "Du bearbeitest den fertigen Text gerade frei. Änderungen in diesen Feldern "
 "wirken erst wieder, wenn du zum Formular zurückkehrst."
 
-#: static/js/prompt-studio/ui/editor.js:359
+#: static/js/prompt-studio/ui/editor.js:377
 #: static/js/prompt-studio/ui/preview.js:67
 msgid "Return to the form"
 msgstr "Zurück zum Formular"
 
-#: static/js/prompt-studio/ui/editor.js:362
+#: static/js/prompt-studio/ui/editor.js:380
 msgid "Add information"
 msgstr "Angaben ergänzen"
 
-#: static/js/prompt-studio/ui/editor.js:376
+#: static/js/prompt-studio/ui/editor.js:394
 msgid ""
 "This prompt also contains entries from the advanced editor. They are kept "
 "and stay part of the text."
 msgstr ""
-"Dieser Prompt enthält auch Einträge aus dem erweiterten Editor. Alle bleiben "
-"erhalten und gehören weiterhin zum Text."
+"Dieser Prompt enthält auch Einträge aus dem erweiterten Editor. Alle "
+"bleiben erhalten und gehören weiterhin zum Text."
 
 #: static/js/prompt-studio/ui/files-panel.js:10
-msgid "The file is larger than 5 MB."
-msgstr "Die Datei ist größer als 5 MB."
+msgid "The file is larger than 20 MB."
+msgstr "Die Datei ist größer als 20 MB."
 
 #: static/js/prompt-studio/ui/files-panel.js:11
 msgid "This is not a project file. The content cannot be read."
@@ -2113,68 +2167,125 @@ msgstr ""
 "mehr gespeichert."
 
 #: static/js/prompt-studio/ui/files-panel.js:20
+msgid "This password does not fit the stored projects."
+msgstr "Dieses Passwort passt nicht zu den gespeicherten Projekten."
+
+#: static/js/prompt-studio/ui/files-panel.js:21
+msgid "The stored projects are locked. Your state here is not stored."
+msgstr ""
+"Die gespeicherten Projekte sind gesperrt. Dein Stand hier ist nicht "
+"gespeichert."
+
+#: static/js/prompt-studio/ui/files-panel.js:22
+msgid ""
+"The stored data cannot be read. Nothing was overwritten. Delete everything "
+"stored to use the storage again."
+msgstr ""
+"Die gespeicherten Daten sind nicht lesbar. Nichts wurde überschrieben. "
+"Lösche alles Gespeicherte, um den Speicher wieder zu benutzen."
+
+#: static/js/prompt-studio/ui/files-panel.js:23
 msgid "There is no room for more projects. Delete one first."
 msgstr "Für weitere Projekte ist kein Platz. Lösche zuerst eines."
 
-#: static/js/prompt-studio/ui/files-panel.js:21
+#: static/js/prompt-studio/ui/files-panel.js:24
 msgid "The storage of the browser is full. Download the project instead."
 msgstr ""
 "Der Speicher des Browsers ist voll. Lade das Projekt stattdessen herunter."
 
-#: static/js/prompt-studio/ui/files-panel.js:22
+#: static/js/prompt-studio/ui/files-panel.js:25
 msgid "The browser does not allow storage. Download the project instead."
 msgstr ""
 "Der Browser erlaubt kein Speichern. Lade das Projekt stattdessen herunter."
 
-#: static/js/prompt-studio/ui/files-panel.js:47
+#: static/js/prompt-studio/ui/files-panel.js:54
+msgid ""
+"The project is larger than 20 MB, so its file could not be opened again. "
+"Delete versions or test notes and try again."
+msgstr ""
+"Das Projekt ist größer als 20 MB, daher ließe sich seine Datei nicht wieder"
+" öffnen. Lösche Versionen oder Testnotizen und versuch es noch einmal."
+
+#: static/js/prompt-studio/ui/files-panel.js:60
 msgid "File created. It stays on your device."
 msgstr "Datei erstellt. Der Inhalt bleibt auf deinem Gerät."
 
-#: static/js/prompt-studio/ui/files-panel.js:55
+#: static/js/prompt-studio/ui/files-panel.js:68
 msgid "Project imported."
 msgstr "Projekt importiert."
 
-#: static/js/prompt-studio/ui/files-panel.js:67
+#: static/js/prompt-studio/ui/files-panel.js:77
+msgid "Delete everything stored"
+msgstr "Alles Gespeicherte löschen"
+
+#: static/js/prompt-studio/ui/files-panel.js:78
+msgid "Delete all stored projects?"
+msgstr "Alle gespeicherten Projekte löschen?"
+
+#: static/js/prompt-studio/ui/files-panel.js:79
+msgid "All projects of the Prompt Studio are removed from this device."
+msgstr "Alle Projekte des Prompt Studios werden von diesem Gerät entfernt."
+
+#: static/js/prompt-studio/ui/files-panel.js:80
+msgid "Delete all"
+msgstr "Alle löschen"
+
+#: static/js/prompt-studio/ui/files-panel.js:87
 msgid "Stored on this device"
 msgstr "Auf diesem Gerät gespeichert"
 
-#: static/js/prompt-studio/ui/files-panel.js:69
+#: static/js/prompt-studio/ui/files-panel.js:92
+msgid "{count} project, encrypted."
+msgid_plural "{count} projects, encrypted."
+msgstr[0] "{count} Projekt, verschlüsselt."
+msgstr[1] "{count} Projekte, verschlüsselt."
+
+#: static/js/prompt-studio/ui/files-panel.js:93
+#: static/js/prompt-studio/ui/messages.js:105
+msgid "Unlock"
+msgstr "Entsperren"
+
+#: static/js/prompt-studio/ui/files-panel.js:98
+msgid "Damaged project"
+msgstr "Beschädigtes Projekt"
+
+#: static/js/prompt-studio/ui/files-panel.js:98
 msgid "Without a name"
 msgstr "Ohne Namen"
 
-#: static/js/prompt-studio/ui/files-panel.js:73
+#: static/js/prompt-studio/ui/files-panel.js:100
 msgid "Improve"
 msgstr "Verbessern"
 
-#: static/js/prompt-studio/ui/files-panel.js:73
+#: static/js/prompt-studio/ui/files-panel.js:100
 msgid "Create"
 msgstr "Erstellen"
 
-#: static/js/prompt-studio/ui/files-panel.js:75
+#: static/js/prompt-studio/ui/files-panel.js:102
 msgid "open"
 msgstr "geöffnet"
 
-#: static/js/prompt-studio/ui/files-panel.js:75
-#: static/js/prompt-studio/ui/versions-panel.js:95
+#: static/js/prompt-studio/ui/files-panel.js:104
+#: static/js/prompt-studio/ui/versions-panel.js:107
 msgid "Open"
 msgstr "Öffnen"
 
-#: static/js/prompt-studio/ui/files-panel.js:76
-#: static/js/prompt-studio/ui/versions-panel.js:100
+#: static/js/prompt-studio/ui/files-panel.js:105
+#: static/js/prompt-studio/ui/versions-panel.js:112
 msgid "Open \"{name}\""
 msgstr "„{name}“ öffnen"
 
-#: static/js/prompt-studio/ui/files-panel.js:77
-#: static/js/prompt-studio/ui/versions-panel.js:106
+#: static/js/prompt-studio/ui/files-panel.js:111
+#: static/js/prompt-studio/ui/versions-panel.js:118
 msgid "Delete \"{name}\""
 msgstr "„{name}“ löschen"
 
-#: static/js/prompt-studio/ui/files-panel.js:78
-#: static/js/prompt-studio/ui/versions-panel.js:107
+#: static/js/prompt-studio/ui/files-panel.js:112
+#: static/js/prompt-studio/ui/versions-panel.js:120
 msgid "Delete \"{name}\"?"
 msgstr "„{name}“ löschen?"
 
-#: static/js/prompt-studio/ui/files-panel.js:79
+#: static/js/prompt-studio/ui/files-panel.js:113
 msgid ""
 "It is removed from this device. An open project stays open until you leave "
 "the page."
@@ -2182,87 +2293,72 @@ msgstr ""
 "Das Projekt wird von diesem Gerät entfernt. Ein geöffnetes Projekt bleibt "
 "offen, bis du die Seite verlässt."
 
-#: static/js/prompt-studio/ui/files-panel.js:80
-#: static/js/prompt-studio/ui/versions-panel.js:108
+#: static/js/prompt-studio/ui/files-panel.js:114
+#: static/js/prompt-studio/ui/versions-panel.js:121
 msgid "Delete"
 msgstr "Löschen"
 
-#: static/js/prompt-studio/ui/files-panel.js:84
-msgid "Delete everything stored"
-msgstr "Alles Gespeicherte löschen"
-
-#: static/js/prompt-studio/ui/files-panel.js:85
-msgid "Delete all stored projects?"
-msgstr "Alle gespeicherten Projekte löschen?"
-
-#: static/js/prompt-studio/ui/files-panel.js:86
-msgid "All projects of the Prompt Studio are removed from this device."
-msgstr "Alle Projekte des Prompt Studios werden von diesem Gerät entfernt."
-
-#: static/js/prompt-studio/ui/files-panel.js:87
-msgid "Delete all"
-msgstr "Alle löschen"
-
-#: static/js/prompt-studio/ui/files-panel.js:101
+#: static/js/prompt-studio/ui/files-panel.js:130
 msgid "Name of the project"
 msgstr "Name des Projekts"
 
-#: static/js/prompt-studio/ui/files-panel.js:106
+#: static/js/prompt-studio/ui/files-panel.js:140
 msgid "Store this project on this device"
 msgstr "Dieses Projekt auf diesem Gerät speichern"
 
-#: static/js/prompt-studio/ui/files-panel.js:108
+#: static/js/prompt-studio/ui/files-panel.js:142
 msgid ""
-"Only in this browser, with all versions and notes, until you delete it. "
-"Anyone who uses this browser can read it."
+"Only in this browser, with all versions and notes, until you delete it. It "
+"is encrypted with a password you choose."
 msgstr ""
 "Nur in diesem Browser, mit allen Versionen und Notizen, bis du es löschst. "
-"Alle, die diesen Browser benutzen, können es lesen."
+"Verschlüsselt mit einem Passwort, das du wählst."
 
-#: static/js/prompt-studio/ui/files-panel.js:109
+#: static/js/prompt-studio/ui/files-panel.js:143
 msgid ""
 "This browser does not allow storage here. Everything else works; download "
 "the project to keep it."
 msgstr ""
-"Dieser Browser erlaubt hier kein Speichern. Alles andere funktioniert; lade "
-"das Projekt herunter, um es zu behalten."
+"Dieser Browser erlaubt hier kein Speichern. Alles andere funktioniert; lade"
+" das Projekt herunter, um es zu behalten."
 
-#: static/js/prompt-studio/ui/files-panel.js:111
+#: static/js/prompt-studio/ui/files-panel.js:145
 msgid "Download"
 msgstr "Herunterladen"
 
-#: static/js/prompt-studio/ui/files-panel.js:113
+#: static/js/prompt-studio/ui/files-panel.js:147
 msgid "Text (.txt)"
 msgstr "Text (.txt)"
 
-#: static/js/prompt-studio/ui/files-panel.js:114
+#: static/js/prompt-studio/ui/files-panel.js:148
 msgid "Markdown (.md)"
 msgstr "Markdown (.md)"
 
-#: static/js/prompt-studio/ui/files-panel.js:115
+#: static/js/prompt-studio/ui/files-panel.js:149
 msgid "Project (.json)"
 msgstr "Projekt (.json)"
 
-#: static/js/prompt-studio/ui/files-panel.js:116
+#: static/js/prompt-studio/ui/files-panel.js:150
 msgid ""
 "The project file contains everything: fields, variables, versions and test "
 "notes."
 msgstr ""
-"Die Projektdatei enthält alles: Felder, Variablen, Versionen und Testnotizen."
+"Die Projektdatei enthält alles: Felder, Variablen, Versionen und "
+"Testnotizen."
 
-#: static/js/prompt-studio/ui/files-panel.js:117
+#: static/js/prompt-studio/ui/files-panel.js:151
 msgid "Open a project file"
 msgstr "Projektdatei öffnen"
 
-#: static/js/prompt-studio/ui/files-panel.js:118
+#: static/js/prompt-studio/ui/files-panel.js:152
 msgid "The file is read in your browser and not uploaded."
 msgstr "Die Datei wird in deinem Browser gelesen und nicht hochgeladen."
 
-#: static/js/prompt-studio/ui/files-panel.js:126
+#: static/js/prompt-studio/ui/files-panel.js:160
 msgid "stored on this device"
 msgstr "auf diesem Gerät gespeichert"
 
-#: static/js/prompt-studio/ui/files-panel.js:126
+#: static/js/prompt-studio/ui/files-panel.js:160
 msgid "not stored"
 msgstr "nicht gespeichert"
 
@@ -2270,56 +2366,57 @@ msgstr "nicht gespeichert"
 msgid "Order for the other AI"
 msgstr "Auftrag für die andere KI"
 
-#: static/js/prompt-studio/ui/improve-panel.js:16
+#: static/js/prompt-studio/ui/improve-panel.js:17
 msgid "Copy order"
 msgstr "Auftrag kopieren"
 
-#: static/js/prompt-studio/ui/improve-panel.js:17
+#: static/js/prompt-studio/ui/improve-panel.js:18
 msgid "Order copied. Paste it into an AI tool of your choice."
 msgstr "Auftrag kopiert. Füge ihn in ein KI-Tool deiner Wahl ein."
 
-#: static/js/prompt-studio/ui/improve-panel.js:32
+#: static/js/prompt-studio/ui/improve-panel.js:36
 msgid ""
-"Rules cannot judge wording. Another AI can. This order contains your prompt; "
-"you decide whether and where you paste it."
+"Rules cannot judge wording. Another AI can. This order contains your "
+"prompt; you decide whether and where you paste it."
 msgstr ""
-"Regeln können Formulierungen nicht beurteilen, eine andere KI schon. Dieser "
-"Auftrag enthält deinen Prompt; ob und wo du ihn einfügst, entscheidest du."
+"Regeln können Formulierungen nicht beurteilen, eine andere KI schon. Dieser"
+" Auftrag enthält deinen Prompt; ob und wo du ihn einfügst, entscheidest du."
 
-#: static/js/prompt-studio/ui/improve-panel.js:33
+#: static/js/prompt-studio/ui/improve-panel.js:37
 msgid "What should it pay attention to?"
 msgstr "Worauf soll sie achten?"
 
-#: static/js/prompt-studio/ui/improve-panel.js:42
+#: static/js/prompt-studio/ui/improve-panel.js:46
 msgid "Your feedback on earlier answers"
 msgstr "Deine Rückmeldung zu bisherigen Antworten"
 
-#: static/js/prompt-studio/ui/improve-panel.js:44
+#: static/js/prompt-studio/ui/improve-panel.js:48
 msgid "Revised prompt from the other AI"
 msgstr "Überarbeiteter Prompt der anderen KI"
 
-#: static/js/prompt-studio/ui/improve-panel.js:45
-msgid "It becomes the working version. The current state is kept as a version."
+#: static/js/prompt-studio/ui/improve-panel.js:49
+msgid ""
+"It becomes the working version. The current state is kept as a version."
 msgstr ""
 "Er wird zur Arbeitsfassung. Der aktuelle Stand bleibt als Version erhalten."
 
-#: static/js/prompt-studio/ui/improve-panel.js:46
+#: static/js/prompt-studio/ui/improve-panel.js:50
 msgid "Use as working version"
 msgstr "Als Arbeitsfassung übernehmen"
 
-#: static/js/prompt-studio/ui/improve-panel.js:48
+#: static/js/prompt-studio/ui/improve-panel.js:52
 msgid "Paste the revised prompt first."
 msgstr "Füge zuerst den überarbeiteten Prompt ein."
 
-#: static/js/prompt-studio/ui/messages.js:15
+#: static/js/prompt-studio/ui/messages.js:16
 msgid "Close"
 msgstr "Schließen"
 
-#: static/js/prompt-studio/ui/messages.js:46
+#: static/js/prompt-studio/ui/messages.js:47
 msgid "Copied."
 msgstr "Kopiert."
 
-#: static/js/prompt-studio/ui/messages.js:53
+#: static/js/prompt-studio/ui/messages.js:54
 msgid ""
 "The browser does not allow copying. The text is selected: copy it with "
 "Ctrl+C or Cmd+C."
@@ -2327,15 +2424,71 @@ msgstr ""
 "Der Browser erlaubt kein Kopieren. Der Text ist markiert: Kopiere ihn mit "
 "Strg+C oder Cmd+C."
 
-#: static/js/prompt-studio/ui/messages.js:54
+#: static/js/prompt-studio/ui/messages.js:55
 msgid ""
 "The browser does not allow copying. Select the text and copy it yourself."
 msgstr ""
-"Der Browser erlaubt kein Kopieren. Markiere den Text und kopiere ihn selbst."
+"Der Browser erlaubt kein Kopieren. Markiere den Text und kopiere ihn "
+"selbst."
 
-#: static/js/prompt-studio/ui/messages.js:62
+#: static/js/prompt-studio/ui/messages.js:63
+#: static/js/prompt-studio/ui/messages.js:143
 msgid "Cancel"
 msgstr "Abbrechen"
+
+#: static/js/prompt-studio/ui/messages.js:102
+msgid "Password"
+msgstr "Passwort"
+
+#: static/js/prompt-studio/ui/messages.js:103
+msgid "Repeat the password"
+msgstr "Passwort wiederholen"
+
+#: static/js/prompt-studio/ui/messages.js:105
+msgid "Set password and store"
+msgstr "Passwort festlegen und speichern"
+
+#: static/js/prompt-studio/ui/messages.js:116
+msgid "Use at least {count} characters, for example several words."
+msgstr "Nimm mindestens {count} Zeichen, zum Beispiel mehrere Wörter."
+
+#: static/js/prompt-studio/ui/messages.js:120
+msgid "The two entries are different."
+msgstr "Die beiden Eingaben unterscheiden sich."
+
+#: static/js/prompt-studio/ui/messages.js:123
+msgid "One moment …"
+msgstr "Einen Moment …"
+
+#: static/js/prompt-studio/ui/messages.js:135
+msgid "Show password"
+msgstr "Passwort anzeigen"
+
+#: static/js/prompt-studio/ui/messages.js:138
+msgid "Choose a password for your projects"
+msgstr "Wähle ein Passwort für deine Projekte"
+
+#: static/js/prompt-studio/ui/messages.js:138
+msgid "Unlock your stored projects"
+msgstr "Gespeicherte Projekte entsperren"
+
+#: static/js/prompt-studio/ui/messages.js:140
+msgid ""
+"Your projects are encrypted with it before they are stored in this browser."
+" It is not saved anywhere: without it nobody can open them again, and we "
+"cannot reset it."
+msgstr ""
+"Damit werden deine Projekte verschlüsselt, bevor sie in diesem Browser "
+"gespeichert werden. Es wird nirgends aufbewahrt: Ohne das Passwort kann "
+"niemand die Projekte wieder öffnen, und wir können es nicht zurücksetzen."
+
+#: static/js/prompt-studio/ui/messages.js:141
+msgid ""
+"Enter the password you chose for this browser. If you have forgotten it, "
+"you can only delete the stored projects."
+msgstr ""
+"Gib das Passwort ein, das du für diesen Browser gewählt hast. Wenn du es "
+"vergessen hast, kannst du die gespeicherten Projekte nur noch löschen."
 
 #: static/js/prompt-studio/ui/preview.js:13
 msgid "Removed:"
@@ -2424,7 +2577,7 @@ msgid "Edit freely"
 msgstr "Frei bearbeiten"
 
 #: static/js/prompt-studio/ui/preview.js:98
-#: static/js/prompt-studio/ui/versions-panel.js:138
+#: static/js/prompt-studio/ui/versions-panel.js:154
 msgid "Save version"
 msgstr "Version speichern"
 
@@ -2488,11 +2641,11 @@ msgstr "Geändert"
 msgid "Removed"
 msgstr "Entfernt"
 
-#: static/js/prompt-studio/ui/versions-panel.js:52
+#: static/js/prompt-studio/ui/versions-panel.js:57
 msgid "Add a test note"
 msgstr "Testnotiz hinzufügen"
 
-#: static/js/prompt-studio/ui/versions-panel.js:53
+#: static/js/prompt-studio/ui/versions-panel.js:58
 msgid ""
 "Try the prompt in your AI tool and note what you noticed. Nothing is run "
 "here."
@@ -2500,104 +2653,102 @@ msgstr ""
 "Probiere den Prompt in deinem KI-Tool aus und notiere, was dir auffällt. "
 "Hier wird nichts ausgeführt."
 
-#: static/js/prompt-studio/ui/versions-panel.js:55
+#: static/js/prompt-studio/ui/versions-panel.js:60
 msgid "Tool or model"
 msgstr "Tool oder Modell"
 
-#: static/js/prompt-studio/ui/versions-panel.js:55
+#: static/js/prompt-studio/ui/versions-panel.js:60
 msgid "Date"
 msgstr "Datum"
 
-#: static/js/prompt-studio/ui/versions-panel.js:56
+#: static/js/prompt-studio/ui/versions-panel.js:61
 msgid "Answer of the AI (optional)"
 msgstr "Antwort der KI (optional)"
 
-#: static/js/prompt-studio/ui/versions-panel.js:56
+#: static/js/prompt-studio/ui/versions-panel.js:61
 msgid "What did you notice?"
 msgstr "Was ist dir aufgefallen?"
 
-#: static/js/prompt-studio/ui/versions-panel.js:59
+#: static/js/prompt-studio/ui/versions-panel.js:64
 msgid "Add note"
 msgstr "Notiz hinzufügen"
 
-#: static/js/prompt-studio/ui/versions-panel.js:61
+#: static/js/prompt-studio/ui/versions-panel.js:66
 msgid "Write an observation or choose a rating first."
 msgstr "Schreib zuerst eine Beobachtung oder wähle eine Bewertung."
 
-#: static/js/prompt-studio/ui/versions-panel.js:66
+#: static/js/prompt-studio/ui/versions-panel.js:70
+msgid "This version has no room for more notes. Delete one first."
+msgstr ""
+"Für weitere Notizen zu dieser Version ist kein Platz. Lösche zuerst eine."
+
+#: static/js/prompt-studio/ui/versions-panel.js:75
 msgid "Note added."
 msgstr "Notiz hinzugefügt."
 
-#: static/js/prompt-studio/ui/versions-panel.js:75
+#: static/js/prompt-studio/ui/versions-panel.js:84
 msgid "Test"
 msgstr "Test"
 
-#: static/js/prompt-studio/ui/versions-panel.js:78
+#: static/js/prompt-studio/ui/versions-panel.js:87
 msgid "Answer of the AI"
 msgstr "Antwort der KI"
 
-#: static/js/prompt-studio/ui/versions-panel.js:80
+#: static/js/prompt-studio/ui/versions-panel.js:89
 msgid "Use as feedback"
 msgstr "Als Rückmeldung verwenden"
 
-#: static/js/prompt-studio/ui/versions-panel.js:82
+#: static/js/prompt-studio/ui/versions-panel.js:91
 msgid "Delete note"
 msgstr "Notiz löschen"
 
-#: static/js/prompt-studio/ui/versions-panel.js:86
-#: static/js/prompt-studio/ui/versions-panel.js:120
+#: static/js/prompt-studio/ui/versions-panel.js:98
+#: static/js/prompt-studio/ui/versions-panel.js:136
 msgid "Version {number}"
 msgstr "Version {number}"
 
-#: static/js/prompt-studio/ui/versions-panel.js:90
+#: static/js/prompt-studio/ui/versions-panel.js:102
 msgid "Name of the version"
 msgstr "Name der Version"
 
-#: static/js/prompt-studio/ui/versions-panel.js:97
+#: static/js/prompt-studio/ui/versions-panel.js:109
 msgid "Before opening a version"
 msgstr "Vor dem Öffnen einer Version"
 
-#: static/js/prompt-studio/ui/versions-panel.js:98
-msgid ""
-"The list of versions is full. Delete one first, so that nothing is lost."
-msgstr ""
-"Die Versionsliste ist voll. Lösche zuerst eine Version, damit nichts "
-"verloren geht."
-
-#: static/js/prompt-studio/ui/versions-panel.js:99
+#: static/js/prompt-studio/ui/versions-panel.js:111
 msgid "\"{name}\" is open. The previous state is kept as a version."
 msgstr ""
 "„{name}“ ist geöffnet. Der bisherige Stand bleibt als Version erhalten."
 
-#: static/js/prompt-studio/ui/versions-panel.js:101
+#: static/js/prompt-studio/ui/versions-panel.js:113
 msgid "Compare"
 msgstr "Vergleichen"
 
-#: static/js/prompt-studio/ui/versions-panel.js:105
+#: static/js/prompt-studio/ui/versions-panel.js:117
 msgid "Compare \"{name}\""
 msgstr "„{name}“ vergleichen"
 
-#: static/js/prompt-studio/ui/versions-panel.js:108
+#: static/js/prompt-studio/ui/versions-panel.js:121
 msgid "Its test notes are deleted, too."
 msgstr "Auch die zugehörigen Testnotizen werden gelöscht."
 
-#: static/js/prompt-studio/ui/versions-panel.js:121
+#: static/js/prompt-studio/ui/versions-panel.js:137
 msgid "Current state"
 msgstr "Aktueller Stand"
 
-#: static/js/prompt-studio/ui/versions-panel.js:122
+#: static/js/prompt-studio/ui/versions-panel.js:138
 msgid "From \"{from}\" to \"{to}\""
 msgstr "Von „{from}“ zu „{to}“"
 
-#: static/js/prompt-studio/ui/versions-panel.js:127
+#: static/js/prompt-studio/ui/versions-panel.js:143
 msgid "Compare with"
 msgstr "Vergleichen mit"
 
-#: static/js/prompt-studio/ui/versions-panel.js:129
+#: static/js/prompt-studio/ui/versions-panel.js:145
 msgid "Close comparison"
 msgstr "Vergleich schließen"
 
-#: static/js/prompt-studio/ui/versions-panel.js:137
+#: static/js/prompt-studio/ui/versions-panel.js:153
 msgid ""
 "A version keeps the whole state of your work, so you can try variants and "
 "return to each of them."
@@ -2605,7 +2756,7 @@ msgstr ""
 "Eine Version hält den gesamten Stand deiner Arbeit fest. So kannst du "
 "Varianten ausprobieren und zu jeder zurückkehren."
 
-#: static/js/prompt-studio/ui/versions-panel.js:151
+#: static/js/prompt-studio/ui/versions-panel.js:167
 msgid "{count} version"
 msgid_plural "{count} versions"
 msgstr[0] "{count} Version"
@@ -2712,8 +2863,7 @@ msgstr[1] "{count} Versionen"
 #~ msgstr "Beginnen Sie mit dem Start-Leitfaden"
 
 #~ msgid ""
-#~ "You're already registered, but an administrator still needs to activate "
-#~ "your account. Please be\n"
+#~ "You're already registered, but an administrator still needs to activate your account. Please be\n"
 #~ "                        patient."
 #~ msgstr ""
 #~ "Sie sind bereits registriert, aber ein Administrator muss Ihr Konto noch "
@@ -2722,8 +2872,7 @@ msgstr[1] "{count} Versionen"
 #~ msgid "Join for free"
 #~ msgstr "Kostenlos beitreten"
 
-#~ msgid ""
-#~ "Create a free account to start publishing as an author. We are happy."
+#~ msgid "Create a free account to start publishing as an author. We are happy."
 #~ msgstr ""
 #~ "Erstellen Sie ein kostenloses Konto, um als Autor zu veröffentlichen. Wir "
 #~ "freuen uns."
@@ -2733,15 +2882,15 @@ msgstr[1] "{count} Versionen"
 #~ "Greifen Sie auf Ihre Entwürfe zu und erstellen Sie weiterhin neue Inhalte."
 
 #~ msgid ""
-#~ "After creating your account, an administrator will review and activate "
-#~ "your author access."
+#~ "After creating your account, an administrator will review and activate your"
+#~ " author access."
 #~ msgstr ""
 #~ "Nachdem Sie Ihr Konto erstellt haben, wird ein Administrator Ihren "
 #~ "Autorenzugang überprüfen und aktivieren."
 
 #~ msgid ""
-#~ "We’re currently onboarding new authors manually. Get in touch if you’d "
-#~ "like early access."
+#~ "We’re currently onboarding new authors manually. Get in touch if you’d like"
+#~ " early access."
 #~ msgstr ""
 #~ "Wir integrieren derzeit neue Autoren manuell. Kontaktieren Sie uns, wenn "
 #~ "Sie einen frühen Zugang möchten."
@@ -2824,13 +2973,11 @@ msgstr[1] "{count} Versionen"
 
 #~ msgid ""
 #~ "\n"
-#~ "                In the editor: switch to <strong>&quot;&lt;&nbsp;&gt;"
-#~ "&quot; / &quot;Source Code&quot;</strong>, insert the desired\n"
+#~ "                In the editor: switch to <strong>&quot;&lt;&nbsp;&gt;&quot; / &quot;Source Code&quot;</strong>, insert the desired\n"
 #~ "                code, and customize the content (text, icons, images)."
 #~ msgstr ""
 #~ "\n"
-#~ "Im Editor: Wechseln Sie zu <strong>&quot;&lt;&nbsp;&gt;&quot; / &quot;"
-#~ "Quellcode&quot;</strong>, fügen Sie den gewünschten\n"
+#~ "Im Editor: Wechseln Sie zu <strong>&quot;&lt;&nbsp;&gt;&quot; / &quot;Quellcode&quot;</strong>, fügen Sie den gewünschten\n"
 #~ "Code ein und passen Sie den Inhalt (Text, Symbole, Bilder) an."
 
 #~ msgid "Image above / Text below"
@@ -2865,14 +3012,11 @@ msgstr[1] "{count} Versionen"
 
 #~ msgid ""
 #~ "\n"
-#~ "                    In TinyMCE, you can work freely with HTML and use all "
-#~ "approved TailwindCSS and DaisyUI utilities. Here is an overview of\n"
+#~ "                    In TinyMCE, you can work freely with HTML and use all approved TailwindCSS and DaisyUI utilities. Here is an overview of\n"
 #~ "                    the recommended building blocks:"
 #~ msgstr ""
 #~ "\n"
-#~ "In TinyMCE können Sie frei mit HTML arbeiten und alle genehmigten "
-#~ "TailwindCSS- und DaisyUI-Elemente verwenden. Hier ist ein Überblick über "
-#~ "die empfohlenen Bausteine:"
+#~ "In TinyMCE können Sie frei mit HTML arbeiten und alle genehmigten TailwindCSS- und DaisyUI-Elemente verwenden. Hier ist ein Überblick über die empfohlenen Bausteine:"
 
 #~ msgid "Typography"
 #~ msgstr "Typographie"
@@ -2894,11 +3038,8 @@ msgstr[1] "{count} Versionen"
 
 #~ msgid ""
 #~ "\n"
-#~ "                    Note: For complex layouts such as image-text "
-#~ "combinations, info boxes, or maps, you will find ready-made copy-and-"
-#~ "paste\n"
+#~ "                    Note: For complex layouts such as image-text combinations, info boxes, or maps, you will find ready-made copy-and-paste\n"
 #~ "                    snippets below."
 #~ msgstr ""
 #~ "\n"
-#~ "Hinweis: Für komplexe Layouts wie Bild-Text-Kombinationen, Info-Boxen "
-#~ "oder Karten finden Sie vorgefertigte Copy-and-Paste-Beispiele unten."
+#~ "Hinweis: Für komplexe Layouts wie Bild-Text-Kombinationen, Info-Boxen oder Karten finden Sie vorgefertigte Copy-and-Paste-Beispiele unten."

@@ -41,7 +41,7 @@ published membership in `live_structure`.
 |---|---|---|---|
 | Published prompt, tool names | database, public querysets only | page | public already |
 | Private prompt, variables, versions, test notes | input fields | memory of the page | no |
-| The same, after an explicit choice | memory | `localStorage` | no |
+| The same, after an explicit choice and with a password | memory | `localStorage`, encrypted | no |
 | Export | memory | file on the device | no |
 | Import | file on the device | validated, then memory | no |
 | Copy | memory | clipboard | only where the visitor pastes it |

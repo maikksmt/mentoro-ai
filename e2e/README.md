@@ -58,6 +58,11 @@ Prompt Studio (`prompt-studio.js`; add words of a flow's name to run only that o
    for another AI
 5. Nothing typed leaves the browser or is stored unasked; storing and deleting
 6. Damaged and hostile files; no clipboard, no storage; leaving the page
+7. Other public pages with analytics allowed, and other tabs, find no readable
+   prompt; a page that opened the editor cannot reach into it
+8. Deleting that fails is not reported as done; a deleted project does not come
+   back from another tab; two tabs with the same project keep both states
+9. Full lists and texts that were not applied yet are never lost silently
 7. Keyboard, names and references, phone, 320 to 1440 pixels, both themes, large
    text, less motion, no JavaScript
 8. Filter by tool, prompts on tool pages, menu, former comparison addresses

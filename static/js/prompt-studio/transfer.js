@@ -6,7 +6,7 @@
 
 import { compose } from './compose.js';
 import { EXAMPLES_KEY, FIELD_BY_KEY } from './fields.js';
-import { createProject, LIMITS, newId, PROMPT_LANGUAGES } from './model.js';
+import { createProject, LIMITS, newId, oneLine, PROMPT_LANGUAGES } from './model.js';
 import { PROFILE_BY_KEY } from './profiles.js';
 import { ENVIRONMENT_BY_KEY, FAMILY_BY_KEY, MODE_BY_KEY, OTHER } from './targets.js';
 import { isValidName } from './variables.js';
@@ -14,6 +14,8 @@ import { RATING_VALUES, RATINGS } from './versions.js';
 
 export const FORMAT = 'mentoroai-prompt-project';
 export const VERSION = 1;
+/** Longest list of keys. */
+const LISTED = 200;
 
 /** `code`: too-large · not-json · other-format · newer-version · invalid. `path`: where. */
 export class ImportError extends Error {
@@ -33,7 +35,7 @@ function object(value, path) {
     return isObject(value) ? value : invalid(path);
 }
 
-function text(value, path, limit = LIMITS.text) {
+function text(value, path, limit = LIMITS.file) {
     if (value === undefined) return '';
     if (typeof value !== 'string' || value.length > limit) invalid(path);
     return value.replace(/\r\n?/g, '\n');
@@ -80,6 +82,7 @@ function readFields(value, path) {
     return Object.fromEntries(Object.keys(FIELD_BY_KEY)
         .filter((key) => Object.hasOwn(raw, key))
         .map((key) => [key, text(raw[key], `${path}.${key}`)])
+        .map(([key, content]) => [key, FIELD_BY_KEY[key].kind === 'line' ? oneLine(content) : content])
         .filter(([, content]) => content !== ''));
 }
 
@@ -108,7 +111,7 @@ function readState(raw, path) {
         renamed.set(`section:${line(section.id, `${where}.id`)}`, `section:${id}`);
         return { id, title: line(section.title, `${where}.title`), text: text(section.text, `${where}.text`) };
     });
-    const keys = (name) => [...new Set(list(raw[name], at(name), 200, line)
+    const keys = (name) => [...new Set(list(raw[name], at(name), LISTED, line)
         .map((key) => renamed.get(key) || key)
         .filter((key) => Object.hasOwn(FIELD_BY_KEY, key) || key === EXAMPLES_KEY || [...renamed.values()].includes(key)))];
     return {
@@ -168,18 +171,36 @@ export function readProject(raw) {
     return createProject({
         name: line(raw.name, 'name'),
         ...readState(raw, ''),
-        dismissed: list(raw.dismissed, 'dismissed', 200, line),
+        dismissed: list(raw.dismissed, 'dismissed', LISTED, line),
         versions: list(raw.versions, 'versions', LIMITS.versions, readVersion),
     });
+}
+
+/** Keys of sections that are gone, and hints hidden long ago, only take up room. */
+function tidy(state) {
+    const existing = new Set([...Object.keys(FIELD_BY_KEY), EXAMPLES_KEY, ...state.sections.map(({ id }) => `section:${id}`)]);
+    return { ...state, order: state.order.filter((key) => existing.has(key)), off: state.off.filter((key) => existing.has(key)) };
 }
 
 /** What goes into a file or into storage. */
 export function toFile(project) {
     const { id: _id, ...data } = project;
-    return { format: FORMAT, version: VERSION, project: data };
+    return {
+        format: FORMAT, version: VERSION, project: {
+            ...tidy(data),
+            dismissed: data.dismissed.slice(-LISTED),
+            // The text of a version follows from its state.
+            versions: data.versions.map(({ text: _text, state, ...version }) => ({ ...version, state: tidy(state) })),
+        },
+    };
 }
 
-export const exportProject = (project) => `${JSON.stringify(toFile(project), null, 2)}\n`;
+/** The content of a project file. Throws an `ImportError` rather than write one that cannot be opened again. */
+export function exportProject(project) {
+    const content = `${JSON.stringify(toFile(project), null, 1)}\n`;
+    importProject(content);
+    return content;
+}
 
 export function fromFile(data) {
     if (!isObject(data) || data.format !== FORMAT) throw new ImportError('other-format');

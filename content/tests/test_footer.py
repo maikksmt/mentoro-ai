@@ -223,7 +223,8 @@ class FooterPreservedFunctionsTests(TestCase):
 
     def test_consent_settings_trigger_present(self):
         html = self.client.get("/en/").content.decode()
-        self.assertIn("klaro.show(klaroConfig, true)", html)
+        # The click is handled in static/js/site.js; e2e/readers.js opens the dialog.
+        self.assertIn("data-cookie-settings", html)
 
     def test_legal_links_present(self):
         html = self.client.get("/en/").content.decode()

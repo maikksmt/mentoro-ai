@@ -17,23 +17,82 @@ hidden and unpublished names give a message and an empty editor.
 ## What happens to a visitor's text
 
 It stays in the browser. The page works in memory; closing it ends everything.
-Only after ticking "Store this project on this device" does it go to
-`localStorage` (key `mentoroai-prompt-studio`), and it can be deleted there one
-by one or all at once.
+Only after ticking "Store this project on this device" and choosing a password
+does it go to `localStorage` (key `mentoroai-prompt-studio`), encrypted. It can
+be deleted there one by one or all at once, also without the password.
 
 What enforces this:
 
 - the page has no form and no request that could carry a visitor's text
-- `Content-Security-Policy: connect-src 'none'; form-action 'self'` for this page
+- a `Content-Security-Policy` for this page: `connect-src 'none'`, `form-action
+  'self'`, and scripts only from this site, the two exact addresses below, or with
+  the nonce of this response
+- `Cross-Origin-Opener-Policy: same-origin-allow-popups`. All other pages send
+  `same-origin`, so a page that opened the editor, or was opened by it, has no
+  reference to its window and cannot read the text on the screen
 - Google Tag Manager is not loaded here, whatever the visitor agreed to; two
   scripts come from other servers, both with a checksum (htmx, Klaro)
 - text is written with `textContent` and `value` only, never as markup; variables
   are replaced once, as data
 - `e2e/prompt-studio.js` types a marker into every kind of field and looks for it
-  in all requests, addresses, headers, cookies, storage and the console
+  in all requests, addresses, headers, cookies, storage and the console, also on
+  other public pages and in other tabs, with the consent for analytics given
 
 The privacy and cookie policies describe exactly this. **Whoever changes what is
 stored or loaded has to change them, too.**
+
+### Why stored projects are encrypted
+
+`localStorage` belongs to the whole origin, not to a page. Google Tag Manager is
+absent here, but after consent it runs on the other public pages, and a script
+there may read everything the origin stores. Stored as plain text, a prompt would
+have been readable by every tag somebody adds to the container. There is no sign
+that this happened, and the plain format was never released.
+
+| Way | Judgement |
+|---|---|
+| Encryption with a password the visitor chooses | **chosen.** Other pages and scripts see only cipher text; works with the present hosting |
+| An origin of its own, such as a subdomain | the strongest separation, also against the limits below. Needs a domain, a certificate, hosting and a way to hand over templates: a decision of the owner |
+| Encryption with a key the browser keeps, also a non-extractable one in IndexedDB | no: every page of the origin could use the same key |
+| IndexedDB, `sessionStorage`, another key name | no separation within an origin; `sessionStorage` would also not outlive the tab |
+| No analytics on the whole site | would remove the present reader, but changes the strategy for analytics: not decided here |
+
+How it works (`storage.js`, Web Crypto only, no library): PBKDF2-SHA-256 with
+600,000 rounds and a random salt makes the key from the password (at least 12
+characters). Each project is compressed and encrypted with AES-256-GCM, title and
+date included, with a new nonce at every save and bound to its id and revision.
+The key cannot be exported, lives in the memory of the tab and is gone with it.
+Nobody can recover a forgotten password; the page says so before the first save.
+
+**What this does not cover.** Other pages of the site can see that projects are
+stored, how many and roughly how large. A script that is not merely curious but
+hostile and runs on another page could delete them or imitate the editor and ask
+for the password; the CSP of one page cannot prevent what happens on another.
+Weak passwords can be guessed by whoever has a copy. Only an origin of its own
+would close the first two. A project file that a visitor downloads is plain text.
+
+### Storing, deleting and several tabs
+
+- Every operation answers `{ok}` or `{ok: false, reason}`; nothing throws. The page
+  says "deleted" only after reading the storage again and finding it gone. If
+  deleting fails, the tick stays and the message says why.
+- A project deleted in one tab is not stored again by another one that still has it
+  open. That tab keeps the text on the screen and says that it is no longer stored.
+- If two tabs changed the same project, the second one stores its state as a copy
+  instead of overwriting the first.
+- Data that cannot be read is neither used nor overwritten; it can be deleted.
+- Without storage or Web Crypto, everything except storing works.
+
+### Nothing is lost silently
+
+- Turning a field into a section, adding text blocks, variables or versions checks
+  for room first. If there is none, the source stays and a message says so.
+- Leaving asks if something would be lost, including pasted text, an answer of
+  another AI and feedback that were not applied yet. Changing the language does,
+  too. Switching between Create and Improve keeps both.
+- Limits are in one place (`LIMITS` in `model.js`) and hold for editing, export and
+  import. An export is read back before it is offered; one the import would refuse
+  is not offered.
 
 ## How it is built
 
@@ -70,7 +129,7 @@ is deliberately no score. The levels are "Attention" for contradictions,
 ### Project files
 
 JSON with `format`, `version` and `project`, described in
-[prompt-project.schema.json](prompt-project.schema.json). Files over 5 MB, of
+[prompt-project.schema.json](prompt-project.schema.json). Files over 20 MB, of
 another origin, of a newer version or with anything the schema does not know are
 refused, and the open project stays as it is. Changing the shape of a project
 means: raise the version, add a migration in `transfer.js`, extend the schema.

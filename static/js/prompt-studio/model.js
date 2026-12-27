@@ -9,7 +9,10 @@ import { FAMILY_BY_KEY, MODE_BY_KEY } from './targets.js';
 
 export const PROMPT_LANGUAGES = ['en', 'de'];
 
-/** Upper limits. They also decide which imported files are accepted. */
+/**
+ * Upper limits. `text` is what can be typed or pasted into one field. Moving
+ * and joining texts can exceed it, so a file is only limited as a whole.
+ */
 export const LIMITS = {
     text: 200_000,
     line: 500,
@@ -18,7 +21,7 @@ export const LIMITS = {
     variables: 60,
     versions: 40,
     tests: 40,
-    file: 5_000_000,
+    file: 20_000_000,
 };
 
 export const newId = () => globalThis.crypto.randomUUID();
@@ -50,11 +53,16 @@ export function createProject(overrides = {}) {
 
 export const fieldValue = (project, key) => project.fields[key] ?? '';
 
+/** An input of one line would drop the line breaks and join the words around them. */
+export const oneLine = (text) => (/[\r\n]/.test(text)
+    ? text.split(/[\r\n]+/).map((line) => line.replace(/^\s*[-*•–]\s/, '').trim()).filter(Boolean).join('; ') : text);
+
 export function setField(project, key, value) {
     if (!Object.hasOwn(FIELD_BY_KEY, key)) throw new Error(`Unknown field: ${key}`);
     const fields = { ...project.fields };
-    if (value === '') delete fields[key];
-    else fields[key] = value;
+    const text = FIELD_BY_KEY[key].kind === 'line' ? oneLine(value) : value;
+    if (text === '') delete fields[key];
+    else fields[key] = text;
     return { ...project, fields };
 }
 
@@ -98,10 +106,13 @@ export function unusedFields(project) {
     return FIELDS.map((field) => field.key).filter((key) => !offered.has(key) && fieldValue(project, key).trim());
 }
 
-/** Turn a field the profile does not use into a section of the visitor's own. */
+/**
+ * Turn a field the profile does not use into a section of the visitor's own.
+ * Without room for one more section nothing changes.
+ */
 export function fieldToSection(project, key, title) {
     const text = fieldValue(project, key);
-    if (!text.trim()) return project;
+    if (!text.trim() || project.sections.length >= LIMITS.sections) return project;
     return addSection(setField(project, key, ''), { title, text });
 }
 

@@ -77,6 +77,30 @@ class PageTests(WorkspaceTestCase):
         self.assertIn("img-src 'self' data:;", policy)
         self.assertEqual(response["Referrer-Policy"], "same-origin")
 
+    def test_only_known_scripts_run(self):
+        first, second = self.client.get(URL), self.client.get(URL)
+        policy = first["Content-Security-Policy"]
+        (sources,) = re.findall(r"script-src ([^;]*);", policy)
+        self.assertNotIn("unsafe", sources)
+        (nonce,) = re.findall(r"'nonce-([^']+)'", sources)
+        self.assertNotIn(nonce, second["Content-Security-Policy"])
+        page = html.fromstring(first.content.decode())
+        for script in page.xpath("//script"):
+            if script.get("type") in ("application/json", "application/ld+json"):
+                continue
+            with self.subTest(script=html.tostring(script)[:80]):
+                if script.get("src", "").startswith("https:"):
+                    self.assertIn(script.get("src"), sources.split())
+                    self.assertTrue(script.get("integrity"))
+                elif not script.get("src"):
+                    self.assertEqual(script.get("nonce"), nonce)
+        self.assertEqual(page.xpath("//@*[starts-with(name(), 'on')]"), [])
+
+    def test_no_other_page_keeps_a_hold_on_this_one(self):
+        self.assertEqual(self.client.get(URL)["Cross-Origin-Opener-Policy"], "same-origin-allow-popups")
+        self.assertEqual(self.client.get("/en/")["Cross-Origin-Opener-Policy"], "same-origin")
+        self.assertIn("frame-ancestors 'none'", self.client.get(URL)["Content-Security-Policy"])
+
     @override_settings(DEBUG=False)
     def test_no_tag_manager_here_but_elsewhere(self):
         self.assertContains(self.client.get("/en/prompts/"), "googletagmanager.com")

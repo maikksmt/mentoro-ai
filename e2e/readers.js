@@ -157,6 +157,12 @@ const flows = [
         assert.equal(await reader.getAttribute('html', 'data-theme'), after);
         assert.equal(await reader.getAttribute('html', 'lang'), 'en');
     }],
+    ['the choice about cookies can be changed from the footer', async ({reader}) => {
+        await reader.click('[data-cookie-settings]');
+        await reader.waitForSelector('#klaro .cookie-modal');
+        await reader.click('#klaro .cm-btn-accept');
+        await reader.waitForSelector('#klaro .cookie-modal', {state: 'detached'});
+    }],
     ['the open language list covers what is behind it', async ({browser}) => {
         for (const [theme, viewport] of [['dark', {width: 1280, height: 800}], ['light', {width: 1280, height: 800}], ['dark', {width: 390, height: 800}]]) {
             // An editor has a second row of links right below the list.

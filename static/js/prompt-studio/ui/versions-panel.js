@@ -26,15 +26,20 @@ const CHANGE_NAMES = {
 
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 
+/** Whether a note holds more than what is filled in by itself. */
+export const isStarted = ({ response, note, ratings }) => Boolean(response.trim() || note.trim() || Object.values(ratings).some(Boolean));
+
 export function createVersionsPanel(app, container) {
     let compared = { from: '', to: '' };
+    function formatDate(value, options) {
+        // Noon, so that a day stays the same day everywhere.
+        const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T12:00` : value);
+        return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat(document.documentElement.lang, options).format(date);
+    }
+
     // Notes that are being written, per version, until they are added.
-    const drafts = new Map();
-
-    const formatDate = (value, options) => (value
-        ? new Intl.DateTimeFormat(document.documentElement.lang, options).format(new Date(value.length === 10 ? `${value}T12:00` : value)) : '');
-
     const draftOf = (id) => {
+        const drafts = app.drafts.tests;
         if (!drafts.has(id)) drafts.set(id, { ...emptyTest(today()), system: targetName(app.project.target) });
         return drafts.get(id);
     };
@@ -46,7 +51,7 @@ export function createVersionsPanel(app, container) {
             h('label', { htmlFor: id(name), class: 'field-label' }, label),
             h(rows ? 'textarea' : 'input', {
                 id: id(name), class: rows ? 'textarea ps-textarea w-full' : 'input w-full', rows: rows || undefined, type: rows ? undefined : type,
-                maxlength: rows ? LIMITS.text : LIMITS.line, value: draft[name], autocomplete: 'off',
+                maxlength: rows ? LIMITS.text : LIMITS.line, max: type === 'date' ? '9999-12-31' : undefined, value: draft[name], autocomplete: 'off',
                 oninput: (event) => { draft[name] = event.target.value; },
             }));
         return foldable(id('form'), gettext('Add a test note'), '', [
@@ -57,11 +62,15 @@ export function createVersionsPanel(app, container) {
                 RATINGS.map((key) => select(id(key), RATING_NAMES[key](), RATING_VALUES.map((value) => [value, VALUE_NAMES[value]()]),
                     draft.ratings[key] || '', (value) => { draft.ratings = { ...draft.ratings, [key]: value }; }))),
             button(gettext('Add note'), () => {
-                if (![draft.response, draft.note].some((value) => value.trim()) && !Object.values(draft.ratings).some(Boolean)) {
+                if (!isStarted(draft)) {
                     app.say(gettext('Write an observation or choose a rating first.'), { problem: true });
                     return;
                 }
-                drafts.delete(version.id);
+                if (version.tests.length >= LIMITS.tests) {
+                    app.say(gettext('This version has no room for more notes. Delete one first.'), { problem: true });
+                    return;
+                }
+                app.drafts.tests.delete(version.id);
                 app.update((project) => addTest(project, version.id, draft));
                 app.say(gettext('Note added.'));
             }, { style: 'btn-outline', id: id('add') }),
@@ -79,7 +88,10 @@ export function createVersionsPanel(app, container) {
                     h('pre', { class: 'ps-text' }, test.response)) : null,
                 test.note || ratings.length ? button(gettext('Use as feedback'), () => app.useFeedback(version, test, ratings),
                     { style: 'btn-ghost btn-sm', id: `ps-feedback-${test.id}` }) : null),
-            iconButton(gettext('Delete note'), 'trash', () => app.update((project) => removeTest(project, version.id, test.id))));
+            iconButton(gettext('Delete note'), 'trash', () => {
+                app.update((project) => removeTest(project, version.id, test.id));
+                app.sayRemoved();
+            }));
     }
 
     function versionEntry(version, index) {
@@ -104,9 +116,13 @@ export function createVersionsPanel(app, container) {
                         document.getElementById('ps-compare-to')?.focus();
                     }, { style: 'btn-outline btn-sm', id: `ps-version-compare-${version.id}`, 'aria-label': fill(gettext('Compare "{name}"'), { name }) }),
                     iconButton(fill(gettext('Delete "{name}"'), { name }), 'trash', async () => {
-                        const answer = version.tests.length ? await app.ask(fill(gettext('Delete "{name}"?'), { name }),
+                        const draft = app.drafts.tests.get(version.id);
+                        const answer = version.tests.length || (draft && isStarted(draft)) ? await app.ask(fill(gettext('Delete "{name}"?'), { name }),
                             gettext('Its test notes are deleted, too.'), [{ key: 'delete', label: gettext('Delete'), style: 'btn-error' }]) : 'delete';
-                        if (answer) app.update((project) => removeVersion(project, version.id));
+                        if (!answer) return;
+                        app.drafts.tests.delete(version.id);
+                        app.update((project) => removeVersion(project, version.id));
+                        app.sayRemoved();
                     }))),
             version.tests.length ? h('ul', {}, version.tests.map((test) => testNote(version, test))) : null,
             testForm(version));
@@ -150,7 +166,7 @@ export function createVersionsPanel(app, container) {
             document.querySelector('[data-ps-version-count]').textContent = count
                 ? fill(ngettext('{count} version', '{count} versions', count), { count }) : '';
             // While someone types elsewhere only an open comparison changes.
-            const state = [app.project.versions, compared.from, compared.to, compared.from && !compared.to ? app.project : null,
+            const state = [app.drafts, app.project.versions, compared.from, compared.to, compared.from && !compared.to ? app.project : null,
                 Boolean(compose(app.project).text)];
             if (last && state.every((value, index) => value === last[index])) return;
             last = state;

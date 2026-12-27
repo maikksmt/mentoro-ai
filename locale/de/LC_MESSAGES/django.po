@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 18:52+0100\n"
+"POT-Creation-Date: 2026-12-27 21:34+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -118,17 +118,18 @@ msgstr "KI-Tool-Katalog"
 
 #: catalog/views.py:67
 msgid ""
-"Discover AI tools for productivity, marketing, coding, creatives and more to "
-"find the best match for your needs."
+"Discover AI tools for productivity, marketing, coding, creatives and more "
+"to find the best match for your needs."
 msgstr ""
 "Entdecke KI-Tools für Produktivität, Marketing, Programmierung, Kreatives "
 "und mehr, um die beste Lösung für deine Bedürfnisse zu finden."
 
 #: catalog/views.py:104 catalog/views.py:212 search/presentation.py:30
-#: search/templates/search/results.html:61 templates/base.html:253
+#: search/templates/search/results.html:61 templates/base.html:246
 #: templates/content/what-to-find.html:24
 #: templates/partials/_editorial_card.html:45
-#: templates/partials/_entry_cards.html:35 templates/partials/_nav_links.html:5
+#: templates/partials/_entry_cards.html:35
+#: templates/partials/_nav_links.html:5
 msgid "Tools"
 msgstr "Tools"
 
@@ -138,8 +139,8 @@ msgstr "Tool existiert nicht"
 
 #: catalog/views.py:164
 msgid ""
-"This AI tool enhances modern workflows and helps streamline key tasks across "
-"various use cases. "
+"This AI tool enhances modern workflows and helps streamline key tasks "
+"across various use cases. "
 msgstr ""
 "Dieses KI-Tool verbessert moderne Arbeitsabläufe und hilft dabei, wichtige "
 "Aufgaben zu optimieren."
@@ -182,8 +183,8 @@ msgstr "Public slug"
 #: compare/models.py:151
 msgid "Optional public slug. If empty, slug will be used on publish."
 msgstr ""
-"Optionaler öffentlicher Slug. Wenn leer, wird Slug bei der Veröffentlichung "
-"verwendet."
+"Optionaler öffentlicher Slug. Wenn leer, wird Slug bei der Veröffentlichung"
+" verwendet."
 
 #: compare/models.py:159
 msgid "Tool comparison"
@@ -264,8 +265,8 @@ msgstr "Impressum – MentoroAI"
 
 #: content/views/legal.py:47
 msgid ""
-"Legal notice (Impressum) for MentoroAI with information according to § 5 TMG "
-"and contact details."
+"Legal notice (Impressum) for MentoroAI with information according to § 5 "
+"TMG and contact details."
 msgstr ""
 "Rechtlicher Hinweis (Impressum) für MentoroAI mit Informationen gemäß § 5 "
 "TMG und Kontaktdaten."
@@ -276,8 +277,8 @@ msgstr "Datenschutzerklärung – MentoroAI"
 
 #: content/views/legal.py:56
 msgid ""
-"Privacy policy for MentoroAI explaining data processing, cookies, analytics "
-"and your rights under GDPR."
+"Privacy policy for MentoroAI explaining data processing, cookies, analytics"
+" and your rights under GDPR."
 msgstr ""
 "Datenschutzrichtlinie für MentoroAI, die Datenverarbeitung, Cookies, "
 "Analysen und Ihre Rechte gemäß der DSGVO erläutert."
@@ -303,8 +304,8 @@ msgid ""
 "Terms of use for MentoroAI outlining scope, use of content, user accounts, "
 "liability and changes."
 msgstr ""
-"Nutzungsbedingungen für MentoroAI, die den Umfang, die Nutzung von Inhalten, "
-"Benutzerkonten, Haftung und Änderungen umreißen."
+"Nutzungsbedingungen für MentoroAI, die den Umfang, die Nutzung von "
+"Inhalten, Benutzerkonten, Haftung und Änderungen umreißen."
 
 #: content/views/legal.py:81 templates/legal/copyright.html:5
 msgid "Copyright & Licenses – MentoroAI"
@@ -312,8 +313,8 @@ msgstr "Urheberrecht & Lizenzen – MentoroAI"
 
 #: content/views/legal.py:83
 msgid ""
-"Information on copyright, open-source license (GPLv3) and use of content and "
-"trademarks for MentoroAI."
+"Information on copyright, open-source license (GPLv3) and use of content "
+"and trademarks for MentoroAI."
 msgstr ""
 "Informationen zu Urheberrechten, Open-Source-Lizenzen (GPLv3) und Nutzung "
 "von Inhalten und Marken für MentoroAI."
@@ -570,8 +571,8 @@ msgid ""
 "Understand key terms in AI, machine learning and data science with clear, "
 "beginner-friendly definitions."
 msgstr ""
-"Verstehe Schlüsselbegriffe in KI, maschinellem Lernen und Datenwissenschaft "
-"mit klaren, anfängerfreundlichen Definitionen."
+"Verstehe Schlüsselbegriffe in KI, maschinellem Lernen und Datenwissenschaft"
+" mit klaren, anfängerfreundlichen Definitionen."
 
 #: guides/models.py:91 studio/documents.py:155 studio/forms/content.py:152
 msgid "Starter guide"
@@ -591,7 +592,7 @@ msgstr "Leitfaden"
 #: guides/models.py:100 guides/presentation.py:270 guides/views.py:115
 #: guides/views.py:205 search/presentation.py:31
 #: search/templates/search/results.html:59 studio/content_types.py:40
-#: templates/base.html:250 templates/content/what-to-find.html:21
+#: templates/base.html:243 templates/content/what-to-find.html:21
 #: templates/guides/guide_list.html:6 templates/partials/_entry_cards.html:13
 #: templates/partials/_nav_links.html:3 templates/studio/base.html:55
 msgid "Guides"
@@ -633,8 +634,8 @@ msgstr "KI-Leitfäden · MentoroAI"
 
 #: guides/views.py:97
 msgid ""
-"Browse practical AI guides and tutorials to learn step by step how to use AI "
-"tools in everyday life and work."
+"Browse practical AI guides and tutorials to learn step by step how to use "
+"AI tools in everyday life and work."
 msgstr ""
 "Praktische KI-Anleitungen und Tutorials, um Schritt für Schritt zu lernen, "
 "wie du KI-Tools verwenden kannst."
@@ -651,7 +652,7 @@ msgstr "Ungültige Anfrage."
 msgid "Reason (optional)"
 msgstr "Grund (optional)"
 
-#: newsletter/views.py:25 templates/base.html:303
+#: newsletter/views.py:25 templates/base.html:295
 msgid "Newsletter"
 msgstr "Newsletter"
 
@@ -664,7 +665,8 @@ msgstr ""
 "Einsteiger, Experten und alle, die am Ball bleiben wollen."
 
 #: newsletter/views.py:40
-msgid "If the address is eligible, a confirmation email will be sent shortly."
+msgid ""
+"If the address is eligible, a confirmation email will be sent shortly."
 msgstr ""
 "Wenn die Adresse berechtigt ist, wird in Kürze eine Bestätigungs-E-Mail "
 "gesendet."
@@ -673,8 +675,8 @@ msgstr ""
 msgid ""
 "The confirmation email could not be sent right now. Please try again later."
 msgstr ""
-"Die Bestätigungs-E-Mail konnte gerade nicht gesendet werden. Bitte versuche "
-"es später noch einmal."
+"Die Bestätigungs-E-Mail konnte gerade nicht gesendet werden. Bitte versuche"
+" es später noch einmal."
 
 #: newsletter/views.py:51
 msgid "You are already subscribed."
@@ -704,14 +706,14 @@ msgstr "Diese E-Mail ist bereits abgemeldet."
 msgid "You have been unsubscribed."
 msgstr "Du wurdest abgemeldet."
 
-#: prompt_studio/views.py:85
+#: prompt_studio/views.py:93
 msgid "Prompt Studio: create and improve prompts · MentoroAI"
 msgstr "Prompt Studio: Prompts erstellen und verbessern · MentoroAI"
 
-#: prompt_studio/views.py:87
+#: prompt_studio/views.py:95
 msgid ""
-"Write, check and improve your own AI prompts for free. No account, and your "
-"text stays in your browser."
+"Write, check and improve your own AI prompts for free. No account, and your"
+" text stays in your browser."
 msgstr ""
 "Schreib, prüfe und verbessere deine eigenen KI-Prompts kostenlos. Ohne "
 "Konto, und dein Text bleibt in deinem Browser."
@@ -754,7 +756,7 @@ msgstr ""
 msgid "Templates"
 msgstr "Vorlagen"
 
-#: prompts/views.py:172 templates/base.html:252
+#: prompts/views.py:172 templates/base.html:245
 #: templates/prompts/prompt_list.html:5
 msgid "Prompt templates"
 msgstr "Prompt-Vorlagen"
@@ -770,9 +772,9 @@ msgid "Use case"
 msgstr "Anwendungsfall"
 
 #: search/presentation.py:34 search/templates/search/results.html:62
-#: studio/content_types.py:62 templates/base.html:254
-#: templates/partials/_entry_cards.html:46 templates/partials/_nav_links.html:6
-#: templates/studio/base.html:57
+#: studio/content_types.py:62 templates/base.html:247
+#: templates/partials/_entry_cards.html:46
+#: templates/partials/_nav_links.html:6 templates/studio/base.html:57
 msgid "Use cases"
 msgstr "Anwendungsfälle"
 
@@ -803,8 +805,9 @@ msgstr "Was suchst du?"
 #: templates/base.html:154 templates/catalog/tool_list.html:14
 #: templates/catalog/tool_list.html:36 templates/content/home.html:22
 #: templates/glossary/glossary_list.html:16
-#: templates/studio/content/list.html:14 templates/studio/media/library.html:9
-#: templates/studio/media/picker.html:3 templates/studio/reference/list.html:6
+#: templates/studio/content/list.html:14
+#: templates/studio/media/library.html:9 templates/studio/media/picker.html:3
+#: templates/studio/reference/list.html:6
 msgid "Search"
 msgstr "Suche"
 
@@ -846,9 +849,9 @@ msgid "Or browse a section"
 msgstr "Oder stöbere in einem Bereich"
 
 #: search/templates/search/results.html:63 studio/views/reference.py:503
-#: templates/base.html:255 templates/content/what-to-find.html:20
-#: templates/partials/_entry_cards.html:57 templates/partials/_nav_links.html:7
-#: templates/studio/base.html:67
+#: templates/base.html:248 templates/content/what-to-find.html:20
+#: templates/partials/_entry_cards.html:57
+#: templates/partials/_nav_links.html:7 templates/studio/base.html:67
 msgid "Glossary"
 msgstr "Glossar"
 
@@ -871,8 +874,8 @@ msgid ""
 "Nothing contains all of your words. These results contain at least one of "
 "them."
 msgstr ""
-"Kein Inhalt enthält alle deine Wörter. Diese Ergebnisse enthalten mindestens "
-"eines davon."
+"Kein Inhalt enthält alle deine Wörter. Diese Ergebnisse enthalten "
+"mindestens eines davon."
 
 #: search/templates/search/results.html:80
 #, python-format
@@ -884,13 +887,14 @@ msgstr[1] "%(counter)s Ergebnisse für „%(query)s“"
 #: search/templates/search/results.html:82
 #, python-format
 msgid "No results for “%(query)s”, but these terms may help."
-msgstr "Keine Ergebnisse für „%(query)s“, aber diese Begriffe könnten helfen."
+msgstr ""
+"Keine Ergebnisse für „%(query)s“, aber diese Begriffe könnten helfen."
 
 #: search/templates/search/results.html:84
 #, python-format
 msgid ""
-"“%(query)s” is explained in the glossary. Other content does not mention it "
-"yet."
+"“%(query)s” is explained in the glossary. Other content does not mention it"
+" yet."
 msgstr ""
 "„%(query)s“ wird im Glossar erklärt. Andere Inhalte erwähnen den Begriff "
 "noch nicht."
@@ -902,9 +906,12 @@ msgstr "Ergebnisse nach Typ"
 #: search/templates/search/results.html:98
 #: templates/glossary/glossary_list.html:22
 #: templates/studio/blueprints/picker.html:3
-#: templates/studio/content/list.html:20 templates/studio/content/list.html:28
-#: templates/studio/content/list.html:31 templates/studio/content/list.html:37
-#: templates/studio/content/list.html:47 templates/studio/reviews/queue.html:7
+#: templates/studio/content/list.html:20
+#: templates/studio/content/list.html:28
+#: templates/studio/content/list.html:31
+#: templates/studio/content/list.html:37
+#: templates/studio/content/list.html:47
+#: templates/studio/reviews/queue.html:7
 msgid "All"
 msgstr "Alle"
 
@@ -1054,7 +1061,8 @@ msgstr "nicht mehr verfügbar"
 
 #: studio/forms/content.py:53
 msgid ""
-"Say what readers will get. This is the headline and the search result title."
+"Say what readers will get. This is the headline and the search result "
+"title."
 msgstr ""
 "Sag, was Leser bekommen. Das ist die Überschrift und der Titel in "
 "Suchergebnissen."
@@ -1063,7 +1071,8 @@ msgstr ""
 msgid ""
 "Last part of the page's address. Leave empty to derive it from the title."
 msgstr ""
-"Letzter Teil der Seitenadresse. Leer lassen, um ihn aus dem Titel zu bilden."
+"Letzter Teil der Seitenadresse. Leer lassen, um ihn aus dem Titel zu "
+"bilden."
 
 #: studio/forms/content.py:55
 msgid "Who is this for? For example: marketing teams, teachers, freelancers."
@@ -1088,7 +1097,8 @@ msgstr "Der Prompt selbst, genau so, wie Leser ihn kopieren sollen."
 
 #: studio/forms/content.py:61
 msgid "Optional: how to adapt the prompt, or what to watch out for."
-msgstr "Freiwillig: wie man den Prompt anpasst oder worauf man achten sollte."
+msgstr ""
+"Freiwillig: wie man den Prompt anpasst oder worauf man achten sollte."
 
 #: studio/forms/content.py:110 studio/forms/reference.py:350
 msgid "This address is already in use. Please choose another one."
@@ -1104,8 +1114,8 @@ msgstr "KI-Tools, um die es im Leitfaden geht."
 
 #: studio/forms/content.py:183
 msgid ""
-"Shown first in the guide list and linked on the homepage. Only one published "
-"guide can be the starter guide."
+"Shown first in the guide list and linked on the homepage. Only one "
+"published guide can be the starter guide."
 msgstr ""
 "Steht in der Leitfadenliste an erster Stelle und ist auf der Startseite "
 "verlinkt. Nur ein veröffentlichter Leitfaden kann der Einstiegsleitfaden "
@@ -1127,7 +1137,8 @@ msgstr "KI-Tools, die in diesem Anwendungsfall vorkommen."
 msgid "Headline of this section."
 msgstr "Überschrift dieses Abschnitts."
 
-#: studio/forms/content.py:215 templates/studio/partials/editor_assets.html:33
+#: studio/forms/content.py:215
+#: templates/studio/partials/editor_assets.html:33
 msgid "Text"
 msgstr "Text"
 
@@ -1183,8 +1194,8 @@ msgid ""
 "%(count)d example from a blueprint is still in the text. Please replace or "
 "remove it."
 msgid_plural ""
-"%(count)d examples from a blueprint are still in the text. Please replace or "
-"remove them."
+"%(count)d examples from a blueprint are still in the text. Please replace "
+"or remove them."
 msgstr[0] ""
 "%(count)d Beispiel aus einer Blaupause steht noch im Text. Bitte ersetze "
 "oder entferne es."
@@ -1201,17 +1212,18 @@ msgid_plural ""
 "%(count)d images have no description. Please describe what they show, or "
 "mark them as decorative."
 msgstr[0] ""
-"%(count)d Bild hat keine Beschreibung. Bitte beschreibe, was es zeigt, oder "
-"kennzeichne es als dekorativ."
+"%(count)d Bild hat keine Beschreibung. Bitte beschreibe, was es zeigt, oder"
+" kennzeichne es als dekorativ."
 msgstr[1] ""
-"%(count)d Bilder haben keine Beschreibung. Bitte beschreibe, was sie zeigen, "
-"oder kennzeichne sie als dekorativ."
+"%(count)d Bilder haben keine Beschreibung. Bitte beschreibe, was sie "
+"zeigen, oder kennzeichne sie als dekorativ."
 
 #: studio/forms/reference.py:26
 msgid ""
 "Last part of the page's address. Leave empty to derive it from the name."
 msgstr ""
-"Letzter Teil der Seitenadresse. Leer lassen, um ihn aus dem Namen zu bilden."
+"Letzter Teil der Seitenadresse. Leer lassen, um ihn aus dem Namen zu "
+"bilden."
 
 #: studio/forms/reference.py:37 studio/reference_documents.py:62
 msgid "Supported languages"
@@ -1219,11 +1231,11 @@ msgstr "Unterstützte Sprachen"
 
 #: studio/forms/reference.py:39
 msgid ""
-"Comma-separated: two-letter codes such as en, de, fr, full names for others, "
-"“+” for more."
+"Comma-separated: two-letter codes such as en, de, fr, full names for "
+"others, “+” for more."
 msgstr ""
-"Durch Kommas getrennt: Kürzel wie en, de, fr, für andere Sprachen der volle "
-"Name, „+“ für weitere."
+"Durch Kommas getrennt: Kürzel wie en, de, fr, für andere Sprachen der volle"
+" Name, „+“ für weitere."
 
 #: studio/forms/reference.py:50
 msgid "Provider"
@@ -1378,8 +1390,8 @@ msgstr "Das ist mit diesem Inhalt nicht möglich."
 #: studio/messages.py:20 studio/views/content.py:402
 #: studio/views/reference.py:324 studio/views/revisions.py:121
 msgid ""
-"Something changed since you opened this page. Please check the current state "
-"and try again."
+"Something changed since you opened this page. Please check the current "
+"state and try again."
 msgstr ""
 "Seit du diese Seite geöffnet hast, hat sich etwas geändert. Bitte sieh dir "
 "den aktuellen Stand an und versuche es erneut."
@@ -1390,16 +1402,16 @@ msgstr "Das ist im aktuellen Zustand nicht möglich."
 
 #: studio/messages.py:22
 msgid ""
-"The content no longer matches what was reviewed. It has to be submitted for "
-"review again."
+"The content no longer matches what was reviewed. It has to be submitted for"
+" review again."
 msgstr ""
 "Der Inhalt entspricht nicht mehr dem geprüften Stand. Er muss erneut zur "
 "Prüfung eingereicht werden."
 
 #: studio/messages.py:23
 msgid ""
-"This was submitted before reviews recorded their exact content, so it has to "
-"be submitted for review again."
+"This was submitted before reviews recorded their exact content, so it has "
+"to be submitted for review again."
 msgstr ""
 "Diese Fassung wurde eingereicht, bevor Prüfungen den genauen Inhalt "
 "festhielten. Sie muss deshalb erneut zur Prüfung eingereicht werden."
@@ -1418,15 +1430,16 @@ msgstr ""
 
 #: studio/messages.py:26
 msgid ""
-"Another guide is already published as the starter guide. Remove the setting "
-"there first, or here."
+"Another guide is already published as the starter guide. Remove the setting"
+" there first, or here."
 msgstr ""
 "Ein anderer Leitfaden ist bereits als Einstiegsleitfaden veröffentlicht. "
 "Entferne die Einstellung zuerst dort oder hier."
 
 #: studio/messages.py:27
 msgid ""
-"The web address is already used by another published page. Please change it."
+"The web address is already used by another published page. Please change "
+"it."
 msgstr ""
 "Die Webadresse wird bereits von einer anderen veröffentlichten Seite "
 "verwendet. Bitte ändere sie."
@@ -1437,8 +1450,8 @@ msgid ""
 "replace or remove them first. “Next step” shows where they are."
 msgstr ""
 "Der Inhalt enthält noch Beispieltexte oder Beispielbilder aus einer "
-"Blaupause. Bitte ersetze oder entferne sie zuerst. Unter „Nächster Schritt“ "
-"siehst du, wo sie stehen."
+"Blaupause. Bitte ersetze oder entferne sie zuerst. Unter „Nächster Schritt“"
+" siehst du, wo sie stehen."
 
 #: studio/messages.py:29
 msgid "This type of content is no longer offered."
@@ -1558,7 +1571,8 @@ msgstr "Freigeben"
 msgid "Nothing was saved yet: %(count)d field needs your attention."
 msgid_plural "Nothing was saved yet: %(count)d fields need your attention."
 msgstr[0] "Noch nicht gespeichert: %(count)d Feld muss korrigiert werden."
-msgstr[1] "Noch nicht gespeichert: %(count)d Felder müssen korrigiert werden."
+msgstr[1] ""
+"Noch nicht gespeichert: %(count)d Felder müssen korrigiert werden."
 
 #: studio/views/content.py:196
 msgid "Saved as a draft."
@@ -1566,7 +1580,8 @@ msgstr "Als Entwurf gespeichert."
 
 #: studio/views/content.py:228
 msgid ""
-"Saved as a draft. The published version stays online until you publish again."
+"Saved as a draft. The published version stays online until you publish "
+"again."
 msgstr ""
 "Als Entwurf gespeichert. Die veröffentlichte Fassung bleibt online, bis du "
 "erneut veröffentlichst."
@@ -1638,7 +1653,8 @@ msgstr "Bitte wähle mindestens ein Bild aus."
 
 #: studio/views/media.py:156
 #, python-format
-msgid "%(count)s uploaded. Add a description so everybody can use the images."
+msgid ""
+"%(count)s uploaded. Add a description so everybody can use the images."
 msgstr ""
 "%(count)s hochgeladen. Ergänze eine Beschreibung, damit alle etwas mit den "
 "Bildern anfangen können."
@@ -1648,10 +1664,11 @@ msgid "Description (alt text)"
 msgstr "Beschreibung (Alternativtext)"
 
 #: studio/views/media.py:190
-msgid "What can be seen in the image? Read aloud to people who cannot see it."
+msgid ""
+"What can be seen in the image? Read aloud to people who cannot see it."
 msgstr ""
-"Was ist auf dem Bild zu sehen? Wird Menschen vorgelesen, die es nicht sehen "
-"können."
+"Was ist auf dem Bild zu sehen? Wird Menschen vorgelesen, die es nicht sehen"
+" können."
 
 #: studio/views/media.py:242
 msgid "This image is still used and was not deleted."
@@ -1659,8 +1676,8 @@ msgstr "Dieses Bild wird noch verwendet und wurde nicht gelöscht."
 
 #: studio/views/media.py:245
 msgid ""
-"Older versions still show this image. Please confirm that it may be missing "
-"there."
+"Older versions still show this image. Please confirm that it may be missing"
+" there."
 msgstr ""
 "Ältere Versionen zeigen dieses Bild noch. Bitte bestätige, dass es dort "
 "fehlen darf."
@@ -1679,8 +1696,8 @@ msgstr ""
 
 #: studio/views/reference.py:216
 msgid ""
-"Somebody else changed this entry in the meantime. Your input is still here; "
-"save again to overwrite the other change."
+"Somebody else changed this entry in the meantime. Your input is still here;"
+" save again to overwrite the other change."
 msgstr ""
 "Jemand anderes hat diesen Eintrag inzwischen geändert. Deine Eingaben sind "
 "noch da. Wenn du erneut speicherst, überschreibst du die andere Änderung."
@@ -1691,11 +1708,11 @@ msgstr "Es wurde noch nichts gespeichert. Bitte prüfe die markierten Felder."
 
 #: studio/views/reference.py:276
 msgid ""
-"Every saved version. Open one to read it, compare it with the current state "
-"or restore it."
+"Every saved version. Open one to read it, compare it with the current state"
+" or restore it."
 msgstr ""
-"Alle gespeicherten Versionen. Öffne eine, um sie zu lesen, mit dem aktuellen "
-"Stand zu vergleichen oder wiederherzustellen."
+"Alle gespeicherten Versionen. Öffne eine, um sie zu lesen, mit dem "
+"aktuellen Stand zu vergleichen oder wiederherzustellen."
 
 #: studio/views/reference.py:327
 msgid "The earlier version is current again."
@@ -1723,11 +1740,11 @@ msgstr "geplant"
 
 #: studio/views/reference.py:426
 msgid ""
-"Its pricing plans and affiliate programmes are deleted as well. Content that "
-"mentions the tool stays, without the link."
+"Its pricing plans and affiliate programmes are deleted as well. Content "
+"that mentions the tool stays, without the link."
 msgstr ""
-"Die zugehörigen Tarife und Affiliate-Programme werden mitgelöscht. Inhalte, "
-"die das Tool erwähnen, bleiben ohne den Link erhalten."
+"Die zugehörigen Tarife und Affiliate-Programme werden mitgelöscht. Inhalte,"
+" die das Tool erwähnen, bleiben ohne den Link erhalten."
 
 #: studio/views/reference.py:437
 msgid "New category"
@@ -1820,11 +1837,11 @@ msgstr "Bearbeitet"
 
 #: studio/views/revisions.py:72
 msgid ""
-"Every saved version. Open one to read it, compare it with the current draft "
-"or restore it."
+"Every saved version. Open one to read it, compare it with the current draft"
+" or restore it."
 msgstr ""
-"Alle gespeicherten Versionen. Öffne eine, um sie zu lesen, mit dem aktuellen "
-"Entwurf zu vergleichen oder wiederherzustellen."
+"Alle gespeicherten Versionen. Öffne eine, um sie zu lesen, mit dem "
+"aktuellen Entwurf zu vergleichen oder wiederherzustellen."
 
 #: studio/views/revisions.py:124
 msgid "The earlier version is your current draft now."
@@ -1859,12 +1876,11 @@ msgstr "Die Anfrage konnte nicht bearbeitet werden."
 
 #: templates/400.html:18
 msgid ""
-"The page you tried to access could not be understood. The link may be broken "
-"or\n"
+"The page you tried to access could not be understood. The link may be broken or\n"
 "                    incomplete."
 msgstr ""
-"Die Anfrage an diese Seite war nicht verständlich. Der Link kann defekt oder "
-"unvollständig sein."
+"Die Anfrage an diese Seite war nicht verständlich. Der Link kann defekt "
+"oder unvollständig sein."
 
 #: templates/400.html:24 templates/403.html:23 templates/404.html:30
 #: templates/500.html:23 templates/compare/gone.html:15
@@ -1891,8 +1907,8 @@ msgstr "Du hast keine Berechtigung, auf diese Seite zuzugreifen."
 msgid ""
 "You may not have the required permissions or you might not be logged in."
 msgstr ""
-"Möglicherweise verfügst du nicht über die erforderlichen Berechtigungen oder "
-"bist nicht angemeldet."
+"Möglicherweise verfügst du nicht über die erforderlichen Berechtigungen "
+"oder bist nicht angemeldet."
 
 #: templates/403.html:26
 msgid "Log in"
@@ -1915,10 +1931,11 @@ msgid "We couldn't find this page."
 msgstr "Wir konnten diese Seite nicht finden."
 
 #: templates/404.html:18
-msgid "The URL you requested does not exist anymore or might have been moved."
+msgid ""
+"The URL you requested does not exist anymore or might have been moved."
 msgstr ""
-"Die von dir angeforderte URL existiert nicht mehr oder wurde möglicherweise "
-"verschoben."
+"Die von dir angeforderte URL existiert nicht mehr oder wurde möglicherweise"
+" verschoben."
 
 #: templates/404.html:33
 msgid "Browse all guides"
@@ -1949,11 +1966,11 @@ msgstr "Bei uns ist etwas schiefgelaufen."
 
 #: templates/500.html:18
 msgid ""
-"An unexpected error occurred. Our team has been notified and is looking into "
-"it."
+"An unexpected error occurred. Our team has been notified and is looking "
+"into it."
 msgstr ""
-"Ein unerwarteter Fehler ist aufgetreten. Unser Team wurde benachrichtigt und "
-"schaut sich das an."
+"Ein unerwarteter Fehler ist aufgetreten. Unser Team wurde benachrichtigt "
+"und schaut sich das an."
 
 #: templates/500.html:26
 msgid "Reload page"
@@ -1961,8 +1978,8 @@ msgstr "Seite neu laden"
 
 #: templates/500.html:31
 msgid ""
-"If this continues, feel free to contact us and describe what you were doing "
-"before the error happened."
+"If this continues, feel free to contact us and describe what you were doing"
+" before the error happened."
 msgstr ""
 "Wenn dies so weitergeht, kannst du uns gerne kontaktieren und beschreiben, "
 "was du vor dem Fehler getan hast."
@@ -1978,8 +1995,7 @@ msgstr "Mit Anmeldung über Drittanbieter fortfahren"
 #: templates/account/3rdparty.html:22
 msgid ""
 "\n"
-"                    This action requires you to authenticate again with your "
-"connected\n"
+"                    This action requires you to authenticate again with your connected\n"
 "                    third-party account (such as Google or GitHub).\n"
 "                "
 msgstr ""
@@ -1991,8 +2007,7 @@ msgstr ""
 #, python-format
 msgid ""
 "\n"
-"                            Continue by confirming your %(provider_name)s "
-"login.\n"
+"                            Continue by confirming your %(provider_name)s login.\n"
 "                        "
 msgstr ""
 "\n"
@@ -2002,7 +2017,8 @@ msgstr ""
 msgid "Continue by confirming your external login."
 msgstr "Fahre fort, indem du deine externe Anmeldung bestätigst."
 
-#: templates/account/3rdparty.html:49 templates/account/reauthenticate.html:38
+#: templates/account/3rdparty.html:49
+#: templates/account/reauthenticate.html:38
 #: templates/studio/partials/dialogs.html:6
 msgid "Continue"
 msgstr "Weiter"
@@ -2150,7 +2166,8 @@ msgstr "Ändere deine E-Mail-Adresse"
 #: templates/account/email_change.html:20
 msgid "Update the e-mail address used for your MentoroAI account."
 msgstr ""
-"Aktualisiere die E-Mail-Adresse, die du für dein MentoroAI-Konto verwendest."
+"Aktualisiere die E-Mail-Adresse, die du für dein MentoroAI-Konto "
+"verwendest."
 
 #: templates/account/email_change.html:44
 msgid "Save e-mail"
@@ -2163,7 +2180,8 @@ msgstr "E-Mail bestätigen"
 
 #: templates/account/email_confirm.html:13
 msgid "Confirm your email address to activate your MentoroAI account."
-msgstr "Bestätige deine E-Mail-Adresse, um dein MentoroAI-Konto zu aktivieren."
+msgstr ""
+"Bestätige deine E-Mail-Adresse, um dein MentoroAI-Konto zu aktivieren."
 
 #: templates/account/email_confirm.html:24
 msgid "Confirm your email"
@@ -2173,8 +2191,7 @@ msgstr "Bestätige deine E-Mail"
 #, python-format
 msgid ""
 "\n"
-"                            Please confirm that <strong>%(email)s</strong> "
-"is your email address.\n"
+"                            Please confirm that <strong>%(email)s</strong> is your email address.\n"
 "                        "
 msgstr ""
 "\n"
@@ -2182,8 +2199,8 @@ msgstr ""
 
 #: templates/account/email_confirm.html:48
 msgid ""
-"This email confirmation link is invalid or has expired. Please request a new "
-"confirmation email."
+"This email confirmation link is invalid or has expired. Please request a "
+"new confirmation email."
 msgstr ""
 "Dieser Bestätigungslink in der E-Mail ist ungültig oder abgelaufen. Bitte "
 "fordere eine neue Bestätigungs-E-Mail an."
@@ -2292,7 +2309,8 @@ msgstr "Setze dein Passwort zurück"
 #: templates/account/password_reset.html:18
 msgid "Enter your email address and we will send you a reset link."
 msgstr ""
-"Gib deine E-Mail-Adresse ein und wir senden dir einen Link zum Zurücksetzen."
+"Gib deine E-Mail-Adresse ein und wir senden dir einen Link zum "
+"Zurücksetzen."
 
 #: templates/account/password_reset.html:29
 #: templates/legal/legal_notice.html:23 templates/legal/legal_notice.html:31
@@ -2315,8 +2333,8 @@ msgstr "Überprüfe deinen Posteingang"
 
 #: templates/account/password_reset_done.html:16
 msgid ""
-"If an account exists with the email you entered, you will receive a password "
-"reset link shortly."
+"If an account exists with the email you entered, you will receive a "
+"password reset link shortly."
 msgstr ""
 "Wenn ein Konto mit der von dir eingegebenen E-Mail-Adresse existiert, "
 "erhältst du in Kürze einen Link zum Zurücksetzen deines Passworts."
@@ -2358,10 +2376,11 @@ msgid "Set a password for your account"
 msgstr "Lege ein Passwort für dein Konto fest"
 
 #: templates/account/password_set.html:20
-msgid "You signed up using a social login. You can set a local password here."
+msgid ""
+"You signed up using a social login. You can set a local password here."
 msgstr ""
-"Du hast dich über einen Drittanbieter registriert. Hier kannst du zusätzlich "
-"ein eigenes Passwort festlegen."
+"Du hast dich über einen Drittanbieter registriert. Hier kannst du "
+"zusätzlich ein eigenes Passwort festlegen."
 
 #: templates/account/reauthenticate.html:5
 msgid "Confirm your password"
@@ -2388,7 +2407,8 @@ msgid "Create your MentoroAI account"
 msgstr "Erstelle dein MentoroAI-Konto"
 
 #: templates/account/signup.html:18
-msgid "Create an account to create content for guides, prompts and use cases."
+msgid ""
+"Create an account to create content for guides, prompts and use cases."
 msgstr ""
 "Erstelle ein Konto, um Leitfäden, Prompts und Anwendungsfälle zu schreiben."
 
@@ -2406,12 +2426,11 @@ msgstr "oder mit E-Mail registrieren"
 
 #: templates/account/signup.html:89
 msgid ""
-"Please confirm your email address. Your account will then be activated by "
-"an\n"
+"Please confirm your email address. Your account will then be activated by an\n"
 "                            administrator."
 msgstr ""
-"Bitte bestätige deine E-Mail-Adresse. Dein Konto wird anschließend von einem "
-"Administrator aktiviert."
+"Bitte bestätige deine E-Mail-Adresse. Dein Konto wird anschließend von "
+"einem Administrator aktiviert."
 
 #: templates/account/signup.html:101
 msgid "I already have an account"
@@ -2426,8 +2445,8 @@ msgid ""
 "We are not accepting new signups without invitation at the moment. Please "
 "try again later."
 msgstr ""
-"Neue Registrierungen sind derzeit nur mit Einladung möglich. Bitte versuche "
-"es später noch einmal."
+"Neue Registrierungen sind derzeit nur mit Einladung möglich. Bitte versuche"
+" es später noch einmal."
 
 #: templates/account/signup_closed.html:23
 #: templates/partials/_entry_cards.html:17
@@ -2457,8 +2476,8 @@ msgid ""
 "Without an e-mail address you cannot reset your password or receive "
 "important notifications."
 msgstr ""
-"Ohne E-Mail-Adresse kannst du dein Passwort nicht zurücksetzen oder wichtige "
-"Benachrichtigungen erhalten."
+"Ohne E-Mail-Adresse kannst du dein Passwort nicht zurücksetzen oder "
+"wichtige Benachrichtigungen erhalten."
 
 #: templates/account/snippets/warn_no_email.html:15
 msgid "Add an e-mail address now."
@@ -2498,8 +2517,7 @@ msgstr "Bitte bestätige deine E-Mail-Adresse"
 
 #: templates/account/verified_email_required.html:24
 msgid ""
-"To continue, you need to verify your e-mail address. We have sent you an e-"
-"mail with\n"
+"To continue, you need to verify your e-mail address. We have sent you an e-mail with\n"
 "                        a confirmation link."
 msgstr ""
 "Um fortzufahren, musst du deine E-Mail-Adresse bestätigen. Wir haben dir "
@@ -2510,8 +2528,7 @@ msgid ""
 "If you did not receive the e-mail, check your spam folder or request a new\n"
 "                        confirmation link in your account settings."
 msgstr ""
-"Wenn du die E-Mail nicht erhalten hast, überprüfe deinen Spam-Ordner oder "
-"fordere einen neuen\n"
+"Wenn du die E-Mail nicht erhalten hast, überprüfe deinen Spam-Ordner oder fordere einen neuen\n"
 "Bestätigungslink in deinen Kontoeinstellungen an."
 
 #: templates/account/verified_email_required.html:36
@@ -2554,115 +2571,116 @@ msgstr "Farbschema wechseln"
 msgid "Language select"
 msgstr "Sprachauswahl"
 
-#: templates/base.html:215
+#: templates/base.html:208
 msgid "Preview of the saved draft. Visitors cannot see this page."
 msgstr ""
-"Vorschau des gespeicherten Entwurfs. Besucher können diese Seite nicht sehen."
+"Vorschau des gespeicherten Entwurfs. Besucher können diese Seite nicht "
+"sehen."
 
-#: templates/base.html:216
+#: templates/base.html:209
 msgid "Back to the editor"
 msgstr "Zurück zum Editor"
 
-#: templates/base.html:219 templates/studio/base.html:83
+#: templates/base.html:212 templates/studio/base.html:83
 msgid "Your account"
 msgstr "Dein Konto"
 
-#: templates/base.html:221
+#: templates/base.html:214
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: templates/base.html:223 templates/studio/base.html:44
+#: templates/base.html:216 templates/studio/base.html:44
 msgid "Studio"
 msgstr "Studio"
 
-#: templates/base.html:226 templates/studio/base.html:54
+#: templates/base.html:219 templates/studio/base.html:54
 #: templates/studio/content/list.html:3 templates/studio/content/list.html:9
 msgid "My content"
 msgstr "Meine Inhalte"
 
-#: templates/base.html:227 templates/studio/base.html:47
+#: templates/base.html:220 templates/studio/base.html:47
 msgid "new review results"
 msgstr "neue Prüfergebnisse"
 
-#: templates/base.html:230 templates/studio/base.html:49
-#: templates/studio/reviews/detail.html:6 templates/studio/reviews/queue.html:3
+#: templates/base.html:223 templates/studio/base.html:49
+#: templates/studio/reviews/detail.html:6
+#: templates/studio/reviews/queue.html:3
 #: templates/studio/reviews/queue.html:5
 msgid "Reviews"
 msgstr "Redaktionelle Prüfungen"
 
-#: templates/base.html:231 templates/studio/base.html:49
+#: templates/base.html:224 templates/studio/base.html:49
 msgid "open reviews"
 msgstr "offene Prüfungen"
 
-#: templates/base.html:248
+#: templates/base.html:241
 msgid "Explore"
 msgstr "Erkunden"
 
-#: templates/base.html:251 templates/content/what-to-find.html:22
+#: templates/base.html:244 templates/content/what-to-find.html:22
 #: templates/legal/privacy_policy.html:283
-#: templates/partials/_entry_cards.html:24 templates/partials/_nav_links.html:4
+#: templates/partials/_entry_cards.html:24
+#: templates/partials/_nav_links.html:4
 msgid "Prompt Studio"
 msgstr "Prompt Studio"
 
-#: templates/base.html:262
+#: templates/base.html:255
 msgid "Browse categories"
 msgstr "Kategorien durchsuchen"
 
-#: templates/base.html:273 templates/partials/_editorial_card.html:18
+#: templates/base.html:266 templates/partials/_editorial_card.html:18
 msgid "Start here"
 msgstr "Hier starten"
 
-#: templates/base.html:282 templates/content/what-to-find.html:4
+#: templates/base.html:275 templates/content/what-to-find.html:4
 #: templates/partials/_entry_cards.html:8
 msgid "What can I find on MentoroAI?"
 msgstr "Was kann ich auf MentoroAI finden?"
 
-#: templates/base.html:288
+#: templates/base.html:281
 msgid "Legal"
 msgstr "Rechtliches"
 
-#: templates/base.html:290
+#: templates/base.html:283
 msgid "Legal notice"
 msgstr "Impressum"
 
-#: templates/base.html:291 templates/base.html:316
+#: templates/base.html:284 templates/base.html:308
 #: templates/prompt_studio/workspace.html:111
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 
-#: templates/base.html:294
+#: templates/base.html:286
 msgid "Cookie-Settings"
 msgstr "Cookie-Einstellungen"
 
-#: templates/base.html:295 templates/legal/terms_of_use.html:10
+#: templates/base.html:287 templates/legal/terms_of_use.html:10
 msgid "Terms of Use"
 msgstr "Nutzungsbedingungen"
 
-#: templates/base.html:296 templates/partials/_seo_meta.html:46
+#: templates/base.html:288 templates/partials/_seo_meta.html:46
 msgid "Copyright"
 msgstr "Urheberrecht"
 
-#: templates/base.html:306
+#: templates/base.html:298
 msgid "MentoroAI on GitHub"
 msgstr "MentoroAI auf GitHub"
 
-#: templates/base.html:312
+#: templates/base.html:304
 msgid ""
 "\n"
-"                    We only use your data to run MentoroAI and improve our "
-"content. For full details, see our\n"
+"                    We only use your data to run MentoroAI and improve our content. For full details, see our\n"
 "                "
 msgstr ""
 "\n"
-"Wir verwenden deine Daten nur, um MentoroAI auszuführen und unsere Inhalte "
-"zu verbessern. Ausführliche Informationen findest du in unserer"
+"Wir verwenden deine Daten nur, um MentoroAI auszuführen und unsere Inhalte zu verbessern. Ausführliche Informationen findest du in unserer"
 
-#: templates/base.html:322
+#: templates/base.html:314
 #, python-format
 msgid "Made with %(heart)s for coding"
 msgstr "Mit %(heart)s fürs Coden gemacht"
 
-#: templates/base.html:341 templates/partials/features_open.html:56
+#: templates/base.html:333 templates/partials/features_open.html:56
 #: templates/partials/features_open.html:61
 #: templates/studio/partials/dialogs.html:11
 #: templates/studio/partials/dialogs.html:18
@@ -2681,7 +2699,8 @@ msgstr "Empfohlenes Tool"
 msgid "Vendor website"
 msgstr "Website des Anbieters"
 
-#: templates/catalog/tool_detail.html:29 templates/catalog/tool_detail.html:32
+#: templates/catalog/tool_detail.html:29
+#: templates/catalog/tool_detail.html:32
 msgid "Write a prompt for this tool"
 msgstr "Prompt für dieses Tool schreiben"
 
@@ -2689,12 +2708,13 @@ msgstr "Prompt für dieses Tool schreiben"
 msgid "Pricing"
 msgstr "Preismodell"
 
-#: templates/catalog/tool_detail.html:40 templates/partials/_tool_card.html:19
+#: templates/catalog/tool_detail.html:40
+#: templates/partials/_tool_card.html:19
 msgid "Free Tier"
 msgstr "Kostenloser Tarif"
 
-#: templates/catalog/tool_detail.html:46 templates/partials/_tool_card.html:25
-#: templates/studio/help.html:15
+#: templates/catalog/tool_detail.html:46
+#: templates/partials/_tool_card.html:25 templates/studio/help.html:15
 msgid "Languages"
 msgstr "Sprachen"
 
@@ -2969,7 +2989,8 @@ msgstr "Die Kernaussage neben dem Bild"
 #: templates/content/richtext_snippets/image_right_text_left.html:5
 #: templates/content/richtext_snippets/image_top_text_bottom.html:8
 msgid "What the image shows and why it matters, in two or three sentences."
-msgstr "Was das Bild zeigt und warum es wichtig ist, in zwei bis drei Sätzen."
+msgstr ""
+"Was das Bild zeigt und warum es wichtig ist, in zwei bis drei Sätzen."
 
 #: templates/content/richtext_snippets/image_top_text_bottom.html:7
 msgid "The key message below the image"
@@ -2985,7 +3006,8 @@ msgstr "Der eine Satz, den Leser sich merken sollen."
 
 #: templates/content/richtext_snippets/infobox_tip.html:4
 msgid "A practical tip for readers who want to go one step further."
-msgstr "Ein praktischer Tipp für Leser, die einen Schritt weitergehen wollen."
+msgstr ""
+"Ein praktischer Tipp für Leser, die einen Schritt weitergehen wollen."
 
 #: templates/content/richtext_snippets/mini_hero.html:3
 msgid "Topic in one or two words"
@@ -3006,19 +3028,14 @@ msgstr "Überblick und Abgrenzung der Inhaltsbereiche auf MentoroAI"
 #: templates/content/what-to-find.html:11
 msgid ""
 "\n"
-"                            MentoroAI offers different types of content – "
-"each format has a clear purpose, its own\n"
+"                            MentoroAI offers different types of content – each format has a clear purpose, its own\n"
 "                            depth,\n"
-"                            and addresses specific user needs. The following "
-"overview explains the structure, goal,\n"
+"                            and addresses specific user needs. The following overview explains the structure, goal,\n"
 "                            and focus of the five content areas.\n"
 "                        "
 msgstr ""
 "\n"
-"MentoroAI bietet verschiedene Inhaltsformate an – jedes Format hat einen "
-"klaren Zweck, seine eigene Tiefe und geht auf spezifische Nutzerbedürfnisse "
-"ein. Die folgende Übersicht erläutert Struktur, Ziel und Schwerpunkt der "
-"fünf Inhaltsbereiche."
+"MentoroAI bietet verschiedene Inhaltsformate an – jedes Format hat einen klaren Zweck, seine eigene Tiefe und geht auf spezifische Nutzerbedürfnisse ein. Die folgende Übersicht erläutert Struktur, Ziel und Schwerpunkt der fünf Inhaltsbereiche."
 
 #: templates/content/what-to-find.html:19 templates/partials/_outline.html:4
 #: templates/partials/_outline.html:5
@@ -3113,15 +3130,12 @@ msgstr "Leitfäden – Lernen und Schritt für Schritt anwenden"
 #: templates/content/what-to-find.html:65
 msgid ""
 "\n"
-"                        Instructional texts that explain a topic from the "
-"ground up – practical and easy to follow.\n"
-"                        They combine knowledge, motivation, and actionable "
-"steps.\n"
+"                        Instructional texts that explain a topic from the ground up – practical and easy to follow.\n"
+"                        They combine knowledge, motivation, and actionable steps.\n"
 "                    "
 msgstr ""
 "\n"
-"Lehrtexte, die ein Thema von Grund auf erklären – praktisch und leicht zu "
-"befolgen.\n"
+"Lehrtexte, die ein Thema von Grund auf erklären – praktisch und leicht zu befolgen.\n"
 "Sie kombinieren Wissen, Motivation und umsetzbare Schritte."
 
 #: templates/content/what-to-find.html:73
@@ -3161,22 +3175,20 @@ msgstr "Abgrenzung:"
 #: templates/content/what-to-find.html:87
 msgid ""
 "\n"
-"                        Guides explain and accompany – they are not direct "
-"examples but structured learning or\n"
+"                        Guides explain and accompany – they are not direct examples but structured learning or\n"
 "                        application tutorials.\n"
 "                    "
 msgstr ""
 "\n"
-"Leitfäden erklären und begleiten – sie sind keine direkten Beispiele, "
-"sondern strukturiertes Lernen oder Anwendungs-Tutorials."
+"Leitfäden erklären und begleiten – sie sind keine direkten Beispiele, sondern strukturiertes Lernen oder Anwendungs-Tutorials."
 
 #: templates/content/what-to-find.html:95
 msgid ""
 "Guide: “Save time with AI in everyday office tasks – reports, emails & "
 "meetings.”"
 msgstr ""
-"Leitfaden: „Spare Zeit mit KI bei alltäglichen Büroaufgaben – Berichte, E-"
-"Mails und Meetings.“"
+"Leitfaden: „Spare Zeit mit KI bei alltäglichen Büroaufgaben – Berichte, "
+"E-Mails und Meetings.“"
 
 #: templates/content/what-to-find.html:99
 msgid "Explore Guides"
@@ -3191,8 +3203,8 @@ msgid ""
 "Get from a task to a prompt that works: with your own words, from an "
 "existing prompt, or from a template."
 msgstr ""
-"Von der Aufgabe zum Prompt, der funktioniert: mit eigenen Worten, aus einem "
-"vorhandenen Prompt oder mit einer Vorlage."
+"Von der Aufgabe zum Prompt, der funktioniert: mit eigenen Worten, aus einem"
+" vorhandenen Prompt oder mit einer Vorlage."
 
 #: templates/content/what-to-find.html:113
 msgid "Create: put a prompt together step by step, with a live preview"
@@ -3217,14 +3229,13 @@ msgid ""
 "What you type stays in your browser. No account is needed, and no AI reads "
 "along."
 msgstr ""
-"Was du eingibst, bleibt in deinem Browser. Du brauchst kein Konto, und keine "
-"KI liest mit."
+"Was du eingibst, bleibt in deinem Browser. Du brauchst kein Konto, und "
+"keine KI liest mit."
 
 #: templates/content/what-to-find.html:123
 msgid ""
 "\n"
-"                        Prompts are tools (text building blocks), guides are "
-"explanations,\n"
+"                        Prompts are tools (text building blocks), guides are explanations,\n"
 "                        and use cases are real-life examples.\n"
 "                    "
 msgstr ""
@@ -3250,7 +3261,8 @@ msgstr "Anwendungsfälle – Beispiele aus der Praxis"
 
 #: templates/content/what-to-find.html:145
 msgid "Illustrate where and how AI is used in real-life situations."
-msgstr "Veranschaulicht, wo und wie KI in realen Situationen eingesetzt wird."
+msgstr ""
+"Veranschaulicht, wo und wie KI in realen Situationen eingesetzt wird."
 
 #: templates/content/what-to-find.html:149
 msgid "Description of a specific application or industry"
@@ -3323,14 +3335,12 @@ msgstr "Was kann dieses Tool leisten und wann lohnt sich sein Einsatz?"
 #: templates/content/what-to-find.html:194
 msgid ""
 "\n"
-"                        ChatGPT – a language model by OpenAI for text "
-"generation, ideal for idea creation, drafts,\n"
+"                        ChatGPT – a language model by OpenAI for text generation, ideal for idea creation, drafts,\n"
 "                        and analysis.\n"
 "                    "
 msgstr ""
 "\n"
-"ChatGPT – ein Sprachmodell von OpenAI für die Textgenerierung, ideal für die "
-"Erstellung von Ideen, Entwürfen und Analysen."
+"ChatGPT – ein Sprachmodell von OpenAI für die Textgenerierung, ideal für die Erstellung von Ideen, Entwürfen und Analysen."
 
 #: templates/content/what-to-find.html:201
 msgid "Explore Tools"
@@ -3375,7 +3385,8 @@ msgid "Related Guides"
 msgstr "Verwandte Leitfäden"
 
 #: templates/guides/guide_list.html:7
-msgid "Step-by-step instructions on AI topics – understandable and practical."
+msgid ""
+"Step-by-step instructions on AI topics – understandable and practical."
 msgstr ""
 "Schritt-für-Schritt-Anleitungen zu KI-Themen – verständlich und praxisnah."
 
@@ -3400,41 +3411,37 @@ msgstr "Was sind Cookies?"
 #: templates/legal/cookie_policy.html:14
 msgid ""
 "\n"
-"                Cookies are small text files stored on your device when you "
-"visit a website.\n"
-"                They provide technical functionality or convenience features "
-"(e.g., language or theme selection)\n"
+"                Cookies are small text files stored on your device when you visit a website.\n"
+"                They provide technical functionality or convenience features (e.g., language or theme selection)\n"
 "                and can also be used for statistical analysis.\n"
 "            "
 msgstr ""
 "\n"
-"Cookies sind kleine Textdateien, die beim Besuch einer Website auf Ihrem "
-"Gerät gespeichert werden.\n"
-"Sie bieten technische Funktionen oder Komfortfunktionen (z. B. Sprach- oder "
-"Themenauswahl)\n"
+"Cookies sind kleine Textdateien, die beim Besuch einer Website auf Ihrem Gerät gespeichert werden.\n"
+"Sie bieten technische Funktionen oder Komfortfunktionen (z. B. Sprach- oder Themenauswahl)\n"
 "und können auch für statistische Analysen verwendet werden."
 
 #: templates/legal/cookie_policy.html:21
 msgid "Legal basis for device storage and access"
 msgstr ""
-"Rechtsgrundlage für die Speicherung von Informationen auf dem Gerät und den "
-"Zugriff darauf"
+"Rechtsgrundlage für die Speicherung von Informationen auf dem Gerät und den"
+" Zugriff darauf"
 
 #: templates/legal/cookie_policy.html:22
 msgid ""
 "The storage of information on a device or access to information already "
 "stored there is governed by § 25 TDDDG. For technologies that are not "
-"strictly necessary, we obtain consent before access. Processing of personal "
-"data is additionally governed by the GDPR; the purposes and legal bases are "
-"explained in our Privacy Policy. These rules can also apply to browser "
+"strictly necessary, we obtain consent before access. Processing of personal"
+" data is additionally governed by the GDPR; the purposes and legal bases "
+"are explained in our Privacy Policy. These rules can also apply to browser "
 "storage technologies other than cookies."
 msgstr ""
 "Die Speicherung von Informationen auf einem Endgerät oder der Zugriff auf "
 "bereits dort gespeicherte Informationen unterliegt § 25 TDDDG. Bei "
 "Technologien, die nicht unbedingt erforderlich sind, holen wir vor dem "
 "Zugriff eine Einwilligung ein. Die Verarbeitung personenbezogener Daten "
-"unterliegt zudem der DSGVO; die Zwecke und Rechtsgrundlagen sind in unserer "
-"Datenschutzerklärung erläutert. Diese Regelungen können auch für andere "
+"unterliegt zudem der DSGVO; die Zwecke und Rechtsgrundlagen sind in unserer"
+" Datenschutzerklärung erläutert. Diese Regelungen können auch für andere "
 "Speichertechnologien im Browser gelten, die über Cookies hinausgehen."
 
 #: templates/legal/cookie_policy.html:24
@@ -3452,54 +3459,50 @@ msgstr "Technisch notwendige Cookies"
 #: templates/legal/cookie_policy.html:30
 msgid ""
 "\n"
-"                These cookies are required for the secure operation of the "
-"website and basic functions\n"
-"                such as login, form security, language selection and "
-"navigation. They cannot be disabled in our systems.\n"
+"                These cookies are required for the secure operation of the website and basic functions\n"
+"                such as login, form security, language selection and navigation. They cannot be disabled in our systems.\n"
 "            "
 msgstr ""
 "\n"
-"Diese Cookies sind für den sicheren Betrieb der Website und grundlegende "
-"Funktionen\n"
-"wie Anmeldung, Formularsicherheit, Sprachauswahl und Navigation "
-"erforderlich. Sie können in unseren Systemen nicht deaktiviert werden."
+"Diese Cookies sind für den sicheren Betrieb der Website und grundlegende Funktionen\n"
+"wie Anmeldung, Formularsicherheit, Sprachauswahl und Navigation erforderlich. Sie können in unseren Systemen nicht deaktiviert werden."
 
 #: templates/legal/cookie_policy.html:38
 msgid ""
-"security cookie for form submissions (protection against Cross-Site-Request-"
-"Forgery attacks)"
+"security cookie for form submissions (protection against Cross-Site-"
+"Request-Forgery attacks)"
 msgstr ""
-"Sicherheits-Cookie für Formulareinreichungen (Schutz vor Cross-Site-Request-"
-"Falgery-Angriffen)"
+"Sicherheits-Cookie für Formulareinreichungen (Schutz vor Cross-Site-"
+"Request-Falgery-Angriffen)"
 
 #: templates/legal/cookie_policy.html:42
 msgid ""
 "stores an anonymous session ID to keep you logged in and process requests "
 "across pages"
 msgstr ""
-"Speichert eine anonyme Sitzungs-ID, um Sie eingeloggt zu halten und Anfragen "
-"über Seiten hinweg zu bearbeiten"
+"Speichert eine anonyme Sitzungs-ID, um Sie eingeloggt zu halten und "
+"Anfragen über Seiten hinweg zu bearbeiten"
 
 #: templates/legal/cookie_policy.html:46
 msgid ""
-"remembers your selected language (e.g. German or English) so that pages are "
-"displayed in the correct language"
+"remembers your selected language (e.g. German or English) so that pages are"
+" displayed in the correct language"
 msgstr ""
 "merkt sich die von Ihnen gewählte Sprache (z. B. Deutsch oder Englisch), "
 "damit die Seiten in der richtigen Sprache angezeigt werden."
 
 #: templates/legal/cookie_policy.html:50
 msgid ""
-"stores the current path to keep browser navigation and history working when "
-"using HTMX"
+"stores the current path to keep browser navigation and history working when"
+" using HTMX"
 msgstr ""
 "Speichert den aktuellen Pfad, um die Browsernavigation und den Verlauf bei "
 "der Verwendung von HTMX am Laufen zu halten"
 
 #: templates/legal/cookie_policy.html:54
 msgid ""
-"stores your consent state for cookie categories and proves that consent has "
-"been obtained"
+"stores your consent state for cookie categories and proves that consent has"
+" been obtained"
 msgstr ""
 "Speichert Ihren Zustimmungsstatus für Cookie-Kategorien und beweist, dass "
 "die Zustimmung eingeholt wurde"
@@ -3511,30 +3514,22 @@ msgstr "Lokale Design-Einstellung"
 #: templates/legal/cookie_policy.html:61
 msgid ""
 "\n"
-"                MentoroAI stores your selected light or dark theme locally "
-"in your browser using\n"
-"                localStorage rather than a cookie. This value is not sent to "
-"MentoroAI and is not\n"
-"                used for tracking or analytics. It stays in your browser "
-"until you change the\n"
-"                theme again or remove the website data in your browser "
-"settings.\n"
+"                MentoroAI stores your selected light or dark theme locally in your browser using\n"
+"                localStorage rather than a cookie. This value is not sent to MentoroAI and is not\n"
+"                used for tracking or analytics. It stays in your browser until you change the\n"
+"                theme again or remove the website data in your browser settings.\n"
 "            "
 msgstr ""
 "\n"
-"MentoroAI speichert das von Ihnen ausgewählte helle oder dunkle Design lokal "
-"in Ihrem Browser mithilfe von localStorage anstelle eines Cookies. Dieser "
-"Wert wird nicht an MentoroAI übermittelt und nicht zu Tracking- oder "
-"Analysezwecken verwendet. Er verbleibt in Ihrem Browser, bis Sie das Design "
-"erneut ändern oder die Website-Daten in Ihren Browsereinstellungen löschen."
+"MentoroAI speichert das von Ihnen ausgewählte helle oder dunkle Design lokal in Ihrem Browser mithilfe von localStorage anstelle eines Cookies. Dieser Wert wird nicht an MentoroAI übermittelt und nicht zu Tracking- oder Analysezwecken verwendet. Er verbleibt in Ihrem Browser, bis Sie das Design erneut ändern oder die Website-Daten in Ihren Browsereinstellungen löschen."
 
 #: templates/legal/cookie_policy.html:71
 msgid ""
 "localStorage entry that remembers your selected theme (mentoroai-light or "
 "mentoroai-dark)"
 msgstr ""
-"Eintrag in „localStorage“, der sich Ihr ausgewähltes Design (mentoroai-light "
-"oder mentoroai-dark) merkt"
+"Eintrag in „localStorage“, der sich Ihr ausgewähltes Design (mentoroai-"
+"light oder mentoroai-dark) merkt"
 
 #: templates/legal/cookie_policy.html:76
 msgid "Saved prompt projects"
@@ -3543,26 +3538,22 @@ msgstr "Gespeicherte Prompt-Projekte"
 #: templates/legal/cookie_policy.html:78
 msgid ""
 "\n"
-"                The Prompt Studio stores something in your browser only "
-"after you choose to save a project on your\n"
-"                device. This value is not sent to MentoroAI and stays until "
-"you delete it there or remove the\n"
+"                The Prompt Studio stores something in your browser only after you choose to save a project on your\n"
+"                device. It is encrypted with a password you choose, is not sent to MentoroAI and stays until you delete it there or remove the\n"
 "                website data in your browser settings.\n"
 "            "
 msgstr ""
 "\n"
-"Das Prompt Studio speichert erst dann etwas in Ihrem Browser, wenn Sie sich "
-"entscheiden, ein Projekt auf Ihrem Gerät zu speichern. Dieser Eintrag wird "
-"nicht an MentoroAI übermittelt und bleibt bestehen, bis Sie ihn dort löschen "
-"oder die Website-Daten in Ihren Browsereinstellungen entfernen."
+"Das Prompt Studio speichert erst dann etwas in Ihrem Browser, wenn Sie sich entscheiden, ein Projekt auf Ihrem Gerät zu speichern. Der Wert ist mit einem von Ihnen gewählten Passwort verschlüsselt, wird nicht an MentoroAI gesendet und bleibt bestehen, bis Sie ihn dort löschen oder die Websitedaten in Ihren Browsereinstellungen entfernen.\n"
+"            "
 
 #: templates/legal/cookie_policy.html:87
 msgid ""
-"localStorage entry with the prompt projects you saved, only if you use this "
-"function"
+"localStorage entry with the encrypted prompt projects you saved, only if "
+"you use this function"
 msgstr ""
-"localStorage-Eintrag mit den von Ihnen gespeicherten Prompt-Projekten, nur "
-"wenn Sie diese Funktion nutzen"
+"localStorage-Eintrag mit den von Ihnen gespeicherten, verschlüsselten "
+"Prompt-Projekten, nur wenn Sie diese Funktion nutzen"
 
 #: templates/legal/cookie_policy.html:92
 msgid "Statistics cookies (Google Analytics 4)"
@@ -3571,30 +3562,19 @@ msgstr "Statistik-Cookies (Google Analytics 4)"
 #: templates/legal/cookie_policy.html:94
 msgid ""
 "\n"
-"                We use Google Analytics 4 to analyze how our website is used "
-"and to improve our content.\n"
+"                We use Google Analytics 4 to analyze how our website is used and to improve our content.\n"
 "                Google Analytics 4 is deployed via Google Tag Manager.\n"
-"                Statistics cookies are only activated after you have given "
-"explicit consent\n"
+"                Statistics cookies are only activated after you have given explicit consent\n"
 "                in the “Statistics” category in the Klaro dialog.\n"
-"                Before consent is granted, Google Consent Mode v2 ensures "
-"that no Analytics cookies are stored;\n"
-"                depending on the configured consent mode, technical requests "
-"to Google services may still occur. Such requests can be relevant to data "
-"protection even without cookies; see our Privacy Policy.\n"
+"                Before consent is granted, Google Consent Mode v2 ensures that no Analytics cookies are stored;\n"
+"                depending on the configured consent mode, technical requests to Google services may still occur. Such requests can be relevant to data protection even without cookies; see our Privacy Policy.\n"
 "            "
 msgstr ""
 "\n"
-"Wir nutzen Google Analytics 4, um die Nutzung unserer Website zu analysieren "
-"und unsere Inhalte zu verbessern.\n"
+"Wir nutzen Google Analytics 4, um die Nutzung unserer Website zu analysieren und unsere Inhalte zu verbessern.\n"
 "Google Analytics 4 wird über den Google Tag Manager eingebunden.\n"
-"Statistik-Cookies werden erst aktiviert, nachdem Sie im Klaro-Dialog unter "
-"der Kategorie „Statistik“ Ihre ausdrückliche Einwilligung erteilt haben.\n"
-"Bevor eine Einwilligung erfolgt, stellt der Google Consent Mode v2 sicher, "
-"dass keine Analytics-Cookies gespeichert werden; je nach Konfiguration des "
-"Consent Mode kann es dennoch zu technischen Anfragen an Google-Dienste "
-"kommen. Solche Anfragen können auch ohne Cookies datenschutzrelevant sein – "
-"weitere Informationen finden Sie in unserer Datenschutzerklärung."
+"Statistik-Cookies werden erst aktiviert, nachdem Sie im Klaro-Dialog unter der Kategorie „Statistik“ Ihre ausdrückliche Einwilligung erteilt haben.\n"
+"Bevor eine Einwilligung erfolgt, stellt der Google Consent Mode v2 sicher, dass keine Analytics-Cookies gespeichert werden; je nach Konfiguration des Consent Mode kann es dennoch zu technischen Anfragen an Google-Dienste kommen. Solche Anfragen können auch ohne Cookies datenschutzrelevant sein – weitere Informationen finden Sie in unserer Datenschutzerklärung."
 
 #: templates/legal/cookie_policy.html:106
 msgid ""
@@ -3619,39 +3599,28 @@ msgstr "Cookie-Steuerung"
 #: templates/legal/cookie_policy.html:116
 msgid ""
 "\n"
-"                You can change or withdraw your consent at any time using "
-"the Klaro consent dialog\n"
-"                available on this website (via the Klaro Cookie-Settings "
-"link at the bottom of the page).\n"
-"                In addition, cookies can be blocked or deleted using your "
-"browser settings.\n"
+"                You can change or withdraw your consent at any time using the Klaro consent dialog\n"
+"                available on this website (via the Klaro Cookie-Settings link at the bottom of the page).\n"
+"                In addition, cookies can be blocked or deleted using your browser settings.\n"
 "            "
 msgstr ""
 "\n"
 "Sie können Ihre Einwilligung jederzeit über den Klaro-Einwilligungsdialog\n"
-"auf dieser Website (über den Link „Cookie-Einstellungen“ unten auf der "
-"Seite) ändern oder widerrufen.\n"
-"Darüber hinaus können Cookies über Ihre Browsereinstellungen blockiert oder "
-"gelöscht werden."
+"auf dieser Website (über den Link „Cookie-Einstellungen“ unten auf der Seite) ändern oder widerrufen.\n"
+"Darüber hinaus können Cookies über Ihre Browsereinstellungen blockiert oder gelöscht werden."
 
 #: templates/legal/cookie_policy.html:123
 msgid ""
 "\n"
-"                Klaro also controls the execution of tracking technologies "
-"managed via Google Tag Manager\n"
-"                based on your selected consent categories. This means that "
-"non-essential cookies and tags\n"
-"                (such as Google Analytics) are only activated after you have "
-"given your consent.\n"
+"                Klaro also controls the execution of tracking technologies managed via Google Tag Manager\n"
+"                based on your selected consent categories. This means that non-essential cookies and tags\n"
+"                (such as Google Analytics) are only activated after you have given your consent.\n"
 "            "
 msgstr ""
 "\n"
-"Klaro steuert auch die Ausführung von Tracking-Technologien, die über den "
-"Google Tag Manager verwaltet werden,\n"
-"basierend auf den von Ihnen ausgewählten Einwilligungskategorien. Das "
-"bedeutet, dass nicht essentielle Cookies und Tags\n"
-"(wie Google Analytics) erst aktiviert werden, nachdem Sie Ihre Einwilligung "
-"gegeben haben."
+"Klaro steuert auch die Ausführung von Tracking-Technologien, die über den Google Tag Manager verwaltet werden,\n"
+"basierend auf den von Ihnen ausgewählten Einwilligungskategorien. Das bedeutet, dass nicht essentielle Cookies und Tags\n"
+"(wie Google Analytics) erst aktiviert werden, nachdem Sie Ihre Einwilligung gegeben haben."
 
 #: templates/legal/copyright.html:10
 msgid "Copyright & Licenses"
@@ -3665,14 +3634,14 @@ msgstr "1. Redaktionelle und kreative Inhalte"
 msgid ""
 "Texts, images, illustrations, designs and other creative materials on "
 "MentoroAI may be protected by copyright or other rights. Unless an "
-"individual item expressly states a different license, no general license for "
-"republication or commercial reuse of editorial content is granted. Statutory "
-"permissions, including quotation rights, remain unaffected."
+"individual item expressly states a different license, no general license "
+"for republication or commercial reuse of editorial content is granted. "
+"Statutory permissions, including quotation rights, remain unaffected."
 msgstr ""
 "Texte, Bilder, Illustrationen, Designs und andere kreative Materialien auf "
 "MentoroAI können durch das Urheberrecht oder andere Rechte geschützt sein. "
-"Sofern für ein einzelnes Element nicht ausdrücklich eine abweichende Lizenz "
-"angegeben ist, wird keine allgemeine Lizenz zur Veröffentlichung oder "
+"Sofern für ein einzelnes Element nicht ausdrücklich eine abweichende Lizenz"
+" angegeben ist, wird keine allgemeine Lizenz zur Veröffentlichung oder "
 "kommerziellen Wiederverwendung redaktioneller Inhalte erteilt. Gesetzliche "
 "Befugnisse, einschließlich des Zitatrechts, bleiben hiervon unberührt."
 
@@ -3682,18 +3651,19 @@ msgstr "2. Open Source Software"
 
 #: templates/legal/copyright.html:16
 msgid ""
-"The MentoroAI source code published in the public project repository is made "
-"available under the GNU General Public License, version 3 (GPLv3), insofar "
-"as the repository's license notices apply to the respective files. The GPLv3 "
-"applies to the covered software, not automatically to all articles, "
-"graphics, trademarks or third-party materials visible on the website."
+"The MentoroAI source code published in the public project repository is "
+"made available under the GNU General Public License, version 3 (GPLv3), "
+"insofar as the repository's license notices apply to the respective files. "
+"The GPLv3 applies to the covered software, not automatically to all "
+"articles, graphics, trademarks or third-party materials visible on the "
+"website."
 msgstr ""
 "Der im öffentlichen Projekt-Repository veröffentlichte Quellcode von "
 "MentoroAI wird unter der GNU General Public License, Version 3 (GPLv3), "
-"bereitgestellt, sofern die Lizenzhinweise des Repositorys auf die jeweiligen "
-"Dateien Anwendung finden. Die GPLv3 gilt für die betreffende Software, "
-"jedoch nicht automatisch für sämtliche auf der Website sichtbaren Artikel, "
-"Grafiken, Marken oder Materialien Dritter."
+"bereitgestellt, sofern die Lizenzhinweise des Repositorys auf die "
+"jeweiligen Dateien Anwendung finden. Die GPLv3 gilt für die betreffende "
+"Software, jedoch nicht automatisch für sämtliche auf der Website sichtbaren"
+" Artikel, Grafiken, Marken oder Materialien Dritter."
 
 #: templates/legal/copyright.html:17
 msgid "MentoroAI source repository and license notices"
@@ -3710,10 +3680,11 @@ msgid ""
 "precedence for the respective items. Please check the applicable notices "
 "before reuse."
 msgstr ""
-"Inhalte, Code, Bilder und Kennzeichen Dritter können gesonderten Bedingungen "
-"unterliegen. Die mit diesen Materialien bereitgestellten Urheberrechts- und "
-"Lizenzhinweise haben für die jeweiligen Elemente Vorrang. Bitte prüfen Sie "
-"die entsprechenden Hinweise, bevor Sie die Materialien erneut verwenden."
+"Inhalte, Code, Bilder und Kennzeichen Dritter können gesonderten "
+"Bedingungen unterliegen. Die mit diesen Materialien bereitgestellten "
+"Urheberrechts- und Lizenzhinweise haben für die jeweiligen Elemente "
+"Vorrang. Bitte prüfen Sie die entsprechenden Hinweise, bevor Sie die "
+"Materialien erneut verwenden."
 
 #: templates/legal/copyright.html:22
 msgid "4. Trademarks and logos"
@@ -3746,15 +3717,18 @@ msgid "Legal Notice"
 msgstr "Impressum"
 
 #: templates/legal/legal_notice.html:11
-msgid "Provider information under § 18(1) MStV and, where applicable, § 5 DDG"
+msgid ""
+"Provider information under § 18(1) MStV and, where applicable, § 5 DDG"
 msgstr ""
 "Anbieterinformationen gemäß § 18 Abs. 1 MStV sowie gegebenenfalls § 5 DDG"
 
-#: templates/legal/legal_notice.html:18 templates/legal/privacy_policy.html:45
+#: templates/legal/legal_notice.html:18
+#: templates/legal/privacy_policy.html:45
 msgid "Germany"
 msgstr "Deutschland"
 
-#: templates/legal/legal_notice.html:21 templates/legal/privacy_policy.html:128
+#: templates/legal/legal_notice.html:21
+#: templates/legal/privacy_policy.html:128
 msgid "Contact"
 msgstr "Kontakt"
 
@@ -3777,36 +3751,30 @@ msgstr "Datenschutz auf einen Blick"
 #: templates/legal/privacy_policy.html:17
 msgid ""
 "\n"
-"                        We collect only the data we need to provide this "
-"website, your account and basic analytics.\n"
+"                        We collect only the data we need to provide this website, your account and basic analytics.\n"
 "                    "
 msgstr ""
 "\n"
-"Wir erfassen nur die Daten, die wir benötigen, um diese Website, Ihr Konto "
-"und grundlegende Analysen bereitzustellen."
+"Wir erfassen nur die Daten, die wir benötigen, um diese Website, Ihr Konto und grundlegende Analysen bereitzustellen."
 
 #: templates/legal/privacy_policy.html:22
 msgid ""
 "\n"
-"                        Cookies for security and language are always active. "
-"Analytics cookies are used only with your consent.\n"
+"                        Cookies for security and language are always active. Analytics cookies are used only with your consent.\n"
 "                    "
 msgstr ""
 "\n"
-"Cookies für Sicherheit und Sprache sind immer aktiv. Analytics-Cookies "
-"werden nur mit Ihrer Zustimmung verwendet."
+"Cookies für Sicherheit und Sprache sind immer aktiv. Analytics-Cookies werden nur mit Ihrer Zustimmung verwendet."
 
 #: templates/legal/privacy_policy.html:27
 msgid ""
 "\n"
-"                        You can change your cookie settings at any time and "
-"you can delete your account or contact us to exercise your\n"
+"                        You can change your cookie settings at any time and you can delete your account or contact us to exercise your\n"
 "                        privacy rights.\n"
 "                    "
 msgstr ""
 "\n"
-"Sie können Ihre Cookie-Einstellungen jederzeit ändern und Ihr Konto löschen "
-"oder uns kontaktieren, um Ihre\n"
+"Sie können Ihre Cookie-Einstellungen jederzeit ändern und Ihr Konto löschen oder uns kontaktieren, um Ihre\n"
 "Datenschutzrechte auszuüben."
 
 #: templates/legal/privacy_policy.html:37
@@ -3834,36 +3802,28 @@ msgstr "Überblick über die Datenverarbeitung"
 #: templates/legal/privacy_policy.html:55
 msgid ""
 "\n"
-"                This Privacy Policy explains what personal data we process "
-"when you use this website,\n"
-"                for which purposes we do so and on which legal bases this is "
-"carried out.\n"
+"                This Privacy Policy explains what personal data we process when you use this website,\n"
+"                for which purposes we do so and on which legal bases this is carried out.\n"
 "            "
 msgstr ""
 "\n"
-"Diese Datenschutzerklärung erläutert, welche personenbezogenen Daten wir "
-"verarbeiten, wenn Sie diese Website nutzen,\n"
+"Diese Datenschutzerklärung erläutert, welche personenbezogenen Daten wir verarbeiten, wenn Sie diese Website nutzen,\n"
 "zu welchen Zwecken wir dies tun und auf welcher Rechtsgrundlage dies erfolgt."
 
 #: templates/legal/privacy_policy.html:61
 msgid ""
 "\n"
-"                MentoroAI is an informational platform that provides guides, "
-"glossaries,\n"
-"                tool overviews and practical examples on the use of AI "
-"tools.\n"
-"                Personal data is processed when you visit the website, "
-"create an account\n"
+"                MentoroAI is an informational platform that provides guides, glossaries,\n"
+"                tool overviews and practical examples on the use of AI tools.\n"
+"                Personal data is processed when you visit the website, create an account\n"
 "                or interact with these contents.\n"
 "            "
 msgstr ""
 "\n"
 "MentoroAI ist eine Informationsplattform, die Anleitungen, Glossare,\n"
-"Tool-Übersichten und praktische Beispiele zur Verwendung von KI-Tools "
-"bereitstellt.\n"
+"Tool-Übersichten und praktische Beispiele zur Verwendung von KI-Tools bereitstellt.\n"
 "Beim Besuch der Website, beim Erstellen eines Kontos\n"
-"oder bei der Interaktion mit diesen Inhalten werden personenbezogene Daten "
-"verarbeitet."
+"oder bei der Interaktion mit diesen Inhalten werden personenbezogene Daten verarbeitet."
 
 #: templates/legal/privacy_policy.html:69
 msgid "Categories of personal data"
@@ -3899,7 +3859,8 @@ msgstr "Bereitstellung und Betrieb der Website und ihrer Kernfunktionen"
 
 #: templates/legal/privacy_policy.html:80
 msgid "Creating and managing user accounts and saved content"
-msgstr "Erstellen und Verwalten von Benutzerkonten und gespeicherten Inhalten"
+msgstr ""
+"Erstellen und Verwalten von Benutzerkonten und gespeicherten Inhalten"
 
 #: templates/legal/privacy_policy.html:81
 msgid "Responding to contact requests and communication"
@@ -3908,7 +3869,8 @@ msgstr "Beantwortung von Kontaktanfragen und Kommunikation"
 #: templates/legal/privacy_policy.html:82
 msgid "Ensuring security and preventing misuse or attacks"
 msgstr ""
-"Gewährleistung der Sicherheit und Verhinderung von Missbrauch oder Angriffen"
+"Gewährleistung der Sicherheit und Verhinderung von Missbrauch oder "
+"Angriffen"
 
 #: templates/legal/privacy_policy.html:83
 msgid "Analyzing usage and improving our content and services"
@@ -3917,7 +3879,8 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:84
 msgid "Complying with legal obligations (e.g. retention duties)"
-msgstr "Einhaltung gesetzlicher Verpflichtungen (z.B. Aufbewahrungspflichten)"
+msgstr ""
+"Einhaltung gesetzlicher Verpflichtungen (z.B. Aufbewahrungspflichten)"
 
 #: templates/legal/privacy_policy.html:87
 msgid "Sources of personal data"
@@ -3930,7 +3893,8 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:90
 msgid "Automatically through website usage (server logs, technical data)"
-msgstr "Automatisch durch Website-Nutzung (Serverprotokolle, technische Daten)"
+msgstr ""
+"Automatisch durch Website-Nutzung (Serverprotokolle, technische Daten)"
 
 #: templates/legal/privacy_policy.html:91
 msgid "Third-party authentication providers (Google, GitHub)"
@@ -3951,13 +3915,11 @@ msgstr "Datenspeicherung"
 #: templates/legal/privacy_policy.html:97
 msgid ""
 "\n"
-"                Personal data is stored only for as long as necessary for "
-"the respective purpose:\n"
+"                Personal data is stored only for as long as necessary for the respective purpose:\n"
 "            "
 msgstr ""
 "\n"
-"Personenbezogene Daten werden nur so lange gespeichert, wie es für den "
-"jeweiligen Zweck erforderlich ist:"
+"Personenbezogene Daten werden nur so lange gespeichert, wie es für den jeweiligen Zweck erforderlich ist:"
 
 #: templates/legal/privacy_policy.html:102
 msgid "Server log data (IP address, timestamps): up to 30 days"
@@ -3985,8 +3947,8 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:109
 msgid ""
-"Consent logs (Klaro): stored for as long as required to prove lawful consent "
-"under applicable law."
+"Consent logs (Klaro): stored for as long as required to prove lawful "
+"consent under applicable law."
 msgstr ""
 "Zustimmungsprotokolle (Klaro): gespeichert so lange, wie es nach geltendem "
 "Recht erforderlich ist, um die rechtmäßige Zustimmung nach geltendem Recht "
@@ -4003,55 +3965,48 @@ msgstr "Erhebung und Speicherung personenbezogener Daten"
 #: templates/legal/privacy_policy.html:118
 msgid ""
 "\n"
-"                When you visit this website, information sent by your "
-"browser is automatically collected (e.g., IP\n"
+"                When you visit this website, information sent by your browser is automatically collected (e.g., IP\n"
 "                address,\n"
-"                date and time, pages viewed, browser used). These data are "
-"technically required to display the website\n"
+"                date and time, pages viewed, browser used). These data are technically required to display the website\n"
 "                correctly and serve the security of the system.\n"
 "            "
 msgstr ""
 "\n"
-"Beim Besuch dieser Webseite werden automatisch Informationen erfasst, die "
-"Ihr Browser sendet (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seiten, "
-"verwendeter Browser). Diese Daten sind technisch erforderlich, um die "
-"Webseite korrekt anzuzeigen und die Systemsicherheit zu gewährleisten."
+"Beim Besuch dieser Webseite werden automatisch Informationen erfasst, die Ihr Browser sendet (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seiten, verwendeter Browser). Diese Daten sind technisch erforderlich, um die Webseite korrekt anzuzeigen und die Systemsicherheit zu gewährleisten."
 
 #: templates/legal/privacy_policy.html:126
 msgid ""
 "The legal basis for processing technically necessary server requests and "
 "security logs is our legitimate interest in a secure, accessible website "
-"under Art. 6(1)(f) GDPR. Where processing is legally required, Art. 6(1)(c) "
-"GDPR applies."
+"under Art. 6(1)(f) GDPR. Where processing is legally required, Art. 6(1)(c)"
+" GDPR applies."
 msgstr ""
 "Rechtsgrundlage für die Verarbeitung technisch notwendiger Serveranfragen "
-"und Sicherheitsprotokolle ist unser berechtigtes Interesse an einer sicheren "
-"und zugänglichen Website gemäß Art. 6 Abs. 1 lit. f DSGVO. Soweit eine "
-"Verarbeitung gesetzlich vorgeschrieben ist, findet Art. 6 Abs. 1 lit. c "
-"DSGVO Anwendung."
+"und Sicherheitsprotokolle ist unser berechtigtes Interesse an einer "
+"sicheren und zugänglichen Website gemäß Art. 6 Abs. 1 lit. f DSGVO. Soweit "
+"eine Verarbeitung gesetzlich vorgeschrieben ist, findet Art. 6 Abs. 1 lit. "
+"c DSGVO Anwendung."
 
 #: templates/legal/privacy_policy.html:130
 msgid ""
 "\n"
-"                If you contact us by email, we store your details to process "
-"the request and for possible follow-up\n"
+"                If you contact us by email, we store your details to process the request and for possible follow-up\n"
 "                questions.\n"
 "            "
 msgstr ""
 "\n"
-"Wenn du uns per E-Mail kontaktierst, speichern wir deine Angaben zur "
-"Bearbeitung der Anfrage und für mögliche Anschlussfragen."
+"Wenn du uns per E-Mail kontaktierst, speichern wir deine Angaben zur Bearbeitung der Anfrage und für mögliche Anschlussfragen."
 
 #: templates/legal/privacy_policy.html:136
 msgid ""
-"We process contact requests on the basis of Art. 6(1)(f) GDPR (responding to "
-"enquiries), or Art. 6(1)(b) GDPR if the request concerns steps towards or "
-"performance of an agreement."
+"We process contact requests on the basis of Art. 6(1)(f) GDPR (responding "
+"to enquiries), or Art. 6(1)(b) GDPR if the request concerns steps towards "
+"or performance of an agreement."
 msgstr ""
 "Wir verarbeiten Kontaktanfragen auf der Grundlage von Art. 6 Abs. 1 lit. f "
 "DSGVO (Beantwortung von Anfragen) oder – sofern die Anfrage auf die "
-"Anbahnung oder Erfüllung eines Vertrags abzielt – auf der Grundlage von Art. "
-"6 Abs. 1 lit. b DSGVO."
+"Anbahnung oder Erfüllung eines Vertrags abzielt – auf der Grundlage von "
+"Art. 6 Abs. 1 lit. b DSGVO."
 
 #: templates/legal/privacy_policy.html:138
 msgid "Registration / User accounts"
@@ -4060,14 +4015,12 @@ msgstr "Registrierung / Benutzerkonten"
 #: templates/legal/privacy_policy.html:140
 msgid ""
 "\n"
-"                If you create a user account, we process your entered data "
-"(name, email address, password) solely for\n"
+"                If you create a user account, we process your entered data (name, email address, password) solely for\n"
 "                providing your account and managing your content.\n"
 "            "
 msgstr ""
 "\n"
-"Wenn Sie ein Benutzerkonto erstellen, verarbeiten wir Ihre eingegebenen "
-"Daten (Name, E-Mail-Adresse, Passwort) ausschließlich zum Zweck der\n"
+"Wenn Sie ein Benutzerkonto erstellen, verarbeiten wir Ihre eingegebenen Daten (Name, E-Mail-Adresse, Passwort) ausschließlich zum Zweck der\n"
 "Bereitstellung Ihres Kontos und der Verwaltung Ihrer Inhalte."
 
 #: templates/legal/privacy_policy.html:146
@@ -4077,10 +4030,10 @@ msgid ""
 "applicable, requires its own legal basis."
 msgstr ""
 "Die mit einem Nutzerkonto verbundene Datenverarbeitung, die zur "
-"Bereitstellung des angeforderten Nutzerkontos erforderlich ist, stützt sich "
-"auf Art. 6 Abs. 1 lit. b DSGVO. Für darüber hinausgehende "
-"Verarbeitungsvorgänge ist gegebenenfalls eine eigenständige Rechtsgrundlage "
-"erforderlich."
+"Bereitstellung des angeforderten Nutzerkontos erforderlich ist, stützt sich"
+" auf Art. 6 Abs. 1 lit. b DSGVO. Für darüber hinausgehende "
+"Verarbeitungsvorgänge ist gegebenenfalls eine eigenständige Rechtsgrundlage"
+" erforderlich."
 
 #: templates/legal/privacy_policy.html:148
 msgid "Google Sign-In (Social Login)"
@@ -4089,17 +4042,13 @@ msgstr "Google-Anmeldung (Social Login)"
 #: templates/legal/privacy_policy.html:150
 msgid ""
 "\n"
-"                On this website you can log in or create an account using "
-"your Google account (\"Google Sign-In\").\n"
-"                The provider of this service is Google Ireland Limited, "
-"Gordon House, Barrow Street, Dublin 4, Ireland.\n"
+"                On this website you can log in or create an account using your Google account (\"Google Sign-In\").\n"
+"                The provider of this service is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.\n"
 "            "
 msgstr ""
 "\n"
-"Auf dieser Webseite können Sie sich mit Ihrem Google-Konto anmelden oder ein "
-"Konto erstellen („Google-Anmeldung“).\n"
-"Anbieter dieses Dienstes ist Google Ireland Limited, Gordon House, Barrow "
-"Street, Dublin 4, Irland."
+"Auf dieser Webseite können Sie sich mit Ihrem Google-Konto anmelden oder ein Konto erstellen („Google-Anmeldung“).\n"
+"Anbieter dieses Dienstes ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland."
 
 #: templates/legal/privacy_policy.html:156
 #: templates/legal/privacy_policy.html:210
@@ -4109,17 +4058,12 @@ msgstr "Verarbeitete Daten"
 #: templates/legal/privacy_policy.html:157
 msgid ""
 "\n"
-"                We receive from Google your name, email address and a unique "
-"Google user ID. This data is used solely to\n"
-"                create and manage your user account on MentoroAI and to "
-"authenticate you when you log in.\n"
+"                We receive from Google your name, email address and a unique Google user ID. This data is used solely to\n"
+"                create and manage your user account on MentoroAI and to authenticate you when you log in.\n"
 "            "
 msgstr ""
 "\n"
-"Wir erhalten von Google Ihren Namen, Ihre E-Mail-Adresse und eine eindeutige "
-"Google-Nutzer-ID. Diese Daten werden ausschließlich dazu verwendet, Ihr "
-"Benutzerkonto bei MentoroAI zu erstellen und zu verwalten sowie Sie beim "
-"Anmelden zu authentifizieren."
+"Wir erhalten von Google Ihren Namen, Ihre E-Mail-Adresse und eine eindeutige Google-Nutzer-ID. Diese Daten werden ausschließlich dazu verwendet, Ihr Benutzerkonto bei MentoroAI zu erstellen und zu verwalten sowie Sie beim Anmelden zu authentifizieren."
 
 #: templates/legal/privacy_policy.html:163
 #: templates/legal/privacy_policy.html:217
@@ -4130,18 +4074,16 @@ msgstr "Zweck"
 #: templates/legal/privacy_policy.html:218
 msgid ""
 "\n"
-"                Providing a convenient and secure login option and managing "
-"your user account.\n"
+"                Providing a convenient and secure login option and managing your user account.\n"
 "            "
 msgstr ""
 "\n"
-"Wir bieten Ihnen eine komfortable und sichere Anmeldemöglichkeit und "
-"ermöglichen die Verwaltung Ihres Benutzerkontos."
+"Wir bieten Ihnen eine komfortable und sichere Anmeldemöglichkeit und ermöglichen die Verwaltung Ihres Benutzerkontos."
 
 #: templates/legal/privacy_policy.html:169
 #: templates/legal/privacy_policy.html:223
-#: templates/legal/privacy_policy.html:321
-#: templates/legal/privacy_policy.html:344
+#: templates/legal/privacy_policy.html:323
+#: templates/legal/privacy_policy.html:346
 msgid "Legal basis"
 msgstr "Rechtsgrundlage"
 
@@ -4149,16 +4091,11 @@ msgstr "Rechtsgrundlage"
 #: templates/legal/privacy_policy.html:224
 msgid ""
 "\n"
-"                Art. 6(1)(b) GDPR insofar as the data are necessary to "
-"provide the account login selected by you. Any additional processing "
-"requiring consent is based on Art. 6(1)(a) GDPR.\n"
+"                Art. 6(1)(b) GDPR insofar as the data are necessary to provide the account login selected by you. Any additional processing requiring consent is based on Art. 6(1)(a) GDPR.\n"
 "            "
 msgstr ""
 "\n"
-"Art. 6 Abs. 1 lit. b DSGVO, soweit die Daten für die Bereitstellung des von "
-"Ihnen gewählten Account-Logins erforderlich sind. Jede darüber hinausgehende "
-"Verarbeitung, die eine Einwilligung erfordert, beruht auf Art. 6 Abs. 1 lit. "
-"a DSGVO."
+"Art. 6 Abs. 1 lit. b DSGVO, soweit die Daten für die Bereitstellung des von Ihnen gewählten Account-Logins erforderlich sind. Jede darüber hinausgehende Verarbeitung, die eine Einwilligung erfordert, beruht auf Art. 6 Abs. 1 lit. a DSGVO."
 
 #: templates/legal/privacy_policy.html:175
 #: templates/legal/privacy_policy.html:229
@@ -4168,23 +4105,19 @@ msgstr "Datenspeicherung und -löschung"
 #: templates/legal/privacy_policy.html:176
 msgid ""
 "\n"
-"                We store the data received from Google as long as your user "
-"account exists. If you delete your account,\n"
+"                We store the data received from Google as long as your user account exists. If you delete your account,\n"
 "                this\n"
-"                data will be deleted unless statutory retention periods "
-"require longer storage.\n"
+"                data will be deleted unless statutory retention periods require longer storage.\n"
 "            "
 msgstr ""
 "\n"
-"Wir speichern die von Google erhaltenen Daten, solange Ihr Nutzerkonto "
-"besteht. Wenn Sie Ihr Konto löschen,\n"
-"werden diese Daten gelöscht, es sei denn, gesetzliche Aufbewahrungsfristen "
-"erfordern eine längere Speicherung."
+"Wir speichern die von Google erhaltenen Daten, solange Ihr Nutzerkonto besteht. Wenn Sie Ihr Konto löschen,\n"
+"werden diese Daten gelöscht, es sei denn, gesetzliche Aufbewahrungsfristen erfordern eine längere Speicherung."
 
 #: templates/legal/privacy_policy.html:183
 #: templates/legal/privacy_policy.html:236
-#: templates/legal/privacy_policy.html:328
-#: templates/legal/privacy_policy.html:347
+#: templates/legal/privacy_policy.html:330
+#: templates/legal/privacy_policy.html:349
 msgid "Data transfer"
 msgstr "Datenübermittlung"
 
@@ -4199,26 +4132,20 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:189
 #: templates/legal/privacy_policy.html:242
-#: templates/legal/privacy_policy.html:353
+#: templates/legal/privacy_policy.html:355
 msgid ""
 "\n"
-"                Where data is transferred to countries outside the European "
-"Union for which no adequacy\n"
-"                decision of the European Commission exists, we implement "
-"appropriate safeguards such as\n"
-"                standard contractual clauses in accordance with Art. 46 GDPR "
-"and, where necessary,\n"
-"                additional technical and organisational measures to protect "
-"your data.\n"
+"                Where data is transferred to countries outside the European Union for which no adequacy\n"
+"                decision of the European Commission exists, we implement appropriate safeguards such as\n"
+"                standard contractual clauses in accordance with Art. 46 GDPR and, where necessary,\n"
+"                additional technical and organisational measures to protect your data.\n"
 "            "
 msgstr ""
 "\n"
-"Bei Datenübermittlungen in Länder außerhalb der Europäischen Union, für die "
-"keine Angemessenheitsentscheidung\n"
+"Bei Datenübermittlungen in Länder außerhalb der Europäischen Union, für die keine Angemessenheitsentscheidung\n"
 "der Europäischen Kommission vorliegt, setzen wir geeignete Garantien wie\n"
 "Standardvertragsklauseln gemäß Art. 46 DSGVO und, falls erforderlich,\n"
-"zusätzliche technische und organisatorische Maßnahmen zum Schutz Ihrer Daten "
-"ein."
+"zusätzliche technische und organisatorische Maßnahmen zum Schutz Ihrer Daten ein."
 
 #: templates/legal/privacy_policy.html:198
 #: templates/legal/privacy_policy.html:250
@@ -4232,59 +4159,44 @@ msgstr "GitHub-Anmeldung (Social Login)"
 #: templates/legal/privacy_policy.html:204
 msgid ""
 "\n"
-"                You can also log in or create an account using your GitHub "
-"account (\"GitHub Sign-In\").\n"
-"                The provider of this service is GitHub, Inc., 88 Colin P. "
-"Kelly Jr. Street, San Francisco, CA 94107, USA.\n"
+"                You can also log in or create an account using your GitHub account (\"GitHub Sign-In\").\n"
+"                The provider of this service is GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.\n"
 "            "
 msgstr ""
 "\n"
-"Sie können sich auch mit Ihrem GitHub-Konto anmelden oder ein Konto "
-"erstellen („GitHub-Anmeldung“).\n"
-"Anbieter dieses Dienstes ist GitHub, Inc., 88 Colin P. Kelly Jr. Street, San "
-"Francisco, CA 94107, USA."
+"Sie können sich auch mit Ihrem GitHub-Konto anmelden oder ein Konto erstellen („GitHub-Anmeldung“).\n"
+"Anbieter dieses Dienstes ist GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA."
 
 #: templates/legal/privacy_policy.html:211
 msgid ""
 "\n"
-"                We receive from GitHub your username, email address and a "
-"unique GitHub user ID.\n"
-"                This data is used solely to create and manage your user "
-"account on MentoroAI and to authenticate you when you log in.\n"
+"                We receive from GitHub your username, email address and a unique GitHub user ID.\n"
+"                This data is used solely to create and manage your user account on MentoroAI and to authenticate you when you log in.\n"
 "            "
 msgstr ""
 "\n"
-"Wir erhalten von GitHub Ihren Benutzernamen, Ihre E-Mail-Adresse und eine "
-"eindeutige GitHub-Benutzer-ID.\n"
-"Diese Daten werden ausschließlich dazu verwendet, Ihr Benutzerkonto bei "
-"MentoroAI zu erstellen und zu verwalten und Sie bei der Anmeldung zu "
-"authentifizieren."
+"Wir erhalten von GitHub Ihren Benutzernamen, Ihre E-Mail-Adresse und eine eindeutige GitHub-Benutzer-ID.\n"
+"Diese Daten werden ausschließlich dazu verwendet, Ihr Benutzerkonto bei MentoroAI zu erstellen und zu verwalten und Sie bei der Anmeldung zu authentifizieren."
 
 #: templates/legal/privacy_policy.html:230
 msgid ""
 "\n"
-"                We store the data received from GitHub as long as your "
-"account exists. If you delete your account,\n"
-"                this data will be deleted unless statutory retention periods "
-"require longer storage.\n"
+"                We store the data received from GitHub as long as your account exists. If you delete your account,\n"
+"                this data will be deleted unless statutory retention periods require longer storage.\n"
 "            "
 msgstr ""
 "\n"
-"Wir speichern die von GitHub erhaltenen Daten, solange Ihr Konto besteht. "
-"Wenn Sie Ihr Konto löschen,\n"
-"werden diese Daten gelöscht, sofern keine gesetzlichen Aufbewahrungsfristen "
-"eine längere Speicherung erfordern."
+"Wir speichern die von GitHub erhaltenen Daten, solange Ihr Konto besteht. Wenn Sie Ihr Konto löschen,\n"
+"werden diese Daten gelöscht, sofern keine gesetzlichen Aufbewahrungsfristen eine längere Speicherung erfordern."
 
 #: templates/legal/privacy_policy.html:237
 msgid ""
 "\n"
-"                GitHub Inc. is located in the United States. Data may "
-"therefore be transferred to servers outside the EU.\n"
+"                GitHub Inc. is located in the United States. Data may therefore be transferred to servers outside the EU.\n"
 "            "
 msgstr ""
 "\n"
-"GitHub Inc. hat seinen Sitz in den Vereinigten Staaten. Daten können daher "
-"auf Server außerhalb der EU übertragen werden."
+"GitHub Inc. hat seinen Sitz in den Vereinigten Staaten. Daten können daher auf Server außerhalb der EU übertragen werden."
 
 #: templates/legal/privacy_policy.html:255
 msgid "Cookies, tracking and consent management"
@@ -4297,275 +4209,196 @@ msgstr "Cookies und Tracking-Technologien"
 #: templates/legal/privacy_policy.html:259
 msgid ""
 "\n"
-"                This website uses cookies to ensure technical functionality "
-"and, after your explicit consent, to analyze\n"
-"                usage behaviour. The storage and evaluation of non-essential "
-"cookies only takes place with your prior\n"
-"                consent in accordance with Art. 6(1)(a) GDPR. Technically "
-"necessary cookies are processed on the basis\n"
-"                of our legitimate interest in the secure and stable "
-"operation of the website (Art. 6(1)(f) GDPR).\n"
-"                Consent is managed through the consent management platform "
-"Klaro by KIProtect.\n"
+"                This website uses cookies to ensure technical functionality and, after your explicit consent, to analyze\n"
+"                usage behaviour. The storage and evaluation of non-essential cookies only takes place with your prior\n"
+"                consent in accordance with Art. 6(1)(a) GDPR. Technically necessary cookies are processed on the basis\n"
+"                of our legitimate interest in the secure and stable operation of the website (Art. 6(1)(f) GDPR).\n"
+"                Consent is managed through the consent management platform Klaro by KIProtect.\n"
 "            "
 msgstr ""
 "\n"
-"Diese Website verwendet Cookies, um die technische Funktionalität "
-"sicherzustellen und nach Ihrer ausdrücklichen Zustimmung das\n"
-"Nutzungsverhalten zu analysieren. Die Speicherung und Auswertung nicht "
-"unbedingt erforderlicher Cookies erfolgt nur mit Ihrer vorherigen\n"
-"Zustimmung gemäß Art. 6 Abs. 1 lit. a DSGVO. Technisch erforderliche Cookies "
-"werden auf Grundlage\n"
-"unseres berechtigten Interesses an einem sicheren und stabilen Betrieb der "
-"Website verarbeitet (Art. 6 Abs. 1 lit. f DSGVO).\n"
-"Die Einwilligung wird über die Einwilligungsmanagement-Plattform Klaro von "
-"KIProtect verwaltet."
+"Diese Website verwendet Cookies, um die technische Funktionalität sicherzustellen und nach Ihrer ausdrücklichen Zustimmung das\n"
+"Nutzungsverhalten zu analysieren. Die Speicherung und Auswertung nicht unbedingt erforderlicher Cookies erfolgt nur mit Ihrer vorherigen\n"
+"Zustimmung gemäß Art. 6 Abs. 1 lit. a DSGVO. Technisch erforderliche Cookies werden auf Grundlage\n"
+"unseres berechtigten Interesses an einem sicheren und stabilen Betrieb der Website verarbeitet (Art. 6 Abs. 1 lit. f DSGVO).\n"
+"Die Einwilligung wird über die Einwilligungsmanagement-Plattform Klaro von KIProtect verwaltet."
 
 #: templates/legal/privacy_policy.html:268
 msgid ""
 "\n"
-"                Technically necessary cookies include in particular session "
-"and security cookies\n"
-"                (such as \"sessionid\" and \"csrftoken\") as well as cookies "
-"required for navigation,\n"
-"                language selection and consent management (for example "
-"\"django_language\",\n"
+"                Technically necessary cookies include in particular session and security cookies\n"
+"                (such as \"sessionid\" and \"csrftoken\") as well as cookies required for navigation,\n"
+"                language selection and consent management (for example \"django_language\",\n"
 "                \"htmx-current-path-for-history\" and \"CookieConsent\").\n"
-"                Your selected light or dark theme is not stored in a cookie "
-"but locally in your\n"
-"                browser via localStorage (key \"mentoroai-theme\") and is "
-"not transmitted to us.\n"
-"                Details on the individual cookies, their purposes, "
-"categories and storage periods\n"
+"                Your selected light or dark theme is not stored in a cookie but locally in your\n"
+"                browser via localStorage (key \"mentoroai-theme\") and is not transmitted to us.\n"
+"                Details on the individual cookies, their purposes, categories and storage periods\n"
 "                can be found in our Cookie Policy.\n"
 "            "
 msgstr ""
 "\n"
-"Technisch notwendige Cookies umfassen insbesondere Sitzungs- und Sicherheits-"
-"Cookies (wie „sessionid“ und „csrftoken“) sowie Cookies, die für die "
-"Navigation,\n"
-"die Sprachauswahl und die Einwilligungsverwaltung erforderlich sind (z. B. "
-"„django_language“, „htmx-current-path-for-history“ und „CookieConsent“).\n"
-"Ihr ausgewähltes helles oder dunkles Design wird nicht in einem Cookie, "
-"sondern lokal in Ihrem Browser über localStorage (Schlüssel „mentoroai-"
-"theme“) gespeichert und nicht an uns übermittelt.\n"
-"Details zu den einzelnen Cookies, ihren Zwecken, Kategorien und "
-"Speicherdauern finden Sie in unserer Cookie-Richtlinie."
+"Technisch notwendige Cookies umfassen insbesondere Sitzungs- und Sicherheits-Cookies (wie „sessionid“ und „csrftoken“) sowie Cookies, die für die Navigation,\n"
+"die Sprachauswahl und die Einwilligungsverwaltung erforderlich sind (z. B. „django_language“, „htmx-current-path-for-history“ und „CookieConsent“).\n"
+"Ihr ausgewähltes helles oder dunkles Design wird nicht in einem Cookie, sondern lokal in Ihrem Browser über localStorage (Schlüssel „mentoroai-theme“) gespeichert und nicht an uns übermittelt.\n"
+"Details zu den einzelnen Cookies, ihren Zwecken, Kategorien und Speicherdauern finden Sie in unserer Cookie-Richtlinie."
 
 #: templates/legal/privacy_policy.html:285
 msgid ""
 "\n"
-"                What you write, paste or import in the Prompt Studio is "
-"processed only in your browser. It is not\n"
-"                sent to MentoroAI or to an AI provider. By default nothing "
-"is kept: when you close or reload the\n"
-"                page, your text is gone. We do not load Google Tag Manager "
-"or Google Analytics on this page.\n"
+"                What you write, paste or import in the Prompt Studio is processed only in your browser. It is not\n"
+"                sent to MentoroAI or to an AI provider. By default nothing is kept: when you close or reload the\n"
+"                page, your text is gone. We do not load Google Tag Manager or Google Analytics on this page.\n"
 "            "
 msgstr ""
 "\n"
-"Was Sie im Prompt Studio schreiben, einfügen oder importieren, wird "
-"ausschließlich in Ihrem Browser verarbeitet. Es wird weder an MentoroAI noch "
-"an einen KI-Anbieter übermittelt. Standardmäßig wird nichts aufbewahrt: Wenn "
-"Sie die Seite schließen oder neu laden, ist Ihr Text weg. Google Tag Manager "
-"und Google Analytics laden wir auf dieser Seite nicht."
+"Was Sie im Prompt Studio schreiben, einfügen oder importieren, wird ausschließlich in Ihrem Browser verarbeitet. Es wird weder an MentoroAI noch an einen KI-Anbieter übermittelt. Standardmäßig wird nichts aufbewahrt: Wenn Sie die Seite schließen oder neu laden, ist Ihr Text weg. Google Tag Manager und Google Analytics laden wir auf dieser Seite nicht."
 
 #: templates/legal/privacy_policy.html:292
 msgid ""
 "\n"
-"                Only if you decide to save a project on your device do we "
-"store it in your browser via localStorage\n"
-"                (key \"mentoroai-prompt-studio\"). We cannot access it. It "
-"stays there until you delete individual projects\n"
-"                or all of them in the Prompt Studio, or remove the website "
-"data in your browser settings. Everyone\n"
-"                who uses the same browser profile can read it.\n"
+"                Only if you decide to save a project on your device do we store it in your browser via localStorage\n"
+"                (key \"mentoroai-prompt-studio\"). Before that, your browser encrypts it with a password you choose. The\n"
+"                password is not stored and not sent to us, so we cannot restore it. Other pages of this website, where\n"
+"                Google Tag Manager can be active, share this storage. Without the password they see only that\n"
+"                encrypted projects exist, how many and how large. It stays there until you delete individual projects\n"
+"                or all of them in the Prompt Studio, or remove the website data in your browser settings.\n"
 "            "
 msgstr ""
 "\n"
-"Nur wenn Sie sich entscheiden, ein Projekt auf Ihrem Gerät zu speichern, "
-"legen wir es über localStorage in Ihrem Browser ab (Schlüssel „mentoroai-"
-"prompt-studio“). Wir haben darauf keinen Zugriff. Es bleibt dort, bis Sie im "
-"Prompt Studio einzelne oder alle Projekte löschen oder die Website-Daten in "
-"Ihren Browsereinstellungen entfernen. Alle, die dasselbe Browserprofil "
-"verwenden, können es lesen."
+"Nur wenn Sie sich entscheiden, ein Projekt auf Ihrem Gerät zu speichern, legen wir es über localStorage in Ihrem Browser ab (Schlüssel „mentoroai-prompt-studio“). Zuvor verschlüsselt Ihr Browser es mit einem von Ihnen gewählten Passwort. Das Passwort wird weder gespeichert noch an uns gesendet, daher können wir es nicht wiederherstellen. Andere Seiten dieser Website, auf denen der Google Tag Manager aktiv sein kann, nutzen denselben Speicher. Ohne das Passwort ist dort nur erkennbar, dass verschlüsselte Projekte vorhanden sind, wie viele und wie groß. Der Eintrag bleibt bestehen, bis Sie einzelne oder alle Projekte im Prompt Studio löschen oder die Websitedaten in Ihren Browsereinstellungen entfernen.\n"
+"            "
 
-#: templates/legal/privacy_policy.html:300
+#: templates/legal/privacy_policy.html:302
 msgid "Consent management (Klaro)"
 msgstr "Einwilligungsmanagement (Klaro)"
 
-#: templates/legal/privacy_policy.html:302
+#: templates/legal/privacy_policy.html:304
 msgid ""
 "\n"
-"                We use the consent management platform Klaro by KIProtect to "
-"obtain and manage legally required\n"
-"                cookie consent. Klaro stores cookies that document your "
-"consent status and block all non-essential\n"
-"                cookies until you consent. Where necessary, processing to "
-"document and respect your privacy choices is based on Art. 6(1)(c) GDPR and "
-"Art. 6(1)(f) GDPR, as applicable.\n"
+"                We use the consent management platform Klaro by KIProtect to obtain and manage legally required\n"
+"                cookie consent. Klaro stores cookies that document your consent status and block all non-essential\n"
+"                cookies until you consent. Where necessary, processing to document and respect your privacy choices is based on Art. 6(1)(c) GDPR and Art. 6(1)(f) GDPR, as applicable.\n"
 "            "
 msgstr ""
 "\n"
-"Wir setzen die Consent-Management-Plattform „Klaro“ von KIProtect ein, um "
-"die gesetzlich erforderliche Einwilligung in die Verwendung von Cookies "
-"einzuholen und zu verwalten. Klaro speichert Cookies, die Ihren "
-"Einwilligungsstatus dokumentieren, und blockiert alle nicht unbedingt "
-"erforderlichen Cookies, bis Sie Ihre Einwilligung erteilen. Soweit "
-"erforderlich, erfolgt die Datenverarbeitung zur Dokumentation und "
-"Berücksichtigung Ihrer datenschutzbezogenen Entscheidungen auf Grundlage von "
-"Art. 6 Abs. 1 lit. c DSGVO beziehungsweise Art. 6 Abs. 1 lit. f DSGVO."
+"Wir setzen die Consent-Management-Plattform „Klaro“ von KIProtect ein, um die gesetzlich erforderliche Einwilligung in die Verwendung von Cookies einzuholen und zu verwalten. Klaro speichert Cookies, die Ihren Einwilligungsstatus dokumentieren, und blockiert alle nicht unbedingt erforderlichen Cookies, bis Sie Ihre Einwilligung erteilen. Soweit erforderlich, erfolgt die Datenverarbeitung zur Dokumentation und Berücksichtigung Ihrer datenschutzbezogenen Entscheidungen auf Grundlage von Art. 6 Abs. 1 lit. c DSGVO beziehungsweise Art. 6 Abs. 1 lit. f DSGVO."
 
-#: templates/legal/privacy_policy.html:309
+#: templates/legal/privacy_policy.html:311
 msgid "Google Tag Manager"
 msgstr "Google Tag Manager"
 
-#: templates/legal/privacy_policy.html:311
+#: templates/legal/privacy_policy.html:313
 msgid ""
 "\n"
-"                We use Google Tag Manager to manage and deploy website tags "
-"(e.g., Google Analytics).\n"
-"                Google Tag Manager itself does not typically set cookies and "
-"does not create user profiles.\n"
-"                When loading the Tag Manager, technical information (such as "
-"IP address and device information) may be transmitted to\n"
+"                We use Google Tag Manager to manage and deploy website tags (e.g., Google Analytics).\n"
+"                Google Tag Manager itself does not typically set cookies and does not create user profiles.\n"
+"                When loading the Tag Manager, technical information (such as IP address and device information) may be transmitted to\n"
 "                Google.\n"
-"                The execution of non-essential tags is controlled by your "
-"consent via Klaro and Google Consent Mode v2.\n"
+"                The execution of non-essential tags is controlled by your consent via Klaro and Google Consent Mode v2.\n"
 "            "
 msgstr ""
 "\n"
-"Wir verwenden Google Tag Manager, um Website-Tags (z. B. Google Analytics) "
-"zu verwalten und einzusetzen.\n"
-"Google Tag Manager selbst setzt in der Regel keine Cookies und erstellt "
-"keine Nutzerprofile.\n"
-"Beim Laden des Tag Managers können technische Informationen (wie IP-Adresse "
-"und Geräteinformationen) an Google übertragen werden.\n"
-"Die Ausführung nicht essenzieller Tags wird durch Ihre Zustimmung über Klaro "
-"und Google Consent Mode v2 gesteuert."
+"Wir verwenden Google Tag Manager, um Website-Tags (z. B. Google Analytics) zu verwalten und einzusetzen.\n"
+"Google Tag Manager selbst setzt in der Regel keine Cookies und erstellt keine Nutzerprofile.\n"
+"Beim Laden des Tag Managers können technische Informationen (wie IP-Adresse und Geräteinformationen) an Google übertragen werden.\n"
+"Die Ausführung nicht essenzieller Tags wird durch Ihre Zustimmung über Klaro und Google Consent Mode v2 gesteuert."
 
-#: templates/legal/privacy_policy.html:322
+#: templates/legal/privacy_policy.html:324
 msgid ""
 "\n"
-"                The legal basis depends on the actual tag-loading "
-"configuration and the processing involved. Any non-essential access to your "
-"device requires consent under § 25 TDDDG; subsequent analytics processing is "
-"based on Art. 6(1)(a) GDPR. Technically necessary processing may be based on "
-"Art. 6(1)(f) GDPR if its requirements are satisfied.\n"
+"                The legal basis depends on the actual tag-loading configuration and the processing involved. Any non-essential access to your device requires consent under § 25 TDDDG; subsequent analytics processing is based on Art. 6(1)(a) GDPR. Technically necessary processing may be based on Art. 6(1)(f) GDPR if its requirements are satisfied.\n"
 "            "
 msgstr ""
 "\n"
-"Die Rechtsgrundlage hängt von der konkreten Konfiguration der Tag-Einbindung "
-"sowie der damit verbundenen Datenverarbeitung ab. Jeder nicht unbedingt "
-"erforderliche Zugriff auf Ihr Endgerät bedarf einer Einwilligung gemäß § 25 "
-"TDDDG; die nachgelagerte Analyse-Verarbeitung stützt sich auf Art. 6 Abs. 1 "
-"lit. a DSGVO. Technisch notwendige Verarbeitungsvorgänge können auf Art. 6 "
-"Abs. 1 lit. f DSGVO gestützt werden, sofern die entsprechenden "
-"Voraussetzungen erfüllt sind."
+"Die Rechtsgrundlage hängt von der konkreten Konfiguration der Tag-Einbindung sowie der damit verbundenen Datenverarbeitung ab. Jeder nicht unbedingt erforderliche Zugriff auf Ihr Endgerät bedarf einer Einwilligung gemäß § 25 TDDDG; die nachgelagerte Analyse-Verarbeitung stützt sich auf Art. 6 Abs. 1 lit. a DSGVO. Technisch notwendige Verarbeitungsvorgänge können auf Art. 6 Abs. 1 lit. f DSGVO gestützt werden, sofern die entsprechenden Voraussetzungen erfüllt sind."
 
-#: templates/legal/privacy_policy.html:329
-#: templates/legal/privacy_policy.html:348
+#: templates/legal/privacy_policy.html:331
+#: templates/legal/privacy_policy.html:350
 msgid ""
 "\n"
-"                Data may be transferred to Google LLC in the United States. "
-"Google participates in the EU–US Data Privacy Framework.\n"
+"                Data may be transferred to Google LLC in the United States. Google participates in the EU–US Data Privacy Framework.\n"
 "            "
 msgstr ""
 "\n"
-"Daten können an Google LLC in den Vereinigten Staaten übertragen werden. "
-"Google beteiligt sich am EU-US-Datenschutzrahmen."
+"Daten können an Google LLC in den Vereinigten Staaten übertragen werden. Google beteiligt sich am EU-US-Datenschutzrahmen."
 
-#: templates/legal/privacy_policy.html:334
+#: templates/legal/privacy_policy.html:336
 msgid "Google Analytics 4"
 msgstr "Google Analytics 4"
 
-#: templates/legal/privacy_policy.html:336
+#: templates/legal/privacy_policy.html:338
 msgid ""
 "\n"
-"                If you give your consent to the “Statistics” category, we "
-"use Google Analytics 4 to analyze website usage.\n"
+"                If you give your consent to the “Statistics” category, we use Google Analytics 4 to analyze website usage.\n"
 "                We deploy Google Analytics 4 via Google Tag Manager.\n"
-"                Google Analytics 4 works with pseudonymized identifiers and "
-"does not store full IP addresses.\n"
-"                Google Consent Mode v2 ensures that no Analytics cookies are "
-"set before consent is given.\n"
+"                Google Analytics 4 works with pseudonymized identifiers and does not store full IP addresses.\n"
+"                Google Consent Mode v2 ensures that no Analytics cookies are set before consent is given.\n"
 "            "
 msgstr ""
 "\n"
-"Wenn Sie Ihre Einwilligung zur Kategorie „Statistiken“ geben, verwenden wir "
-"Google Analytics 4 zur Analyse der Website-Nutzung.\n"
+"Wenn Sie Ihre Einwilligung zur Kategorie „Statistiken“ geben, verwenden wir Google Analytics 4 zur Analyse der Website-Nutzung.\n"
 "Wir setzen Google Analytics 4 über den Google Tag Manager ein.\n"
-"Google Analytics 4 arbeitet mit pseudonymisierten Identifikatoren und "
-"speichert keine vollständigen IP-Adressen.\n"
-"Der Google Consent Mode v2 stellt sicher, dass vor der Einwilligung keine "
-"Analytics-Cookies gesetzt werden."
+"Google Analytics 4 arbeitet mit pseudonymisierten Identifikatoren und speichert keine vollständigen IP-Adressen.\n"
+"Der Google Consent Mode v2 stellt sicher, dass vor der Einwilligung keine Analytics-Cookies gesetzt werden."
 
-#: templates/legal/privacy_policy.html:344
+#: templates/legal/privacy_policy.html:346
 msgid "Your consent under Art. 6(1)(a) GDPR."
 msgstr "Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO."
 
-#: templates/legal/privacy_policy.html:363
+#: templates/legal/privacy_policy.html:365
 msgid "Your rights"
 msgstr "Ihre Rechte"
 
-#: templates/legal/privacy_policy.html:365
+#: templates/legal/privacy_policy.html:367
 msgid "Access to your stored data"
 msgstr "Auskunft über deine gespeicherten Daten"
 
-#: templates/legal/privacy_policy.html:366
+#: templates/legal/privacy_policy.html:368
 msgid "Rectification of inaccurate data"
 msgstr "Berichtigung unrichtiger Daten"
 
-#: templates/legal/privacy_policy.html:367
+#: templates/legal/privacy_policy.html:369
 msgid "Erasure ('right to be forgotten')"
 msgstr "Löschung ('Recht, vergessen zu werden')"
 
-#: templates/legal/privacy_policy.html:368
+#: templates/legal/privacy_policy.html:370
 msgid "Restriction of processing"
 msgstr "Einschränkung der Verarbeitung"
 
-#: templates/legal/privacy_policy.html:369
+#: templates/legal/privacy_policy.html:371
 msgid "Data portability"
 msgstr "Datenübertragbarkeit"
 
-#: templates/legal/privacy_policy.html:370
+#: templates/legal/privacy_policy.html:372
 msgid "Objection to processing"
 msgstr "Widerspruch gegen die Verarbeitung"
 
-#: templates/legal/privacy_policy.html:373
+#: templates/legal/privacy_policy.html:375
 msgid "Withdrawal of consent and objection"
 msgstr "Widerruf der Einwilligung und des Widerspruchs"
 
-#: templates/legal/privacy_policy.html:375
+#: templates/legal/privacy_policy.html:377
 msgid ""
 "\n"
-"                You may withdraw your consent at any time with effect for "
-"the future.\n"
-"                You can do so via the Klaro consent dialog or by contacting "
-"us by email.\n"
-"                The lawfulness of processing carried out before the "
-"withdrawal remains unaffected.\n"
+"                You may withdraw your consent at any time with effect for the future.\n"
+"                You can do so via the Klaro consent dialog or by contacting us by email.\n"
+"                The lawfulness of processing carried out before the withdrawal remains unaffected.\n"
 "            "
 msgstr ""
 "\n"
-"Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft "
-"widerrufen.\n"
-"Dies können Sie über den Klaro-Einwilligungsdialog oder durch eine E-Mail an "
-"uns tun.\n"
-"Die Rechtmäßigkeit der vor dem Widerruf erfolgten Verarbeitung bleibt davon "
-"unberührt."
+"Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.\n"
+"Dies können Sie über den Klaro-Einwilligungsdialog oder durch eine E-Mail an uns tun.\n"
+"Die Rechtmäßigkeit der vor dem Widerruf erfolgten Verarbeitung bleibt davon unberührt."
 
-#: templates/legal/privacy_policy.html:382
+#: templates/legal/privacy_policy.html:384
 msgid "Right to lodge a complaint"
 msgstr "Recht auf Beschwerde"
 
-#: templates/legal/privacy_policy.html:384
+#: templates/legal/privacy_policy.html:386
 msgid ""
 "\n"
-"                You have the right to lodge a complaint with a supervisory "
-"authority,\n"
-"                in particular in the EU member state of your habitual "
-"residence,\n"
+"                You have the right to lodge a complaint with a supervisory authority,\n"
+"                in particular in the EU member state of your habitual residence,\n"
 "                place of work or place of the alleged infringement.\n"
 "            "
 msgstr ""
@@ -4574,122 +4407,102 @@ msgstr ""
 "insbesondere in dem EU-Mitgliedstaat Ihres gewöhnlichen Aufenthalts,\n"
 "Ihres Arbeitsplatzes oder des Ortes der mutmaßlichen Rechtsverletzung."
 
-#: templates/legal/privacy_policy.html:392
+#: templates/legal/privacy_policy.html:394
 msgid "Data security"
 msgstr "Datensicherheit"
 
-#: templates/legal/privacy_policy.html:394
+#: templates/legal/privacy_policy.html:396
 msgid ""
 "\n"
-"                We use technical and organizational measures to protect your "
-"data against manipulation, loss, or\n"
-"                unauthorized access. These measures are continuously adapted "
-"in line with technological developments.\n"
+"                We use technical and organizational measures to protect your data against manipulation, loss, or\n"
+"                unauthorized access. These measures are continuously adapted in line with technological developments.\n"
 "            "
 msgstr ""
 "\n"
-"Wir setzen technische und organisatorische Maßnahmen ein, um Ihre Daten vor "
-"Manipulation, Verlust oder unberechtigtem Zugriff zu schützen.\n"
-"Diese Maßnahmen werden fortlaufend an die technologischen Entwicklungen "
-"angepasst."
+"Wir setzen technische und organisatorische Maßnahmen ein, um Ihre Daten vor Manipulation, Verlust oder unberechtigtem Zugriff zu schützen.\n"
+"Diese Maßnahmen werden fortlaufend an die technologischen Entwicklungen angepasst."
 
-#: templates/legal/privacy_policy.html:400
+#: templates/legal/privacy_policy.html:402
 msgid ""
 "\n"
-"                Our servers are hosted within the European Union and are "
-"protected by modern security measures\n"
+"                Our servers are hosted within the European Union and are protected by modern security measures\n"
 "                such as encryption, firewalls and access controls.\n"
 "            "
 msgstr ""
 "\n"
-"Unsere Server werden innerhalb der Europäischen Union gehostet und sind "
-"durch moderne Sicherheitsmaßnahmen geschützt wie Verschlüsselung, Firewalls "
-"und Zugriffskontrollen."
+"Unsere Server werden innerhalb der Europäischen Union gehostet und sind durch moderne Sicherheitsmaßnahmen geschützt wie Verschlüsselung, Firewalls und Zugriffskontrollen."
 
-#: templates/legal/privacy_policy.html:406
+#: templates/legal/privacy_policy.html:408
 msgid "Do Not Track signals"
 msgstr "Signale nicht verfolgen"
 
-#: templates/legal/privacy_policy.html:408
+#: templates/legal/privacy_policy.html:410
 msgid ""
 "\n"
-"                Our website does not currently respond to \"Do Not Track\" "
-"signals.\n"
-"                Tracking technologies are controlled exclusively via "
-"explicit user consent.\n"
+"                Our website does not currently respond to \"Do Not Track\" signals.\n"
+"                Tracking technologies are controlled exclusively via explicit user consent.\n"
 "            "
 msgstr ""
 "\n"
 "Unsere Website reagiert derzeit nicht auf „Do Not Track“-Signale.\n"
-"Tracking-Technologien werden ausschließlich mit ausdrücklicher Zustimmung "
-"des Nutzers gesteuert."
+"Tracking-Technologien werden ausschließlich mit ausdrücklicher Zustimmung des Nutzers gesteuert."
 
-#: templates/legal/privacy_policy.html:414
+#: templates/legal/privacy_policy.html:416
 msgid "Automated decision-making"
 msgstr "Automatisierte Entscheidungsfindung"
 
-#: templates/legal/privacy_policy.html:416
+#: templates/legal/privacy_policy.html:418
 msgid ""
 "\n"
-"                We do not use automated decision-making or profiling within "
-"the meaning of Art. 22 GDPR.\n"
+"                We do not use automated decision-making or profiling within the meaning of Art. 22 GDPR.\n"
 "            "
 msgstr ""
 "\n"
-"Wir verwenden keine automatisierte Entscheidungsfindung oder Profiling im "
-"Sinne von Art. 22 DSGVO."
+"Wir verwenden keine automatisierte Entscheidungsfindung oder Profiling im Sinne von Art. 22 DSGVO."
 
-#: templates/legal/privacy_policy.html:421
+#: templates/legal/privacy_policy.html:423
 msgid "Children"
 msgstr "Minderjährige"
 
-#: templates/legal/privacy_policy.html:423
+#: templates/legal/privacy_policy.html:425
 msgid ""
 "\n"
 "                This website is intended for a general audience.\n"
-"                It is not specifically designed for children under the age "
-"of 16.\n"
+"                It is not specifically designed for children under the age of 16.\n"
 "                We do not knowingly collect personal data from children.\n"
-"                If you believe that a child has provided us with personal "
-"data, please contact us.\n"
+"                If you believe that a child has provided us with personal data, please contact us.\n"
 "            "
 msgstr ""
 "\n"
 "Diese Website richtet sich an ein allgemeines Publikum.\n"
 "Sie ist nicht speziell für Minderjährige unter 16 Jahren konzipiert.\n"
 "Wir sammeln wissentlich keine personenbezogenen Daten von Minderjährigen.\n"
-"Wenn Sie glauben, dass ein Kind uns personenbezogene Daten zur Verfügung "
-"gestellt hat, kontaktieren Sie uns bitte."
+"Wenn Sie glauben, dass ein Kind uns personenbezogene Daten zur Verfügung gestellt hat, kontaktieren Sie uns bitte."
 
-#: templates/legal/privacy_policy.html:431
+#: templates/legal/privacy_policy.html:433
 msgid "Changes to this Privacy Policy"
 msgstr "Änderungen an dieser Datenschutzrichtlinie"
 
-#: templates/legal/privacy_policy.html:433
+#: templates/legal/privacy_policy.html:435
 msgid ""
 "\n"
 "                We may update this Privacy Policy from time to time.\n"
-"                If material changes are made, we will notify users by a "
-"prominent notice on the website\n"
+"                If material changes are made, we will notify users by a prominent notice on the website\n"
 "                and, where appropriate, by email to registered users.\n"
-"                The current version is always available on this page; the "
-"\"Effective date\" indicates\n"
+"                The current version is always available on this page; the \"Effective date\" indicates\n"
 "                when the Policy last changed.\n"
 "            "
 msgstr ""
 "\n"
 "Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren.\n"
-"Bei wesentlichen Änderungen werden wir die Nutzer durch einen gut sichtbaren "
-"Hinweis auf der Website und gegebenenfalls per E-Mail an registrierte Nutzer "
-"informieren.\n"
-"Die aktuelle Version ist immer auf dieser Seite verfügbar; das „Datum des "
-"Inkrafttretens” gibt an, wann die Erklärung zuletzt geändert wurde."
+"Bei wesentlichen Änderungen werden wir die Nutzer durch einen gut sichtbaren Hinweis auf der Website und gegebenenfalls per E-Mail an registrierte Nutzer informieren.\n"
+"Die aktuelle Version ist immer auf dieser Seite verfügbar; das „Datum des Inkrafttretens” gibt an, wann die Erklärung zuletzt geändert wurde."
 
-#: templates/legal/privacy_policy.html:443
+#: templates/legal/privacy_policy.html:445
 msgid "Effective date"
 msgstr "Datum des Inkrafttretens"
 
-#: templates/legal/privacy_policy.html:444
+#: templates/legal/privacy_policy.html:446
 msgid "This Privacy Policy was last substantively revised in October 2026."
 msgstr ""
 "Diese Datenschutzerklärung wurde zuletzt im Oktober 2026 inhaltlich "
@@ -4708,8 +4521,8 @@ msgid ""
 msgstr ""
 "Diese Nutzungsbedingungen regeln die Nutzung von MentoroAI, einer privat "
 "betriebenen und derzeit kostenlosen Informations- und Bildungswebsite zum "
-"Thema künstliche Intelligenz. Angaben zum Betreiber sowie Kontaktdaten sind "
-"im Impressum zu finden."
+"Thema künstliche Intelligenz. Angaben zum Betreiber sowie Kontaktdaten sind"
+" im Impressum zu finden."
 
 #: templates/legal/terms_of_use.html:15
 msgid "2. Information and availability"
@@ -4718,20 +4531,20 @@ msgstr "2. Informationen und Verfügbarkeit"
 #: templates/legal/terms_of_use.html:16
 msgid ""
 "The guides, tool descriptions and examples are for general information and "
-"education. We aim to keep them accurate and up to date but do not guarantee "
-"that every item is complete, correct or suitable for your individual "
+"education. We aim to keep them accurate and up to date but do not guarantee"
+" that every item is complete, correct or suitable for your individual "
 "situation. Information about third-party tools may change. The website may "
 "be temporarily unavailable for maintenance or technical reasons. Statutory "
 "rights remain unaffected."
 msgstr ""
 "Die Leitfäden, Tool-Beschreibungen und Beispiele dienen der allgemeinen "
 "Information und Weiterbildung. Wir bemühen uns, diese Inhalte korrekt und "
-"auf dem neuesten Stand zu halten, übernehmen jedoch keine Gewähr dafür, dass "
-"sie vollständig, fehlerfrei oder für Ihre individuelle Situation geeignet "
-"sind. Informationen zu Tools von Drittanbietern können sich ändern. Die "
-"Website kann aufgrund von Wartungsarbeiten oder aus technischen Gründen "
-"vorübergehend nicht verfügbar sein. Gesetzliche Rechte bleiben hiervon "
-"unberührt."
+"auf dem neuesten Stand zu halten, übernehmen jedoch keine Gewähr dafür, "
+"dass sie vollständig, fehlerfrei oder für Ihre individuelle Situation "
+"geeignet sind. Informationen zu Tools von Drittanbietern können sich "
+"ändern. Die Website kann aufgrund von Wartungsarbeiten oder aus technischen"
+" Gründen vorübergehend nicht verfügbar sein. Gesetzliche Rechte bleiben "
+"hiervon unberührt."
 
 #: templates/legal/terms_of_use.html:18
 msgid "3. User accounts"
@@ -4739,13 +4552,13 @@ msgstr "3. Benutzerkonten"
 
 #: templates/legal/terms_of_use.html:19
 msgid ""
-"Where account functions are offered, users must provide accurate information "
-"when required, protect their login access and refrain from unauthorized "
-"access, misuse or unlawful activity. Accounts may be restricted or suspended "
-"where objectively justified, particularly for security reasons or serious "
-"violations of these Terms. Where practicable and reasonable, the user will "
-"be informed of the reason. Applicable statutory rights and any obligations "
-"to provide reasons remain unaffected."
+"Where account functions are offered, users must provide accurate "
+"information when required, protect their login access and refrain from "
+"unauthorized access, misuse or unlawful activity. Accounts may be "
+"restricted or suspended where objectively justified, particularly for "
+"security reasons or serious violations of these Terms. Where practicable "
+"and reasonable, the user will be informed of the reason. Applicable "
+"statutory rights and any obligations to provide reasons remain unaffected."
 msgstr ""
 "Sofern Kontofunktionen angeboten werden, sind Nutzer verpflichtet, bei "
 "Bedarf wahrheitsgemäße Angaben zu machen, ihre Zugangsdaten zu schützen "
@@ -4760,13 +4573,13 @@ msgstr ""
 #: templates/legal/terms_of_use.html:20
 msgid ""
 "Users can request deletion of their account or use any account-deletion "
-"function provided on the website. Personal-data deletion is governed by the "
-"privacy policy and applicable retention obligations."
+"function provided on the website. Personal-data deletion is governed by the"
+" privacy policy and applicable retention obligations."
 msgstr ""
-"Nutzer können die Löschung ihres Kontos beantragen oder die auf der Website "
-"bereitgestellte Funktion zur Kontolöschung nutzen. Die Löschung "
-"personenbezogener Daten richtet sich nach der Datenschutzerklärung sowie den "
-"geltenden Aufbewahrungspflichten."
+"Nutzer können die Löschung ihres Kontos beantragen oder die auf der Website"
+" bereitgestellte Funktion zur Kontolöschung nutzen. Die Löschung "
+"personenbezogener Daten richtet sich nach der Datenschutzerklärung sowie "
+"den geltenden Aufbewahrungspflichten."
 
 #: templates/legal/terms_of_use.html:22
 msgid "4. Rights to content"
@@ -4774,20 +4587,21 @@ msgstr "4. Rechte an Inhalten"
 
 #: templates/legal/terms_of_use.html:23
 msgid ""
-"Content may be used for personal information and learning within applicable "
-"law. Further rights to reuse, distribute or modify content depend on the "
+"Content may be used for personal information and learning within applicable"
+" law. Further rights to reuse, distribute or modify content depend on the "
 "applicable licenses, third-party rights and statutory exceptions. The "
 "copyright and licenses page explains which materials are covered by which "
-"licenses. Merely viewing the website does not transfer intellectual property "
-"rights."
+"licenses. Merely viewing the website does not transfer intellectual "
+"property rights."
 msgstr ""
 "Die Inhalte dürfen im Rahmen der geltenden Gesetze zur persönlichen "
 "Information und zum Lernen genutzt werden. Weitergehende Rechte zur "
 "Wiederverwendung, Verbreitung oder Veränderung der Inhalte hängen von den "
 "jeweils geltenden Lizenzen, Rechten Dritter sowie gesetzlichen "
 "Ausnahmeregelungen ab. Auf der Seite zu Urheberrecht und Lizenzen wird "
-"erläutert, welche Materialien unter welchen Lizenzen stehen. Durch das bloße "
-"Betrachten der Website werden keine geistigen Eigentumsrechte übertragen."
+"erläutert, welche Materialien unter welchen Lizenzen stehen. Durch das "
+"bloße Betrachten der Website werden keine geistigen Eigentumsrechte "
+"übertragen."
 
 #: templates/legal/terms_of_use.html:25
 msgid "5. Third-party offerings"
@@ -4801,12 +4615,12 @@ msgid ""
 "content as our own solely by linking to it. Statutory responsibilities "
 "remain unaffected."
 msgstr ""
-"Links zu externen Websites sowie Beschreibungen von KI-Tools Dritter machen "
-"diese Angebote nicht zu einem Bestandteil von MentoroAI. Für die jeweiligen "
-"Dienste und die geltenden Bedingungen sind die jeweiligen Betreiber "
-"verantwortlich. Durch die bloße Verlinkung machen wir uns die Inhalte "
-"Dritter nicht zu eigen. Gesetzliche Verantwortlichkeiten bleiben hiervon "
-"unberührt."
+"Links zu externen Websites sowie Beschreibungen von KI-Tools Dritter machen"
+" diese Angebote nicht zu einem Bestandteil von MentoroAI. Für die "
+"jeweiligen Dienste und die geltenden Bedingungen sind die jeweiligen "
+"Betreiber verantwortlich. Durch die bloße Verlinkung machen wir uns die "
+"Inhalte Dritter nicht zu eigen. Gesetzliche Verantwortlichkeiten bleiben "
+"hiervon unberührt."
 
 #: templates/legal/terms_of_use.html:28
 msgid "6. Liability"
@@ -4823,13 +4637,13 @@ msgid ""
 "limit claims that cannot legally be excluded or restricted."
 msgstr ""
 "Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie für "
-"Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit, die "
-"auf einer schuldhaften Pflichtverletzung beruhen. Bei leichter "
-"Fahrlässigkeit besteht eine Haftung für sonstige Schäden nur dann, wenn eine "
-"wesentliche Vertragspflicht verletzt wurde; in diesem Fall ist die Haftung "
-"auf den bei Vertragsschluss typischerweise vorhersehbaren Schaden begrenzt. "
-"Zwingende gesetzliche Haftungsvorschriften bleiben unberührt. Diese "
-"Bestimmungen schränken keine Ansprüche ein, die gesetzlich nicht "
+"Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit, die"
+" auf einer schuldhaften Pflichtverletzung beruhen. Bei leichter "
+"Fahrlässigkeit besteht eine Haftung für sonstige Schäden nur dann, wenn "
+"eine wesentliche Vertragspflicht verletzt wurde; in diesem Fall ist die "
+"Haftung auf den bei Vertragsschluss typischerweise vorhersehbaren Schaden "
+"begrenzt. Zwingende gesetzliche Haftungsvorschriften bleiben unberührt. "
+"Diese Bestimmungen schränken keine Ansprüche ein, die gesetzlich nicht "
 "ausgeschlossen oder beschränkt werden können."
 
 #: templates/legal/terms_of_use.html:31
@@ -4838,21 +4652,21 @@ msgstr "7. Änderungen dieser Bedingungen"
 
 #: templates/legal/terms_of_use.html:32
 msgid ""
-"We may revise these Terms for future use. Revised terms do not automatically "
-"replace existing contractual arrangements merely because they are published "
-"on this website. Where the law requires notice or consent for changes "
-"affecting existing users, we will comply with those requirements. The "
-"version applicable to a particular use is determined by the legal "
-"circumstances of that use."
+"We may revise these Terms for future use. Revised terms do not "
+"automatically replace existing contractual arrangements merely because they"
+" are published on this website. Where the law requires notice or consent "
+"for changes affecting existing users, we will comply with those "
+"requirements. The version applicable to a particular use is determined by "
+"the legal circumstances of that use."
 msgstr ""
 "Wir behalten uns vor, diese Bedingungen für die zukünftige Nutzung zu "
 "überarbeiten. Überarbeitete Bedingungen ersetzen bestehende vertragliche "
 "Vereinbarungen nicht allein dadurch, dass sie auf dieser Website "
 "veröffentlicht werden. Sofern das Gesetz bei Änderungen, die bestehende "
-"Nutzer betreffen, eine Benachrichtigung oder Zustimmung vorschreibt, werden "
-"wir diesen Anforderungen nachkommen. Welche Fassung für eine konkrete "
-"Nutzung maßgeblich ist, bestimmt sich nach den rechtlichen Gegebenheiten der "
-"jeweiligen Nutzung."
+"Nutzer betreffen, eine Benachrichtigung oder Zustimmung vorschreibt, werden"
+" wir diesen Anforderungen nachkommen. Welche Fassung für eine konkrete "
+"Nutzung maßgeblich ist, bestimmt sich nach den rechtlichen Gegebenheiten "
+"der jeweiligen Nutzung."
 
 #: templates/legal/terms_of_use.html:34
 msgid "8. Applicable law"
@@ -4865,8 +4679,9 @@ msgid ""
 "residence remain unaffected."
 msgstr ""
 "Es gilt deutsches Recht, soweit dies gesetzlich zulässig ist. Zwingende "
-"verbraucherschützende Bestimmungen, die nach dem Recht des Landes gelten, in "
-"dem der Nutzer seinen gewöhnlichen Aufenthalt hat, bleiben hiervon unberührt."
+"verbraucherschützende Bestimmungen, die nach dem Recht des Landes gelten, "
+"in dem der Nutzer seinen gewöhnlichen Aufenthalt hat, bleiben hiervon "
+"unberührt."
 
 #: templates/newsletter/confirm_error.html:7
 msgid "Confirmation failed"
@@ -4914,11 +4729,11 @@ msgstr "Hallo %(email)s,"
 
 #: templates/newsletter/emails/confirm_body.html:10
 msgid ""
-"Please confirm your subscription to the MentoroAI newsletter by clicking the "
-"button below:"
+"Please confirm your subscription to the MentoroAI newsletter by clicking "
+"the button below:"
 msgstr ""
-"Bitte bestätige dein Abonnement des MentoroAI-Newsletters, indem du auf die "
-"Schaltfläche unten klickst:"
+"Bitte bestätige dein Abonnement des MentoroAI-Newsletters, indem du auf die"
+" Schaltfläche unten klickst:"
 
 #: templates/newsletter/emails/confirm_body.html:12
 msgid "Confirm subscription"
@@ -4937,11 +4752,11 @@ msgstr "Um dich jederzeit abzumelden, klicke hier:"
 
 #: templates/newsletter/emails/confirm_body.txt:4
 msgid ""
-"Please confirm your subscription to the MentoroAI newsletter by clicking the "
-"link below:"
+"Please confirm your subscription to the MentoroAI newsletter by clicking "
+"the link below:"
 msgstr ""
-"Bitte bestätige dein Abonnement des MentoroAI-Newsletters, indem du auf den "
-"folgenden Link klickst:"
+"Bitte bestätige dein Abonnement des MentoroAI-Newsletters, indem du auf den"
+" folgenden Link klickst:"
 
 #: templates/newsletter/emails/confirm_body.txt:9
 msgid "To unsubscribe at any time, visit:"
@@ -5086,8 +4901,8 @@ msgstr "über %(title)s"
 msgid ""
 "Step-by-step instructions for using AI safely in everyday life or at work."
 msgstr ""
-"Schritt-für-Schritt-Anleitung für den sicheren Einsatz von KI im Alltag oder "
-"bei der Arbeit."
+"Schritt-für-Schritt-Anleitung für den sicheren Einsatz von KI im Alltag "
+"oder bei der Arbeit."
 
 #: templates/partials/_entry_cards.html:16
 #, python-format
@@ -5101,8 +4916,8 @@ msgid ""
 "Write your own prompt, improve an existing one or start from a template - "
 "free and without an account."
 msgstr ""
-"Schreib deinen eigenen Prompt, verbessere einen vorhandenen oder starte mit "
-"einer Vorlage – kostenlos und ohne Konto."
+"Schreib deinen eigenen Prompt, verbessere einen vorhandenen oder starte mit"
+" einer Vorlage – kostenlos und ohne Konto."
 
 #: templates/partials/_entry_cards.html:27
 #: templates/prompts/prompt_list.html:33
@@ -5153,7 +4968,8 @@ msgid "To the use cases"
 msgstr "Zu den Anwendungsfällen"
 
 #: templates/partials/_entry_cards.html:58
-msgid "AI terms explained simply - understandable, concise and with examples."
+msgid ""
+"AI terms explained simply - understandable, concise and with examples."
 msgstr ""
 "KI-Begriffe einfach erklärt – verständlich, prägnant und mit Beispielen."
 
@@ -5259,29 +5075,25 @@ msgstr "Greife auf deine Inhalte zu und erstelle neue Artikel."
 #: templates/partials/author_info_card.html:10
 msgid ""
 "\n"
-"                        You're registered! an administrator will activate "
-"your author account shortly.\n"
+"                        You're registered! an administrator will activate your author account shortly.\n"
 "                        Thanks for your patience!\n"
 "                    "
 msgstr ""
 "\n"
-"Du bist registriert! Ein Administrator wird dein Autorenkonto in Kürze "
-"aktivieren.\n"
+"Du bist registriert! Ein Administrator wird dein Autorenkonto in Kürze aktivieren.\n"
 "Vielen Dank für deine Geduld!"
 
 #: templates/partials/author_info_card.html:15
 msgid ""
 "\n"
 "                    Want to publish guides, prompts or use cases?\n"
-"                    Create a free account and start contributing your own "
-"content.\n"
+"                    Create a free account and start contributing your own content.\n"
 "                    Your ideas can help thousands of users learn AI faster.\n"
 "                "
 msgstr ""
 "\n"
 "Möchtest du Leitfäden, Prompts oder Anwendungsfälle veröffentlichen?\n"
-"Erstelle ein kostenloses Konto und beginne, deine eigenen Inhalte "
-"beizusteuern.\n"
+"Erstelle ein kostenloses Konto und beginne, deine eigenen Inhalte beizusteuern.\n"
 "Deine Ideen können Tausenden von Nutzern helfen, KI schneller zu erlernen."
 
 #: templates/partials/author_info_card.html:20
@@ -5297,15 +5109,13 @@ msgid ""
 "\n"
 "                    Author accounts are currently limited.\n"
 "                    We’re onboarding new authors step by step.\n"
-"                    If you’re interested in joining early, feel free to "
-"reach out on GitHub.\n"
+"                    If you’re interested in joining early, feel free to reach out on GitHub.\n"
 "                "
 msgstr ""
 "\n"
 "Die Anzahl der Autorenkonten ist derzeit begrenzt.\n"
 "Wir nehmen nach und nach neue Autoren auf.\n"
-"Wenn du daran interessiert bist, frühzeitig beizutreten, kontaktiere uns "
-"bitte über GitHub."
+"Wenn du daran interessiert bist, frühzeitig beizutreten, kontaktiere uns bitte über GitHub."
 
 #: templates/partials/author_info_card.html:34
 msgid "Open MentoroAI Studio"
@@ -5367,8 +5177,8 @@ msgstr "Entdecken & Navigieren"
 
 #: templates/partials/features_open.html:29
 msgid ""
-"Filters and tags on top of unified search across Tools, Guides, Prompts and "
-"Use-Cases."
+"Filters and tags on top of unified search across Tools, Guides, Prompts and"
+" Use-Cases."
 msgstr ""
 "Filter und Tags zusätzlich zur einheitlichen Suche über Tools, Leitfäden, "
 "Prompts und Anwendungsfälle."
@@ -5383,7 +5193,8 @@ msgstr "Qualität & Zugänglichkeit"
 
 #: templates/partials/features_open.html:36
 msgid ""
-"A11y passes (focus states, landmarks, color contrast) and keyboard-first UX."
+"A11y passes (focus states, landmarks, color contrast) and keyboard-first "
+"UX."
 msgstr ""
 "Prüfungen der Barrierefreiheit (Fokuszustände, Orientierungspunkte, "
 "Farbkontrast) und vollständige Bedienung per Tastatur."
@@ -5439,7 +5250,8 @@ msgstr "Nächste Seite"
 
 #: templates/prompt_studio/workspace.html:18
 msgid "Write and improve prompts. Your text stays in your browser."
-msgstr "Prompts schreiben und verbessern. Dein Text bleibt in deinem Browser."
+msgstr ""
+"Prompts schreiben und verbessern. Dein Text bleibt in deinem Browser."
 
 #: templates/prompt_studio/workspace.html:23
 msgid ""
@@ -5455,10 +5267,11 @@ msgstr "Die Vorlagen funktionieren auch ohne JavaScript."
 
 #: templates/prompt_studio/workspace.html:27
 msgid ""
-"The editor is loading. If it does not appear, your browser is too old for it."
+"The editor is loading. If it does not appear, your browser is too old for "
+"it."
 msgstr ""
-"Der Editor wird geladen. Wenn er nicht erscheint, ist dein Browser dafür zu "
-"alt."
+"Der Editor wird geladen. Wenn er nicht erscheint, ist dein Browser dafür zu"
+" alt."
 
 #: templates/prompt_studio/workspace.html:49
 msgid "Show projects"
@@ -5532,11 +5345,11 @@ msgstr "Speichern, herunterladen, importieren"
 
 #: templates/prompt_studio/workspace.html:110
 msgid ""
-"Do not enter passwords, access keys or confidential data if you want to use "
-"the prompt with an external AI service."
+"Do not enter passwords, access keys or confidential data if you want to use"
+" the prompt with an external AI service."
 msgstr ""
-"Gib keine Passwörter, Zugangsschlüssel oder vertraulichen Daten ein, wenn du "
-"den Prompt mit einem externen KI-Dienst verwenden willst."
+"Gib keine Passwörter, Zugangsschlüssel oder vertraulichen Daten ein, wenn "
+"du den Prompt mit einem externen KI-Dienst verwenden willst."
 
 #: templates/prompts/prompt_detail.html:30
 msgid "Adapt in the Prompt Studio"
@@ -5660,7 +5473,8 @@ msgid "Content"
 msgstr "Inhalt"
 
 #: templates/studio/base.html:58 templates/studio/media/detail.html:7
-#: templates/studio/media/library.html:3 templates/studio/media/library.html:5
+#: templates/studio/media/library.html:3
+#: templates/studio/media/library.html:5
 msgid "Images"
 msgstr "Bilder"
 
@@ -5724,8 +5538,10 @@ msgstr ""
 "Einträgen."
 
 #: templates/studio/content/delete.html:9
-msgid "It is online at the moment and disappears from the website immediately."
-msgstr "Der Inhalt ist gerade online und verschwindet sofort von der Website."
+msgid ""
+"It is online at the moment and disappears from the website immediately."
+msgstr ""
+"Der Inhalt ist gerade online und verschwindet sofort von der Website."
 
 #: templates/studio/content/delete.html:10
 msgid ""
@@ -5743,8 +5559,8 @@ msgstr "Abbrechen"
 
 #: templates/studio/content/deleted.html:5
 msgid ""
-"Recovered content comes back as a draft and is not online until it has been "
-"reviewed and published again."
+"Recovered content comes back as a draft and is not online until it has been"
+" reviewed and published again."
 msgstr ""
 "Wiederhergestellte Inhalte kommen als Entwurf zurück und sind erst nach "
 "Prüfung und Veröffentlichung wieder online."
@@ -5797,8 +5613,8 @@ msgid ""
 "The preview shows the last saved version. Save first to see your latest "
 "changes."
 msgstr ""
-"Die Vorschau zeigt den zuletzt gespeicherten Stand. Speichere zuerst, um die "
-"neuesten Änderungen zu sehen."
+"Die Vorschau zeigt den zuletzt gespeicherten Stand. Speichere zuerst, um "
+"die neuesten Änderungen zu sehen."
 
 #: templates/studio/content/editor.html:24
 msgid "Preview"
@@ -5825,8 +5641,8 @@ msgstr "%(name)s hat am %(date)s eine neuere Version gespeichert."
 
 #: templates/studio/content/editor.html:39
 msgid ""
-"Your input is still here and has not been saved. Compare both versions, then "
-"decide whether yours should replace the newer one."
+"Your input is still here and has not been saved. Compare both versions, "
+"then decide whether yours should replace the newer one."
 msgstr ""
 "Deine Eingaben sind noch da und wurden nicht gespeichert. Vergleiche beide "
 "Versionen und entscheide dann, ob deine die neuere ersetzen soll."
@@ -5850,8 +5666,8 @@ msgstr ""
 
 #: templates/studio/content/editor.html:53
 msgid ""
-"This version is approved and ready to publish. If you change it, it needs a "
-"new review."
+"This version is approved and ready to publish. If you change it, it needs a"
+" new review."
 msgstr ""
 "Diese Fassung ist freigegeben und kann veröffentlicht werden. Wenn du sie "
 "änderst, braucht sie eine neue Prüfung."
@@ -5939,8 +5755,8 @@ msgid ""
 "Careful: changing it breaks existing links to the page after the next "
 "publication."
 msgstr ""
-"Vorsicht: Nach der nächsten Veröffentlichung funktionieren bestehende Links "
-"auf die Seite nicht mehr."
+"Vorsicht: Nach der nächsten Veröffentlichung funktionieren bestehende Links"
+" auf die Seite nicht mehr."
 
 #: templates/studio/content/editor.html:107
 msgid "Versions"
@@ -6063,7 +5879,8 @@ msgstr "Meine"
 msgid "Everybody's"
 msgstr "Alle"
 
-#: templates/studio/content/list.html:62 templates/studio/reference/list.html:7
+#: templates/studio/content/list.html:62
+#: templates/studio/reference/list.html:7
 #, python-format
 msgid "%(total)s entry"
 msgid_plural "%(total)s entries"
@@ -6097,11 +5914,11 @@ msgstr "Inhalte von allen anzeigen"
 
 #: templates/studio/content/next_step.html:3
 msgid ""
-"Save your text as a draft. Until you submit it for review, only you and the "
-"administrators can see it."
+"Save your text as a draft. Until you submit it for review, only you and the"
+" administrators can see it."
 msgstr ""
-"Speichere deinen Text als Entwurf. Bis du ihn zur Prüfung einreichst, sehen "
-"ihn nur du und die Administratoren."
+"Speichere deinen Text als Entwurf. Bis du ihn zur Prüfung einreichst, sehen"
+" ihn nur du und die Administratoren."
 
 #: templates/studio/content/next_step.html:8
 msgid "Replace the examples first"
@@ -6120,8 +5937,8 @@ msgstr "Bilder beschreiben"
 
 #: templates/studio/content/next_step.html:16
 msgid ""
-"These images have no description. Select the image, choose “Description and "
-"size” and write what it shows. If it adds no information, mark it as "
+"These images have no description. Select the image, choose “Description and"
+" size” and write what it shows. If it adds no information, mark it as "
 "decorative."
 msgstr ""
 "Diese Bilder haben keine Beschreibung. Wähle das Bild aus, klicke auf "
@@ -6130,8 +5947,8 @@ msgstr ""
 
 #: templates/studio/content/next_step.html:20
 msgid ""
-"This was submitted before reviews recorded their exact content. Please take "
-"it back and submit it again."
+"This was submitted before reviews recorded their exact content. Please take"
+" it back and submit it again."
 msgstr ""
 "Diese Fassung wurde eingereicht, bevor Prüfungen den genauen Inhalt "
 "festhielten. Bitte ziehe sie zurück und reiche sie erneut ein."
@@ -6160,8 +5977,8 @@ msgstr "Zur Prüfung einreichen?"
 
 #: templates/studio/content/next_step.html:25
 msgid ""
-"Your changes are saved and submitted. All language versions are reviewed and "
-"later published together."
+"Your changes are saved and submitted. All language versions are reviewed "
+"and later published together."
 msgstr ""
 "Deine Änderungen werden gespeichert und eingereicht. Alle Sprachfassungen "
 "werden gemeinsam geprüft und später gemeinsam veröffentlicht."
@@ -6190,7 +6007,8 @@ msgstr "Jetzt veröffentlichen?"
 
 #: templates/studio/content/next_step.html:31
 msgid "The approved version goes online immediately, in all its languages."
-msgstr "Die freigegebene Fassung geht sofort online, in allen ihren Sprachen."
+msgstr ""
+"Die freigegebene Fassung geht sofort online, in allen ihren Sprachen."
 
 #: templates/studio/content/next_step.html:35
 msgid "Waiting for a decision."
@@ -6210,7 +6028,8 @@ msgstr "Niemand sonst hat ihn geprüft."
 
 #: templates/studio/content/next_step.html:42
 msgid "An editor will decide. The result appears on your overview."
-msgstr "Die Redaktion entscheidet. Das Ergebnis erscheint in deiner Übersicht."
+msgstr ""
+"Die Redaktion entscheidet. Das Ergebnis erscheint in deiner Übersicht."
 
 #: templates/studio/content/next_step.html:45
 msgid "Everything is published. Edit the text to start a new version."
@@ -6338,7 +6157,8 @@ msgstr ""
 #: templates/studio/content/version.html:17
 #, python-format
 msgid "Not part of this version and removed from the draft: %(languages)s."
-msgstr "Nicht Teil dieser Version und aus dem Entwurf entfernt: %(languages)s."
+msgstr ""
+"Nicht Teil dieser Version und aus dem Entwurf entfernt: %(languages)s."
 
 #: templates/studio/content/version.html:17
 msgid "What is online stays online until you publish again."
@@ -6374,8 +6194,8 @@ msgid ""
 "Some things this version used were deleted in the meantime and cannot come "
 "back:"
 msgstr ""
-"Einiges, was diese Version verwendet hat, wurde inzwischen gelöscht und kann "
-"nicht zurückkommen:"
+"Einiges, was diese Version verwendet hat, wurde inzwischen gelöscht und "
+"kann nicht zurückkommen:"
 
 #: templates/studio/content/version.html:19
 #, python-format
@@ -6506,10 +6326,11 @@ msgstr ""
 
 #: templates/studio/help.html:11
 msgid ""
-"The editor explains what should change. Revise the text and submit it again."
+"The editor explains what should change. Revise the text and submit it "
+"again."
 msgstr ""
-"Die Redaktion erklärt, was sich ändern soll. Überarbeite den Text und reiche "
-"ihn erneut ein."
+"Die Redaktion erklärt, was sich ändern soll. Überarbeite den Text und "
+"reiche ihn erneut ein."
 
 #: templates/studio/help.html:12
 msgid "You decide when it goes online."
@@ -6521,8 +6342,8 @@ msgid ""
 "published version until the new one is reviewed and published."
 msgstr ""
 "Für alle sichtbar. Wenn du den Inhalt später bearbeitest, sehen Besucher "
-"weiter die veröffentlichte Fassung, bis die neue geprüft und veröffentlicht "
-"ist."
+"weiter die veröffentlichte Fassung, bis die neue geprüft und veröffentlicht"
+" ist."
 
 #: templates/studio/help.html:16
 msgid ""
@@ -6534,9 +6355,9 @@ msgstr ""
 
 #: templates/studio/help.html:17
 msgid ""
-"All language versions are reviewed and published together. A language nobody "
-"wrote does not appear on the website; no other language is shown in its "
-"place."
+"All language versions are reviewed and published together. A language "
+"nobody wrote does not appear on the website; no other language is shown in "
+"its place."
 msgstr ""
 "Alle Sprachfassungen werden gemeinsam geprüft und veröffentlicht. Eine "
 "Sprache, die niemand geschrieben hat, erscheint nicht auf der Website. Es "
@@ -6559,9 +6380,9 @@ msgstr "Lange Texte"
 #: templates/studio/help.html:20
 msgid ""
 "From four sections on, the editor shows only their headings. Open the "
-"section you are working on; you can still move every section with its arrows "
-"or by dragging. If something is missing when you submit, the section opens "
-"by itself."
+"section you are working on; you can still move every section with its "
+"arrows or by dragging. If something is missing when you submit, the section"
+" opens by itself."
 msgstr ""
 "Ab vier Abschnitten zeigt der Editor nur ihre Überschriften. Öffne den "
 "Abschnitt, an dem du arbeitest; verschieben kannst du jeden Abschnitt "
@@ -6595,8 +6416,8 @@ msgstr ""
 msgid ""
 "Describe every image, so people who cannot see it get the same information."
 msgstr ""
-"Beschreibe jedes Bild, damit Menschen, die es nicht sehen können, dieselben "
-"Informationen bekommen."
+"Beschreibe jedes Bild, damit Menschen, die es nicht sehen können, dieselben"
+" Informationen bekommen."
 
 #: templates/studio/help.html:28
 msgid ""
@@ -6620,10 +6441,10 @@ msgstr "Speichern und Versionen"
 
 #: templates/studio/help.html:33
 msgid ""
-"Your text is stored when you press Save or Ctrl+S (⌘S on a Mac). The Studio "
-"warns you before you leave with unsaved changes, and tells you if somebody "
-"else saved in the meantime. Every saved version stays in the version history "
-"and can be restored."
+"Your text is stored when you press Save or Ctrl+S (⌘S on a Mac). The Studio"
+" warns you before you leave with unsaved changes, and tells you if somebody"
+" else saved in the meantime. Every saved version stays in the version "
+"history and can be restored."
 msgstr ""
 "Dein Text wird gespeichert, wenn du auf „Speichern“ klickst oder Strg+S "
 "drückst (⌘S auf dem Mac). Das Studio warnt dich, bevor du eine Seite mit "
@@ -6641,8 +6462,8 @@ msgid ""
 "with an explanation. You cannot edit other people's texts, and you cannot "
 "approve your own unless you are an administrator."
 msgstr ""
-"Du siehst genau das, was eingereicht wurde, und kannst es freigeben oder mit "
-"einer Begründung Änderungen anfordern. Texte anderer kannst du nicht "
+"Du siehst genau das, was eingereicht wurde, und kannst es freigeben oder "
+"mit einer Begründung Änderungen anfordern. Texte anderer kannst du nicht "
 "bearbeiten, und eigene kannst du nur als Administrator freigeben."
 
 #: templates/studio/layout_examples.html:3
@@ -6652,9 +6473,9 @@ msgstr "Blaupausen"
 
 #: templates/studio/layout_examples.html:9
 msgid ""
-"Blueprints are ready-made blocks such as cards, notices or an image beside a "
-"text. You insert them while writing and change them like any other text. You "
-"do not need HTML."
+"Blueprints are ready-made blocks such as cards, notices or an image beside "
+"a text. You insert them while writing and change them like any other text. "
+"You do not need HTML."
 msgstr ""
 "Blaupausen sind fertige Bausteine wie Karten, Hinweise oder ein Bild neben "
 "einem Text. Du fügst sie beim Schreiben ein und änderst sie wie jeden "
@@ -6666,14 +6487,15 @@ msgstr "So funktioniert es"
 
 #: templates/studio/layout_examples.html:12
 msgid ""
-"Place the cursor where the block should appear and choose “Insert blueprint” "
-"in the toolbar of the text."
+"Place the cursor where the block should appear and choose “Insert "
+"blueprint” in the toolbar of the text."
 msgstr ""
-"Setze den Cursor dorthin, wo der Baustein erscheinen soll, und wähle in der "
-"Werkzeugleiste des Textes „Blaupause einfügen“."
+"Setze den Cursor dorthin, wo der Baustein erscheinen soll, und wähle in der"
+" Werkzeugleiste des Textes „Blaupause einfügen“."
 
 #: templates/studio/layout_examples.html:13
-msgid "Choose a block. If it has an image, the image library opens right away."
+msgid ""
+"Choose a block. If it has an image, the image library opens right away."
 msgstr ""
 "Wähle einen Baustein. Hat er ein Bild, öffnet sich gleich die Bildauswahl."
 
@@ -6681,7 +6503,8 @@ msgstr ""
 msgid ""
 "Type over the highlighted example texts. They tell you what belongs there."
 msgstr ""
-"Überschreibe die markierten Beispieltexte. Sie sagen dir, was dort hingehört."
+"Überschreibe die markierten Beispieltexte. Sie sagen dir, was dort "
+"hingehört."
 
 #: templates/studio/layout_examples.html:15
 msgid "Click into the block to add text above or below it, or to remove it."
@@ -6691,8 +6514,8 @@ msgstr ""
 
 #: templates/studio/layout_examples.html:17
 msgid ""
-"While example texts or example images are left, the content can be saved but "
-"not submitted for review."
+"While example texts or example images are left, the content can be saved "
+"but not submitted for review."
 msgstr ""
 "Solange Beispieltexte oder Beispielbilder übrig sind, kannst du den Inhalt "
 "speichern, aber nicht zur Prüfung einreichen."
@@ -6711,8 +6534,8 @@ msgstr ""
 
 #: templates/studio/layout_examples.html:21
 msgid ""
-"Texts in blocks are not headings. Structure your content with heading 2 and "
-"3 outside of them."
+"Texts in blocks are not headings. Structure your content with heading 2 and"
+" 3 outside of them."
 msgstr ""
 "Texte in Bausteinen sind keine Überschriften. Gliedere deinen Inhalt "
 "außerhalb davon mit Überschrift 2 und 3."
@@ -6725,7 +6548,8 @@ msgstr "Jedes Bild braucht eine Beschreibung dessen, was es zeigt."
 msgid ""
 "On small screens, columns and cards move below each other by themselves."
 msgstr ""
-"Auf kleinen Bildschirmen rücken Spalten und Karten von selbst untereinander."
+"Auf kleinen Bildschirmen rücken Spalten und Karten von selbst "
+"untereinander."
 
 #: templates/studio/layout_examples.html:25
 msgid ""
@@ -6787,7 +6611,8 @@ msgstr ""
 
 #: templates/studio/media/detail.html:10
 msgid ""
-"This file is private. Visitors cannot see it, so it cannot be used in texts."
+"This file is private. Visitors cannot see it, so it cannot be used in "
+"texts."
 msgstr ""
 "Diese Datei ist privat. Besucher können sie nicht sehen, deshalb lässt sie "
 "sich nicht in Texten verwenden."
@@ -6798,18 +6623,20 @@ msgstr "Verwendet in"
 
 #: templates/studio/media/detail.html:14
 msgid "The image can be deleted once nothing uses it any more."
-msgstr "Das Bild kann gelöscht werden, sobald es nirgends mehr verwendet wird."
+msgstr ""
+"Das Bild kann gelöscht werden, sobald es nirgends mehr verwendet wird."
 
 #: templates/studio/media/detail.html:15
 #, python-format
 msgid ""
-"%(n)s older version in the history still shows this image. It may be missing "
-"there."
+"%(n)s older version in the history still shows this image. It may be "
+"missing there."
 msgid_plural ""
-"%(n)s older versions in the history still show this image. It may be missing "
-"there."
+"%(n)s older versions in the history still show this image. It may be "
+"missing there."
 msgstr[0] ""
-"%(n)s ältere Version im Verlauf zeigt dieses Bild noch. Es darf dort fehlen."
+"%(n)s ältere Version im Verlauf zeigt dieses Bild noch. Es darf dort "
+"fehlen."
 msgstr[1] ""
 "%(n)s ältere Versionen im Verlauf zeigen dieses Bild noch. Es darf dort "
 "fehlen."
@@ -6821,8 +6648,8 @@ msgstr "Dieses Bild löschen?"
 #: templates/studio/media/detail.html:15
 msgid "This cannot be undone. Its address stops working."
 msgstr ""
-"Das lässt sich nicht rückgängig machen. Die Adresse des Bildes funktioniert "
-"dann nicht mehr."
+"Das lässt sich nicht rückgängig machen. Die Adresse des Bildes funktioniert"
+" dann nicht mehr."
 
 #: templates/studio/media/detail.html:15
 #: templates/studio/reference/delete.html:3
@@ -6833,8 +6660,8 @@ msgstr "Löschen"
 
 #: templates/studio/media/library.html:5
 msgid ""
-"Your own images and the shared library. You can also upload images directly "
-"while writing."
+"Your own images and the shared library. You can also upload images directly"
+" while writing."
 msgstr ""
 "Deine eigenen Bilder und die gemeinsame Bibliothek. Du kannst Bilder auch "
 "direkt beim Schreiben hochladen."
@@ -6865,7 +6692,8 @@ msgstr "Beschreibung fehlt"
 msgid "Nothing matches your search."
 msgstr "Zu deiner Suche gibt es keine Treffer."
 
-#: templates/studio/media/library.html:15 templates/studio/media/picker.html:9
+#: templates/studio/media/library.html:15
+#: templates/studio/media/picker.html:9
 msgid "No images yet."
 msgstr "Noch keine Bilder."
 
@@ -6911,7 +6739,8 @@ msgstr "geändert"
 #: templates/studio/partials/changes.html:9
 msgid "The wording is the same; formatting, links or images differ."
 msgstr ""
-"Der Wortlaut ist gleich; Formatierung, Links oder Bilder unterscheiden sich."
+"Der Wortlaut ist gleich; Formatierung, Links oder Bilder unterscheiden "
+"sich."
 
 #: templates/studio/partials/changes.html:11
 msgid "No differences."
@@ -7094,8 +6923,8 @@ msgstr ""
 
 #: templates/studio/reference/delete.html:11
 msgid ""
-"Remove the tool from them first. Otherwise the texts written about it would "
-"be lost."
+"Remove the tool from them first. Otherwise the texts written about it would"
+" be lost."
 msgstr ""
 "Entferne das Tool zuerst dort. Sonst gingen die Texte verloren, die dazu "
 "geschrieben wurden."
@@ -7136,8 +6965,8 @@ msgstr "Änderungen sind sofort auf der Website sichtbar."
 
 #: templates/studio/reference/version.html:3
 msgid ""
-"Makes this version current again, exactly as it was. There is no draft here: "
-"the website changes at once."
+"Makes this version current again, exactly as it was. There is no draft "
+"here: the website changes at once."
 msgstr ""
 "Macht diese Version wieder aktuell, genau so, wie sie war. Hier gibt es "
 "keinen Entwurf: Die Website ändert sich sofort."
@@ -7212,8 +7041,9 @@ msgstr ""
 
 #: templates/studio/reviews/detail.html:26
 msgid ""
-"This was submitted before reviews recorded their exact content, so it cannot "
-"be approved. Please request changes; the author then submits it again."
+"This was submitted before reviews recorded their exact content, so it "
+"cannot be approved. Please request changes; the author then submits it "
+"again."
 msgstr ""
 "Diese Fassung wurde eingereicht, bevor Prüfungen den genauen Inhalt "
 "festhielten, und kann deshalb nicht freigegeben werden. Bitte fordere "
@@ -7347,14 +7177,12 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                        Immediately usable input templates (“prompts”) "
-#~ "for different goals, tailored to task and\n"
+#~ "                        Immediately usable input templates (“prompts”) for different goals, tailored to task and\n"
 #~ "                        audience.\n"
 #~ "                    "
 #~ msgstr ""
 #~ "\n"
-#~ "Sofort verwendbare Eingabevorlagen („Prompts“) für verschiedene Ziele, "
-#~ "zugeschnitten auf Aufgabe und Zielgruppe."
+#~ "Sofort verwendbare Eingabevorlagen („Prompts“) für verschiedene Ziele, zugeschnitten auf Aufgabe und Zielgruppe."
 
 #~ msgid "Title (e.g. “Create a structured email summary”)"
 #~ msgstr "Titel (z. B. „Erstelle eine strukturierte E-Mail-Zusammenfassung“)"
@@ -7379,13 +7207,11 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                        Compare similar tools, models, or approaches to "
-#~ "highlight differences and ideal use cases.\n"
+#~ "                        Compare similar tools, models, or approaches to highlight differences and ideal use cases.\n"
 #~ "                    "
 #~ msgstr ""
 #~ "\n"
-#~ "Vergleiche ähnliche Tools, Modelle oder Ansätze, um Unterschiede und "
-#~ "ideale Anwendungsfälle hervorzuheben."
+#~ "Vergleiche ähnliche Tools, Modelle oder Ansätze, um Unterschiede und ideale Anwendungsfälle hervorzuheben."
 
 #~ msgid "Comparison tables (e.g. “ChatGPT vs Claude vs Gemini”)"
 #~ msgstr "Vergleichstabellen (z. B. „ChatGPT vs. Claude vs. Gemini“)"
@@ -7394,8 +7220,8 @@ msgstr ""
 #~ "Evaluation by criteria such as price, quality, privacy, strengths / "
 #~ "weaknesses"
 #~ msgstr ""
-#~ "Bewertung nach Kriterien wie Preis, Qualität, Datenschutz, Stärken/"
-#~ "Schwächen"
+#~ "Bewertung nach Kriterien wie Preis, Qualität, Datenschutz, "
+#~ "Stärken/Schwächen"
 
 #~ msgid "Summary and recommendations"
 #~ msgstr "Zusammenfassung und Empfehlungen"
@@ -7408,15 +7234,14 @@ msgstr ""
 #~ "Comparison: “ChatGPT vs Gemini – Which model works better for office "
 #~ "productivity?”"
 #~ msgstr ""
-#~ "Vergleich: „ChatGPT vs. Gemini – Welches Modell eignet sich besser für "
-#~ "die Büroproduktivität?“"
+#~ "Vergleich: „ChatGPT vs. Gemini – Welches Modell eignet sich besser für die "
+#~ "Büroproduktivität?“"
 
 #~ msgid "View Comparisons"
 #~ msgstr "Vergleiche anzeigen"
 
 #~ msgid ""
-#~ "Ready-made input templates for ChatGPT & Co. - simply copy and get "
-#~ "started."
+#~ "Ready-made input templates for ChatGPT & Co. - simply copy and get started."
 #~ msgstr ""
 #~ "Vorgefertigte Eingabevorlagen für ChatGPT & Co. – einfach kopieren und "
 #~ "loslegen."
@@ -7426,8 +7251,8 @@ msgstr ""
 
 #~ msgid "Find out which AI tool or model best suits your needs."
 #~ msgstr ""
-#~ "Finde heraus, welches KI-Tool oder -Modell am besten zu deinen "
-#~ "Bedürfnissen passt."
+#~ "Finde heraus, welches KI-Tool oder -Modell am besten zu deinen Bedürfnissen"
+#~ " passt."
 
 #, python-format
 #~ msgid "%(counter)s comparison"
@@ -7522,13 +7347,11 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                Perfect if you’ve never used AI before. No jargon, just "
-#~ "practical steps.\n"
+#~ "                Perfect if you’ve never used AI before. No jargon, just practical steps.\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Perfekt, wenn Sie noch nie KI verwendet haben. Kein Jargon, nur "
-#~ "praktische Schritte."
+#~ "Perfekt, wenn Sie noch nie KI verwendet haben. Kein Jargon, nur praktische Schritte."
 
 #~ msgid "Open the Starter Guide"
 #~ msgstr "Öffne den Start-Leitfaden"
@@ -7584,8 +7407,8 @@ msgstr ""
 #~ "Our areas of expertise at a glance - from definitions to practical "
 #~ "examples."
 #~ msgstr ""
-#~ "Unsere Kompetenzbereiche im Überblick - von Definitionen bis zu "
-#~ "praktischen Beispielen."
+#~ "Unsere Kompetenzbereiche im Überblick - von Definitionen bis zu praktischen"
+#~ " Beispielen."
 
 #~ msgid "Join for free"
 #~ msgstr "Kostenlos beitreten"
@@ -7606,13 +7429,11 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                In the editor: switch to <strong>&quot;&lt;&nbsp;&gt;"
-#~ "&quot; &nbsp;HTML Source Code</strong>, insert the desired\n"
+#~ "                In the editor: switch to <strong>&quot;&lt;&nbsp;&gt;&quot; &nbsp;HTML Source Code</strong>, insert the desired\n"
 #~ "                code, and customize the content (text, icons, images)."
 #~ msgstr ""
 #~ "\n"
-#~ "Im Editor: Wechseln Sie zu <strong>&quot;&lt;&nbsp;&gt;&quot; &nbsp;HTML-"
-#~ "Quellcode</strong>, fügen Sie den gewünschten\n"
+#~ "Im Editor: Wechseln Sie zu <strong>&quot;&lt;&nbsp;&gt;&quot; &nbsp;HTML-Quellcode</strong>, fügen Sie den gewünschten\n"
 #~ "Code ein und passen Sie den Inhalt (Text, Symbole, Bilder) an."
 
 #~ msgid "Notice for authors"
@@ -7620,33 +7441,24 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                        In TinyMCE, you can work freely with HTML and use "
-#~ "the approved TailwindCSS and DaisyUI utilities.\n"
-#~ "                        Here is an overview of the most useful building "
-#~ "blocks for layouts in guides and rich text content:\n"
+#~ "                        In TinyMCE, you can work freely with HTML and use the approved TailwindCSS and DaisyUI utilities.\n"
+#~ "                        Here is an overview of the most useful building blocks for layouts in guides and rich text content:\n"
 #~ "                    "
 #~ msgstr ""
 #~ "\n"
-#~ "In TinyMCE können Sie frei mit HTML arbeiten und die genehmigten "
-#~ "TailwindCSS und DaisyUI Elemente verwenden.\n"
-#~ "Hier ist eine Übersicht über die nützlichsten Bausteine für Layouts in "
-#~ "Leitfäden und Rich-Text Inhalten:"
+#~ "In TinyMCE können Sie frei mit HTML arbeiten und die genehmigten TailwindCSS und DaisyUI Elemente verwenden.\n"
+#~ "Hier ist eine Übersicht über die nützlichsten Bausteine für Layouts in Leitfäden und Rich-Text Inhalten:"
 
 #~ msgid ""
 #~ "\n"
-#~ "                        Tip: Most classes also work with responsive "
-#~ "prefixes such as <code>sm:</code>, <code>md:</code>,\n"
-#~ "                        <code>lg:</code>. For complex layouts (image–text "
-#~ "combinations, info boxes, cards) you can use the\n"
-#~ "                        ready-made snippets below and only adapt the "
-#~ "content.\n"
+#~ "                        Tip: Most classes also work with responsive prefixes such as <code>sm:</code>, <code>md:</code>,\n"
+#~ "                        <code>lg:</code>. For complex layouts (image–text combinations, info boxes, cards) you can use the\n"
+#~ "                        ready-made snippets below and only adapt the content.\n"
 #~ "                    "
 #~ msgstr ""
 #~ "\n"
-#~ "Tipp: Die meisten Klassen arbeiten auch mit responsiven Präfixen wie "
-#~ "<code>sm:</code>, <code>md:</code>,\n"
-#~ "<Code>lg:</code>. Für komplexe Layouts (Bild-Text-Kombinationen, Info-"
-#~ "Boxen, Karten) können Sie die\n"
+#~ "Tipp: Die meisten Klassen arbeiten auch mit responsiven Präfixen wie <code>sm:</code>, <code>md:</code>,\n"
+#~ "<Code>lg:</code>. Für komplexe Layouts (Bild-Text-Kombinationen, Info-Boxen, Karten) können Sie die\n"
 #~ "Fertige Beispiele unten nutzen und passen Sie nur den Inhalt an."
 
 #~ msgid "HTML to copy"
@@ -7734,15 +7546,15 @@ msgstr ""
 #~ "und Wiederherstellung."
 
 #~ msgid ""
-#~ "A counter on the Reviews menu showing how many items are currently "
-#~ "waiting for review."
+#~ "A counter on the Reviews menu showing how many items are currently waiting "
+#~ "for review."
 #~ msgstr ""
-#~ "Ein Zähler am Menüpunkt „Reviews“, der zeigt, wie viele Inhalte gerade "
-#~ "auf ein Review warten."
+#~ "Ein Zähler am Menüpunkt „Reviews“, der zeigt, wie viele Inhalte gerade auf "
+#~ "ein Review warten."
 
 #~ msgid ""
-#~ "A notice on My Content when a submitted item has been approved or sent "
-#~ "back for changes."
+#~ "A notice on My Content when a submitted item has been approved or sent back"
+#~ " for changes."
 #~ msgstr ""
 #~ "Ein Hinweis unter „My Content“, wenn ein eingereichter Inhalt genehmigt "
 #~ "oder zur Nacharbeit zurückgeschickt wurde."
@@ -7751,13 +7563,13 @@ msgstr ""
 #~ msgstr "Sprachunterstützung"
 
 #~ msgid ""
-#~ "Comma-separated language codes (ISO-639-1), e.g. en,es,de,fr,pt,it,nl,jp,"
-#~ "ko,cn,hi,ar,tr,ru - all other languages needs full name, use \"+\" for "
-#~ "more"
+#~ "Comma-separated language codes (ISO-639-1), e.g. "
+#~ "en,es,de,fr,pt,it,nl,jp,ko,cn,hi,ar,tr,ru - all other languages needs full "
+#~ "name, use \"+\" for more"
 #~ msgstr ""
-#~ "Kommagetrennte Sprachcodes, z.B. en,es,de,fr,pt,it,nl,jp,ko,cn,hi,ar,tr,"
-#~ "ru - alle anderen Sprachen benötigen den vollständigen Namen. Nutze \"+\" "
-#~ "für weitere"
+#~ "Kommagetrennte Sprachcodes, z.B. en,es,de,fr,pt,it,nl,jp,ko,cn,hi,ar,tr,ru "
+#~ "- alle anderen Sprachen benötigen den vollständigen Namen. Nutze \"+\" für "
+#~ "weitere"
 
 #~ msgid "One feature per line (stored as a list per language)."
 #~ msgstr "Ein Feature pro Zeile (gespeichert als Liste pro Sprache)."
@@ -7808,8 +7620,8 @@ msgstr ""
 #~ msgstr "Status aktualisiert."
 
 #~ msgid ""
-#~ "The reviewed prompt content has changed. Submit it for review again "
-#~ "before approval."
+#~ "The reviewed prompt content has changed. Submit it for review again before "
+#~ "approval."
 #~ msgstr ""
 #~ "Der geprüfte Prompt-Inhalt wurde geändert. Reiche ihn vor der Genehmigung "
 #~ "erneut zur Prüfung ein."
@@ -7818,8 +7630,8 @@ msgstr ""
 #~ msgstr "Sie dürfen diese Aktion nicht durchführen."
 
 #~ msgid ""
-#~ "The approved prompt content has changed. Submit it for review again "
-#~ "before publishing."
+#~ "The approved prompt content has changed. Submit it for review again before "
+#~ "publishing."
 #~ msgstr ""
 #~ "Der genehmigte Prompt-Inhalt hat sich geändert. Reichen Sie ihn vor der "
 #~ "Veröffentlichung erneut zur Überprüfung ein."
@@ -7923,8 +7735,7 @@ msgstr ""
 
 #~ msgid "These fields are language-specific. Use the language tabs above."
 #~ msgstr ""
-#~ "Diese Felder sind sprachspezifisch. Verwende die Sprachregisterkarten "
-#~ "oben."
+#~ "Diese Felder sind sprachspezifisch. Verwende die Sprachregisterkarten oben."
 
 #~ msgid "Auto: Change to GuideSection (save)"
 #~ msgstr "Auto: Änderung an GuideSection (speichern)"
@@ -7946,8 +7757,8 @@ msgstr ""
 #~ "%(count)d prompts were skipped because their status does not allow "
 #~ "submission for review."
 #~ msgstr[0] ""
-#~ "%(count)d Prompt wurde übersprungen, weil sein Status keine Einreichung "
-#~ "zur Prüfung erlaubt."
+#~ "%(count)d Prompt wurde übersprungen, weil sein Status keine Einreichung zur"
+#~ " Prüfung erlaubt."
 #~ msgstr[1] ""
 #~ "%(count)d Prompts wurden übersprungen, weil ihr Status keine Einreichung "
 #~ "zur Prüfung erlaubt."
@@ -7969,8 +7780,7 @@ msgstr ""
 #~ msgstr[0] ""
 #~ "%(count)d Prompt wurde übersprungen, weil du ihn nicht einreichen darfst."
 #~ msgstr[1] ""
-#~ "%(count)d Prompts wurden übersprungen, weil du sie nicht einreichen "
-#~ "darfst."
+#~ "%(count)d Prompts wurden übersprungen, weil du sie nicht einreichen darfst."
 
 #~ msgid ""
 #~ "Some prompts could not be submitted because of a server configuration "
@@ -8015,13 +7825,11 @@ msgstr ""
 #~ msgid ""
 #~ "%(count)d prompt was skipped because you are not allowed to approve it."
 #~ msgid_plural ""
-#~ "%(count)d prompts were skipped because you are not allowed to approve "
-#~ "them."
+#~ "%(count)d prompts were skipped because you are not allowed to approve them."
 #~ msgstr[0] ""
 #~ "%(count)d Prompt wurde übersprungen, weil du ihn nicht genehmigen darfst."
 #~ msgstr[1] ""
-#~ "%(count)d Prompts wurden übersprungen, weil du sie nicht genehmigen "
-#~ "darfst."
+#~ "%(count)d Prompts wurden übersprungen, weil du sie nicht genehmigen darfst."
 
 #~ msgid ""
 #~ "Some prompts could not be approved because of a server configuration "
@@ -8047,22 +7855,22 @@ msgstr ""
 #~ "%(count)d prompts were skipped because their status does not allow "
 #~ "publishing."
 #~ msgstr[0] ""
-#~ "%(count)d Prompt wurde übersprungen, da sein Status keine "
-#~ "Veröffentlichung zulässt."
+#~ "%(count)d Prompt wurde übersprungen, da sein Status keine Veröffentlichung "
+#~ "zulässt."
 #~ msgstr[1] ""
-#~ "%(count)d Prompts wurden übersprungen, da der Status keine "
-#~ "Veröffentlichung zulässt."
+#~ "%(count)d Prompts wurden übersprungen, da der Status keine Veröffentlichung"
+#~ " zulässt."
 
 #, python-format
 #~ msgid ""
 #~ "%(count)d prompt was skipped because it has no complete translation to "
 #~ "publish."
 #~ msgid_plural ""
-#~ "%(count)d prompts were skipped because they have no complete translation "
-#~ "to publish."
+#~ "%(count)d prompts were skipped because they have no complete translation to"
+#~ " publish."
 #~ msgstr[0] ""
-#~ "%(count)d Prompt wurde übersprungen, da keine vollständige Übersetzung "
-#~ "zur Veröffentlichung vorliegt. "
+#~ "%(count)d Prompt wurde übersprungen, da keine vollständige Übersetzung zur "
+#~ "Veröffentlichung vorliegt. "
 #~ msgstr[1] ""
 #~ "%(count)d Prompts wurden übersprungen, da keine vollständige Übersetzung "
 #~ "zur Veröffentlichung vorliegt."
@@ -8071,14 +7879,13 @@ msgstr ""
 #~ msgid ""
 #~ "%(count)d prompt was skipped because you are not allowed to publish it."
 #~ msgid_plural ""
-#~ "%(count)d prompts were skipped because you are not allowed to publish "
-#~ "them."
+#~ "%(count)d prompts were skipped because you are not allowed to publish them."
 #~ msgstr[0] ""
 #~ "%(count)d Prompt wurde übersprungen, da Sie nicht berechtigt sind, ihn zu "
 #~ "veröffentlichen."
 #~ msgstr[1] ""
-#~ "%(count)d Prompts wurden übersprungen, da Sie nicht berechtigt sind, sie "
-#~ "zu veröffentlichen."
+#~ "%(count)d Prompts wurden übersprungen, da Sie nicht berechtigt sind, sie zu"
+#~ " veröffentlichen."
 
 #~ msgid ""
 #~ "Some prompts could not be published because of a server configuration "
@@ -8098,11 +7905,10 @@ msgstr ""
 #~ "revision."
 #~ msgstr ""
 #~ "Achtung: Beim Wiederherstellen dieser Revision wird der aktuelle "
-#~ "Bearbeitungsstand durch die ausgewählte Version ersetzt. Spätere "
-#~ "Änderungen – einschließlich Übersetzungen, Abschnitten und Einträgen – "
-#~ "können dabei entfernt werden. Auch der Workflow- und "
-#~ "Veröffentlichungsstatus wird auf den in dieser Revision gespeicherten "
-#~ "Stand zurückgesetzt."
+#~ "Bearbeitungsstand durch die ausgewählte Version ersetzt. Spätere Änderungen"
+#~ " – einschließlich Übersetzungen, Abschnitten und Einträgen – können dabei "
+#~ "entfernt werden. Auch der Workflow- und Veröffentlichungsstatus wird auf "
+#~ "den in dieser Revision gespeicherten Stand zurückgesetzt."
 
 #~ msgid "Draft ↔ Live"
 #~ msgstr "Entwurf ↔ Live"
@@ -8161,44 +7967,36 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                All content published on this website (texts, images, "
-#~ "code, layouts) is protected by copyright.\n"
+#~ "                All content published on this website (texts, images, code, layouts) is protected by copyright.\n"
 #~ "                Third-party contributions are marked accordingly.\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Alle auf dieser Webseite veröffentlichten Inhalte (Texte, Bilder, Code, "
-#~ "Layouts) sind urheberrechtlich geschützt. Beiträge Dritter sind "
-#~ "entsprechend gekennzeichnet."
+#~ "Alle auf dieser Webseite veröffentlichten Inhalte (Texte, Bilder, Code, Layouts) sind urheberrechtlich geschützt. Beiträge Dritter sind entsprechend gekennzeichnet."
 
 #~ msgid ""
 #~ "\n"
-#~ "                The MentoroAI project is licensed under the GNU General "
-#~ "Public License v3.0 (GPLv3). A copy of the\n"
+#~ "                The MentoroAI project is licensed under the GNU General Public License v3.0 (GPLv3). A copy of the\n"
 #~ "                license can be found on Github in the file\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Das MentoroAI-Projekt steht unter der GNU General Public License v3.0 "
-#~ "(GPLv3). Eine Kopie der Lizenz befindet sich auf Github in der Datei"
+#~ "Das MentoroAI-Projekt steht unter der GNU General Public License v3.0 (GPLv3). Eine Kopie der Lizenz befindet sich auf Github in der Datei"
 
 #~ msgid "in the source repository."
 #~ msgstr "im Quellcode-Repository."
 
 #~ msgid ""
 #~ "\n"
-#~ "            Reuse or reproduction of the content is only permitted within "
-#~ "the scope of the license terms.\n"
+#~ "            Reuse or reproduction of the content is only permitted within the scope of the license terms.\n"
 #~ "        "
 #~ msgstr ""
 #~ "\n"
-#~ " Die Wiederverwendung oder Vervielfältigung der Inhalte ist nur im Rahmen "
-#~ "der Lizenzbedingungen erlaubt."
+#~ " Die Wiederverwendung oder Vervielfältigung der Inhalte ist nur im Rahmen der Lizenzbedingungen erlaubt."
 
 #~ msgid ""
 #~ "\n"
-#~ "            Third-party trademarks and logos are the property of their "
-#~ "respective owners.\n"
+#~ "            Third-party trademarks and logos are the property of their respective owners.\n"
 #~ "        "
 #~ msgstr ""
 #~ "\n"
@@ -8212,16 +8010,12 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                Despite careful content control, we assume no liability "
-#~ "for external links.\n"
-#~ "                The operators of the linked pages are solely responsible "
-#~ "for their content.\n"
+#~ "                Despite careful content control, we assume no liability for external links.\n"
+#~ "                The operators of the linked pages are solely responsible for their content.\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung "
-#~ "für externe Links. Für den Inhalt der verlinkten Seiten sind "
-#~ "ausschließlich deren Betreiber verantwortlich."
+#~ "Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für externe Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich."
 
 #~ msgid ""
 #~ "\n"
@@ -8233,83 +8027,64 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                Legitimate interests under Art. 6(1)(f) GDPR for the use "
-#~ "of a tag management system.\n"
-#~ "                Processing for analytics purposes takes place only with "
-#~ "your consent under Art. 6(1)(a) GDPR.\n"
+#~ "                Legitimate interests under Art. 6(1)(f) GDPR for the use of a tag management system.\n"
+#~ "                Processing for analytics purposes takes place only with your consent under Art. 6(1)(a) GDPR.\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Berechtigte Interessen gemäß Art. 6 Abs. 1 lit. f DSGVO für die Nutzung "
-#~ "eines Tag-Management-Systems.\n"
-#~ "Die Verarbeitung zu Analysezwecken erfolgt nur mit Ihrer Einwilligung "
-#~ "gemäß Art. 6 Abs. 1 lit. a DSGVO."
+#~ "Berechtigte Interessen gemäß Art. 6 Abs. 1 lit. f DSGVO für die Nutzung eines Tag-Management-Systems.\n"
+#~ "Die Verarbeitung zu Analysezwecken erfolgt nur mit Ihrer Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO."
 
 #~ msgid "1. Scope"
 #~ msgstr "1. Geltungsbereich"
 
 #~ msgid ""
 #~ "\n"
-#~ "                These Terms of Use apply to all visitors and registered "
-#~ "users of MentoroAI.\n"
+#~ "                These Terms of Use apply to all visitors and registered users of MentoroAI.\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Diese Nutzungsbedingungen gelten für alle Besucher und registrierten "
-#~ "Benutzer von MentoroAI."
+#~ "Diese Nutzungsbedingungen gelten für alle Besucher und registrierten Benutzer von MentoroAI."
 
 #~ msgid ""
 #~ "\n"
-#~ "            The content on this website is provided for informational "
-#~ "purposes only. Commercial use without the\n"
+#~ "            The content on this website is provided for informational purposes only. Commercial use without the\n"
 #~ "            operator’s consent\n"
 #~ "            is not permitted.\n"
 #~ "        "
 #~ msgstr ""
 #~ "\n"
-#~ "Die Inhalte dieser Webseite dienen ausschließlich Informationszwecken. "
-#~ "Eine kommerzielle Nutzung ohne Zustimmung des Betreibers ist nicht "
-#~ "gestattet."
+#~ "Die Inhalte dieser Webseite dienen ausschließlich Informationszwecken. Eine kommerzielle Nutzung ohne Zustimmung des Betreibers ist nicht gestattet."
 
 #~ msgid ""
 #~ "\n"
-#~ "            Users must keep their login credentials confidential. The "
-#~ "operator reserves the right to suspend or delete\n"
+#~ "            Users must keep their login credentials confidential. The operator reserves the right to suspend or delete\n"
 #~ "            accounts in case of misuse.\n"
 #~ "        "
 #~ msgstr ""
 #~ "\n"
-#~ " Benutzer müssen ihre Zugangsdaten vertraulich behandeln. Der Betreiber "
-#~ "behält sich das Recht vor, Konten bei Missbrauch zu sperren oder zu "
-#~ "löschen."
+#~ " Benutzer müssen ihre Zugangsdaten vertraulich behandeln. Der Betreiber behält sich das Recht vor, Konten bei Missbrauch zu sperren oder zu löschen."
 
 #~ msgid ""
 #~ "\n"
-#~ "            The operator assumes no warranty for the correctness, "
-#~ "completeness, or timeliness of the information\n"
+#~ "            The operator assumes no warranty for the correctness, completeness, or timeliness of the information\n"
 #~ "            provided.\n"
-#~ "            Any liability for damages arising directly or indirectly from "
-#~ "the use is excluded.\n"
+#~ "            Any liability for damages arising directly or indirectly from the use is excluded.\n"
 #~ "        "
 #~ msgstr ""
 #~ "\n"
-#~ " Der Betreiber übernimmt keine Gewähr für die Richtigkeit, "
-#~ "Vollständigkeit oder Aktualität der bereitgestellten Informationen. "
-#~ "Jegliche Haftung für Schäden, die direkt oder indirekt aus der Nutzung "
-#~ "entstehen, ist ausgeschlossen."
+#~ " Der Betreiber übernimmt keine Gewähr für die Richtigkeit, Vollständigkeit oder Aktualität der bereitgestellten Informationen. Jegliche Haftung für Schäden, die direkt oder indirekt aus der Nutzung entstehen, ist ausgeschlossen."
 
 #~ msgid "5. Changes"
 #~ msgstr "5. Änderungen"
 
 #~ msgid ""
 #~ "\n"
-#~ "            The operator may amend these Terms of Use at any time. The "
-#~ "current version applies.\n"
+#~ "            The operator may amend these Terms of Use at any time. The current version applies.\n"
 #~ "        "
 #~ msgstr ""
 #~ "\n"
-#~ " Der Betreiber kann diese Nutzungsbedingungen jederzeit ändern. Es gilt "
-#~ "die jeweils aktuelle Version."
+#~ " Der Betreiber kann diese Nutzungsbedingungen jederzeit ändern. Es gilt die jeweils aktuelle Version."
 
 #~ msgid "Transition not available on this object."
 #~ msgstr "Übergang für dieses Objekt nicht verfügbar."
@@ -8321,8 +8096,8 @@ msgstr ""
 #~ msgstr "Die Suche kommt bald"
 
 #~ msgid ""
-#~ "We're preparing a unified search across tools, guides, prompts, use "
-#~ "cases, and comparisons."
+#~ "We're preparing a unified search across tools, guides, prompts, use cases, "
+#~ "and comparisons."
 #~ msgstr ""
 #~ "Wir bereiten eine einheitliche Suche über Tools, Leitfäden, Prompts, "
 #~ "Anwendungsfälle und Vergleiche vor."
@@ -8338,16 +8113,12 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                Preference cookies allow the website to remember "
-#~ "information that changes the way the\n"
-#~ "                website behaves or looks, for example your selected light/"
-#~ "dark theme.\n"
+#~ "                Preference cookies allow the website to remember information that changes the way the\n"
+#~ "                website behaves or looks, for example your selected light/dark theme.\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Präferenz-Cookies ermöglichen es der Website, Informationen zu speichern, "
-#~ "die das Verhalten oder Aussehen der Website verändern, beispielsweise das "
-#~ "von Ihnen gewählte helle/dunkle Design."
+#~ "Präferenz-Cookies ermöglichen es der Website, Informationen zu speichern, die das Verhalten oder Aussehen der Website verändern, beispielsweise das von Ihnen gewählte helle/dunkle Design."
 
 #~ msgid "remembers your selected theme (light/dark) for future visits"
 #~ msgstr ""
@@ -8357,11 +8128,11 @@ msgstr ""
 #~ msgstr "Textblock kopieren"
 
 #~ msgid ""
-#~ "optionally stores your category choices when you apply the same settings "
-#~ "to multiple services"
+#~ "optionally stores your category choices when you apply the same settings to"
+#~ " multiple services"
 #~ msgstr ""
-#~ "Speichert optional Ihre Kategorieauswahl, wenn Sie dieselben "
-#~ "Einstellungen auf mehrere Dienste anwenden"
+#~ "Speichert optional Ihre Kategorieauswahl, wenn Sie dieselben Einstellungen "
+#~ "auf mehrere Dienste anwenden"
 
 #~ msgid "security cookie for form submissions"
 #~ msgstr "Sicherheits-Cookie für Formularübermittlungen"
@@ -8371,21 +8142,15 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                This website uses the consent management platform "
-#~ "Cookiebot by Usercentrics.\n"
-#~ "                Cookiebot stores cookies to document and manage your "
-#~ "consent status.\n"
-#~ "                These cookies are technically necessary to comply with "
-#~ "legal consent requirements.\n"
+#~ "                This website uses the consent management platform Cookiebot by Usercentrics.\n"
+#~ "                Cookiebot stores cookies to document and manage your consent status.\n"
+#~ "                These cookies are technically necessary to comply with legal consent requirements.\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Diese Webseite nutzt die Einwilligungsmanagement-Plattform Cookiebot von "
-#~ "Usercentrics.\n"
-#~ "Cookiebot speichert Cookies, um Ihren Einwilligungsstatus zu "
-#~ "dokumentieren und zu verwalten.\n"
-#~ "Diese Cookies sind technisch notwendig, um die gesetzlichen "
-#~ "Einwilligungsvorschriften einzuhalten."
+#~ "Diese Webseite nutzt die Einwilligungsmanagement-Plattform Cookiebot von Usercentrics.\n"
+#~ "Cookiebot speichert Cookies, um Ihren Einwilligungsstatus zu dokumentieren und zu verwalten.\n"
+#~ "Diese Cookies sind technisch notwendig, um die gesetzlichen Einwilligungsvorschriften einzuhalten."
 
 #~ msgid "stores your consent state (necessary)"
 #~ msgstr "Speichert Ihren Einwilligungsstatus (notwendig)"
@@ -8401,27 +8166,21 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                We reserve the right to update this Privacy Policy to "
-#~ "reflect current legal requirements.\n"
+#~ "                We reserve the right to update this Privacy Policy to reflect current legal requirements.\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Wir behalten uns vor, diese Datenschutzerklärung bei Änderungen "
-#~ "rechtlicher Vorgaben zu aktualisieren."
+#~ "Wir behalten uns vor, diese Datenschutzerklärung bei Änderungen rechtlicher Vorgaben zu aktualisieren."
 
 #~ msgid ""
 #~ "\n"
-#~ "                Google Analytics 4 is only activated after explicit "
-#~ "consent (“Statistics” category).\n"
-#~ "                Before consent, no Analytics cookies are set due to "
-#~ "Google Consent Mode v2.\n"
+#~ "                Google Analytics 4 is only activated after explicit consent (“Statistics” category).\n"
+#~ "                Before consent, no Analytics cookies are set due to Google Consent Mode v2.\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Google Analytics 4 wird nur nach ausdrücklicher Zustimmung aktiviert "
-#~ "(Kategorie „Statistiken“).\n"
-#~ "Vor der Zustimmung werden aufgrund des Google Consent Mode v2 keine "
-#~ "Analytics-Cookies gesetzt."
+#~ "Google Analytics 4 wird nur nach ausdrücklicher Zustimmung aktiviert (Kategorie „Statistiken“).\n"
+#~ "Vor der Zustimmung werden aufgrund des Google Consent Mode v2 keine Analytics-Cookies gesetzt."
 
 #~ msgid "Pricing last checked on"
 #~ msgstr "Preise zuletzt geprüft am"
@@ -8440,8 +8199,8 @@ msgstr ""
 
 #~ msgid "At least one tool is required if a score breakdown is provided."
 #~ msgstr ""
-#~ "Wenn eine Aufschlüsselung der Punktzahl bereitgestellt wird, ist "
-#~ "mindestens ein Tool erforderlich."
+#~ "Wenn eine Aufschlüsselung der Punktzahl bereitgestellt wird, ist mindestens"
+#~ " ein Tool erforderlich."
 
 #~ msgid "AI tool comparisons · MentoroAI"
 #~ msgstr "KI-Tool-Vergleiche · MentoroAI"
@@ -8450,8 +8209,8 @@ msgstr ""
 #~ "Compare AI tools by features, performance and use cases to find the best "
 #~ "option for your workflows."
 #~ msgstr ""
-#~ "Vergleichen Sie KI-Tools nach Funktionen, Leistung und Anwendungsfällen, "
-#~ "um die beste Option zu finden."
+#~ "Vergleichen Sie KI-Tools nach Funktionen, Leistung und Anwendungsfällen, um"
+#~ " die beste Option zu finden."
 
 #~ msgid "Winner"
 #~ msgstr "Gewinner"
@@ -8474,8 +8233,8 @@ msgstr ""
 #~ msgstr "Suche…"
 
 #~ msgid ""
-#~ "There are currently no comparisons available. We are working hard to "
-#~ "ensure that helpful comparisons of AI tools will be available soon."
+#~ "There are currently no comparisons available. We are working hard to ensure"
+#~ " that helpful comparisons of AI tools will be available soon."
 #~ msgstr ""
 #~ "Derzeit sind leider keine Vergleiche verfügbar. Wir arbeiten hart daran, "
 #~ "dass hilfreiche Vergleiche von KI-Tools bald verfügbar sind."
@@ -8490,8 +8249,7 @@ msgstr ""
 #~ "Entwurf → Review → Veröffentlichung → Archivierung - Workflow mit Rollen "
 #~ "(Autor, Redakteur, Administrator) und Statusverlauf."
 
-#~ msgid ""
-#~ "Per-object review checklist and required approvals before publishing."
+#~ msgid "Per-object review checklist and required approvals before publishing."
 #~ msgstr ""
 #~ "Checkliste für die Reviews pro Objekt und erforderliche Genehmigungen vor "
 #~ "der Veröffentlichung."
@@ -8501,11 +8259,11 @@ msgstr ""
 #~ "Versionierung und Änderungsprotokoll für alle Inhalte (Diffs, Rollbacks)."
 
 #~ msgid ""
-#~ "Comparisons of AI tools based on criteria such as price, functionality, "
-#~ "and quality."
+#~ "Comparisons of AI tools based on criteria such as price, functionality, and"
+#~ " quality."
 #~ msgstr ""
-#~ "Vergleiche von KI-Tools anhand von Kriterien wie Preis, Funktionalität "
-#~ "und Qualität."
+#~ "Vergleiche von KI-Tools anhand von Kriterien wie Preis, Funktionalität und "
+#~ "Qualität."
 
 #~ msgid "Discover side-by-side tool comparisons."
 #~ msgstr "Entdecke direkte Tool-vergleiche."
@@ -8524,8 +8282,8 @@ msgstr ""
 #~ "This AI tool offers features and use cases that are briefly explained "
 #~ "below. "
 #~ msgstr ""
-#~ "Dieses KI-Tool bietet Funktionen und Anwendungsfälle, die im Folgenden "
-#~ "kurz erläutert werden."
+#~ "Dieses KI-Tool bietet Funktionen und Anwendungsfälle, die im Folgenden kurz"
+#~ " erläutert werden."
 
 #~ msgid "Glossary · MentoroAI"
 #~ msgstr "Glossar · MentoroAI"
@@ -8534,8 +8292,8 @@ msgstr ""
 #~ "AI glossary with clear, concise explanations of key terms across machine "
 #~ "learning, LLMs, model behavior, training methods, and modern workflows."
 #~ msgstr ""
-#~ "KI-Glossar mit klaren, kompakten Erklärungen zentraler Begriffe aus "
-#~ "Machine Learning, LLMs und modernen KI-Workflows."
+#~ "KI-Glossar mit klaren, kompakten Erklärungen zentraler Begriffe aus Machine"
+#~ " Learning, LLMs und modernen KI-Workflows."
 
 #~ msgid " An entry from the MentoroAI glossary on important basic AI terms."
 #~ msgstr ""
@@ -8545,8 +8303,8 @@ msgstr ""
 #~ "This glossary entry conveys the core idea and relevance of this concept "
 #~ "within modern AI systems. "
 #~ msgstr ""
-#~ "Dieser Glossareintrag vermittelt die Kernidee und Relevanz dieses "
-#~ "Begriffs innerhalb moderner KI-Systeme."
+#~ "Dieser Glossareintrag vermittelt die Kernidee und Relevanz dieses Begriffs "
+#~ "innerhalb moderner KI-Systeme."
 
 #~ msgid ""
 #~ "Structured AI guides with step-by-step instructions, foundational "
@@ -8708,53 +8466,34 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                This website uses the open-source consent management tool "
-#~ "Klaro to obtain and manage cookie consent.\n"
-#~ "                Klaro stores a technically necessary cookie in order to "
-#~ "remember which cookie categories you have\n"
-#~ "                agreed to or rejected. We operate Klaro on our own "
-#~ "servers; no data is transmitted to the provider of\n"
+#~ "                This website uses the open-source consent management tool Klaro to obtain and manage cookie consent.\n"
+#~ "                Klaro stores a technically necessary cookie in order to remember which cookie categories you have\n"
+#~ "                agreed to or rejected. We operate Klaro on our own servers; no data is transmitted to the provider of\n"
 #~ "                the software.\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Diese Website verwendet das Open-Source-Tool Klaro zur Einholung und "
-#~ "Verwaltung der Cookie-Einwilligung.\n"
-#~ "Klaro speichert ein technisch notwendiges Cookie, um zu merken, welchen "
-#~ "Cookie-Kategorien Sie zugestimmt oder welche Sie abgelehnt haben.\n"
-#~ "Wir betreiben Klaro auf unseren eigenen Servern; es werden keine Daten an "
-#~ "den Anbieter der Software übertragen."
+#~ "Diese Website verwendet das Open-Source-Tool Klaro zur Einholung und Verwaltung der Cookie-Einwilligung.\n"
+#~ "Klaro speichert ein technisch notwendiges Cookie, um zu merken, welchen Cookie-Kategorien Sie zugestimmt oder welche Sie abgelehnt haben.\n"
+#~ "Wir betreiben Klaro auf unseren eigenen Servern; es werden keine Daten an den Anbieter der Software übertragen."
 
 #~ msgid ""
 #~ "\n"
-#~ "                We use the consent management tool Klaro to obtain and "
-#~ "manage legally required cookie consent. Klaro\n"
-#~ "                stores a technically necessary cookie (“klaro”) that "
-#~ "documents your consent status per cookie category\n"
-#~ "                and ensures that non-essential cookies (e.g. for "
-#~ "statistics) are only set after you have agreed to\n"
-#~ "                them. The processing is based on our legal obligation to "
-#~ "document consent (Art. 6(1)(c) GDPR) and on\n"
-#~ "                our legitimate interest in transparent and legally "
-#~ "compliant consent management (Art. 6(1)(f) GDPR).\n"
-#~ "                Klaro is open-source software; we run it on our own "
-#~ "infrastructure, so no personal data is transmitted\n"
+#~ "                We use the consent management tool Klaro to obtain and manage legally required cookie consent. Klaro\n"
+#~ "                stores a technically necessary cookie (“klaro”) that documents your consent status per cookie category\n"
+#~ "                and ensures that non-essential cookies (e.g. for statistics) are only set after you have agreed to\n"
+#~ "                them. The processing is based on our legal obligation to document consent (Art. 6(1)(c) GDPR) and on\n"
+#~ "                our legitimate interest in transparent and legally compliant consent management (Art. 6(1)(f) GDPR).\n"
+#~ "                Klaro is open-source software; we run it on our own infrastructure, so no personal data is transmitted\n"
 #~ "                to the software provider.\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Wir verwenden das Einwilligungsmanagement-Tool Klaro, um die gesetzlich "
-#~ "erforderliche Cookie-Einwilligung einzuholen und zu verwalten. Klaro "
-#~ "speichert ein technisch notwendiges Cookie („klaro“), das Ihren "
-#~ "Einwilligungsstatus pro Cookie-Kategorie dokumentiert\n"
-#~ "und sicherstellt, dass nicht erforderliche Cookies (z. B. für "
-#~ "Statistiken) erst gesetzt werden, nachdem Sie diesen zugestimmt haben\n"
-#~ ". Die Verarbeitung basiert auf unserer gesetzlichen Verpflichtung zur "
-#~ "Dokumentation der Einwilligung (Art. 6 Abs. 1 lit. c DSGVO) und auf\n"
-#~ "unserem berechtigten Interesse an einer transparenten und rechtskonformen "
-#~ "Einwilligungsverwaltung (Art. 6 Abs. 1 lit. f DSGVO).\n"
-#~ "Klaro ist eine Open-Source-Software, die wir auf unserer eigenen "
-#~ "Infrastruktur betreiben, sodass keine personenbezogenen Daten\n"
+#~ "Wir verwenden das Einwilligungsmanagement-Tool Klaro, um die gesetzlich erforderliche Cookie-Einwilligung einzuholen und zu verwalten. Klaro speichert ein technisch notwendiges Cookie („klaro“), das Ihren Einwilligungsstatus pro Cookie-Kategorie dokumentiert\n"
+#~ "und sicherstellt, dass nicht erforderliche Cookies (z. B. für Statistiken) erst gesetzt werden, nachdem Sie diesen zugestimmt haben\n"
+#~ ". Die Verarbeitung basiert auf unserer gesetzlichen Verpflichtung zur Dokumentation der Einwilligung (Art. 6 Abs. 1 lit. c DSGVO) und auf\n"
+#~ "unserem berechtigten Interesse an einer transparenten und rechtskonformen Einwilligungsverwaltung (Art. 6 Abs. 1 lit. f DSGVO).\n"
+#~ "Klaro ist eine Open-Source-Software, die wir auf unserer eigenen Infrastruktur betreiben, sodass keine personenbezogenen Daten\n"
 #~ "an den Softwareanbieter übermittelt werden."
 
 #~ msgid ""
@@ -8774,8 +8513,8 @@ msgstr ""
 #~ "Leitfäden."
 
 #~ msgid ""
-#~ "Browse curated AI prompts for ChatGPT, Claude, and other models, "
-#~ "optimized for productivity, creativity, and consistently clear results."
+#~ "Browse curated AI prompts for ChatGPT, Claude, and other models, optimized "
+#~ "for productivity, creativity, and consistently clear results."
 #~ msgstr ""
 #~ "Durchsuchen Sie kuratierte KI-Prompts für ChatGPT, Claude und andere "
 #~ "Modelle, die für Produktivität, Kreativität und durchweg klare Ergebnisse "
@@ -8833,8 +8572,7 @@ msgstr ""
 
 #~ msgid "Collections & bookmarks (save for later, custom lists)."
 #~ msgstr ""
-#~ "Sammlungen & Lesezeichen (für später speichern, benutzerdefinierte "
-#~ "Listen)."
+#~ "Sammlungen & Lesezeichen (für später speichern, benutzerdefinierte Listen)."
 
 #~ msgid "Feedback widget on every page (quick rating + free text)."
 #~ msgstr "Feedback-Widget auf jeder Seite (Schnellbewertung + freier Text)."
@@ -8878,8 +8616,7 @@ msgstr ""
 #~ msgstr "Als Autor mitmachen"
 
 #~ msgid "Want to publish guides, use cases, or prompts?"
-#~ msgstr ""
-#~ "Möchtest du Leitfäden, Anwendungsfälle oder Prompts veröffentlichen?"
+#~ msgstr "Möchtest du Leitfäden, Anwendungsfälle oder Prompts veröffentlichen?"
 
 #~ msgid ""
 #~ "Author accounts are in private beta. If you’re interested, please contact "
@@ -8897,29 +8634,24 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                You can delete or block cookies at any time in your "
-#~ "browser. The core functionality of the website\n"
+#~ "                You can delete or block cookies at any time in your browser. The core functionality of the website\n"
 #~ "                remains available.\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Du kannst Cookies jederzeit in deinem Browser löschen oder blockieren. "
-#~ "Die Kernfunktionen der Website bleiben weiterhin verfügbar."
+#~ "Du kannst Cookies jederzeit in deinem Browser löschen oder blockieren. Die Kernfunktionen der Website bleiben weiterhin verfügbar."
 
 #~ msgid "5. Cookies"
 #~ msgstr "5. Cookies"
 
 #~ msgid ""
 #~ "\n"
-#~ "                This website only uses technically necessary cookies "
-#~ "required for operation. Tracking or marketing\n"
+#~ "                This website only uses technically necessary cookies required for operation. Tracking or marketing\n"
 #~ "                cookies are not used.\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Diese Website verwendet nur technisch notwendige Cookies, die für den "
-#~ "Betrieb erforderlich sind. Tracking- oder Marketing-Cookies werden nicht "
-#~ "eingesetzt."
+#~ "Diese Website verwendet nur technisch notwendige Cookies, die für den Betrieb erforderlich sind. Tracking- oder Marketing-Cookies werden nicht eingesetzt."
 
 #~ msgid "Github Discussions"
 #~ msgstr "Github Discussions"
@@ -8936,13 +8668,10 @@ msgstr ""
 
 #~ msgid ""
 #~ "Want to publish guides, use cases, or prompts?\n"
-#~ "                Submit drafts and collaborate with our editorial team "
-#~ "during the review process."
+#~ "                Submit drafts and collaborate with our editorial team during the review process."
 #~ msgstr ""
-#~ "Möchtest du Leitfäden, Anwendungsfälle oder Prompt Beispiele "
-#~ "veröffentlichen?\n"
-#~ "Sende Entwürfe und arbeite bei der Überprüfung mit unserem Redaktionsteam "
-#~ "zusammen."
+#~ "Möchtest du Leitfäden, Anwendungsfälle oder Prompt Beispiele veröffentlichen?\n"
+#~ "Sende Entwürfe und arbeite bei der Überprüfung mit unserem Redaktionsteam zusammen."
 
 #~ msgid ""
 #~ "Signup coming soon\n"
@@ -8951,15 +8680,12 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                The Starter Guide introduces you to artificial "
-#~ "intelligence step by step – easy to understand and\n"
+#~ "                The Starter Guide introduces you to artificial intelligence step by step – easy to understand and\n"
 #~ "                practical. Ideal for beginners with no prior knowledge.\n"
 #~ "            "
 #~ msgstr ""
 #~ "\n"
-#~ "Der Start-Leitfaden führt dich Schritt für Schritt in die Welt der "
-#~ "Künstlichen Intelligenz ein – leicht verständlich und praxisnah. Ideal "
-#~ "für Einsteiger ohne Vorkenntnisse."
+#~ "Der Start-Leitfaden führt dich Schritt für Schritt in die Welt der Künstlichen Intelligenz ein – leicht verständlich und praxisnah. Ideal für Einsteiger ohne Vorkenntnisse."
 
 #~ msgid "Discover tools"
 #~ msgstr "Tools entdecken"
@@ -8979,8 +8705,8 @@ msgstr ""
 #~ "orientation for visitors."
 #~ msgstr ""
 #~ "MentoroAI erklärt den Unterschied zwischen Tools, Glossar, Leitfäden, "
-#~ "Anwendungsfällen, Prompts und Vergleiche – mit Beispielen, Fokus und "
-#~ "klarer Orientierung für Besucher."
+#~ "Anwendungsfällen, Prompts und Vergleiche – mit Beispielen, Fokus und klarer"
+#~ " Orientierung für Besucher."
 
 #~ msgid "AI tools, comparisons, and easy-to-understand guides."
 #~ msgstr "KI Tools, Vergleiche und leicht verständliche Leitfäden."
@@ -9043,8 +8769,8 @@ msgstr ""
 #~ msgstr "Schneller Fragen-Check"
 
 #~ msgid ""
-#~ "Answer three questions to get suggestions for getting started. Your "
-#~ "answers will only be saved locally in your browser."
+#~ "Answer three questions to get suggestions for getting started. Your answers"
+#~ " will only be saved locally in your browser."
 #~ msgstr ""
 #~ "Beantworte drei Fragen, um Vorschläge für deinen Einstieg zu erhalten. "
 #~ "Deine Antworten werden nur lokal in deinem Browser gespeichert."

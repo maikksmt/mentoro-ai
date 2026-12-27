@@ -5,17 +5,16 @@ import { fill, gettext, ngettext } from './i18n.js';
 import { createHistory } from './history.js';
 import { createProject, isEmpty, setField, startImproving } from './model.js';
 import { check } from './rules.js';
-import { createStorage } from './storage.js';
-import { addVersion, isFull, isSaved, keepCurrent } from './versions.js';
-import { ImportError } from './transfer.js';
+import { createStorage, STORAGE_KEY } from './storage.js';
+import { addVersion, canKeep, isFull, isSaved, keepCurrent } from './versions.js';
 import { byId } from './ui/dom.js';
 import { createCheck } from './ui/check.js';
 import { createEditor } from './ui/editor.js';
 import { createFilesPanel, STORAGE_PROBLEMS } from './ui/files-panel.js';
 import { createImprovePanel } from './ui/improve-panel.js';
-import { ask, copy, say } from './ui/messages.js';
+import { ask, askPassword, copy, say } from './ui/messages.js';
 import { createPreview } from './ui/preview.js';
-import { createVersionsPanel } from './ui/versions-panel.js';
+import { createVersionsPanel, isStarted } from './ui/versions-panel.js';
 
 const AREAS = ['create', 'improve'];
 const TYPING_PAUSE = 120;
@@ -26,27 +25,38 @@ const root = byId('prompt-studio');
 
 const fresh = (mode) => createProject({ mode, promptLanguage: data.language });
 
+/**
+ * What lies open in an area. `safe` is the state that exists elsewhere, too:
+ * in the storage, in a file, or because nothing was written yet. `drafts` are
+ * texts that wait next to the project until the visitor adds them.
+ */
+const newSlot = (project, { stored = false } = {}) => ({
+    history: createHistory(project), safe: project, stored,
+    drafts: { paste: '', feedback: '', answer: '', tests: new Map() },
+});
+
 // One project per area. Both stay in memory while the visitor switches.
-const slots = Object.fromEntries(AREAS.map((mode) => {
-    const project = fresh(mode);
-    return [mode, { history: createHistory(project), safe: project, stored: false }];
-}));
+const slots = Object.fromEntries(AREAS.map((mode) => [mode, newSlot(fresh(mode))]));
 let area = 'create';
 let leaving = false;
 let typing;
 let storing;
+const storage = createStorage();
 
 const slot = () => slots[area];
-const isUnsaved = ({ history, safe, stored }) => !stored && history.current !== safe && !isEmpty(history.current);
+const isChanged = ({ history, safe, stored }) => history.current !== safe && (stored || !isEmpty(history.current));
+const hasDrafts = ({ drafts }) => [drafts.paste, drafts.feedback, drafts.answer].some((text) => text.trim())
+    || [...drafts.tests.values()].some(isStarted);
+const isUnsaved = (entry) => isChanged(entry) || hasDrafts(entry);
 
 const app = {
-    storage: createStorage(),
-    drafts: { paste: '' },
+    storage,
     say,
     copy,
     ask,
 
     get project() { return slot().history.current; },
+    get drafts() { return slot().drafts; },
 
     /** Every change goes through here. `tag` joins quick changes to one undo step. */
     update(change, tag = null) {
@@ -56,7 +66,7 @@ const app = {
         slot().history.push(next, tag);
         if (slot().stored) {
             clearTimeout(storing);
-            storing = setTimeout(store, STORING_PAUSE);
+            storing = setTimeout(storeAll, STORING_PAUSE);
         }
         editor.render();
         clearTimeout(typing);
@@ -64,6 +74,7 @@ const app = {
         else renderResults();
     },
 
+    sayRemoved: () => say(gettext('Removed. "Undo" brings it back.')),
     redraw: () => renderAll(),
     reveal(key) {
         showView('edit');
@@ -73,12 +84,20 @@ const app = {
     // -- improving ------------------------------------------------------
 
     startImproving(text) {
-        app.update((project) => startImproving(project, text));
         app.drafts.paste = '';
+        app.update((project) => startImproving(project, text));
         byId('ps-field-base').focus();
     },
 
+    /** Whether the state can be left behind as a version. If not, say why nothing happens. */
+    mayLeaveState() {
+        if (canKeep(app.project)) return true;
+        say(gettext('The list of versions is full. Delete one first, so that nothing is lost.'), { problem: true });
+        return false;
+    },
+
     backToOriginal() {
+        if (!app.mayLeaveState()) return;
         app.update((project) => ({
             ...startImproving({ ...keepCurrent(project, gettext('Before returning to the original')), fields: {}, examples: [], sections: [], free: null, off: [], order: [] },
                 project.original),
@@ -87,6 +106,7 @@ const app = {
     },
 
     leaveFreeText() {
+        if (!app.mayLeaveState()) return;
         app.update((project) => ({ ...keepCurrent(project, gettext('Freely edited text')), free: null }));
         say(gettext('Back to the form. The freely edited text is kept as a version.'));
     },
@@ -112,6 +132,7 @@ const app = {
 
     /** A revised prompt from elsewhere continues in "Improve", with all versions. */
     async useRevision(text) {
+        if (!app.mayLeaveState()) return false;
         const project = keepCurrent(app.project, gettext('Before the revision'));
         const next = setField({
             ...project, mode: 'improve', original: project.original || compose(app.project).text, fields: {}, examples: [], sections: [],
@@ -120,12 +141,12 @@ const app = {
         if (area === 'create') {
             if (!await mayReplace('improve')) return false;
             slots.improve = slots.create;
-            open('create', fresh('create'));
+            slots.create = newSlot(fresh('create'));
             slots.improve.history.push(next);
             location.hash = 'improve';
             show('improve');
         } else app.update(() => next);
-        if (slot().stored) store();
+        storeAll();
         say(gettext('The revised prompt is the working version. The previous state is kept as a version.'));
         renderAll();
         byId('ps-field-base').focus();
@@ -138,83 +159,133 @@ const app = {
     isOpen: (id) => AREAS.some((mode) => slots[mode].history.current.id === id),
     markSafe() { slot().safe = app.project; },
 
-    setStored(on) {
+    /** Ask for the password if the storage is not open yet. */
+    async unlock() {
+        const { state } = await storage.refresh();
+        if (state === 'damaged' || state === 'unavailable') say(STORAGE_PROBLEMS[state](), { problem: true });
+        const open = state === 'open' || ((state === 'empty' || state === 'locked') && await askPassword(state === 'empty', async (password) => {
+            const result = await storage.unlock(password);
+            return result.ok ? null : STORAGE_PROBLEMS[result.reason]();
+        }));
+        renderResults();
+        return open;
+    },
+
+    async setStored(on) {
+        const entry = slot();
         if (on) {
-            slot().stored = true;
-            if (store()) say(gettext('Stored on this device. Changes are stored as well.'));
-        } else {
-            slot().stored = false;
-            // From now on only this page has it, so leaving asks again.
-            slot().safe = null;
-            app.storage.remove(app.project.id);
-            say(gettext('Removed from this device. The project stays open here.'));
-        }
+            // Storing again after a deletion is a decision, not a late save.
+            if (await app.unlock() && await store(entry, { again: true })) {
+                say(gettext('Stored on this device, encrypted. Changes are stored as well.'));
+            }
+        } else if (await erase(entry.history.current.id)) say(gettext('Removed from this device. The project stays open here.'));
         renderResults();
     },
 
-    forgetStored(id) {
-        const done = id ? app.storage.remove(id) : app.storage.clear();
-        AREAS.map((mode) => slots[mode]).filter(({ history }) => !id || history.current.id === id).forEach((entry) => { entry.stored = false; });
-        byId('ps-resume').hidden = true;
-        say(done ? gettext('Deleted from this device.') : STORAGE_PROBLEMS.unavailable(), { problem: !done });
+    async forgetStored(id) {
+        const done = await erase(id);
+        if (!storage.view.count) byId('ps-resume').hidden = true;
+        if (done) say(gettext('Deleted from this device.'));
         renderResults();
     },
 
     /** Open a project in the area it belongs to. Resolves with false if the visitor keeps the current one. */
     async openProject(project, { stored = false } = {}) {
-        // What was typed a moment ago is not in the storage yet.
-        if (slot().stored) store();
         if (!await mayReplace(project.mode)) return false;
-        open(project.mode, project, { stored });
+        slots[project.mode] = newSlot(project, { stored });
         location.hash = project.mode === 'improve' ? 'improve' : 'create';
         show(project.mode);
         return true;
     },
 
     async openStored(id) {
-        try {
-            const project = app.storage.load(id);
-            if (project && await app.openProject(project, { stored: true })) {
-                byId('ps-resume').hidden = true;
-                say(gettext('Project opened.'));
-            }
-        } catch (error) {
-            if (!(error instanceof ImportError)) throw error;
-            say(gettext('The stored project is damaged and cannot be opened.'), { problem: true });
+        const { ok, project, reason } = await storage.load(id);
+        if (!ok) {
+            say(reason === 'damaged' ? gettext('The stored project is damaged and cannot be opened.') : STORAGE_PROBLEMS[reason](), { problem: true });
+            await storage.refresh();
+            renderResults();
+        } else if (await app.openProject(project, { stored: true })) {
+            byId('ps-resume').hidden = true;
+            say(gettext('Project opened.'));
         }
     },
 };
 
-function open(mode, project, { stored = false, history = createHistory(project) } = {}) {
-    slots[mode] = { history, safe: project, stored };
-}
+/** What a question about losing work has to name. */
+const lossOf = (entries, text) => [
+    entries.some(isChanged) ? text : '',
+    entries.some(hasDrafts) ? gettext('Texts you have not added yet are not part of the project: a pasted prompt, feedback, the answer of an AI or a test note. They are lost.') : '',
+].filter(Boolean).join(' ');
 
 /** Ask before the project in an area is replaced. */
 async function mayReplace(mode) {
-    if (!isUnsaved(slots[mode])) return true;
+    const entry = slots[mode];
+    // What was typed a moment ago is not in the storage yet.
+    if (entry.stored) await store(entry);
+    if (!isUnsaved(entry)) return true;
     return Boolean(await ask(gettext('Replace the current prompt?'),
-        mode === 'improve' ? gettext('The prompt in "Improve" is not stored and would be lost.')
-            : gettext('The prompt in "Create" is not stored and would be lost.'),
+        lossOf([entry], mode === 'improve' ? gettext('The prompt in "Improve" is not stored and would be lost.')
+            : gettext('The prompt in "Create" is not stored and would be lost.')),
         [{ key: 'replace', label: gettext('Replace'), style: 'btn-error' }]));
 }
 
-function store() {
-    clearTimeout(storing);
-    const entry = slot();
-    if (!entry.stored) return false;
-    const result = app.storage.save(entry.history.current);
-    if (result.ok) {
-        entry.safe = entry.history.current;
+/** Store the current state of an area. Says what went wrong; the interface then shows it as not stored. */
+async function store(entry, { again = false } = {}) {
+    const { current } = entry.history;
+    if (!again && (!entry.stored || current === entry.safe)) return entry.stored;
+    const { ok, reason } = await storage.save(current, { again });
+    if (ok) {
+        entry.safe = current;
+        entry.stored = true;
         return true;
     }
+    // Deleted on purpose while this was on its way: nothing to report.
+    if (!again && !entry.stored) return false;
     entry.stored = false;
-    say(STORAGE_PROBLEMS[result.reason](), { problem: true });
-    if (result.reason === 'conflict') {
-        // The same work under a new id can be stored beside the other state.
-        entry.history.push({ ...entry.history.current, id: crypto.randomUUID() });
+    entry.safe = null;
+    say(STORAGE_PROBLEMS[reason](), { problem: true });
+    // The same work under a new id can be stored beside the other state.
+    if (reason === 'conflict') {
+        const id = crypto.randomUUID();
+        entry.history.rewrite((project) => ({ ...project, id }));
     }
     renderResults();
     return false;
+}
+
+function storeAll() {
+    clearTimeout(storing);
+    return Promise.all(AREAS.map((mode) => store(slots[mode])));
+}
+
+/** Delete one stored project, or all. An open one is only "not stored" once it is really gone. */
+async function erase(id) {
+    const affected = AREAS.map((mode) => slots[mode]).filter((entry) => entry.stored && (!id || entry.history.current.id === id));
+    // First, so that no save that is still waiting brings it back.
+    affected.forEach((entry) => { entry.stored = false; });
+    const { ok, reason } = id ? await storage.remove(id) : await storage.clear();
+    affected.forEach((entry) => {
+        entry.stored = !ok;
+        // From now on only this page has it, so leaving asks again.
+        if (ok) entry.safe = null;
+    });
+    if (!ok) {
+        say(reason === 'damaged' ? STORAGE_PROBLEMS.damaged()
+            : gettext('It could not be deleted and is still on this device. Try again, or delete the website data in the settings of your browser.'), { problem: true });
+    }
+    return ok;
+}
+
+/** Another tab changed the storage. */
+async function followStorage() {
+    await storage.refresh();
+    const gone = AREAS.map((mode) => slots[mode]).filter((entry) => entry.stored && !storage.has(entry.history.current.id));
+    gone.forEach((entry) => {
+        entry.stored = false;
+        entry.safe = null;
+    });
+    if (gone.length) say(STORAGE_PROBLEMS.deleted(), { problem: true });
+    renderResults();
 }
 
 const editor = createEditor(app, byId('ps-editor-body'));
@@ -250,7 +321,7 @@ function renderAll() {
 // -- areas and views ----------------------------------------------------
 
 function show(next) {
-    if (slot().stored) store();
+    storeAll();
     area = next;
     root.dataset.area = next;
     document.querySelectorAll('[data-ps-area]').forEach((link) => {
@@ -279,13 +350,13 @@ document.querySelectorAll('[name="ps-level"]').forEach((input) => input.addEvent
 byId('ps-undo').addEventListener('click', () => step('undo'));
 byId('ps-redo').addEventListener('click', () => step('redo'));
 byId('ps-new').addEventListener('click', async () => {
-    const answer = isUnsaved(slot()) ? await ask(gettext('Start again?'),
-        gettext('This project with all its versions and notes is not stored and would be lost.'),
+    const entry = slot();
+    if (entry.stored) await store(entry);
+    const answer = isUnsaved(entry) ? await ask(gettext('Start again?'),
+        lossOf([entry], gettext('This project with all its versions and notes is not stored and would be lost.')),
         [{ key: 'new', label: gettext('Start again'), style: 'btn-error' }]) : 'new';
     if (!answer) return;
-    if (slot().stored) store();
-    open(area, fresh(area));
-    app.drafts.paste = '';
+    slots[area] = newSlot(fresh(area));
     renderAll();
 });
 window.addEventListener('hashchange', () => {
@@ -293,8 +364,11 @@ window.addEventListener('hashchange', () => {
 });
 
 function step(direction) {
+    const before = app.project;
     slot().history[direction]();
-    if (slot().stored) store();
+    // Back at the empty input, the pasted prompt is there to be changed.
+    if (before.original && !app.project.original && !app.drafts.paste) app.drafts.paste = before.original;
+    storeAll();
     renderAll();
     const element = byId(`ps-${direction}`);
     if (element.disabled) byId(direction === 'undo' ? 'ps-redo' : 'ps-undo').focus();
@@ -303,23 +377,22 @@ function step(direction) {
 // -- leaving the page ---------------------------------------------------
 
 const unsaved = () => AREAS.map((mode) => slots[mode]).filter(isUnsaved);
-const hasDrafts = () => Boolean(app.drafts.paste.trim()) || improvePanel.hasDraft();
 
 /** Offer to keep the work before a link or the language menu leaves the page. */
 async function mayLeave() {
+    await storeAll();
     const entries = unsaved();
-    if (!entries.length && !hasDrafts()) return true;
-    const answer = await ask(gettext('Leave the Prompt Studio?'), gettext('Your work is not stored and is lost when you leave this page.'), [
-        ...(entries.length && app.storage.available() ? [{ key: 'store', label: gettext('Store on this device and leave'), style: 'btn-primary' }] : []),
+    if (!entries.length) return true;
+    const changed = entries.filter(isChanged);
+    const answer = await ask(gettext('Leave the Prompt Studio?'), lossOf(entries, gettext('Your work is not stored and is lost when you leave this page.')), [
+        ...(changed.length && storage.available() ? [{ key: 'store', label: gettext('Store on this device and leave'), style: 'btn-primary' }] : []),
         { key: 'leave', label: gettext('Leave without storing') },
     ], gettext('Stay here'));
     if (answer === 'store') {
-        return entries.every((entry) => {
-            const result = app.storage.save(entry.history.current);
-            if (result.ok) entry.stored = true;
-            else say(STORAGE_PROBLEMS[result.reason](), { problem: true });
-            return result.ok;
-        });
+        if (!await app.unlock()) return false;
+        const results = await Promise.all(changed.map((entry) => store(entry, { again: true })));
+        renderResults();
+        return results.every(Boolean);
     }
     return answer === 'leave';
 }
@@ -330,7 +403,7 @@ document.addEventListener('click', async (event) => {
     if (link.target === '_blank' || link.hasAttribute('download') || link.getAttribute('href').startsWith('#')) return;
     const url = new URL(link.href);
     if (url.pathname === location.pathname && url.origin === location.origin) return;
-    if (!unsaved().length && !hasDrafts()) return;
+    if (!unsaved().length) return;
     event.preventDefault();
     if (await mayLeave()) {
         leaving = true;
@@ -342,7 +415,7 @@ document.addEventListener('click', async (event) => {
 const languageMenu = document.querySelector('form select[name="language"]');
 document.addEventListener('change', async (event) => {
     if (event.target !== languageMenu || leaving) return;
-    if (!unsaved().length && !hasDrafts()) return;
+    if (!unsaved().length) return;
     event.stopImmediatePropagation();
     const chosen = languageMenu.value;
     languageMenu.value = data.language;
@@ -354,26 +427,30 @@ document.addEventListener('change', async (event) => {
 }, true);
 
 window.addEventListener('beforeunload', (event) => {
-    if (leaving || (!unsaved().length && !hasDrafts())) return;
+    if (leaving || !unsaved().length) return;
     event.preventDefault();
 });
-window.addEventListener('pagehide', () => {
-    if (slot().stored) store();
+// Encrypting takes a moment, which a closing page may not have. Hiding comes first.
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') storeAll();
+});
+window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY || event.key === null) followStorage();
 });
 
 // -- start --------------------------------------------------------------
 
-function start() {
+async function start() {
     let next = areaFromHash();
     if (data.template) {
         const { title, text, tool } = data.template;
         const project = startImproving({ ...fresh('improve'), name: title }, text);
-        open('improve', tool ? { ...project, target: { ...project.target, product: tool } } : project);
+        slots.improve = newSlot(tool ? { ...project, target: { ...project.target, product: tool } } : project);
         next = 'improve';
     } else if (data.tool) {
         AREAS.forEach((mode) => {
             const project = fresh(mode);
-            open(mode, { ...project, target: { ...project.target, product: data.tool } });
+            slots[mode] = newSlot({ ...project, target: { ...project.target, product: data.tool } });
         });
     }
     if (data.template || data.tool || data.templateMissing || data.toolMissing) {
@@ -382,6 +459,7 @@ function start() {
         history.replaceState(null, '', location.pathname + (next === 'improve' ? '#improve' : location.hash));
         languageMenu?.querySelectorAll('option').forEach((option) => { option.dataset.next = option.dataset.next.split('?')[0]; });
     }
+    const { count } = await storage.refresh();
     byId('ps-loading').remove();
     root.hidden = false;
     showView('edit');
@@ -391,11 +469,11 @@ function start() {
     else if (data.toolMissing) say(gettext('This tool is not in the catalogue. The prompt stays independent of a tool.'), { problem: true });
     else if (data.template) say(fill(gettext('Copy of "{title}". The published template stays unchanged.'), { title: data.template.title }));
 
-    const count = app.storage.list().length;
     if (count) {
         byId('ps-resume-text').textContent = fill(ngettext('{count} project is stored on this device.', '{count} projects are stored on this device.', count), { count });
         byId('ps-resume').hidden = false;
-        byId('ps-resume-open').addEventListener('click', () => {
+        byId('ps-resume-open').addEventListener('click', async () => {
+            if (!await app.unlock()) return;
             byId('ps-files').open = true;
             byId('ps-files').scrollIntoView();
             byId('ps-files').querySelector('summary').focus();

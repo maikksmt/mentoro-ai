@@ -9,7 +9,7 @@
 {% block javascript_catalog %}<script src="{% url "project-javascript-catalog" %}" defer></script>{% endblock %}
 
 {% block extra_head %}
-    {% prompt_studio_modules %}
+    {% prompt_studio_modules csp_nonce %}
     <script type="module" src="{% static "js/prompt-studio/main.js" %}"></script>
 {% endblock %}
 

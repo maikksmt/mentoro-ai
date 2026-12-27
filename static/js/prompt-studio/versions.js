@@ -26,7 +26,10 @@ export function addVersion(project, { name = '', note = '', created = new Date()
     return { ...project, versions: [...project.versions, version] };
 }
 
-/** Keep the current state unless a version already holds it. */
+/** Whether the current state survives being replaced: `keepCurrent` has room, or need not act. */
+export const canKeep = (project) => !isFull(project) || isSaved(project);
+
+/** Keep the current state unless a version already holds it. Ask `canKeep` first. */
 export function keepCurrent(project, name) {
     return isSaved(project) ? project : addVersion(project, { name });
 }
@@ -36,7 +39,7 @@ export function openVersion(project, id, keptName) {
     const version = project.versions.find((entry) => entry.id === id);
     if (!version) return project;
     // Without room for the current state, opening would lose it.
-    if (isFull(project) && !isSaved(project)) return project;
+    if (!canKeep(project)) return project;
     return { ...keepCurrent(project, keptName), ...version.state };
 }
 
@@ -50,9 +53,16 @@ export const renameVersion = (project, id, name) => changeVersion(project, id, (
 
 export const emptyTest = (date) => ({ system: '', date, response: '', note: '', ratings: {} });
 
+const isDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
+
+/** Without room for one more note nothing changes. */
 export function addTest(project, id, test) {
     return changeVersion(project, id, ({ tests }) => (
-        tests.length >= LIMITS.tests ? {} : { tests: [...tests, { ...test, id: newId() }] }
+        tests.length >= LIMITS.tests ? {} : {
+            tests: [...tests, {
+                ...test, id: newId(), system: test.system.slice(0, LIMITS.line), date: isDate(test.date) ? test.date : '',
+            }],
+        }
     ));
 }
 

@@ -8,6 +8,7 @@ const WIDTHS = [320, 390, 768, 1024, 1440];
 const STORAGE_KEY = 'mentoroai-prompt-studio';
 // Appears in everything a visitor types here, so that it is found wherever it goes.
 const SECRET = 'Zebrafink7431';
+const PASSWORD = `vier ${SECRET} Worte`;
 const TEMPLATE = '/de/prompts/besprechung-vorbereiten-de/';
 
 const path = page => new URL(page.url()).pathname;
@@ -37,6 +38,33 @@ async function copied(page, selector) {
 const copyPrompt = page => copied(page, '[data-ps-copy]');
 const advanced = page => page.locator('.ps-switch label', {has: page.locator('[value=advanced]')}).click();
 const answer = (page, name) => page.locator('#ps-dialog[open] button', {hasText: name}).click();
+
+async function enterPassword(page, again = true) {
+    await page.fill('#ps-password', PASSWORD);
+    if (again) await page.fill('#ps-password-again', PASSWORD);
+    await page.press('#ps-password', 'Enter');
+    await page.waitForSelector('#ps-dialog:not([open])', {state: 'attached'});
+}
+
+// Clicks, because the box follows a moment later, when the project is stored.
+async function store(page, {password = false} = {}) {
+    await openFold(page, 'ps-files');
+    await page.click('#ps-store');
+    if (password) await enterPassword(page);
+    await page.waitForFunction(() => document.querySelector('#ps-store').checked);
+}
+
+async function unstore(page) {
+    await page.click('#ps-store');
+    await page.waitForFunction(() => !document.querySelector('#ps-store').checked);
+}
+
+// Waits until what was typed last lies in the storage.
+async function storing(page, action) {
+    const before = await stored(page);
+    await action();
+    await page.waitForFunction(([key, value]) => localStorage.getItem(key) !== value, [STORAGE_KEY, before]);
+}
 
 async function openFold(page, id) {
     if (!await page.locator(`#${id}`).evaluate(element => element.open)) await page.click(`#${id} > summary`);
@@ -298,14 +326,13 @@ const flows = [
             window.dataLayer || [], [...document.querySelectorAll('meta')].map(meta => meta.content),
         ]));
         assert(!kept.includes(SECRET), kept);
-        await openFold(page, 'ps-files');
-        await page.check('#ps-store');
-        await says(page, 'Auf diesem Gerät gespeichert');
-        assert((await stored(page)).includes(SECRET));
-        await page.uncheck('#ps-store');
-        assert(!(await stored(page) || '').includes(SECRET));
+        await store(page, {password: true});
+        await says(page, 'Auf diesem Gerät gespeichert, verschlüsselt');
+        assert(!(await stored(page)).includes(SECRET));
+        await unstore(page);
+        assert.equal(await stored(page), null);
         // Leaving the page sends nothing either, not even in the referrer.
-        await page.check('#ps-store');
+        await store(page);
         assert(seen.length > 5);
         const foreign = seen.map(entry => (entry.startsWith('[') ? JSON.parse(entry)[1] : entry)).filter(url => !/^(blob|data):/.test(url) && !url.startsWith(BASE));
         // Two pinned scripts every page loads, and nothing else.
@@ -323,14 +350,28 @@ const flows = [
         await fill(page, {task: `Erstes ${SECRET}`});
         await openFold(page, 'ps-files');
         await page.fill('#ps-name', 'Erstes Projekt');
-        await page.check('#ps-store');
+        await page.click('#ps-store');
+        // Too short, different, then right.
+        await page.fill('#ps-password', 'kurz');
+        await page.click('#ps-password-ok');
+        await page.locator('#ps-password-problem', {hasText: 'mindestens 12 Zeichen'}).waitFor();
+        await page.fill('#ps-password', PASSWORD);
+        await page.fill('#ps-password-again', `${PASSWORD}!`);
+        await page.click('#ps-password-ok');
+        await page.locator('#ps-password-problem', {hasText: 'unterscheiden sich'}).waitFor();
+        await enterPassword(page);
+        await page.waitForFunction(() => document.querySelector('#ps-store').checked);
         await fill(page, {task: `Geändert ${SECRET}`});
         await page.click('#ps-new');
+        await page.waitForFunction(() => !document.querySelector('#ps-field-task').value);
         await fill(page, {task: 'Zweites'});
-        await openFold(page, 'ps-files');
-        await page.check('#ps-store');
+        await store(page);
         await page.reload();
         await page.click('#ps-resume-open');
+        await page.fill('#ps-password', 'nicht das richtige');
+        await page.click('#ps-password-ok');
+        await page.locator('#ps-password-problem', {hasText: 'passt nicht'}).waitFor();
+        await enterPassword(page, false);
         const first = page.locator('.ps-stored li', {hasText: 'Erstes Projekt'}).locator('button', {hasText: 'Öffnen'});
         await page.locator('.ps-stored li', {hasText: 'Ohne Namen'}).locator('button', {hasText: 'Öffnen'}).click();
         // Opening another project right after typing loses nothing.
@@ -339,15 +380,14 @@ const flows = [
             input.dispatchEvent(new Event('input', {bubbles: true}));
             button.click();
         }, await first.elementHandle());
-        await says(page, 'Projekt geöffnet');
-        assert((await stored(page)).includes('Zweites, eben noch ergänzt'));
-        assert((await output(page)).includes(`Geändert ${SECRET}`));
+        await page.locator('[data-ps-output]', {hasText: `Geändert ${SECRET}`}).waitFor();
+        await page.locator('.ps-stored li', {hasText: 'Ohne Namen'}).locator('button', {hasText: 'Öffnen'}).click();
+        await page.locator('[data-ps-output]', {hasText: 'Zweites, eben noch ergänzt'}).waitFor();
         await openFold(page, 'ps-files');
         await page.locator('.ps-stored li', {hasText: 'Erstes Projekt'}).locator('.ps-icon-button').click();
         await answer(page, 'Löschen');
         // The answer arrives a moment after the dialog has closed.
         await page.waitForFunction(() => document.querySelectorAll('.ps-stored li').length === 1);
-        assert(!(await stored(page) || '').includes(SECRET));
         await page.click('#ps-stored-clear');
         await answer(page, 'Alle löschen');
         await page.waitForFunction(() => !document.querySelector('.ps-stored li'));
@@ -355,11 +395,202 @@ const flows = [
         assert(!(await page.isChecked('#ps-store')));
         // A project that is no longer stored is not left behind silently.
         await fill(page, {task: 'Nur noch hier'});
-        await page.check('#ps-store');
-        await page.uncheck('#ps-store');
+        // After "delete all" a new password is chosen.
+        await store(page, {password: true});
+        await unstore(page);
         await page.locator('.ps-nav a', {hasText: 'Vorlagen'}).click();
         await answer(page, 'Hier bleiben');
         assert.equal(await page.inputValue('#ps-field-task'), 'Nur noch hier');
+    }],
+    ['other pages and tabs find no readable prompt and no way into the editor', async ({browser}) => {
+        const page = await openPage(browser);
+        await page.goto(`${BASE}/de/`);
+        await page.click('#klaro .cm-btn-accept-all, #klaro .cm-btn-accept');
+        const seen = listen(page);
+        await studio(page);
+        await fill(page, {task: `Aufgabe ${SECRET}`});
+        await openFold(page, 'ps-files');
+        await page.fill('#ps-name', `Projekt ${SECRET}`);
+        await store(page, {password: true});
+        const box = JSON.parse(await stored(page)).projects[0].body.data;
+        // What a script of the tag manager could do on any other page.
+        const other = await page.context().newPage();
+        for (const address of ['/de/', '/de/prompts/', TEMPLATE, '/de/catalog/', '/de/guides/', '/de/legal/privacy/', '/en/prompts/']) {
+            await other.goto(BASE + address);
+            const found = await other.evaluate(async () => {
+                const texts = [...Object.values({...localStorage}), ...Object.values({...sessionStorage}), document.cookie, document.referrer,
+                    window.name, JSON.stringify(window.dataLayer || []), JSON.stringify(indexedDB.databases ? await indexedDB.databases() : [])];
+                const vault = JSON.parse(localStorage.getItem('mentoroai-prompt-studio'));
+                for (const {head, body} of vault.projects) {
+                    for (const part of [head, body]) {
+                        const bytes = Uint8Array.from(atob(part.data), character => character.charCodeAt(0));
+                        texts.push(new TextDecoder().decode(bytes));
+                        try {
+                            texts.push(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+                        } catch { /* encrypted, so not a gzip file */ }
+                    }
+                }
+                return texts.join('\n');
+            });
+            assert(found.includes('mentoroai-prompt-studio') || found.includes('"projects"'), address);
+            assert(!found.includes(SECRET), address);
+        }
+        // Neither a frame nor a window opened from there gives access to the editor.
+        await other.goto(`${BASE}/de/prompts/`);
+        const [popup] = await Promise.all([other.context().waitForEvent('page'), other.evaluate(() => { window.held = window.open('/de/prompt-studio/', 'studio'); })]);
+        await popup.waitForSelector('#prompt-studio:not([hidden])');
+        assert.equal(await popup.evaluate(() => window.opener), null);
+        const reached = await other.evaluate(() => {
+            try {
+                return Boolean(window.held.document?.querySelector('#prompt-studio'));
+            } catch {
+                return false;
+            }
+        });
+        assert.equal(reached, false);
+        const framed = await other.evaluate(() => new Promise(done => {
+            const frame = document.createElement('iframe');
+            frame.src = '/de/prompt-studio/';
+            frame.onload = () => {
+                try {
+                    done(Boolean(frame.contentDocument?.querySelector('#prompt-studio')));
+                } catch {
+                    done(false);
+                }
+            };
+            setTimeout(() => done(false), 3000);
+            document.body.append(frame);
+        }));
+        assert.equal(framed, false);
+        // No request of any tab carried the text or the stored data.
+        assert(seen.length > 20);
+        for (const text of [SECRET, encodeURIComponent(PASSWORD), box.slice(0, 40)]) assert.deepEqual(seen.filter(entry => entry.includes(text)), []);
+        await page.context().close();
+    }],
+    ['deleting tells the truth, and no other tab brings a project back', async ({browser}) => {
+        const page = await openPage(browser);
+        await refuseCookies(page);
+        await studio(page);
+        await fill(page, {task: 'Stand eins'});
+        await openFold(page, 'ps-files');
+        await page.fill('#ps-name', 'Gemeinsam');
+        await store(page, {password: true});
+        // The browser refuses: the project is still there, and the page says so.
+        await page.evaluate(() => {
+            window.original = {removeItem: Storage.prototype.removeItem, setItem: Storage.prototype.setItem};
+            Storage.prototype.removeItem = () => { throw new DOMException('denied', 'SecurityError'); };
+        });
+        for (const remove of [
+            () => page.click('#ps-store'),
+            async () => { await page.click('.ps-stored .ps-icon-button'); await answer(page, 'Löschen'); },
+            async () => { await page.click('#ps-stored-clear'); await answer(page, 'Alle löschen'); },
+        ]) {
+            await page.evaluate(() => document.querySelector('#ps-status').replaceChildren());
+            await remove();
+            await says(page, 'konnte nicht gelöscht werden');
+            assert(await page.isChecked('#ps-store'));
+            assert.equal(await page.locator('.ps-stored li').count(), 1);
+            assert(await stored(page));
+        }
+        await page.evaluate(() => Object.assign(Storage.prototype, window.original));
+        // It is still being stored, too.
+        await storing(page, () => fill(page, {task: 'Stand zwei'}));
+        const other = await page.context().newPage();
+        other.problems = page.problems;
+        await studio(other);
+        await other.click('#ps-resume-open');
+        await enterPassword(other, false);
+        await other.locator('.ps-stored button', {hasText: 'Öffnen'}).click();
+        await other.locator('[data-ps-output]', {hasText: 'Stand zwei'}).waitFor();
+        // Typed here and deleted there at the same moment.
+        await page.fill('#ps-field-task', 'Stand drei');
+        await other.click('.ps-stored .ps-icon-button');
+        await answer(other, 'Löschen');
+        await says(other, 'Von diesem Gerät gelöscht');
+        await says(page, 'in einem anderen Tab gelöscht');
+        assert(!(await page.isChecked('#ps-store')));
+        await fill(page, {task: 'Stand vier'});
+        await page.waitForTimeout(900);
+        assert.equal(await stored(page), null);
+        assert.equal(await page.inputValue('#ps-field-task'), 'Stand vier');
+        // Asked for, it is stored again.
+        await store(page);
+        assert(await stored(page));
+        assert.deepEqual(page.problems, []);
+        await page.context().close();
+    }],
+    ['two tabs with the same project keep both states', async ({browser}) => {
+        const page = await openPage(browser);
+        await refuseCookies(page);
+        await studio(page);
+        await fill(page, {task: 'Gemeinsamer Anfang'});
+        await store(page, {password: true});
+        const other = await page.context().newPage();
+        await studio(other);
+        await other.click('#ps-resume-open');
+        await enterPassword(other, false);
+        await other.locator('.ps-stored button', {hasText: 'Öffnen'}).click();
+        await other.locator('[data-ps-output]', {hasText: 'Gemeinsamer Anfang'}).waitFor();
+        await storing(other, () => fill(other, {task: 'Aus dem zweiten Tab'}));
+        await fill(page, {task: 'Aus dem ersten Tab'});
+        await says(page, 'in einem anderen Tab geändert');
+        assert(!(await page.isChecked('#ps-store')));
+        await store(page);
+        await page.waitForFunction(() => document.querySelectorAll('.ps-stored li').length === 2);
+        assert.equal(await other.inputValue('#ps-field-task'), 'Aus dem zweiten Tab');
+        await page.context().close();
+    }],
+    ['full lists and texts not added yet are never lost silently', async ({page}) => {
+        await studio(page);
+        await fill(page, {task: 'Basis'});
+        await openFold(page, 'ps-files');
+        const file = JSON.parse((await download(page, '#ps-save-json')).text);
+        // A field the area of use does not offer, and no room for another section.
+        const full = structuredClone(file);
+        Object.assign(full.project, {level: 'advanced', fields: {task: 'Basis', role: 'Rolle', priorKnowledge: `Vorwissen ${SECRET}`}});
+        full.project.sections = Array.from({length: 30}, (_, index) => ({id: `s${index}`, title: `Abschnitt ${index}`, text: 'x'}));
+        full.project.versions = Array.from({length: 40}, (_, index) => ({name: `V${index}`, state: {fields: {task: `T${index}`}}}));
+        await importText(page, JSON.stringify(full));
+        await says(page, 'Projekt importiert');
+        const unused = page.locator('.ps-unused li', {hasText: SECRET});
+        await unused.locator('button', {hasText: 'Als eigenen Abschnitt behalten'}).click();
+        await says(page, 'kein Platz für einen weiteren eigenen Abschnitt');
+        assert.equal(await unused.count(), 1);
+        assert((await output(page)).includes(SECRET));
+        // The list of versions is full: free text cannot be left behind there.
+        await page.click('#ps-free-start');
+        await page.fill('#ps-free', 'Eigener Text');
+        await page.click('#ps-free-leave');
+        await says(page, 'Die Versionsliste ist voll');
+        assert.equal(await page.inputValue('#ps-free'), 'Eigener Text');
+        // What waits beside the project counts when leaving or starting again.
+        await studio(page);
+        await fill(page, {task: 'Fertig'});
+        await page.click('#ps-version-save');
+        await openFold(page, 'ps-files');
+        await download(page, '#ps-save-json');
+        await openFold(page, 'ps-versions');
+        await page.locator('.ps-version details summary').first().click();
+        const parts = [['ps-meta', '#ps-meta-answer'], ['ps-meta', '#ps-meta-feedback'], ['ps-versions', '.ps-version textarea[id$=note]']];
+        for (const [fold, selector] of parts) {
+            await openFold(page, fold);
+            await page.fill(selector, 'Noch nicht übernommen');
+            await page.locator('.ps-nav a', {hasText: 'Vorlagen'}).click();
+            await page.locator('#ps-dialog[open]', {hasText: 'noch nicht hinzugefügt'}).waitFor();
+            await answer(page, 'Hier bleiben');
+            await page.click('#ps-new');
+            await page.locator('#ps-dialog[open]', {hasText: 'noch nicht hinzugefügt'}).waitFor();
+            await answer(page, 'Abbrechen');
+            assert.equal(await page.inputValue(selector), 'Noch nicht übernommen');
+            await page.fill(selector, '');
+        }
+        // Undoing the start of an improvement gives the pasted text back.
+        await page.locator('.ps-nav a', {hasText: 'Verbessern'}).click();
+        await page.fill('#ps-paste', 'Mein alter Prompt');
+        await page.click('#ps-paste-start');
+        await page.click('#ps-undo');
+        assert.equal(await page.inputValue('#ps-paste'), 'Mein alter Prompt');
+        await page.fill('#ps-paste', '');
     }],
     ['damaged, foreign and hostile files change nothing', async ({page}) => {
         await studio(page);
@@ -371,7 +602,7 @@ const flows = [
             ['kein json', 'keine Projektdatei'], ['{"a": 1}', 'stammt nicht aus dem Prompt Studio'], ['[]', 'stammt nicht'],
             [JSON.stringify({...broken, version: 99}), 'neueren Version'],
             [JSON.stringify({...broken, project: {...broken.project, fields: {task: {toString: 1}}}}), 'beschädigt'],
-            ['x'.repeat(5 * 1024 * 1024 + 1), 'größer als 5 MB'],
+            ['x'.repeat(20_000_001), 'größer als 20 MB'],
         ]) {
             await importText(page, content);
             await says(page, message);
@@ -428,9 +659,12 @@ const flows = [
         await fill(page, {context: 'Bleibt deutsch.'});
         assert.match(await output(page), /## Task[\s\S]*Nicht verlieren\.[\s\S]*## Context[\s\S]*Bleibt deutsch\./);
         await page.selectOption('header select[name=language]', 'en');
-        await Promise.all([page.waitForURL('**/en/prompt-studio/**'), answer(page, 'Auf diesem Gerät speichern und verlassen')]);
+        await answer(page, 'Auf diesem Gerät speichern und verlassen');
+        await Promise.all([page.waitForURL('**/en/prompt-studio/**'), enterPassword(page)]);
         await page.click('#ps-resume-open');
+        await enterPassword(page, false);
         await page.locator('.ps-stored button', {hasText: 'Open'}).first().click();
+        await page.locator('[data-ps-output]', {hasText: 'Nicht verlieren.'}).waitFor();
         assert.equal(await page.inputValue('#ps-field-task'), 'Nicht verlieren.');
         assert.equal(await page.inputValue('#ps-prompt-language'), 'en');
         assert(!/[äöüß]|\bund\b/.test((await page.locator('#ps-editor-body').innerText()).replace('Nicht verlieren.', '')));

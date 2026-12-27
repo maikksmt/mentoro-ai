@@ -14,12 +14,14 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and improve own prompts, free and without an account. Eleven areas of use, a
   basic and an advanced editor, variables, text blocks, targets with hints from
   the providers' documentation, versions with test notes, comparison with the
-  original, project files and optional storage on the device. Nothing a visitor
-  writes is sent anywhere (`docs/PROMPT_STUDIO.md`)
+  original, project files and optional storage on the device, encrypted with a password
+  the visitor chooses. Nothing a visitor writes is sent anywhere (`docs/PROMPT_STUDIO.md`)
 - "Adapt in the Prompt Studio" on every prompt opens a private copy
 - the prompt list can be filtered by recommended AI tool (#24), and tool pages
   show up to six suitable prompts (#23)
-- `comparison_archive`, a command that counts and exports the stored comparisons
+- `comparison_archive`, a command that counts, exports and compares the stored
+  comparisons, and a procedure for the release that uses it, from the inventory
+  before to going back (`docs/RELEASE_PROMPT_STUDIO.md`)
 - unit tests for JavaScript (`npm test`) and browser tests of the Prompt Studio
 - MentoroAI Studio at `/de/studio/` and `/en/studio/`: one place for writing,
   translating, reviewing, publishing and version history of guides, prompts, use
