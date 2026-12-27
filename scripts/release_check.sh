@@ -19,7 +19,7 @@ set -Eeuo pipefail
 umask 077
 
 tools="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-RELEASE="${RELEASE:-$HOME/release-prompt-studio}"
+RELEASE="${RELEASE:-$HOME/prompt-studio-release}"
 created=""
 
 stop() { echo "STOP: $1" >&2; exit 1; }
@@ -104,7 +104,7 @@ before() {
     for command in python git curl psql createdb dropdb pg_dump pg_restore tar sha256sum; do
         command -v "$command" > /dev/null || stop "$command is not installed"
     done
-    [ -f "$tools/comparison_archive.py" ] || stop "comparison_archive.py is missing in $tools"
+    [ -s "$tools/comparison_archive.py" ] || stop "comparison_archive.py is missing or empty in $tools. Fetch it again"
     mkdir "$RELEASE" || stop "$RELEASE exists. Keep it and choose another folder with RELEASE=…"
     git rev-parse HEAD > "$RELEASE/old-commit.txt"
 

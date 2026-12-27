@@ -135,6 +135,8 @@ address=http://localhost:1 refuses "the site does not answer" "curl:" before
 cp "$tools/comparison_archive.py" "$work/archive.py"
 echo 'raise RuntimeError("inventory broken")' > "$tools/comparison_archive.py"
 refuses "the inventory fails" "inventory broken" before
+: > "$tools/comparison_archive.py"   # what a failed "git show … > file" leaves behind
+refuses "the inventory program is empty" "missing or empty" before
 cp "$work/archive.py" "$tools/comparison_archive.py"
 sum="$(sha256sum "$work/release/before.dump")"
 if check before > "$work/case.log" 2>&1; then fail "an earlier backup was overwritten"; fi

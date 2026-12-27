@@ -21,6 +21,9 @@ as differences.
 
 ## What is needed
 
+- **the pull request is merged into `dev`.** Until then the two files below do not
+  exist there, and `git` stops with "fatal: path …". Nothing can be
+  prepared earlier; merging into `dev` does not deploy
 - the project folder and the virtual environment of the site **(server: as in
   `~/deploy_mentoroai.sh`)**, with the settings the site uses
 - `git`, `curl`, `tar`, `sha256sum` and the PostgreSQL programs `psql`, `pg_dump`,
@@ -38,14 +41,20 @@ run with it from outside the project. Nothing is deployed or checked out for tha
 In the project folder on the server:
 
 ```bash
-mkdir -p ~/release-tools &&
+unset RELEASE
 git fetch origin dev &&
+git cat-file -e origin/dev:scripts/release_check.sh &&
+git cat-file -e origin/dev:compare/management/commands/comparison_archive.py &&
+mkdir -p ~/release-tools &&
 git show origin/dev:scripts/release_check.sh > ~/release-tools/release_check.sh &&
 git show origin/dev:compare/management/commands/comparison_archive.py > ~/release-tools/comparison_archive.py &&
 bash ~/release-tools/release_check.sh before https://www.mentoro-ai.com
 ```
 
-It writes to `~/release-prompt-studio`, or to the folder in `RELEASE`. The folder
+Copy the block as a whole: the `&&` end it at the first error. Without a "GO" at the
+end nothing is prepared, whatever else was printed.
+
+It writes to `~/prompt-studio-release`, or to the folder in `RELEASE`. The folder
 must not exist yet, so an earlier backup is never overwritten, and it must lie
 outside of everything the web server delivers. Only you can read it: it holds
 unpublished texts and personal data.
@@ -130,9 +139,9 @@ When the release is accepted, delete the folder on the server and the copy.
 
 `e2e/rehearse-release.sh` carries out all three steps on a developer's machine, with
 demo data, from `5962d75` (`main` before this release) to the working tree and back.
-In between it makes 16 things fail, one at a time, and checks each time that the
+In between it makes 17 things fail, one at a time, and checks each time that the
 script stops without "GO" and that exactly the same databases exist as before.
 Among them: the name of the trial database is taken, it cannot be created, backup,
 restore, media archive or inventory fail, the restored content differs, the backup
-was damaged later. It accepts only a PostgreSQL server on the same machine and
+was damaged later, the fetched program is empty. It accepts only a PostgreSQL server on the same machine and
 follows the same rule for its own databases.
