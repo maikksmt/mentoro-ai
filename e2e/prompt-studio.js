@@ -374,6 +374,7 @@ const flows = [
         await enterPassword(page, false);
         const first = page.locator('.ps-stored li', {hasText: 'Erstes Projekt'}).locator('button', {hasText: 'Öffnen'});
         await page.locator('.ps-stored li', {hasText: 'Ohne Namen'}).locator('button', {hasText: 'Öffnen'}).click();
+        await page.locator('[data-ps-output]', {hasText: 'Zweites'}).waitFor();
         // Opening another project right after typing loses nothing.
         await page.locator('#ps-field-task').evaluate((input, button) => {
             input.value = 'Zweites, eben noch ergänzt';

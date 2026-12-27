@@ -66,10 +66,11 @@ export function createStorage(backend = () => globalThis.localStorage, {
 
     /** One after the other, in this tab and, where the browser can do it, across tabs. */
     function exclusive(work) {
-        const run = () => (locks ? locks.request(STORAGE_KEY, work) : work());
-        const result = queue.then(run);
-        queue = result.catch(() => {});
-        return result.catch(failure);
+        // Caught inside the lock: Firefox reports a failing callback even if its request is caught.
+        const guarded = () => work().catch(failure);
+        const result = queue.then(() => (locks ? locks.request(STORAGE_KEY, guarded) : guarded())).catch(failure);
+        queue = result;
+        return result;
     }
 
     const read = () => parse(backend().getItem(STORAGE_KEY));

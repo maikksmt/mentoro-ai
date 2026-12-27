@@ -94,6 +94,14 @@ would close the first two. A project file that a visitor downloads is plain text
   import. An export is read back before it is offered; one the import would refuse
   is not offered.
 
+### Tests that changed with the encryption
+
+| Before | Now | Why |
+|---|---|---|
+| storage tests in `transfer.test.mjs`: plain projects in `localStorage` | `storage.test.mjs`: nothing readable is stored, wrong password, damaged data, deleting, several tabs | the storage is encrypted and answers later |
+| an imported field over 200,000 characters is refused | only the whole file is limited, to 20 MB | a project that was valid while writing could not be read back |
+| `test_footer.py` looks for `klaro.show` in the link | it looks for `data-cookie-settings`; `e2e/readers.js` clicks the link | the inline handler was removed for the stricter policy |
+
 ## How it is built
 
 `prompt_studio/` has one view and no model. The rest is in

@@ -143,8 +143,11 @@ async function play(flows, people, pages) {
             assert.deepEqual(pages.flatMap(page => page.problems.splice(0)), []);
             console.log(`ok      ${name}`);
         } catch (error) {
-            for (const page of pages) page.problems.length = 0;
             console.log(`FAILED  ${name}\n${error.stack}`);
+            for (const page of pages) {
+                const shown = await page.locator('#ps-status, #ps-dialog[open]').allInnerTexts().catch(() => []);
+                console.log([`at ${page.url()}`, ...shown, ...page.problems.splice(0)].filter(Boolean).join('\n'));
+            }
             failed = 1;
         }
     }

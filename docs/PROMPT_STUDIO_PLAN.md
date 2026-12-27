@@ -82,7 +82,8 @@ CI workflows, both message catalogues, `docs/`.
 | Images used in a comparison | `studio/image_usage.py` | still count as used |
 
 The production database is not reachable from the development environment.
-`manage.py comparison_archive` counts and exports what exists there.
+`manage.py comparison_archive` counts and exports what exists there; [RELEASE_PROMPT_STUDIO.md](RELEASE_PROMPT_STUDIO.md)
+says how, also with the release that does not have it yet.
 
 ## Risks
 
@@ -112,7 +113,7 @@ The column "Proof" names the test or document. The issues hold the full wording.
 | A7 | Library complete, language-safe and publication-safe; addresses unchanged | `prompt_studio/tests/test_workspace.py`: published text only, drafts stay private; unchanged tests of `prompts/` |
 | A8 | Comparisons retired everywhere, 410, data kept | `compare/tests/test_retirement.py`; [COMPARISONS_RETIREMENT.md](COMPARISONS_RETIREMENT.md) |
 | A9 | German and English, separate prompt language, responsive, accessible | `core/tests/test_translations.py`, `test_german_address.py`; `e2e/prompt-studio.js`: keyboard, names and references, phone, every width with 200 % text |
-| A10 | Unit, Django and browser tests | 68 JavaScript tests, 3,138 Django tests, browser flows in Chromium, Firefox and WebKit |
+| A10 | Unit, Django and browser tests | 83 JavaScript tests, 3,141 Django tests, browser flows in Chromium, Firefox and WebKit |
 | A11 | Full CI, documented test changes, performance, screenshots | CI of the pull request; test changes in [COMPARISONS_RETIREMENT.md](COMPARISONS_RETIREMENT.md); measurements below |
 | A12 | Pull request to `dev`, no merge, no deployment | Pull request to `dev` |
 
