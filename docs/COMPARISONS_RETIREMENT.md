@@ -104,6 +104,7 @@ was relaxed. Successors are in `compare/tests/test_retirement.py` unless named.
 | `compare/tests/test_views_public.py` | ComparisonDetailLanguageTests, ComparisonInventoryConsistencyTests, ComparisonListLanguageIsolationTests | 15 | Public page: gone, answers 410. `test_retirement.PublicTests` |
 | `content/tests/test_editorial_cards.py` | EditorialCardStructureTests | 1 | Card gone |
 | `content/tests/test_footer.py` | FooterExploreGroupTests | 1 | Now `test_all_explore_links_present_with_correct_language_urls`: one entry "Prompt Studio" instead of prompts and comparisons. `test_the_prompt_studio_is_the_only_way_to_the_prompts` checks footer, home page, "What to find" and the search |
+| `content/tests/test_global_search_entry.py` | ActiveStateTests | none, changed | `test_search_page_does_not_activate_another_section` looks at the menu entry "Prompt Studio" instead of the link to the templates |
 | `content/tests/test_home_priority.py` | HomeEmptyAreaTests, HomeInventoryStillDynamicTests | 2 | Inventory without comparisons; the generic rule is `test_recession_is_generic_not_hardcoded` |
 | `content/tests/test_latest_content.py` | LatestContentComparisonLanguageTests, LatestContentMixAndLimitPreservedTests | 4 | Teasers without comparisons; now `test_all_types_can_still_appear_together` |
 | `content/tests/test_latest_content_truncation.py` | LatestContentTruncationTests | 1 | Teaser gone; the other types stay |
