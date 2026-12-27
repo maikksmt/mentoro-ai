@@ -171,4 +171,4 @@ def _edited(html: str, edits: list[tuple[_Heading, str]]) -> SafeString:
     for heading, anchor in edits:
         pieces += (html[position : heading.start], _start_tag(heading, anchor))
         position = heading.end
-    return mark_safe("".join((*pieces, html[position:])))
+    return mark_safe("".join((*pieces, html[position:])))  # nosec B308 B703  # sanitized, values escaped

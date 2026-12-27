@@ -89,6 +89,25 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - editorial admin forms, admin bulk actions and the previous image upload
   endpoints
 
+### Security
+
+- all known vulnerabilities with a fixed version closed: Django 5.2.20,
+  django-allauth 65.23.4, Django REST framework 3.18.3, Pillow 13.0.0,
+  cryptography 50.0.2, PyJWT 2.15.1, django-filer 3.6.0, bleach 6.4.0, gunicorn
+  26.2.0 and the packages they bring along
+- TinyMCE 8.12.0 instead of 7.8.0, copied from its npm package to
+  `static/tinymce`: version 7 gets no public updates any more
+- login limits count the address nginx reports; the proxy has to send
+  `X-Forwarded-For` (`DJANGO_TRUSTED_PROXY_COUNT`, default 1)
+- Klaro is loaded with a checksum
+- removed because nothing uses them: django-imagekit, django-fsm-2-admin,
+  django-tinymce, autoprefixer, postcss, and the forms and line-clamp plugins;
+  svglib, reportlab and pycairo are no longer needed
+- newsletter sign-ups are limited by the same client address as logins; before,
+  a client could make one up
+- `make security` and a GitHub workflow check Python and npm packages, dependency
+  conflicts, the delivered TinyMCE and our own code (`docs/SECURITY_CHECKS.md`)
+
 ---
 
 ## [1.0.0-beta-11] – 2026-07-31

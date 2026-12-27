@@ -42,7 +42,7 @@ from django.test.utils import override_settings
 #: Deliberately weak, deliberately fast, and deliberately named in exactly one
 #: production module. MD5 is acceptable *only* because it never leaves the
 #: test environment established by :class:`MentoroTestRunner`.
-FAST_TEST_PASSWORD_HASHER = "django.contrib.auth.hashers.MD5PasswordHasher"
+FAST_TEST_PASSWORD_HASHER = "django.contrib.auth.hashers.MD5PasswordHasher"  # nosec B105
 
 
 def build_test_password_hashers(configured):

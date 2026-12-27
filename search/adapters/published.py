@@ -128,7 +128,7 @@ _LINKED_TOOLS_BY_MODEL: dict[type[Model], str] = {
 
 
 def _texts(sql: str, *params) -> RawSQL:
-    return RawSQL(sql, params, output_field=JSONField())
+    return RawSQL(sql, params, output_field=JSONField())  # nosec B611  # constant SQL, values as parameters
 
 
 def guide_sections(language_code: str) -> RawSQL:

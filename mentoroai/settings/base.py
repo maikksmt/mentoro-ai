@@ -85,7 +85,6 @@ INSTALLED_APPS = [
     # Drittanbieter
     "rest_framework",
     "taggit",
-    "imagekit",
     "django_celery_beat",
     "heroicons",
     "django_extensions",
@@ -96,7 +95,6 @@ INSTALLED_APPS = [
     "allauth.socialaccount.providers.github",
     "easy_thumbnails",
     "filer",
-    "tinymce",
     "django_fsm",
     "widget_tweaks",
     "parler",
@@ -266,8 +264,12 @@ WHITENOISE_KEEP_ONLY_HASHED_FILES = False
 # size setting covers this endpoint.
 TINYMCE_UPLOAD_MAX_BYTES = 5 * 1024 * 1024  # 5 MB
 
-# TinyMCE itself is configured in static/js/studio-editor.js. The `tinymce` app
-# stays installed because it ships the editor's files.
+# TinyMCE itself is configured in static/js/studio-editor.js. Its files are in
+# static/tinymce, copied from the npm package by "npm run vendor".
+
+# Filer reads SVG images itself; the second default of easy-thumbnails would
+# need reportlab and svglib.
+THUMBNAIL_SOURCE_GENERATORS = ("easy_thumbnails.source_generators.pil_image",)
 
 # Celery (einfaches Beispiel)
 CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", "redis://localhost:6379/0")

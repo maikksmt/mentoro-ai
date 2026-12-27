@@ -68,7 +68,9 @@
         {# --- Klaro Config & Script --- #}
         <script defer type="application/javascript" src="{% static 'js/klaro/config.js' %}"></script>
         <script defer data-config="klaroConfig" type="application/javascript"
-                src="https://cdn.kiprotect.com/klaro/v0.7.22/klaro.js"></script>
+                src="https://cdn.kiprotect.com/klaro/v0.7.22/klaro.js"
+                integrity="sha384-rVRC46lTERibmjDTC2gTrwxUkuDGs4MgOkxWDvRT57/guCeQkwzwItLmcXHSs7jv"
+                crossorigin="anonymous"></script>
         <script defer>
             if (window.klaro && typeof klaro.initialize === 'function') {
                 klaro.initialize();

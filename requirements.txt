@@ -14,7 +14,7 @@ bandit==1.8.6
     # via -r requirements.in
 billiard==4.2.2
     # via celery
-bleach==6.2.0
+bleach[css]==6.4.0
     # via -r requirements.in
 boolean-py==5.0
     # via license-expression
@@ -24,14 +24,12 @@ cachecontrol[filecache]==0.14.3
     #   pip-audit
 celery==5.5.3
     # via django-celery-beat
-certifi==2025.10.5
+certifi==2026.11.20
     # via requests
 cffi==2.0.0
     # via cryptography
 charset-normalizer==3.4.4
-    # via
-    #   reportlab
-    #   requests
+    # via requests
 click==8.3.0
     # via
     #   celery
@@ -49,53 +47,40 @@ coverage==7.11.0
     # via -r requirements.in
 cron-descriptor==2.0.6
     # via django-celery-beat
-cryptography==46.0.3
+cryptography==50.0.2
     # via -r requirements.in
-cssselect2==0.8.0
-    # via svglib
 cyclonedx-python-lib==9.1.0
     # via pip-audit
 defusedxml==0.7.1
     # via py-serializable
 dj-database-url==3.0.1
     # via -r requirements.in
-django==5.2.9
+django==5.2.20
     # via
     #   -r requirements.in
     #   dj-database-url
     #   django-allauth
-    #   django-appconf
     #   django-celery-beat
     #   django-extensions
     #   django-filer
     #   django-fsm-2
-    #   django-fsm-2-admin
     #   django-parler
     #   django-polymorphic
     #   django-reversion
     #   django-rosetta
     #   django-taggit
     #   django-timezone-field
-    #   django-tinymce
     #   djangorestframework
     #   easy-thumbnails
-django-allauth==65.12.1
+django-allauth==65.23.4
     # via -r requirements.in
-django-appconf==1.1.0
-    # via django-imagekit
 django-celery-beat==2.8.1
     # via -r requirements.in
 django-extensions==4.1
     # via -r requirements.in
-django-filer==3.3.2
+django-filer==3.6.0
     # via -r requirements.in
 django-fsm-2==4.1.0
-    # via
-    #   -r requirements.in
-    #   django-fsm-2-admin
-django-fsm-2-admin==2.0.1
-    # via -r requirements.in
-django-imagekit==6.0.0
     # via -r requirements.in
 django-parler==2.3
     # via -r requirements.in
@@ -109,27 +94,23 @@ django-taggit==6.1.0
     # via -r requirements.in
 django-timezone-field==7.1
     # via django-celery-beat
-django-tinymce==5.0.0
-    # via -r requirements.in
 django-widget-tweaks==1.5.0
     # via -r requirements.in
-djangorestframework==3.16.1
+djangorestframework==3.18.3
     # via -r requirements.in
-easy-thumbnails[svg]==2.10.1
+easy-thumbnails==2.10.1
     # via django-filer
-filelock==3.20.0
+filelock==4.7.0
     # via cachecontrol
-freetype-py==2.5.1
-    # via rlpycairo
 graphviz==0.21
     # via -r requirements.in
-gunicorn==23.0.0
+gunicorn==26.2.0
     # via -r requirements.in
 h11==0.16.0
     # via uvicorn
 heroicons==2.13.0
     # via -r requirements.in
-idna==3.11
+idna==3.22
     # via requests
 iniconfig==2.3.0
     # via pytest
@@ -137,30 +118,26 @@ kombu==5.5.4
     # via celery
 license-expression==30.4.4
     # via cyclonedx-python-lib
-lxml==6.0.2
-    # via svglib
+lxml==6.2.1
+    # via -r requirements.in
 markdown-it-py==4.0.0
     # via rich
 mdurl==0.1.2
     # via markdown-it-py
-msgpack==1.1.2
+msgpack==1.2.4
     # via cachecontrol
 packageurl-python==0.17.5
     # via cyclonedx-python-lib
 packaging==25.0
     # via
-    #   gunicorn
     #   kombu
     #   pip-audit
     #   pip-requirements-parser
     #   pytest
-pilkit==3.0
-    # via django-imagekit
-pillow==12.0.0
+pillow==13.0.0
     # via
+    #   -r requirements.in
     #   easy-thumbnails
-    #   pilkit
-    #   reportlab
 pip-api==0.0.34
     # via pip-audit
 pip-audit==2.9.0
@@ -179,19 +156,19 @@ psycopg2-binary==2.9.11
     # via -r requirements.in
 py-serializable==2.1.0
     # via cyclonedx-python-lib
-pycairo==1.28.0
-    # via rlpycairo
+py-svg-hush==0.3.0
+    # via django-filer
 pycparser==2.23
     # via cffi
-pygments==2.19.2
+pygments==2.21.0
     # via
     #   pytest
     #   rich
-pyjwt==2.10.1
+pyjwt==2.15.1
     # via -r requirements.in
 pyparsing==3.2.5
     # via pip-requirements-parser
-pytest==8.4.2
+pytest==9.0.3
     # via pytest-django
 pytest-django==4.11.1
     # via -r requirements.in
@@ -199,17 +176,13 @@ python-crontab==3.3.0
     # via django-celery-beat
 python-dateutil==2.9.0.post0
     # via celery
-python-dotenv==1.1.1
+python-dotenv==1.2.4
     # via -r requirements.in
 pyyaml==6.0.3
     # via bandit
 redis==6.4.0
     # via -r requirements.in
-reportlab==4.4.4
-    # via
-    #   easy-thumbnails
-    #   svglib
-requests==2.32.5
+requests==2.34.2
     # via
     #   cachecontrol
     #   django-rosetta
@@ -218,24 +191,18 @@ rich==14.2.0
     # via
     #   bandit
     #   pip-audit
-rlpycairo==0.4.0
-    # via svglib
 rules==3.5
     # via -r requirements.in
 six==1.17.0
     # via python-dateutil
 sortedcontainers==2.4.0
     # via cyclonedx-python-lib
-sqlparse==0.5.3
+sqlparse==0.6.1
     # via django
 stevedore==5.5.0
     # via bandit
-svglib==1.6.0
-    # via easy-thumbnails
 tinycss2==1.4.0
-    # via
-    #   cssselect2
-    #   svglib
+    # via bleach
 toml==0.10.2
     # via pip-audit
 typing-extensions==4.15.0
@@ -244,7 +211,7 @@ tzdata==2025.2
     # via
     #   django-celery-beat
     #   kombu
-urllib3==2.5.0
+urllib3==2.8.1
     # via requests
 uvicorn==0.38.0
     # via -r requirements.in
@@ -258,7 +225,6 @@ wcwidth==0.2.14
 webencodings==0.5.1
     # via
     #   bleach
-    #   cssselect2
     #   tinycss2
 whitenoise==6.11.0
     # via -r requirements.in
