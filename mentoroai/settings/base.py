@@ -241,7 +241,8 @@ PARLER_LANGUAGES = {
 }
 PARLER_DEFAULT_LANGUAGE_CODE = 'en'
 
-LOCALE_PATHS = [BASE_DIR / "locale"]
+# The second one rewords texts of installed packages; see its header.
+LOCALE_PATHS = [BASE_DIR / "locale", BASE_DIR / "locale_packages"]
 
 STATIC_URL: str = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]

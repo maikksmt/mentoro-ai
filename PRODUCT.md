@@ -56,7 +56,7 @@ goes online.
 ## Brand Commitments
 
 - Name: **MentoroAI**, in one word. The workspace is **MentoroAI Studio**.
-- Voice: plain, friendly, precise. German uses the formal "Sie" in the whole
+- Voice: plain, friendly, precise. German uses the informal "du" in the whole
   interface; articles may address readers as their authors choose.
 - Each kind of content keeps its colour and icon everywhere.
 

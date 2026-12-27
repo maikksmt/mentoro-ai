@@ -214,6 +214,7 @@
                 openImagePicker(function (url, alt) { done(url, {alt: alt}); });
             },
             setup: function (editor) {
+                sayDu();
                 editor.on('input change undo redo', function () {
                     if (editor.isDirty()) markDirty();
                 });
@@ -225,6 +226,33 @@
                 });
             }
         };
+    }
+
+    // The German texts of TinyMCE say "Sie", the Studio says "du". Its language
+    // file is loaded by the time an editor is set up, so these replace it.
+    function sayDu() {
+        if (config.language !== 'de') return;
+        tinymce.addI18n('de', {
+            'Learn more...': 'Mehr dazu …',
+            'Paste is now in plain text mode. Contents will now be pasted as plain text until you toggle this option off.':
+                'Einfügen ist nun im unformatierten Textmodus. Inhalte werden als unformatierter Text eingefügt, bis du diese Einstellung wieder ausschaltest.',
+            'Paste your embed code below:': 'Füge deinen Einbettungscode unten ein:',
+            'Press the Up and Down arrow keys to resize the editor.': 'Ändere die Größe des Editors mit den Pfeiltasten „Aufwärts“ und „Abwärts“.',
+            'Press the arrow keys to resize the editor.': 'Ändere die Größe des Editors mit den Pfeiltasten.',
+            'Rich Text Area. Press ALT-0 for help.': 'Rich-Text-Bereich. Drücke Alt+0 für Hilfe.',
+            'Rich Text Area. Press ALT-F9 for menu. Press ALT-F10 for toolbar. Press ALT-0 for help':
+                'Rich-Text-Bereich. Drücke Alt+F9 für das Menü, Alt+F10 für die Symbolleiste und Alt+0 für Hilfe.',
+            'The URL you entered seems to be an email address. Do you want to add the required mailto: prefix?':
+                'Diese URL scheint eine E-Mail-Adresse zu sein. Möchtest du das dazu benötigte mailto: voranstellen?',
+            'The URL you entered seems to be an external link. Do you want to add the required http:// prefix?':
+                'Diese URL scheint ein externer Link zu sein. Möchtest du das dazu benötigte http:// voranstellen?',
+            'To open the popup, press Shift+Enter': 'Drücke Umschalt+Eingabe, um das Popup-Fenster zu öffnen.',
+            'You are using {0}': 'Du verwendest {0}',
+            'You have unsaved changes are you sure you want to navigate away?':
+                'Die Änderungen wurden noch nicht gespeichert. Möchtest du diese Seite wirklich verlassen?',
+            "Your browser doesn't support direct access to the clipboard. Please use the Ctrl+X/C/V keyboard shortcuts instead.":
+                'Dein Browser erlaubt keinen direkten Zugriff auf die Zwischenablage. Bitte benutze die Tastenkombinationen Strg+X/C/V.'
+        });
     }
 
     function isDark() {

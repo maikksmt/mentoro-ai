@@ -135,6 +135,7 @@ class PlaceholderTests(SimpleTestCase):
             (2, '<img src="/static/img/example.svg" alt="Describe what the image shows">'),
             (1, '<img src="https://cdn.test/static/img/example.0a1b2c.svg" alt="A cat">'),
             (1, '<img src="/media/cat.png" alt="Beschreiben Sie, was das Bild zeigt">'),
+            (1, '<img src="/media/cat.png" alt="Beschreibe, was das Bild zeigt">'),
             (0, '<img src="/media/img/example-chart.svg" alt="">'),
         ):
             with self.subTest(markup=markup):
