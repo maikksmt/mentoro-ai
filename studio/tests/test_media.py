@@ -12,6 +12,10 @@ from django.urls import reverse
 from django.utils import translation
 from filer.models import Folder
 from filer.models import Image as FilerImage
+from filer.settings import (
+    FILER_PRIVATEMEDIA_STORAGE,
+    FILER_PRIVATEMEDIA_THUMBNAIL_STORAGE,
+)
 from PIL import Image
 
 from catalog.models import Tool
@@ -55,6 +59,11 @@ class MediaTestCase(TestCase):
         settings = override_settings(MEDIA_ROOT=folder.name)
         settings.enable()
         self.addCleanup(settings.disable)
+        # Private files have a folder of their own, chosen when filer is loaded.
+        for storage in (FILER_PRIVATEMEDIA_STORAGE, FILER_PRIVATEMEDIA_THUMBNAIL_STORAGE):
+            private = mock.patch.object(storage, "location", str(self.folder / "private"))
+            private.start()
+            self.addCleanup(private.stop)
         self.client.force_login(self.author)
 
     def upload(self, name="photo.png", content=PNG, kind="image/png", client=None):

@@ -130,6 +130,8 @@ logs/
 media_backup/
 static_backup/
 /media/tinymce/
+# Private files of django-filer
+/smedia/
 migrations_backup/
 
 node_modules/
