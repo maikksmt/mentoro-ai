@@ -181,50 +181,40 @@ class CatalogActiveFiltersTests(CatalogUITestCase):
     def _get(self, **params):
         return self.client.get(reverse("catalog:list"), params)
 
-    def test_no_active_filter_summary_without_any_filter(self):
-        html = self._get().content.decode()
-        self.assertNotIn("active-filter-list", html)
+    def _current_chips(self, html):
+        return [
+            re.sub(r"<[^>]+>", "", chip).strip()
+            for chip in re.findall(r'<a[^>]*class="filter-chip"[^>]*aria-current="true"[^>]*>.*?</a>', html, re.DOTALL)
+        ]
 
-    def test_active_search_term_is_shown(self):
+    def test_without_a_filter_all_categories_is_current_and_nothing_can_be_reset(self):
+        html = self._get().content.decode()
+        self.assertEqual(self._current_chips(html), ["All categories"])
+        self.assertNotIn("catalog-filter-reset", html)
+
+    def test_active_search_term_stays_in_the_field(self):
         html = self._get(q="hello world").content.decode()
-        self.assertIn("active-filter-list", html)
-        self.assertIn("hello world", html)
+        self.assertRegex(html, r'id="catalog-search-input"[^>]*value="hello world"')
 
     def test_active_search_term_is_html_escaped(self):
         html = self._get(q="<script>alert(1)</script>").content.decode()
         self.assertNotIn("<script>alert(1)</script>", html)
         self.assertIn("&lt;script&gt;", html)
 
-    def test_active_category_name_is_shown(self):
+    def test_active_category_is_the_only_current_chip(self):
         cat_slug = self.cat.safe_translation_getter("slug", language_code="en")
         html = self._get(category=cat_slug).content.decode()
-        self.assertIn("active-filter-list", html)
-        self.assertIn(self.cat.safe_translation_getter("name", language_code="en"), html)
+        self.assertEqual(self._current_chips(html), [self.cat.safe_translation_getter("name", language_code="en")])
 
-    def test_free_tier_filter_is_shown(self):
-        html = self._get(free="1").content.decode()
-        self.assertIn("active-filter-list", html)
+    def test_free_tier_filter_stays_checked(self):
+        checkbox = r'<input[^>]*id="catalog-free-tier"[^>]*>'
+        self.assertIn("checked", re.search(checkbox, self._get(free="1").content.decode()).group(0))
+        self.assertNotIn("checked", re.search(checkbox, self._get().content.decode()).group(0))
 
-    def test_clear_all_link_removes_every_filter(self):
+    def test_reset_link_removes_every_filter(self):
         html = self._get(q="x", free="1", category="whatever").content.decode()
-        clear_all = re.search(r'<a[^>]*class="active-filter-clear"[^>]*>', html).group(0)
-        self.assertIn('href="."', clear_all)
-        resp = self.client.get(reverse("catalog:list"))
-        self.assertEqual(resp.status_code, 200)
-        self.assertNotIn("active-filter-list", resp.content.decode())
-
-    def test_active_filter_chips_are_not_interactive(self):
-        html = self._get(q="x").content.decode()
-        chips = re.findall(r'<span class="active-filter-chip">.*?</span>', html)
-        self.assertTrue(chips)
-        for chip in chips:
-            self.assertNotIn("<button", chip)
-            self.assertNotIn("<a ", chip)
-
-    def test_clear_all_is_a_real_link_distinct_from_the_chips(self):
-        html = self._get(q="x").content.decode()
-        clear_all = re.search(r'<a[^>]*class="active-filter-clear"[^>]*>', html)
-        self.assertIsNotNone(clear_all)
+        reset = re.search(r'<a[^>]*catalog-filter-reset[^>]*>', html).group(0)
+        self.assertIn('href="."', reset)
 
 
 class CatalogResultsSummaryAndEmptyStateTests(CatalogUITestCase):
@@ -254,7 +244,7 @@ class CatalogResultsSummaryAndEmptyStateTests(CatalogUITestCase):
         html = self._get(q="no-such-tool-xyz").content.decode()
         self.assertIn("No tools match your current search or filters.", html)
         self.assertIn("Clear filters and see all tools", html)
-        empty_start = html.index("catalog-empty-state")
+        empty_start = html.index('class="empty-state"')
         empty_end = html.index("</div>", empty_start)
         self.assertIn('href="."', html[empty_start:empty_end])
 
@@ -410,16 +400,18 @@ class CatalogTouchTargetTests(CatalogUITestCase):
         cls.tool.website = "https://example.com/touch-target-tool"
         cls.tool.save()
 
-    def test_filter_search_button_has_touch_target_class(self):
+    def test_filter_search_button_is_not_undersized(self):
         resp = self.client.get(reverse("catalog:list"))
         html = resp.content.decode()
-        button = re.search(r'<button class="[^"]*touch-target[^"]*"\s+aria-label="Search">', html)
-        self.assertIsNotNone(button, "catalog filter Search button is missing .touch-target")
+        # A regular button is 40px high; only the small sizes fall below that.
+        button = re.search(r'<button class="(btn btn-primary[^"]*)">\s*Search', html)
+        self.assertIsNotNone(button)
+        self.assertNotIn("btn-sm", button.group(1))
 
     def test_filter_reset_link_has_touch_target_class(self):
         resp = self.client.get(reverse("catalog:list"), {"q": "x"})
         html = resp.content.decode()
-        reset = re.search(r'<a\s+href="\."\s+class="catalog-filter-reset touch-target"', html)
+        reset = re.search(r'<a\s+href="\."\s+class="[^"]*touch-target[^"]*catalog-filter-reset"', html)
         self.assertIsNotNone(reset, "catalog filter Reset link is missing .touch-target")
 
     def test_tool_card_website_link_is_not_undersized(self):

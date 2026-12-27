@@ -1,0 +1,8 @@
+{# Head of a content area: kind, title, lead #}
+<header class="page-head">
+    <span class="kind-icon kind-{% if kind == "comparison" %}compare{% else %}{{ kind }}{% endif %}">{% include "partials/_kind_icon.html" with size=24 %}</span>
+    <div>
+        <h1 class="page-title">{{ title }}</h1>
+        <p class="page-lead">{{ lead }}</p>
+    </div>
+</header>

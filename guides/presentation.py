@@ -33,11 +33,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from django.urls import reverse
+from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 
+from catalog.models import Tool
 from core.editorial_preview import build_preview_seo_meta, has_saved_translation
+from core.projections import NO_PUBLIC_URL, public_content_url
 from core.seo.utils import seo_text
 from core.services import related_guides, to_teaser_item
+
+from .models import GuideItem
 
 
 @dataclass(frozen=True)
@@ -59,9 +64,35 @@ class GuideSectionView:
     items: tuple[GuideItemView, ...]
 
 
+def _link_url(item: GuideItem, language_code: str) -> str | None:
+    """
+    Where an item leads, or None if visitors could not open it.
+
+    A linked page can be archived, withdrawn or deleted, or not be published
+    in this language, long after the guide was. Such a link is left out
+    instead of leading nowhere or giving away a draft's address.
+    """
+    if item.url:
+        return item.url
+    if not (item.content_type_id and item.object_id):
+        return "#"
+    model = item.content_type.model_class()
+    if model is Tool:
+        target = Tool.objects.public().filter(pk=item.object_id).first()
+        return target.get_absolute_url() if target else None
+    target = model.objects.visible_in_language(language_code).filter(pk=item.object_id).first()
+    if target is None:
+        return None
+    url = public_content_url(target, language_code=language_code)
+    return None if url == NO_PUBLIC_URL else url
+
+
 def public_display_sections(guide) -> list[GuideSectionView]:
     """
     Published/live sections for the public detail page.
+
+    A guide published since ``live_structure`` exists is served from that
+    snapshot. The rest of this docstring describes the fallback for older ones.
 
     Deliberately a 1:1 lift of what ``guide_detail.html`` evaluated inline
     before Beta 11.4: the same ``guide.sections.all()`` /
@@ -75,17 +106,16 @@ def public_display_sections(guide) -> list[GuideSectionView]:
     Must be called with the request's language active, exactly as the
     template rendering is; the model methods below read ``get_language()``.
     """
+    snapshot = (guide.live_structure or {}).get("sections")
+    if snapshot is not None:
+        return _sections_from_snapshot(snapshot, get_language())
+
     sections: list[GuideSectionView] = []
     for section in guide.sections.all():
         items = tuple(
-            GuideItemView(
-                url=item.get_url(),
-                title=item.get_title(),
-                kind=item.kind,
-                teaser=item.get_teaser(),
-            )
+            GuideItemView(url=url, title=item.title or "", kind=item.kind, teaser=item.teaser or "")
             for item in section.items.all()
-            if item.is_published
+            if item.is_published and (url := _link_url(item, get_language())) is not None
         )
         sections.append(
             GuideSectionView(
@@ -93,6 +123,47 @@ def public_display_sections(guide) -> list[GuideSectionView]:
                 body=section.display_body,
                 items=items,
             )
+        )
+    return sections
+
+
+def _sections_from_snapshot(snapshot: list, language_code: str) -> list[GuideSectionView]:
+    """
+    Published sections in published order (see :mod:`core.live_structure`).
+
+    Same rule as everywhere else on the public site: what has no published text
+    in this language is left out, never shown in another language. Only the
+    link target is resolved at render time, because the linked page keeps its
+    own public URL.
+    """
+    sections: list[GuideSectionView] = []
+    for entry in snapshot:
+        text = entry["i18n"].get(language_code)
+        if text is None:
+            continue
+        items = []
+        for data in entry["items"]:
+            item_text = data["i18n"].get(language_code)
+            if item_text is None:
+                continue
+            url = _link_url(
+                GuideItem(
+                    content_type_id=data["content_type"], object_id=data["object_id"], url=data["url"]
+                ),
+                language_code,
+            )
+            if url is None:
+                continue
+            items.append(
+                GuideItemView(
+                    url=url,
+                    title=item_text["title"],
+                    kind=data["kind"],
+                    teaser=item_text["teaser"],
+                )
+            )
+        sections.append(
+            GuideSectionView(title=text["title"], body=text["body"], items=tuple(items))
         )
     return sections
 
@@ -124,10 +195,13 @@ def draft_display_sections(guide, language_code: str) -> list[GuideSectionView]:
         for item in section.items.filter(is_published=True).order_by("order", "id"):
             if not has_saved_translation(item, language_code):
                 continue
+            url = _link_url(item, language_code)
+            if url is None:
+                continue
             item.set_current_language(language_code)
             items.append(
                 GuideItemView(
-                    url=item.get_url(),
+                    url=url,
                     title=item.get_title(),
                     kind=item.kind,
                     teaser=item.get_teaser(),

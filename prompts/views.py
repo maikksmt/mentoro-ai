@@ -7,6 +7,7 @@ from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django.views.generic import DetailView, ListView
 
+from core.live_structure import public_tools
 from core.models.editorial import EditorialWorkflowMixin
 from core.seo.utils import absolute_url, get_og_image, localized_alternates, seo_text
 from core.services import related_prompts, to_teaser_item
@@ -138,7 +139,8 @@ class PromptDetailView(SeoMixin, DetailView):
         lang = get_language()
         obj: Prompt = ctx["object"]
         title = obj.display_title or obj.title
-        desc_source = obj.intro or obj.body or title
+        # Live values: the raw fields would show an unpublished draft here.
+        desc_source = obj.display_intro or obj.display_body or title
         desc = seo_text(desc_source)[:155]
         canonical = absolute_url(self.request.path)
         og_img = getattr(obj, "hero_image_url", None)
@@ -167,7 +169,7 @@ class PromptDetailView(SeoMixin, DetailView):
             self.request,
             title=title,
             description=desc,
-            date=obj.updated_at,
+            date=obj.public_updated_at,
             author=author_name,
             og_type="article",
             canonical=canonical,
@@ -190,11 +192,8 @@ class PromptDetailView(SeoMixin, DetailView):
         # `published_at <= now` since Beta 8.14a). The same canonical
         # `Tool.objects.public()` query every other public surface uses is
         # applied here instead, in one JOIN, keeping the M2M's own ordering.
-        # Tool membership itself is deliberately untouched: unlike
-        # Comparison's `live_entries`, Prompt has no tool snapshot, so the M2M
-        # remains the single membership source and only its *visibility* is
-        # filtered.
-        ctx["tools"] = list(obj.tools.public())
+        # Membership is the published one, see core.live_structure.
+        ctx["tools"] = public_tools(obj)
 
         rel_qs = related_prompts(obj, limit=3, language_code=lang)
         ctx["more"] = [to_teaser_item(p, "prompt") for p in rel_qs]

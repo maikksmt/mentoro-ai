@@ -1,0 +1,12 @@
+{% load i18n %}
+{% for change in changes %}
+    <article class="studio-change">
+        <h3 class="flex flex-wrap items-center gap-2 text-sm font-semibold">
+            <span>{% if change.group %}{{ change.group }}: {% endif %}{{ change.label }}</span>
+            <span class="badge badge-sm badge-soft {% if change.kind == 'added' %}badge-success{% elif change.kind == 'removed' %}badge-error{% else %}badge-info{% endif %}">{% if change.kind == "added" %}{% trans "new" %}{% elif change.kind == "removed" %}{% trans "removed" %}{% elif change.kind == "format" %}{% trans "formatting or images" %}{% else %}{% trans "changed" %}{% endif %}</span>
+        </h3>
+        {% if change.segments %}<div class="studio-diff">{% for kind, text in change.segments %}{% if kind == "ins" %}<ins>{{ text }}</ins>{% elif kind == "del" %}<del>{{ text }}</del>{% elif kind == "gap" %}<span class="block text-base-content/70">{{ text }}</span>{% else %}{{ text }}{% endif %}{% endfor %}</div>
+        {% else %}<p class="studio-help">{% trans "The wording is the same; formatting, links or images differ." %}</p>{% endif %}
+    </article>
+{% empty %}<p class="text-base-content/70">{% trans "No differences." %}</p>
+{% endfor %}

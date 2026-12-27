@@ -840,7 +840,7 @@ class ResultShapeTests(EditorialAdapterTestCase):
                 )
                 result = self.search(spec, "Datetoken")[0]
                 self.assertEqual(result.published_at, obj.published_at)
-                self.assertEqual(result.updated_at, obj.updated_at)
+                self.assertEqual(result.updated_at, obj.public_updated_at)
 
     def test_no_matches_returns_an_empty_tuple(self):
         for spec in ADAPTER_SPECS:

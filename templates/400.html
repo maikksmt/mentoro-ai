@@ -5,23 +5,21 @@
 {% block title %}<title>{% trans "Bad request – MentoroAI" %}</title>{% endblock %}
 
 {% block content %}
-    <section class="hero min-h-[60vh]">
-        <div class="hero-content text-center max-w-2xl flex flex-col items-center">
+    <section class="error-page">
+        <div>
 
-            <div class="badge badge-neutral badge-outline mb-4">
-                {% trans "Error 400" %}
-            </div>
+            <p class="text-base-content/80">{% trans "Error 400" %}</p>
 
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">
+            <h1 class="page-title mt-1">
                 {% trans "The request could not be processed." %}
             </h1>
 
-            <p class="text-base md:text-lg text-base-content/70 mb-6">
+            <p class="page-lead mt-3">
                 {% blocktrans %}The page you tried to access could not be understood. The link may be broken or
                     incomplete.{% endblocktrans %}
             </p>
 
-            <div class="flex flex-wrap justify-center gap-3">
+            <div class="mt-6 flex flex-wrap gap-3">
                 <a href="{% url 'content:home' %}" class="btn btn-primary">
                     {% trans "Go to homepage" %}
                 </a>

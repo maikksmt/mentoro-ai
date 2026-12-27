@@ -5,23 +5,28 @@
 {% block seo_title %}<title>{% trans "Page not found – MentoroAI" %}</title>{% endblock %}
 
 {% block content %}
-    <section class="hero min-h-[60vh]">
-        <div class="hero-content text-center max-w-2xl flex flex-col items-center">
+    <section class="error-page">
+        <div>
 
-            <div class="badge badge-error badge-outline mb-4">
-                {% trans "Error 404" %}
-            </div>
+            <p class="text-base-content/80">{% trans "Error 404" %}</p>
 
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">
+            <h1 class="page-title mt-1">
                 {% trans "We couldn't find this page." %}
             </h1>
 
-            <p class="text-base md:text-lg text-base-content/70 mb-6">
+            <p class="page-lead mt-3">
                 {% blocktrans %}The URL you requested does not exist anymore or might have been moved.{% endblocktrans %}
             </p>
 
-            <div class="flex flex-wrap justify-center gap-3">
-                <a href="{% url 'content:home' %}" class="btn btn-primary">
+            <form role="search" method="get" action="{% url 'search:results' %}" class="search-field mt-6">
+                <label for="error-search" class="sr-only">{% trans "What are you looking for?" %}</label>
+                <input type="search" id="error-search" name="q" maxlength="100" class="input"
+                       placeholder="{% trans "What are you looking for?" %}">
+                <button type="submit" class="btn btn-primary">{% trans "Search" %}</button>
+            </form>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a href="{% url 'content:home' %}" class="btn btn-outline">
                     {% trans "Go to homepage" %}
                 </a>
                 <a href="{% url 'guides:list' %}" class="btn btn-outline">
@@ -32,7 +37,7 @@
                 </a>
             </div>
 
-            <p class="mt-8 text-sm text-base-content/60">
+            <p class="mt-6 text-base-content/80">
                 {% trans "Tip: Check the URL for mistakes or use the search feature to find content." %}
             </p>
 

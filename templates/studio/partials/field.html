@@ -1,0 +1,22 @@
+{% load i18n %}
+{% if field.is_hidden %}{{ control }}{% else %}
+<div class="studio-field" data-field="{{ field.name }}">
+    {% if is_group %}
+        <fieldset{% if field.help_text %} aria-describedby="{{ field.auto_id }}_help"{% endif %}>
+            <legend class="studio-label{% if hide_label %} sr-only{% endif %}">{{ field.label }}</legend>
+            {% if field.help_text %}<p id="{{ field.auto_id }}_help" class="studio-help">{{ field.help_text }}</p>{% endif %}
+            {{ control }}
+        </fieldset>
+    {% elif is_toggle %}
+        <label class="flex items-start gap-3 cursor-pointer" for="{{ field.id_for_label }}">
+            {{ control }}<span class="studio-label mb-0">{{ field.label }}</span>
+        </label>
+        {% if field.help_text %}<p id="{{ field.auto_id }}_help" class="studio-help">{{ field.help_text }}</p>{% endif %}
+    {% else %}
+        <label class="studio-label{% if hide_label %} sr-only{% endif %}" for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required and not hide_label %} <span class="font-normal text-base-content/70">({% trans "optional" %})</span>{% endif %}</label>
+        <div class="studio-control" data-loading="{% trans "Text is loading …" %}">{{ control }}</div>
+        {% if field.help_text %}<p id="{{ field.auto_id }}_help" class="studio-help">{{ field.help_text }}</p>{% endif %}
+    {% endif %}
+    {% if field.errors %}<p id="{{ field.auto_id }}_error" class="studio-error" data-field-error>{% heroicon_mini "exclamation-circle" size=16 class="inline" aria_hidden="true" %} {{ field.errors|join:" " }}</p>{% endif %}
+</div>
+{% endif %}

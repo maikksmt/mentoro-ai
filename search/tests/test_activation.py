@@ -50,7 +50,7 @@ class LinkedFromEveryPageTests(SearchActivationTestCase):
 
     def test_link_lives_in_the_navigation(self):
         html = self.page("/en/")
-        navigation = html[: html.index("</nav>") + 6] if "</nav>" in html else html
+        navigation = html[html.index("<header"): html.index("</header>")]
         self.assertIn("/en/search/", navigation)
 
     def test_content_pages_link_to_the_search_page(self):

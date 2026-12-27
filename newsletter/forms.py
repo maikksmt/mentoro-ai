@@ -11,7 +11,7 @@ class SubscriptionForm(forms.Form):
         widget=forms.EmailInput(
             attrs={
                 "autocomplete": "email",
-                "class": "input input-bordered w-full",
+                "class": "input w-full",
                 "placeholder": "name@example.com",
             }
         ),
@@ -65,7 +65,7 @@ class UnsubscribeForm(forms.Form):
         widget=forms.EmailInput(
             attrs={
                 "autocomplete": "email",
-                "class": "input input-bordered w-full",
+                "class": "input w-full",
                 "placeholder": "name@example.com",
             }
         ),
@@ -73,7 +73,7 @@ class UnsubscribeForm(forms.Form):
     reason = forms.CharField(
         label=_("Reason (optional)"),
         required=False,
-        widget=forms.TextInput(attrs={"class": "input input-bordered w-full"}),
+        widget=forms.TextInput(attrs={"class": "input w-full"}),
     )
 
     def clean_email(self):

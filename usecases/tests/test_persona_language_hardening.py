@@ -93,7 +93,7 @@ class ExplicitLanguageControlsSourcePersonaTests(TestCase):
         # The DE candidate must score the match (source persona was read
         # in "de", not "en") ...
         self.assertIn(de_cand.pk, by_pk)
-        self.assertEqual(by_pk[de_cand.pk].persona_match, 1)
+        self.assertEqual(by_pk[de_cand.pk].matches["persona"], 1)
         # ... and the EN-only candidate is invisible under "de" entirely
         # (visible_in_language(), unrelated to persona), so it cannot be
         # in the result at all.
@@ -114,7 +114,7 @@ class ExplicitLanguageControlsSourcePersonaTests(TestCase):
         result = related_usecases(current, limit=6, language_code="en")
         by_pk = {u.pk: u for u in result}
         self.assertIn(en_cand.pk, by_pk)
-        self.assertEqual(by_pk[en_cand.pk].persona_match, 1)
+        self.assertEqual(by_pk[en_cand.pk].matches["persona"], 1)
         self.assertEqual(current.get_current_language(), "de")
 
     def test_same_object_and_target_language_still_works(self):
@@ -122,7 +122,7 @@ class ExplicitLanguageControlsSourcePersonaTests(TestCase):
         cand = make_usecase(slug="lang-ctrl-same-cand", personas={"en": "Founder"})
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 1)
+        self.assertEqual(matched.matches["persona"], 1)
 
 
 class MissingTargetTranslationTests(TestCase):
@@ -187,7 +187,7 @@ class LanguageStateRestorationTests(TestCase):
             result = related_usecases(current, limit=6, language_code="de")
         by_pk = {u.pk: u for u in result}
         self.assertIn(de_cand.pk, by_pk)
-        self.assertEqual(by_pk[de_cand.pk].persona_match, 1)
+        self.assertEqual(by_pk[de_cand.pk].matches["persona"], 1)
 
     def test_explicit_language_code_overrides_object_parler_state(self):
         current = make_usecase(slug="state-object", personas={"en": "Founder", "de": "Gruender"})
@@ -196,7 +196,7 @@ class LanguageStateRestorationTests(TestCase):
         result = related_usecases(current, limit=6, language_code="de")
         by_pk = {u.pk: u for u in result}
         self.assertIn(de_cand.pk, by_pk)
-        self.assertEqual(by_pk[de_cand.pk].persona_match, 1)
+        self.assertEqual(by_pk[de_cand.pk].matches["persona"], 1)
         self.assertEqual(current.get_current_language(), "en")
 
 
@@ -229,7 +229,7 @@ class CandidateLanguageIsolationTests(TestCase):
         cand.tools.add(tool)
         result = related_usecases(current, limit=6, language_code="de")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 0)
+        self.assertEqual(matched.matches["persona"], 0)
 
     def test_de_candidate_persona_creates_no_match_under_en(self):
         tool = self._tool("cand-iso-tool-2")
@@ -241,7 +241,7 @@ class CandidateLanguageIsolationTests(TestCase):
         cand.tools.add(tool)
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 0)
+        self.assertEqual(matched.matches["persona"], 0)
 
 
 class EmptyPersonaNeverMatchesTests(TestCase):
@@ -266,8 +266,8 @@ class EmptyPersonaNeverMatchesTests(TestCase):
 
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 0)
-        self.assertEqual(matched.tool_matches, 1)
+        self.assertEqual(matched.matches["persona"], 0)
+        self.assertEqual(matched.matches["tools"], 1)
 
     def test_empty_source_set_candidate_shared_tool(self):
         tool = self._tool("empty-set-tool")
@@ -278,8 +278,8 @@ class EmptyPersonaNeverMatchesTests(TestCase):
 
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 0)
-        self.assertEqual(matched.tool_matches, 1)
+        self.assertEqual(matched.matches["persona"], 0)
+        self.assertEqual(matched.matches["tools"], 1)
 
     def test_empty_source_multiple_shared_tools_still_no_persona_point(self):
         t1 = self._tool("empty-multi-tool-1")
@@ -291,8 +291,8 @@ class EmptyPersonaNeverMatchesTests(TestCase):
 
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 0)
-        self.assertEqual(matched.tool_matches, 2)
+        self.assertEqual(matched.matches["persona"], 0)
+        self.assertEqual(matched.matches["tools"], 2)
 
     def test_empty_source_persona_no_exception(self):
         current = make_usecase(slug="empty-noexc-current", personas={"en": ""})
@@ -329,28 +329,28 @@ class CaseInsensitiveRegressionTests(TestCase):
         cand = make_usecase(slug="case-regr-1-cand", personas={"en": "Founder"})
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 1)
+        self.assertEqual(matched.matches["persona"], 1)
 
     def test_lowercase_matches_uppercase(self):
         current = make_usecase(slug="case-regr-2", personas={"en": "founder"})
         cand = make_usecase(slug="case-regr-2-cand", personas={"en": "FOUNDER"})
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 1)
+        self.assertEqual(matched.matches["persona"], 1)
 
     def test_titlecase_matches_lowercase(self):
         current = make_usecase(slug="case-regr-3", personas={"en": "Founder"})
         cand = make_usecase(slug="case-regr-3-cand", personas={"en": "founder"})
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 1)
+        self.assertEqual(matched.matches["persona"], 1)
 
     def test_identical_case_matches(self):
         current = make_usecase(slug="case-regr-4", personas={"en": "Founder"})
         cand = make_usecase(slug="case-regr-4-cand", personas={"en": "Founder"})
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 1)
+        self.assertEqual(matched.matches["persona"], 1)
 
     def test_non_match_scores_zero(self):
         tool = None
@@ -365,7 +365,7 @@ class CaseInsensitiveRegressionTests(TestCase):
         cand.tools.add(tool)
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 0)
+        self.assertEqual(matched.matches["persona"], 0)
 
     def test_no_substring_match_co_founder(self):
         from catalog.models import Tool
@@ -379,7 +379,7 @@ class CaseInsensitiveRegressionTests(TestCase):
         cand.tools.add(tool)
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 0)
+        self.assertEqual(matched.matches["persona"], 0)
 
     def test_no_substring_match_founders_plural(self):
         from catalog.models import Tool
@@ -393,7 +393,7 @@ class CaseInsensitiveRegressionTests(TestCase):
         cand.tools.add(tool)
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertEqual(matched.persona_match, 0)
+        self.assertEqual(matched.matches["persona"], 0)
 
 
 class RankingWeightOrderLimitFallbackTests(TestCase):
@@ -405,8 +405,7 @@ class RankingWeightOrderLimitFallbackTests(TestCase):
         cand = make_usecase(slug="rank-order-cand", personas={"en": "Founder"})
         result = related_usecases(current, limit=6, language_code="en")
         matched = next(u for u in result if u.pk == cand.pk)
-        self.assertTrue(hasattr(matched, "persona_match"))
-        self.assertTrue(hasattr(matched, "tool_matches"))
+        self.assertEqual(list(matched.matches), ["persona", "tools"])
 
     def test_tool_and_persona_match_outranks_persona_only(self):
         from catalog.models import Tool

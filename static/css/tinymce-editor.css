@@ -59,3 +59,14 @@ html {
 body {
     font-family: var(--font-sans);
 }
+
+/* Example texts and images of a blueprint that still have to be replaced. The
+   highlight is painted by the browser and never becomes part of the content. */
+::highlight(studio-placeholder) {
+    background-color: color-mix(in oklab, var(--color-warning) 35%, transparent);
+}
+
+img[src*="/img/example."] {
+    outline: 2px dashed var(--color-warning);
+    outline-offset: 4px;
+}

@@ -33,15 +33,18 @@ class SearchMatchedField(StrEnum):
     """
     Which kind of field produced the match.
 
-    ``METADATA`` covers everything that is not the result's own running text -
-    category, tag, persona, vendor, linked tool name - so app-specific field
-    names stay out of this shared contract.
+    ``METADATA`` covers what describes the result itself without being its
+    running text - category, tag, persona, vendor - so app-specific field names
+    stay out of this shared contract. ``RELATED`` is the name of something it
+    links to: a guide that uses ChatGPT is a weaker answer to "chatgpt" than
+    one that writes about it.
     """
 
     TITLE = "title"
     SUMMARY = "summary"
     BODY = "body"
     METADATA = "metadata"
+    RELATED = "related"
 
 
 @dataclass(frozen=True, slots=True)

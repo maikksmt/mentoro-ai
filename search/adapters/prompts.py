@@ -4,13 +4,18 @@ Prompt search adapter.
 The prompt text itself is the point of a prompt, so ``body`` and the
 ``outro`` that continues it are both indexed - both are part of the published
 revision and both carry real content (every prompt in the project fills them).
-Tags and linked tools stay out until the tool adapter settles how public tool
-names resolve across languages.
+The tags and the names of linked tools are part of the published snapshot - see
+:mod:`search.adapters.published`.
 """
 from __future__ import annotations
 
 from prompts.models import Prompt, PromptTranslation
-from search.adapters.editorial import EditorialSearchField, search_editorial
+from search.adapters.editorial import (
+    NEVER_AS_SNIPPET,
+    EditorialSearchField,
+    search_editorial,
+)
+from search.adapters.published import linked_tools, prompt_tags
 from search.query import NormalizedSearchQuery
 from search.result_types import SearchMatchedField, SearchResult, SearchResultKind
 
@@ -19,6 +24,12 @@ PROMPT_SEARCH_FIELDS: tuple[EditorialSearchField, ...] = (
     EditorialSearchField("intro", "B", SearchMatchedField.SUMMARY, snippet_priority=1),
     EditorialSearchField("body", "C", SearchMatchedField.BODY, snippet_priority=2),
     EditorialSearchField("outro", "C", SearchMatchedField.BODY, snippet_priority=3),
+    EditorialSearchField(
+        "tags", "D", SearchMatchedField.METADATA, snippet_priority=NEVER_AS_SNIPPET, source=prompt_tags
+    ),
+    EditorialSearchField(
+        "tools", "D", SearchMatchedField.RELATED, snippet_priority=NEVER_AS_SNIPPET, source=linked_tools(Prompt)
+    ),
 )
 
 

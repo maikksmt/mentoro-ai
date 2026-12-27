@@ -4,22 +4,20 @@
 
 {% block content %}
     {% include "partials/breadcrumbs.html" %}
-    <header class="mb-6 card-header-usecase">
-        <h1 class="page-title">{% trans "Usecases" %}</h1>
-        <p class="page-lead text-base-content/80 mt-2">
-            {% trans "Practical AI application examples for your everyday life and job." %}
-        </p>
-    </header>
-    <div class="grid gap-4 lg:gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {% trans "Usecases" as page_title %}
+    {% trans "Practical AI application examples for your everyday life and job." as page_lead %}
+    {% include "partials/_page_head.html" with kind="usecase" title=page_title lead=page_lead %}
+    <h2 class="sr-only">{% trans "All entries" %}</h2>
+    <div class="card-grid">
         {% for obj in object_list %}
             {% comment %}
             Beta 11.7: display_persona (published snapshot), not obj.persona
             (current draft translation) - the card stays on live values for
             every field now that review-status use cases remain listed.
             {% endcomment %}
-            {% include "partials/_editorial_card.html" with url=obj.get_absolute_url title=obj.display_title kind="usecase" persona=obj.display_persona date=obj.updated_at author=obj.author intro=obj.display_intro|default:obj.display_body %}
+            {% include "partials/_editorial_card.html" with url=obj.get_absolute_url title=obj.display_title kind="usecase" persona=obj.display_persona date=obj.public_updated_at author=obj.author intro=obj.display_intro|default:obj.display_body %}
         {% empty %}
-            <div class="col-span-full alert">
+            <div class="empty-state">
                 <span>{% trans "No published use cases found." %}</span>
             </div>
         {% endfor %}

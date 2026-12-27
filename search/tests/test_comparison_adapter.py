@@ -1,7 +1,8 @@
 """
 Beta 10.5: what is specific to the comparison adapter.
 
-Linked tool names are deliberately not searchable yet. This module also
+The compared tools are searchable by name and by what is said about them. This
+module also
 confirms the adapter is independent of the public comparison list search
 hardened in Beta 10.2.
 
@@ -9,11 +10,12 @@ Beta 11.9 moved the visibility rule: comparisons no longer expose strictly
 published objects only - a comparison mid-review keeps its published values
 searchable, like every other editorial model.
 """
+from datetime import timedelta
 from unittest import skipUnless
 
 from django.db import connection
 from django.test import RequestFactory, TestCase
-from django.utils import translation
+from django.utils import timezone, translation
 
 from catalog.models import Tool
 from compare.models import Comparison, ComparisonToolEntry
@@ -66,10 +68,10 @@ class ComparisonAdapterTestCase(TestCase):
 
 
 class ComparisonFieldConfigurationTests(TestCase):
-    def test_indexes_title_intro_and_body_only(self):
+    def test_indexes_its_texts_and_the_compared_tools(self):
         self.assertEqual(
             [f.public_field for f in COMPARISON_SEARCH_FIELDS],
-            ["title", "intro", "body"],
+            ["title", "intro", "body", "tools", "entries"],
         )
 
     def test_no_outro_field_exists_on_the_model(self):
@@ -84,23 +86,61 @@ class ComparisonFieldConfigurationTests(TestCase):
 
 @postgresql_only
 class ComparisonToolMetadataTests(ComparisonAdapterTestCase):
-    """Tool names are deliberately deferred to the tool adapter slice."""
+    """
+    Names and texts of the compared tools: the published ones, and only of
+    tools that are public.
+    """
 
-    def _with_tool(self, slug, tool_names):
+    def _with_tool(self, slug, tool_names, **entry_text):
         comparison = self.make(slug)
-        tool = Tool.objects.create(slug=f"{slug}-tool")
+        tool = Tool.objects.create(slug=f"{slug}-tool", published_at=timezone.now())
         for language_code, name in tool_names.items():
             tool.create_translation(
                 language_code, name=name, short_description="", long_description=""
             )
-        ComparisonToolEntry.objects.create(comparison=comparison, tool=tool)
+        entry = ComparisonToolEntry.objects.create(comparison=comparison, tool=tool)
+        entry.create_translation("en", **entry_text)
         return comparison, tool
 
-    def test_linked_tool_name_is_not_searchable(self):
+    def _publish_entries(self, comparison):
+        comparison.live_entries = comparison.build_live_entries()
+        comparison.save()
+
+    def test_names_and_texts_are_found_once_published(self):
         comparison, _ = self._with_tool(
-            "cmp-tool-en", {"en": "Tooltoken Studio", "de": "Tooltoken Studio"}
+            "cmp-tool-en", {"en": "Tooltoken Studio"}, pros="<ul><li>Prostoken</li></ul>"
         )
         self.assertNotIn(comparison.pk, self.ids("Tooltoken"))
+        self.assertNotIn(comparison.pk, self.ids("Prostoken"))
+
+        self._publish_entries(comparison)
+        self.assertIn(comparison.pk, self.ids("Tooltoken"))
+        result = next(r for r in self.search("Prostoken") if r.object_id == comparison.pk)
+        self.assertEqual(result.summary, "Prostoken")
+
+    def test_a_tool_that_is_not_public_contributes_nothing(self):
+        comparison, tool = self._with_tool(
+            "cmp-hidden-en", {"en": "Hiddentoken"}, summary="Secrettoken"
+        )
+        self._publish_entries(comparison)
+        Tool.objects.filter(pk=tool.pk).update(
+            published_at=timezone.now() + timedelta(days=9)
+        )
+        self.assertNotIn(comparison.pk, self.ids("Hiddentoken"))
+        self.assertNotIn(comparison.pk, self.ids("Secrettoken"))
+
+    def test_a_name_in_another_language_is_not_found(self):
+        comparison, _ = self._with_tool("cmp-foreign-en", {"de": "Fremdtoken"})
+        self._publish_entries(comparison)
+        self.assertNotIn(comparison.pk, self.ids("Fremdtoken"))
+
+    def test_content_from_before_the_entry_snapshot_uses_its_current_entries(self):
+        comparison, _ = self._with_tool(
+            "cmp-older-en", {"en": "Oldertoken"}, summary="Oldtexttoken"
+        )
+        Comparison.objects.filter(pk=comparison.pk).update(live_entries=None)
+        self.assertIn(comparison.pk, self.ids("Oldertoken"))
+        self.assertIn(comparison.pk, self.ids("Oldtexttoken"))
 
     def test_comparison_with_tools_is_still_findable_by_its_own_text(self):
         comparison, _ = self._with_tool(
@@ -189,9 +229,9 @@ class ComparisonListSearchUnaffectedTests(ComparisonAdapterTestCase):
         self.assertNotIn(comparison.pk, self._list_queryset_ids("Listtoken", "de"))
 
     def test_list_search_uses_substring_while_the_adapter_uses_full_text(self):
-        # The list search still matches partial words; the adapter stems
-        # instead. Both are correct for their surface - this pins that the
-        # adapter did not change the list's behaviour.
-        comparison = self.make("cmp-substring-en", title="Substringtoken comparison")
+        # The list search matches any part of a text, the adapter only the
+        # beginning of a word there. Both are correct for their surface - this
+        # pins that the adapter did not change the list's behaviour.
+        comparison = self.make("cmp-substring-en", intro="A substringtoken intro")
         self.assertIn(comparison.pk, self._list_queryset_ids("ubstringtok", "en"))
         self.assertNotIn(comparison.pk, self.ids("ubstringtok"))

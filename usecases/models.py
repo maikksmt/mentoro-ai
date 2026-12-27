@@ -76,16 +76,10 @@ class UseCaseQuerySet(EditorialQuerySet):
           B). Excluded.
 
         Beta 11.11D1 moved that three-state language rule verbatim into the
-        shared ``EditorialQuerySet.live_snapshot_language_q()`` so Guide and
+        shared ``EditorialQuerySet.in_public_language()`` so Guide and
         Prompt could adopt it too; the semantics here are unchanged.
         """
-        return (
-            self.visible_on_site()
-            .filter(self.live_snapshot_language_q(language_code))
-            .translated(language_code)
-            .language(language_code)
-            .distinct()
-        )
+        return self.visible_on_site().in_public_language(language_code)
 
 
 UseCaseManager = EditorialManager.from_queryset(UseCaseQuerySet)

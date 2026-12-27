@@ -1,0 +1,6 @@
+{% extends "studio/content/version.html" %}
+{% load i18n studio %}
+{% block restore_text %}<p class="studio-help mt-1">{% trans "Makes this version current again, exactly as it was. There is no draft here: the website changes at once." %}</p>
+        {% if later_languages %}<p class="studio-help mt-2">{% blocktrans with languages=later_languages|language_labels %}Not part of this version and removed: {{ languages }}.{% endblocktrans %}</p>{% endif %}
+        {% if visibility_note %}<p class="studio-help mt-2">{% trans "The date from which the tool is visible does not change." %}</p>{% endif %}{% endblock %}
+{% block restore_form %}{% if can_restore %}<form id="restore-form" method="post" class="mt-3">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><button class="btn btn-primary btn-block" data-confirm="{% trans "Restore this version?" %}" data-confirm-text="{% trans "The website shows it immediately. The current state stays available in the version history." %}" data-confirm-ok="{% trans "Restore" %}">{% trans "Restore this version" %}</button></form>{% endif %}{% endblock %}

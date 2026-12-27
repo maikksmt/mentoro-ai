@@ -11,19 +11,16 @@
 {% endblock %}
 
 {% block content %}
-    <div class="container mx-auto p-4 max-w-md">
-        <div class="flex flex-col items-center mb-6 gap-2">
-            <div class="rounded-full bg-primary/10 p-3">
-                {% heroicon_outline "lock-closed" class="w-6 h-6 text-primary" %}
-            </div>
-            <h1 class="text-2xl font-bold text-center">{% trans "Welcome back" %}</h1>
-            <p class="text-sm opacity-70 text-center">
+    <div class="form-page">
+        <div class="mb-6">
+            <h1 class="page-title">{% trans "Welcome back" %}</h1>
+            <p class="form-page-text">
                 {% trans "Log in to access your guides, prompts and saved content." %}
             </p>
         </div>
 
-        <div class="card bg-base-100 shadow">
-            <div class="card-body">
+        <div class="form-panel">
+            <div class="form-panel-body">
                 {# Social Login Buttons #}
                 {% get_providers as socialaccount_providers %}
                 {% if socialaccount_providers %}
@@ -31,10 +28,9 @@
                         {% for provider in socialaccount_providers %}
                             {% if provider.id == "google" %}
                                 {% provider_login_url provider.id process="login" as provider_login_url %}
-                                <form action="{% provider_login_url 'google' process='login' %}" method="post"
-                                      class="mx-auto">
+                                <form action="{% provider_login_url 'google' process='login' %}" method="post">
                                     {% csrf_token %}
-                                    <button type="submit" class="btn bg-white text-black border-[#e5e5e5]">
+                                    <button type="submit" class="btn btn-block bg-white text-black border-[#8a8a8a]">
                                         <svg aria-label="Google logo" width="16" height="16"
                                              xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                                             <g>
@@ -54,10 +50,9 @@
                                 </form>
                             {% elif provider.id == "github" %}
                                 {% provider_login_url provider.id process="login" as provider_login_url %}
-                                <form action="{% provider_login_url 'github' process='login' %}" method="post"
-                                      class="mx-auto">
+                                <form action="{% provider_login_url 'github' process='login' %}" method="post">
                                     {% csrf_token %}
-                                    <button type="submit" class="btn bg-black text-white border-black">
+                                    <button type="submit" class="btn btn-block bg-black text-white border-black dark:border-white/40">
                                         <svg aria-label="GitHub logo" width="16" height="16"
                                              xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                             <path fill="white"
@@ -70,7 +65,7 @@
                         {% endfor %}
                     </div>
 
-                    <div class="divider text-xs">
+                    <div class="divider text-sm">
                         {% trans "or continue with e-mail" %}
                     </div>
                 {% endif %}
@@ -79,38 +74,38 @@
                     {% csrf_token %}
                     {{ form.non_field_errors }}
 
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text">{% trans "eMail" %}</span>
-                        </label>
-                        {{ form.login|add_class:"input input-bordered w-full" }} {{ form.login.errors }}
+                    <div>
+                        <label class="field-label" for="{{ form.login.id_for_label }}">{% trans "eMail" %}</label>
+                        {{ form.login|add_class:"input" }} {{ form.login.errors }}
                     </div>
 
-                    <div class="form-control">
-                        <label class="label">
-                            <span class="label-text">{% trans "Password" %}</span>
-                            <a class="link link-hover text-xs"
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3"><label class="field-label" for="{{ form.password.id_for_label }}">{% trans "Password" %}</label>
+                            <a class="link link-hover text-sm" id="{{ form.password.id_for_label }}_helptext"
                                href="{% url 'account_reset_password' %}">
                                 {% trans "Forgot your password?" %}
-                            </a>
-                        </label>
-                        {{ form.password|add_class:"input input-bordered w-full" }} {{ form.password.errors }}
+                            </a></div>
+                        {{ form.password|add_class:"input" }} {{ form.password.errors }}
                     </div>
 
-                    <div class="form-control mt-4">
+                    <div>
                         <button class="btn btn-primary w-full">
-                            {% heroicon_outline "arrow-right-on-rectangle" class="w-5 h-5 mr-2" %}
+                            {% heroicon_outline "arrow-right-on-rectangle" class="w-5 h-5" %}
                             <span>{% trans "Login" %}</span>
                         </button>
                     </div>
 
-                    <div class="divider text-xs">{% trans "New to MentoroAI?" %}</div>
+                    {% if ACCOUNT_SIGNUP_ENABLED %}
+                    <div class="divider text-sm">{% trans "New to MentoroAI?" %}</div>
 
                     <a class="btn btn-outline w-full"
                        href="{% url 'account_signup' %}">
-                        {% heroicon_outline "user-plus" class="w-5 h-5 mr-2" %}
+                        {% heroicon_outline "user-plus" class="w-5 h-5" %}
                         <span>{% trans "Create a free account" %}</span>
                     </a>
+                    {% else %}
+                        <p class="field-help">{% trans "New registrations are currently closed" %}.</p>
+                    {% endif %}
                 </form>
             </div>
         </div>

@@ -17,21 +17,31 @@ from core.models.editorial import (
     EditorialQuerySet,
     EditorialWorkflowMixin,
     get_snapshot_field,
+    public_date_expression,
 )
 
 logger = logging.getLogger(__name__)
 
 
 class GuideQuerySet(EditorialQuerySet):
+    def public_starter_q(self) -> Q:
+        """The guide visitors know as the starter guide. ``is_starter`` itself
+        is a draft field and only counts for content published before
+        ``live_structure`` recorded it."""
+        return Q(live_structure__is_starter=True) | (
+            ~Q(live_structure__has_key="is_starter") & Q(is_starter=True)
+        ) | Q(live_structure__isnull=True, is_starter=True)
+
     def ordered_for_listing(self):
-        # Starter first, then by recency: last edited, then last published, then pk.
+        """Starter first, then what was published most recently. Neither
+        depends on draft fields, so editing never reorders the public list."""
         return self.annotate(
             _starter_rank=Case(
-                When(is_starter=True, then=Value(0)),
+                When(self.public_starter_q(), then=Value(0)),
                 default=Value(1),
                 output_field=IntegerField(),
             )
-        ).order_by("_starter_rank", "-updated_at", "-published_at", "-pk")
+        ).order_by("_starter_rank", public_date_expression().desc(), "-published_at", "-pk")
 
     def visible_in_language(self, language_code):
         """
@@ -52,20 +62,14 @@ class GuideQuerySet(EditorialQuerySet):
         view.
 
         Beta 11.11D1 added the live-snapshot language gate
-        (``EditorialQuerySet.live_snapshot_language_q``) that Use Case and
+        (``EditorialQuerySet.in_public_language``) that Use Case and
         Comparison already carried since Beta 11.7/11.9, for the same reason
         spelled out on ``PromptQuerySet.visible_in_language``:
         ``translated()`` alone only proves a translation *row* exists, and
         D1's widening of visible_on_site() to ``draft`` would otherwise let
         an edited guide serve a never-published translation.
         """
-        return (
-            self.visible_on_site()
-            .filter(self.live_snapshot_language_q(language_code))
-            .translated(language_code)
-            .language(language_code)
-            .distinct()
-        )
+        return self.visible_on_site().in_public_language(language_code)
 
 
 GuideManager = EditorialManager.from_queryset(GuideQuerySet)
@@ -161,6 +165,10 @@ class Guide(EditorialWorkflowMixin, TranslatableModel):
         live_slug = self.get_live_value("public_slug", lang) or self.get_live_value("slug", lang)
         if live_slug:
             return reverse("guides:detail", kwargs={"slug": live_slug})
+        if self.live_i18n:
+            # Published, but not in this language: a draft address must not
+            # leave the Studio, and another language's would be a dead link.
+            return "#"
         curr = self._current_values_for(lang)
         slug = curr.get("public_slug") or curr.get("slug")
         if slug:
@@ -198,6 +206,11 @@ class Guide(EditorialWorkflowMixin, TranslatableModel):
                 section.save(update_fields=["live_i18n"])
             except Exception:
                 logger.exception("Failed to save live_i18n snapshot for %r", section)
+
+    @property
+    def public_is_starter(self) -> bool:
+        """See :meth:`GuideQuerySet.public_starter_q`."""
+        return (self.live_structure or {}).get("is_starter", self.is_starter)
 
     @property
     def display_title(self):

@@ -2,55 +2,39 @@
 {% load i18n static richtext %}
 {% block content %}
     {% include "partials/breadcrumbs.html" %}
-    <header class="mb-3 card-header-compare">
-        <h1 class="page-title">{% trans "AI tool comparisons" %}</h1>
-        <p class="page-lead text-base-content/80 mt-2">
-            {% trans "Side-by-side comparisons of AI tools to help you understand strengths, weaknesses and special features." %}
-        </p>
-    </header>
+    {% trans "AI tool comparisons" as page_title %}
+    {% trans "Side-by-side comparisons of AI tools to help you understand strengths, weaknesses and special features." as page_lead %}
+    {% include "partials/_page_head.html" with kind="comparison" title=page_title lead=page_lead %}
 
-    <form method="get" class="py-2 md:py-4 flex flex-wrap items-center gap-3 md:gap-4">
-        {% if category %}
-            <input type="hidden" name="category" value="{{ category }}">
-        {% endif %}
-        <div class="flex-1 min-w-[220px]">
-            <label class="input w-full">
+    <form method="get" class="catalog-filter-grid mb-6">
+        <div class="catalog-filter-field catalog-filter-field-search">
+            <label for="compare-search" class="catalog-filter-label">{% trans "Search" %}</label>
+            <div class="input w-full">
                 {% heroicon_solid "magnifying-glass" class="opacity-70" %}
-                <input type="search"
-                       name="q"
-                       value="{{ q|default_if_none:'' }}"
-                       class="grow"
-                       placeholder="{% trans 'Search comparisons…' %}"/>
-            </label>
+                <input type="search" id="compare-search" name="q" value="{{ q|default_if_none:'' }}" class="grow"
+                       placeholder="{% trans 'Search comparisons…' %}">
+            </div>
         </div>
-        <label class="select inline-flex items-center gap-2 cursor-pointer text-sm">
-            {% heroicon_solid "funnel" class="opacity-70" %}
-            <select name="category" class="grow">
-                <option value="{{ category }}">{% trans "All categories" %}</option>
-                {% for category in categories %}
-                    <option value="{{ category.slug }}" {% if request.GET.category == category.slug %}selected{% endif %}>
-                        {{ category.name }}
-                    </option>
+        <div class="catalog-filter-field">
+            <label for="compare-category" class="catalog-filter-label">{% trans "Category" %}</label>
+            <select id="compare-category" name="category" class="select">
+                <option value="">{% trans "All categories" %}</option>
+                {% for item in categories %}
+                    <option value="{{ item.slug }}" {% if request.GET.category == item.slug %}selected{% endif %}>{{ item.name }}</option>
                 {% endfor %}
             </select>
-        </label>
-        <div class="flex items-center gap-2 ml-auto">
-            <button class="btn btn-primary btn-sm md:btn-md touch-target" aria-label="{% trans 'Search' %}">
-                {% trans "Search" %}
-            </button>
+        </div>
+        <div class="catalog-filter-actions">
+            <button class="btn btn-primary">{% trans "Search" %}</button>
             {% if q or category %}
-                <a href="."
-                   class="btn btn-ghost btn-sm md:btn-md touch-target"
-                   aria-label="{% trans "Reset filters" %}">
-                    {% trans "Reset" %}
-                </a>
+                <a href="." class="btn btn-ghost" aria-label="{% trans "Reset filters" %}">{% trans "Reset" %}</a>
             {% endif %}
         </div>
-
     </form>
 
     {% if objects %}
-        <div class="grid gap-4 lg:gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <h2 class="sr-only">{% trans "All entries" %}</h2>
+        <div class="card-grid">
             {% for obj in objects %}
                 {% comment %}
                     Beta 11.9: display_* are the published snapshot values;
@@ -59,15 +43,13 @@
                     published entry snapshot's tools, bundled per-page in
                     the view - obj.tools.all was the current draft M2M.
                 {% endcomment %}
-                {% include "partials/_editorial_card.html" with url=obj.get_absolute_url title=obj.display_title kind="comparison" tools=obj.display_tools date=obj.updated_at author=obj.author intro=obj.display_intro|default:obj.display_body %}
+                {% include "partials/_editorial_card.html" with url=obj.get_absolute_url title=obj.display_title kind="comparison" tools=obj.display_tools date=obj.public_updated_at author=obj.author intro=obj.display_intro|default:obj.display_body %}
             {% endfor %}
         </div>
 
-        {% include "partials/pagination.html" with query=q %}
+        {% include "partials/pagination.html" with query=q category=category %}
 
     {% else %}
-        <p>
-            {% trans "No comparisons available." %}
-        </p>
+        <div class="empty-state"><p>{% trans "No comparisons available." %}</p></div>
     {% endif %}
 {% endblock %}

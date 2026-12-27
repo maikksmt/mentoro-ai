@@ -1,0 +1,5 @@
+{% if type_key %}{% url "studio:content_type" type_key as href %}{% else %}{% url url_name as href %}{% endif %}
+<li><a href="{{ href }}" data-kind="{{ key }}" class="studio-menu-link{% if nav == key %} is-active{% endif %}"{% if nav == key %} aria-current="page"{% endif %}>
+    {% heroicon_outline icon size=20 aria_hidden="true" %}<span>{{ label }}</span>
+    {% if count %}<span class="badge badge-primary badge-sm ml-auto" data-count="{{ count }}"><span aria-hidden="true">{% if count > 99 %}99+{% else %}{{ count }}{% endif %}</span><span class="sr-only">{{ count }} {{ count_label }}</span></span>{% endif %}
+</a></li>

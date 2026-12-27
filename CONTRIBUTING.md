@@ -63,7 +63,7 @@ Commit message examples:
 
 ```
 fix(compare): correct breadcrumbs
-feat(starter): enable section editing in admin
+feat(studio): show missing translations in lists
 ```
 
 ---
@@ -92,29 +92,26 @@ Review checklist:
 
 ### Where content is created and edited
 
-Guides, prompts, use cases, and comparisons — including their translated
-fields, rich-text body content, guide sections/items, comparison tool
-entries, and direct relations (categories, tools) — are created and edited
-exclusively in the **Django Admin**. This is a deliberate product decision,
-not a temporary limitation: the Admin is, and stays, the single content
-management surface for all four editorial types.
+All editorial work happens in **MentoroAI Studio** (`/en/studio/`,
+`/de/studio/`), for every role including admins and superusers: guides, prompts,
+use cases and comparisons with their translations, reviews, publishing and
+version history, plus tools, pricing, affiliate data, categories, tags, glossary
+and images.
 
-The **Editorial Workspace** (`/en/editorial/`, `/de/editorial/`) is a
-separate, workflow-only surface. It covers the existing review lifecycle —
-submit for review, request rework (with a required reason) and resubmit,
-approve, publish, archive, restore — plus the "My Content" and "Review
-Queue" overviews, for the roles the underlying rules already allow. It does
-**not** offer content creation, content editing, translation forms, child
-editing (sections, items, comparison entries), preview, revision history, or
-recovery; content titles in the workspace open the corresponding Admin
-change form in a new tab (`target="_blank" rel="noopener noreferrer"`) so a
-user with the necessary Admin permission can edit there, while a user
-without Admin access simply cannot create or edit content — no additional
-permissions or `is_staff` are granted through the workspace.
+The **Django Admin** is reserved for technical administration (users, groups,
+accounts, newsletter, scheduled tasks). Authors and editors have no access to it.
 
-If you are contributing code, do not reintroduce content create/edit forms
-into the Editorial Workspace; that direction was deliberately reversed
-during Beta 11 in favor of this Admin-only contract.
+If you are contributing code:
+
+- do not register editorial, catalogue, glossary or media models in the Django
+  Admin;
+- ask `core/authz.py` for permissions and `core/editorial_workflow.py` for
+  workflow actions instead of writing a second check or transition;
+- never let a view, template, sitemap, feed or search result read draft fields
+  for the public.
+
+Architecture, role matrix and rollout are described in
+[`docs/STUDIO.md`](docs/STUDIO.md).
 
 ---
 

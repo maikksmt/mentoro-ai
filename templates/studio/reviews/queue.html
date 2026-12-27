@@ -1,0 +1,12 @@
+{% extends "studio/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Reviews" %}{% endblock %}
+{% block content %}
+{% include "studio/partials/page_head.html" with heading=_("Reviews") lead=_("Content other people submitted. What has been waiting longest comes first.") %}
+<nav class="studio-tabs" aria-label="{% trans "Content type" %}">
+    <a class="studio-tab{% if not type_key %} is-active{% endif %}"{% if not type_key %} aria-current="page"{% endif %} href="{% url 'studio:reviews' %}">{% trans "All" %}</a>
+    {% for spec in content_types %}<a class="studio-tab{% if type_key == spec.key %} is-active{% endif %}"{% if type_key == spec.key %} aria-current="page"{% endif %} href="?type={{ spec.key }}">{{ spec.label_plural }}</a>{% endfor %}
+</nav>
+{% if rows %}<ul class="studio-list is-compact">{% for row in rows %}{% include "studio/partials/review_row.html" %}{% endfor %}</ul>
+{% else %}<div class="studio-empty"><p class="font-heading font-semibold text-lg text-base-content">{% trans "All done" %}</p><p class="mt-1">{% trans "Nothing is waiting for a review." %}</p></div>{% endif %}
+{% endblock %}

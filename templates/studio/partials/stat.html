@@ -1,0 +1,1 @@
+<li{% if not count %} class="is-zero"{% endif %}><a class="studio-stat" href="{% url 'studio:content' %}?status={{ status }}"><span class="studio-stat-number">{{ count }}</span><span>{{ label }}</span></a></li>

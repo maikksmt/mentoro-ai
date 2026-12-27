@@ -1,5 +1,5 @@
 # core/views_i18n.py
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlsplit, urlunsplit
 
 from django.conf import settings
 from django.http import HttpResponseRedirect
@@ -61,6 +61,13 @@ def _source_language_from_path(path: str) -> str | None:
     return segment if segment in supported else None
 
 
+def _with_language_prefix(url: str, lang_code: str) -> str:
+    """The same address, query and fragment in another interface language."""
+    parts = urlsplit(url)
+    rest = parts.path.lstrip("/").partition("/")[2]
+    return urlunsplit(parts._replace(path=f"/{lang_code}/{rest}"))
+
+
 def _persist_language(request, lang_code: str):
     """
     Persistiert die Sprache wie die offizielle Django-View:
@@ -109,7 +116,10 @@ def set_language_smart(request):
           (1) gleicher slug in Ziel-Sprache
           (2) sonst via translation_group passende Übersetzung
           (3) sonst Fallback: Glossary-Liste
-      - Alle anderen Pfade: normaler Redirect auf 'next'
+      - Studio: gleiche Seite unter dem Prefix der Zielsprache. Die Adressen
+        dort hängen nicht von der Sprache des Inhalts ab.
+      - Alle anderen Pfade: normaler Redirect auf 'next' (die Website übergibt
+        dort bereits die Adresse in der Zielsprache, siehe i18n_next)
     """
     next_url = _resolve_safe_next_url(request)
     lang_code = (request.POST.get("language") or "").split("-", 1)[0]
@@ -161,6 +171,9 @@ def set_language_smart(request):
             resp = HttpResponseRedirect(reverse("glossary:list"))
             _attach_language_cookie(resp, lang_code)
             return resp
+
+    if match.app_name == "studio" and source_lang:
+        next_url = _with_language_prefix(next_url, lang_code)
 
     _persist_language(request, lang_code)
     resp = HttpResponseRedirect(next_url)

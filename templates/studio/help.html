@@ -1,0 +1,37 @@
+{% extends "studio/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Help and style guide" %}{% endblock %}
+{% block content %}
+{% include "studio/partials/page_head.html" with heading=_("Help and style guide") %}
+<div class="max-w-3xl space-y-8">
+    <section aria-labelledby="way"><h2 id="way" class="studio-h2">{% trans "From idea to publication" %}</h2>
+        <ol class="studio-steps">
+            <li><strong>{% trans "Draft" %}.</strong> {% trans "Write and save as often as you like. Nobody but you and the administrators can see it." %}</li>
+            <li><strong>{% trans "In review" %}.</strong> {% trans "An editor reads the submitted version. If you change it now, it becomes a draft again." %}</li>
+            <li><strong>{% trans "Needs rework" %}.</strong> {% trans "The editor explains what should change. Revise the text and submit it again." %}</li>
+            <li><strong>{% trans "Approved" %}.</strong> {% trans "You decide when it goes online." %}</li>
+            <li><strong>{% trans "Published" %}.</strong> {% trans "Visible to everybody. If you edit it later, visitors keep seeing the published version until the new one is reviewed and published." %}</li>
+        </ol></section>
+    <section aria-labelledby="languages"><h2 id="languages" class="studio-h2">{% trans "Languages" %}</h2>
+        <p>{% trans "The tabs above the text choose the language of the content. The DE and EN buttons in the menu only change the language of the Studio itself." %}</p>
+        <p class="mt-2">{% trans "All language versions are reviewed and published together. A language nobody wrote does not appear on the website; no other language is shown in its place." %}</p>
+        <p class="mt-2">{% trans "To translate, open the original above the text. On a wide screen it stays beside your translation, also when you change the language or come back later." %}</p></section>
+    <section aria-labelledby="long"><h2 id="long" class="studio-h2">{% trans "Long texts" %}</h2>
+        <p>{% trans "From four sections on, the editor shows only their headings. Open the section you are working on; you can still move every section with its arrows or by dragging. If something is missing when you submit, the section opens by itself." %}</p></section>
+    <section aria-labelledby="writing"><h2 id="writing" class="studio-h2">{% trans "Writing well" %}</h2>
+        <ul class="list-disc ml-5 space-y-1.5">
+            <li>{% trans "Start with what readers can do after reading, not with background." %}</li>
+            <li>{% trans "Explain technical terms or link to the glossary." %}</li>
+            <li>{% trans "Use headings in order: heading 2 first, then heading 3 below it." %}</li>
+            <li>{% trans "Give links a text that says where they lead, not “click here”." %}</li>
+            <li>{% trans "Describe every image, so people who cannot see it get the same information." %}</li>
+            <li>{% trans "Use “Insert blueprint” in the text editor for notices, cards, columns and images with text." %}</li>
+            <li>{% trans "Test prompts yourself before you share them." %}</li>
+        </ul>
+        <a class="btn mt-4" href="{% url 'studio:layout_examples' %}">{% heroicon_outline "squares-2x2" size=18 aria_hidden="true" %}{% trans "See all blueprints" %}</a></section>
+    <section aria-labelledby="saving"><h2 id="saving" class="studio-h2">{% trans "Saving and versions" %}</h2>
+        <p>{% trans "Your text is stored when you press Save or Ctrl+S (⌘S on a Mac). The Studio warns you before you leave with unsaved changes, and tells you if somebody else saved in the meantime. Every saved version stays in the version history and can be restored." %}</p></section>
+    {% if actor.is_editor %}<section aria-labelledby="reviewing"><h2 id="reviewing" class="studio-h2">{% trans "Reviewing" %}</h2>
+        <p>{% trans "You see exactly what was submitted and can approve it or ask for changes with an explanation. You cannot edit other people's texts, and you cannot approve your own unless you are an administrator." %}</p></section>{% endif %}
+</div>
+{% endblock %}

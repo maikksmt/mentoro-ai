@@ -6,6 +6,7 @@ input always yields the same order, whenever it runs.
 """
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 from datetime import UTC, datetime, timedelta
 from enum import IntEnum
@@ -47,6 +48,40 @@ class SearchMatchTier(IntEnum):
     TITLE_EXACT = 5
 
 
+#: A shorter word inside another one is mostly an accident: "rag" in "Fragen".
+_MIN_INSIDE_WORD = 5
+
+
+def determine_title_tier(
+    title: str, query: NormalizedSearchQuery
+) -> SearchMatchTier | None:
+    """
+    How directly a title, or the name of a glossary term, is what was typed.
+
+    Spaces and hyphens make no difference, so "chat gpt" names "ChatGPT".
+    """
+    folded = normalize_text(title).casefold()
+    needle = normalize_text(query.value).casefold()
+    joined_title = "".join(re.findall(r"[^\W_]+", folded))
+    joined_needle = query.joined.casefold()
+
+    if folded == needle or (joined_needle and joined_title == joined_needle):
+        return SearchMatchTier.TITLE_EXACT
+    if folded.startswith(needle) or (joined_needle and joined_title.startswith(joined_needle)):
+        return SearchMatchTier.TITLE_PREFIX
+    if len(joined_needle) >= _MIN_INSIDE_WORD:
+        inside = needle in folded or joined_needle in joined_title
+    else:
+        inside = begins_a_word(needle, title)
+    return SearchMatchTier.TITLE_CONTAINS if inside else None
+
+
+def begins_a_word(needle: str, title: str) -> bool:
+    """Also where a capital starts one: "GPT" in "ChatGPT"."""
+    spaced = re.sub(r"(?<=[a-zäöüß])(?=[A-ZÄÖÜ])", " ", normalize_text(title)).casefold()
+    return re.search(rf"(?<!\w){re.escape(needle)}", spaced) is not None
+
+
 def determine_match_tier(
     result: SearchResult,
     query: NormalizedSearchQuery,
@@ -69,18 +104,29 @@ def determine_match_tier(
             f"(issue={query.issue!r})"
         )
 
-    title = normalize_text(result.title).casefold()
-    needle = normalize_text(query.value).casefold()
-
-    if title == needle:
-        return SearchMatchTier.TITLE_EXACT
-    if title.startswith(needle):
-        return SearchMatchTier.TITLE_PREFIX
-    if needle in title:
-        return SearchMatchTier.TITLE_CONTAINS
-    if result.matched_field is SearchMatchedField.METADATA:
+    title_tier = determine_title_tier(result.title, query)
+    if title_tier is not None:
+        return title_tier
+    if result.matched_field in (SearchMatchedField.TITLE, SearchMatchedField.METADATA):
+        # A title with the words in another order or form counts no less than a
+        # category; their ranks tell the two apart.
         return SearchMatchTier.METADATA
     return SearchMatchTier.FULL_TEXT
+
+
+def covers_title(title: str, query: NormalizedSearchQuery, *, share: float) -> bool:
+    """
+    Whether the query makes up at least this share of a title it occurs in.
+
+    "chat" is most of "ChatGPT" and a small part of "ChatGPT, Claude and Gemini
+    compared". Someone who types it is far more likely to mean the former.
+    """
+    length = len("".join(re.findall(r"[^\W_]+", title)))
+    return bool(
+        query.joined
+        and determine_title_tier(title, query) is not None
+        and len(query.joined) >= length * share
+    )
 
 
 def _recency(result: SearchResult) -> datetime:
@@ -102,7 +148,7 @@ def _recency(result: SearchResult) -> datetime:
 def _sort_key(
     result: SearchResult,
     query: NormalizedSearchQuery,
-) -> tuple[int, float, timedelta, int, int]:
+) -> tuple[bool, int, float, timedelta, int, int]:
     """
     Ascending sort key mirroring the documented precedence.
 
@@ -111,6 +157,7 @@ def _sort_key(
     more recent result and the whole key stays ascending in one pass.
     """
     return (
+        not covers_title(result.title, query, share=1 / 3),
         -int(determine_match_tier(result, query)),
         -round(result.rank, RANK_PRECISION),
         _NEWEST - _recency(result),
@@ -125,7 +172,7 @@ def sort_search_results(
     query: NormalizedSearchQuery,
 ) -> tuple[SearchResult, ...]:
     """
-    Orders results by match tier, then database rank, then recency, then
+    Orders results by whether the query is most of the title, then match tier, then database rank, then recency, then
     content kind, then object id.
 
     Recency and content kind are tie-breakers only: a newer weak hit never

@@ -11,45 +11,36 @@
 {% endblock %}
 
 {% block content %}
-    <div class="container mx-auto max-w-md p-4">
-        <div class="flex flex-col items-center mb-6 gap-2">
-            <div class="rounded-full bg-primary/10 p-3">
-                {% heroicon_outline "envelope" class="w-6 h-6 text-primary" %}
-            </div>
-            <h1 class="text-2xl font-bold text-center">
+    <div class="form-page">
+        <div class="mb-6">
+            <h1 class="page-title">
                 {% trans "Change your e-mail address" %}
             </h1>
-            <p class="text-sm opacity-70 text-center">
+            <p class="form-page-text">
                 {% trans "Update the e-mail address used for your MentoroAI account." %}
             </p>
         </div>
 
-        <div class="card bg-base-100 shadow">
-            <div class="card-body">
-                <form method="post" action="">
+        <div class="form-panel">
+            <div class="form-panel-body">
+                <form method="post" action="" class="space-y-4">
                     {% csrf_token %}
                     {{ form.non_field_errors }}
 
                     {% for field in form %}
-                        <div class="form-control mb-3">
-                            <label class="label">
-                                <span class="label-text">{{ field.label }}</span>
-                            </label>
-                            {{ field|add_class:"input input-bordered w-full" }}
+                        <div>
+                            <label class="field-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field|add_class:"input" }}
                             {{ field.errors }}
 
                             {% if field.help_text %}
-                                <label class="label">
-                                <span class="label-text-alt opacity-70 whitespace-normal break-words">
-                                    {{ field.help_text }}
-                                </span>
-                                </label>
+                                <div class="field-help">{{ field.help_text }}</div>
                             {% endif %}
                         </div>
                     {% endfor %}
 
                     <button type="submit" class="btn btn-primary w-full">
-                        {% heroicon_outline "check" class="w-5 h-5 mr-2" %}
+                        {% heroicon_outline "check" class="w-5 h-5" %}
                         <span>{% trans "Save e-mail" %}</span>
                     </button>
                 </form>

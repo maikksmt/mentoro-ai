@@ -1,0 +1,9 @@
+{% load i18n %}
+<div class="grid gap-4 md:grid-cols-2 mb-4">
+    <form data-picker-search role="search" class="flex items-end gap-2"><div class="grow"><label class="studio-filter-label" for="picker-q">{% trans "Search" %}</label><input id="picker-q" type="search" name="q" value="{{ q }}" class="input w-full"></div><button class="btn">{% trans "Search" %}</button></form>
+    <form data-picker-upload class="flex items-end gap-2"><div class="grow min-w-0"><label class="studio-filter-label" for="picker-file">{% trans "Upload a new image" %}</label><input id="picker-file" type="file" name="file" required accept="image/jpeg,image/png,image/webp" class="file-input w-full"></div><button class="btn">{% trans "Upload" %}</button></form>
+</div>
+<p class="studio-error" data-picker-error role="alert" hidden></p>
+{% if page.object_list %}<ul class="studio-media-grid">{% for image in page.object_list %}<li><button type="button" class="studio-media w-full text-left" data-pick="{{ image.url }}" data-alt="{{ image.default_alt_text|default:'' }}"><img src="{{ image.preview }}" alt="" loading="lazy"><span class="block p-2 text-sm truncate">{{ image.name|default:image.original_filename }}</span></button></li>{% endfor %}</ul>
+{% if page.paginator.num_pages > 1 %}<div class="flex justify-between mt-4">{% if page.has_previous %}<button type="button" class="btn btn-sm" data-picker-page="{{ page.previous_page_number }}">{% trans "Back" %}</button>{% else %}<span></span>{% endif %}{% if page.has_next %}<button type="button" class="btn btn-sm" data-picker-page="{{ page.next_page_number }}">{% trans "Next" %}</button>{% endif %}</div>{% endif %}
+{% else %}<p class="studio-empty">{% trans "No images yet." %}</p>{% endif %}

@@ -12,6 +12,7 @@ from core.models.editorial import (
     EditorialManager,
     EditorialQuerySet,
     EditorialWorkflowMixin,
+    public_date_expression,
 )
 
 #: ComparisonToolEntry translated fields the public detail page renders.
@@ -72,7 +73,7 @@ class ComparisonQuerySet(EditorialQuerySet):
                 & Q(live_i18n__isnull=False)
                 & Q(live_entries__isnull=False)
             )
-        ).order_by("updated_at")
+        ).order_by(public_date_expression())
 
     def visible_in_language(self, language_code):
         """
@@ -106,13 +107,7 @@ class ComparisonQuerySet(EditorialQuerySet):
           other languages only, so there is no public revision here.
           Excluded.
         """
-        return (
-            self.visible_on_site()
-            .filter(self.live_snapshot_language_q(language_code))
-            .translated(language_code)
-            .language(language_code)
-            .distinct()
-        )
+        return self.visible_on_site().in_public_language(language_code)
 
 
 ComparisonManager = EditorialManager.from_queryset(ComparisonQuerySet)
@@ -197,7 +192,9 @@ class Comparison(EditorialWorkflowMixin, TranslatableModel):
         live = (self.live_i18n or {}).get(lang) or {}
         slug = live.get("public_slug") or live.get("slug")
         if not slug:
-            if not self.has_translation(lang):
+            # Published in other languages only: a translation that exists now
+            # is a draft, and its address must not get out.
+            if self.live_i18n or not self.has_translation(lang):
                 return "#"
             with switch_language(self, lang):
                 slug = self.safe_translation_getter("public_slug") or self.safe_translation_getter("slug")

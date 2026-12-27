@@ -139,11 +139,11 @@ class BadgeAndCountTests(SearchTemplateTestCase):
             with self.subTest(badge_class=badge_class):
                 self.assertIn(badge_class, html)
 
-    def test_counts_are_not_interactive(self):
+    def test_counts_narrow_the_results_to_one_type(self):
         html = self.html()
         counts_block = html[html.index("Results by type"):html.index("<ol")]
-        self.assertNotIn("<button", counts_block)
-        self.assertNotIn("<a ", counts_block)
+        self.assertIn("type=guide", counts_block)
+        self.assertEqual(counts_block.count('aria-current="true"'), 1)
 
     def test_counts_are_a_list(self):
         html = self.html()

@@ -1,40 +1,29 @@
 {% load i18n text_extras %}
 {% trans "Read more" as default_cta_label %}
-<article class="editorial-card h-full focus-within:ring-2 focus-within:ring-primary/30">
+<article class="editorial-card">
     <div class="editorial-card-body">
         <div class="editorial-card-meta">
             {% if kind == "guide" %}
-                <span class="badge badge-guide">{% trans "Guide" %}</span>
+                <span class="kind-label kind-guide badge-guide">{% include "partials/_kind_icon.html" with size=16 %}{% trans "Guide" %}</span>
             {% elif kind == "prompt" %}
-                <span class="badge badge-prompt">{% trans "Prompt" %}</span>
+                <span class="kind-label kind-prompt badge-prompt">{% include "partials/_kind_icon.html" with size=16 %}{% trans "Prompt" %}</span>
             {% elif kind == "usecase" %}
-                <span class="badge badge-usecase">{% trans "Use case" %}</span>
+                <span class="kind-label kind-usecase badge-usecase">{% include "partials/_kind_icon.html" with size=16 %}{% trans "Use case" %}</span>
             {% elif kind == "comparison" %}
-                <span class="badge badge-compare">{% trans "Comparison" %}</span>
+                <span class="kind-label kind-compare badge-compare">{% include "partials/_kind_icon.html" with size=16 %}{% trans "Comparison" %}</span>
             {% elif kind == "tool" %}
-                <span class="badge badge-tool">{% trans "Tool" %}</span>
+                <span class="kind-label kind-tool badge-tool">{% include "partials/_kind_icon.html" with size=16 %}{% trans "Tool" %}</span>
             {% elif kind == "link" %}
-                <span class="badge badge-info">{% trans "Link" %}</span>
+                <span class="kind-label">{% heroicon_solid "link" size=16 aria_hidden="true" %}{% trans "Link" %}</span>
             {% endif %}
             {% if is_starter %}
                 <span class="badge badge-primary badge-sm">{% trans "Start here" %}</span>
             {% endif %}
-            {% if date %}
-                <time datetime="{{ date|date:'c' }}" class="inline-flex items-center gap-1 whitespace-nowrap"
-                      aria-label="{% trans 'Published or Updated on' %} {{ date|date:'d.m.Y' }}">
-                    {% heroicon_outline "calendar-days" size=16 %}
-                    {{ date|date:"d.m.Y" }}
-                </time>
-            {% endif %}
         </div>
 
         <h3 class="editorial-card-title">
-            <a href="{{ url }}" class="link link-hover">{{ title }}</a>
+            <a href="{{ url }}" class="card-link">{{ title }}</a>
         </h3>
-
-        {% if persona %}
-            <p class="editorial-card-extra">{% trans "Persona:" %} {{ persona }}</p>
-        {% endif %}
 
         {% comment %}
             The intro is shortened here, once, for every content type. It is
@@ -48,40 +37,34 @@
             {% endif %}
         {% endwith %}
 
-        {% if tools %}
-            <div class="editorial-card-extra">
-                <div class="font-semibold uppercase tracking-wide text-[0.65rem] text-base-content/70 mb-1">
-                    {% trans "Tools" %}
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    {% for tool in tools %}
-                        <a href="{% url 'catalog:detail' slug=tool.slug %}" class="badge badge-sm badge-compare">
-                            {{ tool.name }}
-                        </a>
-                    {% endfor %}
-                </div>
-            </div>
+        {% if persona %}
+            <p class="editorial-card-extra">{% trans "Persona:" %} {{ persona }}</p>
         {% endif %}
 
-        {% if author_uses_snapshot %}
-            {% if author_display_name %}
-                <div class="editorial-card-meta">
-                    {% heroicon_outline "user" size=14 %}
-                    <span>{% trans "from" %} {{ author_display_name }}</span>
-                </div>
-            {% endif %}
-        {% elif author %}
-            <div class="editorial-card-meta">
-                {% heroicon_outline "user" size=14 %}
-                <span>{% trans "from" %} {{ author.get_full_name|default:author.username }}</span>
+        {% if tools %}
+            <div class="editorial-card-extra flex flex-wrap gap-1.5">
+                <span class="sr-only">{% trans "Tools" %}</span>
+                {% for tool in tools %}
+                    <a href="{% url 'catalog:detail' slug=tool.slug %}" class="tag-link card-above">{{ tool.name }}</a>
+                {% endfor %}
             </div>
         {% endif %}
 
         <div class="editorial-card-action">
-            <a href="{{ url }}" class="link link-hover inline-flex items-center gap-1">
+            <span class="editorial-card-meta">
+                {% if author_uses_snapshot %}
+                    {% if author_display_name %}<span>{% trans "from" %} {{ author_display_name }}</span>{% endif %}
+                {% elif author %}
+                    <span>{% trans "from" %} {{ author.get_full_name|default:author.username }}</span>
+                {% endif %}
+                {% if date %}
+                    <time datetime="{{ date|date:'c' }}" class="whitespace-nowrap">{{ date|date:"d.m.Y" }}</time>
+                {% endif %}
+            </span>
+            <a href="{{ url }}" tabindex="-1" class="card-above inline-flex items-center gap-1">
                 {{ cta_label|default:default_cta_label }}
                 <span class="sr-only">{% blocktrans %}about {{ title }}{% endblocktrans %}</span>
-                {% heroicon_outline "arrow-right" size=16 %}
+                {% heroicon_mini "arrow-right" size=16 aria_hidden="true" %}
             </a>
         </div>
     </div>

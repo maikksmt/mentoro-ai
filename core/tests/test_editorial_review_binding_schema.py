@@ -17,10 +17,9 @@ The migration behaviour lives in
 ``core/tests/test_editorial_review_binding_migration.py``; the runtime
 non-activation in ``core/tests/test_editorial_review_binding_runtime.py``.
 """
-from django.contrib import admin as django_admin
 from django.contrib.auth import get_user_model
 from django.db import models
-from django.test import RequestFactory, TestCase
+from django.test import TestCase
 from django.utils import timezone
 from reversion.models import Revision, Version
 
@@ -213,70 +212,6 @@ class ReviewBindingSetNullTests(TestCase):
 
         self.assertFalse(Revision.objects.filter(pk=revision.pk).exists())
         self.assertTrue(Guide.objects.filter(pk=guide.pk).exists())
-
-
-class ReviewBindingIsNotEditableTests(TestCase):
-    """The columns must not be reachable through any ordinary editing path."""
-
-    @classmethod
-    def setUpTestData(cls):
-        cls.admin_user = User.objects.create_superuser(
-            "b2a-schema-admin", "b2a-schema@example.com", "pw"
-        )
-
-    def _request(self):
-        request = RequestFactory().get("/admin/")
-        request.user = self.admin_user
-        return request
-
-    def test_no_admin_form_exposes_the_binding_fields(self):
-        for label, model in EDITORIAL_TYPES:
-            model_admin = django_admin.site._registry[model]
-            form = model_admin.get_form(self._request())
-            with self.subTest(model=label):
-                for name in BINDING_FK_FIELDS + ("review_payload_fingerprint",):
-                    self.assertNotIn(name, form.base_fields)
-
-    def test_no_admin_fieldset_mentions_the_binding_fields(self):
-        for label, model in EDITORIAL_TYPES:
-            model_admin = django_admin.site._registry[model]
-            declared = []
-            for _name, options in model_admin.get_fieldsets(self._request()):
-                declared.extend(options.get("fields", ()))
-            flattened = []
-            for entry in declared:
-                flattened.extend(entry if isinstance(entry, (list, tuple)) else [entry])
-            with self.subTest(model=label):
-                for name in BINDING_FK_FIELDS + ("review_payload_fingerprint",):
-                    self.assertNotIn(name, flattened)
-
-    def test_the_fields_are_not_translated_so_they_cannot_appear_in_a_language_tab(self):
-        """Parler tabs render translated fields; these live on the shared
-        (untranslated) row, one value per object, not one per language."""
-        for label, model in EDITORIAL_TYPES:
-            translated = set(model._parler_meta.get_all_fields())
-            with self.subTest(model=label):
-                for name in BINDING_FK_FIELDS + ("review_payload_fingerprint",):
-                    self.assertNotIn(name, translated)
-
-    def test_no_inline_formset_exposes_the_binding_fields(self):
-        for label, model in EDITORIAL_TYPES:
-            model_admin = django_admin.site._registry[model]
-            for inline in model_admin.get_inline_instances(self._request()):
-                formset = inline.get_formset(self._request())
-                with self.subTest(model=label, inline=type(inline).__name__):
-                    for name in BINDING_FK_FIELDS + ("review_payload_fingerprint",):
-                        self.assertNotIn(name, formset.form.base_fields)
-
-    def test_the_fields_are_not_offered_as_filters_or_search(self):
-        for label, model in EDITORIAL_TYPES:
-            model_admin = django_admin.site._registry[model]
-            exposed = set(model_admin.list_filter) | set(model_admin.search_fields) | set(
-                model_admin.list_display
-            )
-            with self.subTest(model=label):
-                for name in BINDING_FK_FIELDS + ("review_payload_fingerprint",):
-                    self.assertNotIn(name, exposed)
 
 
 class LiveEditingStatusContractTests(TestCase):

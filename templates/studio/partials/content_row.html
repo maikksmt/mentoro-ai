@@ -1,0 +1,18 @@
+{% load i18n studio %}
+<li class="studio-row">
+    <div class="min-w-0 grow">
+        <div><a class="studio-row-title" href="{% url 'studio:content_edit' row.spec.key row.obj.pk %}?content={{ row.edit_language }}">{{ row.title|default:_("Untitled") }}</a>
+        {% if row.title_is_foreign %}<span class="text-xs text-base-content/70">({{ row.title_language|language_label }})</span>{% endif %}</div>
+        <p class="studio-row-meta">
+            {% if show_type %}<span>{{ row.spec.label }}</span>{% endif %}
+            {% if show_author %}<span>{{ row.obj.author|person }}</span>{% endif %}
+            <span>{% blocktrans with date=row.obj.updated_at|date:"SHORT_DATETIME_FORMAT" %}Changed {{ date }}{% endblocktrans %}</span>
+            {% if row.obj.published_at and row.is_public %}<span>{% blocktrans with date=row.obj.published_at|date:"SHORT_DATE_FORMAT" %}Online since {{ date }}{% endblocktrans %}</span>{% endif %}
+        </p>
+        {% if row.obj.status == "rework" and row.obj.review_note %}<p class="studio-row-note">{% heroicon_mini "chat-bubble-left-ellipsis" size=16 class="inline shrink-0" aria_hidden="true" %} {{ row.obj.review_note|truncatechars:160 }}</p>{% endif %}
+    </div>
+    <div class="studio-row-side">
+        {% include "studio/partials/languages.html" with languages=row.languages %}
+        {% include "studio/partials/row_status.html" %}
+    </div>
+</li>

@@ -40,7 +40,7 @@ class EditorialGroupsTests(TestCase):
 class ContentArchivePermissionTests(TestCase):
     """
     The real "delete" contract for editorial content is core/authz.py's
-    content.archive rule (is_author | is_editor), checked object-by-object
+    content.archive rule (owner with a role, or admin), checked object-by-object
     via rules.permissions.ObjectPermissionBackend (see
     AUTHENTICATION_BACKENDS) rather than via a group-wide delete_*
     permission - see EditorialGroupsTests.test_editor_group_has_no_blanket_delete_permissions.
@@ -52,6 +52,7 @@ class ContentArchivePermissionTests(TestCase):
         cls.editor.groups.add(Group.objects.get(name="Editor"))
 
         cls.author = User.objects.create_user(username="author", password="pass")
+        cls.author.groups.add(Group.objects.get(name="Author"))
 
         cls.bystander = User.objects.create_user(username="bystander", password="pass")
 
@@ -63,9 +64,10 @@ class ContentArchivePermissionTests(TestCase):
         others_content = SimpleNamespace(author_id=self.editor.pk)
         self.assertFalse(self.author.has_perm("content.archive", others_content))
 
-    def test_editor_can_archive_content_that_is_not_their_own(self):
+    def test_editor_cannot_archive_content_that_is_not_their_own(self):
+        """Beta 12: on foreign content an editor only decides reviews."""
         someone_elses_content = SimpleNamespace(author_id=self.author.pk)
-        self.assertTrue(self.editor.has_perm("content.archive", someone_elses_content))
+        self.assertFalse(self.editor.has_perm("content.archive", someone_elses_content))
 
     def test_bystander_without_a_role_cannot_archive_others_content(self):
         someone_elses_content = SimpleNamespace(author_id=self.author.pk)

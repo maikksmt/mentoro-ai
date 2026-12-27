@@ -118,3 +118,16 @@ class AccountDashboardPostTests(TestCase):
         )
         messages = list(get_messages(resp.wsgi_request))
         self.assertEqual(messages, [])
+
+
+class AccountDashboardLabelTests(TestCase):
+    """The name fields used to have labels that belonged to nothing."""
+
+    def test_every_field_has_its_label(self):
+        user = get_user_model().objects.create_user("labels", "labels@example.test", "pw")
+        self.client.force_login(user)
+        html = self.client.get(reverse("account_dashboard")).content.decode()
+        for name in ("first_name", "last_name"):
+            with self.subTest(name=name):
+                self.assertIn(f'for="id_{name}"', html)
+                self.assertIn(f'id="id_{name}"', html)

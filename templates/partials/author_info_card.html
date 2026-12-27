@@ -1,17 +1,24 @@
-{% load auth_extras %}
 {% load i18n static %}
-<div class="card border rounded-md shadow-lg items-center max-w-2xl mx-auto">
-    <div class="card-body">
-        <h2 class="card-title">{% blocktrans %}Become an author on MentoroAI{% endblocktrans %} ✍️</h2>
-        <p>
-            {% blocktrans %}Share your knowledge and help others understand AI{% endblocktrans %}
-            <br>
-            {% if ACCOUNT_SIGNUP_ENABLED %}
+<div class="author-band">
+    <div class="max-w-[60ch]">
+        <h2 class="section-title">{% blocktrans %}Become an author on MentoroAI{% endblocktrans %}</h2>
+        <p class="mt-2">{% blocktrans %}Share your knowledge and help others understand AI{% endblocktrans %}</p>
+        <p class="mt-2 text-base-content/85">
+            {% if request.user.is_authenticated and studio_nav.has_role %}
+                {% blocktrans %}Access your Content and creating new articles.{% endblocktrans %}
+            {% elif request.user.is_authenticated %}
+                {% blocktrans %}
+                        You're registered! an administrator will activate your author account shortly.
+                        Thanks for your patience!
+                    {% endblocktrans %}
+            {% elif ACCOUNT_SIGNUP_ENABLED %}
                 {% blocktrans %}
                     Want to publish guides, prompts, use cases or comparisons?
                     Create a free account and start contributing your own content.
                     Your ideas can help thousands of users learn AI faster.
                 {% endblocktrans %}
+                {% blocktrans %}After creating your account, an administrator will review and activate your
+                            author access.{% endblocktrans %}
             {% else %}
                 {% blocktrans %}
                     Author accounts are currently limited.
@@ -20,40 +27,25 @@
                 {% endblocktrans %}
             {% endif %}
         </p>
-        <div class="card-actions justify-center mt-4">
-            {% if request.user.is_authenticated %}
-                {% if request.user|has_group:"Author" or request.user|has_group:"Editor" or request.user|has_group:"Admin" %}
-                    <h3 class="text-lg font-semibold mb-4">
-                        {% blocktrans %}Access your Content and creating new articles.{% endblocktrans %}
-                    </h3>
-                    <a href="{% url 'content:editorial:my_content' %}" class="btn btn-primary btn-wide"
-                       aria-label="{% trans "Go to my content " %}">{% blocktrans %}
-                        My content{% endblocktrans %}</a>
-                {% else %}
-                    <p>{% blocktrans %}
-                        You're registered! an administrator will activate your author account shortly.
-                        Thanks for your patience!
-                    {% endblocktrans %}</p>
-                {% endif %}
-            {% else %}
-                {% if ACCOUNT_SIGNUP_ENABLED %}
-                    <a href="{% url 'account_signup' %}" class="btn btn-outline w-full"
-                       aria-label="{% trans "Join as an author for free" %}">
-                        {% blocktrans %}Join for free{% endblocktrans %}
-                    </a>
-                    <p>
-                        {% blocktrans %}After creating your account, an administrator will review and activate your
-                            author access.{% endblocktrans %}
-                    </p>
-                {% else %}
-                    <a href="https://github.com/maikksmt/mentoro-ai/discussions/" target="_blank" rel="noopener"
-                       class="btn btn-primary"
-                       aria-label="{% trans "Go to external project github discussions page" %}">{% blocktrans %}Go to
-                        Github{% endblocktrans %}</a>
-                {% endif %}
-                <a href="{% url 'account_login' %}" class="btn btn-primary"
-                   aria-label="{% trans "Login" %}">{% trans 'Login' %}</a>
+    </div>
+    <div class="flex flex-wrap gap-2">
+        {% if request.user.is_authenticated %}
+            {% if studio_nav.has_role %}
+                <a href="{% url 'studio:dashboard' %}" class="btn btn-primary">{% trans "Open MentoroAI Studio" %}</a>
             {% endif %}
-        </div>
+        {% else %}
+            {% if ACCOUNT_SIGNUP_ENABLED %}
+                <a href="{% url 'account_signup' %}" class="btn btn-primary">{% trans "Join as an author for free" %}</a>
+            {% else %}
+                <a href="https://github.com/maikksmt/mentoro-ai/discussions/" target="_blank" rel="noopener" class="btn btn-primary">{% blocktrans %}Go to
+                        Github{% endblocktrans %}</a>
+            {% endif %}
+            <a href="{% url 'account_login' %}" class="btn btn-outline">{% trans 'Login' %}</a>
+        {% endif %}
+        <button type="button" class="btn btn-ghost" onclick="featuresmodal.showModal()"
+                aria-haspopup="dialog" aria-controls="featuresmodal"
+                aria-label="{% trans "View roadmap" %}">
+            {% heroicon_outline "map" size=20 %}{% trans "View roadmap" %}
+        </button>
     </div>
 </div>

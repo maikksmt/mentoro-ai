@@ -88,7 +88,7 @@ class SubmissionTestCase(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.actor = User.objects.create_user(
-            "c2a-actor", password="pw", first_name="Ada", last_name="Lovelace"
+            "c2a-actor", password="pw", is_superuser=True, first_name="Ada", last_name="Lovelace"
         )
 
 
@@ -123,8 +123,8 @@ class ResultAndErrorContractTests(SubmissionTestCase):
 
     def test_error_codes_are_stable_distinct_strings(self):
         codes = list(PromptReviewSubmissionErrorCode)
-        self.assertEqual(len(codes), 13)
-        self.assertEqual(len(set(codes)), 13)
+        self.assertEqual(len(codes), 14)
+        self.assertEqual(len(set(codes)), 14)
         for code in codes:
             self.assertIsInstance(code, str)
 
@@ -439,13 +439,13 @@ class RevisionGraphTests(SubmissionTestCase):
         self.assertEqual(translation_ids, expected_ids)
         self.assertEqual(len(expected_ids), 2)
 
-    def test_graph_has_no_tag_or_tool_membership(self):
+    def test_graph_holds_the_tags_but_no_tools(self):
         tool = make_tool("graph-tool", "Tool")
         prompt = make_prompt(status=Workflow.STATUS_DRAFT, author=self.actor, tools=(tool,), tags=("alpha",))
         result = submit_prompt_for_review(prompt, actor=self.actor)
         revision = Revision.objects.get(pk=result.revision_id)
         labels = {f"{v.content_type.app_label}.{v.content_type.model}" for v in revision.version_set.all()}
-        self.assertEqual(labels, {"prompts.prompt", "prompts.prompttranslation"})
+        self.assertEqual(labels, {"prompts.prompt", "prompts.prompttranslation", "taggit.taggeditem", "taggit.tag"})
 
     def test_root_version_holds_submit_state_but_not_self_reference(self):
         prompt = make_prompt(status=Workflow.STATUS_DRAFT, author=self.actor)
@@ -475,7 +475,7 @@ class RevisionGraphTests(SubmissionTestCase):
 
 class PerRootIsolationTests(SubmissionTestCase):
     def test_two_prompts_get_two_separate_revisions(self):
-        other_actor = User.objects.create_user("c2a-actor-b", password="pw")
+        other_actor = User.objects.create_superuser("c2a-actor-b", password="pw")
         prompt_a = make_prompt(status=Workflow.STATUS_DRAFT, author=self.actor, languages=("en",))
         prompt_b = make_prompt(status=Workflow.STATUS_DRAFT, author=other_actor, languages=("en", "de"))
 
@@ -867,7 +867,7 @@ class QueryAndLockContractTests(TransactionTestCase):
     """
 
     def setUp(self):
-        self.actor = User.objects.create_user("c2a-lock-actor", password="pw")
+        self.actor = User.objects.create_superuser("c2a-lock-actor", password="pw")
 
     def test_root_is_locked_with_for_update_on_the_prompt_table(self):
         prompt = make_prompt(status=Workflow.STATUS_DRAFT, author=self.actor)
@@ -937,22 +937,14 @@ class QueryAndLockContractTests(TransactionTestCase):
 class NoRuntimeActivationTests(TestCase):
     def test_production_definition_and_only_sanctioned_consumer(self):
         """
-        Beta 11.11C2A contract: nothing in production consumed
-        ``submit_prompt_for_review``. Beta 11.11C2B contract: exactly one
-        production consumer existed - ``prompts/admin.py``. Beta 11.11C4B
-        contract: a second sanctioned consumer now exists -
-        ``content/views/editorial.py``, which routes the Prompt "review"
-        transition through this primitive instead of the generic
-        FSM-``+ obj.save()`` path every other editorial type still uses -
-        and no other. The definition still lives only in
-        ``prompts/review_submission.py``. Updated minimally by adding the
-        second sanctioned file to the allow-list.
+        Defined once in ``prompts/review_submission.py`` and used by exactly one
+        caller, ``core/editorial_workflow.py``: no view may start a second,
+        parallel path around the role and revision checks.
         """
         import ast
         import pathlib
 
-        import content.views.editorial as editorial_views_module
-        import prompts.admin as admin_module
+        import core.editorial_workflow as workflow_module
         import prompts.review_submission as submission_module
 
         symbols = (
@@ -964,8 +956,7 @@ class NoRuntimeActivationTests(TestCase):
         definition_file = pathlib.Path(submission_module.__file__).resolve()
         allowed_files = {
             definition_file,
-            pathlib.Path(admin_module.__file__).resolve(),
-            pathlib.Path(editorial_views_module.__file__).resolve(),
+            pathlib.Path(workflow_module.__file__).resolve(),
         }
         project_root = definition_file.parents[1]
 
@@ -990,33 +981,3 @@ class NoRuntimeActivationTests(TestCase):
                 if isinstance(node, ast.Name) and node.id in symbols:
                     offenders.append(f"{py_file}: reference {node.id}")
         self.assertEqual(offenders, [])
-
-    def test_prompt_admin_imports_the_primitive_not_the_internals(self):
-        """
-        C2A contract: the prompt admin did not import the primitive. C2B
-        contract: it now imports and delegates to ``submit_prompt_for_review``
-        (and its error types) but still reaches for none of the C2A internals -
-        no ``create_revision``, no ``move_to_review``, no payload/fingerprint
-        builder. Inverted from the C2A ``assertNotIn`` accordingly.
-        """
-        import prompts.admin
-
-        with open(prompts.admin.__file__, encoding="utf-8") as _f:
-            source = _f.read()
-        self.assertIn("submit_prompt_for_review", source)
-        self.assertIn("PromptReviewSubmissionError", source)
-
-    def test_admin_submit_action_opens_no_batch_revision(self):
-        """
-        C2A contract: the admin still batched every selected object into one
-        shared ``reversion.create_revision``. C2B contract: it delegates to the
-        per-root primitive and opens no batch revision itself - the AST checks
-        in ``prompts/tests/test_admin_review_submission.py`` assert the absence
-        of ``create_revision``/``atomic`` calls in the action body; here we just
-        assert the delegation is present.
-        """
-        import prompts.admin
-
-        with open(prompts.admin.__file__, encoding="utf-8") as _f:
-            source = _f.read()
-        self.assertIn("submit_prompt_for_review", source)

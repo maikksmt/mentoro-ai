@@ -1,0 +1,8 @@
+<div class="flex flex-wrap items-start justify-between gap-3 mb-6">
+    <div class="min-w-0">
+        {% if back_url %}<a href="{{ back_url }}" class="studio-back">{% heroicon_mini "arrow-left" size=16 aria_hidden="true" %}{{ back_label }}</a>{% endif %}
+        <h1 class="studio-h1">{{ heading }}</h1>
+        {% if lead %}<p class="text-base-content/70 mt-1 max-w-prose">{{ lead }}</p>{% endif %}
+    </div>
+    {% if action_url %}<a class="btn btn-primary" href="{{ action_url }}">{% heroicon_outline "plus" size=18 aria_hidden="true" %}{{ action_label }}</a>{% endif %}
+</div>

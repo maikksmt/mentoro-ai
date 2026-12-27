@@ -32,7 +32,7 @@ FUTURE = timezone.now() + timedelta(days=30)
 
 
 def preview_url(comparison_pk, language_code="en"):
-    return reverse("admin:compare_comparison_draft_preview", args=[comparison_pk, language_code])
+    return reverse("studio:content_preview", args=["comparisons", comparison_pk, language_code])
 
 
 class EntryDraftValueTests(TestCase):

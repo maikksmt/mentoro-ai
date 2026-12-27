@@ -130,4 +130,4 @@ class SearchMatchedFieldTests(SimpleTestCase):
         self.assertEqual(SearchMatchedField.METADATA, "metadata")
 
     def test_has_no_app_specific_members(self):
-        self.assertEqual(len(SearchMatchedField), 4)
+        self.assertEqual(len(SearchMatchedField), 5)

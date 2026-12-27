@@ -3,9 +3,10 @@
 {% block title %}<title>{{ seo_title }} – MentoroAI</title>{% endblock %}
 
 {% block content %}
-    <div class="prose max-w-2xl">
-        <h1>{% trans "Confirmation failed" %}</h1>
+    <div class="form-page">
+        <h1 class="page-title mb-4">{% trans "Confirmation failed" %}</h1>
         <p>{{ message }}</p>
-        <p>{% trans "Please request a new confirmation email or contact support if the issue persists." %}</p>
+        <p class="form-page-text">{% trans "Please request a new confirmation email or contact support if the issue persists." %}</p>
+        <a href="{% url 'newsletter:subscribe' %}" class="btn btn-primary mt-6">{% trans "Subscribe to Newsletter" %}</a>
     </div>
 {% endblock %}

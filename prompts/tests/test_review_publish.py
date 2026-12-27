@@ -84,6 +84,7 @@ class PublishTestCase(TestCase):
         )
         cls.other_author.groups.add(Group.objects.get_or_create(name="Author")[0])
         cls.outsider = User.objects.create_user("d2-outsider", password="pw")
+        cls.admin = User.objects.create_superuser("d2-admin", password="pw")
 
     # -- construction --------------------------------------------------
 
@@ -206,9 +207,9 @@ class PublishSuccessTests(PublishTestCase):
         self.assertTrue(after.live_i18n)
         self.assertEqual(after.live_author["display_name"], "Aurel Author")
 
-    def test_editor_publishes_an_approved_prompt(self):
+    def test_admin_publishes_an_approved_prompt(self):
         prompt = self.approved(author=self.author)
-        result = publish_prompt_review(refetch(prompt), actor=self.editor)
+        result = publish_prompt_review(refetch(prompt), actor=self.admin)
         self.assertEqual(result.current_status, Workflow.STATUS_PUBLISHED)
         self.assertEqual(refetch(prompt).status, Workflow.STATUS_PUBLISHED)
 
@@ -297,9 +298,9 @@ class PublishSuccessTests(PublishTestCase):
 
     def test_actor_and_comment_are_recorded(self):
         prompt = self.approved()
-        result = publish_prompt_review(refetch(prompt), actor=self.editor)
+        result = publish_prompt_review(refetch(prompt), actor=self.admin)
         revision = Revision.objects.get(pk=result.revision_id)
-        self.assertEqual(revision.user_id, self.editor.pk)
+        self.assertEqual(revision.user_id, self.admin.pk)
         self.assertTrue(revision.comment)
         self.assertIn("publish", revision.comment.lower())
 
@@ -584,11 +585,11 @@ class PublishStaleFingerprintTests(PublishTestCase):
     def test_changed_author_fk_is_caught(self):
         prompt = self.approved(author=self.author)
         Prompt.objects.filter(pk=prompt.pk).update(author=self.other_author)
-        # Published by the editor on purpose: reassigning the author strips
+        # Published by an admin on purpose: reassigning the author strips
         # `self.author`'s own `content.publish` right, so publishing as them
         # would stop at the permission gate and never reach the fingerprint
         # re-check this test is about.
-        self._assert_stale(prompt, actor=self.editor)
+        self._assert_stale(prompt, actor=self.admin)
 
     def test_changed_tool_membership_is_caught(self):
         prompt = self.approved()

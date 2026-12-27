@@ -1,0 +1,86 @@
+# Browser tests
+
+They play what people do in a real browser: readers find and copy, an author
+writes, an editor reviews, an administrator looks after tools and categories.
+`readers.js`, `flows.js`, `blueprints.js` and `editing.js` check it,
+`screenshots.js` takes pictures for a design review.
+
+## Running
+
+Needed: the project's Python environment, PostgreSQL, Node, and once
+
+```bash
+npm install --no-save playwright && npx playwright install chromium
+```
+
+(Playwright is no dependency of the project; `--no-save` keeps it that way. A
+global installation works too: `export NODE_PATH=$(npm root -g)`.)
+
+```bash
+e2e/run.sh                              # all flows, about three minutes
+e2e/run.sh flows "readers editing"      # only some parts
+E2E_BROWSER=firefox e2e/run.sh          # another engine: firefox or webkit
+e2e/run.sh screenshots /tmp/pictures    # the pictures; add names to take only some
+e2e/run.sh serve                        # the site with demo data, to click through
+```
+
+`run.sh` uses a database and a media folder of its own and never touches the
+development data. The database (`mentoroai_e2e`, or what `E2E_DATABASE_URL`
+names) is created when missing and **emptied at every start**; names that do
+not end in `_e2e` are refused. The port is 8010 (`E2E_PORT`).
+
+People and content are invented and described in `demo_data.py`; `showcase.py`
+adds long and varied content, among it a guide with all 17 blueprints.
+
+On GitHub, `.github/workflows/browsers.yml` runs all parts with Chromium, Firefox
+and WebKit for every pull request to `dev`.
+
+## The flows
+
+Readers (`readers.js`):
+
+1. Refusing cookies with one click, and the choice is kept
+2. A newcomer reaches the starter guide; its outline leads through it
+3. Guide and tool found by search and category; nothing found leads on
+4. A prompt and an example in a guide are copied
+5. Language and colours are switched and stay
+6. The menu on a phone with the keyboard; a message blocks nothing
+7. 17 pages at 320 to 1920 pixels; reading without JavaScript
+
+Long texts and reference data (`editing.js`):
+
+1. Folded sections: open, remember, move, save, errors open them
+2. The original beside the translation
+3. The page stays still while editors start (Chromium only)
+4. Plan, category and tag in the Studio; 12 pages at six widths
+
+The editorial cycle (`flows.js`):
+
+1. A new guide with sections, moved by keyboard, and a link found by search
+2. Everything is there after reopening
+3. The text editor keeps `h1` out, uses the site's styles, has all its tools
+4. An image is uploaded and placed in the text with a description
+5. A second language leaves the first alone
+6. Leaving with unsaved changes asks first
+7. The preview shows the draft with its image
+8. Submit, feedback, second attempt, approval
+9. Publishing puts it on the site
+10. The next draft stays invisible on the page, in lists, on the homepage and in search
+11. An earlier version comes back as a draft
+12. Two tabs do not overwrite each other
+13. Readers, other editors and visitors stay outside; editors do not reach the Django Admin
+
+Blueprints (`blueprints.js`):
+
+1. The library shows all 17 and filters them
+2. A block goes where the cursor was; text, selection, undo and redo
+3. Editing a block, a new line in a checklist, text above and below, removing
+4. Every content type and every editor, new rows included, in German and English
+5. All 17 survive saving and reopening
+6. Examples hold the content back
+7. An image from the library, with its description
+8. The same blocks in editor, preview, review and on the site
+9. 1280, 820, 390 and 320 pixels; contrast in both themes
+10. An image without a description is held back, a decorative one is not
+
+Every flow also fails when the author's browser console reports an error.

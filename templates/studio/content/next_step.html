@@ -1,0 +1,68 @@
+{% load i18n studio %}
+{% if not row %}
+    <p class="studio-help mt-1">{% trans "Save your text as a draft. Until you submit it for review, only you and the administrators can see it." %}</p>
+{% else %}
+    <div class="md:hidden mt-2">{% include "studio/partials/row_status.html" %}</div>
+    {% if placeholder_places %}
+        <div class="studio-callout is-warning mt-2 mb-0" id="placeholder-places">
+            <p class="font-semibold">{% trans "Replace the examples first" %}</p>
+            <p class="mt-1">{% trans "Texts or images from a blueprint are left here. They must not go online." %}</p>
+            <ul class="list-disc ml-5 mt-1">{% for code, place, count in placeholder_places %}<li>{{ code|language_label }}: {{ place }} ({{ count }})</li>{% endfor %}</ul>
+        </div>
+    {% endif %}
+    {% if image_places %}
+        <div class="studio-callout is-warning mt-2 mb-0" id="image-places">
+            <p class="font-semibold">{% trans "Describe the images" %}</p>
+            <p class="mt-1">{% trans "These images have no description. Select the image, choose “Description and size” and write what it shows. If it adds no information, mark it as decorative." %}</p>
+            <ul class="list-disc ml-5 mt-1">{% for code, place, count in image_places %}<li>{{ code|language_label }}: {{ place }} ({{ count }})</li>{% endfor %}</ul>
+        </div>
+    {% endif %}
+    {% if needs_new_review and obj.status == "review" %}<p class="studio-help mt-1">{% trans "This was submitted before reviews recorded their exact content. Please take it back and submit it again." %}</p>{% endif %}
+    {% if "submit_for_review" in actions %}
+        <p class="studio-help mt-1">{% if needs_new_review %}{% trans "This was approved before approvals recorded their exact content. Please submit it once more, then you can publish it." %}{% elif obj.status == "rework" %}{% trans "When you have revised the text, submit it again." %}{% else %}{% trans "Finished? An editor reviews your text, then you publish it." %}{% endif %}</p>
+        <button id="main-action" class="btn btn-primary btn-block mt-3" name="then" value="submit"
+                data-confirm="{% trans "Submit for review?" %}"
+                data-confirm-text="{% trans "Your changes are saved and submitted. All language versions are reviewed and later published together." %}{% for state in row.languages %}{% if not state.exists %} {% blocktrans with language=state.name %}There is no {{ language }} version.{% endblocktrans %}{% elif not state.complete %} {% blocktrans with language=state.name %}The {{ language }} version still looks incomplete.{% endblocktrans %}{% endif %}{% endfor %}"
+                data-confirm-ok="{% trans "Submit" %}">{% trans "Submit for review" %}</button>
+    {% endif %}
+    {% if "publish" in actions %}
+        <p class="studio-help mt-1">{% trans "Approved. Publish it whenever you like." %}</p>
+        <button id="main-action" class="btn btn-primary btn-block mt-3" form="workflow-form" formaction="{% url 'studio:content_action' spec.key obj.pk 'publish' %}" data-needs-saved
+                data-confirm="{% trans "Publish now?" %}" data-confirm-text="{% trans "The approved version goes online immediately, in all its languages." %}" data-confirm-ok="{% trans "Publish" %}">{% trans "Publish" %}</button>
+    {% endif %}
+    {% if obj.status == "review" %}
+        {% if obj.author_id != request.user.pk %}
+            <p class="studio-help mt-1">{% trans "Waiting for a decision." %}</p>
+            <a id="main-action" class="btn btn-primary btn-block mt-3" href="{% url 'studio:review' spec.key obj.pk %}">{% trans "Review" %}</a>
+        {% elif "approve" in actions %}
+            <p class="studio-help mt-1">{% trans "As an administrator you may approve your own content." %}</p>
+            <button id="main-action" class="btn btn-primary btn-block mt-3" form="workflow-form" formaction="{% url 'studio:content_action' spec.key obj.pk 'approve' %}" data-needs-saved
+                    data-confirm="{% trans "Approve your own content?" %}" data-confirm-text="{% trans "Nobody else has checked it." %}" data-confirm-ok="{% trans "Approve" %}">{% trans "Approve" %}</button>
+        {% elif not needs_new_review %}
+            <p class="studio-help mt-1">{% trans "An editor will decide. The result appears on your overview." %}</p>
+        {% endif %}
+    {% endif %}
+    {% if obj.status == "published" %}<p class="studio-help mt-1">{% trans "Everything is published. Edit the text to start a new version." %}</p>{% endif %}
+    {% if "restore_to_draft" in actions %}
+        <button id="main-action" class="btn btn-primary btn-block mt-3" form="workflow-form" formaction="{% url 'studio:content_action' spec.key obj.pk 'restore_to_draft' %}" data-needs-saved>{% trans "Move back to drafts" %}</button>
+    {% endif %}
+    {% if obj.status == "review" or obj.status == "approved" %}
+        <button class="btn btn-ghost btn-block btn-sm mt-2" form="workflow-form" formaction="{% url 'studio:content_action' spec.key obj.pk 'withdraw' %}" data-needs-saved
+                data-confirm="{% trans "Take it back?" %}" data-confirm-text="{% trans "The content becomes a draft again and needs a new review later." %}" data-confirm-ok="{% trans "Take back" %}">{% trans "Take back into draft" %}</button>
+    {% endif %}
+    {% if "archive" in actions or can_delete %}
+        <div class="border-t border-base-300 mt-4 pt-2 space-y-1">
+            {% if "archive" in actions %}
+                <button class="studio-side-link w-full" form="workflow-form" formaction="{% url 'studio:content_action' spec.key obj.pk 'archive' %}" data-needs-saved
+                        data-confirm="{% trans "Archive this content?" %}" data-confirm-text="{% if row.is_public %}{% trans "It goes offline immediately. You can bring it back as a draft at any time." %}{% else %}{% trans "It moves out of your lists. You can bring it back as a draft at any time." %}{% endif %}" data-confirm-ok="{% trans "Archive" %}">{% heroicon_outline "archive-box" size=18 aria_hidden="true" %}{% trans "Archive" %}</button>
+            {% endif %}
+            {% if can_delete %}
+                {% if not editor.is_translation_new and row.obj.translations.all|length > 1 %}
+                    <button class="studio-side-link w-full" form="translation-form" formaction="{% url 'studio:translation_delete' spec.key obj.pk language %}" data-needs-saved
+                            data-confirm="{% blocktrans with language=language|language_label %}Remove the {{ language }} version?{% endblocktrans %}" data-confirm-text="{% trans "If it is online, it disappears from the website immediately. The version history keeps its texts." %}" data-confirm-ok="{% trans "Remove" %}">{% heroicon_outline "language" size=18 aria_hidden="true" %}{% blocktrans with language=language|language_label %}Remove {{ language }} version{% endblocktrans %}</button>
+                {% endif %}
+                <a class="studio-side-link text-error" href="{% url 'studio:content_delete' spec.key obj.pk %}">{% heroicon_outline "trash" size=18 aria_hidden="true" %}{% trans "Delete permanently" %}</a>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endif %}

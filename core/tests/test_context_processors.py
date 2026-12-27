@@ -93,8 +93,8 @@ class NavActiveSectionContextProcessorTests(TestCase):
     def test_account_dashboard_marks_no_section(self):
         self.assertIsNone(self._section_for("account_dashboard"))
 
-    def test_editorial_subpage_does_not_mark_home(self):
-        self.assertIsNone(self._section_for("content:editorial:layout_examples"))
+    def test_studio_page_does_not_mark_home(self):
+        self.assertIsNone(self._section_for("studio:layout_examples"))
 
 
 class NavActiveSectionHelperLanguageIsolationTests(TestCase):
@@ -142,7 +142,8 @@ class NavActiveSectionHelperLanguageIsolationTests(TestCase):
                 "usecases",
             )
         finally:
-            translation.deactivate_all()
+            # Not deactivate_all(): that leaves no language at all behind.
+            translation.deactivate()
 
 
 class PublicInventoryContextProcessorTests(TestCase):

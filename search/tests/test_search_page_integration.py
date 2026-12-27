@@ -218,7 +218,7 @@ class QueryCountTests(SearchPageIntegrationTestCase):
         self.client.get("/en/search/")
         return self._count({})
 
-    def test_a_search_costs_exactly_one_query_per_adapter(self):
+    def test_a_search_costs_one_query_per_adapter_and_one_for_the_glossary(self):
         for name in EDITORIAL_NAMES:
             self.make_editorial(name, f"qc-{name}-en", title="Countingtoken heading")
         make_tool("qc-tool", translations={"en": {"name": "Countingtoken heading"}})
@@ -227,8 +227,8 @@ class QueryCountTests(SearchPageIntegrationTestCase):
         with_search = self._count({"q": "Countingtoken"})
         self.assertEqual(
             with_search - baseline,
-            len(SEARCH_ADAPTERS),
-            "expected one query per adapter and none for counts or rendering",
+            len(SEARCH_ADAPTERS) + 1,
+            "expected one query per adapter, one for the glossary and none for counts or rendering",
         )
 
     def test_invalid_queries_cost_nothing_beyond_the_page_itself(self):

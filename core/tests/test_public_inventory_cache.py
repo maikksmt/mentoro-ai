@@ -143,24 +143,24 @@ class PublicInventoryCacheVersionBumpTests(TestCase):
     (v3 -> v4) - UseCaseListView now uses UseCase.objects.visible_in_language()
     instead of the fallback-permissive .published.active_translations().
 
-    Beta 8.10: the guides count's semantics changed the same way (v4 -> v5) -
+    Beta 8.10: the guides count's semantics changed the same way (v4 -> v6) -
     GuideListView now uses Guide.objects.visible_in_language() too.
 
     Beta 8.10a: fixes the draft-slug leak and the generic teaser helper's
     draft leak - neither changes which guides/prompts/use cases/comparisons
     are counted (only their slug resolution and teaser field/URL values),
-    so no count's semantics changed and the cache version stays v5.
+    so no count's semantics changed and the cache version stays v6.
     """
 
     def setUp(self):
         cache.clear()
 
-    def test_cache_key_uses_v5(self):
-        self.assertEqual(PUBLIC_INVENTORY_CACHE_VERSION, "v5")
+    def test_cache_key_uses_v6(self):
+        self.assertEqual(PUBLIC_INVENTORY_CACHE_VERSION, "v6")
 
-    def test_new_value_is_stored_under_the_v5_key(self):
+    def test_new_value_is_stored_under_the_v6_key(self):
         get_public_inventory("en")
-        self.assertIsNotNone(cache.get("mentoroai:public-inventory:v5:en"))
+        self.assertIsNotNone(cache.get("mentoroai:public-inventory:v6:en"))
 
     def test_stale_v1_entry_is_never_read(self):
         # Simulate a stale pre-deployment cache entry holding the old,

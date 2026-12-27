@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+{% load static i18n i18n_next studio %}
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <title>{% block title %}{% trans "Overview" %}{% endblock %} – MentoroAI Studio</title>
+    <script src="{% static 'js/studio-theme.js' %}"></script>
+    <link rel="icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon-180.png' %}">
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+    <script src="{% static 'js/studio.js' %}" defer></script>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="studio bg-base-100 text-base-content min-h-screen">
+<a href="#studio-main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn btn-primary">{% trans "Skip to main content" %}</a>
+
+<header class="studio-topbar lg:hidden">
+    <button type="button" class="btn btn-ghost btn-square" data-nav-toggle aria-controls="studio-nav" aria-expanded="false"
+            aria-label="{% trans "Menu" %}">{% heroicon_outline "bars-3" size=24 aria_hidden="true" %}</button>
+    <a href="{% url 'studio:dashboard' %}" class="font-heading font-bold text-lg">MentoroAI Studio</a>
+    {% if studio_nav.has_role %}
+        <a href="{% url 'studio:content_choose' %}" class="btn btn-primary btn-square ml-auto"
+           aria-label="{% trans "Create content" %}">{% heroicon_outline "plus" size=22 aria_hidden="true" %}</a>
+    {% endif %}
+</header>
+<div class="studio-scrim" data-nav-scrim hidden></div>
+
+<div class="studio-frame">
+    <aside id="studio-nav" class="studio-sidebar">
+        <div class="flex items-center justify-between gap-2 px-3 pt-4 pb-3">
+            <a href="{% url 'studio:dashboard' %}" class="font-heading font-bold text-lg leading-tight">MentoroAI <span class="text-primary">Studio</span></a>
+            <button type="button" class="btn btn-ghost btn-square btn-sm lg:hidden" data-nav-close
+                    aria-label="{% trans "Close menu" %}">{% heroicon_outline "x-mark" size=20 aria_hidden="true" %}</button>
+        </div>
+        {% if studio_nav.has_role %}
+            <div class="px-3 pb-3 hidden lg:block">
+                <a href="{% url 'studio:content_choose' %}" class="btn btn-primary w-full">
+                    {% heroicon_outline "plus" size=18 aria_hidden="true" %}{% trans "Create content" %}</a>
+            </div>
+        {% endif %}
+        <nav aria-label="{% trans "Studio" %}" class="grow overflow-y-auto px-2 pb-4">
+            {% if studio_nav.has_role %}
+                <ul class="studio-menu">
+                    {% include "studio/partials/nav_link.html" with key="dashboard" url_name="studio:dashboard" icon="home" label=_("Overview") count=studio_nav.unread_count count_label=_("new review results") %}
+                    {% if studio_nav.is_editor %}
+                        {% include "studio/partials/nav_link.html" with key="reviews" url_name="studio:reviews" icon="clipboard-document-check" label=_("Reviews") count=studio_nav.review_count count_label=_("open reviews") %}
+                    {% endif %}
+                </ul>
+                <p class="studio-menu-title">{% trans "Content" %}</p>
+                <ul class="studio-menu">
+                    {% include "studio/partials/nav_link.html" with key="content" url_name="studio:content" icon="document-text" label=_("My content") %}
+                    {% include "studio/partials/nav_link.html" with key="guides" type_key="guides" icon="book-open" label=_("Guides") %}
+                    {% include "studio/partials/nav_link.html" with key="prompts" type_key="prompts" icon="chat-bubble-left-right" label=_("Prompts") %}
+                    {% include "studio/partials/nav_link.html" with key="usecases" type_key="usecases" icon="light-bulb" label=_("Use cases") %}
+                    {% include "studio/partials/nav_link.html" with key="comparisons" type_key="comparisons" icon="scale" label=_("Comparisons") %}
+                    {% include "studio/partials/nav_link.html" with key="media" url_name="studio:media" icon="photo" label=_("Images") %}
+                </ul>
+            {% endif %}
+            {% if studio_nav.reference_links %}
+                <p class="studio-menu-title">{% trans "Catalogue and glossary" %}</p>
+                <ul class="studio-menu">
+                    {% if "tools" in studio_nav.reference_links %}{% include "studio/partials/nav_link.html" with key="tools" url_name="studio:tools" icon="wrench-screwdriver" label=_("AI tools") %}{% endif %}
+                    {% if "categories" in studio_nav.reference_links %}{% include "studio/partials/nav_link.html" with key="categories" url_name="studio:categories" icon="folder" label=_("Categories") %}{% endif %}
+                    {% if "tags" in studio_nav.reference_links %}{% include "studio/partials/nav_link.html" with key="tags" url_name="studio:tags" icon="tag" label=_("Tags") %}{% endif %}
+                    {% if "glossary" in studio_nav.reference_links %}{% include "studio/partials/nav_link.html" with key="glossary" url_name="studio:glossary" icon="language" label=_("Glossary") %}{% endif %}
+                </ul>
+            {% endif %}
+            <p class="studio-menu-title">{% trans "More" %}</p>
+            <ul class="studio-menu">
+                {% if studio_nav.has_role %}
+                    {% include "studio/partials/nav_link.html" with key="deleted" url_name="studio:deleted" icon="trash" label=_("Deleted content") %}
+                {% endif %}
+                {% include "studio/partials/nav_link.html" with key="help" url_name="studio:help" icon="question-mark-circle" label=_("Help and style guide") %}
+                {% if studio_nav.has_admin_access %}
+                    <li><a href="{% url 'admin:index' %}" class="studio-menu-link">{% heroicon_outline "cog-6-tooth" size=20 aria_hidden="true" %}<span>{% trans "Technical administration" %}</span></a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        <div class="border-t border-base-300 p-3 space-y-2">
+            <div class="flex items-center gap-2">
+                <a href="{% url 'account_dashboard' %}" class="studio-menu-link grow min-w-0" title="{% trans "Your account" %}">
+                    {% heroicon_outline "user-circle" size=20 aria_hidden="true" %}<span class="truncate">{{ request.user|person }}</span></a>
+                <button type="button" class="btn btn-ghost btn-square btn-sm" data-theme-toggle
+                        aria-label="{% trans "Switch between light and dark" %}">
+                    <span class="dark:hidden">{% heroicon_outline "moon" size=20 aria_hidden="true" %}</span>
+                    <span class="hidden dark:inline">{% heroicon_outline "sun" size=20 aria_hidden="true" %}</span>
+                </button>
+            </div>
+            <div class="flex items-center gap-2 text-sm">
+                <form action="{% url 'set_language' %}" method="post" class="join" aria-label="{% trans "Interface language" %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button name="language" value="de" class="btn btn-sm join-item{% if LANGUAGE_CODE == 'de' %} btn-active{% endif %}" {% if LANGUAGE_CODE == 'de' %}aria-current="true"{% endif %} lang="de" aria-label="DE – Oberfläche auf Deutsch">DE</button>
+                    <button name="language" value="en" class="btn btn-sm join-item{% if LANGUAGE_CODE == 'en' %} btn-active{% endif %}" {% if LANGUAGE_CODE == 'en' %}aria-current="true"{% endif %} lang="en" aria-label="EN – Interface in English">EN</button>
+                </form>
+                <a href="{% url 'content:home' %}" class="link link-hover ml-auto">{% trans "To the website" %}</a>
+            </div>
+        </div>
+    </aside>
+
+    <main id="studio-main" tabindex="-1" class="studio-main">
+        {% include "studio/partials/messages.html" %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+</body>
+</html>

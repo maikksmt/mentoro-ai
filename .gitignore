@@ -42,7 +42,7 @@ db.sqlite3
 
 # Static & Media (werden im Deployment generiert)
 staticfiles/
-media/
+/media/
 
 # Build / Compiled assets
 *.mo
@@ -129,7 +129,9 @@ logs/
 # Custom project paths
 media_backup/
 static_backup/
-media/tinymce/
+/media/tinymce/
+# Private files of django-filer
+/smedia/
 migrations_backup/
 
 node_modules/
@@ -139,3 +141,5 @@ node_modules/
 #!**/migrations/__init__.py
 
 *.sh
+!/e2e/run.sh
+!/scripts/subset_fonts.sh

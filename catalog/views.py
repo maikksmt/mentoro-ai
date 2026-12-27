@@ -99,8 +99,7 @@ class ToolListView(SeoMixin, ListView):
                 "active_cat": active_cat,
                 "categories": categories,
                 "crumbs": [
-                    (_("Catalog"), reverse("catalog:list")),
-                    (_("All tools"), self.request.path),
+                    (_("Tools"), self.request.path),
                 ],
             }
         )
@@ -198,8 +197,7 @@ class ToolDetailView(SeoMixin, DetailView):
             {
                 "related_tools": self._related_tools(obj),
                 "crumbs": [
-                    (_("Catalog"), reverse("catalog:list")),
-                    (_("All tools"), reverse("catalog:list")),
+                    (_("Tools"), reverse("catalog:list")),
                     (obj.safe_translation_getter("name", any_language=True), self.request.path),
                 ],
             }

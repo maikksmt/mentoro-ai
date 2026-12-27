@@ -17,7 +17,6 @@ explanatory comments.
 import re
 from pathlib import Path
 
-from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.test import SimpleTestCase
 
@@ -98,13 +97,13 @@ class EditorChromeFileTests(SimpleTestCase):
 
 
 class SharedStylesheetTests(SimpleTestCase):
-    def test_content_css_points_at_the_single_compiled_public_source(self):
-        self.assertIn(
-            "/static/css/output.css", settings.TINYMCE_DEFAULT_CONFIG["content_css"]
-        )
+    def test_editor_loads_the_single_compiled_public_source(self):
+        with open("templates/studio/partials/editor_assets.html", encoding="utf-8") as file:
+            self.assertIn("{% static 'css/output.css' %}", file.read())
 
     def test_compiled_public_source_defines_the_reading_column_measure(self):
         # The parity-critical rule the editor now inherits via body_class.
+        # 60ch of Inter come to about 70 characters per line.
         output_css = _read_static("css/output.css")
         self.assertIn("reading-column", output_css)
-        self.assertIn("70ch", output_css)
+        self.assertIn("60ch", output_css)

@@ -64,7 +64,7 @@ class ServiceBoundaryTests(SearchViewTestCase):
             _, service = self.get("/de/search/?q=KI")
         self.assertEqual(service.call_args.kwargs["language_code"], "de")
 
-    def test_unknown_parameters_are_ignored(self):
+    def test_only_the_search_term_reaches_the_service(self):
         _, service = self.get("/en/search/?q=ai%20tools&type=tool&page=3&sort=date")
         service.assert_called_once_with(raw_query="ai tools", language_code="en")
 
@@ -189,16 +189,33 @@ class ResultStateTests(SearchViewTestCase):
             with self.subTest(label=label):
                 self.assertIn(f"{label}: 1", html)
 
-    def test_zero_counts_are_shown_for_absent_types(self):
+    def test_only_types_with_results_are_offered(self):
         response, _ = self.get(
             "/en/search/?q=ai%20tools",
             response=make_response(results=(make_result(SearchResultKind.TOOL, 1),)),
         )
-        html = response.content.decode()
-        self.assertIn("Tools: 1", html)
+        self.assertContains(response, "Tools: 1")
         for label in ("Guides", "Prompts", "Use cases", "Comparisons"):
             with self.subTest(label=label):
-                self.assertIn(f"{label}: 0", html)
+                self.assertNotContains(response, f"{label}: 0")
+
+    def test_a_type_narrows_what_is_shown_but_not_the_counts(self):
+        response, _ = self.get(
+            "/en/search/?q=ai%20tools&type=guide", response=make_response(results=mixed_results())
+        )
+        self.assertEqual(
+            {result.kind for result in response.context["shown_results"]}, {SearchResultKind.GUIDE}
+        )
+        self.assertContains(response, "All: 5")
+
+    def test_an_unknown_or_empty_type_shows_everything(self):
+        results = (make_result(SearchResultKind.TOOL, 1),)
+        for value in ("nonsense", "guide", ""):
+            with self.subTest(type=value):
+                response, _ = self.get(
+                    f"/en/search/?q=ai%20tools&type={value}", response=make_response(results=results)
+                )
+                self.assertEqual(response.context["shown_results"], results)
 
     def test_result_links_are_rendered(self):
         response, _ = self.get(

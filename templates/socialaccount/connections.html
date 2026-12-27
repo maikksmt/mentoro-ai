@@ -13,23 +13,23 @@
 {% block content %}
     <div class="container mx-auto max-w-2xl p-4 space-y-6">
         <div>
-            <h1 class="text-2xl font-bold">
+            <h1 class="page-title">
                 {% trans "Connected services" %}
             </h1>
-            <p class="text-sm opacity-70">
+            <p class="form-page-text">
                 {% trans "Manage which external services (e.g. Google, GitHub) are linked to your MentoroAI account." %}
             </p>
         </div>
 
         {# Bestehende Verbindungen #}
-        <div class="card bg-base-100 shadow-sm">
-            <div class="card-body space-y-4">
+        <div class="form-panel">
+            <div class="form-panel-body">
                 <h2 class="card-title text-base">
                     {% trans "Your connected accounts" %}
                 </h2>
 
                 {% if form.accounts %}
-                    <p class="text-sm opacity-70">
+                    <p class="form-page-text">
                         {% trans "You can remove a connected account. You will no longer be able to sign in with it." %}
                     </p>
 
@@ -63,7 +63,7 @@
                         </button>
                     </form>
                 {% else %}
-                    <p class="text-sm opacity-70">
+                    <p class="form-page-text">
                         {% trans "You currently have no external accounts connected." %}
                     </p>
                 {% endif %}
@@ -71,12 +71,12 @@
         </div>
 
         {# Neue Verbindungen hinzufügen #}
-        <div class="card bg-base-100 shadow-sm">
-            <div class="card-body space-y-3">
+        <div class="form-panel">
+            <div class="form-panel-body">
                 <h2 class="card-title text-base">
                     {% trans "Add a new connection" %}
                 </h2>
-                <p class="text-sm opacity-70">
+                <p class="form-page-text">
                     {% trans "Connect another service to sign in with it in the future." %}
                 </p>
 

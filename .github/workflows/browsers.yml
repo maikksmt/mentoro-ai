@@ -1,0 +1,64 @@
+name: Browser tests
+
+on:
+  pull_request:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browsers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browsers:
+    name: ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      PYTHONUTF8: "1"
+      DJANGO_ENV: "ci"
+      DJANGO_ALLOWED_HOSTS: "*"
+      POSTGRES_PASSWORD: postgres
+      E2E_BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y gettext libcairo2-dev
+      - name: Install Python deps
+        run: pip install -r requirements.txt
+      - name: Build CSS
+        run: npm ci && npm run build
+      # Playwright is a tool of these tests, not a dependency of the project.
+      - name: Install the browser
+        run: npm install --no-save playwright && npx playwright install --with-deps "$E2E_BROWSER"
+      - name: Readers, editorial cycle, blueprints, long texts
+        run: e2e/run.sh

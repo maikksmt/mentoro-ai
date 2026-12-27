@@ -10,7 +10,7 @@ unchanged; only the base visibility queryset, language filter, and
 duplicate-avoidance were touched.
 """
 from django.test import TestCase
-from django.utils import timezone
+from django.utils import timezone, translation
 from parler.utils.context import switch_language
 
 from catalog.models import Category
@@ -38,6 +38,10 @@ def make_category(*, slug, name="Cat"):
 
 
 class RelatedGuidesLanguageIsolationTests(TestCase):
+    def setUp(self):
+        # A request to /de/ in an earlier test leaves German active.
+        translation.activate("en")
+
     def test_en_only_related_absent_under_de(self):
         cat = make_category(slug="rel-cat-1")
         current = make_guide(slug="current-de-rel", languages=("de",))

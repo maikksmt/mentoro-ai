@@ -2,17 +2,16 @@
 
 <dialog id="featuresmodal" class="modal" aria-labelledby="features-dialog-title">
     <div class="modal-box max-w-3xl max-h-[80vh]">
-        <h3 id="features-dialog-title" class="text-lg font-bold">{% blocktrans %}MentoroAI is a continuous development
-            process{% endblocktrans %}</h3>
-        <div class="flex items-center justify-between gap-4 my-4 text-start">
+        <h2 id="features-dialog-title" class="section-title">{% blocktrans %}MentoroAI is a continuous development
+            process{% endblocktrans %}</h2>
+        <div class="flex flex-wrap items-center justify-between gap-4 my-4 text-start">
             <p class="m-0">
                 {% trans "Some features may change or be incomplete." %} <br>
                 {% trans "Please provide feedback, suggestions or ideas on Github Discussions" %}
             </p>
             <a href="https://github.com/maikksmt/mentoro-ai/discussions"
-               class="btn btn-sm btn-outline btn-info"
-               target="_blank" rel="noopener"
-               aria-label="{% trans 'Go to external project github discussions page' %}">
+               class="btn btn-sm btn-outline"
+               target="_blank" rel="noopener">
                 {% trans "Go to Github" %}
                 {% heroicon_solid "arrow-top-right-on-square" size=12 class="opacity-80" %}
             </a>
@@ -37,16 +36,6 @@
                     <li>{% trans "A11y passes (focus states, landmarks, color contrast) and keyboard-first UX." %}</li>
                     <li>{% trans "Reading modes: compact vs. comfortable layout." %}</li>
                     <li>{% trans "Glossary hover cards for terms used in content." %}</li>
-                </ul>
-            </section>
-            <section>
-                <h4 class="font-semibold mb-2">{% trans "Editorial roles & permissions" %}</h4>
-                <ul class="list-disc ms-5 space-y-1">
-                    <li>{% trans "Finer-grained editorial roles with clearly separated editing and review rights." %}</li>
-                    <li>{% trans "Ownership-based management of content, translations and content building blocks." %}</li>
-                    <li>{% trans "Tightened, ownership-based access to preview, revision history and recovery." %}</li>
-                    <li>{% trans "A counter on the Reviews menu showing how many items are currently waiting for review." %}</li>
-                    <li>{% trans "A notice on My Content when a submitted item has been approved or sent back for changes." %}</li>
                 </ul>
             </section>
             <section>
@@ -77,12 +66,9 @@
             <form method="dialog">
                 <button class="btn" autofocus>{% trans "Close" %}</button>
             </form>
-            {#            <a href="{% url 'content:roadmap' %}" class="btn btn-outline">#}
-            {#                {% trans "Open roadmap" %}#}
-            {#            </a>#}
         </div>
     </div>
     <form method="dialog" class="modal-backdrop">
-        <button aria-label="{% trans 'Close modal' %}">close</button>
+        <button aria-label="{% trans 'Close modal' %}">{% trans "Close" %}</button>
     </form>
 </dialog>

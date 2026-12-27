@@ -1,6 +1,6 @@
 from django.test import TestCase
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 
 from core.models.editorial import EditorialWorkflowMixin
 from guides.models import Guide
@@ -81,6 +81,10 @@ class GuideListViewTests(TestCase):
 
 
 class GuideListStarterOrderingTests(TestCase):
+    def setUp(self):
+        # reverse() follows the active language, which an earlier test may have left.
+        self.enterContext(translation.override("en"))
+
     def _list(self):
         return self.client.get(reverse("guides:list"))
 

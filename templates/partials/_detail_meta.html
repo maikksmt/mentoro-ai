@@ -1,0 +1,15 @@
+{# Author and dates of a published item: object, and author (User) or author_name #}
+{% load i18n %}
+<div class="detail-meta">
+    {% if author or author_name %}
+        <span>{% heroicon_outline "user" size=16 aria_hidden="true" %}<span class="sr-only">{% trans "Author: " %}</span>{% if author %}{{ author.get_full_name|default:author.username }}{% else %}{{ author_name }}{% endif %}</span>
+    {% endif %}
+    {% if object.published_at %}
+        <time datetime="{{ object.published_at|date:'c' }}">
+            {% heroicon_outline "calendar-days" size=16 aria_hidden="true" %}{% trans "Published: " %} {{ object.published_at|date:"d.m.Y" }}
+        </time>
+        {% if object.public_updated_at and object.public_updated_at|date:"Ymd" != object.published_at|date:"Ymd" %}
+            <time datetime="{{ object.public_updated_at|date:'c' }}">{% trans "Last Updated: " %} {{ object.public_updated_at|date:"d.m.Y" }}</time>
+        {% endif %}
+    {% endif %}
+</div>

@@ -58,7 +58,7 @@ based on the current branching and merge rules.
 ## Commit Conventions
 
 ```
-feat(starter): add section editing in admin
+feat(studio): show missing translations in lists
 fix(compare): correct breadcrumb links
 docs(readme): add project overview
 refactor(content): simplify mixin logic
@@ -100,6 +100,8 @@ Before merging a feature branch:
 
    Deployment prerequisite: the `DatabaseCache` table must exist on the target
    host (`python manage.py createcachetable`) — see `README.md`.
+
+   Rollout steps for MentoroAI Studio (first release only): `docs/STUDIO.md`, section 7.
 
 2. Create PR → `dev → main`
 3. Title: `release: vX.Y.Z`

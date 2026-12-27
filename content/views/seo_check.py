@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from types import SimpleNamespace
 from typing import Any
 from urllib.parse import urlparse
 
+from django.contrib import admin
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
@@ -164,8 +166,14 @@ def run_checks(request: HttpRequest, path: str) -> SeoResult:
     return SeoResult(path, status, issues, extracted)
 
 
+def _is_technical(user) -> bool:
+    """The rule of the Django Admin: staff status plus a technical task. The
+    staff flag alone does not count, authors and editors may still have it."""
+    return admin.site.has_permission(SimpleNamespace(user=user))
+
+
 @login_required
-@user_passes_test(lambda u: u.is_staff)
+@user_passes_test(_is_technical)
 def seo_check_view(request: HttpRequest) -> HttpResponse:
     default_paths = [
         "/",
