@@ -151,7 +151,7 @@ class SaveTests(EditingTestCase):
 
     def test_no_page_runs_a_script_from_the_text(self):
         """Text is stored as written and cleaned whenever it is shown."""
-        evil = '<p onclick="x()">Marker</p><script>alert(1)</script><a href="javascript:x()">l</a><img src=x onerror="alert(1)">'
+        evil = '<p onclick="x()">Marker</p><script>alert(1)</script><a href="javascript:x()">l</a><img src=x alt="x" onerror="alert(1)">'
         for key in MODELS:
             obj = make_content(key, self.author, title="<script>alert(2)</script>")
             edit(self.client, obj, body=evil)
