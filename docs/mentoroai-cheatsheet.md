@@ -57,6 +57,10 @@ python manage.py shell
 - `/de/studio/` – Redaktionssystem, siehe `docs/STUDIO.md`.
 - `python manage.py audit_admin_access` – Zeigt Autoren und Editoren, die noch `is_staff` haben. Ändert nichts.
 - `python manage.py audit_admin_access --revoke <id> …` – Entzieht `is_staff` genau den genannten Konten.
+- `python manage.py audit_review_bindings` – Zeigt Prüfungen und Freigaben aus der Zeit vor dem Studio, die ihren genauen Inhalt nicht festhalten. Ändert nichts.
+- `python manage.py adopt_tinymce_images [--apply]` – Nimmt alte TinyMCE-Bilder in die Bibliothek auf. Fasst keine Datei an.
+- `python manage.py prepare_rollback [--apply]` – Pflicht vor der Rückkehr zu einer Version vor dem Studio.
+- `e2e/run.sh` – Browser-Tests des Studios mit eigener Datenbank.
 
 ---
 
