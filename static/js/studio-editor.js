@@ -651,6 +651,8 @@
         onPick = callback;
         pickerQuery = '';
         imageDialog.showModal();
+        // Safari may leave the focus in the editor; Escape would not close it.
+        imageDialog.querySelector('button').focus();
         loadImages(1);
     }
 

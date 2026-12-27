@@ -7,6 +7,8 @@ const TITLE = '.studio-title-input';
 const SECTION = '[data-row=section]';
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
 
+// The script folds the rows once the page is there.
+const ready = page => page.waitForSelector('[data-toggle-all=section]:not([hidden])');
 const folded = page => page.locator(`${SECTION}.is-folded`).count();
 const overflow = page => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 let guideUrl, toolUrl;
@@ -17,6 +19,7 @@ const flows = [
         await admin.click('a.studio-row-title:has-text("KI verstehen und nutzen")');
         await admin.waitForSelector(TITLE);
         guideUrl = admin.url().split('?')[0];
+        await ready(admin);
         const count = await admin.locator(SECTION).count();
         assert(count >= 4);
         assert.equal(await folded(admin), count);
@@ -28,6 +31,7 @@ const flows = [
     }],
     ['what was open is open again, and nothing else', async ({admin}) => {
         await admin.reload();
+        await ready(admin);
         assert.equal(await folded(admin), await admin.locator(SECTION).count() - 1);
         assert(!await admin.locator(SECTION).nth(1).evaluate(row => row.classList.contains('is-folded')));
     }],
@@ -40,6 +44,7 @@ const flows = [
         await admin.click('[data-toggle-all=section]');
         assert.equal(await folded(admin), before.length);
         await save(admin);
+        await ready(admin);
         const after = await titles();
         assert.deepEqual([after[3], after[4]], [before[4], before[3]]);
         assert.deepEqual([...after].sort(), [...before].sort());

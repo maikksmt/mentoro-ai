@@ -19,7 +19,14 @@ async function signIn(browser, name, options = {}) {
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
     page.problems = [];
-    page.on('console', message => { if (message.type() === 'error') page.problems.push(message.text()); });
+    // Leaving a page while its editors load makes TinyMCE complain in Firefox
+    // and WebKit. A file that is really missing shows up as a response.
+    page.on('console', message => {
+        if (message.type() === 'error' && !/^Failed to load (plugin|theme|model|language|icons)/.test(message.text())) page.problems.push(message.text());
+    });
+    page.on('response', response => {
+        if (response.status() >= 400 && response.url().includes('/static/')) page.problems.push(`${response.status()} ${response.url()}`);
+    });
     page.on('pageerror', error => page.problems.push(error.message));
     await page.goto(`${BASE}/accounts/login/`);
     await page.fill('[name=login]', `${name}@example.test`);
@@ -44,6 +51,8 @@ async function typeRichText(page, index, text) {
 
 // Opens the library from the toolbar of that editor and takes a blueprint.
 async function insertBlueprint(page, id, key) {
+    // The cursor arrives a moment after the key that moved it.
+    await page.waitForTimeout(100);
     await page.locator(`.tox-tinymce:has(#${id}_ifr) button[data-mce-name=blueprint]`).click();
     await page.click(`#blueprint-dialog [data-blueprint=${key}]`);
     await page.waitForSelector('#blueprint-dialog:not([open])', {state: 'attached'});

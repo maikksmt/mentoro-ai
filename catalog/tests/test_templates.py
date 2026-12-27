@@ -142,7 +142,7 @@ class ToolCardFactTests(TestCase):
 
     def test_a_completely_free_tool_is_marked_as_free_once(self):
         card = self._card(free_tier=True, pricing_model="free")
-        self.assertRegex(card, r'fact-free">.*?Completely free')
+        self.assertRegex(card, r'(?s)fact-free">.*?Completely free')
         self.assertNotIn("Free Tier", card)
 
     def test_three_languages_and_the_number_of_further_ones(self):

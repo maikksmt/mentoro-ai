@@ -15,7 +15,11 @@ const COLUMNS = {cards_2col: 2, cards_3col: 3, cols_2: 2, cols_3: 3, cols_4: 4, 
 const create = (page, type, language = 'de') => page.goto(`${BASE}/de/studio/content/${type}/new/?content=${language}`);
 const content = (page, id) => page.evaluate(name => tinymce.get(name).getContent(), id);
 const body = (page, id) => page.frameLocator(`#${id}_ifr`).locator('body');
-const undoWith = (page, key) => page.keyboard.press(`Control+${key}`);
+// WebKit presents itself as a Mac, where TinyMCE listens to the command key.
+const undoWith = async (page, key) => {
+    const mac = await page.evaluate(() => tinymce.Env.os.isMacOS());
+    await page.keyboard.press(`${mac ? 'Meta' : 'Control'}+${key}`);
+};
 
 async function setContent(page, id, html) {
     await page.evaluate(([name, value]) => {
@@ -189,6 +193,8 @@ const flows = [
         assert.equal(await examples.count(), 3);
         for (let index = 0; index < 3; index += 1) {
             await images.nth(index).click();
+            // The toolbar follows its image while that still loads.
+            await author.waitForFunction(name => Array.from(tinymce.get(name).getBody().querySelectorAll('img')).every(i => i.complete), id);
             await author.locator('.tox-pop button[data-mce-name=chooseimage]').click();
             await author.waitForSelector('#image-dialog[open] [data-picker-upload]');
             if (index === 0) {
