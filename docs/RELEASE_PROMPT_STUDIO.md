@@ -1,161 +1,106 @@
 # Release of the Prompt Studio: comparisons before and after
 
 A procedure for the server: count and back up the comparisons, release, check,
-and go back if needed. Every step was carried out against `5962d75` (the state of
-`main` before this release) and this branch with the demo data; `e2e/rehearse-release.sh`
-repeats that. **It was not run on the production server.** What only the server can
-answer is marked with **(server)**.
+and go back if needed. `scripts/release_check.sh` carries out the checks. It ends
+with "GO" or with "STOP" and the reason; there is nothing in between.
 
-A push to `main` deploys by itself once the CI has passed
-(`.github/workflows/deploy.yml`). So steps 1 and 2 come **before** the release is
-merged into `main`.
+**It was not run on the production server.** What only the server can answer is
+marked with **(server)**.
 
-Steps 1 to 5 change nothing in the database or the media. Nobody should write in
-the Studio between step 1 and step 3, or real edits show up as differences.
+| Step | Who or what | Goes on only if |
+|---|---|---|
+| 1. Merge the pull request into `dev` | owner | the CI of the pull request has passed |
+| 2. `release_check.sh before` | on the server | it ends with "GO" |
+| 3. Copy the folder with the backup to another machine | owner | the checksums match there |
+| 4. Merge `dev` into `main` | owner; this deploys by itself once the CI has passed (`.github/workflows/deploy.yml`) | the deployment has ended without an error |
+| 5. `release_check.sh after` | on the server | it ends with "GO"; otherwise see "Going back" |
+| 6. Look at the site | owner | the Prompt Studio, a template and a tool page work in both languages |
 
-## Preparation
+Nobody should write in the Studio between step 2 and step 5, or real edits show up
+as differences.
 
-`comparison_archive` is part of the new release. The file also runs with the old
-one, from outside the project. Nothing is deployed or checked out for that.
+## What is needed
 
-In the project folder on the server **(server: folder and virtual environment as
-in `~/deploy_mentoroai.sh`)**:
+- the project folder and the virtual environment of the site **(server: as in
+  `~/deploy_mentoroai.sh`)**, with the settings the site uses
+- `git`, `curl`, `tar`, `sha256sum` and the PostgreSQL programs `psql`, `pg_dump`,
+  `pg_restore`, `createdb`, `dropdb`, not older than the database server
+- room for a copy of the database, twice, and of all media
+- an account that may create a database, for the trial restore. If the account of
+  the site may not **(server)**, name another one, or better another PostgreSQL
+  server, with `RESTORE_PGUSER`, `RESTORE_PGPASSWORD`, `RESTORE_PGHOST` and
+  `RESTORE_PGPORT`. Do not give the account of the site more rights for this.
 
-```bash
-umask 077                                  # the files hold drafts: only you can read them
-export RELEASE=~/release-prompt-studio     # outside the project folder
-mkdir -p "$RELEASE"
-git rev-parse HEAD | tee "$RELEASE/old-commit.txt"
-git fetch origin dev
-git show origin/dev:compare/management/commands/comparison_archive.py > "$RELEASE/comparison_archive.py"
+## Before the release
 
-inventory() {   # inventory <output|compare> <file>
-  MODE="$1" FILE="$2" python manage.py shell -v 0 -c '
-import os, runpy
-from pathlib import Path
-from django.core.management import call_command
-command = runpy.run_path(os.path.join(os.environ["RELEASE"], "comparison_archive.py"))["Command"]()
-call_command(command, **{os.environ["MODE"]: Path(os.environ["FILE"])})'
-}
-```
-
-## 1. Inventory before the release
+The present release has neither the script nor `comparison_archive`. Both files
+run with it from outside the project. Nothing is deployed or checked out for that.
+In the project folder on the server:
 
 ```bash
-inventory output "$RELEASE/before.json" | tee "$RELEASE/before.txt"
+mkdir -p ~/release-tools &&
+git fetch origin dev &&
+git show origin/dev:scripts/release_check.sh > ~/release-tools/release_check.sh &&
+git show origin/dev:compare/management/commands/comparison_archive.py > ~/release-tools/comparison_archive.py &&
+bash ~/release-tools/release_check.sh before https://www.mentoro-ai.com
 ```
 
-It prints the number of comparisons, texts, entries, published snapshots,
-versions and embedded images, the content that links to them, and who has rights.
-The file holds all of it in full, with a checksum for each image. "image without a
-file" names an image that is already missing today.
+It writes to `~/release-prompt-studio`, or to the folder in `RELEASE`. The folder
+must not exist yet, so an earlier backup is never overwritten, and it must lie
+outside of everything the web server delivers. Only you can read it: it holds
+unpublished texts and personal data.
 
-The former public addresses must answer 200 now:
+| It does | It stops if |
+|---|---|
+| inventory of all comparisons, texts, entries, versions, images with checksums, links and rights | the command fails |
+| calls every former public address | the site does not answer, or an address gives anything but 200, or 404 for an archived comparison |
+| `pg_dump` of the whole database | it fails, is older than the server, or a table of comparisons is missing |
+| archive of all media, compared with the originals file by file | one file is missing or different, also because it changed meanwhile: then repeat |
+| trial restore into a new database, and a comparison of its content with the inventory | the database cannot be created, the restore fails, or one comparison, version or image differs |
+| checksums, then the file `before.ok` | |
+
+**The trial restore cannot hit another database.** Its name is new each time:
+`restore_check_<time>_<process>_<random>`. `createdb` refuses a name that exists,
+and then the script ends without deleting anything. Only a database that the
+script has created itself is deleted, also after an error. If deleting fails, it
+says which one is left over.
+
+"STOP" at any point: do not release. Correct the reason, choose a new folder with
+`RELEASE=…`, and run it again from the beginning.
+
+After "GO", copy the folder to another machine **(server)** and run
+`sha256sum -c before.ok` there.
+
+## After the release
 
 ```bash
-addresses() {   # addresses <https://domain>
-  python -c 'import json, os; print(*json.load(open(os.environ["RELEASE"] + "/before.json"))["addresses"], sep="\n")' |
-    while read -r path; do echo "$(curl -s -o /dev/null -w '%{http_code}' "$1$path") $path"; done
-}
-addresses https://<domain> | tee "$RELEASE/addresses-before.txt"
+bash ~/release-tools/release_check.sh after https://www.mentoro-ai.com
 ```
 
-An address that answers something else already was not public before.
+| It checks | It stops if |
+|---|---|
+| that "before" was completed and the backup is unchanged | `before.ok` is missing or a checksum differs |
+| that another commit is installed and no migration is open | the old release still runs |
+| every comparison, version and image against the inventory | one is missing, new or different; it names each |
+| the rights of the groups Author and Editor | one of them still has rights for comparisons |
+| the former addresses | one does not answer 410 |
+| eight other pages, both sitemaps, two security headers of the Prompt Studio | one is wrong |
 
-## 2. Backup of database and media
+Reasons that need no going back:
 
-The connection comes from the settings of the project, so the password appears
-neither in the command nor in the process list.
+- **A group still has rights:** `manage.py migrate` did not run in the deployment
+  **(server)**. It sets the groups whenever it runs, even without a new migration.
+  Run it, then check again. The group Admin keeps its rights, and the Studio
+  refuses comparisons for every role all the same.
+- **A former address answers 200:** a cache in front of the server holds it
+  **(server)**. Empty it for `/de/compare/` and `/en/compare/`.
+- **A header is missing:** a proxy replaces it. The protection of the editor is
+  weaker until that is corrected.
 
-```bash
-eval "$(python manage.py shell -v 0 -c '
-import shlex
-from django.conf import settings
-from django.db import connection
-found = connection.get_connection_params()
-for name, key in {"PGHOST": "host", "PGPORT": "port", "PGUSER": "user", "PGPASSWORD": "password",
-                  "PGDATABASE": "dbname", "PGSSLMODE": "sslmode"}.items():
-    if found.get(key):
-        print(f"export {name}={shlex.quote(str(found[key]))}")
-print(f"export MEDIA={shlex.quote(str(settings.MEDIA_ROOT))}")')"
+## Going back
 
-pg_dump --format=custom --file="$RELEASE/before.dump"
-pg_restore --list "$RELEASE/before.dump" | grep "TABLE DATA public compare_"
-tar -czf "$RELEASE/media.tar.gz" -C "$(dirname "$MEDIA")" "$(basename "$MEDIA")"
-tar -tzf "$RELEASE/media.tar.gz" | wc -l
-(cd "$RELEASE" && sha256sum before.json before.dump media.tar.gz > checksums.txt)
-```
-
-The second command must list four tables of `compare`. `pg_dump` must not be older
-than the database server **(server)**. All media are saved, not only those of
-comparisons: they share one folder.
-
-A backup counts once it could be read back. Into a second, empty database, never
-into the one in use:
-
-```bash
-createdb restore_check                     # needs the right to create databases
-pg_restore --no-owner --no-privileges --exit-on-error --dbname=restore_check "$RELEASE/before.dump"
-psql -d restore_check -Atc "select count(*) from compare_comparison"
-dropdb restore_check                       # only this copy
-```
-
-The number must be the one from step 1. Copy the folder to another machine
-**(server)**.
-
-**Go on only if** step 1 ended without an error, the backup could be read back and
-the copy exists.
-
-## 3. Comparisons after the release
-
-After the release has been merged and deployed:
-
-```bash
-git rev-parse HEAD                         # the new commit
-python manage.py migrate --check && echo "no migration is open"
-python manage.py comparison_archive --compare "$RELEASE/before.json" | tee "$RELEASE/after.txt"
-```
-
-It must end with "Unchanged". Otherwise it fails and names every comparison,
-version or image that is missing, new or different. Rights and links are printed,
-but not compared, because the release changes the rights on purpose.
-
-## 4. Rights
-
-The same output must say:
-
-```text
-rights of group Author: none
-rights of group Editor: none
-```
-
-The group Admin keeps its rights; the Studio refuses comparisons for every role
-all the same. A line "rights of account …" is a right somebody gave to a single
-account. The release leaves it alone, and it does not open anything in the Studio.
-
-If the two groups still have rights, `manage.py migrate` did not run in the
-deployment **(server)**. The groups are set whenever it runs, even without a new
-migration: `python manage.py migrate`.
-
-## 5. Old addresses and the rest of the site
-
-```bash
-addresses https://<domain>                 # every line: 410
-for path in /de/ /en/ /de/prompt-studio/ /en/prompt-studio/ /de/prompts/ /en/prompts/ /de/guides/ /de/catalog/; do
-  echo "$(curl -s -o /dev/null -w '%{http_code}' "https://<domain>$path") $path"
-done                                       # every line: 200
-curl -sL https://<domain>/sitemap.xml | grep -c /compare/       # 0
-curl -sI https://<domain>/de/prompt-studio/ | grep -i -E 'content-security-policy|cross-origin-opener'
-```
-
-If an old address still answers 200, a cache in front of the server holds it
-**(server)**: empty it for `/de/compare/` and `/en/compare/`. The last command must
-show both headers; if a proxy replaces them, the protection of the editor is weaker.
-
-## 6. Going back
-
-**When:** step 3 reports a difference nobody can explain, the site or the Prompt
-Studio fails, or old and other public pages answer with errors.
+**When:** a comparison differs and nobody can explain it, the site or the Prompt
+Studio fails, or other public pages answer with errors.
 
 1. Revert the release on `main` with a pull request. The CI deploys the revert as
    it deploys anything else. Quicker, by hand: deploy the commit in
@@ -163,8 +108,8 @@ Studio fails, or old and other public pages answer with errors.
    `compilemessages`, `collectstatic` and the restart **(server)**.
 2. `python manage.py migrate`. It has no migration to undo; it gives the groups
    Author and Editor their rights for comparisons back.
-3. `inventory compare "$RELEASE/before.json"` must say "Unchanged", and
-   `addresses https://<domain>` must give what `addresses-before.txt` says.
+3. `bash ~/release-tools/release_check.sh back https://www.mentoro-ai.com` compares
+   content, rights and addresses with the state before the release.
 
 **No data has to be restored.** The release adds no migration and writes to no
 comparison. Content edited after the release stays. `prepare_rollback`
@@ -173,11 +118,21 @@ Studio.
 
 **The backup is the last resort,** only if data were really damaged, and a
 decision of the owner: restoring it loses everything written since. Restore it into
-a new database, check that with step 3, and only then point the site to it. Keep
-the damaged database.
+a new database with a new name, check that, and only then point the site to it.
+Keep the damaged database.
 
 Prompts that visitors stored on their devices are not touched by going back. The
 old release does not read them; they work again after the next release.
 
-Keep the folder until the release is accepted. It holds unpublished texts and
-personal data: delete it afterwards, on the server and in the copy.
+When the release is accepted, delete the folder on the server and the copy.
+
+## Rehearsal
+
+`e2e/rehearse-release.sh` carries out all three steps on a developer's machine, with
+demo data, from `5962d75` (`main` before this release) to the working tree and back.
+In between it makes 16 things fail, one at a time, and checks each time that the
+script stops without "GO" and that exactly the same databases exist as before.
+Among them: the name of the trial database is taken, it cannot be created, backup,
+restore, media archive or inventory fail, the restored content differs, the backup
+was damaged later. It accepts only a PostgreSQL server on the same machine and
+follows the same rule for its own databases.

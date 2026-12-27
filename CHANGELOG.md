@@ -20,8 +20,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - the prompt list can be filtered by recommended AI tool (#24), and tool pages
   show up to six suitable prompts (#23)
 - `comparison_archive`, a command that counts, exports and compares the stored
-  comparisons, and a procedure for the release that uses it, from the inventory
-  before to going back (`docs/RELEASE_PROMPT_STUDIO.md`)
+  comparisons, and `scripts/release_check.sh`, which uses it before and after the
+  release and stops at the first error (`docs/RELEASE_PROMPT_STUDIO.md`)
 - unit tests for JavaScript (`npm test`) and browser tests of the Prompt Studio
 - MentoroAI Studio at `/de/studio/` and `/en/studio/`: one place for writing,
   translating, reviewing, publishing and version history of guides, prompts, use
