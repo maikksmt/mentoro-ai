@@ -1,0 +1,21 @@
+{% extends "studio/reference/form_base.html" %}
+{% load i18n studio %}
+{% block fields %}
+{% with form=editor.settings %}
+<div class="studio-editor-grid">
+    <div class="min-w-0 space-y-6" lang="{{ language }}">
+        {% studio_field form.term large=True %}{% studio_field form.short_definition %}
+        {% if can_save %}{% studio_field form.long_definition %}
+        {% elif form.long_definition.value %}<section class="studio-field" aria-labelledby="explanation-heading"><h2 id="explanation-heading" class="studio-label">{{ form.long_definition.label }}</h2>
+            <div class="prose reading-column richtext-body">{{ form.long_definition.value|public_html }}</div></section>{% endif %}
+    </div>
+    <aside class="studio-panel space-y-5" aria-label="{% trans "Settings" %}">
+        <div><h2 class="studio-h3">{% trans "Settings" %}</h2><p class="studio-help">{% trans "Changes are visible on the website immediately." %}</p></div>
+        {% studio_field form.category %}
+        <datalist id="glossary-topics">{% for topic in form.topics %}<option value="{{ topic }}"></option>{% endfor %}</datalist>
+        {% studio_field form.slug %}{% studio_field form.translation_of %}
+        {% with other=form.link_suggestion %}{% if other %}<p class="studio-help" data-link-suggestion>{% blocktrans with term=other.term language=other.language|language_label %}“{{ term }}” ({{ language }}) has the same address and is not linked yet.{% endblocktrans %}</p>{% endif %}{% endwith %}
+    </aside>
+</div>
+{% endwith %}
+{% endblock %}

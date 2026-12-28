@@ -1,35 +1,34 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block content %}
-    <div class="max-w-4xl mx-auto">
+    <div class="max-w-5xl mx-auto">
         {% trans "AI Glossary" as page_title %}
         {% trans "Explanations of terms from the broad field of AI" as page_lead %}
         {% include "partials/_page_head.html" with kind="glossary" title=page_title lead=page_lead %}
 
-        {# htmx suggests terms while typing; without it the form simply searches. #}
-        <form role="search" method="get" action="{% url 'glossary:list' %}" class="search-field">
+        {% comment %}
+            An ordinary form. With htmx the results follow while typing: a new
+            request replaces one that is still running, and pressing the button
+            always loads the whole page, also when htmx does not answer.
+        {% endcomment %}
+        <form role="search" method="get" action="{% url 'glossary:list' %}" class="search-field glossary-search"
+              hx-get="{% url 'glossary:list' %}" hx-target="#glossary-results" hx-sync="this:replace" hx-history="false"
+              hx-trigger="input changed delay:250ms from:#glossary-search, change from:#glossary-topic"
+              hx-indicator="#glossary-results">
             <label for="glossary-search" class="sr-only">{% trans "Search term..." %}</label>
             <input type="search" id="glossary-search" name="q" value="{{ q }}" class="input" autocomplete="off"
-                   placeholder="{% trans "Search term..." %}"
-                   hx-get="{% url 'glossary:autocomplete' %}" hx-trigger="keyup changed delay:250ms, input"
-                   hx-target="#live-results" hx-swap="innerHTML">
+                   maxlength="100" placeholder="{% trans "Search term..." %}">
+            {% if glossary.topics %}
+                <label for="glossary-topic" class="sr-only">{% trans "Topic" %}</label>
+                <select id="glossary-topic" name="category" class="select">
+                    <option value="">{% trans "All topics" %}</option>
+                    {% for topic in glossary.topics %}<option value="{{ topic.key }}"{% if topic.key == category %} selected{% endif %}>{{ topic.name }} ({{ topic.count }})</option>{% endfor %}
+                </select>
+            {% endif %}
             <button type="submit" class="btn btn-primary">{% trans "Search" %}</button>
         </form>
-        <div id="live-results" class="mt-2 max-w-xl empty:hidden" aria-live="polite"></div>
 
-        <nav class="letter-nav" aria-label="{% trans "Terms by letter" %}">
-            <a href="{% url 'glossary:list' %}" {% if not letter %}aria-current="true"{% endif %}
-               aria-label="{% trans "Show all terms" %}">{% trans "All" %}</a>
-            {% for L in letters %}
-                <a href="{% url 'glossary:list' %}?letter={{ L }}" {% if letter == L %}aria-current="true"{% endif %}
-                   aria-label="{% trans "Show terms with letter " %}{{ L }}">{{ L }}</a>
-            {% endfor %}
-        </nav>
-
-        <div id="full-list">
-            {% include "glossary/glossary_results.html" with terms=terms %}
-        </div>
-
-        {% include "partials/pagination.html" with query=q %}
+        <div id="glossary-status" class="glossary-status" role="status">{% include "glossary/_status.html" %}</div>
+        <div id="glossary-results">{% include "glossary/_results.html" %}</div>
     </div>
 {% endblock %}

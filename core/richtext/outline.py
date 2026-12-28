@@ -43,6 +43,8 @@ RESERVED_IDS = frozenset(
         "mobile-nav-menu",
         "mobile-nav-scrim",
         "mobile-nav-trigger",
+        "more-about-term",
+        "related-terms",
         "toast-container",
         # Not an element: every browser scrolls to the start of the page.
         "top",

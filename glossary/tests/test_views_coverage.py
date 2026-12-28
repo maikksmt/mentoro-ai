@@ -1,6 +1,5 @@
 """
-Coverage-Schritt 3: behavioral tests for glossary/views.py - list, detail,
-autocomplete and the (currently unrouted, see GlossaryApiViewTests) API view.
+Coverage-Schritt 3: behavioral tests for glossary/views.py - list and detail.
 
 Language isolation: every test that depends on the active Django language
 enters via a real request to a language-prefixed URL ("/en/glossary/...",
@@ -13,16 +12,11 @@ relying on reverse() to render its German translation under a shuffled run
 order). TestCase (below) resets to the project default in tearDown so this
 module never leaks language state to tests that run after it.
 """
-import json
-
 from django.conf import settings
-from django.test import RequestFactory
 from django.test import TestCase as DjangoTestCase
-from django.urls import reverse
 from django.utils import timezone, translation
 
 from glossary.models import GlossaryTerm
-from glossary.views import GlossaryApiView
 
 
 class TestCase(DjangoTestCase):
@@ -131,13 +125,13 @@ class GlossaryListViewSearchTests(TestCase):
 class GlossaryListViewPaginationTests(TestCase):
     @classmethod
     def setUpTestData(cls):
-        for i in range(35):
+        for i in range(55):
             make_term(f"Term {i:02d}", f"term-{i:02d}", "en")
 
-    def test_first_page_has_thirty_items(self):
+    def test_first_page_has_fifty_items(self):
         resp = self.client.get("/en/glossary/")
         self.assertEqual(resp.status_code, 200)
-        self.assertEqual(len(resp.context["terms"]), 30)
+        self.assertEqual(len(resp.context["terms"]), 50)
         self.assertTrue(resp.context["page_obj"].has_next())
 
     def test_second_page_has_remaining_items(self):
@@ -250,92 +244,3 @@ class GlossaryDetailViewContextTests(TestCase):
         seo = resp.context["seo"]
         x_default = next(a for a in seo.alternates if a.lang == "x-default")
         self.assertEqual(x_default.url, seo.canonical)
-
-
-class GlossaryAutocompleteViewTests(TestCase):
-    @classmethod
-    def setUpTestData(cls):
-        cls.token_term = make_term("Token", "token", "en")
-        cls.embedding_term = make_term("Embedding", "embedding", "en")
-
-    def test_query_below_min_length_returns_empty_response(self):
-        resp = self.client.get(reverse("glossary:autocomplete"), {"q": "t"})
-        self.assertEqual(resp.status_code, 200)
-        self.assertEqual(resp.content, b"")
-
-    def test_valid_query_returns_html_fragment_with_hit(self):
-        resp = self.client.get(reverse("glossary:autocomplete"), {"q": "Token"})
-        self.assertEqual(resp.status_code, 200)
-        self.assertIn(b"Token", resp.content)
-
-    def test_valid_query_no_hits_shows_no_hits_message(self):
-        resp = self.client.get(reverse("glossary:autocomplete"), {"q": "zzz-nomatch"})
-        self.assertIn(b"No hits.", resp.content)
-
-    def test_letter_filter_narrows_results(self):
-        resp = self.client.get(reverse("glossary:autocomplete"), {"q": "em", "letter": "E"})
-        html = resp.content.decode()
-        self.assertIn("Embedding", html)
-
-    def test_json_format_returns_structured_results(self):
-        resp = self.client.get(reverse("glossary:autocomplete"), {"q": "Token", "format": "json"})
-        self.assertEqual(resp["Content-Type"], "application/json")
-        data = resp.json()
-        self.assertEqual(len(data["results"]), 1)
-        self.assertEqual(data["results"][0]["slug"], "token")
-
-
-class GlossaryApiViewTests(TestCase):
-    """GlossaryApiView (glossary/views.py) has no registered URL anywhere in
-    the project (confirmed via a project-wide grep) - it is dispatched here
-    directly through RequestFactory + as_view(), exactly how Django's own
-    generic View class is meant to be exercised, since there is no URL to
-    reach it through. This is a documentation finding, not a bug: no
-    production change was made (URLs are out of scope for this slice)."""
-
-    @classmethod
-    def setUpTestData(cls):
-        cls.terms = [make_term(f"Api Term {i}", f"api-term-{i}", "en") for i in range(5)]
-
-    def _get(self, **params):
-        request = RequestFactory().get("/whatever/", params)
-        resp = GlossaryApiView.as_view()(request)
-        return json.loads(resp.content)
-
-    def test_default_limit_and_offset(self):
-        data = self._get()
-        self.assertEqual(data["limit"], 50)
-        self.assertEqual(data["offset"], 0)
-        self.assertEqual(data["count"], 5)
-        self.assertEqual(len(data["results"]), 5)
-
-    def test_limit_is_clamped_to_max_200(self):
-        data = self._get(limit=9999)
-        self.assertEqual(data["limit"], 200)
-
-    def test_limit_below_one_is_clamped_to_one(self):
-        data = self._get(limit=0)
-        self.assertEqual(data["limit"], 1)
-
-    def test_invalid_limit_falls_back_to_default(self):
-        data = self._get(limit="not-a-number")
-        self.assertEqual(data["limit"], 50)
-
-    def test_negative_offset_falls_back_to_zero(self):
-        data = self._get(offset=-5)
-        self.assertEqual(data["offset"], 0)
-
-    def test_invalid_offset_falls_back_to_zero(self):
-        data = self._get(offset="not-a-number")
-        self.assertEqual(data["offset"], 0)
-
-    def test_search_query_filters_results(self):
-        data = self._get(q="Api Term 2")
-        self.assertEqual(data["count"], 1)
-        self.assertEqual(data["results"][0]["slug"], "api-term-2")
-
-    def test_letter_filter_narrows_results(self):
-        make_term("Zebra Term", "zebra-term", "en")
-        data = self._get(letter="Z")
-        self.assertEqual(data["count"], 1)
-        self.assertEqual(data["results"][0]["slug"], "zebra-term")

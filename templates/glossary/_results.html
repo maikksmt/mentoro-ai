@@ -1,0 +1,43 @@
+{# What changes with search and filters. As an answer to htmx it brings the status line along. #}
+{% load i18n search_extras text_extras %}
+<nav class="letter-nav" aria-label="{% trans "Terms by letter" %}">
+    <a href="{% url 'glossary:list' %}{% if q or category %}{{ glossary.url_without_letter }}{% endif %}"{% if not letter %} aria-current="true"{% endif %}
+       aria-label="{% trans "All letters" %}">{% trans "All" %}</a>
+    {% for entry in glossary.letters %}
+        {% if entry.count or entry.name == letter %}<a href="{% url 'glossary:list' %}{{ entry.url }}"{% if entry.name == letter %} aria-current="true"{% endif %}{% if entry.name|length > 1 %} class="is-wide"{% endif %}
+           aria-label="{% trans "Show terms with letter " %}{{ entry.name }}">{{ entry.name }}</a>
+        {% else %}<span aria-hidden="true"{% if entry.name|length > 1 %} class="is-wide"{% endif %}>{{ entry.name }}</span>{% endif %}
+    {% endfor %}
+</nav>
+
+{% if groups %}
+    {% for name, terms in groups %}
+        <section class="term-group" aria-labelledby="letter-{{ name }}">
+            <h2 id="letter-{{ name }}">{{ name }}</h2>
+            <ul class="term-list">
+                {% for term in terms %}<li><a href="{% url 'glossary:detail' term.slug %}">{{ term.term }}</a><p>{{ term.short_definition|summarize }}</p></li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endfor %}
+{% elif terms %}
+    <h2 class="sr-only">{% trans "Search results" %}</h2>
+    <ul class="term-list border-t border-base-300 pt-2">
+        {% with query=glossary.answer.answered_query %}
+            {% for term in terms %}<li><a href="{% url 'glossary:detail' term.slug %}">{{ term.term|mark_words:query }}</a><div><p>{{ term.short_definition|summarize|mark_words:query }}</p>{% if term.excerpt %}<p class="term-excerpt">{{ term.excerpt|mark_words:query }}</p>{% endif %}</div></li>
+            {% endfor %}
+        {% endwith %}
+    </ul>
+{% else %}
+    <div class="empty-state">
+        <p>{% if q %}{% blocktrans with query=q %}No hits for “{{ query }}”.{% endblocktrans %} {% trans "Try another search term or use fewer words." %}{% else %}{% trans "No hits." %}{% endif %}</p>
+        <div class="flex flex-wrap justify-center gap-2">
+            {% if q and category %}<a href="{% url 'glossary:list' %}{{ glossary.url_without_topic }}" class="btn btn-outline">{% trans "Search all topics" %}</a>
+            {% elif q and letter %}<a href="{% url 'glossary:list' %}{{ glossary.url_without_letter }}" class="btn btn-outline">{% trans "All letters" %}</a>{% endif %}
+            {% if q %}<a href="{% url 'search:results' %}?q={{ q|urlencode:'' }}" class="btn btn-outline">{% trans "Search all of MentoroAI" %}</a>{% endif %}
+        </div>
+    </div>
+{% endif %}
+
+{% include "partials/pagination.html" with query=q %}
+{% if is_update %}<div id="glossary-status" hx-swap-oob="innerHTML">{% include "glossary/_status.html" %}</div>{% endif %}

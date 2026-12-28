@@ -7,11 +7,13 @@ from dataclasses import dataclass
 
 from django import forms
 from django.core.exceptions import BadRequest
+from django.db.models import Count
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from taggit.models import Tag
 
 from catalog.models import AffiliateProgram, Category, PricingTier, Tool
+from glossary.explanation import readable_entities, same_content, with_paragraphs
 from glossary.models import GlossaryTerm
 from studio.forms.content import read_keys, translation_row
 from studio.forms.fields import (
@@ -309,16 +311,22 @@ class GlossaryForm(StyledModelForm):
             "short_definition": _("Short definition"),
             "long_definition": _("Detailed explanation"),
         }
-        help_texts = {"slug": SLUG_HELP}  # noqa: RUF012
+        help_texts = {  # noqa: RUF012
+            "slug": SLUG_HELP,
+            "category": _("Readers can filter by it. Choose an existing topic if one fits."),
+            "short_definition": _("One sentence without formatting. It appears in the list, in search results and at the top of the page."),
+        }
         widgets = {  # noqa: RUF012
+            "category": forms.TextInput(attrs={"list": "glossary-topics", "autocomplete": "off"}),
             "short_definition": forms.Textarea(attrs={"rows": 3}),
-            "long_definition": forms.Textarea(attrs={"rows": 12}),
+            "long_definition": RichTextWidget(),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["slug"].required = False
         term = self.instance
+        self._stored_explanation = term.long_definition
         taken = GlossaryTerm.objects.filter(language=term.language).exclude(
             translation_group=term.translation_group
         ).values("translation_group")
@@ -329,6 +337,32 @@ class GlossaryForm(StyledModelForm):
             translation_group=term.translation_group
         ).exclude(language=term.language).first()
         self.initial["translation_of"] = self.linked and self.linked.pk
+        # Terms from before the editor have sentences without a paragraph. The
+        # editor would add the paragraphs anyway.
+        self.initial["long_definition"] = with_paragraphs(term.long_definition)
+
+    @property
+    def topics(self) -> list[str]:
+        """What the other terms in this language use, most frequent first."""
+        return list(
+            GlossaryTerm.objects.filter(language=self.instance.language).exclude(category="")
+            .order_by().values("category").annotate(uses=Count("pk"))
+            .order_by("-uses", "category").values_list("category", flat=True)
+        )
+
+    @property
+    def link_suggestion(self) -> GlossaryTerm | None:
+        """A term with the same address that nobody has linked so far."""
+        if self.linked is not None or not self.instance.slug:
+            return None
+        return self.fields["translation_of"].queryset.filter(slug=self.instance.slug).first()
+
+    def clean_long_definition(self):
+        """Online at once, so the rules for public texts apply. Text the
+        editor only wrote down differently stays as it is stored."""
+        before = self.initial["long_definition"]
+        value = clean_public_richtext(self.cleaned_data["long_definition"].replace("\r\n", "\n"), before)
+        return self._stored_explanation if same_content(value, before) else readable_entities(value)
 
     def _link(self, other):
         """Join the chosen term's group, or leave the shared one."""

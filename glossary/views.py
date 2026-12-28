@@ -1,49 +1,90 @@
+from urllib.parse import urlsplit
+
 from django.conf import settings
-from django.db.models import Q
-from django.http import HttpResponse, JsonResponse
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
-from django.template.loader import render_to_string
 from django.urls import reverse
+from django.utils.cache import patch_vary_headers
+from django.utils.functional import cached_property
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import get_language, override
 from django.utils.translation import gettext as _
-from django.views.generic import DetailView, ListView, View
+from django.views.generic import DetailView, ListView
 
 from core.seo.types import AltHref
-from core.seo.utils import absolute_url, get_og_image, localized_alternates, seo_text
+from core.seo.utils import absolute_url, get_og_image, localized_alternates
+from core.text import summarize_html, visible_text
 from core.views import SeoMixin
+from search.snippets import build_search_snippet
 
+from .browse import Glossary, by_letter
+from .explanation import explanation_html
 from .models import GlossaryTerm
+from .names import topic_key, topic_name
+from .related import history_chapters, pages_about, related_terms
+
+#: About as much as search engines show.
+DESCRIPTION_LENGTH = 155
 
 
 class GlossaryListView(SeoMixin, ListView):
-    model = GlossaryTerm
+    """
+    The glossary, with search, topic and letter.
+
+    While somebody types, htmx asks for the same address and gets the part of
+    the page that changes. There is no second search with rules of its own.
+    """
+
     template_name = "glossary/glossary_list.html"
+    results_template_name = "glossary/_results.html"
     context_object_name = "terms"
-    paginate_by = 30
+    paginate_by = 50
+
+    @cached_property
+    def glossary(self) -> Glossary:
+        values = self.request.GET
+        return Glossary(
+            get_language() or "en",
+            q=values.get("q", ""), category=values.get("category", ""), letter=values.get("letter", ""),
+        )
+
+    @property
+    def is_update(self) -> bool:
+        headers = self.request.headers
+        return headers.get("HX-Request") == "true" and headers.get("HX-History-Restore-Request") != "true"
 
     def get_queryset(self):
-        lang = get_language() or "en"
-        q = (self.request.GET.get("q") or "").strip()
-        letter = (self.request.GET.get("letter") or "").strip()
-        qs = GlossaryTerm.objects.filter(language=lang)
-        if letter:
-            qs = qs.filter(term__istartswith=letter)
+        return self.glossary.results
 
-        if q:
-            qs = qs.filter(
-                Q(term__icontains=q)
-                | Q(short_definition__icontains=q)
-                | Q(long_definition__icontains=q)
-                | Q(category__icontains=q)
-            )
+    def get_template_names(self):
+        return [self.results_template_name if self.is_update else self.template_name]
 
-        return qs.order_by("term", "pk")
+    def render_to_response(self, context, **kwargs) -> HttpResponse:
+        response = super().render_to_response(context, **kwargs)
+        # One address, two answers: no cache may confuse them.
+        patch_vary_headers(response, ["HX-Request"])
+        if self.is_update:
+            query = self.glossary.url()
+            response["HX-Replace-Url"] = self.request.path + (query if query != "?" else "")
+        return response
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        lang = get_language()
+        glossary = self.glossary
+        terms = self._terms_on(ctx["page_obj"])
+        ctx.update(
+            glossary=glossary,
+            terms=terms,
+            groups=[] if glossary.is_searching else by_letter(terms),
+            is_update=self.is_update,
+            q=glossary.q,
+            letter=glossary.letter,
+            category=glossary.category,
+        )
+        if self.is_update:
+            return ctx
+
         canonical = absolute_url(self.request.path)
-        alts = localized_alternates(self.request, "glossary:list")
         title = _("AI glossary")
         description = _(
             "Understand key terms in AI, machine learning and data science with clear, beginner-friendly definitions."
@@ -53,7 +94,7 @@ class GlossaryListView(SeoMixin, ListView):
             title=title,
             description=description,
             canonical=canonical,
-            alternates=alts,
+            alternates=localized_alternates(self.request, "glossary:list"),
             og_image=get_og_image(),
             json_ld={
                 "@context": "https://schema.org",
@@ -61,13 +102,34 @@ class GlossaryListView(SeoMixin, ListView):
                 "name": title,
                 "description": description,
                 "url": canonical,
-                "inLanguage": lang,
+                "inLanguage": glossary.language,
             },
         )
-        ctx["q"] = (self.request.GET.get("q") or "").strip()
-        ctx["letter"] = (self.request.GET.get("letter") or "").strip()
-        ctx["letters"] = [chr(c) for c in range(ord("A"), ord("Z") + 1)]
         return ctx
+
+    def _terms_on(self, page) -> list[GlossaryTerm]:
+        """The terms of one page. Explanations are loaded only where a search
+        found something in them that the short definition does not show."""
+        pks = [entry.pk for entry in page.object_list]
+        found = GlossaryTerm.objects.only("term", "slug", "short_definition", "category").in_bulk(pks)
+        terms = [found[pk] for pk in pks if pk in found]
+        if answer := self.glossary.answer:
+            query = answer.answered_query
+            named = {match.pk for match in answer.terms if match.tier}
+            hidden = [
+                term.pk for term in terms
+                if term.pk not in named and not _shows(term.short_definition, query.words)
+            ]
+            texts = dict(GlossaryTerm.objects.filter(pk__in=hidden).values_list("pk", "long_definition")) if hidden else {}
+            for pk, text in texts.items():
+                if _shows(visible_text(text), query.words):
+                    found[pk].excerpt = build_search_snippet(text, query=query, max_length=140)
+        return terms
+
+
+def _shows(text: str, words) -> bool:
+    folded = text.casefold()
+    return any(word.casefold() in folded for word in words)
 
 
 class GlossaryDetailView(SeoMixin, DetailView):
@@ -84,167 +146,69 @@ class GlossaryDetailView(SeoMixin, DetailView):
     def get_object(self, queryset=None):
         if queryset is None:
             queryset = self.get_queryset()
-
-        slug = self.kwargs.get(self.slug_url_kwarg)
-        return get_object_or_404(queryset, slug=slug)
+        return get_object_or_404(queryset, slug=self.kwargs.get(self.slug_url_kwarg))
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        obj: GlossaryTerm = ctx["term"]
-        lang = get_language()
-        title = f"{obj.term} · MentoroAI"
-        if obj.long_definition:
-            desc_source = obj.long_definition
-        else:
-            desc_source = f"{obj.term} · {obj.short_definition}"
-        desc = seo_text(desc_source)[:155]
-        canonical = absolute_url(self.request.path)
-        og_img = getattr(obj, "hero_image_url", None)
-        term = obj
-        siblings = (
+        term: GlossaryTerm = self.object
+        siblings = list(
             GlossaryTerm.objects
             .filter(translation_group=term.translation_group)
             .exclude(pk=term.pk)
             .only("language", "slug")
         )
-
-        lang_to_slug = {term.language: term.slug}
-        for s in siblings:
-            lang_to_slug[s.language] = s.slug
-
-        alts: list[AltHref] = []
-        for code, lang_name in settings.LANGUAGES:
-            slug = lang_to_slug.get(code)
-            if not slug:
-                continue
-            with override(code):
-                path = reverse("glossary:detail", kwargs={"slug": slug})
-                alts.append(AltHref(lang=code, url=absolute_url(path)))
-
-        default_lang = getattr(settings, "LANGUAGE_CODE", None)
-        xdefault_alt = next((a for a in alts if a.lang == default_lang), None)
-        if xdefault_alt:
-            alts.append(AltHref(lang="x-default", url=xdefault_alt.url))
-        else:
-            # absolute Notfall-Variante
-            alts.append(AltHref(lang="x-default", url=canonical))
-        json_ld = {
-            "@context": "https://schema.org",
-            "@type": "DefinedTerm",
-            "name": obj.term,
-            "description": desc,
-            "url": canonical,
-            "inLanguage": lang,
-            "inDefinedTermSet": absolute_url(reverse("glossary:list")),
-        }
-        slug = getattr(obj, "slug", None)
-        if slug:
-            json_ld["termCode"] = slug
-        if og_img:
-            json_ld["image"] = [og_img]
-
+        definition = visible_text(term.short_definition)
+        description = summarize_html(term.long_definition, DESCRIPTION_LENGTH) or f"{term.term} · {definition}"
+        canonical = absolute_url(self.request.path)
+        list_url = reverse("glossary:list")
         ctx["seo"] = self.build_seo(
             self.request,
-            title=title,
-            description=desc,
+            title=f"{term.term} · MentoroAI",
+            description=description,
             canonical=canonical,
-            og_image=get_og_image(og_img),
-            alternates=alts,
-            json_ld=json_ld,
+            og_image=get_og_image(),
+            alternates=self._alternates(siblings, canonical),
+            json_ld={
+                "@context": "https://schema.org",
+                "@type": "DefinedTerm",
+                "name": term.term,
+                "description": definition,
+                "url": canonical,
+                "inLanguage": term.language,
+                "inDefinedTermSet": {
+                    "@type": "DefinedTermSet", "name": _("AI glossary"), "url": absolute_url(list_url),
+                },
+                "termCode": term.slug,
+            },
         )
-        term = self.object
-        siblings = (
-            GlossaryTerm.objects
-            .filter(translation_group=term.translation_group)
-            .exclude(pk=term.pk).only("language", "slug"))
-        ctx["alt_lang_terms"] = siblings
+        ctx.update(
+            alt_lang_terms=siblings,
+            back_url=self._back_url(list_url),
+            explanation=explanation_html(term.long_definition),
+            topic=topic_name(term.category),
+            topic_key=topic_key(term.category),
+            related_terms=related_terms(term),
+            pages=pages_about(term),
+            chapters=history_chapters(term),
+        )
         return ctx
 
+    def _alternates(self, siblings, canonical) -> list[AltHref]:
+        slugs = {row.language: row.slug for row in (*siblings, self.object)}
+        alternates = []
+        for code, _name in settings.LANGUAGES:
+            if code in slugs:
+                with override(code):
+                    path = reverse("glossary:detail", kwargs={"slug": slugs[code]})
+                alternates.append(AltHref(lang=code, url=absolute_url(path)))
+        default = next((row.url for row in alternates if row.lang == settings.LANGUAGE_CODE), canonical)
+        return [*alternates, AltHref(lang="x-default", url=default)]
 
-class GlossaryAutocompleteView(View):
-    """
-    HTMX-Endpoint: liefert nur das Result-Fragment (HTML),
-    damit das Suchergebnis live unter dem Input erscheint.
-    """
-    template_name = "glossary/glossary_results.html"
-    context_object_name = "terms"
-    MIN_QUERY_LENGTH = 2
-
-    def get(self, request, *args, **kwargs):
-        lang = get_language() or "en"
-        q = (request.GET.get("q") or "").strip()
-        letter = (request.GET.get("letter") or "").strip()
-        if len(q) < self.MIN_QUERY_LENGTH:
-            return HttpResponse("")
-        qs = GlossaryTerm.objects.filter(language=lang)
-        if letter:
-            qs = qs.filter(term__istartswith=letter)
-        if q:
-            qs = qs.filter(Q(term__icontains=q) | Q(short_definition__icontains=q)).order_by("term")
-
-        html = render_to_string(self.template_name, {"terms": qs[:20], "compact": True}, request=request)
-        if (request.GET.get("format") or "").lower() == "json":
-            data = [
-                {
-                    "id": t.id,
-                    "term": t.term,
-                    "slug": t.slug,
-                    "short_definition": t.short_definition,
-                    "category": t.category,
-                    "language": t.language,
-                    "updated_at": t.updated_at.isoformat() if hasattr(t, "updated_at") and t.updated_at else None,
-                }
-                for t in qs[:50]
-            ]
-            return JsonResponse({"results": data})
-        return HttpResponse(html)
-
-
-class GlossaryApiView(View):
-
-    def get(self, request):
-        lang = get_language() or "en"
-        q = (request.GET.get("q") or "").strip()
-        letter = (request.GET.get("letter") or "").strip()
-        try:
-            limit = min(max(int(request.GET.get("limit", 50)), 1), 200)
-        except ValueError:
-            limit = 50
-        try:
-            offset = max(int(request.GET.get("offset", 0)), 0)
-        except ValueError:
-            offset = 0
-
-        qs = GlossaryTerm.objects.filter(language=lang)
-        if letter:
-            qs = qs.filter(term__istartswith=letter)
-        if q:
-            qs = qs.filter(
-                Q(term__icontains=q)
-                | Q(short_definition__icontains=q)
-                | Q(long_definition__icontains=q)
-                | Q(category__icontains=q)
-            )
-        total = qs.count()
-        rows = qs.order_by("term")[offset: offset + limit]
-
-        data = [
-            {
-                "term": r.term,
-                "slug": r.slug,
-                "short_definition": r.short_definition,
-                "category": r.category,
-                "language": r.language,
-                "updated_at": r.updated_at.isoformat(),
-            }
-            for r in rows
-        ]
-
-        return JsonResponse(
-            {
-                "count": total,
-                "limit": limit,
-                "offset": offset,
-                "results": data,
-            }
-        )
+    def _back_url(self, list_url: str) -> str:
+        """The glossary as the reader left it: search, filters and page."""
+        referrer = self.request.headers.get("Referer", "")
+        if url_has_allowed_host_and_scheme(referrer, {self.request.get_host()}):
+            parts = urlsplit(referrer)
+            if parts.path == list_url and parts.query:
+                return f"{list_url}?{parts.query}"
+        return list_url

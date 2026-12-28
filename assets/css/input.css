@@ -1458,14 +1458,56 @@ dl mark {
     color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
 }
 
-.letter-nav {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(2.5rem, 1fr));
-    gap: 0.25rem;
-    margin-block: 1rem 1.5rem;
+/* The glossary: search and topic in one line, then the letters, then terms and
+   definitions side by side like in a printed dictionary. */
+.glossary-search {
+    max-width: none;
 }
 
-.letter-nav a {
+.glossary-search .input {
+    flex: 1 1 14rem;
+}
+
+.glossary-search .select {
+    flex: 1 1 11rem;
+    width: auto;
+    min-width: 0;
+    height: 3rem;
+    font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+    .glossary-search .select {
+        flex: 0 1 17rem;
+    }
+}
+
+.glossary-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.75rem;
+    min-height: 2.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+    overflow-wrap: anywhere;
+}
+
+/* Only an answer that takes a while is worth a signal. */
+#glossary-results.htmx-request {
+    opacity: 0.55;
+    transition: opacity 150ms ease 250ms;
+}
+
+.letter-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2rem, 1fr));
+    gap: 0.125rem;
+    margin-block: 0.25rem 1rem;
+}
+
+.letter-nav > * {
     display: grid;
     place-items: center;
     min-height: 2.5rem;
@@ -1473,8 +1515,17 @@ dl mark {
     font-weight: 500;
 }
 
-.letter-nav a:first-child {
+.letter-nav > :is(.is-wide, :first-child) {
     grid-column: span 2;
+}
+
+.letter-nav a {
+    color: var(--color-primary);
+}
+
+.letter-nav span {
+    font-weight: 400;
+    color: color-mix(in oklab, var(--color-base-content) 45%, transparent);
 }
 
 .letter-nav a:hover {
@@ -1486,18 +1537,78 @@ dl mark {
     color: var(--color-primary-content);
 }
 
-.term-list > li + li {
+.term-group {
     border-top: 1px solid var(--color-base-300);
+    padding-block: 0.5rem;
+}
+
+.term-group > h2 {
+    padding-inline: 0.5rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 2.25rem;
+}
+
+.term-list > li {
+    position: relative;
+    padding: 0.5rem;
+    border-radius: var(--radius-selector);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
+.term-list > li:hover {
+    background-color: var(--color-base-200);
 }
 
 .term-list a {
-    display: block;
-    padding: 0.875rem 0.5rem;
-    border-radius: var(--radius-selector);
+    font-weight: 600;
 }
 
-.term-list a:hover {
-    background-color: var(--color-base-200);
+.term-list > li:hover a {
+    text-decoration: underline;
+}
+
+/* The whole line leads to the term, its name alone is the link. */
+.term-list a::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    content: "";
+}
+
+.term-list a:focus-visible {
+    outline: none;
+}
+
+.term-list a:focus-visible::after {
+    outline: 2px solid var(--color-primary);
+}
+
+.term-list p {
+    font-size: 0.9375rem;
+    color: color-mix(in oklab, var(--color-base-content) 82%, transparent);
+}
+
+.term-list .term-excerpt {
+    margin-top: 0.125rem;
+    font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+    .term-group {
+        display: grid;
+        grid-template-columns: 2.75rem minmax(0, 1fr);
+    }
+
+    .term-list > li {
+        display: grid;
+        grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+        column-gap: 1.5rem;
+        align-items: baseline;
+    }
 }
 
 .pagination-shell .join {
@@ -1555,6 +1666,33 @@ dl mark {
 
 .detail-section > .section-title {
     margin-bottom: 1rem;
+}
+
+/* A glossary term: the definition is the answer, everything below is more. */
+.term-title {
+    margin-block: 0.25rem 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
+.reading-column .term-definition {
+    margin-block: 1.25rem 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--color-primary);
+    font-weight: 500;
+}
+
+.term-section {
+    max-width: calc(60ch * 1.0625);
+    margin: 2.5rem auto 0;
+}
+
+.term-section .term-list {
+    margin: 0.5rem -0.5rem 0;
+}
+
+.term-list.is-stacked > li {
+    display: block;
 }
 
 /* Text with a table of contents: beside the text where there is room, folded
