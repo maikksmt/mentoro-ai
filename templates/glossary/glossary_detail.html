@@ -38,7 +38,7 @@
         <section class="term-section" aria-labelledby="more-about-term">
             <h2 id="more-about-term" class="section-title">{% trans "More about this on MentoroAI" %}</h2>
             <ul class="term-list is-stacked">
-                {% for page in pages %}<li><a href="{{ page.url }}">{{ page.title }}</a><p>{% if page.kind == "guide" %}{% trans "Guide" %}{% elif page.kind == "prompt" %}{% trans "Prompt" %}{% else %}{% trans "Use case" %}{% endif %}</p></li>
+                {% for page in pages %}<li><a href="{{ page.url }}">{{ page.title }}</a><p>{% if page.kind == "guide" %}{% trans "Guide" %}{% elif page.kind == "prompt" %}{% trans "Prompt" %}{% else %}{% trans "Practical Example" %}{% endif %}</p></li>
                 {% endfor %}
                 {% for chapter in chapters %}<li><a href="{{ chapter.url }}">{{ chapter.title }}</a><p>{% trans "History of AI" %}, {{ chapter.period }}</p></li>
                 {% endfor %}

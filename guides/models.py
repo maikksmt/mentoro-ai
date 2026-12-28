@@ -50,7 +50,7 @@ class GuideQuerySet(EditorialQuerySet):
         Prompt.objects.visible_in_language() from Beta 8.8). Introduced in
         Beta 8.9a for get_latest_items() ("Aktuelle Inhalte") only; extended
         in Beta 8.10 to also back GuideListView, GuideDetailView,
-        related_guides() and the guides_count inventory figure, so all
+        core.connections and the guides_count inventory figure, so all
         public Guide surfaces share one strict, language- and status-correct
         query (see Beta 8.10 report for the confirmed 404/500/wrong-language
         detail-page bugs this closes).

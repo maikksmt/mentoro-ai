@@ -12,7 +12,7 @@ from core.editorial_schedule import publish_due
 
 
 class Command(BaseCommand):
-    help = "Publishes approved guides, prompts and use cases whose planned date has come."
+    help = "Publishes approved guides, prompts and practical examples whose planned date has come."
 
     def handle(self, **options):
         outcome = publish_due()

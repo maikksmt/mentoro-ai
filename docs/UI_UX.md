@@ -13,9 +13,9 @@ Design rules are in [`../DESIGN.md`](../DESIGN.md), users and purpose in
 | Frame | header with language and account menu, mobile menu, footer, messages, preview banner | `base.html`, `partials/_nav_links.html`, `partials/_language_menu.html`, `partials/_user_menu.html` |
 | Entrance | home, "What can I find on MentoroAI?" | `content/` |
 | Topic page | the history of AI: timeline, eight chapters, diagrams, sources ([AI_HISTORY.md](AI_HISTORY.md)) | `content/ai_history/` |
-| Lists | guides, prompts, tools (search, free tier, categories), use cases, glossary (search, letters, topics), search results | `*/…_list.html`, `search/results.html` |
+| Lists | guides, prompts, tools (search, free tier, categories), practical examples, glossary (search, letters, topics), search results | `*/…_list.html`, `search/results.html` |
 | Prompt Studio | create, improve, templates | `prompt_studio/`, `prompts/`, `partials/_prompt_studio_nav.html`, `static/js/prompt-studio/` |
-| Details | guide with sections, prompt, tool, use case, glossary term | `*/…_detail.html` |
+| Details | guide with sections, prompt, tool, practical example, glossary term | `*/…_detail.html` |
 | Account | sign in, sign up (open and closed), overview, e-mail, passwords, connections, confirmations | `account/`, `socialaccount/` |
 | Newsletter | subscribe, confirm, unsubscribe, results | `newsletter/` |
 | Legal | legal notice, privacy, cookies, terms, copyright | `legal/` |
@@ -81,7 +81,7 @@ Relevance: **A** blocks or misleads, **B** costs time or trust, **C** polish.
 | 27 | The glossary showed two lists while searching, with different rules | readers | A | one search and one list ([`GLOSSARY.md`](GLOSSARY.md)) |
 
 Suggestions that change what the product does, and were therefore left alone:
-search and filters on the lists of guides, prompts and use cases; a level (beginner, advanced) for guides; an explanation of the tool
+search and filters on the lists of guides, prompts and practical examples; a level (beginner, advanced) for guides; an explanation of the tool
 ratings; public pricing plans; drawn icons instead of emoji in the blueprints; a
 shorter "What can I find" page.
 

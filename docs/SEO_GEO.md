@@ -62,14 +62,14 @@ identifiers (`/#organization`, `/#website`) to which everything else refers.
 | Page | Type | Effect at Google |
 |---|---|---|
 | All | `Organization`, `WebSite`, `BreadcrumbList` | breadcrumbs documented, organisation documented |
-| Guides, use cases, AI history | `Article` | documented |
+| Guides, practical examples, AI history | `Article` | documented |
 | Tools | `WebPage` about a `SoftwareApplication` | none: a rich result needs price and rating |
 | Glossary, terms | `DefinedTermSet`, `DefinedTerm` | none, semantic only |
 | About MentoroAI | `AboutPage` about the `Organization` | none, semantic only |
 | Overviews | `CollectionPage` with `ItemList` | none, semantic only |
 
 - Only what the page shows. No ratings, reviews, qualifications or authors we do not have.
-- The stored `rating` of tools has no published method and therefore stays out.
+- The stored `rating` of tools has no published method. It is shown nowhere and stays out.
 - No `FAQPage`, no `HowTo`: no benefit for this site.
 - Strings from the database pass the `jsonld` filter, which escapes `<`, `>` and `&`.
 
@@ -128,9 +128,10 @@ These points add to the editorial standard. They are for readers first.
 
 ### Subjects
 
-The existing categories, tags and relations carry the structure; no new models and no landing
+The existing categories, tags and relations carry the structure
+([INFORMATION_ARCHITECTURE.md](INFORMATION_ARCHITECTURE.md)); no new models and no landing
 pages without content of their own. Each subject has one guide as its entrance. It links to its
-terms, tools and use cases, and they link back.
+terms, tools and practical examples, and they link back.
 
 | Subject | Entrance | Belongs to it |
 |---|---|---|
@@ -140,13 +141,13 @@ terms, tools and use cases, and they link back.
 | Local models | guide | terms such as quantisation and open weights, local tools |
 | AI tools | catalog, its category pages | guides on choosing a tool |
 | AI agents | guide | terms such as agent, tool use, MCP |
-| Everyday life and work | use cases | templates, matching tools |
-| Software development | guide | coding tools, use cases |
+| Everyday life and work | practical examples | templates, matching tools |
+| Software development | guide | coding tools, practical examples |
 | Security and privacy | guide | terms such as anonymisation, prompt injection |
 
-Before writing, search the site: a term explains *what*, a guide *how*, a use case *for what*.
+Before writing, search the site: a term explains *what*, a guide *how*, a practical example *for what*.
 Two pages answering the same question compete with each other. Tool pages list the published
-guides and use cases that use the tool, so assigning tools in the Studio creates the links.
+guides and practical examples that use the tool, so assigning tools in the Studio creates the links.
 
 ### Trust
 

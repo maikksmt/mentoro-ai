@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 22:01+0100\n"
+"POT-Creation-Date: 2026-12-28 22:23+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,90 +33,174 @@ msgstr ""
 msgid "Your profile has been updated."
 msgstr "Dein Profil wurde aktualisiert."
 
-#: catalog/models.py:19 catalog/models.py:83 compare/models.py:144
+#: catalog/languages.py:8 studio/state.py:14
+msgid "German"
+msgstr "Deutsch"
+
+#: catalog/languages.py:9 studio/state.py:14
+msgid "English"
+msgstr "Englisch"
+
+#: catalog/languages.py:10
+msgid "French"
+msgstr "Französisch"
+
+#: catalog/languages.py:11
+msgid "Spanish"
+msgstr "Spanisch"
+
+#: catalog/languages.py:12
+msgid "Italian"
+msgstr "Italienisch"
+
+#: catalog/languages.py:13
+msgid "Portuguese"
+msgstr "Portugiesisch"
+
+#: catalog/languages.py:14
+msgid "Dutch"
+msgstr "Niederländisch"
+
+#: catalog/languages.py:15
+msgid "Japanese"
+msgstr "Japanisch"
+
+#: catalog/languages.py:16
+msgid "Korean"
+msgstr "Koreanisch"
+
+#: catalog/languages.py:17
+msgid "Hindi"
+msgstr "Hindi"
+
+#: catalog/languages.py:18
+msgid "Arabian"
+msgstr "Arabisch"
+
+#: catalog/languages.py:19
+msgid "Turkish"
+msgstr "Türkisch"
+
+#: catalog/languages.py:20
+msgid "Polish"
+msgstr "Polnisch"
+
+#: catalog/languages.py:21
+msgid "Russian"
+msgstr "Russisch"
+
+#: catalog/languages.py:22
+msgid "Chinese"
+msgstr "Chinesisch"
+
+#: catalog/languages.py:23
+msgid "Swedish"
+msgstr "Schwedisch"
+
+#: catalog/languages.py:24
+msgid "Danish"
+msgstr "Dänisch"
+
+#: catalog/languages.py:25
+msgid "Finnish"
+msgstr "Finnisch"
+
+#: catalog/languages.py:26
+msgid "Norwegian"
+msgstr "Norwegisch"
+
+#: catalog/languages.py:27
+msgid "Czech"
+msgstr "Tschechisch"
+
+#: catalog/languages.py:62 templates/studio/base.html:70
+msgid "More"
+msgstr "Weitere"
+
+#: catalog/models.py:33 catalog/models.py:102 compare/models.py:144
 #: glossary/models.py:11 guides/models.py:85 prompts/models.py:69
 #: usecases/models.py:103
 msgid "Slug"
 msgstr "Slug"
 
-#: catalog/models.py:25 glossary/models.py:16
+#: catalog/models.py:39 glossary/models.py:16
+#: templates/catalog/tool_list.html:24
 #: templates/studio/blueprints/picker.html:2
 msgid "Category"
 msgstr "Kategorie"
 
-#: catalog/models.py:26 studio/documents.py:151 studio/forms/content.py:150
-#: studio/forms/reference.py:55 studio/views/reference.py:436
-#: templates/catalog/tool_detail.html:52 templates/catalog/tool_list.html:48
-#: templates/studio/base.html:65
+#: catalog/models.py:40 studio/documents.py:151 studio/forms/content.py:165
+#: studio/forms/reference.py:74 studio/views/reference.py:439
+#: templates/catalog/tool_detail.html:51 templates/studio/base.html:65
 msgid "Categories"
 msgstr "Kategorien"
 
-#: catalog/models.py:37
+#: catalog/models.py:51
 msgid "Completely free"
 msgstr "Komplett kostenlos"
 
-#: catalog/models.py:38
+#: catalog/models.py:52
 msgid "Freemium (free basic, paid pro)"
 msgstr "Freemium (kostenlose Basis, bezahlte Pro)"
 
-#: catalog/models.py:39
+#: catalog/models.py:53
 msgid "Subscription (monthly/yearly)"
 msgstr "Abonnement (monatlich/jährlich)"
 
-#: catalog/models.py:40
+#: catalog/models.py:54
 msgid "Pay-as-you-go / usage-based"
 msgstr "Pay-as-you-go / nutzungsbasiert"
 
-#: catalog/models.py:41
+#: catalog/models.py:55
 msgid "One-time license / lifetime deal"
 msgstr "Einmalige Lizenz / lebenslange Nutzung"
 
-#: catalog/models.py:42
+#: catalog/models.py:56
 msgid "Open-source / self-hosted"
 msgstr "Open-Source / selbst gehostet"
 
-#: catalog/models.py:43
+#: catalog/models.py:57
 msgid "Contact sales / custom pricing"
 msgstr "Vertrieb kontaktieren / individuelle Preisgestaltung"
 
-#: catalog/models.py:44
+#: catalog/models.py:58
 msgid "Other / mixed model"
 msgstr "Anderes / gemischtes Modell"
 
-#: catalog/models.py:136
+#: catalog/models.py:164
 msgid "Pricing tier"
 msgstr "Preismodell"
 
-#: catalog/models.py:137
+#: catalog/models.py:165
 msgid "Pricing tiers"
 msgstr "Preismodelle"
 
-#: catalog/models.py:145
+#: catalog/models.py:173
 msgid "Flat"
 msgstr "Pauschal"
 
-#: catalog/models.py:147
+#: catalog/models.py:175
 #, no-python-format
 msgid "% of sales"
 msgstr "% vom Umsatz"
 
-#: catalog/models.py:148
+#: catalog/models.py:176
 msgid "Recurring"
 msgstr "Wiederkehrend"
 
-#: catalog/models.py:163
+#: catalog/models.py:191
 msgid "Affiliate-Program"
 msgstr "Affiliate-Programm"
 
-#: catalog/models.py:164
+#: catalog/models.py:192
 msgid "Affiliate-Programs"
 msgstr "Affiliate-Programme"
 
-#: catalog/views.py:87
+#: catalog/views.py:98
 msgid "AI tools catalog"
 msgstr "KI-Tool-Katalog"
 
-#: catalog/views.py:89
+#: catalog/views.py:100
 msgid ""
 "Discover AI tools for productivity, marketing, coding, creatives and more to "
 "find the best match for your needs."
@@ -124,7 +208,7 @@ msgstr ""
 "Entdecke KI-Tools für Produktivität, Marketing, Programmierung, Kreatives "
 "und mehr, um die beste Lösung für deine Bedürfnisse zu finden."
 
-#: catalog/views.py:101 catalog/views.py:225 search/presentation.py:30
+#: catalog/views.py:108 catalog/views.py:227 search/presentation.py:30
 #: search/templates/search/results.html:61 templates/base.html:188
 #: templates/content/what-to-find.html:22
 #: templates/partials/_editorial_card.html:45
@@ -132,12 +216,12 @@ msgstr ""
 msgid "Tools"
 msgstr "Tools"
 
-#: catalog/views.py:105
+#: catalog/views.py:112
 #, python-format
 msgid "AI tools for %(category)s · MentoroAI"
 msgstr "KI-Tools für %(category)s · MentoroAI"
 
-#: catalog/views.py:107
+#: catalog/views.py:114
 #, python-format
 msgid ""
 "AI tools in the category %(category)s: what they can do, what they cost and "
@@ -146,18 +230,18 @@ msgstr ""
 "KI-Tools der Kategorie %(category)s: was sie können, was sie kosten und "
 "welche Sprachen sie unterstützen."
 
-#: catalog/views.py:181
+#: catalog/views.py:183
 msgid "Tool does not exist"
 msgstr "Tool existiert nicht"
 
-#: catalog/views.py:191
+#: catalog/views.py:193
 #, python-format
 msgid "%(tool)s – AI tool · MentoroAI"
 msgstr "%(tool)s – KI-Tool · MentoroAI"
 
 #: compare/models.py:141 guides/models.py:82 guides/models.py:235
 #: guides/models.py:325 prompts/models.py:65 studio/documents.py:78
-#: studio/forms/content.py:44 templates/ops/seo_check.html:36
+#: studio/forms/content.py:47 templates/ops/seo_check.html:36
 #: templates/studio/content/list.html:43 usecases/models.py:99
 msgid "Title"
 msgstr "Titel"
@@ -356,16 +440,17 @@ msgid "Image credits"
 msgstr "Bildnachweise"
 
 #: content/views/home.py:34
-msgid "AI tools, guides & usecases for beginners and professionals"
-msgstr "KI-Tools, Leitfäden und Anwendungsfälle für Anfänger und Profis"
+msgid "AI tools, guides & practical examples for beginners and professionals"
+msgstr "KI-Tools, Leitfäden und Praxisbeispiele für Anfänger und Profis"
 
 #: content/views/home.py:36
 msgid ""
 "MentoroAI offers AI guides, a free Prompt Studio, prompt templates, AI "
-"tools, use cases and a glossary to help you navigate the modern AI world."
+"tools, practical examples and a glossary to help you navigate the modern AI "
+"world."
 msgstr ""
 "MentoroAI bietet KI-Leitfäden, ein kostenloses Prompt Studio, Prompt-"
-"Vorlagen, KI-Tools, Anwendungsfälle und ein Glossar, damit du dich in der "
+"Vorlagen, KI-Tools, Praxisbeispiele und ein Glossar, damit du dich in der "
 "modernen KI-Welt zurechtfindest."
 
 #: content/views/legal.py:45
@@ -435,10 +520,10 @@ msgstr "Was kann ich auf MentoroAI finden?"
 
 #: content/views/what_to_find.py:20
 msgid ""
-"Glossary, guides, Prompt Studio, use cases and tools: what each area of "
-"MentoroAI is for and which one answers your question."
+"Glossary, guides, Prompt Studio, practical examples and tools: what each "
+"area of MentoroAI is for and which one answers your question."
 msgstr ""
-"Glossar, Leitfäden, Prompt Studio, Anwendungsfälle und Tools: wofür die "
+"Glossar, Leitfäden, Prompt Studio, Praxisbeispiele und Tools: wofür die "
 "Bereiche von MentoroAI da sind und welcher deine Frage beantwortet."
 
 #: core/models/notifications.py:23
@@ -779,11 +864,11 @@ msgstr[1] "%(count)d Stunden"
 msgid "%(title)s – page %(number)d"
 msgstr "%(title)s – Seite %(number)d"
 
-#: glossary/models.py:10 studio/forms/reference.py:308
+#: glossary/models.py:10 studio/forms/reference.py:361
 msgid "Term"
 msgstr "Begriff"
 
-#: glossary/models.py:13 studio/forms/reference.py:311
+#: glossary/models.py:13 studio/forms/reference.py:364
 msgid "Short definition"
 msgstr "Kurze Definition"
 
@@ -824,7 +909,7 @@ msgstr "KI-Glossar"
 msgid "%(term)s – AI glossary · MentoroAI"
 msgstr "%(term)s – KI-Glossar · MentoroAI"
 
-#: guides/models.py:91 studio/documents.py:155 studio/forms/content.py:152
+#: guides/models.py:91 studio/documents.py:155 studio/forms/content.py:167
 msgid "Starter guide"
 msgstr "Einstiegsleitfaden"
 
@@ -840,8 +925,8 @@ msgstr ""
 msgid "Guide"
 msgstr "Leitfaden"
 
-#: guides/models.py:100 guides/presentation.py:270 guides/views.py:106
-#: guides/views.py:194 search/presentation.py:31
+#: guides/models.py:100 guides/presentation.py:268 guides/views.py:109
+#: guides/views.py:197 search/presentation.py:31
 #: search/templates/search/results.html:59 studio/content_types.py:40
 #: templates/base.html:186 templates/content/ai_history/page.html:69
 #: templates/content/what-to-find.html:19 templates/guides/guide_list.html:6
@@ -880,11 +965,11 @@ msgid "Either content_object (content_type + object_id) OR a URL."
 msgstr ""
 "Entweder content_object (content_type + object_id) ODER eine URL angeben."
 
-#: guides/views.py:101
+#: guides/views.py:103
 msgid "AI guides · MentoroAI"
 msgstr "KI-Leitfäden · MentoroAI"
 
-#: guides/views.py:103
+#: guides/views.py:105
 msgid ""
 "Browse practical AI guides and tutorials to learn step by step how to use AI "
 "tools in everyday life and work."
@@ -986,7 +1071,7 @@ msgstr "Wähle das KI-Tool aus, für das dieser Prompt optimiert wurde."
 msgid "Prompt"
 msgstr "Prompt"
 
-#: prompts/models.py:82 prompts/presentation.py:103 search/presentation.py:32
+#: prompts/models.py:82 prompts/presentation.py:99 search/presentation.py:32
 #: studio/content_types.py:51 templates/studio/base.html:56
 msgid "Prompts"
 msgstr "Prompts"
@@ -1017,16 +1102,20 @@ msgstr "Tool"
 
 #: search/presentation.py:34 studio/content_types.py:61
 #: studio/views/content.py:467 templates/glossary/glossary_detail.html:41
-#: templates/partials/_editorial_card.html:11 usecases/views.py:198
-msgid "Use case"
-msgstr "Anwendungsfall"
+#: templates/partials/_editorial_card.html:11 usecases/models.py:115
+#: usecases/views.py:200
+msgid "Practical Example"
+msgstr "Praxisbeispiel"
 
 #: search/presentation.py:34 search/templates/search/results.html:62
 #: studio/content_types.py:62 templates/base.html:189
+#: templates/content/what-to-find.html:21
 #: templates/partials/_entry_cards.html:46 templates/partials/_nav_links.html:6
-#: templates/studio/base.html:57
-msgid "Use cases"
-msgstr "Anwendungsfälle"
+#: templates/studio/base.html:57 templates/usecases/list.html:7
+#: usecases/models.py:116 usecases/presentation.py:110 usecases/views.py:106
+#: usecases/views.py:199
+msgid "Practical Examples"
+msgstr "Praxisbeispiele"
 
 #: search/templates/search/_glossary_matches.html:4
 msgid "Explained in the glossary"
@@ -1041,9 +1130,10 @@ msgid "Search Mentoro AI"
 msgstr "MentoroAI durchsuchen"
 
 #: search/templates/search/results.html:9 search/views.py:111
-msgid "Find AI tools, guides, prompts, use cases, and explained terms."
+msgid ""
+"Find AI tools, guides, prompts, practical examples, and explained terms."
 msgstr ""
-"Finde KI-Tools, Leitfäden, Prompts, Anwendungsfälle und erklärte Begriffe."
+"Finde KI-Tools, Leitfäden, Prompts, Praxisbeispiele und erklärte Begriffe."
 
 #: search/templates/search/results.html:14 templates/404.html:24
 #: templates/404.html:26 templates/content/home.html:19
@@ -1052,8 +1142,8 @@ msgid "What are you looking for?"
 msgstr "Was suchst du?"
 
 #: search/templates/search/results.html:23 templates/404.html:27
-#: templates/base.html:138 templates/catalog/tool_list.html:14
-#: templates/catalog/tool_list.html:36 templates/content/home.html:22
+#: templates/base.html:138 templates/catalog/tool_list.html:11
+#: templates/catalog/tool_list.html:44 templates/content/home.html:22
 #: templates/glossary/glossary_list.html:29
 #: templates/studio/content/list.html:14 templates/studio/media/library.html:9
 #: templates/studio/media/picker.html:3 templates/studio/reference/list.html:6
@@ -1106,7 +1196,7 @@ msgstr "Oder stöbere in einem Bereich"
 msgid "Prompt Studio"
 msgstr "Prompt Studio"
 
-#: search/templates/search/results.html:63 studio/views/reference.py:503
+#: search/templates/search/results.html:63 studio/views/reference.py:516
 #: templates/base.html:190 templates/content/ai_history/page.html:69
 #: templates/content/what-to-find.html:18
 #: templates/partials/_entry_cards.html:57 templates/partials/_nav_links.html:7
@@ -1193,38 +1283,38 @@ msgid "Share a prompt readers can copy, with a short introduction and tips."
 msgstr "Einen Prompt zum Kopieren teilen, mit kurzer Einleitung und Tipps."
 
 #: studio/content_types.py:63
-msgid "New use case"
-msgstr "Neuer Anwendungsfall"
+msgid "New practical example"
+msgstr "Neues Praxisbeispiel"
 
 #: studio/content_types.py:64
-msgid "Show how a specific audience solves a real task with AI tools."
+msgid "Show AI at work on one specific task, with input, result and limits."
 msgstr ""
-"Zeigen, wie eine bestimmte Zielgruppe eine echte Aufgabe mit KI-Tools löst."
+"Zeige KI an einer konkreten Aufgabe, mit Eingabe, Ergebnis und Grenzen."
 
-#: studio/documents.py:79 studio/forms/content.py:45
-#: studio/forms/reference.py:51 studio/forms/reference.py:263
-#: studio/forms/reference.py:309 studio/forms/reference.py:415
+#: studio/documents.py:79 studio/forms/content.py:48
+#: studio/forms/reference.py:70 studio/forms/reference.py:308
+#: studio/forms/reference.py:362 studio/forms/reference.py:472
 #: templates/studio/content/editor.html:105
 msgid "Web address"
 msgstr "Webadresse"
 
-#: studio/documents.py:80 studio/forms/content.py:46
+#: studio/documents.py:80 studio/forms/content.py:49 usecases/models.py:105
 msgid "Audience"
 msgstr "Zielgruppe"
 
-#: studio/documents.py:81 studio/forms/content.py:47
+#: studio/documents.py:81 studio/forms/content.py:50
 msgid "Introduction"
 msgstr "Einleitung"
 
-#: studio/documents.py:82 studio/forms/content.py:48
+#: studio/documents.py:82 studio/forms/content.py:51
 msgid "Main text"
 msgstr "Haupttext"
 
-#: studio/documents.py:83 studio/forms/content.py:49
+#: studio/documents.py:83 studio/forms/content.py:52
 msgid "Closing"
 msgstr "Abschluss"
 
-#: studio/documents.py:84 studio/forms/content.py:50
+#: studio/documents.py:84 studio/forms/content.py:53
 msgid "Short text"
 msgstr "Kurztext"
 
@@ -1278,13 +1368,13 @@ msgstr "Reihenfolge der Tools"
 msgid "deleted tool"
 msgstr "gelöschtes Tool"
 
-#: studio/documents.py:149 studio/forms/content.py:149
-#: studio/views/reference.py:384 templates/studio/base.html:64
+#: studio/documents.py:149 studio/forms/content.py:164
+#: studio/views/reference.py:387 templates/studio/base.html:64
 msgid "AI tools"
 msgstr "KI-Tools"
 
-#: studio/documents.py:153 studio/forms/content.py:151
-#: studio/forms/reference.py:56 studio/views/reference.py:473
+#: studio/documents.py:153 studio/forms/content.py:166
+#: studio/forms/reference.py:75 studio/views/reference.py:484
 #: templates/studio/base.html:66
 msgid "Tags"
 msgstr "Schlagwörter"
@@ -1313,57 +1403,72 @@ msgstr "(nicht übersetzt)"
 msgid "no longer available"
 msgstr "nicht mehr verfügbar"
 
-#: studio/forms/content.py:53
+#: studio/forms/content.py:56
 msgid ""
 "Say what readers will get. This is the headline and the search result title."
 msgstr ""
 "Sag, was Leser bekommen. Das ist die Überschrift und der Titel in "
 "Suchergebnissen."
 
-#: studio/forms/content.py:54
+#: studio/forms/content.py:57
 msgid ""
 "Last part of the page's address. Leave empty to derive it from the title."
 msgstr ""
 "Letzter Teil der Seitenadresse. Leer lassen, um ihn aus dem Titel zu bilden."
 
-#: studio/forms/content.py:55
-msgid "Who is this for? For example: marketing teams, teachers, freelancers."
+#: studio/forms/content.py:58
+msgid ""
+"Optional: only if the example suits one group in particular, such as "
+"teachers or developers. No names and no ages."
 msgstr ""
-"Für wen ist das? Zum Beispiel: Marketing-Teams, Lehrkräfte, Selbstständige."
+"Freiwillig: nur wenn sich das Beispiel an eine bestimmte Gruppe richtet, "
+"etwa Lehrkräfte oder Entwickler. Keine Namen und keine Altersangaben."
 
-#: studio/forms/content.py:56
+#: studio/forms/content.py:59
 msgid "Two or three sentences shown in lists and above the text."
 msgstr "Zwei oder drei Sätze, die in Listen und über dem Text stehen."
 
-#: studio/forms/content.py:58
+#: studio/forms/content.py:61
 msgid "Prompt text"
 msgstr "Prompt-Text"
 
-#: studio/forms/content.py:58
+#: studio/forms/content.py:61
 msgid "Tips and variations"
 msgstr "Tipps und Varianten"
 
-#: studio/forms/content.py:60
+#: studio/forms/content.py:63
 msgid "The prompt itself, exactly as readers should copy it."
 msgstr "Der Prompt selbst, genau so, wie Leser ihn kopieren sollen."
 
-#: studio/forms/content.py:61
+#: studio/forms/content.py:64
 msgid "Optional: how to adapt the prompt, or what to watch out for."
 msgstr "Freiwillig: wie man den Prompt anpasst oder worauf man achten sollte."
 
-#: studio/forms/content.py:110 studio/forms/reference.py:384
+#: studio/forms/content.py:113 studio/forms/reference.py:441
 msgid "This address is already in use. Please choose another one."
 msgstr "Diese Adresse wird bereits verwendet. Bitte wähle eine andere."
 
-#: studio/forms/content.py:181
-msgid "Helps readers find the guide."
-msgstr "Hilft Lesern, den Leitfaden zu finden."
+#: studio/forms/content.py:150
+#, python-format
+msgid "Already in use: %(tags)s."
+msgstr "Bereits verwendet: %(tags)s."
 
-#: studio/forms/content.py:182
-msgid "AI tools the guide deals with."
-msgstr "KI-Tools, um die es im Leitfaden geht."
+#: studio/forms/content.py:196
+msgid ""
+"What the guide is about: one or two. It then also appears with the AI tools "
+"of the category."
+msgstr ""
+"Worum es im Leitfaden geht: eine oder zwei. Er erscheint dann auch bei den "
+"KI-Tools der Kategorie."
 
-#: studio/forms/content.py:183
+#: studio/forms/content.py:197
+msgid ""
+"Only tools the guide really explains. It then also appears on their pages."
+msgstr ""
+"Nur Tools, die der Leitfaden wirklich erklärt. Er erscheint dann auch auf "
+"deren Seiten."
+
+#: studio/forms/content.py:198
 msgid ""
 "Shown first in the guide list and linked on the homepage. Only one published "
 "guide can be the starter guide."
@@ -1372,72 +1477,89 @@ msgstr ""
 "verlinkt. Nur ein veröffentlichter Leitfaden kann der Einstiegsleitfaden "
 "sein."
 
-#: studio/forms/content.py:194
-msgid "AI tools this prompt was written for."
-msgstr "KI-Tools, für die dieser Prompt geschrieben wurde."
+#: studio/forms/content.py:209
+msgid ""
+"Only if the prompt was written or tested for them. Leave empty if it works "
+"anywhere."
+msgstr ""
+"Nur wenn der Prompt für sie geschrieben oder mit ihnen getestet wurde. Leer "
+"lassen, wenn er überall funktioniert."
 
-#: studio/forms/content.py:195 studio/forms/reference.py:65
-msgid "Keywords, separated by commas."
-msgstr "Schlagwörter, durch Kommas getrennt."
+#: studio/forms/content.py:210
+msgid ""
+"Two or three keywords, separated by commas. They help the search and connect "
+"similar prompts."
+msgstr ""
+"Zwei oder drei Schlagwörter, durch Kommas getrennt. Danach findet die Suche "
+"den Prompt, und ähnliche Prompts werden verbunden."
 
-#: studio/forms/content.py:205
-msgid "AI tools used in this use case."
-msgstr "KI-Tools, die in diesem Anwendungsfall vorkommen."
+#: studio/forms/content.py:221
+msgid ""
+"What the task is about: one or two. Readers can choose the examples by it, "
+"and similar ones are found by it."
+msgstr ""
+"Worum es bei der Aufgabe geht: eine oder zwei. Leser können die Beispiele "
+"danach auswählen, und ähnliche werden darüber gefunden."
 
-#: studio/forms/content.py:214
+#: studio/forms/content.py:222
+msgid "AI tools used in the example. It then also appears on their pages."
+msgstr ""
+"KI-Tools, die im Beispiel vorkommen. Es erscheint dann auch auf deren Seiten."
+
+#: studio/forms/content.py:231
 msgid "Headline of this section."
 msgstr "Überschrift dieses Abschnitts."
 
-#: studio/forms/content.py:215
+#: studio/forms/content.py:232
 #: templates/content/ai_history/graphics/multimodal.html:6
 #: templates/content/ai_history/graphics/multimodal.html:8
 #: templates/studio/partials/editor_assets.html:33
 msgid "Text"
 msgstr "Text"
 
-#: studio/forms/content.py:219
+#: studio/forms/content.py:236
 msgid "Link text"
 msgstr "Linktext"
 
-#: studio/forms/content.py:220
+#: studio/forms/content.py:237
 msgid "Taken from the linked page if you leave it empty."
 msgstr "Wird von der verlinkten Seite übernommen, wenn das Feld leer bleibt."
 
-#: studio/forms/content.py:258
+#: studio/forms/content.py:275
 msgid "Address of another website"
 msgstr "Adresse einer anderen Website"
 
-#: studio/forms/content.py:261
+#: studio/forms/content.py:278
 msgid "Show on the page"
 msgstr "Auf der Seite anzeigen"
 
-#: studio/forms/content.py:288
+#: studio/forms/content.py:305
 msgid "Page that is not online"
 msgstr "Seite, die nicht online ist"
 
-#: studio/forms/content.py:290
+#: studio/forms/content.py:307
 #, python-format
 msgid "%(title)s (no longer offered, visitors do not see this link)"
 msgstr "%(title)s (nicht mehr angeboten, Besucher sehen diesen Link nicht)"
 
-#: studio/forms/content.py:306
+#: studio/forms/content.py:323
 msgid "Please choose the linked page again."
 msgstr "Bitte wähle die verlinkte Seite erneut aus."
 
-#: studio/forms/content.py:309
+#: studio/forms/content.py:326
 msgid "Only pages that are online can be linked."
 msgstr "Es können nur Seiten verlinkt werden, die online sind."
 
-#: studio/forms/content.py:321
+#: studio/forms/content.py:338
 msgid "Choose either a page on MentoroAI or an address, not both."
 msgstr ""
 "Wähle entweder eine Seite auf MentoroAI oder eine Adresse, nicht beides."
 
-#: studio/forms/content.py:323
+#: studio/forms/content.py:340
 msgid "Choose a page on MentoroAI or enter an address."
 msgstr "Wähle eine Seite auf MentoroAI oder gib eine Adresse ein."
 
-#: studio/forms/content.py:328
+#: studio/forms/content.py:345
 msgid "Please enter a link text."
 msgstr "Bitte gib einen Linktext ein."
 
@@ -1471,155 +1593,210 @@ msgstr[1] ""
 "%(count)d Bilder haben keine Beschreibung. Bitte beschreibe, was sie zeigen, "
 "oder kennzeichne sie als dekorativ."
 
-#: studio/forms/reference.py:28
+#: studio/forms/reference.py:35
 msgid ""
 "Last part of the page's address. Leave empty to derive it from the name."
 msgstr ""
 "Letzter Teil der Seitenadresse. Leer lassen, um ihn aus dem Namen zu bilden."
 
-#: studio/forms/reference.py:39 studio/reference_documents.py:63
+#: studio/forms/reference.py:49
+msgid ""
+"An entry with this name already exists. Please use that one or choose "
+"another name."
+msgstr ""
+"Ein Eintrag mit diesem Namen existiert bereits. Bitte verwende ihn oder "
+"wähle einen anderen Namen."
+
+#: studio/forms/reference.py:55 studio/reference_documents.py:63
 msgid "Supported languages"
 msgstr "Unterstützte Sprachen"
 
-#: studio/forms/reference.py:41
+#: studio/forms/reference.py:57
 msgid ""
-"Comma-separated: two-letter codes such as en, de, fr, full names for others, "
-"“+” for more."
+"Languages of the user interface according to the provider. Two-letter codes "
+"separated by commas, such as de, en, fr; “+” for more. Leave empty if "
+"unknown."
 msgstr ""
-"Durch Kommas getrennt: Kürzel wie en, de, fr, für andere Sprachen der volle "
-"Name, „+“ für weitere."
+"Sprachen der Bedienoberfläche laut Anbieter. Zweistellige Kürzel, durch "
+"Kommas getrennt, zum Beispiel de, en, fr; „+“ für weitere. Leer lassen, wenn "
+"unbekannt."
 
-#: studio/forms/reference.py:52
+#: studio/forms/reference.py:71
 msgid "Provider"
 msgstr "Anbieter"
 
-#: studio/forms/reference.py:53 templates/emails/base.html:68
-#: templates/emails/base.txt:14 templates/partials/_tool_card.html:33
+#: studio/forms/reference.py:72 templates/emails/base.html:68
+#: templates/emails/base.txt:14 templates/partials/_tool_card.html:31
 msgid "Website"
 msgstr "Website"
 
-#: studio/forms/reference.py:54
+#: studio/forms/reference.py:73
 msgid "Logo"
 msgstr "Logo"
 
-#: studio/forms/reference.py:57
+#: studio/forms/reference.py:76
 msgid "Pricing model"
 msgstr "Preismodell"
 
-#: studio/forms/reference.py:58
+#: studio/forms/reference.py:77 templates/catalog/tool_list.html:40
 msgid "Can be used for free"
 msgstr "Kostenlos nutzbar"
 
-#: studio/forms/reference.py:59
+#: studio/forms/reference.py:78
 msgid "Rating (0 to 5)"
 msgstr "Bewertung (0 bis 5)"
 
-#: studio/forms/reference.py:60
-msgid "Highlight in the catalogue"
-msgstr "Im Katalog hervorheben"
+#: studio/forms/reference.py:79
+msgid "Show on the homepage"
+msgstr "Auf der Startseite zeigen"
 
-#: studio/forms/reference.py:61
+#: studio/forms/reference.py:80
 msgid "Visible from"
 msgstr "Sichtbar ab"
 
-#: studio/forms/reference.py:66
+#: studio/forms/reference.py:84
+msgid "Without it the page has no button to the provider."
+msgstr "Ohne Angabe fehlt auf der Seite der Link zum Anbieter."
+
+#: studio/forms/reference.py:85
+msgid ""
+"What people mainly use the tool for: one to three. Similar tools are found "
+"by them."
+msgstr ""
+"Wofür das Tool hauptsächlich genutzt wird: eine bis drei. Danach werden auch "
+"ähnliche Tools gefunden."
+
+#: studio/forms/reference.py:86
+msgid ""
+"A free plan or a free basic version, not just a trial period. Implied by "
+"“Completely free”."
+msgstr ""
+"Ein kostenloser Tarif oder eine kostenlose Grundversion, nicht nur eine "
+"Testphase. Bei „Komplett kostenlos“ gilt das automatisch."
+
+#: studio/forms/reference.py:87
+msgid "The homepage shows the six chosen tools that changed last."
+msgstr ""
+"Die Startseite zeigt die sechs ausgewählten Tools, die zuletzt geändert "
+"wurden."
+
+#: studio/forms/reference.py:88
 msgid "A date in the future keeps the tool hidden until then."
 msgstr "Ein Datum in der Zukunft hält das Tool bis dahin verborgen."
 
-#: studio/forms/reference.py:85
-msgid "Please enter a value between 0 and 5."
-msgstr "Bitte gib einen Wert zwischen 0 und 5 ein."
+#: studio/forms/reference.py:123
+#, python-format
+msgid ""
+"“%(code)s” is not a known language code. Please enter the full name of the "
+"language."
+msgstr ""
+"„%(code)s“ ist kein bekanntes Sprachkürzel. Bitte gib den vollen Namen der "
+"Sprache ein."
 
-#: studio/forms/reference.py:98 studio/forms/reference.py:263
-#: studio/forms/reference.py:415 studio/reference_documents.py:46
+#: studio/forms/reference.py:143 studio/forms/reference.py:308
+#: studio/forms/reference.py:472 studio/reference_documents.py:46
 #: studio/views/media.py:188
 msgid "Name"
 msgstr "Name"
 
-#: studio/forms/reference.py:99
+#: studio/forms/reference.py:144
 msgid "Short description"
 msgstr "Kurzbeschreibung"
 
-#: studio/forms/reference.py:100
+#: studio/forms/reference.py:145
 msgid "Full description"
 msgstr "Ausführliche Beschreibung"
 
-#: studio/forms/reference.py:116 studio/reference_documents.py:49
+#: studio/forms/reference.py:161 studio/reference_documents.py:49
 msgid "Features"
 msgstr "Merkmale"
 
-#: studio/forms/reference.py:116
+#: studio/forms/reference.py:161
 msgid "One feature per line."
 msgstr "Ein Merkmal pro Zeile."
 
-#: studio/forms/reference.py:124 templates/studio/reference/tier.html:3
+#: studio/forms/reference.py:169 templates/studio/reference/tier.html:3
 msgid "Plan"
 msgstr "Tarif"
 
-#: studio/forms/reference.py:125 studio/reference_documents.py:47
+#: studio/forms/reference.py:170 studio/reference_documents.py:47
 msgid "Price per month"
 msgstr "Preis pro Monat"
 
-#: studio/forms/reference.py:126 studio/reference_documents.py:48
+#: studio/forms/reference.py:171 studio/reference_documents.py:48
 msgid "Price per year"
 msgstr "Preis pro Jahr"
 
-#: studio/forms/reference.py:146
+#: studio/forms/reference.py:191
 #: templates/content/ai_history/graphics/data-hardware-training.html:12
 msgid "Network"
 msgstr "Netzwerk"
 
-#: studio/forms/reference.py:147
+#: studio/forms/reference.py:192
 msgid "Address of the programme"
 msgstr "Adresse des Programms"
 
-#: studio/forms/reference.py:148
+#: studio/forms/reference.py:193
 msgid "Commission type"
 msgstr "Art der Provision"
 
-#: studio/forms/reference.py:149
+#: studio/forms/reference.py:194
 msgid "Commission"
 msgstr "Provision"
 
-#: studio/forms/reference.py:150
+#: studio/forms/reference.py:195
 msgid "Cookie duration in days"
 msgstr "Cookie-Laufzeit in Tagen"
 
-#: studio/forms/reference.py:151
+#: studio/forms/reference.py:196
 msgid "Internal note"
 msgstr "Interne Notiz"
 
-#: studio/forms/reference.py:263 templates/ops/seo_check.html:37
+#: studio/forms/reference.py:308 templates/ops/seo_check.html:37
 msgid "Description"
 msgstr "Beschreibung"
 
-#: studio/forms/reference.py:299
+#: studio/forms/reference.py:310
+msgid ""
+"What people want to do, not a product or a vendor. A new category is worth "
+"it from three tools."
+msgstr ""
+"Was Menschen tun möchten, kein Produkt und kein Anbieter. Eine neue "
+"Kategorie lohnt sich ab drei Tools."
+
+#: studio/forms/reference.py:312
+msgid ""
+"One or two sentences. Search engines show them with the page of the category."
+msgstr ""
+"Ein oder zwei Sätze. Suchmaschinen zeigen sie zur Seite der Kategorie an."
+
+#: studio/forms/reference.py:352
 msgid "Same term in another language"
 msgstr "Derselbe Begriff in einer anderen Sprache"
 
-#: studio/forms/reference.py:300
+#: studio/forms/reference.py:353
 msgid "Readers can switch between linked terms."
 msgstr "Leser können zwischen verknüpften Begriffen wechseln."
 
-#: studio/forms/reference.py:301
+#: studio/forms/reference.py:354
 msgid "not linked"
 msgstr "nicht verknüpft"
 
-#: studio/forms/reference.py:310 templates/glossary/glossary_detail.html:14
+#: studio/forms/reference.py:363 templates/glossary/glossary_detail.html:14
 #: templates/glossary/glossary_list.html:23
 msgid "Topic"
 msgstr "Thema"
 
-#: studio/forms/reference.py:312
+#: studio/forms/reference.py:365
 msgid "Detailed explanation"
 msgstr "Ausführliche Erklärung"
 
-#: studio/forms/reference.py:316
+#: studio/forms/reference.py:369
 msgid "Readers can filter by it. Choose an existing topic if one fits."
 msgstr ""
 "Leser können danach filtern. Wähle ein vorhandenes Thema, wenn eines passt."
 
-#: studio/forms/reference.py:317
+#: studio/forms/reference.py:370
 msgid ""
 "One sentence without formatting. It appears in the list, in search results "
 "and at the top of the page."
@@ -1661,7 +1838,7 @@ msgid "You cannot do this with this content."
 msgstr "Das ist mit diesem Inhalt nicht möglich."
 
 #: studio/messages.py:33 studio/views/content.py:435
-#: studio/views/reference.py:324 studio/views/revisions.py:123
+#: studio/views/reference.py:327 studio/views/revisions.py:123
 msgid ""
 "Something changed since you opened this page. Please check the current state "
 "and try again."
@@ -1759,14 +1936,6 @@ msgstr "Affiliate-Programm %(number)s"
 #: studio/reference_documents.py:67
 msgid "deleted category"
 msgstr "gelöschte Kategorie"
-
-#: studio/state.py:14 templates/partials/_language_name.html:2
-msgid "German"
-msgstr "Deutsch"
-
-#: studio/state.py:14 templates/partials/_language_name.html:2
-msgid "English"
-msgstr "Englisch"
 
 #: studio/state.py:17 templates/studio/help.html:9
 msgid "Draft"
@@ -1869,7 +2038,7 @@ msgstr ""
 "und braucht eine neue Prüfung."
 
 #: studio/views/content.py:237 studio/views/media.py:230
-#: studio/views/reference.py:195
+#: studio/views/reference.py:198
 msgid "Saved."
 msgstr "Gespeichert."
 
@@ -1979,11 +2148,11 @@ msgstr ""
 "Ältere Versionen zeigen dieses Bild noch. Bitte bestätige, dass es dort "
 "fehlen darf."
 
-#: studio/views/media.py:248 studio/views/reference.py:373
+#: studio/views/media.py:248 studio/views/reference.py:376
 msgid "Deleted."
 msgstr "Gelöscht."
 
-#: studio/views/reference.py:192
+#: studio/views/reference.py:195
 msgid ""
 "Somebody else saved a matching entry at the same moment. Please check your "
 "input and save again."
@@ -1991,7 +2160,7 @@ msgstr ""
 "Jemand anderes hat im selben Moment einen passenden Eintrag gespeichert. "
 "Bitte prüfe deine Eingaben und speichere erneut."
 
-#: studio/views/reference.py:216
+#: studio/views/reference.py:219
 msgid ""
 "Somebody else changed this entry in the meantime. Your input is still here; "
 "save again to overwrite the other change."
@@ -1999,11 +2168,11 @@ msgstr ""
 "Jemand anderes hat diesen Eintrag inzwischen geändert. Deine Eingaben sind "
 "noch da. Wenn du erneut speicherst, überschreibst du die andere Änderung."
 
-#: studio/views/reference.py:220
+#: studio/views/reference.py:223
 msgid "Nothing was saved yet. Please check the marked fields."
 msgstr "Es wurde noch nichts gespeichert. Bitte prüfe die markierten Felder."
 
-#: studio/views/reference.py:276
+#: studio/views/reference.py:279
 msgid ""
 "Every saved version. Open one to read it, compare it with the current state "
 "or restore it."
@@ -2011,31 +2180,32 @@ msgstr ""
 "Alle gespeicherten Versionen. Öffne eine, um sie zu lesen, mit dem aktuellen "
 "Stand zu vergleichen oder wiederherzustellen."
 
-#: studio/views/reference.py:327
+#: studio/views/reference.py:330
 msgid "The earlier version is current again."
 msgstr "Die frühere Version ist wieder aktuell."
 
-#: studio/views/reference.py:329
+#: studio/views/reference.py:332
 msgid "This version is identical to the current state."
 msgstr "Diese Version entspricht dem aktuellen Stand."
 
-#: studio/views/reference.py:365
+#: studio/views/reference.py:368
 msgid "This entry is still in use and was not deleted."
 msgstr "Dieser Eintrag wird noch verwendet und wurde nicht gelöscht."
 
-#: studio/views/reference.py:385
+#: studio/views/reference.py:388
 msgid "New AI tool"
 msgstr "Neues KI-Tool"
 
-#: studio/views/reference.py:399
-msgid "highlighted"
-msgstr "hervorgehoben"
+#: studio/views/reference.py:402
+msgid "on the homepage"
+msgstr "auf der Startseite"
 
-#: studio/views/reference.py:405
-msgid "scheduled"
-msgstr "geplant"
+#: studio/views/reference.py:408
+#, python-format
+msgid "hidden until %(date)s"
+msgstr "verborgen bis %(date)s"
 
-#: studio/views/reference.py:426
+#: studio/views/reference.py:429
 msgid ""
 "Its pricing plans and affiliate programmes are deleted as well. Content that "
 "mentions the tool stays, without the link."
@@ -2043,40 +2213,50 @@ msgstr ""
 "Die zugehörigen Tarife und Affiliate-Programme werden mitgelöscht. Inhalte, "
 "die das Tool erwähnen, bleiben ohne den Link erhalten."
 
-#: studio/views/reference.py:437
+#: studio/views/reference.py:440
 msgid "New category"
 msgstr "Neue Kategorie"
 
-#: studio/views/reference.py:446
+#: studio/views/reference.py:452
 #, python-format
 msgid "%(count)s tools"
 msgstr "%(count)s Tools"
 
-#: studio/views/reference.py:463
+#: studio/views/reference.py:454
+#, python-format
+msgid "%(count)s guides"
+msgstr "%(count)s Leitfäden"
+
+#: studio/views/reference.py:456
+#, python-format
+msgid "%(count)s practical examples"
+msgstr "%(count)s Praxisbeispiele"
+
+#: studio/views/reference.py:474
 msgid "Tools and guides stay, they are just no longer in this category."
 msgstr ""
 "Tools und Leitfäden bleiben erhalten, gehören aber nicht mehr zu dieser "
 "Kategorie."
 
-#: studio/views/reference.py:474
+#: studio/views/reference.py:485
 msgid "New tag"
 msgstr "Neues Schlagwort"
 
-#: studio/views/reference.py:484
+#: studio/views/reference.py:497
 #, python-format
-msgid "used %(count)s times"
-msgstr "%(count)s-mal verwendet"
+msgid "%(count)s prompts"
+msgstr "%(count)s Prompts"
 
-#: studio/views/reference.py:493
+#: studio/views/reference.py:506
 msgid "Prompts and tools stay, they just lose this tag."
 msgstr ""
 "Prompts und Tools bleiben erhalten, sie verlieren nur dieses Schlagwort."
 
-#: studio/views/reference.py:504
+#: studio/views/reference.py:517
 msgid "New glossary term"
 msgstr "Neuer Glossarbegriff"
 
-#: studio/views/reference.py:578
+#: studio/views/reference.py:606
 msgid "Only this language version is deleted."
 msgstr "Nur diese Sprachfassung wird gelöscht."
 
@@ -2970,9 +3150,11 @@ msgid "Create your MentoroAI account"
 msgstr "Erstelle dein MentoroAI-Konto"
 
 #: templates/account/signup.html:11
-msgid "Create an account to create content for guides, prompts and use cases."
+msgid ""
+"Create an account to create content for guides, prompts and practical "
+"examples."
 msgstr ""
-"Erstelle ein Konto, um Leitfäden, Prompts und Anwendungsfälle zu schreiben."
+"Erstelle ein Konto, um Leitfäden, Prompts und Praxisbeispiele zu schreiben."
 
 #: templates/account/signup.html:41
 msgid "Sign up with Google"
@@ -3213,48 +3395,44 @@ msgstr "Schließen"
 msgid "Vendor"
 msgstr "Anbieter"
 
-#: templates/catalog/tool_detail.html:17
-msgid "Featured tool"
-msgstr "Empfohlenes Tool"
-
-#: templates/catalog/tool_detail.html:27
+#: templates/catalog/tool_detail.html:26
 msgid "Vendor website"
 msgstr "Website des Anbieters"
 
-#: templates/catalog/tool_detail.html:29 templates/catalog/tool_detail.html:32
+#: templates/catalog/tool_detail.html:28 templates/catalog/tool_detail.html:31
 msgid "Write a prompt for this tool"
 msgstr "Prompt für dieses Tool schreiben"
 
-#: templates/catalog/tool_detail.html:37
+#: templates/catalog/tool_detail.html:36
 msgid "Pricing"
 msgstr "Preismodell"
 
-#: templates/catalog/tool_detail.html:40 templates/partials/_tool_card.html:19
+#: templates/catalog/tool_detail.html:39 templates/partials/_tool_card.html:18
 msgid "Free Tier"
 msgstr "Kostenloser Tarif"
 
-#: templates/catalog/tool_detail.html:46 templates/partials/_tool_card.html:25
+#: templates/catalog/tool_detail.html:45 templates/partials/_tool_card.html:23
 #: templates/studio/help.html:15
 msgid "Languages"
 msgstr "Sprachen"
 
-#: templates/catalog/tool_detail.html:61
+#: templates/catalog/tool_detail.html:60
 msgid "What this tool can do"
 msgstr "Was dieses Tool kann"
 
-#: templates/catalog/tool_detail.html:68
+#: templates/catalog/tool_detail.html:67
 msgid "Suitable prompts"
 msgstr "Passende Prompts"
 
-#: templates/catalog/tool_detail.html:75
+#: templates/catalog/tool_detail.html:74
 msgid "Show all suitable prompts"
 msgstr "Alle passenden Prompts anzeigen"
 
-#: templates/catalog/tool_detail.html:82
-msgid "Guides and use cases with this tool"
-msgstr "Leitfäden und Anwendungsfälle mit diesem Tool"
+#: templates/catalog/tool_detail.html:81
+msgid "Guides and practical examples with this tool"
+msgstr "Leitfäden und Praxisbeispiele mit diesem Tool"
 
-#: templates/catalog/tool_detail.html:93
+#: templates/catalog/tool_detail.html:92
 msgid "Similar tools"
 msgstr "Ähnliche Tools"
 
@@ -3275,45 +3453,56 @@ msgstr "Finde schnell die richtigen KI-Tools für deine Aufgaben."
 msgid "Filter: "
 msgstr "Filter:"
 
-#: templates/catalog/tool_list.html:21
+#: templates/catalog/tool_list.html:18
 msgid "Search tools …"
 msgstr "Tools durchsuchen …"
 
-#: templates/catalog/tool_list.html:32
-msgid "Only with Free-Tier"
-msgstr "Nur mit kostenlosem Tarif"
+#: templates/catalog/tool_list.html:26
+msgid "All categories"
+msgstr "Alle Kategorien"
 
-#: templates/catalog/tool_list.html:41
+#: templates/catalog/tool_list.html:49
 msgid "Reset filters"
 msgstr "Filter zurücksetzen"
 
-#: templates/catalog/tool_list.html:42 templates/ops/seo_check.html:23
+#: templates/catalog/tool_list.html:50 templates/ops/seo_check.html:23
 #: templates/prompts/prompt_list.html:24
 msgid "Reset"
 msgstr "Zurücksetzen"
 
-#: templates/catalog/tool_list.html:50
-msgid "All categories"
-msgstr "Alle Kategorien"
-
-#: templates/catalog/tool_list.html:61
+#: templates/catalog/tool_list.html:58
 #, python-format
 msgid "%(counter)s tool found"
 msgid_plural "%(counter)s tools found"
 msgstr[0] "%(counter)s Tool gefunden"
 msgstr[1] "%(counter)s Tools gefunden"
 
-#: templates/catalog/tool_list.html:70
+#: templates/catalog/tool_list.html:67
 msgid "No tools match your current search or filters."
 msgstr "Zu deiner Suche oder deinen Filtern gibt es keine Tools."
 
-#: templates/catalog/tool_list.html:71
+#: templates/catalog/tool_list.html:68
 msgid "Clear filters and see all tools"
 msgstr "Filter zurücksetzen und alle Tools anzeigen"
 
-#: templates/catalog/tool_list.html:73
+#: templates/catalog/tool_list.html:70
 msgid "No tools found."
 msgstr "Keine Tools gefunden."
+
+#: templates/catalog/tool_list.html:78
+msgid "Guides and practical examples on this topic"
+msgstr "Leitfäden und Praxisbeispiele zu diesem Thema"
+
+#: templates/catalog/tool_list.html:83
+msgid "Browse by category"
+msgstr "Nach Kategorie stöbern"
+
+#: templates/catalog/tool_list.html:86
+#, python-format
+msgid "%(counter)s tool"
+msgid_plural "%(counter)s tools"
+msgstr[0] "%(counter)s Tool"
+msgstr[1] "%(counter)s Tools"
 
 #: templates/compare/gone.html:4
 msgid "Comparisons are no longer available – MentoroAI"
@@ -4567,10 +4756,6 @@ msgstr ""
 msgid "On this page"
 msgstr "Auf dieser Seite"
 
-#: templates/content/what-to-find.html:21
-msgid "Use Cases"
-msgstr "Anwendungsfälle"
-
 #: templates/content/what-to-find.html:29
 msgid "Glossary – Understand key terms"
 msgstr "Glossar – Wichtige Begriffe verstehen"
@@ -4766,12 +4951,13 @@ msgid ""
 "\n"
 "                        Prompts are tools (text building blocks), guides are "
 "explanations,\n"
-"                        and use cases are real-life examples.\n"
+"                        and practical examples show how AI helps with a "
+"specific task.\n"
 "                    "
 msgstr ""
 "\n"
 "Prompts sind Werkzeuge (Textbausteine), Leitfäden sind Erklärungen,\n"
-"und Anwendungsfälle sind Beispiele aus der Praxis."
+"und Praxisbeispiele zeigen, wie KI bei einer konkreten Aufgabe hilft."
 
 #: templates/content/what-to-find.html:129
 msgid ""
@@ -4782,50 +4968,52 @@ msgstr ""
 "offene Elemente mit einem Sternchen.“"
 
 #: templates/content/what-to-find.html:139
-msgid "Use Cases – Real-world examples"
-msgstr "Anwendungsfälle – Beispiele aus der Praxis"
+msgid "Practical Examples – AI at work on a specific task"
+msgstr "Praxisbeispiele – KI an einer konkreten Aufgabe"
 
 #: templates/content/what-to-find.html:142
-msgid "Illustrate where and how AI is used in real-life situations."
-msgstr "Veranschaulicht, wo und wie KI in realen Situationen eingesetzt wird."
+msgid ""
+"Show how AI helps with one specific task, from the starting point to the "
+"checked result."
+msgstr ""
+"Zeigen, wie KI bei einer konkreten Aufgabe hilft, von der Ausgangslage bis "
+"zum geprüften Ergebnis."
 
 #: templates/content/what-to-find.html:146
-msgid "Description of a specific application or industry"
-msgstr "Beschreibung einer bestimmten Anwendung oder Branche"
+msgid "The starting point, the goal and what you need"
+msgstr "Ausgangssituation, Ziel und was du dafür brauchst"
 
 #: templates/content/what-to-find.html:147
-msgid "Problem → AI solution → Result"
-msgstr "Problem → KI-Lösung → Ergebnis"
+msgid "The input for the AI and an example result"
+msgstr "Die Eingabe für die KI und ein Beispielergebnis"
 
 #: templates/content/what-to-find.html:148
-msgid "Benefits, limitations, and success factors"
-msgstr "Vorteile, Einschränkungen und Erfolgsfaktoren"
+msgid "How to check the result and where AI reaches its limits"
+msgstr "Wie du das Ergebnis prüfst und wo KI an Grenzen stößt"
 
 #: templates/content/what-to-find.html:149
-msgid "Optionally: links to related tools or prompts"
-msgstr "Optional: Links zu verwandten Tools oder Prompts"
+msgid "Links to suitable templates, guides and tools"
+msgstr "Links zu passenden Vorlagen, Leitfäden und Tools"
 
 #: templates/content/what-to-find.html:153
-msgid "How does AI create value in my field or daily life?"
-msgstr "Wie schafft KI einen Mehrwert in meinem Bereich oder Alltag?"
+msgid "How can I use AI for this task myself?"
+msgstr "Wie kann ich KI für diese Aufgabe selbst einsetzen?"
 
 #: templates/content/what-to-find.html:157
 msgid ""
-"A use case shows what’s possible – a guide explains how to do it yourself."
+"A practical example shows AI at work on one task – a guide teaches the "
+"general approach."
 msgstr ""
-"Ein Anwendungsfall zeigt, was möglich ist – ein Leitfaden erklärt, wie man "
-"es selbst macht."
+"Ein Praxisbeispiel zeigt KI an einer einzelnen Aufgabe – ein Leitfaden "
+"vermittelt das allgemeine Vorgehen."
 
 #: templates/content/what-to-find.html:162
-msgid ""
-"Use case: “Weekly Reports with AI – How Sandra Turns Numbers into Clear Text”"
-msgstr ""
-"Anwendungsfall: „Wochenberichte mit KI – wie Sandra aus Zahlen "
-"verständlichen Text macht“"
+msgid "Practical example: “Turn key figures into a weekly report with AI”"
+msgstr "Praxisbeispiel: „Aus Kennzahlen mit KI einen Wochenbericht erstellen“"
 
 #: templates/content/what-to-find.html:166
-msgid "Explore Use Cases"
-msgstr "Anwendungsfälle erkunden"
+msgid "Explore the practical examples"
+msgstr "Praxisbeispiele erkunden"
 
 #: templates/content/what-to-find.html:173
 msgid "Tools – Discover AI apps & platforms"
@@ -4983,11 +5171,25 @@ msgstr "Erklärungen von Begriffen aus dem Bereich der KI"
 msgid "Search term..."
 msgstr "Suchbegriff …"
 
-#: templates/glossary/glossary_list.html:25
+#: templates/glossary/glossary_list.html:25 templates/partials/_topics.html:5
 msgid "All topics"
 msgstr "Alle Themen"
 
-#: templates/guides/guide_detail.html:47
+#: templates/guides/guide_detail.html:48
+msgid "Suitable AI tools"
+msgstr "Passende KI-Tools"
+
+#: templates/guides/guide_detail.html:51 templates/usecases/detail.html:46
+#, python-format
+msgid "All tools: %(name)s"
+msgstr "Alle Tools: %(name)s"
+
+#: templates/guides/guide_detail.html:55
+#: templates/prompts/prompt_detail.html:58 templates/usecases/detail.html:49
+msgid "Goes well with this"
+msgstr "Passend dazu"
+
+#: templates/guides/guide_detail.html:57
 msgid "Related Guides"
 msgstr "Verwandte Leitfäden"
 
@@ -4996,14 +5198,18 @@ msgid "Step-by-step instructions on AI topics – understandable and practical."
 msgstr ""
 "Schritt-für-Schritt-Anleitungen zu KI-Themen – verständlich und praxisnah."
 
-#: templates/guides/guide_list.html:9 templates/prompts/prompt_list.html:36
-#: templates/usecases/list.html:10
+#: templates/guides/guide_list.html:10 templates/prompts/prompt_list.html:36
+#: templates/usecases/list.html:11
 msgid "All entries"
 msgstr "Alle Einträge"
 
-#: templates/guides/guide_list.html:15
+#: templates/guides/guide_list.html:16
 msgid "No published guides available."
 msgstr "Keine veröffentlichten Leitfäden verfügbar."
+
+#: templates/guides/guide_list.html:17 templates/usecases/list.html:24
+msgid "Show all topics"
+msgstr "Alle Themen anzeigen"
 
 #: templates/legal/cookie_policy.html:6 templates/legal/privacy_policy.html:276
 msgid "Cookie Policy"
@@ -6704,8 +6910,8 @@ msgid "Link"
 msgstr "Link"
 
 #: templates/partials/_editorial_card.html:40
-msgid "Persona:"
-msgstr "Für:"
+msgid "For whom:"
+msgstr "Für wen:"
 
 #: templates/partials/_editorial_card.html:55
 #: templates/partials/_editorial_card.html:57
@@ -6778,14 +6984,14 @@ msgstr ""
 
 #: templates/partials/_entry_cards.html:49
 #, python-format
-msgid "%(counter)s use case"
-msgid_plural "%(counter)s use cases"
-msgstr[0] "%(counter)s Anwendungsfall"
-msgstr[1] "%(counter)s Anwendungsfälle"
+msgid "%(counter)s practical example"
+msgid_plural "%(counter)s practical examples"
+msgstr[0] "%(counter)s Praxisbeispiel"
+msgstr[1] "%(counter)s Praxisbeispiele"
 
 #: templates/partials/_entry_cards.html:50
-msgid "To the use cases"
-msgstr "Zu den Anwendungsfällen"
+msgid "To the practical examples"
+msgstr "Zu den Praxisbeispielen"
 
 #: templates/partials/_entry_cards.html:58
 msgid "AI terms explained simply - understandable, concise and with examples."
@@ -6799,82 +7005,6 @@ msgstr "Zum Glossar"
 #: templates/partials/_language_menu.html:8
 msgid "Language select"
 msgstr "Sprachauswahl"
-
-#: templates/partials/_language_name.html:2
-msgid "French"
-msgstr "Französisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Spanish"
-msgstr "Spanisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Italian"
-msgstr "Italienisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Portuguese"
-msgstr "Portugiesisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Dutch"
-msgstr "Niederländisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Japanese"
-msgstr "Japanisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Korean"
-msgstr "Koreanisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Hindi"
-msgstr "Hindi"
-
-#: templates/partials/_language_name.html:2
-msgid "Arabian"
-msgstr "Arabisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Turkish"
-msgstr "Türkisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Polish"
-msgstr "Polnisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Russian"
-msgstr "Russisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Chinese"
-msgstr "Chinesisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Swedish"
-msgstr "Schwedisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Danish"
-msgstr "Dänisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Finnish"
-msgstr "Finnisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Norwegian"
-msgstr "Norwegisch"
-
-#: templates/partials/_language_name.html:2
-msgid "Czech"
-msgstr "Tschechisch"
-
-#: templates/partials/_language_name.html:2 templates/studio/base.html:70
-msgid "More"
-msgstr "Weitere"
 
 #: templates/partials/_nav_links.html:9 templates/studio/base.html:44
 msgid "Studio"
@@ -6895,13 +7025,9 @@ msgctxt "prompt"
 msgid "Templates"
 msgstr "Vorlagen"
 
-#: templates/partials/_tool_card.html:18
-msgid "Featured"
-msgstr "Empfohlen"
-
-#: templates/partials/_tool_card.html:20
-msgid "Rating"
-msgstr "Bewertung"
+#: templates/partials/_topics.html:4
+msgid "Topics"
+msgstr "Themen"
 
 #: templates/partials/_user_menu.html:7 templates/partials/_user_menu.html:18
 #: templates/studio/base.html:83
@@ -6961,14 +7087,14 @@ msgstr ""
 #: templates/partials/author_info_card.html:15
 msgid ""
 "\n"
-"                    Want to publish guides, prompts or use cases?\n"
+"                    Want to publish guides, prompts or practical examples?\n"
 "                    Create a free account and start contributing your own "
 "content.\n"
 "                    Your ideas can help thousands of users learn AI faster.\n"
 "                "
 msgstr ""
 "\n"
-"Möchtest du Leitfäden, Prompts oder Anwendungsfälle veröffentlichen?\n"
+"Möchtest du Leitfäden, Prompts oder Praxisbeispiele veröffentlichen?\n"
 "Erstelle ein kostenloses Konto und beginne, deine eigenen Inhalte "
 "beizusteuern.\n"
 "Deine Ideen können Tausenden von Nutzern helfen, KI schneller zu erlernen."
@@ -7306,8 +7432,8 @@ msgid "Suitable tools"
 msgstr "Geeignete Tools"
 
 #: templates/prompts/prompt_detail.html:60
-msgid "More Prompts"
-msgstr "Weitere Prompts"
+msgid "Similar prompts"
+msgstr "Ähnliche Prompts"
 
 #: templates/prompts/prompt_list.html:6
 msgid "Ready-made prompts to copy, or to adapt in the Prompt Studio."
@@ -7719,12 +7845,12 @@ msgstr "Nächster Schritt"
 #: templates/studio/content/editor.html:100
 #: templates/studio/reference/glossary_form.html:12
 #: templates/studio/reference/glossary_form.html:13
-#: templates/studio/reference/tool_form.html:14
+#: templates/studio/reference/tool_form.html:16
 msgid "Settings"
 msgstr "Einstellungen"
 
 #: templates/studio/content/editor.html:100
-#: templates/studio/reference/tool_form.html:14
+#: templates/studio/reference/tool_form.html:16
 msgid "Apply to all language versions."
 msgstr "Gelten für alle Sprachfassungen."
 
@@ -8977,7 +9103,7 @@ msgstr ""
 "geschrieben wurden."
 
 #: templates/studio/reference/glossary_form.html:13
-#: templates/studio/reference/tool_form.html:14
+#: templates/studio/reference/tool_form.html:16
 msgid "Changes are visible on the website immediately."
 msgstr "Änderungen sind sofort auf der Website sichtbar."
 
@@ -8996,26 +9122,42 @@ msgid "available"
 msgstr "vorhanden"
 
 #: templates/studio/reference/tool_form.html:7
+msgid "Internal: pricing plans and affiliate programmes"
+msgstr "Intern: Preistarife und Affiliate-Programme"
+
+#: templates/studio/reference/tool_form.html:8
 msgid "Pricing plans"
 msgstr "Tarife"
 
-#: templates/studio/reference/tool_form.html:9
+#: templates/studio/reference/tool_form.html:8
+msgid ""
+"Internal information, not shown on the website. Prices change often; readers "
+"find them on the provider's website."
+msgstr ""
+"Interne Angaben, nicht auf der Website sichtbar. Preise ändern sich oft; "
+"Leser finden sie beim Anbieter."
+
+#: templates/studio/reference/tool_form.html:10
 msgid "Add plan"
 msgstr "Tarif hinzufügen"
 
-#: templates/studio/reference/tool_form.html:10
+#: templates/studio/reference/tool_form.html:11
 msgid "Affiliate programmes"
 msgstr "Affiliate-Programme"
 
-#: templates/studio/reference/tool_form.html:10
+#: templates/studio/reference/tool_form.html:11
 msgid ""
 "Internal information, not shown on the website. Applies to all languages."
 msgstr ""
 "Interne Angaben, nicht auf der Website sichtbar. Gelten für alle Sprachen."
 
-#: templates/studio/reference/tool_form.html:12
+#: templates/studio/reference/tool_form.html:13
 msgid "Add affiliate programme"
 msgstr "Affiliate-Programm hinzufügen"
+
+#: templates/studio/reference/tool_form.html:17
+msgid "Visibility and address"
+msgstr "Sichtbarkeit und Adresse"
 
 #: templates/studio/reference/version.html:3
 msgid ""
@@ -9141,48 +9283,203 @@ msgstr "Es gibt noch nichts zur Auswahl."
 msgid "Tools used"
 msgstr "Verwendete Tools"
 
-#: templates/usecases/detail.html:47
-msgid "Similar use cases"
-msgstr "Ähnliche Anwendungsfälle"
-
-#: templates/usecases/list.html:7 usecases/models.py:114
-#: usecases/presentation.py:117 usecases/views.py:104 usecases/views.py:197
-msgid "Usecases"
-msgstr "Anwendungsfälle"
+#: templates/usecases/detail.html:51
+msgid "Similar practical examples"
+msgstr "Ähnliche Praxisbeispiele"
 
 #: templates/usecases/list.html:8
-msgid "Practical AI application examples for your everyday life and job."
-msgstr "Praktische Anwendungsbeispiele für KI in deinem Alltag und Beruf."
+msgid ""
+"What AI can do for a specific task: with input, result and limits, ready to "
+"try yourself."
+msgstr ""
+"Was KI bei einer konkreten Aufgabe leistet: mit Eingabe, Ergebnis und "
+"Grenzen, zum Selbstausprobieren."
 
-#: templates/usecases/list.html:22
-msgid "No published use cases found."
-msgstr "Keine veröffentlichten Anwendungsfälle gefunden."
-
-#: usecases/models.py:105
-msgid "Persona"
-msgstr "Persona"
-
-#: usecases/models.py:113
-msgid "Usecase"
-msgstr "Anwendungsfall"
-
-#: usecases/views.py:105
-msgid "AI use cases · MentoroAI"
-msgstr "KI-Anwendungsfälle · MentoroAI"
+#: templates/usecases/list.html:23
+msgid "No published practical examples found."
+msgstr "Keine veröffentlichten Praxisbeispiele gefunden."
 
 #: usecases/views.py:107
+msgid "Practical AI examples · MentoroAI"
+msgstr "KI-Praxisbeispiele · MentoroAI"
+
+#: usecases/views.py:109
 msgid ""
-"Practical AI use cases with clear examples, benefits and guidance for "
-"business tasks, research and creative work."
+"Practical examples of AI at work: specific tasks with input, result, checks "
+"and limits, for everyday life, learning and work."
 msgstr ""
-"Praktische KI-Anwendungsfälle mit klaren Beispielen, Vorteilen und "
-"Anleitungen für geschäftliche Aufgaben, Forschung und kreative Arbeit."
+"Praxisbeispiele für den Einsatz von KI: konkrete Aufgaben mit Eingabe, "
+"Ergebnis, Prüfung und Grenzen, für Alltag, Lernen und Beruf."
 
 #~ msgid "Approved. Publish it whenever you like."
 #~ msgstr "Freigegeben. Veröffentliche, wann du möchtest."
 
 #~ msgid "You decide when it goes online."
 #~ msgstr "Du entscheidest, wann der Inhalt online geht."
+
+#~ msgid "Dashboard"
+#~ msgstr "Dashboard"
+
+#~ msgid "Show how a specific audience solves a real task with AI tools."
+#~ msgstr ""
+#~ "Zeigen, wie eine bestimmte Zielgruppe eine echte Aufgabe mit KI-Tools "
+#~ "löst."
+
+#~ msgid "Use case"
+#~ msgstr "Anwendungsfall"
+
+#~ msgid "Use cases"
+#~ msgstr "Anwendungsfälle"
+
+#~ msgid "New use case"
+#~ msgstr "Neuer Anwendungsfall"
+
+#~ msgid "Example person"
+#~ msgstr "Beispielperson"
+
+#~ msgid ""
+#~ "Who the example is about, so that readers recognise themselves. For "
+#~ "example: Lena, 16, pupil."
+#~ msgstr ""
+#~ "Um wen es im Beispiel geht, damit sich Leser wiedererkennen. Zum "
+#~ "Beispiel: Lena, 16, Schülerin."
+
+#~ msgid "Use Cases"
+#~ msgstr "Anwendungsfälle"
+
+#~ msgid "Use Cases – Real-world examples"
+#~ msgstr "Anwendungsfälle – Beispiele aus der Praxis"
+
+#~ msgid "Illustrate where and how AI is used in real-life situations."
+#~ msgstr ""
+#~ "Veranschaulicht, wo und wie KI in realen Situationen eingesetzt wird."
+
+#~ msgid "Description of a specific application or industry"
+#~ msgstr "Beschreibung einer bestimmten Anwendung oder Branche"
+
+#~ msgid "Problem → AI solution → Result"
+#~ msgstr "Problem → KI-Lösung → Ergebnis"
+
+#~ msgid "Benefits, limitations, and success factors"
+#~ msgstr "Vorteile, Einschränkungen und Erfolgsfaktoren"
+
+#~ msgid "Optionally: links to related tools or prompts"
+#~ msgstr "Optional: Links zu verwandten Tools oder Prompts"
+
+#~ msgid "How does AI create value in my field or daily life?"
+#~ msgstr "Wie schafft KI einen Mehrwert in meinem Bereich oder Alltag?"
+
+#~ msgid ""
+#~ "A use case shows what’s possible – a guide explains how to do it yourself."
+#~ msgstr ""
+#~ "Ein Anwendungsfall zeigt, was möglich ist – ein Leitfaden erklärt, wie "
+#~ "man es selbst macht."
+
+#~ msgid ""
+#~ "Use case: “Weekly Reports with AI – How Sandra Turns Numbers into Clear "
+#~ "Text”"
+#~ msgstr ""
+#~ "Anwendungsfall: „Wochenberichte mit KI – wie Sandra aus Zahlen "
+#~ "verständlichen Text macht“"
+
+#~ msgid "Explore Use Cases"
+#~ msgstr "Anwendungsfälle erkunden"
+
+#~ msgid "Example person:"
+#~ msgstr "Beispielperson:"
+
+#, python-format
+#~ msgid "%(counter)s use case"
+#~ msgid_plural "%(counter)s use cases"
+#~ msgstr[0] "%(counter)s Anwendungsfall"
+#~ msgstr[1] "%(counter)s Anwendungsfälle"
+
+#~ msgid "To the use cases"
+#~ msgstr "Zu den Anwendungsfällen"
+
+#~ msgid "Similar use cases"
+#~ msgstr "Ähnliche Anwendungsfälle"
+
+#~ msgid "Usecases"
+#~ msgstr "Anwendungsfälle"
+
+#~ msgid "Practical AI application examples for your everyday life and job."
+#~ msgstr "Praktische Anwendungsbeispiele für KI in deinem Alltag und Beruf."
+
+#~ msgid "No published use cases found."
+#~ msgstr "Keine veröffentlichten Anwendungsfälle gefunden."
+
+#~ msgid "Persona"
+#~ msgstr "Persona"
+
+#~ msgid "Usecase"
+#~ msgstr "Anwendungsfall"
+
+#~ msgid ""
+#~ "Practical AI use cases with clear examples, benefits and guidance for "
+#~ "business tasks, research and creative work."
+#~ msgstr ""
+#~ "Praktische KI-Anwendungsfälle mit klaren Beispielen, Vorteilen und "
+#~ "Anleitungen für geschäftliche Aufgaben, Forschung und kreative Arbeit."
+
+#~ msgid ""
+#~ "Who is this for? For example: marketing teams, teachers, freelancers."
+#~ msgstr ""
+#~ "Für wen ist das? Zum Beispiel: Marketing-Teams, Lehrkräfte, "
+#~ "Selbstständige."
+
+#~ msgid "Helps readers find the guide."
+#~ msgstr "Hilft Lesern, den Leitfaden zu finden."
+
+#~ msgid "AI tools the guide deals with."
+#~ msgstr "KI-Tools, um die es im Leitfaden geht."
+
+#~ msgid "AI tools this prompt was written for."
+#~ msgstr "KI-Tools, für die dieser Prompt geschrieben wurde."
+
+#~ msgid "Keywords, separated by commas."
+#~ msgstr "Schlagwörter, durch Kommas getrennt."
+
+#~ msgid ""
+#~ "Comma-separated: two-letter codes such as en, de, fr, full names for "
+#~ "others, “+” for more."
+#~ msgstr ""
+#~ "Durch Kommas getrennt: Kürzel wie en, de, fr, für andere Sprachen der "
+#~ "volle Name, „+“ für weitere."
+
+#~ msgid "Highlight in the catalogue"
+#~ msgstr "Im Katalog hervorheben"
+
+#~ msgid "Please enter a value between 0 and 5."
+#~ msgstr "Bitte gib einen Wert zwischen 0 und 5 ein."
+
+#~ msgid "highlighted"
+#~ msgstr "hervorgehoben"
+
+#~ msgid "scheduled"
+#~ msgstr "geplant"
+
+#, python-format
+#~ msgid "used %(count)s times"
+#~ msgstr "%(count)s-mal verwendet"
+
+#~ msgid "Featured tool"
+#~ msgstr "Empfohlenes Tool"
+
+#~ msgid "Only with Free-Tier"
+#~ msgstr "Nur mit kostenlosem Tarif"
+
+#~ msgid "Persona:"
+#~ msgstr "Für:"
+
+#~ msgid "Featured"
+#~ msgstr "Empfohlen"
+
+#~ msgid "Rating"
+#~ msgstr "Bewertung"
+
+#~ msgid "More Prompts"
+#~ msgstr "Weitere Prompts"
 
 #~ msgid ""
 #~ "Guide: “Save time with AI in everyday office tasks – reports, emails & "
@@ -9433,9 +9730,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Vorgefertigte Eingabevorlagen für ChatGPT & Co. – einfach kopieren und "
 #~ "loslegen."
-
-#~ msgid "To the prompts"
-#~ msgstr "Zu den Prompts"
 
 #~ msgid "Find out which AI tool or model best suits your needs."
 #~ msgstr ""
@@ -9708,9 +10002,6 @@ msgstr ""
 
 #~ msgid "Preview (Info Tip)"
 #~ msgstr "Vorschau (Info-Tipp)"
-
-#~ msgid "Preview (Example)"
-#~ msgstr "Vorschau (Beispiel)"
 
 #~ msgid "Mini-Hero / Subheading"
 #~ msgstr "Mini-Hero / Untertitel"
@@ -11019,9 +11310,6 @@ msgstr ""
 
 #~ msgid "Browse high-quality prompts by topic and tool."
 #~ msgstr "Durchstöbern Sie hochwertige Prompts nach Thema und Werkzeug."
-
-#~ msgid "Examples"
-#~ msgstr "Beispiele"
 
 #~ msgid "Initial situation / problem"
 #~ msgstr "Ausgangssituation / Problem"

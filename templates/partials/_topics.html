@@ -1,0 +1,10 @@
+{# Topics of a list as links: topics, topic (the chosen one), category (as asked for) #}
+{% load i18n %}
+{% if topics %}
+    <nav class="filter-chips mb-5" aria-label="{% trans 'Topics' %}">
+        <a href="." class="filter-chip"{% if not category %} aria-current="true"{% endif %}>{% trans "All topics" %}</a>
+        {% for entry in topics %}
+            <a href="?category={{ entry.slug|urlencode }}" class="filter-chip"{% if entry == topic %} aria-current="true"{% endif %}>{{ entry.name }}</a>
+        {% endfor %}
+    </nav>
+{% endif %}

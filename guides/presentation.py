@@ -41,7 +41,7 @@ from core.editorial_preview import build_preview_seo_meta, has_saved_translation
 from core.projections import NO_PUBLIC_URL, public_content_url
 from core.retired import is_retired
 from core.seo.utils import seo_description
-from core.services import related_guides, to_teaser_item
+from core.services import page_suggestions
 
 from .models import GuideItem
 
@@ -255,17 +255,15 @@ def build_draft_guide_context(guide, language_code: str) -> dict:
     intro = _draft_translation_value(guide, "intro", language_code)
     body = _draft_translation_value(guide, "body", language_code)
 
-    related = related_guides(guide, limit=3, language_code=language_code)
-
     return {
         "object": guide,
         "display_title": title,
         "display_intro": intro,
         "display_body": body,
         "display_sections": draft_display_sections(guide, language_code),
-        "related_guides": [
-            to_teaser_item(g, "guide", language_code=language_code) for g in related
-        ],
+        "tools": list(guide.tools.all()),
+        "categories": guide.categories.all(),
+        **page_suggestions(guide, language_code),
         "crumbs": [
             (_("Guides"), reverse("guides:list")),
             (title, ""),

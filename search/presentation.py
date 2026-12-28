@@ -31,7 +31,7 @@ KIND_PRESENTATIONS: dict[SearchResultKind, KindPresentation] = {
     SearchResultKind.GUIDE: KindPresentation(_("Guide"), _("Guides"), "badge-guide"),
     SearchResultKind.PROMPT: KindPresentation(_("Prompt"), _("Prompts"), "badge-prompt"),
     SearchResultKind.USE_CASE: KindPresentation(
-        _("Use case"), _("Use cases"), "badge-usecase"
+        _("Practical Example"), _("Practical Examples"), "badge-usecase"
     ),
 }
 

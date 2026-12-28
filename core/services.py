@@ -7,13 +7,12 @@ from django.conf import settings
 from django.core.cache import cache
 from django.db import transaction
 from django.db.models import Count, Q, QuerySet
-from django.db.models.fields.json import KeyTextTransform
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import get_language, override
 
 from catalog.models import Category, Tool
-from core.live_structure import live_relation_ids, live_relation_sets
+from core.connections import KINDS, Connections
 from core.projections import public_content_url, public_content_value
 from core.text import visible_text
 from guides.models import Guide
@@ -39,7 +38,7 @@ def get_latest_items(limit: int = 6, mix: tuple[int, int, int] = (4, 3, 2),
     visible_in_language() is used here only for this homepage-teaser leak;
     GuideListView/GuideDetailView keep their existing behavior unchanged
     (UseCaseListView/UseCaseDetailView were separately hardened for their
-    own, related persona-crash fix - see related_usecases()).
+    own persona-crash fix).
     """
     lang = language_code or get_language()
     g_need, p_need, u_need = mix
@@ -93,120 +92,42 @@ def get_latest_items(limit: int = 6, mix: tuple[int, int, int] = (4, 3, 2),
     return items[:limit]
 
 
-def _rank_related(candidates: QuerySet, signals: dict[str, tuple[set, dict[int, set]]], limit: int) -> list:
+def page_suggestions(obj, language_code: str | None = None) -> dict[str, list[dict[str, Any]]]:
     """
-    The ``limit`` candidates sharing most with the source.
-
-    ``signals`` maps a name to ``(ids of the source, ids per candidate)``, the
-    most important first; each result carries its counts as ``matches``.
-    Candidates without any match fill up the list, so there is always
-    something to read. Ties go to the more recently published one.
-
-    Both sides come from the published snapshots: neither editing the page
-    itself nor editing a candidate may change a recommendation before the next
-    publication. The snapshots are JSON, so matching happens in Python over a
-    fixed number of small queries instead of in one join.
+    What to read after ``obj``: ``similar`` pages of its kind and ``connected``
+    pages of the other kinds. Both are empty where nothing fits; see
+    :mod:`core.connections` for what counts.
     """
-    dates = dict(candidates.order_by().values_list("pk", "published_at"))
-
-    def matches(pk) -> dict[str, int]:
-        return {name: len(wanted & ids.get(pk, set())) for name, (wanted, ids) in signals.items()}
-
-    def key(pk):
-        date = dates[pk]
-        return (*matches(pk).values(), date is not None, date.timestamp() if date else 0, pk)
-
-    chosen = sorted(dates, key=key, reverse=True)[:limit]
-    objects = candidates.in_bulk(chosen)
-    for pk, obj in objects.items():
-        obj.matches = matches(pk)
-    return [objects[pk] for pk in chosen if pk in objects]
+    connections = Connections.load(language_code or get_language())
+    kind = KINDS[type(obj)]
+    page = connections.page(obj, kind)
+    similar = [(kind, pk) for pk in connections.similar(page, limit=3)]
+    return {
+        "similar": _teasers(connections, similar),
+        "connected": _teasers(connections, connections.across_kinds(page, limit=3)),
+    }
 
 
-def _relation_signal(obj, candidates: QuerySet, name: str) -> tuple[set, dict[int, set]]:
-    wanted = set(live_relation_ids(obj, name))
-    return wanted, live_relation_sets(candidates, name) if wanted else {}
+def _teasers(connections: Connections, keys: list[tuple[str, int]]) -> list[dict[str, Any]]:
+    return [
+        {**to_teaser_item(page, kind, connections.language_code), "kind": kind}
+        for page, kind in connections.objects(keys)
+    ]
 
 
-def related_guides(guide, limit=6, language_code: str | None = None):
-    """Guides sharing categories, then tools; see :func:`_rank_related`."""
-    if guide is None:
-        return []
-    candidates = Guide.objects.visible_in_language(language_code or get_language()).exclude(pk=guide.pk)
-    return _rank_related(
-        candidates,
-        {name: _relation_signal(guide, candidates, name) for name in ("categories", "tools")},
-        limit,
-    )
+def pages_with_tool(tool, limit: int = 3, language_code: str | None = None) -> list[dict[str, Any]]:
+    """Published guides and use cases that work with ``tool`` or lead to it,
+    up to ``limit`` of each."""
+    connections = Connections.load(language_code or get_language())
+    return _teasers(connections, [
+        key for kind in ("guide", "usecase") for key in connections.leading_to(("tool", tool.pk), (kind,), limit)
+    ])
 
 
-def related_prompts(prompt, limit=6, language_code: str | None = None):
-    """Prompts sharing tags, then tools; see :func:`_rank_related`."""
-    candidates = Prompt.objects.visible_in_language(language_code or get_language()).exclude(pk=prompt.pk)
-    return _rank_related(
-        candidates,
-        {name: _relation_signal(prompt, candidates, name) for name in ("tags", "tools")},
-        limit,
-    )
-
-
-def _live_usecase_persona(usecase, language_code: str) -> str:
-    """
-    The published persona for `language_code`, or "" when there is no live
-    signal to rank on - never the current draft translation.
-
-    Deliberately narrower than :func:`core.projections.public_content_value`:
-    that helper's state-C fallback (an entirely empty ``live_i18n``, i.e. a
-    record predating the snapshot mechanism) reads the current translation
-    instead, which is the right legacy contract for rendered fields. Persona
-    ranking must not do that - since Beta 11.7A every currently-published use
-    case has a real snapshot (backfilled by
-    usecases/migrations/0006_backfill_usecase_live_state.py), so a missing
-    snapshot or a missing "persona" key both mean exactly the same thing: no
-    persona signal for this candidate, not "check the draft instead".
-    """
-    snapshot = (getattr(usecase, "live_i18n", None) or {}).get(language_code)
-    if not isinstance(snapshot, dict):
-        return ""
-    return snapshot.get("persona") or ""
-
-
-def related_usecases(usecase, limit=6, language_code: str | None = None):
-    """
-    Use cases for the same persona, then sharing tools; see
-    :func:`_rank_related`. Personas are compared without regard to case and
-    only as published in the requested language. Two missing personas are not
-    a match.
-    """
-    lang = language_code or get_language() or "en"
-    candidates = UseCase.objects.visible_in_language(lang).exclude(pk=usecase.pk)
-    persona = _live_usecase_persona(usecase, lang).casefold()
-    personas: dict[int, set] = {}
-    if persona:
-        rows = candidates.order_by().values_list(
-            "pk", KeyTextTransform("persona", KeyTextTransform(lang, "live_i18n"))
-        )
-        personas = {pk: {(value or "").casefold()} for pk, value in rows}
-    return _rank_related(
-        candidates,
-        {
-            "persona": ({persona} if persona else set(), personas),
-            "tools": _relation_signal(usecase, candidates, "tools"),
-        },
-        limit,
-    )
-
-
-def pages_with_tool(tool, limit=4, language_code: str | None = None) -> list[tuple[Any, str]]:
-    """Published guides and use cases that work with ``tool``, newest first, with their kind."""
-    lang = language_code or get_language()
-    found = []
-    for model, kind in ((Guide, "guide"), (UseCase, "usecase")):
-        visible = model.objects.visible_in_language(lang)
-        matching = [pk for pk, tool_ids in live_relation_sets(visible, "tools").items() if tool.pk in tool_ids]
-        if matching:
-            found += [(obj, kind) for obj in visible.filter(pk__in=matching).order_by("-published_at", "-pk")[:limit]]
-    return found
+def pages_in_category(category, limit: int = 3, language_code: str | None = None) -> list[dict[str, Any]]:
+    """Published guides in the same category as the tools of a catalogue page."""
+    connections = Connections.load(language_code or get_language())
+    return _teasers(connections, connections.leading_to(("category", category.pk), ("guide", "usecase"), limit))
 
 
 # ---------- Public inventory (Beta 8.7) ----------

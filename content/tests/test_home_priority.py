@@ -222,7 +222,7 @@ class HomeEmptyAreaTests(TestCase):
     def test_zero_count_area_is_visually_recessed(self):
         # No use cases exist in this test database.
         usecases = next(c for c in self._cards() if 'href="/en/usecases/"' in c)
-        self.assertIn("0 use cases", usecases)
+        self.assertIn("0 practical examples", usecases)
         self.assertIn("home-entry-card-muted", usecases)
 
     def test_stocked_area_is_not_recessed(self):
@@ -260,7 +260,7 @@ class HomeEmptyAreaTests(TestCase):
         """The visible "0 ..." count carries the meaning; the muted surface
         only reinforces it."""
         usecases = next(c for c in self._cards() if 'href="/en/usecases/"' in c)
-        self.assertIn("0 use cases", usecases)
+        self.assertIn("0 practical examples", usecases)
 
 
 class HomeInventoryStillDynamicTests(TestCase):

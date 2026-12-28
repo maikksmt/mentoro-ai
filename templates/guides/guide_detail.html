@@ -42,14 +42,19 @@
         </div>
     </article>
 
-    {% if related_guides %}
-        <section class="detail-section max-w-5xl mx-auto">
-            <h2 class="section-title">{% trans "Related Guides" %}</h2>
-            <div class="card-grid">
-                {% for item in related_guides %}
-                    {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.badge|lower date=item.date intro=item.teaser %}
-                {% endfor %}
-            </div>
-        </section>
-    {% endif %}
+    <div class="max-w-5xl mx-auto">
+        {% if tools or categories %}
+            <section class="detail-section">
+                <h2 class="section-title">{% trans "Suitable AI tools" %}</h2>
+                <p class="flex flex-wrap gap-2">
+                    {% for tool in tools %}<a href="{% url 'catalog:detail' slug=tool.slug %}" class="tag-link">{{ tool.name }}</a>{% endfor %}
+                    {% for category in categories %}<a href="{% url 'catalog:list' %}?category={{ category.slug|urlencode }}" class="tag-link">{% blocktrans with name=category.name %}All tools: {{ name }}{% endblocktrans %}</a>{% endfor %}
+                </p>
+            </section>
+        {% endif %}
+        {% trans "Goes well with this" as connected_heading %}
+        {% include "partials/_page_cards.html" with items=connected heading=connected_heading %}
+        {% trans "Related Guides" as similar_heading %}
+        {% include "partials/_page_cards.html" with items=similar heading=similar_heading %}
+    </div>
 {% endblock %}

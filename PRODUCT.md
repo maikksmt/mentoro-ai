@@ -16,7 +16,7 @@ web
 - **Readers who already work with AI.** They come for one thing: a prompt to
   copy or to work on, a tool's price model. They want to be gone in a minute.
 - **Authors.** Subject experts, not technicians. They write guides, prompts and
-  use cases in German and English, some of them once a month, so
+  practical examples in German and English, some of them once a month, so
   every session is half a first time.
 - **Editors.** They read what others submitted and decide.
 - **Administrators.** They look after everything editorial, including tools,
@@ -32,7 +32,7 @@ and that authors come back to write *(inferred)*.
 ## Positioning
 
 Five connected kinds of content in two languages (guides, prompt templates,
-tools, use cases, glossary), each reviewed by a second person before it
+tools, practical examples, glossary), each reviewed by a second person before it
 goes online. Beside them a tool: the Prompt Studio, in which visitors write and
 improve their own prompts without an account and without sending them anywhere.
 

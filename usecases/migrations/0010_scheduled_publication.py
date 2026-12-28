@@ -8,7 +8,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("usecases", "0008_editorial_live_structure"),
+        ("usecases", "0009_categories_and_optional_audience"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
