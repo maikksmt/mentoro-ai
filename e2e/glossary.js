@@ -157,7 +157,9 @@ const flows = [
         assert.equal(await content(admin, id), bold);
         await admin.evaluate(name => tinymce.get(name).undoManager.undo(), id);
         await body.press('ControlOrMeta+End');
-        await Promise.all([admin.waitForNavigation(), admin.keyboard.press('ControlOrMeta+s')]);
+        // WebKit presents itself as a Mac, where TinyMCE listens to the command key.
+        const key = await admin.evaluate(() => tinymce.Env.os.isMacOS()) ? 'Meta' : 'Control';
+        await Promise.all([admin.waitForNavigation(), admin.keyboard.press(`${key}+s`)]);
         await richText(admin, 0);
         assert.equal(await dirty(admin), false);
         await reader.goto(`${LIST}halluzination/`);
