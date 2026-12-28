@@ -3,7 +3,8 @@ How categories, tags, topics and links between pages are really used.
 
 Reads only: the whole report runs in a read-only database transaction. It
 prints counts and the names of public entries, no texts, no drafts and no
-personal data, so the output can be passed on. The rules it checks against are
+personal data, so the output can be passed on. The cache is a database table too
+and fills itself while names are read, so the report runs without it. The rules it checks against are
 in docs/INFORMATION_ARCHITECTURE.md.
 """
 from __future__ import annotations
@@ -12,6 +13,8 @@ from collections import Counter
 
 from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
+from django.core.cache import DEFAULT_CACHE_ALIAS, caches
+from django.core.cache.backends.dummy import DummyCache
 from django.core.management.base import BaseCommand
 from django.db import connection, transaction
 from django.db.models import Count, Q
@@ -31,6 +34,14 @@ class Command(BaseCommand):
     help = "Prints how categories, tags, topics and links are used. Reads only."
 
     def handle(self, **options):
+        cache = caches[DEFAULT_CACHE_ALIAS]
+        caches[DEFAULT_CACHE_ALIAS] = DummyCache("", {})
+        try:
+            self.report()
+        finally:
+            caches[DEFAULT_CACHE_ALIAS] = cache
+
+    def report(self) -> None:
         with transaction.atomic():
             with connection.cursor() as cursor:
                 cursor.execute("SET TRANSACTION READ ONLY")
