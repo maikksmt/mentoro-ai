@@ -10,6 +10,7 @@ from content.ai_history.images import IMAGES
 from content.ai_history.sources import SOURCES
 from content.ai_history.text import current_language
 from content.ai_history.timeline import LINES, MILESTONES
+from core.seo import schema
 from core.seo.utils import absolute_url, get_og_image, localized_alternates
 from core.views import SeoMixin
 from glossary.models import GlossaryTerm
@@ -66,6 +67,7 @@ class AiHistoryView(SeoMixin, TemplateView):
         og_image = get_og_image(static(f"img/ai-history/og-{language}.jpg"))
         research_date = datetime.date.fromisoformat(RESEARCH_DATE)
 
+        crumbs = [(_("History of AI"), self.request.path)]
         ctx["seo"] = self.build_seo(
             self.request,
             title=title,
@@ -74,6 +76,7 @@ class AiHistoryView(SeoMixin, TemplateView):
             canonical=canonical,
             alternates=localized_alternates(self.request, "content:ai-history"),
             og_image=og_image,
+            crumbs=crumbs,
             json_ld={
                 "@context": "https://schema.org",
                 "@type": "WebPage",
@@ -83,7 +86,8 @@ class AiHistoryView(SeoMixin, TemplateView):
                 "description": description,
                 "inLanguage": language,
                 "primaryImageOfPage": {"@type": "ImageObject", "url": og_image},
-                "publisher": {"@type": "Organization", "name": "MentoroAI", "url": absolute_url("/")},
+                "isPartOf": schema.website(),
+                "publisher": schema.publisher(),
                 "about": {"@type": "Thing", "name": _("History of artificial intelligence")},
                 "temporalCoverage": f"1931/{research_date.year}",
                 "hasPart": [
@@ -100,7 +104,7 @@ class AiHistoryView(SeoMixin, TemplateView):
         related = _related_entries(language)
         ctx.update(
             title=title,
-            crumbs=[(_("History of AI"), self.request.path)],
+            crumbs=crumbs,
             text_directory=f"content/ai_history/text/{language}",
             research_date=research_date,
             chapters=[

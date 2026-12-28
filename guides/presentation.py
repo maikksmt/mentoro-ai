@@ -40,7 +40,7 @@ from catalog.models import Tool
 from core.editorial_preview import build_preview_seo_meta, has_saved_translation
 from core.projections import NO_PUBLIC_URL, public_content_url
 from core.retired import is_retired
-from core.seo.utils import seo_text
+from core.seo.utils import seo_description
 from core.services import related_guides, to_teaser_item
 
 from .models import GuideItem
@@ -272,7 +272,7 @@ def build_draft_guide_context(guide, language_code: str) -> dict:
         ],
         "seo": build_preview_seo_meta(
             title=title,
-            description=seo_text(intro or body or title)[:155],
+            description=seo_description(intro or body or title),
         ),
         "is_preview": True,
         "preview_language": language_code,

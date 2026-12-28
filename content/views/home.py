@@ -4,13 +4,13 @@ from django.utils.translation import gettext as _
 from django.views.generic import TemplateView
 
 from catalog.models import Tool
+from core.seo import schema
 from core.seo.utils import absolute_url, get_og_image, localized_alternates
 from core.services import (
     get_latest_items,
     resolve_public_starter_guide,
 )
 from core.views import SeoMixin
-from mentoroai import settings
 
 
 def resolve_starter_guide_url(lang: str) -> str | None:
@@ -43,12 +43,14 @@ class HomePageView(SeoMixin, TemplateView):
         # )
         json_ld = {
             "@context": "https://schema.org",
-            "@type": "WebSite",
-            "@id": canonical + "#website",
+            "@type": "WebPage",
+            "@id": canonical + "#webpage",
             "url": canonical,
-            "name": getattr(settings, "SITE_NAME", "MentoroAI"),
+            "name": title,
             "inLanguage": lang,
             "description": description,
+            "isPartOf": schema.website(),
+            "about": schema.publisher(),
         }
 
         ctx["seo"] = self.build_seo(

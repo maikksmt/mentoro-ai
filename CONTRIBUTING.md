@@ -111,7 +111,8 @@ If you are contributing code:
   for the public.
 
 Architecture, role matrix and rollout are described in
-[`docs/STUDIO.md`](docs/STUDIO.md).
+[`docs/STUDIO.md`](docs/STUDIO.md). New public pages and texts follow
+[`docs/SEO_GEO.md`](docs/SEO_GEO.md).
 
 ---
 

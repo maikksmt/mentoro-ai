@@ -3,19 +3,6 @@
 
 {% block title %}<title>{% trans "Confirm email" %} – MentoroAI</title>{% endblock %}
 
-{% block meta_core %}
-    {{ block.super }}
-    <meta name="robots" content="noindex,follow">
-    {% with canonical=request.build_absolute_uri %}
-        {% with seo_canonical=canonical %}{% endwith %}
-    {% endwith %}
-    <meta name="description"
-          content="{% trans 'Confirm your email address to activate your MentoroAI account.' %}">
-{% endblock %}
-
-{% block meta_og %}{{ block.super }}{% endblock %}
-{% block jsonld %}{% endblock %}
-
 {% block content %}
     <div class="form-page">
 

@@ -12,6 +12,7 @@ from django.views.generic import TemplateView
 
 from catalog.models import Tool
 from core.live_structure import public_tools
+from core.seo import schema
 from core.seo.utils import absolute_url, get_og_image, localized_alternates
 from core.views import SeoMixin
 from prompts.models import Prompt
@@ -20,14 +21,13 @@ from prompts.public import resolve_by_slug
 from .plain_text import prompt_text
 
 #: What this page may load and where it may send something. Scripts are our own
-#: files, two pinned ones from elsewhere and the inline ones of this response.
+#: files and the inline ones of this response.
 #: ``connect-src`` keeps them from sending what a visitor writes. The policy
 #: covers this page only; what lies in the browser's storage can be read by every
 #: page of the site and is therefore encrypted (static/js/prompt-studio/storage.js).
 CONTENT_SECURITY_POLICY = (
     "default-src 'self'; "
-    "script-src 'self' 'nonce-{nonce}' https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js "
-    "https://cdn.kiprotect.com/klaro/v0.7.22/klaro.js; "
+    "script-src 'self' 'nonce-{nonce}'; "
     "style-src 'self' 'unsafe-inline'; "
     "img-src 'self' data:; "
     "font-src 'self'; "
@@ -95,6 +95,7 @@ class PromptStudioView(SeoMixin, TemplateView):
             "Write, check and improve your own AI prompts for free. No account, and your text stays in your browser."
         )
         canonical = absolute_url(self.request.path)
+        ctx["crumbs"] = [("Prompt Studio", self.request.path)]
         ctx["seo"] = self.build_seo(
             self.request,
             title=title,
@@ -103,6 +104,7 @@ class PromptStudioView(SeoMixin, TemplateView):
             canonical=canonical,
             alternates=localized_alternates(self.request, "prompt_studio:workspace"),
             og_image=get_og_image(),
+            crumbs=ctx["crumbs"],
             json_ld={
                 "@context": "https://schema.org",
                 "@type": "WebApplication",
@@ -113,9 +115,10 @@ class PromptStudioView(SeoMixin, TemplateView):
                 "applicationCategory": "UtilitiesApplication",
                 "operatingSystem": "Web",
                 "isAccessibleForFree": True,
+                "isPartOf": schema.website(),
+                "publisher": schema.publisher(),
             },
         )
-        ctx["crumbs"] = [("Prompt Studio", self.request.path)]
         ctx["no_tracking"] = True
         ctx["tools"] = tools
         ctx["studio_data"] = {

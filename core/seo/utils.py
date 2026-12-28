@@ -1,12 +1,11 @@
 # core/seo/utils.py
-from html import unescape
-
 from django.conf import settings
 from django.core.exceptions import ObjectDoesNotExist
 from django.templatetags.static import static
 from django.urls import NoReverseMatch, reverse
-from django.utils.html import strip_tags
 from django.utils.translation import override
+
+from core.text import truncate_at_word_boundary, visible_text
 
 from .types import AltHref
 
@@ -78,13 +77,14 @@ def localized_alternates(
     return alts
 
 
-def seo_text(value: str) -> str:
-    """converts TinyMCE HTML to SEO-compatible raw text."""
-    if not value:
-        return ""
-    text = strip_tags(value)
-    text = unescape(text)
-    return " ".join(text.split())
+#: About as much as search engines show. Not a rule for authors.
+DESCRIPTION_LENGTH = 155
+
+
+def seo_description(*texts: str) -> str:
+    """One description from rich texts, the most important first; whole words only."""
+    joined = " ".join(filter(None, (visible_text(text) for text in texts)))
+    return truncate_at_word_boundary(joined, DESCRIPTION_LENGTH)
 
 
 def get_og_image(og_img: str | None = None) -> str:
@@ -96,4 +96,4 @@ def get_og_image(og_img: str | None = None) -> str:
     if og_img:
         return absolute_url(og_img)
 
-    return absolute_url(static("img/og-default.png"))
+    return absolute_url(static("img/og-default.jpg"))

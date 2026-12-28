@@ -10,7 +10,13 @@ from django.views.generic import DetailView, ListView
 
 from core.live_structure import public_tools
 from core.models.editorial import EditorialWorkflowMixin, public_date_expression
-from core.seo.utils import absolute_url, get_og_image, localized_alternates, seo_text
+from core.seo import schema
+from core.seo.utils import (
+    absolute_url,
+    get_og_image,
+    localized_alternates,
+    seo_description,
+)
 from core.services import related_usecases, to_teaser_item
 from core.views import SeoMixin
 
@@ -95,6 +101,7 @@ class UseCaseListView(SeoMixin, ListView):
         lang = get_language()
         canonical = absolute_url(self.request.path)
         alts = localized_alternates(self.request, "usecases:list")
+        ctx["crumbs"] = [(_("Usecases"), self.request.path)]
         title = _("AI use cases · MentoroAI")
         description = _(
             "Practical AI use cases with clear examples, benefits and guidance for business tasks, research and creative work."
@@ -106,16 +113,13 @@ class UseCaseListView(SeoMixin, ListView):
             canonical=canonical,
             alternates=alts,
             og_image=get_og_image(),
-            json_ld={
-                "@context": "https://schema.org",
-                "@type": "CollectionPage",
-                "name": title,
-                "description": description,
-                "url": canonical,
-                "inLanguage": lang,
-            },
+            crumbs=ctx["crumbs"],
+            json_ld=schema.collection(
+                title=title, description=description, url=canonical, language=lang,
+                items=[(row.display_title, row.get_absolute_url(language=lang)) for row in ctx["object_list"]],
+                start=ctx["page_obj"].start_index(),
+            ),
         )
-        ctx["crumbs"] = [(_("Usecases"), self.request.path)]
         return ctx
 
 
@@ -151,7 +155,7 @@ class UseCaseDetailView(SeoMixin, DetailView):
         lang = get_language()
         title = getattr(obj, "display_title", None) or getattr(obj, "title", None) or str(obj)
         desc_source = getattr(obj, "display_intro", None) or getattr(obj, "display_body", None) or title
-        desc = seo_text(desc_source)[:155]
+        desc = seo_description(desc_source)
         canonical = absolute_url(obj.get_absolute_url())
         og_img = getattr(obj, "hero_image_url", None)
         author_obj = getattr(obj, "author", None)
@@ -164,17 +168,12 @@ class UseCaseDetailView(SeoMixin, DetailView):
             url_name="usecases:detail",
             obj=obj,
         )
-        json_ld = {
-            "@context": "https://schema.org",
-            "@type": "CaseStudy",
-            "name": title,
-            "description": desc,
-            "url": canonical,
-            "inLanguage": lang,
-            "mainEntityOfPage": canonical,
-        }
+        # schema.org has no type for case studies.
+        json_ld = schema.article(
+            obj, title=title, description=desc, url=canonical, language=lang, author=author_name,
+        )
         # Beta 11.11D4B: previously `obj.tools.all()` - the unfiltered M2M -
-        # which fed both this JSON-LD `about` block and the template's tool
+        # which fed both this JSON-LD `mentions` block and the template's tool
         # cards, so a tool whose detail view answers 404 (`published_at > now`,
         # gated since Beta 8.14a) was advertised in structured data with an
         # absolute URL and linked on the page. Resolved through the same
@@ -183,7 +182,7 @@ class UseCaseDetailView(SeoMixin, DetailView):
         # the published one, see core.live_structure.
         tools = public_tools(obj)
         if tools:
-            json_ld["about"] = [
+            json_ld["mentions"] = [
                 {
                     "@type": "SoftwareApplication",
                     "name": t.name,
@@ -194,11 +193,17 @@ class UseCaseDetailView(SeoMixin, DetailView):
         if og_img:
             json_ld["image"] = [og_img]
 
+        ctx["crumbs"] = [
+            (_("Usecases"), reverse("usecases:list")),
+            (obj.display_title or _("Use case"), self.request.path),
+        ]
         ctx["seo"] = self.build_seo(
             self.request,
             title=title,
             description=desc,
+            published=obj.published_at,
             date=obj.public_updated_at,
+            crumbs=ctx["crumbs"],
             author=author_name or None,
             og_type="article",
             canonical=canonical,
@@ -217,10 +222,6 @@ class UseCaseDetailView(SeoMixin, DetailView):
         ctx["tools"] = tools
         rel_qs = related_usecases(obj, limit=3, language_code=lang)
         ctx["similar"] = [to_teaser_item(u, "usecase") for u in rel_qs]
-        ctx["crumbs"] = [
-            (_("Usecases"), reverse("usecases:list")),
-            (obj.display_title or _("Use case"), self.request.path),
-        ]
         ctx["lastmod"] = getattr(obj, "public_updated_at", None) or getattr(obj, "published_at", None) or getattr(obj,
                                                                                                            "created_at",
                                                                                                            None)

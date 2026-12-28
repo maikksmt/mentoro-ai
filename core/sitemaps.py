@@ -1,11 +1,14 @@
 # core/sitemaps.py
 
+from urllib.parse import urlencode
+
 from django.contrib.sitemaps import Sitemap
+from django.db.models import Count, Q
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import get_language, override
 
-from catalog.models import Tool
+from catalog.models import Category, Tool
 from glossary.models import GlossaryTerm
 from guides.models import Guide
 from prompts.models import Prompt
@@ -82,7 +85,7 @@ class BasePublishableSitemap(Sitemap):
             value = getattr(obj, field, None)
             if value:
                 return value
-        return timezone.now()
+        return None
 
     def location(self, obj):
         lang = get_language() or DEFAULT_LANG
@@ -102,6 +105,19 @@ class UseCaseSitemap(BasePublishableSitemap):
     #: ``BasePublishableSitemap`` in Beta 11.11D1 - its reasoning was never
     #: use-case-specific, and Guide and Prompt need it too. See the base method for the full contract.
     model = UseCase
+
+
+class OverviewSitemap(Sitemap):
+    """The home page and the overviews of the content areas."""
+
+    priority = 0.8
+
+    def items(self):
+        return ["content:home", "guides:list", "catalog:list", "usecases:list", "prompts:list", "what-to-find"]
+
+    def location(self, item):
+        with override(get_language() or DEFAULT_LANG):
+            return reverse(item)
 
 
 class PromptStudioSitemap(Sitemap):
@@ -143,7 +159,34 @@ class ToolSitemap(BasePublishableSitemap):
         # a future date was listed in both language sitemaps. That only
         # avoided being a broken URL because ToolDetailView had the same
         # gap and served it with HTTP 200; both are closed together.
-        return Tool.objects.public()
+        # Only with a text in this language: without one the page shows the
+        # other language and is not to be indexed.
+        language = get_language() or DEFAULT_LANG
+        return Tool.objects.public().filter(
+            pk__in=Tool.objects.translated(language).values("pk")
+        ).prefetch_related("translations")
+
+
+class ToolCategorySitemap(Sitemap):
+    """Categories with enough tools, the only filter that may be indexed."""
+
+    priority = 0.5
+
+    def items(self):
+        language = get_language() or DEFAULT_LANG
+        return (
+            Category.objects.translated(language)
+            .annotate(public_tools=Count("tools", filter=Q(tools__published_at__lte=timezone.now()), distinct=True))
+            .filter(public_tools__gte=Category.MIN_TOOLS_FOR_SEARCH)
+            .prefetch_related("translations")
+            .order_by("pk")
+        )
+
+    def location(self, category):
+        language = get_language() or DEFAULT_LANG
+        slug = category.safe_translation_getter("slug", language_code=language)
+        with override(language):
+            return f"{reverse('catalog:list')}?{urlencode({'category': slug})}"
 
 
 class GlossaryIndexSitemap(Sitemap):
@@ -177,7 +220,7 @@ class GlossaryTermSitemap(Sitemap):
             value = getattr(obj, field, None)
             if value:
                 return value
-        return timezone.now()
+        return None
 
     def location(self, obj):
         return obj.get_absolute_url()

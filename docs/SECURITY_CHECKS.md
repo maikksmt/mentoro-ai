@@ -29,12 +29,11 @@ overnight is reported but does not hold back an urgent release.
 |---|---|---|---|
 | TinyMCE | 8.12.0 | `static/tinymce`, copied from npm by `npm run vendor` | `make npm-audit` |
 | German texts of TinyMCE | tinymce-i18n 26.12.21 | `static/tinymce/langs/de.js`, copied by hand | nobody, it is text only |
-| htmx | 2.0.8 | cdn.jsdelivr.net with checksum, `templates/base.html` | `make npm-audit` (listed in `package.json` for that) |
-| Klaro | 0.7.22 | cdn.kiprotect.com with checksum, `templates/base.html` | **by hand**: its npm package brings about 100 build tools |
+| htmx | 2.0.8 | `static/js/htmx.min.js`, copied from npm by hand; a test compares the checksum | `make npm-audit` (listed in `package.json` for that) |
+| Klaro | 0.7.22 | `static/js/klaro/klaro.js`, copied from cdn.kiprotect.com by hand; a test compares the checksum | **by hand**: its npm package brings about 100 build tools |
 | Google Tag Manager | always the newest | googletagmanager.com, no checksum possible | cannot be checked |
 | jQuery, Select2, XRegExp | with Django | Django Admin | Django's own security releases |
 | Dropzone 5.9.3, core-js 3.9.0, Mediator | with django-filer | Django Admin, media library | **by hand**, with updates of django-filer |
-| Copies of htmx and Klaro | `static/js/htmx.min.js`, `static/js/klaro/klaro.js` | not loaded by any page | can be deleted |
 | Tailwind program for macOS | `assets/css/tailwindcss` | not used by the build, but the build reads class names from it | see below |
 | Bootstrap 3.4.1 | with Django REST framework | not used by any page; the API is not mounted | see below |
 

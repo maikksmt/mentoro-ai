@@ -19,6 +19,7 @@ whitenoise==6.11.0
 gunicorn==26.2.0
 uvicorn==0.38.0
 redis==6.4.0
+requests==2.34.2
 django_parler==2.3
 django-fsm-2==4.1.0
 rules==3.5

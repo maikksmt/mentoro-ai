@@ -159,6 +159,8 @@ var klaroConfig = {
                     personalization_storage: 'denied',
                     security_storage: 'granted',
                 });
+                // Nothing goes to Google before this. Pages without statistics have no loader.
+                if (consent) window.loadTagManager?.();
             },
         },
     ]

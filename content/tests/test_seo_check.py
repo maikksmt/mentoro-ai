@@ -83,7 +83,7 @@ class SeoCheckGetContractTests(TestCase):
 
 
 class SeoCheckDiagnosticStateTests(TestCase):
-    """Exercises run_checks() against real, controlled internal fixtures
+    """Exercises Audit.check() against real, controlled internal fixtures
     instead of mocking the view under test: /health/ is a bare
     HttpResponse("OK") with no <title>/meta description/canonical at all,
     giving a real "everything missing" diagnostic without any invalid-input
@@ -146,7 +146,7 @@ class SeoCheckDiagnosticStateTests(TestCase):
 
 
 class SeoCheckWarningHeuristicsTests(TestCase):
-    """run_checks() drives its own internal django.test.Client HTTP round-
+    """Audit.check() drives its own internal django.test.Client HTTP round-
     trip to fetch each checked page - a real external-HTTP-style boundary,
     legitimate to mock per the slice's own mocking rules. Patching it here
     (not the seo_check_view under test) lets these tests pin the warning-
@@ -178,14 +178,14 @@ class SeoCheckWarningHeuristicsTests(TestCase):
             '<link rel="alternate" hreflang="fr" href="https://example.com/fr/page/">'
             "</head><body>Body</body></html>"
         )
-        with patch("content.views.seo_check.Client") as mock_client_cls:
+        with patch("core.seo.audit.Client") as mock_client_cls:
             mock_client_cls.return_value.get.return_value = self._fake_get(html)
             resp = self.client.post(reverse("ops_seo_check"), {"paths": "/whatever/"})
         result = resp.context["results"][0]
         levels = {issue.field: issue.level for issue in result.issues}
         self.assertNotIn("title", levels)  # normal length: no title warning
-        self.assertEqual(levels["description"], "warn")
-        self.assertEqual(levels["robots"], "warn")
+        self.assertEqual(levels["description"], "info")
+        self.assertEqual(levels["robots"], "info")
         self.assertEqual(levels["canonical"], "warn")
         self.assertEqual(levels["og:image"], "warn")
         self.assertEqual(levels["hreflang"], "warn")
@@ -196,7 +196,7 @@ class SeoCheckWarningHeuristicsTests(TestCase):
             '<meta name="description" content="Short and fine.">'
             "</head><body>Body</body></html>"
         )
-        with patch("content.views.seo_check.Client") as mock_client_cls:
+        with patch("core.seo.audit.Client") as mock_client_cls:
             mock_client_cls.return_value.get.return_value = self._fake_get(html)
             resp = self.client.post(reverse("ops_seo_check"), {"paths": "/whatever/"})
         result = resp.context["results"][0]
@@ -212,9 +212,9 @@ class SeoCheckWarningHeuristicsTests(TestCase):
             '<link rel="canonical" href="http://testserver/canonical-target/">'
             "</head><body>Body</body></html>"
         )
-        with patch("content.views.seo_check.Client") as mock_client_cls:
+        with patch("core.seo.audit.Client") as mock_client_cls:
             mock_client_cls.return_value.get.return_value = self._fake_get(html)
-            resp = self.client.post(reverse("ops_seo_check"), {"paths": "/whatever/"})
+            resp = self.client.post(reverse("ops_seo_check"), {"paths": "/canonical-target/"})
         result = resp.context["results"][0]
         fields_with_canonical_issue = [i for i in result.issues if i.field == "canonical"]
         self.assertEqual(fields_with_canonical_issue, [])
@@ -222,7 +222,7 @@ class SeoCheckWarningHeuristicsTests(TestCase):
 
 
 class SeoCheckDefensiveExceptionPathTests(TestCase):
-    """run_checks() is a clearly separated helper the view calls per path;
+    """Audit.check() is what the view calls per path;
     mocking it (not the view under test) to simulate a single failing check
     exercises the view's own except-branch and its fail-safe formatting
     without leaking raw tracebacks to the rendered page."""
@@ -235,7 +235,7 @@ class SeoCheckDefensiveExceptionPathTests(TestCase):
         self.client.login(username="exc-staff", password="pass")
 
     def test_a_failing_check_is_reported_as_an_error_without_a_traceback(self):
-        with patch("content.views.seo_check.run_checks", side_effect=ValueError("boom")):
+        with patch("core.seo.audit.Audit.check", side_effect=ValueError("boom")):
             resp = self.client.post(reverse("ops_seo_check"), {"paths": "/en/"})
         result = resp.context["results"][0]
         self.assertEqual(result.status_code, 0)

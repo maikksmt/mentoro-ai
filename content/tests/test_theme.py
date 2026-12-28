@@ -121,5 +121,7 @@ class ThemeKlaroRegressionTests(TestCase):
         # config.js is served through {% static %} and gets a content hash
         # inserted before the extension, so match the stable prefix only.
         self.assertIn("js/klaro/config", html)
-        self.assertIn("cdn.kiprotect.com/klaro", html)
+        self.assertIn("js/klaro/klaro", html)
         self.assertIn("googletagmanager.com/gtm.js", html)
+        # Only config.js starts it, after consent; a frame would not wait.
+        self.assertNotIn("googletagmanager.com/ns.html", html)

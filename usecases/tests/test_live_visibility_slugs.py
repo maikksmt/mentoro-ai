@@ -84,7 +84,7 @@ class DraftVersusLiveOnTheDetailPageTests(TestCase):
 
     def test_json_ld_uses_live_values_only(self):
         json_ld = self._live_page().context["seo"].json_ld
-        self.assertEqual(json_ld["name"], LIVE_TITLE)
+        self.assertEqual(json_ld["headline"], LIVE_TITLE)
         self.assertIn(LIVE_SLUG, json_ld["url"])
         self.assertNotIn(DRAFT_SLUG, json_ld["url"])
 

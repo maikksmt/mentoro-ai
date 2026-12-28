@@ -38,11 +38,9 @@
         data-scroll-label="{% trans "Scrollable content" %}"></script>
 
     {% block title %}<title>{% if seo and seo.title %}{{ seo.title }}{% else %}{{ SITE_NAME|default:"MentoroAI" }}{% endif %}</title>{% endblock %}
-    {% include "partials/_seo_meta.html" %}
+    {% block seo_meta %}{% include "partials/_seo_meta.html" %}{% endblock %}
     {% block javascript_catalog %}<script src="{% url 'javascript-catalog' %}" async></script>{% endblock %}
-    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"
-            integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz"
-            crossorigin="anonymous" defer></script>
+    <script src="{% static 'js/htmx.min.js' %}" defer></script>
     {% block extra_head %}{% endblock %}
     {% if not debug and not is_preview %}
 
@@ -68,9 +66,7 @@
         {# --- Klaro Config & Script --- #}
         <script defer type="application/javascript" src="{% static 'js/klaro/config.js' %}"></script>
         <script defer data-config="klaroConfig" type="application/javascript"
-                src="https://cdn.kiprotect.com/klaro/v0.7.22/klaro.js"
-                integrity="sha384-rVRC46lTERibmjDTC2gTrwxUkuDGs4MgOkxWDvRT57/guCeQkwzwItLmcXHSs7jv"
-                crossorigin="anonymous"></script>
+                src="{% static 'js/klaro/klaro.js' %}"></script>
         <script defer{% if csp_nonce %} nonce="{{ csp_nonce }}"{% endif %}>
             if (window.klaro && typeof klaro.initialize === 'function') {
                 klaro.initialize();
@@ -78,20 +74,17 @@
         </script>
 
         {% if not no_tracking %}
-        <!-- Google Tag Manager -->
-        <script>(function (w, d, s, l, i) {
-            w[l] = w[l] || [];
-            w[l].push({
-                'gtm.start':
-                    new Date().getTime(), event: 'gtm.js'
-            });
-            var f = d.getElementsByTagName(s)[0],
-                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
-            j.async = true;
-            j.src =
-                'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-            f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-TVCTJB6R');</script>
+        <!-- Google Tag Manager: js/klaro/config.js calls this once visitors agree to statistics -->
+        <script{% if csp_nonce %} nonce="{{ csp_nonce }}"{% endif %}>
+            window.loadTagManager = function () {
+                window.loadTagManager = null;
+                dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+                const script = document.createElement('script');
+                script.async = true;
+                script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TVCTJB6R';
+                document.head.append(script);
+            };
+        </script>
         <!-- End Google Tag Manager -->
         {% endif %}
     {% endif %}
@@ -101,14 +94,6 @@
    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:btn focus:btn-primary">
     {% trans "Skip to main content" %}
 </a>
-{% if not debug and not is_preview and not no_tracking %}
-    <!-- Google Tag Manager (noscript) -->
-    <noscript>
-        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVCTJB6R"
-                height="0" width="0" style="display:none;visibility:hidden"></iframe>
-    </noscript>
-    <!-- End Google Tag Manager (noscript) -->
-{% endif %}
 
 <!-- Navbar -->
 <header class="navbar bg-base-100 shadow-sm z-100 lg:sticky lg:top-0">

@@ -3,7 +3,7 @@ from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 
-from core.seo.utils import absolute_url, get_og_image
+from core.seo.utils import absolute_url, get_og_image, localized_alternates
 from core.views import SeoMixin
 
 
@@ -27,7 +27,7 @@ class BaseLegalPageView(SeoMixin, TemplateView):
             description=description,
             canonical=canonical,
             og_image=get_og_image(),
-            alternates=None,  # Legal-Seiten meist nur in aktueller Sprache
+            alternates=localized_alternates(self.request, self.request.resolver_match.view_name),
             json_ld={
                 "@context": "https://schema.org",
                 "@type": self.schema_type,

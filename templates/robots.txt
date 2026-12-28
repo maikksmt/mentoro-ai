@@ -1,7 +1,19 @@
+# Public content may be crawled by everyone. What is private is protected by a
+# login and not by this file. Reasons for every line: docs/SEO_GEO.md
 User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /de/studio/
 Disallow: /en/studio/
+# Searches and filters show entries that have an address of their own.
+Disallow: /*?q=
+Disallow: /*&q=
+Disallow: /*?letter=
+Disallow: /*&letter=
+Disallow: /*?free=
+Disallow: /*&free=
+Disallow: /*/prompt-studio/?
+
+Sitemap: {{ SITE_URL }}/sitemap.xml
 Sitemap: {{ SITE_URL }}/de/sitemap.xml
 Sitemap: {{ SITE_URL }}/en/sitemap.xml
