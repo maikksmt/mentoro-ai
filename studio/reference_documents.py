@@ -7,6 +7,7 @@ from collections.abc import Iterator
 from django.utils.translation import gettext as _
 
 from catalog.models import AffiliateProgram, Category, Tool
+from glossary.explanation import with_paragraphs
 from studio.documents import Block
 from studio.forms.reference import (
     AffiliateForm,
@@ -74,8 +75,14 @@ def _category(payload, language):
 
 
 def _glossary(payload, language):
+    kinds = {"term": "title", "long_definition": "html"}
     for name, label in GlossaryForm.Meta.labels.items():
-        yield from _block(name, label, payload[name], kind="title" if name == "term" else "text")
+        value = payload[name]
+        if name == "long_definition":
+            # Older versions have sentences without a paragraph. With one, only
+            # what somebody changed differs from a version out of the editor.
+            value = with_paragraphs(value)
+        yield from _block(name, label, value, kind=kinds.get(name, "text"))
 
 
 _BUILDERS = {"Tool": _tool, "Category": _category, "GlossaryTerm": _glossary}

@@ -502,6 +502,7 @@ class GlossaryMixin:
     editor = GlossaryEditor
     title = gettext_lazy("Glossary")
     new_label = gettext_lazy("New glossary term")
+    template = "reference/glossary_form.html"
     search_fields = ("term", "short_definition", "long_definition")
 
 

@@ -1,18 +1,48 @@
 {% extends "base.html" %}
-{% load i18n richtext %}
+{% load i18n outline text_extras %}
 
 {% block content %}
-    <article class="prose reading-column">
-        <a href="{% url 'glossary:list' %}" class="not-prose link link-hover inline-flex min-h-10 items-center gap-1 text-sm">
-            {% heroicon_mini "arrow-left" size=18 %}{% blocktrans %}Back to Glossary{% endblocktrans %}
-        </a>
-        <header class="mb-5">
-            <h1 class="page-title">{{ term.term }}</h1>
-            {% if term.category %}<p class="detail-meta">{{ term.category }}</p>{% endif %}
-        </header>
-        <p class="page-lead">{{ term.short_definition }}</p>
-        {% if term.long_definition %}
-            <div>{{ term.long_definition|richtext|safe|linebreaks }}</div>
+    {% outline explanation as text %}
+    <article class="max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}">
+        <div class="detail-head">
+            <div class="prose reading-column">
+                <a href="{{ back_url }}" class="not-prose link link-hover inline-flex min-h-10 items-center gap-1 text-sm">
+                    {% heroicon_mini "arrow-left" size=18 aria_hidden="true" %}{% blocktrans %}Back to Glossary{% endblocktrans %}
+                </a>
+                <header>
+                    <h1 class="page-title term-title">{{ term.term }}</h1>
+                    {% if topic %}<p class="detail-meta"><span>{% trans "Topic" %}: {% if topic_key %}<a href="{% url 'glossary:list' %}?category={{ topic_key }}" class="link">{{ topic }}</a>{% else %}{{ topic }}{% endif %}</span></p>{% endif %}
+                </header>
+                <p class="page-lead term-definition">{{ term.short_definition|summarize:1000 }}</p>
+            </div>
+        </div>
+        {% if text.entries %}{% include "partials/_outline.html" with entries=text.entries %}{% endif %}
+        {% if text.body %}
+            <div class="detail-body">
+                <div class="prose reading-column">{{ text.body }}</div>
+            </div>
         {% endif %}
     </article>
+
+    {% if related_terms %}
+        <section class="term-section" aria-labelledby="related-terms">
+            <h2 id="related-terms" class="section-title">{% trans "Related terms" %}</h2>
+            <ul class="term-list is-stacked">
+                {% for item in related_terms %}<li><a href="{% url 'glossary:detail' item.slug %}">{{ item.term }}</a><p>{{ item.short_definition|summarize }}</p></li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    {% if pages or chapters %}
+        <section class="term-section" aria-labelledby="more-about-term">
+            <h2 id="more-about-term" class="section-title">{% trans "More about this on MentoroAI" %}</h2>
+            <ul class="term-list is-stacked">
+                {% for page in pages %}<li><a href="{{ page.url }}">{{ page.title }}</a><p>{% if page.kind == "guide" %}{% trans "Guide" %}{% elif page.kind == "prompt" %}{% trans "Prompt" %}{% else %}{% trans "Use case" %}{% endif %}</p></li>
+                {% endfor %}
+                {% for chapter in chapters %}<li><a href="{{ chapter.url }}">{{ chapter.title }}</a><p>{% trans "History of AI" %}, {{ chapter.period }}</p></li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
 {% endblock %}

@@ -9,6 +9,7 @@ from taggit.models import Tag
 from catalog.models import AffiliateProgram, Category, PricingTier, Tool
 from compare.models import ComparisonToolEntry
 from core.reference_revisions import current_payload
+from core.richtext.blueprints import blueprint_html
 from glossary.models import GlossaryTerm
 from studio.tests.helpers import (
     form_data,
@@ -192,6 +193,136 @@ class GlossaryTests(ReferenceTestCase):
         data = form_data(client.get(reverse("studio:glossary_edit", args=(term.pk,)) + "?content=en"))
         self.assertEqual(client.post(url, {**data, "content_language": "de"}).status_code, 403)
         self.assertEqual(GlossaryTerm.objects.count(), 1)
+
+
+class ExplanationTests(ReferenceTestCase):
+    """The explanation of a term is rich text, and online once it is saved."""
+
+    OLDER = "<strong>Token</strong> sind Teile &amp; mehr: ü.\n<ul>\n<li>Eins</li>\n</ul>"
+    FIELD = "settings-long_definition"
+
+    def setUp(self):
+        super().setUp()
+        self.term = GlossaryTerm.objects.create(
+            term="Token", slug="token", language="de", short_definition="d", long_definition=self.OLDER
+        )
+        self.url = reverse("studio:glossary_edit", args=(self.term.pk,)) + "?content=de"
+
+    def stored(self):
+        self.term.refresh_from_db()
+        return self.term.long_definition
+
+    def public(self):
+        return self.client_class().get("/de/glossary/token/").content.decode()
+
+    def test_only_the_explanation_has_the_editor(self):
+        page = self.client.get(self.url)
+        self.assertContains(page, 'data-richtext="full"', count=1)
+        self.assertContains(page, "data-blueprints")
+        self.assertContains(page, 'data-loading="', count=len(page.context["editor"].settings.fields))
+        self.assertIn("data-richtext", page.context["editor"].settings["long_definition"].as_widget())
+        self.assertNotIn("data-richtext", page.context["editor"].settings["short_definition"].as_widget())
+
+    def test_an_older_text_opens_with_paragraphs_and_stays_as_it_is(self):
+        """Somebody corrects the short definition; the editor sends the
+        explanation in its own notation."""
+        (opened,) = form_data(self.client.get(self.url))[self.FIELD]
+        self.assertTrue(opened.startswith("<p><strong>Token</strong>"))
+        for sent in (opened, opened.replace("ü", "&uuml;").replace("\n", "\r\n")):
+            with self.subTest(sent=sent):
+                self.assertEqual(self.save(self.url, **{"settings-short_definition": "neu", self.FIELD: sent}).status_code, 302)
+                self.assertEqual(self.stored(), self.OLDER)
+                self.assertEqual(self.term.short_definition, "neu")
+
+    def test_formatted_text_is_saved_shown_and_opened_again(self):
+        text = (
+            "<h2>&Uuml;berblick</h2>\n<p>H<sub>2</sub>O, <em>kursiv</em>, <a href=\"https://example.org/\">Link</a></p>\n"
+            "<table><tbody><tr><td>Zelle</td></tr></tbody></table>\n<blockquote><p>Zitat</p></blockquote>\n"
+            "<pre class=\"language-python\"><code>a = 1\n\nb = 2</code></pre>"
+        )
+        self.save(self.url, **{self.FIELD: text})
+        self.assertEqual(self.stored(), text.replace("&Uuml;", "Ü"))
+        self.assertEqual(form_data(self.client.get(self.url))[self.FIELD], [self.stored()])
+        for part in ("Überblick</h2>", "<sub>2</sub>", "Zelle", "Zitat", "a = 1\n\nb = 2"):
+            self.assertIn(part, self.public())
+
+    def test_an_emptied_editor_is_stored_as_empty(self):
+        for empty in ("", "<p>&nbsp;</p>", "<p><br></p>"):
+            self.save(self.url, **{self.FIELD: "<p>x</p>"})
+            self.save(self.url, **{self.FIELD: empty})
+            self.assertEqual(self.stored(), "")
+
+    def test_a_forged_request_reaches_nobody(self):
+        self.save(self.url, **{self.FIELD: (
+            '<p onclick="alert(1)">Text</p><script>alert(2)</script><img src=x onerror=alert(3) alt="Bild">'
+            '<a href="javascript:alert(4)">Link</a>'
+        )})
+        page = self.public()
+        self.assertIn("Text", page)
+        for trace in ("alert(1)", "<script>alert(2)", "alert(3)", "javascript:alert"):
+            self.assertNotIn(trace, page)
+
+    def test_html_written_as_text_is_saved_as_text(self):
+        """An explanation of HTML shows tags. None of them may become one."""
+        text = '<p>&Uuml;ber &LT;script&GT;alert(1)&LT;/script&GT; und <a href="/x/" title="&QUOT; onclick=&QUOT;alert(2)">Link</a></p>'
+        self.save(self.url, **{self.FIELD: text})
+        self.assertEqual(self.stored(), text.replace("&Uuml;", "Ü"))
+        page = self.public()
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", page)
+        self.assertNotIn("<script>alert(1)", page)
+        self.assertNotRegex(page, r'<a [^>]*" onclick=')
+
+    def test_examples_and_images_without_description_are_refused(self):
+        for text in (blueprint_html("infobox_tip", "de"), '<p>x</p><img src="/media/new.png" alt="">'):
+            with self.subTest(text=text[:40]):
+                self.assertEqual(self.save(self.url, **{self.FIELD: text}).status_code, 422)
+                self.assertEqual(self.stored(), self.OLDER)
+        self.save(self.url, **{self.FIELD: '<p>x</p><img src="/media/new.png" alt="Ein Bild">'})
+        self.assertIn("new.png", self.stored())
+
+    def test_who_may_only_look_sees_the_text_and_no_editor(self):
+        person = make_user("looks")
+        person.user_permissions.add(Permission.objects.get(codename="view_glossaryterm"))
+        client = signed_in(person)
+        page = client.get(self.url)
+        self.assertContains(page, "<li>Eins</li>")
+        self.assertNotContains(page, "data-richtext")
+        self.assertEqual(client.post(self.url, {self.FIELD: "<p>x</p>"}).status_code, 403)
+        self.assertEqual(self.stored(), self.OLDER)
+
+    def test_topics_in_use_are_offered_and_an_unlinked_twin_is_named(self):
+        GlossaryTerm.objects.create(term="A", slug="a", language="de", short_definition="d", category="Sprache")
+        GlossaryTerm.objects.create(term="B", slug="b", language="en", short_definition="d", category="Language")
+        self.assertNotContains(self.client.get(self.url), "data-link-suggestion")
+        GlossaryTerm.objects.create(term="Token (AI)", slug="token", language="en", short_definition="d")
+        page = self.client.get(self.url)
+        self.assertContains(page, '<option value="Sprache"></option>', html=True)
+        self.assertNotContains(page, '<option value="Language"></option>', html=True)
+        self.assertContains(page, "data-link-suggestion")
+
+    def test_versions_show_formatting_and_only_real_changes(self):
+        self.save(self.url, **{self.FIELD: "<p><strong>Token</strong> sind Teile &amp; mehr: ü.</p>\n<ul>\n<li>Zwei</li>\n</ul>"})
+        first = Version.objects.get_for_object(self.term).order_by("pk").first()
+        page = self.client.get(reverse("studio:glossary_version", args=(self.term.pk, first.pk)))
+        self.assertContains(page, "<li>Eins</li>")
+        self.assertNotContains(page, "&lt;strong")
+        changes = page.context["changes"]
+        self.assertEqual([change.label for change in changes], ["Detailed explanation"])
+        self.client.post(
+            reverse("studio:glossary_version", args=(self.term.pk, first.pk)), {"token": page.context["token"]}
+        )
+        self.assertEqual(self.stored(), self.OLDER)
+
+    def test_an_old_version_with_unsafe_html_is_safe_everywhere(self):
+        GlossaryTerm.objects.filter(pk=self.term.pk).update(long_definition="Alt<script>alert(1)</script>")
+        self.save(self.url, **{self.FIELD: "<p>Neu</p>"})
+        first = Version.objects.get_for_object(self.term).order_by("pk").first()
+        url = reverse("studio:glossary_version", args=(self.term.pk, first.pk))
+        page = self.client.get(url)
+        self.assertNotContains(page, "<script>alert(1)")
+        self.client.post(url, {"token": page.context["token"]})
+        self.assertIn("Alt", self.stored())
+        self.assertNotIn("<script>alert(1)", self.public())
 
 
 class CategoryAndTagTests(ReferenceTestCase):

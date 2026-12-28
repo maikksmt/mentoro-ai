@@ -182,4 +182,6 @@ def _glossary():
         GlossaryTerm.objects.create(term="Prompt", slug="prompt", language=language, translation_group=group,
                                     short_definition=definition, category=category)
     GlossaryTerm.objects.create(term="Halluzination", slug="halluzination", language="de",
-                                short_definition="Erfundene Aussage eines Modells.")
+                                short_definition="Erfundene Aussage eines Modells.",
+                                # As explanations were written before they had an editor.
+                                long_definition="<strong>Halluzinationen</strong> klingen überzeugend.\n<ul>\n<li>Prüfe Angaben.</li>\n</ul>")

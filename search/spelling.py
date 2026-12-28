@@ -8,6 +8,7 @@ word from a draft can therefore never appear as a correction.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 
 from catalog.models import Tool, ToolTranslation
 from core.projections import public_content_value_expression
@@ -56,9 +57,14 @@ def public_vocabulary(language_code: str) -> frozenset[str]:
             .annotate(public_title=title)
             .values_list("public_title", flat=True)
         )
+    return names_in(names)
+
+
+def names_in(titles: Iterable[str | None]) -> frozenset[str]:
+    """The words in ``titles`` a misspelt word may be corrected to."""
     return frozenset(
         word
-        for name in names
+        for name in titles
         for word in re.findall(r"[^\W_]+", name or "")
         if len(word) >= MIN_WORD_LENGTH and word != word.lower()
     )

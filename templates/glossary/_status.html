@@ -1,0 +1,10 @@
+{% load i18n %}
+{% with answer=glossary.answer total=page_obj.paginator.count %}
+<p>{% if glossary.query.issue == "too_short" %}{% trans "Enter at least 2 characters." %}
+    {% elif glossary.query.issue == "too_long" %}{% trans "Use no more than 100 characters." %}
+    {% elif answer %}{% if answer.is_corrected %}{% blocktrans with query=q %}No results for “{{ query }}”.{% endblocktrans %}
+        {% elif answer.answered_query.any_word %}{% trans "No term contains all of your words. These contain at least one of them." %}{% endif %}
+        {% blocktrans count counter=total with query=answer.answered_query.value %}{{ counter }} term for “{{ query }}”{% plural %}{{ counter }} terms for “{{ query }}”{% endblocktrans %}
+    {% else %}{% blocktrans count counter=total %}{{ counter }} term{% plural %}{{ counter }} terms{% endblocktrans %}{% endif %}{% if glossary.topic %} · {{ glossary.topic }}{% endif %}{% if letter %} · {% blocktrans %}Letter {{ letter }}{% endblocktrans %}{% endif %}</p>
+{% if glossary.is_filtered %}<a href="{% url 'glossary:list' %}" class="link py-2">{% trans "Show all terms" %}</a>{% endif %}
+{% endwith %}

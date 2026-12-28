@@ -177,6 +177,17 @@ Studio. The file itself is served to anybody who knows its address, before
 publication too. This was the same before the Studio. The names are random; do
 not upload anything confidential.
 
+### Glossary terms
+
+The explanation of a term has the full text editor, the short definition is plain
+text. There is no review: a saved change is online, so examples from a blueprint
+and new images without a description are refused, as for tools. Explanations from
+before the editor open with the paragraphs visitors see, and are stored
+unchanged as long as nobody edits them. The topic field offers the topics
+in use. A term with the same address in the other language that is not linked is
+named below the link field; linking stays a decision. More in
+[`GLOSSARY.md`](GLOSSARY.md).
+
 ### Blueprints
 
 Seventeen layout blocks (image with text, cards, columns, notices, info boxes,
@@ -198,8 +209,8 @@ ordinary content afterwards: no marker, no special element, no reference back.
 - **Examples do not go online.** Texts, images and image descriptions of a
   blueprint are highlighted in the editor and counted below it. A draft can be
   saved with them, but submitting, approving and publishing are refused, for all
-  languages and nested rows; “Next step” lists the places. Tools have no review,
-  so saving them is refused instead. The check compares texts, so it needs no
+  languages and nested rows; “Next step” lists the places. Tools and glossary terms
+  have no review, so saving them is refused instead. The check compares texts, so it needs no
   markup and ends as soon as the author has written something else.
 - **Images need a description.** Wherever an image comes from: without a
   description a text can be saved, but not submitted, approved or published.
@@ -307,7 +318,7 @@ and should happen first. See the acceptance report and the pull request.
 | `studio/tests/test_editing.py` | saving, languages, nested rows, manipulated input, conflicts, lists |
 | `studio/tests/test_workflow.py` | all actions for all types, review page, notifications, concurrency |
 | `studio/tests/test_revisions.py` | history, restore, recovery, language versions |
-| `studio/tests/test_reference.py` | tools, plans, affiliate data, categories, tags, glossary |
+| `studio/tests/test_reference.py` | tools, plans, affiliate data, categories, tags, glossary with formatted explanations |
 | `studio/tests/test_media.py` | upload checks, visibility, deletion |
 | `studio/tests/test_draft_isolation.py` | every public page stays identical, byte for byte, while drafts change; related content, starter guide, addresses, rollback |
 | `studio/tests/test_blueprints.py` | the library, sanitizer, stylesheet, languages, which fields offer it, examples and image descriptions in the workflow, same block in preview, review and public page |

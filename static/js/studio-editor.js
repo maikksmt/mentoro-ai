@@ -294,7 +294,8 @@
     function watchEditors(root) {
         root.querySelectorAll('textarea[data-richtext]').forEach(function (textarea) {
             // Until its editor starts, the field shows no HTML source.
-            textarea.classList.toggle('is-waiting', Boolean(window.tinymce));
+            // Without the right to change it, there will be no editor.
+            textarea.classList.toggle('is-waiting', Boolean(window.tinymce) && !textarea.closest('fieldset:disabled'));
             observer.observe(textarea);
         });
     }

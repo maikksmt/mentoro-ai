@@ -2,7 +2,7 @@
 
 They play what people do in a real browser: readers find and copy, an author
 writes, an editor reviews, an administrator looks after tools and categories.
-`readers.js`, `ai-history.js`, `prompt-studio.js`, `flows.js`, `blueprints.js` and `editing.js` check it,
+`readers.js`, `glossary.js`, `ai-history.js`, `prompt-studio.js`, `flows.js`, `blueprints.js` and `editing.js` check it,
 `screenshots.js` takes pictures for a design review.
 
 ## Running
@@ -41,7 +41,7 @@ its steps fail.
 
 ## The flows
 
-91 for each browser: 21 readers, 9 history of AI, 27 Prompt Studio, 15 editorial cycle, 10
+103 for each browser: 21 readers, 12 glossary, 9 history of AI, 27 Prompt Studio, 15 editorial cycle, 10
 blueprints, 9 long texts. The lists below sum them up.
 
 Readers (`readers.js`):
@@ -54,6 +54,15 @@ Readers (`readers.js`):
    nothing and works with keyboard and touch
 6. The menu on a phone with the keyboard; a message blocks nothing
 7. 18 pages at 320 to 1920 pixels; reading without JavaScript
+
+Glossary (`glossary.js`):
+
+1. Results while typing: one request, one list, no outdated answer
+2. Search, topic and letter together, undone at once, kept by "back"; nothing found
+3. Keyboard; without JavaScript
+4. An explanation from before the editor stays unchanged; a new one is written,
+   undone, saved with the keyboard and online; examples are held back
+5. Editor in English and in the dark; five widths, large text, contrast
 
 History of AI (`ai-history.js`):
 
