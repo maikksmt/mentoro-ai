@@ -23,7 +23,7 @@
                         <p class="studio-row-meta"><span>{{ entry.spec.label }}</span><span>{{ entry.created_at|date:"SHORT_DATETIME_FORMAT" }}</span></p>
                         {% if entry.note %}<p class="studio-row-note whitespace-pre-line">{{ entry.note }}</p>{% endif %}
                     </div>
-                    <span class="badge badge-soft {% if entry.is_rework %}badge-warning{% else %}badge-success{% endif %}">{{ entry.get_event_type_display }}</span>
+                    <span class="badge badge-soft {% if entry.is_problem %}badge-warning{% else %}badge-success{% endif %}">{{ entry.get_event_type_display }}</span>
                 </li>
             {% endfor %}
         </ul>

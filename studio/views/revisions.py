@@ -35,6 +35,8 @@ _EVENTS = (
     ("request_rework", gettext_lazy("Rework requested")),
     ("approve", gettext_lazy("Approved")),
     ("Admin-Action: publish", gettext_lazy("Published")),
+    ("planned publication", gettext_lazy("Publication planned")),
+    ("removed planned publication", gettext_lazy("Planned publication removed")),
     ("withdraw_submission", gettext_lazy("Submission taken back")),
     ("archive", gettext_lazy("Archived")),
     ("saved before restoring", gettext_lazy("Saved before restoring")),

@@ -10,6 +10,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- planned publication: guides, prompts and use cases get a date in the Studio and go
+  online by themselves once approved; needs `publish_scheduled` to run every minute on
+  the server (`docs/STUDIO.md`)
 - "About MentoroAI" at `/de/about/` and `/en/about/`: how texts are made and what AI
   does, how tools are selected, independence and where to report mistakes
 - rules for search engines and AI search, a table of crawlers and a catalogue of

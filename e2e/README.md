@@ -41,7 +41,7 @@ its steps fail.
 
 ## The flows
 
-103 for each browser: 21 readers, 12 glossary, 9 history of AI, 27 Prompt Studio, 15 editorial cycle, 10
+104 for each browser: 21 readers, 12 glossary, 9 history of AI, 27 Prompt Studio, 16 editorial cycle, 10
 blueprints, 9 long texts. The lists below sum them up.
 
 Readers (`readers.js`):
@@ -109,11 +109,12 @@ The editorial cycle (`flows.js`):
 6. Leaving with unsaved changes asks first
 7. The preview shows the draft with its image
 8. Submit, feedback, second attempt, approval
-9. Publishing puts it on the site
-10. The next draft stays invisible on the page, in lists, on the homepage and in search
-11. An earlier version comes back as a draft
-12. Two tabs do not overwrite each other
-13. Readers, other editors and visitors stay outside; editors do not reach the Django Admin
+9. A date for the publication is set, kept and removed
+10. Publishing puts it on the site
+11. The next draft stays invisible on the page, in lists, on the homepage and in search
+12. An earlier version comes back as a draft
+13. Two tabs do not overwrite each other
+14. Readers, other editors and visitors stay outside; editors do not reach the Django Admin
 
 Blueprints (`blueprints.js`):
 

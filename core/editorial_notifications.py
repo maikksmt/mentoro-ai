@@ -22,9 +22,13 @@ _EVENTS = {
 
 #: The status a result leads to. Once the content has another one, it was
 #: published, submitted again, edited or archived: the result is settled.
-_OPEN_STATUS = {
-    EditorialWorkflowNotification.REVIEW_APPROVED: EditorialWorkflowMixin.STATUS_APPROVED,
-    EditorialWorkflowNotification.REWORK_REQUESTED: EditorialWorkflowMixin.STATUS_REWORK,
+_OPEN_WHILE = {
+    EditorialWorkflowNotification.REVIEW_APPROVED: {"status": EditorialWorkflowMixin.STATUS_APPROVED},
+    EditorialWorkflowNotification.REWORK_REQUESTED: {"status": EditorialWorkflowMixin.STATUS_REWORK},
+    # A new date settles it as well.
+    EditorialWorkflowNotification.PLANNED_PUBLICATION_FAILED: {
+        "status": EditorialWorkflowMixin.STATUS_APPROVED, "publish_at": None,
+    },
 }
 
 
@@ -54,6 +58,25 @@ def notify_review_result(obj, *, transition: str, actor) -> None:
     )
 
 
+def notify_planned_publication_failed(obj, *, reason: str) -> None:
+    """Tell the author that the planned version did not go online, and why."""
+    if obj.author_id is None:
+        return
+    event_type = EditorialWorkflowNotification.PLANNED_PUBLICATION_FAILED
+    EditorialWorkflowNotification.objects.get_or_create(
+        idempotency_key=f"{event_type}:{obj._meta.label_lower}:{obj.pk}:{obj.publish_at.isoformat()}",
+        defaults={
+            "recipient_id": obj.author_id,
+            "event_type": event_type,
+            "content_type": ContentType.objects.get_for_model(obj),
+            "object_id": obj.pk,
+            "content_label": str(obj)[:255],
+            "note": reason,
+            "content_fingerprint": obj.review_payload_fingerprint,
+        },
+    )
+
+
 def _unread(user):
     return EditorialWorkflowNotification.objects.filter(recipient=user, read_at=None)
 
@@ -77,8 +100,8 @@ def unread_notifications(user):
     models = [model for model in apps.get_models() if issubclass(model, EditorialWorkflowMixin)]
     for model, content_type in ContentType.objects.get_for_models(*models).items():
         content = model._default_manager.filter(pk=OuterRef("object_id"))
-        for event_type, status in _OPEN_STATUS.items():
-            settled = Exists(content.exclude(status=status))
+        for event_type, state in _OPEN_WHILE.items():
+            settled = Exists(content.exclude(**state))
             entries = entries.exclude(Q(settled, content_type=content_type, event_type=event_type))
     return entries
 

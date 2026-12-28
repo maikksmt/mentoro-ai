@@ -30,8 +30,12 @@
     window.studioIsDirty = function () { return dirty; };
     window.studioNeedsSaving = needsSaving;
 
-    form.addEventListener('input', markDirty);
-    form.addEventListener('change', markDirty);
+    // The planned date stands inside the page's form but belongs to another one.
+    ['input', 'change'].forEach(function (name) {
+        form.addEventListener(name, function (event) {
+            if (!event.target.form || event.target.form === form) markDirty();
+        });
+    });
     window.addEventListener('beforeunload', function (event) {
         if (dirty && !leaving) event.preventDefault();
     });
