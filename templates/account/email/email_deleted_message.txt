@@ -1,0 +1,8 @@
+{% extends "account/email/base_notification.txt" %}
+{% load i18n %}
+
+{% block heading %}{% trans "An email address was removed" %}{% endblock %}
+
+{% block notification_message %}{% blocktrans trimmed %}
+    The email address {{ deleted_email }} was removed from your MentoroAI account.
+{% endblocktrans %}{% endblock %}

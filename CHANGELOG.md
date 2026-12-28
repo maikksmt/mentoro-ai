@@ -10,6 +10,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- one design for all e-mails to users, in German and English, as HTML and plain text,
+  light and dark; `preview_emails` writes them to files without sending anything
+  (`docs/EMAIL_SYSTEM.md`)
 - Prompt Studio at `/de/prompt-studio/` and `/en/prompt-studio/`: write, check
   and improve own prompts, free and without an account. Eleven areas of use, a
   basic and an advanced editor, variables, text blocks, targets with hints from
@@ -61,6 +64,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- subjects of account e-mails have no prefix any more; the sender is called
+  "MentoroAI" unless `DJANGO_DEFAULT_FROM_EMAIL` brings a name
 - "Prompt Studio" takes the place of "Prompts" and "Comparisons" in the menu; the
   addresses of the prompt library stay
 - the browser tests send nothing to Google any more

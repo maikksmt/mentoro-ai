@@ -1,0 +1,6 @@
+{% extends "account/email/email_confirmation_message.txt" %}
+{% load i18n %}
+
+{% block introduction %}{% blocktrans trimmed %}
+    Welcome to MentoroAI. Please confirm that {{ email }} is your email address to activate your account.
+{% endblocktrans %}{% endblock %}

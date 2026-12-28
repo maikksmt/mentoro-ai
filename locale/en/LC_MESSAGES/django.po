@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 23:25+0100\n"
+"POT-Creation-Date: 2026-12-28 02:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -507,6 +507,20 @@ msgid ""
 "templates, tool overviews, and a clear glossary to help you work "
 "productively with modern AI technologies."
 msgstr ""
+
+#: core/templatetags/emails.py:35
+#, python-format
+msgid "%(count)d day"
+msgid_plural "%(count)d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: core/templatetags/emails.py:36
+#, python-format
+msgid "%(count)d hour"
+msgid_plural "%(count)d hours"
+msgstr[0] ""
+msgstr[1] ""
 
 #: glossary/models.py:10 studio/forms/reference.py:306
 msgid "Term"
@@ -1160,7 +1174,8 @@ msgstr ""
 msgid "Provider"
 msgstr ""
 
-#: studio/forms/reference.py:51 templates/partials/_tool_card.html:33
+#: studio/forms/reference.py:51 templates/emails/base.html:68
+#: templates/emails/base.txt:14 templates/partials/_tool_card.html:33
 msgid "Website"
 msgstr ""
 
@@ -2003,6 +2018,264 @@ msgstr ""
 msgid "Add new email address"
 msgstr ""
 
+#: templates/account/email/account_already_exists_message.html:4
+msgid "You can sign in with your existing account."
+msgstr ""
+
+#: templates/account/email/account_already_exists_message.html:6
+#: templates/account/email/account_already_exists_message.txt:4
+msgid "You already have an account"
+msgstr ""
+
+#: templates/account/email/account_already_exists_message.html:9
+#: templates/account/email/account_already_exists_message.txt:6
+#, python-format
+msgid ""
+"Someone tried to sign up at MentoroAI with %(email)s. You already have an "
+"account with this email address."
+msgstr ""
+
+#: templates/account/email/account_already_exists_message.html:12
+#: templates/account/email/account_already_exists_message.txt:10
+msgid "If you no longer know your password, you can choose a new one."
+msgstr ""
+
+#: templates/account/email/account_already_exists_message.html:13
+#: templates/account/email/account_already_exists_message.txt:12
+#: templates/account/email/base_notification.html:15
+#: templates/account/email/base_notification.txt:14
+msgid "Reset password"
+msgstr ""
+
+#: templates/account/email/account_already_exists_message.html:14
+#: templates/account/email/account_already_exists_message.txt:15
+msgid ""
+"If this was not you, you can ignore this email. Nothing has changed in your "
+"account."
+msgstr ""
+
+#: templates/account/email/account_already_exists_subject.txt:1
+msgid "You already have a MentoroAI account"
+msgstr ""
+
+#: templates/account/email/base_notification.html:4
+msgid "If this was not you, please act right away."
+msgstr ""
+
+#: templates/account/email/base_notification.html:9
+#: templates/account/email/base_notification.txt:6
+msgid "Time"
+msgstr ""
+
+#: templates/account/email/base_notification.html:10
+#: templates/account/email/base_notification.txt:7
+msgid "IP address"
+msgstr ""
+
+#: templates/account/email/base_notification.html:11
+#: templates/account/email/base_notification.txt:8
+msgid "Browser"
+msgstr ""
+
+#: templates/account/email/base_notification.html:13
+#: templates/account/email/base_notification.txt:10
+#, python-format
+msgid ""
+"If this was you, there is nothing to do. If not, reset your password right "
+"away and write to us at %(address)s."
+msgstr ""
+
+#: templates/account/email/email_changed_message.html:4
+#: templates/account/email/email_changed_message.txt:4
+#: templates/account/email/email_changed_subject.txt:1
+msgid "Your email address was changed"
+msgstr ""
+
+#: templates/account/email/email_changed_message.html:6
+#: templates/account/email/email_changed_message.txt:6
+#, python-format
+msgid ""
+"The email address of your MentoroAI account was changed from %(from_email)s "
+"to %(to_email)s."
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:4
+msgid "One click and your email address is confirmed."
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:6
+#: templates/account/email/email_confirmation_message.txt:4
+#: templates/account/email/email_confirmation_signup_subject.txt:1
+#: templates/account/email/email_confirmation_subject.txt:1
+msgid "Confirm your email address"
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:9
+#: templates/account/email/email_confirmation_message.txt:6
+#, python-format
+msgid ""
+"Please confirm that %(email)s is your email address. Then you can use it "
+"with your MentoroAI account."
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:12
+#: templates/account/email/email_confirmation_message.txt:10
+msgid "Confirm email address"
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:13
+#: templates/account/email/email_confirmation_message.txt:13
+#, python-format
+msgid "The link is valid for %(lifetime)s."
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:16
+#: templates/account/email/email_confirmation_message.txt:17
+msgid ""
+"If you did not request this, you can ignore this email. Without your "
+"confirmation the address will not be used."
+msgstr ""
+
+#: templates/account/email/email_confirmation_signup_message.html:4
+#: templates/account/email/email_confirmation_signup_message.txt:4
+#, python-format
+msgid ""
+"Welcome to MentoroAI. Please confirm that %(email)s is your email address to "
+"activate your account."
+msgstr ""
+
+#: templates/account/email/email_deleted_message.html:4
+#: templates/account/email/email_deleted_message.txt:4
+#: templates/account/email/email_deleted_subject.txt:1
+msgid "An email address was removed"
+msgstr ""
+
+#: templates/account/email/email_deleted_message.html:6
+#: templates/account/email/email_deleted_message.txt:6
+#, python-format
+msgid ""
+"The email address %(deleted_email)s was removed from your MentoroAI account."
+msgstr ""
+
+#: templates/account/email/password_changed_message.html:4
+#: templates/account/email/password_changed_message.txt:4
+#: templates/account/email/password_changed_subject.txt:1
+msgid "Your password was changed"
+msgstr ""
+
+#: templates/account/email/password_changed_message.html:6
+#: templates/account/email/password_changed_message.txt:6
+msgid "The password of your MentoroAI account was changed."
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:4
+msgid "Choose a new password for your account."
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:6
+#: templates/account/email/password_reset_key_message.txt:4
+#: templates/account/password_reset.html:16
+msgid "Reset your password"
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:9
+#: templates/account/email/password_reset_key_message.txt:6
+#, python-format
+msgid ""
+"You can choose a new password for your MentoroAI account. This was requested "
+"for %(email)s."
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:12
+#: templates/account/email/password_reset_key_message.txt:10
+msgid "Choose new password"
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:13
+#: templates/account/email/password_reset_key_message.txt:13
+#, python-format
+msgid "The link is valid for %(lifetime)s and works only once."
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:16
+#: templates/account/email/password_reset_key_message.txt:17
+msgid ""
+"If you did not request this, you can ignore this email. Your current "
+"password stays valid. Do not pass the link on to anyone."
+msgstr ""
+
+#: templates/account/email/password_reset_key_subject.txt:1
+msgid "Reset your MentoroAI password"
+msgstr ""
+
+#: templates/account/email/password_reset_message.html:4
+#: templates/account/email/password_reset_message.txt:4
+#: templates/account/email/password_reset_subject.txt:1
+msgid "Your password was reset"
+msgstr ""
+
+#: templates/account/email/password_reset_message.html:6
+#: templates/account/email/password_reset_message.txt:6
+msgid ""
+"The password of your MentoroAI account was reset. The new one is valid from "
+"now on."
+msgstr ""
+
+#: templates/account/email/password_set_message.html:4
+#: templates/account/email/password_set_message.txt:4
+#: templates/account/email/password_set_subject.txt:1
+msgid "A password was set for your account"
+msgstr ""
+
+#: templates/account/email/password_set_message.html:6
+#: templates/account/email/password_set_message.txt:6
+msgid ""
+"Your MentoroAI account now has a password. You can use it to sign in with "
+"your email address."
+msgstr ""
+
+#: templates/account/email/unknown_account_message.html:4
+msgid "There is no account with this email address."
+msgstr ""
+
+#: templates/account/email/unknown_account_message.html:6
+#: templates/account/email/unknown_account_message.txt:4
+msgid "No account found"
+msgstr ""
+
+#: templates/account/email/unknown_account_message.html:9
+#: templates/account/email/unknown_account_message.txt:6
+#, python-format
+msgid ""
+"Someone tried to use %(email)s to access a MentoroAI account. There is no "
+"account with this email address."
+msgstr ""
+
+#: templates/account/email/unknown_account_message.html:12
+#: templates/account/email/unknown_account_message.txt:10
+msgid ""
+"If this was you, you may have signed up with a different address. Try that "
+"one instead."
+msgstr ""
+
+#: templates/account/email/unknown_account_message.html:13
+#: templates/account/email/unknown_account_message.txt:12
+msgid "You can also create a new account:"
+msgstr ""
+
+#: templates/account/email/unknown_account_message.html:14
+msgid "Create account"
+msgstr ""
+
+#: templates/account/email/unknown_account_message.html:15
+#: templates/account/email/unknown_account_message.txt:15
+msgid "If this was not you, you can ignore this email."
+msgstr ""
+
+#: templates/account/email/unknown_account_subject.txt:1
+msgid "No MentoroAI account with this email address"
+msgstr ""
+
 #: templates/account/email_change.html:5
 msgid "Change e-mail address"
 msgstr ""
@@ -2140,10 +2413,6 @@ msgstr ""
 
 #: templates/account/password_reset.html:10
 msgid "Reset your password."
-msgstr ""
-
-#: templates/account/password_reset.html:16
-msgid "Reset your password"
 msgstr ""
 
 #: templates/account/password_reset.html:18
@@ -3106,6 +3375,37 @@ msgstr ""
 msgid "Explore Tools"
 msgstr ""
 
+#: templates/emails/base.html:59 templates/emails/base.txt:5
+msgid "Hello,"
+msgstr ""
+
+#: templates/emails/base.html:61 templates/emails/base.txt:9
+msgid "Kind regards"
+msgstr ""
+
+#: templates/emails/base.html:66 templates/emails/base.txt:13
+msgid "This email was sent automatically by MentoroAI."
+msgstr ""
+
+#: templates/emails/base.html:69 templates/emails/base.txt:15
+#: templates/legal/legal_notice.html:10
+msgid "Legal Notice"
+msgstr ""
+
+#: templates/emails/base.html:70 templates/emails/base.txt:16
+#: templates/legal/privacy_policy.html:10
+msgid "Privacy Policy"
+msgstr ""
+
+#: templates/emails/base.html:71 templates/emails/base.txt:17
+#: templates/legal/legal_notice.html:21 templates/legal/privacy_policy.html:128
+msgid "Contact"
+msgstr ""
+
+#: templates/emails/components/action.html:9
+msgid "If the button does not work, open this link in your browser:"
+msgstr ""
+
 #: templates/glossary/glossary_detail.html:7
 msgid "Back to Glossary"
 msgstr ""
@@ -3416,10 +3716,6 @@ msgid ""
 "please use the contact address in the legal notice."
 msgstr ""
 
-#: templates/legal/legal_notice.html:10
-msgid "Legal Notice"
-msgstr ""
-
 #: templates/legal/legal_notice.html:11
 msgid "Provider information under § 18(1) MStV and, where applicable, § 5 DDG"
 msgstr ""
@@ -3428,20 +3724,12 @@ msgstr ""
 msgid "Germany"
 msgstr ""
 
-#: templates/legal/legal_notice.html:21 templates/legal/privacy_policy.html:128
-msgid "Contact"
-msgstr ""
-
 #: templates/legal/legal_notice.html:26
 msgid "Responsible for content (§ 18 (2) MStV)"
 msgstr ""
 
 #: templates/legal/legal_notice.html:30
 msgid "Address as above"
-msgstr ""
-
-#: templates/legal/privacy_policy.html:10
-msgid "Privacy Policy"
 msgstr ""
 
 #: templates/legal/privacy_policy.html:13
@@ -4288,47 +4576,45 @@ msgstr ""
 msgid "You will receive future updates and resources directly in your inbox."
 msgstr ""
 
+#: templates/newsletter/emails/confirm_body.html:4
+msgid "One click and you will receive our newsletter."
+msgstr ""
+
 #: templates/newsletter/emails/confirm_body.html:6
-msgid "Confirm your subscription"
+#: templates/newsletter/emails/confirm_body.txt:4
+#: templates/newsletter/emails/confirm_subject.txt:1
+msgid "Confirm your newsletter subscription"
 msgstr ""
 
 #: templates/newsletter/emails/confirm_body.html:9
-#: templates/newsletter/emails/confirm_body.txt:2
+#: templates/newsletter/emails/confirm_body.txt:6
 #, python-format
-msgid "Hi %(email)s,"
-msgstr ""
-
-#: templates/newsletter/emails/confirm_body.html:10
 msgid ""
-"Please confirm your subscription to the MentoroAI newsletter by clicking the "
-"button below:"
+"You signed up for the MentoroAI newsletter with %(email)s. We will only send "
+"it to you once you have confirmed this."
 msgstr ""
 
 #: templates/newsletter/emails/confirm_body.html:12
-msgid "Confirm subscription"
+#: templates/newsletter/emails/confirm_body.txt:10
+msgid "Confirm sign-up"
+msgstr ""
+
+#: templates/newsletter/emails/confirm_body.html:13
+#: templates/newsletter/emails/confirm_body.txt:13
+msgid ""
+"If you did not sign up, there is nothing to do. Without your confirmation "
+"you will not receive a newsletter."
 msgstr ""
 
 #: templates/newsletter/emails/confirm_body.html:14
-#: templates/newsletter/emails/confirm_body.txt:7
-msgid "If you did not request this email you can safely ignore it."
-msgstr ""
-
-#: templates/newsletter/emails/confirm_body.html:17
-msgid "To unsubscribe at any time, click here:"
-msgstr ""
-
-#: templates/newsletter/emails/confirm_body.txt:4
+#: templates/newsletter/emails/confirm_body.txt:15
 msgid ""
-"Please confirm your subscription to the MentoroAI newsletter by clicking the "
-"link below:"
+"After confirming, you can unsubscribe at any time on our website or, for the "
+"next 30 days, with this link:"
 msgstr ""
 
-#: templates/newsletter/emails/confirm_body.txt:9
-msgid "To unsubscribe at any time, visit:"
-msgstr ""
-
-#: templates/newsletter/emails/confirm_subject.txt:1
-msgid "Confirm your MentoroAI newsletter subscription"
+#: templates/newsletter/emails/confirm_body.html:14
+msgid "Unsubscribe from the newsletter"
 msgstr ""
 
 #: templates/newsletter/subscribe.html:38
@@ -4955,6 +5241,34 @@ msgstr ""
 
 #: templates/socialaccount/connections.html:80
 msgid "Connect another service to sign in with it in the future."
+msgstr ""
+
+#: templates/socialaccount/email/account_connected_message.html:4
+#: templates/socialaccount/email/account_connected_message.txt:4
+#: templates/socialaccount/email/account_connected_subject.txt:1
+msgid "A sign-in service was connected"
+msgstr ""
+
+#: templates/socialaccount/email/account_connected_message.html:6
+#: templates/socialaccount/email/account_connected_message.txt:6
+#, python-format
+msgid ""
+"%(service)s is now connected to your MentoroAI account. You can use it to "
+"sign in."
+msgstr ""
+
+#: templates/socialaccount/email/account_disconnected_message.html:4
+#: templates/socialaccount/email/account_disconnected_message.txt:4
+#: templates/socialaccount/email/account_disconnected_subject.txt:1
+msgid "A sign-in service was disconnected"
+msgstr ""
+
+#: templates/socialaccount/email/account_disconnected_message.html:6
+#: templates/socialaccount/email/account_disconnected_message.txt:6
+#, python-format
+msgid ""
+"%(service)s is no longer connected to your MentoroAI account. You can no "
+"longer use it to sign in."
 msgstr ""
 
 #: templates/socialaccount/snippets/provider_list.html:30

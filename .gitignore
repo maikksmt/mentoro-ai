@@ -147,3 +147,5 @@ node_modules/
 !/e2e/rehearse-release.sh
 !/scripts/release_check.sh
 !/scripts/subset_fonts.sh
+# Output of "manage.py preview_emails"
+/email-previews/

@@ -1,0 +1,16 @@
+{% extends "emails/base.html" %}
+{% load i18n %}
+
+{% block preheader %}{% trans "There is no account with this email address." %}{% endblock %}
+
+{% block heading %}{% trans "No account found" %}{% endblock %}
+
+{% block content %}
+{% blocktrans trimmed asvar text %}
+    Someone tried to use {{ email }} to access a MentoroAI account. There is no account with this email address.
+{% endblocktrans %}{% include "emails/components/text.html" %}
+{% trans "If this was you, you may have signed up with a different address. Try that one instead." as text %}{% include "emails/components/text.html" %}
+{% if ACCOUNT_SIGNUP_ENABLED %}{% trans "You can also create a new account:" as text %}{% include "emails/components/text.html" %}
+{% trans "Create account" as label %}{% include "emails/components/action.html" with url=signup_url %}{% endif %}
+{% trans "If this was not you, you can ignore this email." as text %}{% include "emails/components/note.html" %}
+{% endblock %}

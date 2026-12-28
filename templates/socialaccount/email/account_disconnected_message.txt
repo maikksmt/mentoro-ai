@@ -1,0 +1,8 @@
+{% extends "account/email/base_notification.txt" %}
+{% load i18n %}
+
+{% block heading %}{% trans "A sign-in service was disconnected" %}{% endblock %}
+
+{% block notification_message %}{% blocktrans with service=provider.name trimmed %}
+    {{ service }} is no longer connected to your MentoroAI account. You can no longer use it to sign in.
+{% endblocktrans %}{% endblock %}
