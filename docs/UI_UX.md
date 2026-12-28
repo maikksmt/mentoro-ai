@@ -110,6 +110,7 @@ from public titles, tool names and terms only (`search/spelling.py`).
 | Review, approval, publication, withdrawal | `studio/tests/test_workflow.py`, `e2e/flows.js` |
 | Conflicts are reported, nothing is overwritten | `studio/tests/test_editing.py`, `e2e/flows.js` |
 | Version history and restore | `studio/tests/test_revisions.py`, `e2e/flows.js` |
+| Links to other websites open in a new tab | `core/tests/test_external_links.py` |
 | 17 blueprints with their rules | `studio/tests/test_blueprints.py`, `e2e/blueprints.js` |
 | Folding, reference view, stable layout | `studio/tests/test_long_texts.py`, `e2e/editing.js` |
 | Reference data in the Studio only | `studio/tests/test_reference.py`, `studio/tests/test_audit_admin_access.py` |

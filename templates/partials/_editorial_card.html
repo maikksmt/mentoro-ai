@@ -1,4 +1,4 @@
-{% load i18n text_extras %}
+{% load i18n links text_extras %}
 {% trans "Read more" as default_cta_label %}
 <article class="editorial-card">
     <div class="editorial-card-body">
@@ -20,7 +20,7 @@
         </div>
 
         <h3 class="editorial-card-title">
-            <a href="{{ url }}" class="card-link">{{ title }}</a>
+            <a href="{{ url }}"{% new_tab url %} class="card-link">{{ title }}</a>
         </h3>
 
         {% comment %}
@@ -59,7 +59,7 @@
                     <time datetime="{{ date|date:'c' }}" class="whitespace-nowrap">{{ date|date:"d.m.Y" }}</time>
                 {% endif %}
             </span>
-            <a href="{{ url }}" tabindex="-1" class="card-above inline-flex items-center gap-1">
+            <a href="{{ url }}"{% new_tab url %} tabindex="-1" class="card-above inline-flex items-center gap-1">
                 {{ cta_label|default:default_cta_label }}
                 <span class="sr-only">{% blocktrans %}about {{ title }}{% endblocktrans %}</span>
                 {% heroicon_mini "arrow-right" size=16 aria_hidden="true" %}
