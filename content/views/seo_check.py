@@ -20,7 +20,7 @@ DEFAULT_PATHS = [
     for language in ("de", "en")
     for area in (
         "", "guides/", "glossary/", "glossary/?page=2", "catalog/", "catalog/?page=2", "usecases/", "prompts/",
-        "prompt-studio/", "ai-history/", "what-to-find/", "newsletter/",
+        "prompt-studio/", "ai-history/", "what-to-find/", "about/", "newsletter/",
     )
 ] + ["/accounts/login/"]
 
