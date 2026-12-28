@@ -2,7 +2,7 @@
 
 They play what people do in a real browser: readers find and copy, an author
 writes, an editor reviews, an administrator looks after tools and categories.
-`readers.js`, `prompt-studio.js`, `flows.js`, `blueprints.js` and `editing.js` check it,
+`readers.js`, `ai-history.js`, `prompt-studio.js`, `flows.js`, `blueprints.js` and `editing.js` check it,
 `screenshots.js` takes pictures for a design review.
 
 ## Running
@@ -41,7 +41,7 @@ its steps fail.
 
 ## The flows
 
-82 for each browser: 21 readers, 27 Prompt Studio, 15 editorial cycle, 10
+91 for each browser: 21 readers, 9 history of AI, 27 Prompt Studio, 15 editorial cycle, 10
 blueprints, 9 long texts. The lists below sum them up.
 
 Readers (`readers.js`):
@@ -54,6 +54,15 @@ Readers (`readers.js`):
    nothing and works with keyboard and touch
 6. The menu on a phone with the keyboard; a message blocks nothing
 7. 18 pages at 320 to 1920 pixels; reading without JavaScript
+
+History of AI (`ai-history.js`):
+
+1. The outline leads to every chapter and marks it; on a phone it stays in reach
+2. The timeline is narrowed with the keyboard and leads to the passage
+3. A number leads to its source and back; the language is switched in place
+4. Every picture arrives and none moves the text
+5. Five widths and doubled text in both languages; contrast in light and dark
+6. The whole page, filter included, without JavaScript
 
 Prompt Studio (`prompt-studio.js`; add words of a flow's name to run only that one,
 `node e2e/prompt-studio.js "variables"`, against `e2e/run.sh serve`):

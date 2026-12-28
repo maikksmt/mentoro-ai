@@ -1,0 +1,28 @@
+{% load ai_history %}
+<p>In den 1960er-Jahren bekam die junge KI Geld, Computer und Aufmerksamkeit. Vor allem die US-Forschungsbehörde ARPA, später DARPA, finanzierte große Labore und ließ ihnen viel Freiheit. Es entstanden Programme, die sich unterhielten, Bauklötze stapelten und durch Räume fuhren. Und es zeigte sich, wie weit der Weg vom Bauklotz zur Welt war.</p>
+
+<h3 id="hopes-and-limits-eliza">ELIZA hört zu</h3>
+<p>Am MIT schrieb Joseph Weizenbaum ein Programm, das Gespräche auf Englisch führte. ELIZA suchte in jeder Eingabe nach Schlüsselwörtern, stellte den Satz nach festen Mustern um und gab ihn als Frage zurück. In der bekanntesten Rolle ahmte es eine Psychotherapeutin nach. Der Kniff war gut gewählt, denn in einem solchen Gespräch wirkt eine Rückfrage auch dann klug, wenn die Maschine nichts weiß.{% cite "weizenbaum1966" %}</p>
+{% graphic "eliza" %}
+{% people "weizenbaum" %}
+<p>Weizenbaum wollte zeigen, wie oberflächlich ein solches Gespräch sein kann. Viele, die mit ELIZA schrieben, schlossen trotzdem auf Verständnis. Schon in seinem Aufsatz von 1966 warnte er, wie leicht sich der Eindruck von Verständnis erzeugen und aufrechterhalten lässt. Aus dem Entwickler wurde später einer der bekanntesten Kritiker seines Fachs. Die Neigung, Maschinen menschliches Verstehen zuzuschreiben, heißt heute <strong>ELIZA-Effekt</strong>.</p>
+
+<h3 id="hopes-and-limits-language">Sprache ist mehr als Wörter</h3>
+<p>Besonders hoch waren die Erwartungen an die maschinelle Übersetzung, die mitten im Kalten Krieg russische Fachtexte erschließen sollte. 1966 zog ein Ausschuss der US-Akademie der Wissenschaften im ALPAC-Bericht Bilanz: Maschinelles Übersetzen sei langsamer, ungenauer und teurer als menschliche Arbeit.{% cite "alpac1966" %} Die Förderung in den USA brach weitgehend ein.</p>
+{% people "spaerck-jones" %}
+<p>Einen anderen, stilleren Weg ging Karen Spärck Jones in Cambridge. Sie fragte nicht, was ein Wort bedeutet, sondern wie selten es ist. 1972 zeigte sie, dass seltene Wörter für die Suche nach Dokumenten mehr verraten als häufige.{% cite "spaerckjones1972" %} Ihr Maß, die „inverse Dokumenthäufigkeit“, wurde zu einem Grundbaustein von Suchmaschinen. Statistik statt Verstehen: Dieser Gedanke sollte später die ganze Sprachverarbeitung verändern.</p>
+
+<h3 id="hopes-and-limits-robots">Klötze, Räume, Pläne</h3>
+<p>Das Programm SHRDLU von Terry Winograd verstand Anweisungen wie „Hebe einen großen roten Block auf“, führte sie aus und beantwortete Rückfragen.{% cite "winograd1972" %} Es verstand sie allerdings nur, weil seine Welt aus wenigen Klötzen auf einem simulierten Tisch bestand. Jeder Gegenstand und jede Beziehung waren vorab beschrieben.</p>
+<p>In eine echte Umgebung wagte sich von 1966 bis 1972 der Roboter Shakey am Stanford Research Institute. Er nahm Räume mit einer Kamera wahr, plante Wege und schob Kisten.{% cite "sri-shakey" %} Seine Räume waren sorgfältig vorbereitet, und er brauchte für einfache Aufgaben viel Zeit. Geblieben sind vor allem seine Verfahren. Der Planer STRIPS zerlegt ein Ziel in Schritte mit Voraussetzungen und Folgen.{% cite "fikes1971" %} Das Suchverfahren A* findet kürzeste Wege und wird bis heute eingesetzt, wenn Navigationssysteme oder Computerspiele Routen berechnen.{% cite "hart1968" %}</p>
+
+<h3 id="hopes-and-limits-perceptrons">Die Grenzen des Perzeptrons</h3>
+<p>1969 veröffentlichten Marvin Minsky und Seymour Papert das Buch „Perceptrons“. Sie bewiesen, dass ein Netz mit nur einer lernenden Schicht manche einfachen Muster grundsätzlich nicht erfassen kann.{% cite "minsky1969" %} Ein bekanntes Beispiel ist das „entweder oder“: Die Ausgabe soll genau dann wahr sein, wenn eine von zwei Eingaben wahr ist, aber nicht beide.</p>
+<p>Mehrere Schichten lösen das Problem, doch damals war kein überzeugender Weg bekannt, sie zu trainieren. Das Buch wurde oft als Todesurteil für neuronale Netze gelesen. Die Wissenschaftsgeschichte sieht es differenzierter: Der Rückzug hatte auch damit zu tun, dass die symbolische KI Fördermittel und Institute prägte.{% cite "olazaran1996" %} Ganz aufgehört hat die Forschung an Netzen nie.</p>
+
+<h3 id="hopes-and-limits-winter">Der erste KI-Winter</h3>
+<p>1973 erschien in Großbritannien ein Gutachten des Mathematikers James Lighthill. Er hielt dem Fach vor, seine Versprechen nicht eingelöst zu haben, und nannte einen zentralen Grund: die <strong>kombinatorische Explosion</strong>. Was in einer Welt mit zehn Klötzen funktioniert, scheitert in der wirklichen Welt, weil die Zahl der Möglichkeiten mit jedem zusätzlichen Gegenstand sprunghaft wächst.{% cite "lighthill1973" %} Die britische Förderung wurde daraufhin stark gekürzt. Auch in den USA flossen die Mittel knapper und stärker zweckgebunden.{% cite "toosi2021" %}</p>
+{% turning "Warum es kalt wurde" %}
+<p>Der „KI-Winter“ hatte nicht eine Ursache, sondern mehrere, die sich verstärkten. Die Rechner waren zu langsam und ihre Speicher winzig. Alltagswissen, das jedes Kind hat, ließ sich nicht einfach aufschreiben. Und die Versprechen waren so groß gewesen, dass echte Fortschritte wie ein Scheitern aussahen.{% cite "toosi2021" %}</p>
+{% endturning %}
+<p>Die Ernüchterung führte zu einer neuen Strategie. Wenn sich allgemeine Intelligenz nicht bauen ließ, dann vielleicht das Können einzelner Fachleute. Damit beginnt das nächste Kapitel.</p>

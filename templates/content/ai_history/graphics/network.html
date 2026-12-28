@@ -1,0 +1,20 @@
+{% extends "content/ai_history/_graphic.html" %}
+{% load i18n %}
+{% block title %}{% trans "How a network learns from an error" %}{% endblock %}
+{% block body %}
+    <svg class="hg-network" viewBox="0 0 640 250" role="img" aria-label="{% trans "Network of four layers. Every neuron is connected to all neurons of the next layer. An arrow above points forwards, an arrow below points backwards." %}">
+        <g class="hg-stroke" stroke-width="1">
+            <path d="M70 65 230 50M70 65 230 100M70 65 230 150M70 65 230 200M70 105 230 50M70 105 230 100M70 105 230 150M70 105 230 200M70 145 230 50M70 145 230 100M70 145 230 150M70 145 230 200M70 185 230 50M70 185 230 100M70 185 230 150M70 185 230 200M230 50 410 75M230 50 410 125M230 50 410 175M230 100 410 75M230 100 410 125M230 100 410 175M230 150 410 75M230 150 410 125M230 150 410 175M230 200 410 75M230 200 410 125M230 200 410 175M410 75 570 95M410 75 570 155M410 125 570 95M410 125 570 155M410 175 570 95M410 175 570 155"/>
+        </g>
+        <g class="hg-stroke is-strong" stroke-width="3" fill="none"><path d="M110 18h420m-12-9 12 9-12 9"/><path d="M530 236H110m12-9-12 9 12 9" stroke-dasharray="10 6"/></g>
+        <g class="hg-node"><circle cx="70" cy="65" r="14"/><circle cx="70" cy="105" r="14"/><circle cx="70" cy="145" r="14"/><circle cx="70" cy="185" r="14"/><circle cx="230" cy="50" r="14"/><circle cx="230" cy="100" r="14"/><circle cx="230" cy="150" r="14"/><circle cx="230" cy="200" r="14"/><circle cx="410" cy="75" r="14"/><circle cx="410" cy="125" r="14"/><circle cx="410" cy="175" r="14"/><circle cx="570" cy="95" r="18" class="is-on"/><circle cx="570" cy="155" r="18"/></g>
+    </svg>
+    <ol class="hg-steps is-row">
+        <li>{% blocktrans %}<strong>Forwards:</strong> the image of a “7” runs through all layers. The network says: “1”.{% endblocktrans %}</li>
+        <li>{% blocktrans %}<strong>Compare:</strong> the correct answer is “7”. The difference is the error.{% endblocktrans %}</li>
+        <li>{% blocktrans %}<strong>Backwards:</strong> the error is passed back layer by layer. Every weight learns its share.{% endblocktrans %}</li>
+        <li>{% blocktrans %}<strong>Correct:</strong> every weight changes by a tiny step. Then comes the next image.{% endblocktrans %}</li>
+    </ol>
+{% endblock %}
+{% block caption %}{% trans "These four steps are repeated thousands to billions of times. The training of today's large models works on the same principle." %}{% endblock %}
+{% block description %}<p>{% trans "Circles are arranged in four columns: input, two inner layers and output. Lines connect every circle with all circles of the next column, and every line has a weight. The solid arrow from left to right stands for the calculation of an answer, the dashed arrow from right to left for the return of the error." %}</p>{% endblock %}

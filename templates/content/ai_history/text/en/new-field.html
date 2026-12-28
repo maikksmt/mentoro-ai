@@ -1,0 +1,29 @@
+{% load ai_history %}
+<p>In August 1955 four researchers sent a funding proposal to the Rockefeller Foundation. John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon wanted to gather ten experts at Dartmouth College for two months the following summer. The proposal rested on a conjecture: every aspect of learning and every other feature of intelligence can in principle be described so precisely that a machine can imitate it. They called the undertaking “artificial intelligence”.{% cite "dartmouth1955" %}</p>
+
+<h3 id="new-field-dartmouth">A summer at Dartmouth</h3>
+<p>The workshop of 1956 was smaller and looser than its reputation suggests. Guests came and went, and no common theory emerged. The claim in the proposal that a selected group could make a “significant advance” in one summer was far too optimistic. Even so, Dartmouth is regarded as the founding place of the field: there it received a name, a programme and a circle of people who would lead the most important laboratories for decades.{% cite "dartmouth-founding" %}</p>
+{% figure "dartmouth-hall" %}
+{% people "mccarthy" "minsky" %}
+<p>Dartmouth was not a point zero. Cybernetics, logic and nerve nets had long been under study, in Britain and the Soviet Union as well. But the new name set an accent. It directed attention to thinking as the handling of symbols, and away from feedback and nerve cells.</p>
+
+<h3 id="new-field-symbols">Thinking as the handling of symbols</h3>
+<p>Two of the guests brought the most impressive result with them. Together with the programmer Cliff Shaw, Allen Newell and Herbert Simon had developed the Logic Theorist. It proved theorems from “Principia Mathematica”, a foundational work of logic. It did not blindly try everything but used rules of thumb, known as heuristics, to follow promising paths first.{% cite "newell1956" %}</p>
+{% people "newell-simon-shaw" %}
+<p>From this grew <strong>symbolic AI</strong>. Its basic idea: knowledge is held in readable symbols, such as “Socrates is a human”, and thinking means transforming these symbols according to rules. For this purpose McCarthy designed the programming language Lisp, which he described in 1960. In Lisp programs and data have the same form, so that one program can work on others.{% cite "mccarthy1960" %} For decades Lisp remained the most important language of AI research.</p>
+
+<h3 id="new-field-learning">Machines that practise</h3>
+<p>At the same time programs appeared that improved without anyone changing their rules. At IBM, Arthur Samuel had a computer play checkers, including against itself. In 1959 he reported that after a few hours of practice the program could play better than he could himself. His work made the term “machine learning” widely known.{% cite "samuel1959" %}</p>
+<p>The psychologist Frank Rosenblatt caused an even greater stir. His <strong>perceptron</strong> took up the neuron of McCulloch and Pitts and gave it what it had lacked: adjustable weights. After every error they were shifted a little.{% cite "rosenblatt1958" %} At a demonstration in July 1958 a room-sized IBM 704 learned to tell punched cards marked on the left from cards marked on the right. It needed 50 trials.{% cite "cornell-perceptron" %}</p>
+{% turning "Learning from errors" %}
+<p>Until then people had to decide what a machine pays attention to. The perceptron found suitable weights itself, from nothing but examples and corrections. The same principle still carries models with billions of weights.</p>
+{% endturning %}
+<p>The US Navy funded the project, and “The New Yorker” saw in it the first serious rival to the human brain. Rosenblatt himself announced a machine that would recognise its surroundings without human instruction.{% cite "cornell-perceptron" %} Between marks on a card and an understanding of the world, however, lay a distance that hardly anyone put a figure on at the time.</p>
+{% figure "perceptron" %}
+{% people "rosenblatt" %}
+
+<h3 id="new-field-promises">Big words</h3>
+<p>Confidence ran high in the symbolic camp too. In November 1957 Herbert Simon predicted that within ten years a computer would be world chess champion and would discover and prove an important new mathematical theorem.{% cite "simon1958" %} Keep this forecast in mind. In chess it took forty years, in mathematics almost seventy.</p>
+<p>Within a few years, then, both main lines of AI had emerged. One writes knowledge down, the other learns it from examples. The following diagram sets them side by side.</p>
+{% graphic "rules-vs-learning" %}
+<p>Research was not confined to the United States. In Kyiv in the 1960s Oleksii Ivakhnenko developed methods that build networks layer by layer, whose structure he described in detail in 1971.{% cite "ivakhnenko1971" %} In Japan Shun-ichi Amari published in 1967 a learning rule for networks that moves their weights step by step towards smaller errors.{% cite "amari1967" %} For a long time both works received little attention in the West. Today they are seen as early forerunners of deep learning.</p>

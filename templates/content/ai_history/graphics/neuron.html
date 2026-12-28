@@ -1,0 +1,33 @@
+{% extends "content/ai_history/_graphic.html" %}
+{% load i18n %}
+{% block title %}{% trans "How an artificial neuron decides" %}{% endblock %}
+{% block body %}
+    <div class="hg-neuron">
+        <table>
+            <caption>{% trans "Should I take an umbrella?" %}</caption>
+            <thead><tr><th scope="col">{% trans "Signal" %}</th><th scope="col">{% trans "Input" %}</th><th scope="col">{% trans "Weight" %}</th><th scope="col">{% trans "Product" %}</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">{% trans "Rain is forecast" %}</th><td>1</td><td>× 3</td><td>3</td></tr>
+                <tr><th scope="row">{% trans "I have a long walk" %}</th><td>1</td><td>× 1</td><td>1</td></tr>
+                <tr><th scope="row">{% trans "I have a hood" %}</th><td>1</td><td>× −2</td><td>−2</td></tr>
+            </tbody>
+        </table>
+        <svg viewBox="0 0 320 190" role="img" aria-label="{% trans "Three inputs with lines of different thickness lead into one neuron, which passes on one output." %}">
+            <g class="hg-stroke">
+                <path d="M44 34 146 86" stroke-width="7"/>
+                <path d="M44 95H146" stroke-width="2.5"/>
+                <path d="M44 156 146 104" stroke-width="5" stroke-dasharray="9 6"/>
+                <path d="M200 95h62m-9-8 9 8-9 8" stroke-width="2.5" fill="none"/>
+            </g>
+            <g class="hg-node"><circle cx="30" cy="30" r="17"/><circle cx="30" cy="95" r="17"/><circle cx="30" cy="160" r="17"/><circle cx="172" cy="95" r="34"/><circle cx="284" cy="95" r="19" class="is-on"/></g>
+            <g class="hg-label"><text x="30" y="36">1</text><text x="30" y="101">1</text><text x="30" y="166">1</text><text x="172" y="103" class="is-large">2</text><text x="284" y="101" class="is-on">1</text><text x="100" y="45">3</text><text x="88" y="87">1</text><text x="104" y="158">−2</text></g>
+        </svg>
+        <ol class="hg-steps">
+            <li>{% blocktrans %}<strong>Weigh:</strong> each input is multiplied by its weight.{% endblocktrans %}</li>
+            <li>{% blocktrans %}<strong>Add up:</strong> 3 + 1 − 2 = 2.{% endblocktrans %}</li>
+            <li>{% blocktrans %}<strong>Decide:</strong> the threshold is 1.5. The sum lies above it, so the neuron fires: take the umbrella.{% endblocktrans %}</li>
+        </ol>
+    </div>
+{% endblock %}
+{% block caption %}{% trans "Learning means nothing more than changing the weights until the decisions are right. Example with made-up numbers." %}{% endblock %}
+{% block description %}<p>{% trans "Three signals reach the neuron. Rain counts strongly in favour of the umbrella with a weight of 3, the long walk slightly with 1, the hood counts against it with −2. The neuron multiplies, adds up to 2 and compares the result with its threshold of 1.5. Because 2 is greater, it passes on a 1. If the rain signal were missing, the sum would be −1 and the neuron would stay silent." %}</p>{% endblock %}

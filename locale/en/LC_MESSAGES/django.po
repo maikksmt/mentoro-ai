@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 23:25+0100\n"
+"POT-Creation-Date: 2026-12-28 03:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -233,6 +233,88 @@ msgstr ""
 
 #: compare/models.py:365
 msgid "Tool comparison entries"
+msgstr ""
+
+#: content/ai_history/sources.py:16
+msgid "original work"
+msgstr ""
+
+#: content/ai_history/sources.py:17
+msgid "institution"
+msgstr ""
+
+#: content/ai_history/sources.py:18
+msgid "provider's own statement"
+msgstr ""
+
+#: content/ai_history/sources.py:19
+msgid "secondary source"
+msgstr ""
+
+#: content/ai_history/timeline.py:11
+msgid "Rules and logic"
+msgstr ""
+
+#: content/ai_history/timeline.py:12
+msgid "Learning from data"
+msgstr ""
+
+#: content/ai_history/timeline.py:13
+msgid "Computers and data"
+msgstr ""
+
+#: content/ai_history/timeline.py:14
+msgid "Society and limits"
+msgstr ""
+
+#: content/templatetags/ai_history.py:37
+#, python-format
+msgid "Source %(number)s: %(authors)s"
+msgstr ""
+
+#: content/templatetags/ai_history.py:101
+msgid "Turning point:"
+msgstr ""
+
+#: content/views/ai_history.py:62
+msgid "The History of Artificial Intelligence – From Its Foundations to 2026"
+msgstr ""
+
+#: content/views/ai_history.py:64
+msgid ""
+"How AI came about: eight chapters from Turing and the perceptron to ChatGPT "
+"and AI agents, with a timeline, historical pictures, diagrams and sources."
+msgstr ""
+
+#: content/views/ai_history.py:87
+msgid "History of artificial intelligence"
+msgstr ""
+
+#: content/views/ai_history.py:103 templates/base.html:248
+msgid "History of AI"
+msgstr ""
+
+#: content/views/ai_history.py:116 templates/content/ai_history/page.html:26
+msgid "What this is about"
+msgstr ""
+
+#: content/views/ai_history.py:117
+#: templates/content/ai_history/_timeline.html:3
+msgid "Timeline"
+msgstr ""
+
+#: content/views/ai_history.py:119 templates/content/ai_history/page.html:54
+#: templates/content/ai_history/page.html:64
+msgid "What remains, what is open"
+msgstr ""
+
+#: content/views/ai_history.py:120 templates/content/ai_history/_sources.html:3
+msgid "Sources"
+msgstr ""
+
+#: content/views/ai_history.py:121
+#: templates/content/ai_history/_sources.html:16
+msgid "Image credits"
 msgstr ""
 
 #: content/views/home.py:34
@@ -558,9 +640,10 @@ msgstr ""
 #: guides/models.py:100 guides/presentation.py:270 guides/views.py:115
 #: guides/views.py:205 search/presentation.py:31
 #: search/templates/search/results.html:59 studio/content_types.py:40
-#: templates/base.html:243 templates/content/what-to-find.html:21
-#: templates/guides/guide_list.html:6 templates/partials/_entry_cards.html:13
-#: templates/partials/_nav_links.html:3 templates/studio/base.html:55
+#: templates/base.html:243 templates/content/ai_history/page.html:69
+#: templates/content/what-to-find.html:21 templates/guides/guide_list.html:6
+#: templates/partials/_entry_cards.html:13 templates/partials/_nav_links.html:3
+#: templates/studio/base.html:55
 msgid "Guides"
 msgstr ""
 
@@ -614,7 +697,7 @@ msgstr ""
 msgid "Reason (optional)"
 msgstr ""
 
-#: newsletter/views.py:25 templates/base.html:294
+#: newsletter/views.py:25 templates/base.html:295
 msgid "Newsletter"
 msgstr ""
 
@@ -796,6 +879,7 @@ msgid "Or browse a section"
 msgstr ""
 
 #: search/templates/search/results.html:60 templates/base.html:244
+#: templates/content/ai_history/page.html:69
 #: templates/content/what-to-find.html:22
 #: templates/legal/privacy_policy.html:283
 #: templates/partials/_entry_cards.html:24 templates/partials/_nav_links.html:4
@@ -803,7 +887,8 @@ msgid "Prompt Studio"
 msgstr ""
 
 #: search/templates/search/results.html:63 studio/views/reference.py:503
-#: templates/base.html:247 templates/content/what-to-find.html:20
+#: templates/base.html:247 templates/content/ai_history/page.html:69
+#: templates/content/what-to-find.html:20
 #: templates/partials/_entry_cards.html:57 templates/partials/_nav_links.html:7
 #: templates/studio/base.html:67
 msgid "Glossary"
@@ -1070,7 +1155,10 @@ msgstr ""
 msgid "Headline of this section."
 msgstr ""
 
-#: studio/forms/content.py:215 templates/studio/partials/editor_assets.html:33
+#: studio/forms/content.py:215
+#: templates/content/ai_history/graphics/multimodal.html:6
+#: templates/content/ai_history/graphics/multimodal.html:8
+#: templates/studio/partials/editor_assets.html:33
 msgid "Text"
 msgstr ""
 
@@ -1231,6 +1319,7 @@ msgid "Price per year"
 msgstr ""
 
 #: studio/forms/reference.py:144
+#: templates/content/ai_history/graphics/data-hardware-training.html:12
 msgid "Network"
 msgstr ""
 
@@ -1535,7 +1624,10 @@ msgstr ""
 msgid "This is not a usable image. Please upload a JPG, PNG or WebP file."
 msgstr ""
 
-#: studio/views/media.py:92 templates/ops/seo_check.html:69
+#: studio/views/media.py:92
+#: templates/content/ai_history/graphics/multimodal.html:6
+#: templates/content/ai_history/graphics/multimodal.html:8
+#: templates/ops/seo_check.html:69
 msgid "Image"
 msgstr ""
 
@@ -2430,49 +2522,49 @@ msgstr ""
 msgid "Explore"
 msgstr ""
 
-#: templates/base.html:254
+#: templates/base.html:255
 msgid "Browse categories"
 msgstr ""
 
-#: templates/base.html:265 templates/partials/_editorial_card.html:18
+#: templates/base.html:266 templates/partials/_editorial_card.html:18
 msgid "Start here"
 msgstr ""
 
-#: templates/base.html:274 templates/content/what-to-find.html:4
+#: templates/base.html:275 templates/content/what-to-find.html:4
 #: templates/partials/_entry_cards.html:8
 msgid "What can I find on MentoroAI?"
 msgstr ""
 
-#: templates/base.html:280
+#: templates/base.html:281
 msgid "Legal"
 msgstr ""
 
-#: templates/base.html:282
+#: templates/base.html:283
 msgid "Legal notice"
 msgstr ""
 
-#: templates/base.html:283 templates/base.html:307
+#: templates/base.html:284 templates/base.html:308
 #: templates/prompt_studio/workspace.html:111
 msgid "Privacy policy"
 msgstr ""
 
-#: templates/base.html:285
+#: templates/base.html:286
 msgid "Cookie-Settings"
 msgstr ""
 
-#: templates/base.html:286 templates/legal/terms_of_use.html:10
+#: templates/base.html:287 templates/legal/terms_of_use.html:10
 msgid "Terms of Use"
 msgstr ""
 
-#: templates/base.html:287 templates/partials/_seo_meta.html:46
+#: templates/base.html:288 templates/partials/_seo_meta.html:46
 msgid "Copyright"
 msgstr ""
 
-#: templates/base.html:297
+#: templates/base.html:298
 msgid "MentoroAI on GitHub"
 msgstr ""
 
-#: templates/base.html:303
+#: templates/base.html:304
 msgid ""
 "\n"
 "                    We only use your data to run MentoroAI and improve our "
@@ -2480,12 +2572,12 @@ msgid ""
 "                "
 msgstr ""
 
-#: templates/base.html:313
+#: templates/base.html:314
 #, python-format
 msgid "Made with %(heart)s for coding"
 msgstr ""
 
-#: templates/base.html:332 templates/partials/features_open.html:56
+#: templates/base.html:333 templates/partials/features_open.html:56
 #: templates/partials/features_open.html:61
 #: templates/studio/partials/dialogs.html:11
 #: templates/studio/partials/dialogs.html:18
@@ -2610,6 +2702,778 @@ msgstr ""
 msgid "Open the Prompt Studio"
 msgstr ""
 
+#: templates/content/ai_history/_credit.html:1
+msgid "Image:"
+msgstr ""
+
+#: templates/content/ai_history/_credit.html:1
+msgid "public domain"
+msgstr ""
+
+#: templates/content/ai_history/_credit.html:1
+msgid "source"
+msgstr ""
+
+#: templates/content/ai_history/_graphic.html:7
+msgid "The diagram in words"
+msgstr ""
+
+#: templates/content/ai_history/_people.html:2
+msgid "Profile:"
+msgstr ""
+
+#: templates/content/ai_history/_sources.html:4
+msgid ""
+"Original works come first. Where a company reports on itself, or where the "
+"assessment comes from a third party, this is noted."
+msgstr ""
+
+#: templates/content/ai_history/_sources.html:4
+msgid "All links retrieved on"
+msgstr ""
+
+#: templates/content/ai_history/_sources.html:17
+msgid ""
+"The diagrams are our own work. All photos and documents come from archives "
+"and free collections:"
+msgstr ""
+
+#: templates/content/ai_history/_sources.html:20
+msgid "Edits:"
+msgstr ""
+
+#: templates/content/ai_history/_timeline.html:4
+msgid ""
+"Every milestone leads to the passage that tells more about it. Highlighted "
+"years mark turning points."
+msgstr ""
+
+#: templates/content/ai_history/_timeline.html:6
+msgid "Show"
+msgstr ""
+
+#: templates/content/ai_history/_timeline.html:7
+msgid "Everything"
+msgstr ""
+
+#: templates/content/ai_history/_timeline.html:15
+msgid "turning point"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:3
+msgid "Three ingredients that need each other"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:6
+msgid "Data"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:6
+msgid ""
+"Examples from which something can be learned. Too few, and the model only "
+"learns them by heart."
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:7
+msgid "Hardware"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:7
+msgid ""
+"Chips that carry out many simple calculations at once. Too slow, and "
+"training takes years."
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:8
+msgid "Training method"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:8
+msgid ""
+"The procedure that turns examples into weights. Too clumsy, and the network "
+"learns nothing."
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:11
+msgid "How the number of weights grew"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:12
+msgid "Adjustable weights"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:12
+msgid "Trained with"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:14
+msgid "Postcode network, 1989"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:14
+msgid "about 10,000"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:14
+msgid "7,291 images of digits"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:15
+msgid "60 million"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:15
+msgid "1.2 million photos"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:16
+msgid "175 billion"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:16
+msgid "300 billion pieces of text"
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:20
+msgid ""
+"The bars are logarithmic: every further eleventh of the full width means ten "
+"times as many weights."
+msgstr ""
+
+#: templates/content/ai_history/graphics/data-hardware-training.html:21
+msgid ""
+"Data, hardware and training method limit each other. Only when all three "
+"grow together does the result improve. Between 1989 and 2020 the number of "
+"weights grew from about ten thousand to 175 billion, more than ten million "
+"times as many. On an ordinary scale the first two bars would be invisible."
+msgstr ""
+
+#: templates/content/ai_history/graphics/eliza.html:3
+msgid "ELIZA's trick, step by step"
+msgstr ""
+
+#: templates/content/ai_history/graphics/eliza.html:6
+msgid "You write"
+msgstr ""
+
+#: templates/content/ai_history/graphics/eliza.html:6
+msgid "“I am worried about my work.”"
+msgstr ""
+
+#: templates/content/ai_history/graphics/eliza.html:7
+msgid "The pattern matches"
+msgstr ""
+
+#: templates/content/ai_history/graphics/eliza.html:7
+msgid "I am …"
+msgstr ""
+
+#: templates/content/ai_history/graphics/eliza.html:8
+msgid "The rest is turned around"
+msgstr ""
+
+#: templates/content/ai_history/graphics/eliza.html:8
+msgid "my work becomes your work"
+msgstr ""
+
+#: templates/content/ai_history/graphics/eliza.html:9
+msgid "ELIZA replies"
+msgstr ""
+
+#: templates/content/ai_history/graphics/eliza.html:9
+msgid "“How long have you been worried about your work?”"
+msgstr ""
+
+#: templates/content/ai_history/graphics/eliza.html:12
+msgid ""
+"Own example based on the principle of 1966. The program does not know what "
+"work is or what worry feels like."
+msgstr ""
+
+#: templates/content/ai_history/graphics/eliza.html:13
+msgid ""
+"The sentence is compared with stored patterns. The pattern “I am …” fits, "
+"the remainder is taken over, “my” becomes “your”, and everything is inserted "
+"into a prepared question. No step involves meaning."
+msgstr ""
+
+#: templates/content/ai_history/graphics/jagged.html:3
+msgid "Brilliant here, lost there"
+msgstr ""
+
+#: templates/content/ai_history/graphics/jagged.html:6
+msgid "Share of tasks solved by the best systems"
+msgstr ""
+
+#: templates/content/ai_history/graphics/jagged.html:7
+msgid "Task"
+msgstr ""
+
+#: templates/content/ai_history/graphics/jagged.html:7
+msgid "Success"
+msgstr ""
+
+#: templates/content/ai_history/graphics/jagged.html:9
+msgid "Fix errors in program code (SWE-bench Verified)"
+msgstr ""
+
+#: templates/content/ai_history/graphics/jagged.html:9
+msgid "almost 100 per cent"
+msgstr ""
+
+#: templates/content/ai_history/graphics/jagged.html:10
+msgid "Complete tasks on a computer (OSWorld)"
+msgstr ""
+
+#: templates/content/ai_history/graphics/jagged.html:10
+msgid "about 66 per cent"
+msgstr ""
+
+#: templates/content/ai_history/graphics/jagged.html:11
+msgid "Read the time from an analogue clock"
+msgstr ""
+
+#: templates/content/ai_history/graphics/jagged.html:11
+msgid "50.1 per cent"
+msgstr ""
+
+#: templates/content/ai_history/graphics/jagged.html:12
+msgid "Do household tasks with a robot"
+msgstr ""
+
+#: templates/content/ai_history/graphics/jagged.html:12
+msgid "12 per cent"
+msgstr ""
+
+#: templates/content/ai_history/graphics/jagged.html:16
+msgid ""
+"As reported by the AI Index of April 2026. The values come from different "
+"tests and cannot be offset against each other. They show how little one "
+"ability says about another."
+msgstr ""
+
+#: templates/content/ai_history/graphics/jagged.html:17
+msgid ""
+"Four bars of different length. Correcting program code almost always "
+"succeeds, tasks on a computer in about two of three cases, reading a clock "
+"in half of all cases, and household tasks with a robot in about one of eight."
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:3
+msgid "From one medium to another"
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:6
+#: templates/content/ai_history/graphics/neuron.html:8
+msgid "Input"
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:6
+#: templates/content/ai_history/graphics/multimodal.html:8
+msgid "Sound"
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:7
+msgid ""
+"<strong>Shared space of numbers</strong> The word “lighthouse” and a photo "
+"of one end up close together."
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:8
+msgid "Output"
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:10
+msgid "How an image emerges from noise"
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:12
+msgid "Nothing but coloured noise"
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:12
+msgid "Pure chance"
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:13
+msgid "Light and dark areas can be guessed in the noise"
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:13
+msgid "First areas"
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:14
+msgid "A tower on a coast can be made out in the noise"
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:14
+msgid "Shapes"
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:15
+msgid "Clear drawing of a lighthouse in front of the sea"
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:15
+msgid "Finished image"
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:18
+msgid ""
+"The description “a lighthouse by the sea” steers every step. Own drawing "
+"with noise added by calculation, not the output of an AI model."
+msgstr ""
+
+#: templates/content/ai_history/graphics/multimodal.html:19
+msgid ""
+"At the top, text, image and sound are translated into a shared space of "
+"numbers, from which text, image or sound can be produced again. Below, four "
+"images show the path of a diffusion model: it starts with random dots and "
+"removes a little noise in every step until a lighthouse by the sea can be "
+"seen."
+msgstr ""
+
+#: templates/content/ai_history/graphics/network.html:3
+msgid "How a network learns from an error"
+msgstr ""
+
+#: templates/content/ai_history/graphics/network.html:5
+msgid ""
+"Network of four layers. Every neuron is connected to all neurons of the next "
+"layer. An arrow above points forwards, an arrow below points backwards."
+msgstr ""
+
+#: templates/content/ai_history/graphics/network.html:13
+msgid ""
+"<strong>Forwards:</strong> the image of a “7” runs through all layers. The "
+"network says: “1”."
+msgstr ""
+
+#: templates/content/ai_history/graphics/network.html:14
+msgid ""
+"<strong>Compare:</strong> the correct answer is “7”. The difference is the "
+"error."
+msgstr ""
+
+#: templates/content/ai_history/graphics/network.html:15
+msgid ""
+"<strong>Backwards:</strong> the error is passed back layer by layer. Every "
+"weight learns its share."
+msgstr ""
+
+#: templates/content/ai_history/graphics/network.html:16
+msgid ""
+"<strong>Correct:</strong> every weight changes by a tiny step. Then comes "
+"the next image."
+msgstr ""
+
+#: templates/content/ai_history/graphics/network.html:19
+msgid ""
+"These four steps are repeated thousands to billions of times. The training "
+"of today's large models works on the same principle."
+msgstr ""
+
+#: templates/content/ai_history/graphics/network.html:20
+msgid ""
+"Circles are arranged in four columns: input, two inner layers and output. "
+"Lines connect every circle with all circles of the next column, and every "
+"line has a weight. The solid arrow from left to right stands for the "
+"calculation of an answer, the dashed arrow from right to left for the return "
+"of the error."
+msgstr ""
+
+#: templates/content/ai_history/graphics/neuron.html:3
+msgid "How an artificial neuron decides"
+msgstr ""
+
+#: templates/content/ai_history/graphics/neuron.html:7
+msgid "Should I take an umbrella?"
+msgstr ""
+
+#: templates/content/ai_history/graphics/neuron.html:8
+msgid "Signal"
+msgstr ""
+
+#: templates/content/ai_history/graphics/neuron.html:8
+msgid "Weight"
+msgstr ""
+
+#: templates/content/ai_history/graphics/neuron.html:8
+msgid "Product"
+msgstr ""
+
+#: templates/content/ai_history/graphics/neuron.html:10
+msgid "Rain is forecast"
+msgstr ""
+
+#: templates/content/ai_history/graphics/neuron.html:11
+msgid "I have a long walk"
+msgstr ""
+
+#: templates/content/ai_history/graphics/neuron.html:12
+msgid "I have a hood"
+msgstr ""
+
+#: templates/content/ai_history/graphics/neuron.html:15
+msgid ""
+"Three inputs with lines of different thickness lead into one neuron, which "
+"passes on one output."
+msgstr ""
+
+#: templates/content/ai_history/graphics/neuron.html:26
+msgid "<strong>Weigh:</strong> each input is multiplied by its weight."
+msgstr ""
+
+#: templates/content/ai_history/graphics/neuron.html:27
+msgid "<strong>Add up:</strong> 3 + 1 − 2 = 2."
+msgstr ""
+
+#: templates/content/ai_history/graphics/neuron.html:28
+msgid ""
+"<strong>Decide:</strong> the threshold is 1.5. The sum lies above it, so the "
+"neuron fires: take the umbrella."
+msgstr ""
+
+#: templates/content/ai_history/graphics/neuron.html:32
+msgid ""
+"Learning means nothing more than changing the weights until the decisions "
+"are right. Example with made-up numbers."
+msgstr ""
+
+#: templates/content/ai_history/graphics/neuron.html:33
+msgid ""
+"Three signals reach the neuron. Rain counts strongly in favour of the "
+"umbrella with a weight of 3, the long walk slightly with 1, the hood counts "
+"against it with −2. The neuron multiplies, adds up to 2 and compares the "
+"result with its threshold of 1.5. Because 2 is greater, it passes on a 1. If "
+"the rain signal were missing, the sum would be −1 and the neuron would stay "
+"silent."
+msgstr ""
+
+#: templates/content/ai_history/graphics/rules-vs-learning.html:3
+msgid "Two ways to a spam filter"
+msgstr ""
+
+#: templates/content/ai_history/graphics/rules-vs-learning.html:7
+msgid "Write down rules"
+msgstr ""
+
+#: templates/content/ai_history/graphics/rules-vs-learning.html:9
+msgid "An expert thinks about what gives spam away."
+msgstr ""
+
+#: templates/content/ai_history/graphics/rules-vs-learning.html:10
+msgid ""
+"The expert writes: if “prize” and “click immediately” appear, then spam."
+msgstr ""
+
+#: templates/content/ai_history/graphics/rules-vs-learning.html:11
+msgid "The computer applies the rule word for word."
+msgstr ""
+
+#: templates/content/ai_history/graphics/rules-vs-learning.html:12
+msgid "The result can be explained, but “pr1ze” slips through."
+msgstr ""
+
+#: templates/content/ai_history/graphics/rules-vs-learning.html:16
+msgid "Learn from examples"
+msgstr ""
+
+#: templates/content/ai_history/graphics/rules-vs-learning.html:18
+msgid "People mark thousands of emails as spam or not spam."
+msgstr ""
+
+#: templates/content/ai_history/graphics/rules-vs-learning.html:19
+msgid "A learning method looks for patterns that separate the two."
+msgstr ""
+
+#: templates/content/ai_history/graphics/rules-vs-learning.html:20
+msgid "The result is a model full of weights."
+msgstr ""
+
+#: templates/content/ai_history/graphics/rules-vs-learning.html:21
+msgid "“pr1ze” is noticed too, but the reasons are hard to read off."
+msgstr ""
+
+#: templates/content/ai_history/graphics/rules-vs-learning.html:26
+msgid ""
+"In one case the knowledge comes from the head of an expert, in the other "
+"from data. Many systems today combine both."
+msgstr ""
+
+#: templates/content/ai_history/graphics/rules-vs-learning.html:27
+msgid ""
+"Two sequences stand side by side. On the left a person writes the rule and "
+"the machine carries it out; the result is explainable but rigid. On the "
+"right people provide marked examples from which the machine derives the "
+"pattern itself; the result is flexible but harder to explain and only as "
+"good as the examples."
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:3
+msgid "What happens inside a transformer"
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:7
+msgid "Break down the text"
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:8
+msgid ""
+"The text is split into pieces, called tokens. Each becomes a series of "
+"numbers that also contains its position."
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:9
+#: templates/content/ai_history/graphics/transformer.html:14
+msgctxt "attention example"
+msgid "The"
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:9
+#: templates/content/ai_history/graphics/transformer.html:14
+msgctxt "attention example"
+msgid "bank"
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:9
+#: templates/content/ai_history/graphics/transformer.html:14
+msgctxt "attention example"
+msgid "by"
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:9
+#: templates/content/ai_history/graphics/transformer.html:14
+msgctxt "attention example"
+msgid "the"
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:9
+#: templates/content/ai_history/graphics/transformer.html:14
+msgctxt "attention example"
+msgid "river"
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:9
+#: templates/content/ai_history/graphics/transformer.html:14
+msgctxt "attention example"
+msgid "was"
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:12
+msgid "Attention: who matters to whom?"
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:13
+msgid ""
+"For “bank”, “river” counts the most. The number series of “bank” takes over "
+"something of “river”."
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:17
+msgid "Process further"
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:18
+msgid ""
+"A small neural network works on every series of numbers individually. Steps "
+"2 and 3 are repeated in many layers, in GPT-3 in 96."
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:21
+msgid "Predict the next piece"
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:22
+msgid ""
+"At the end there is a probability for every possible token. One is selected, "
+"appended, and the process starts again."
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:24
+msgctxt "attention example"
+msgid "wet"
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:25
+msgctxt "attention example"
+msgid "steep"
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:26
+msgctxt "attention example"
+msgid "closed"
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:31
+msgid ""
+"Greatly simplified, with made-up percentages. A real model runs many such "
+"attention calculations in parallel."
+msgstr ""
+
+#: templates/content/ai_history/graphics/transformer.html:32
+msgid ""
+"Four steps follow one another. The sentence is split into tokens. Attention "
+"determines how strongly each word influences the others; for “bank” the "
+"greatest share comes from “river”. A small network processes the result, and "
+"both are repeated layer by layer. Finally the model outputs probabilities "
+"for the next word: “wet” and “steep” are likely, “closed”, which would suit "
+"a financial institution, hardly is."
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:3
+msgid "Two lines through seventy years"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:6
+msgid "Period"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:6
+msgid "Symbols and rules"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:6
+msgid "Networks and learning"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:8
+msgid "1950s"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:8
+msgid "Logic Theorist proves theorems"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:8
+msgid "The perceptron learns from errors"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:9
+msgid "1960s"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:9
+msgid "Lisp, planning, dialogue programs"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:9
+msgid "Limits of the single layer"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:10
+msgid "1970s"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:10
+msgid "First AI winter, then expert knowledge"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:10
+msgid "Little funding, research continues in small groups"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:11
+msgid "1980s"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:11
+msgid "Boom and collapse of expert systems"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:11
+msgid "Neocognitron and backpropagation"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:12
+msgid "1990s"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:12
+msgid "Deep Blue wins with search"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:12
+msgid "LSTM and convolutional networks, hardly noticed"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:13
+msgid "Rules continue to work in the background"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:13
+msgid "AlexNet, breakthrough of deep learning"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:14
+msgid "AlphaGo joins learned networks and classical search"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:15
+msgid "Language models write proofs, a logic program checks them"
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:19
+msgid ""
+"Neither line ever broke off entirely. The strongest results often came where "
+"they met."
+msgstr ""
+
+#: templates/content/ai_history/graphics/two-lines.html:20
+msgid ""
+"The table reads from top to bottom. Two vertical lines run side by side: "
+"symbols and rules on the left, networks and learning on the right. A dashed "
+"line marks quieter phases. At AlphaGo in 2016 and at the machine proofs of "
+"2026 both lines run together."
+msgstr ""
+
+#: templates/content/ai_history/page.html:14
+msgid "The History of Artificial Intelligence"
+msgstr ""
+
+#: templates/content/ai_history/page.html:14
+msgid "From Its Foundations to 2026"
+msgstr ""
+
+#: templates/content/ai_history/page.html:15
+msgid ""
+"Ninety years of ideas, breakthroughs and setbacks: how a question of "
+"mathematics became a technology that talks to you."
+msgstr ""
+
+#: templates/content/ai_history/page.html:16
+msgid "Research completed on"
+msgstr ""
+
+#: templates/content/ai_history/page.html:17
+msgid "Go to the timeline"
+msgstr ""
+
+#: templates/content/ai_history/page.html:36
+msgid "Chapter"
+msgstr ""
+
+#: templates/content/ai_history/page.html:45
+msgid "In the glossary:"
+msgstr ""
+
+#: templates/content/ai_history/page.html:48
+msgid "Matching guides:"
+msgstr ""
+
+#: templates/content/ai_history/page.html:52
+msgid "Next chapter:"
+msgstr ""
+
+#: templates/content/ai_history/page.html:56
+msgid "Back to the timeline"
+msgstr ""
+
+#: templates/content/ai_history/page.html:69
+msgid "Continue on MentoroAI:"
+msgstr ""
+
 #: templates/content/home.html:13
 msgid "Understand AI tools and use them effectively"
 msgstr ""
@@ -2654,6 +3518,20 @@ msgstr ""
 
 #: templates/content/home.html:67
 msgid "Discover AI Tools"
+msgstr ""
+
+#: templates/content/home.html:80
+msgid "How did AI actually come about?"
+msgstr ""
+
+#: templates/content/home.html:81
+msgid ""
+"From the first model of a nerve cell in 1943 to the AI agents of 2026: eight "
+"chapters about great ideas, two winters and the people behind them."
+msgstr ""
+
+#: templates/content/home.html:82
+msgid "Read the history of AI"
 msgstr ""
 
 #: templates/content/richtext_snippets/callout_note.html:6
