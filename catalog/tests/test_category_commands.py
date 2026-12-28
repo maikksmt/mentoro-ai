@@ -2,8 +2,10 @@
 from io import StringIO
 from unittest import mock
 
+from django.core.cache import cache, caches
 from django.core.management import call_command
-from django.test import TestCase, TransactionTestCase
+from django.db import connection
+from django.test import TestCase, TransactionTestCase, override_settings
 from reversion.models import Version
 
 from catalog.management.commands import trim_tool_categories
@@ -84,3 +86,29 @@ class ReportTests(TransactionTestCase):
         self.assertIn("Images: 1, 0", out)
         self.assertIn("without a name in: de", out)
         self.assertIn("can be used for free: 0", out)
+
+    def test_a_full_cache_table_does_not_stop_the_report(self):
+        """The cache lives in the database. Cleaning it up is a write and used to end the report."""
+        category = Category.objects.create()
+        category.set_current_language("en")
+        category.name = "Images"
+        category.save()
+        full = {
+            "default": {
+                "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+                "LOCATION": "report_test_cache",
+                "OPTIONS": {"MAX_ENTRIES": 1},
+            }
+        }
+        with override_settings(CACHES=full):
+            call_command("createcachetable", verbosity=0)
+            self.addCleanup(self.drop_cache_table)
+            for number in range(3):
+                cache.set(f"entry-{number}", number)
+            before = caches["default"]
+            self.assertIn("Images: 0, 0", run("content_structure_report"))
+            self.assertIs(caches["default"], before)
+
+    def drop_cache_table(self):
+        with connection.cursor() as cursor:
+            cursor.execute("DROP TABLE report_test_cache")

@@ -172,6 +172,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `content_structure_report` no longer stops with "cannot execute DELETE in a read-only
+  transaction" when the cache table on the server is full
 - further pages of lists were kept out of search engines, and with them most ways
   to tools and terms; searches and filters still are
 - login, account and newsletter pages asked to be indexed
