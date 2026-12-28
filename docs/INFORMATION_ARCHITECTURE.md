@@ -220,7 +220,8 @@ not add states to them.
 | `trim_tool_categories --undo --apply` | puts them back |
 
 Before `--apply`: back up the database, run the dry run, read the last lines (they
-name each category whose page would leave the search engines; in December 2026 none).
+name each category whose page would leave the search engines; in December 2026 only
+"E-commerce & retail", which keeps two tools that really belong there).
 Each changed tool gets versions in its history. The dates of the tools do not change.
 
 ## Decisions

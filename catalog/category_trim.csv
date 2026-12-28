@@ -3,13 +3,13 @@ ada-ai,ki-agenten-automatisierung kundenservice-chatbots,allgemeine-ki-assistent
 adobe-firefly,bildbearbeitung bildgenerierung design-ui-prototyping-de,prasentationen-dokumente produktivitat-workflows texterstellung-marketing
 aider,code-uberprufung-und-testen programmierung-dev-tools,ki-agenten-automatisierung produktivitat-workflows
 anything,no-code-und-low-code-de programmierung-dev-tools,ki-agenten-automatisierung produktivitat-workflows
-auphonic,kreative-tools-storytelling,allgemeine-ki-assistenten produktivitat-workflows
+auphonic,audio-musik kreative-tools-storytelling,allgemeine-ki-assistenten produktivitat-workflows
 autodraw,bildgenerierung lernen-bildung,bildbearbeitung prasentationen-dokumente produktivitat-workflows
 automation-anywhere,finanzen-buchhaltung ki-agenten-automatisierung recht-und-compliance,e-commerce-handel entwickler-apis-sdks produktivitat-workflows
 calendly,produktivitat-workflows vertrieb-akquise,aufgaben-und-projektmanagement kundenservice-chatbots
 canva,bildbearbeitung design-ui-prototyping-de prasentationen-dokumente,bildgenerierung produktivitat-workflows texterstellung-marketing
 chatgpt,allgemeine-ki-assistenten recherche-faktenprufung texterstellung-marketing,datenanalyse-bi lernen-bildung prasentationen-dokumente produktivitat-workflows programmierung-dev-tools
-chefgpt,allgemeine-ki-assistenten produktivitat-workflows,lernen-bildung recherche-faktenprufung
+chefgpt,alltag-freizeit,allgemeine-ki-assistenten lernen-bildung produktivitat-workflows recherche-faktenprufung
 claude-ai,allgemeine-ki-assistenten programmierung-dev-tools texterstellung-marketing,entwickler-apis-sdks produktivitat-workflows recherche-faktenprufung
 clickup-ai,aufgaben-und-projektmanagement produktivitat-workflows,allgemeine-ki-assistenten prasentationen-dokumente texterstellung-marketing
 coderabbit,code-uberprufung-und-testen programmierung-dev-tools,produktivitat-workflows
@@ -32,7 +32,7 @@ gamma-ai,prasentationen-dokumente,kreative-tools-storytelling produktivitat-work
 github-copilot,code-uberprufung-und-testen programmierung-dev-tools,lernen-bildung produktivitat-workflows
 glean-ai,produktivitat-workflows recherche-faktenprufung,allgemeine-ki-assistenten prasentationen-dokumente
 google-gemini,allgemeine-ki-assistenten recherche-faktenprufung texterstellung-marketing,prasentationen-dokumente produktivitat-workflows programmierung-dev-tools
-google-lens,lernen-bildung recherche-faktenprufung,bildbearbeitung prasentationen-dokumente produktivitat-workflows
+google-lens,alltag-freizeit lernen-bildung recherche-faktenprufung,bildbearbeitung prasentationen-dokumente produktivitat-workflows
 grammarlygo,texterstellung-marketing,allgemeine-ki-assistenten prasentationen-dokumente produktivitat-workflows
 heygen,videobearbeitung videoerstellung,kreative-tools-storytelling
 hubspot-ai,marketing-analysen-ads seo-content-optimierung vertrieb-akquise,kundenservice-chatbots produktivitat-workflows texterstellung-marketing
@@ -42,7 +42,7 @@ intercom-fin-ai,kundenservice-chatbots,allgemeine-ki-assistenten produktivitat-w
 jasper-ai,texterstellung-marketing,allgemeine-ki-assistenten prasentationen-dokumente produktivitat-workflows
 julius-ai,datenanalyse-bi tabellen-automatisierung,entwickler-apis-sdks ki-agenten-automatisierung produktivitat-workflows
 khanmigo,lernen-bildung,allgemeine-ki-assistenten prasentationen-dokumente produktivitat-workflows
-krisp-ai,produktivitat-workflows sprache-zu-text,allgemeine-ki-assistenten
+krisp-ai,audio-musik produktivitat-workflows sprache-zu-text,allgemeine-ki-assistenten
 langchain,entwickler-apis-sdks ki-agenten-automatisierung programmierung-dev-tools,produktivitat-workflows wissenschaft-forschung
 lindy-ai,aufgaben-und-projektmanagement produktivitat-workflows,allgemeine-ki-assistenten prasentationen-dokumente
 lumo-by-proton,allgemeine-ki-assistenten texterstellung-marketing,prasentationen-dokumente produktivitat-workflows
@@ -61,11 +61,11 @@ otterai,prasentationen-dokumente produktivitat-workflows,allgemeine-ki-assistent
 perplexity-ai,allgemeine-ki-assistenten recherche-faktenprufung wissenschaft-forschung,produktivitat-workflows texterstellung-marketing
 personalai,allgemeine-ki-assistenten produktivitat-workflows,prasentationen-dokumente recherche-faktenprufung
 pika-labs,kreative-tools-storytelling videobearbeitung videoerstellung,bildgenerierung
-plantix,gesundheit-diagnostik lernen-bildung,datenanalyse-bi produktivitat-workflows recherche-faktenprufung wissenschaft-forschung
+plantix,alltag-freizeit gesundheit-diagnostik lernen-bildung,datenanalyse-bi produktivitat-workflows recherche-faktenprufung wissenschaft-forschung
 quillbot,texterstellung-marketing,allgemeine-ki-assistenten prasentationen-dokumente produktivitat-workflows
 reclaim-ai,aufgaben-und-projektmanagement produktivitat-workflows,ki-agenten-automatisierung lernen-bildung
 replicate,bildgenerierung entwickler-apis-sdks,datenanalyse-bi produktivitat-workflows videoerstellung wissenschaft-forschung
-resemble-ai,sprache-zu-text text-zu-sprache,kreative-tools-storytelling
+resemble-ai,audio-musik sprache-zu-text text-zu-sprache,kreative-tools-storytelling
 retell-ai,ki-agenten-automatisierung kundenservice-chatbots,allgemeine-ki-assistenten produktivitat-workflows
 runway-ml,kreative-tools-storytelling videobearbeitung videoerstellung,bildbearbeitung bildgenerierung
 salesforce-einstein-gpt,kundenservice-chatbots marketing-analysen-ads vertrieb-akquise,produktivitat-workflows seo-content-optimierung texterstellung-marketing
@@ -81,7 +81,7 @@ vapi,entwickler-apis-sdks ki-agenten-automatisierung,produktivitat-workflows pro
 visme,design-ui-prototyping-de prasentationen-dokumente,produktivitat-workflows texterstellung-marketing
 weights-biases,datenanalyse-bi programmierung-dev-tools wissenschaft-forschung,produktivitat-workflows
 whisper-openai,sprache-zu-text,produktivitat-workflows
-whoop,datenanalyse-bi gesundheit-diagnostik,produktivitat-workflows recherche-faktenprufung
+whoop,alltag-freizeit datenanalyse-bi gesundheit-diagnostik,produktivitat-workflows recherche-faktenprufung
 windsurf,code-uberprufung-und-testen programmierung-dev-tools,produktivitat-workflows
 wrike,aufgaben-und-projektmanagement tabellen-automatisierung,produktivitat-workflows
 writer-ai,recht-und-compliance seo-content-optimierung texterstellung-marketing,allgemeine-ki-assistenten produktivitat-workflows
