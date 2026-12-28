@@ -16,7 +16,7 @@ from reversion.models import Version
 
 from catalog.models import Category, Tool
 from glossary.models import GlossaryTerm
-from studio.content_types import CONTENT_TYPES
+from studio.content_types import STORED_MODELS
 
 _RICHTEXT = ("intro", "body", "outro", "teaser", "summary", "pros", "cons", "special", "short_description",
              "long_description", "description")
@@ -53,8 +53,8 @@ def usages(image) -> list[str]:
     if not needles:
         return []
     found = []
-    for spec in CONTENT_TYPES:
-        found += [str(obj) for obj in _content_with(spec.model, needles)]
+    for model in STORED_MODELS.values():
+        found += [str(obj) for obj in _content_with(model, needles)]
     for model in (Tool, Category):
         found += [str(obj) for obj in _translated_with(model, needles)]
     terms = GlossaryTerm.objects.filter(
@@ -66,7 +66,7 @@ def usages(image) -> list[str]:
 def authors_using(image) -> list:
     """The distinct authors of editorial content embedding ``image``."""
     needles = addresses(image)
-    found = {obj.author for spec in CONTENT_TYPES for obj in _content_with(spec.model, needles) if obj.author}
+    found = {obj.author for model in STORED_MODELS.values() for obj in _content_with(model, needles) if obj.author}
     return sorted(found, key=lambda author: author.pk)
 
 

@@ -7,18 +7,24 @@ from django.shortcuts import redirect
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 
-from core.editorial_notifications import acknowledge, unread_notifications
+from core.editorial_notifications import acknowledge
 from core.models import EditorialWorkflowNotification
 from core.richtext.blueprints import BLUEPRINTS, CATEGORIES
 from studio.access import EditorialView, StudioView
 from studio.content_types import CONTENT_TYPES, content_type_for
-from studio.queries import recent_rows, review_count, review_rows, status_counts
+from studio.queries import (
+    offered_notifications,
+    recent_rows,
+    review_count,
+    review_rows,
+    status_counts,
+)
 from studio.state import CONTENT_LANGUAGES, best_title
 
 
 def feedback_entries(user, limit: int = 10):
     """Unread review results, each with a link if the content still exists."""
-    entries = list(unread_notifications(user).select_related("actor", "content_type")[:limit])
+    entries = list(offered_notifications(user).select_related("actor", "content_type")[:limit])
     for entry in entries:
         model = entry.content_type.model_class()
         entry.spec = content_type_for(model)

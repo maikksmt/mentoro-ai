@@ -43,7 +43,6 @@ from studio.documents import (
     undescribed_image_places,
 )
 from studio.forms.content import (
-    LINK_MODELS,
     ContentEditor,
     link_title,
     public_link_targets,
@@ -431,11 +430,11 @@ class LinkLookupView(EditorialView):
     def get(self, request):
         query = request.GET.get("q", "").replace("\x00", "").strip()[:100]
         language = edited_language(request, get_language())
-        kinds = [request.GET["kind"]] if request.GET.get("kind") in LINK_MODELS else list(LINK_MODELS)
         labels = {
             "guide": _("Guide"), "prompt": _("Prompt"), "usecase": _("Use case"),
-            "tool": _("AI tool"), "comparison": _("Comparison"),
+            "tool": _("AI tool"),
         }
+        kinds = [request.GET["kind"]] if request.GET.get("kind") in labels else list(labels)
         results = []
         if len(query) >= 2:
             for kind in kinds:

@@ -13,8 +13,8 @@ class RegistryTests(SimpleTestCase):
         self.assertEqual(set(kinds), set(SearchResultKind))
         self.assertEqual(len(kinds), len(set(kinds)))
 
-    def test_holds_exactly_five_adapters(self):
-        self.assertEqual(len(SEARCH_ADAPTERS), 5)
+    def test_holds_exactly_four_adapters(self):
+        self.assertEqual(len(SEARCH_ADAPTERS), 4)
 
     def test_contains_no_glossary_adapter(self):
         names = {type(adapter).__name__ for adapter in SEARCH_ADAPTERS}

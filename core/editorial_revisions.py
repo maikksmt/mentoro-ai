@@ -33,6 +33,7 @@ from core.editorial_payload import (
     payload_from_live,
     translated_field_names,
 )
+from core.retired import refuse_retired
 
 
 def history(obj):
@@ -422,6 +423,7 @@ def recover_deleted(version, *, actor):
     It is never public again by itself, whatever it was before.
     """
     model = version.content_type.model_class()
+    refuse_retired(model)
     if not _may_recover(EditorialActor(actor), version):
         raise PermissionDenied
     stored = version.field_dict

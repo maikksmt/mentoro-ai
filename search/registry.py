@@ -13,7 +13,6 @@ appear in a block of their own instead - see :mod:`search.glossary`.
 from __future__ import annotations
 
 from search.adapters.base import SearchAdapter
-from search.adapters.comparisons import ComparisonSearchAdapter
 from search.adapters.guides import GuideSearchAdapter
 from search.adapters.prompts import PromptSearchAdapter
 from search.adapters.tools import ToolSearchAdapter
@@ -29,5 +28,4 @@ SEARCH_ADAPTERS: tuple[SearchAdapter, ...] = (
     GuideSearchAdapter(),
     PromptSearchAdapter(),
     UseCaseSearchAdapter(),
-    ComparisonSearchAdapter(),
 )

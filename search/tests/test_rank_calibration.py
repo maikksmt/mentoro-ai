@@ -40,7 +40,7 @@ postgresql_only = skipUnless(
 NEUTRAL = "Nothing relevant in this sentence."
 BODY_HIT = "<p>The bodyonlytoken appears once inside this paragraph.</p>"
 
-EDITORIAL_NAMES = ("guide", "prompt", "usecase", "comparison")
+EDITORIAL_NAMES = ("guide", "prompt", "usecase")
 EDITORIAL_SPECS = {spec.name: spec for spec in ADAPTER_SPECS}
 
 
@@ -103,7 +103,7 @@ class IdenticalContentRanksEquallyTests(CalibrationTestCase):
         )
         tiers = self.tiers_by_kind("Calibrationtoken")
         ranks = self.ranks_by_kind("Calibrationtoken")
-        self.assertEqual(len(ranks), 5)
+        self.assertEqual(len(ranks), 4)
         self.assertTrue(
             all(tier is SearchMatchTier.TITLE_EXACT for tier in tiers.values())
         )
@@ -121,7 +121,7 @@ class IdenticalContentRanksEquallyTests(CalibrationTestCase):
         )
         tiers = self.tiers_by_kind("Prefixtoken")
         ranks = self.ranks_by_kind("Prefixtoken")
-        self.assertEqual(len(ranks), 5)
+        self.assertEqual(len(ranks), 4)
         self.assertTrue(
             all(tier is SearchMatchTier.TITLE_PREFIX for tier in tiers.values())
         )
@@ -137,7 +137,7 @@ class IdenticalContentRanksEquallyTests(CalibrationTestCase):
         )
         tiers = self.tiers_by_kind("Containstoken")
         ranks = self.ranks_by_kind("Containstoken")
-        self.assertEqual(len(ranks), 5)
+        self.assertEqual(len(ranks), 4)
         self.assertTrue(
             all(tier is SearchMatchTier.TITLE_CONTAINS for tier in tiers.values())
         )
@@ -153,14 +153,14 @@ class IdenticalContentRanksEquallyTests(CalibrationTestCase):
         )
         tiers = self.tiers_by_kind("bodyonlytoken")
         ranks = self.ranks_by_kind("bodyonlytoken")
-        self.assertEqual(len(ranks), 5)
+        self.assertEqual(len(ranks), 4)
         self.assertTrue(
             all(tier is SearchMatchTier.FULL_TEXT for tier in tiers.values())
         )
         self.assertEqual(len(set(ranks.values())), 1, f"ranks differ: {ranks}")
 
     def test_three_field_and_four_field_adapters_rank_alike(self):
-        # Prompts and use cases index an outro that guides, comparisons and
+        # Prompts and use cases index an outro that guides and
         # tools do not. An empty one must add no rank mass.
         self.build_identical(
             "fields",
@@ -173,7 +173,6 @@ class IdenticalContentRanksEquallyTests(CalibrationTestCase):
         four_field = {ranks[SearchResultKind.PROMPT], ranks[SearchResultKind.USE_CASE]}
         three_field = {
             ranks[SearchResultKind.GUIDE],
-            ranks[SearchResultKind.COMPARISON],
             ranks[SearchResultKind.TOOL],
         }
         self.assertEqual(four_field, three_field)
@@ -339,12 +338,12 @@ class RegistryPermutationTests(CalibrationTestCase):
             tool_long=NEUTRAL,
         )
         baseline_order, baseline_counts = self._order_and_counts(SEARCH_ADAPTERS)
-        self.assertEqual(len(baseline_order), 5)
+        self.assertEqual(len(baseline_order), 4)
 
         for label, permutation in (
             ("reversed", tuple(reversed(SEARCH_ADAPTERS))),
             ("rotated", SEARCH_ADAPTERS[2:] + SEARCH_ADAPTERS[:2]),
-            ("swapped", (SEARCH_ADAPTERS[4],) + SEARCH_ADAPTERS[1:4] + (SEARCH_ADAPTERS[0],)),
+            ("swapped", (SEARCH_ADAPTERS[3],) + SEARCH_ADAPTERS[1:3] + (SEARCH_ADAPTERS[0],)),
         ):
             with self.subTest(permutation=label):
                 order, counts = self._order_and_counts(permutation)
@@ -355,13 +354,13 @@ class RegistryPermutationTests(CalibrationTestCase):
 @postgresql_only
 class NoAdapterLocalNormalizationTests(CalibrationTestCase):
     def test_a_lone_weak_hit_is_not_scaled_up(self):
-        # The comparison adapter returns a single weak hit. If it rescaled
+        # The use case adapter returns a single weak hit. If it rescaled
         # against its own maximum it would become 1.0 and lead the list.
         strong = self.make_editorial(
             "guide", "norm-strong", title="Normalizationtoken", texts={"intro": NEUTRAL}
         )
         weak = self.make_editorial(
-            "comparison",
+            "usecase",
             "norm-weak",
             title="Unrelated heading here",
             texts={
@@ -374,10 +373,10 @@ class NoAdapterLocalNormalizationTests(CalibrationTestCase):
             [(r.kind, r.object_id) for r in results],
             [
                 (SearchResultKind.GUIDE, strong.pk),
-                (SearchResultKind.COMPARISON, weak.pk),
+                (SearchResultKind.USE_CASE, weak.pk),
             ],
         )
         weak_rank = next(
-            r.rank for r in results if r.kind is SearchResultKind.COMPARISON
+            r.rank for r in results if r.kind is SearchResultKind.USE_CASE
         )
         self.assertLess(weak_rank, 0.5)

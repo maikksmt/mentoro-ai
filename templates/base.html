@@ -5,7 +5,7 @@
     {% load static i18n i18n_next %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <script>
+    <script{% if csp_nonce %} nonce="{{ csp_nonce }}"{% endif %}>
         // --- Early theme init: set data-theme before first paint to avoid a FOUC flash ---
         (function () {
             var THEME_STORAGE_KEY = 'mentoroai-theme';
@@ -39,7 +39,7 @@
 
     {% block title %}<title>{% if seo and seo.title %}{{ seo.title }}{% else %}{{ SITE_NAME|default:"MentoroAI" }}{% endif %}</title>{% endblock %}
     {% include "partials/_seo_meta.html" %}
-    <script src="{% url 'javascript-catalog' %}" async></script>
+    {% block javascript_catalog %}<script src="{% url 'javascript-catalog' %}" async></script>{% endblock %}
     <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"
             integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz"
             crossorigin="anonymous" defer></script>
@@ -47,7 +47,7 @@
     {% if not debug and not is_preview %}
 
         <!-- Google Consent Mode v2 Defaults (before loading any Google scripts) -->
-        <script>
+        <script{% if csp_nonce %} nonce="{{ csp_nonce }}"{% endif %}>
             window.dataLayer = window.dataLayer || [];
 
             function gtag() {
@@ -71,12 +71,13 @@
                 src="https://cdn.kiprotect.com/klaro/v0.7.22/klaro.js"
                 integrity="sha384-rVRC46lTERibmjDTC2gTrwxUkuDGs4MgOkxWDvRT57/guCeQkwzwItLmcXHSs7jv"
                 crossorigin="anonymous"></script>
-        <script defer>
+        <script defer{% if csp_nonce %} nonce="{{ csp_nonce }}"{% endif %}>
             if (window.klaro && typeof klaro.initialize === 'function') {
                 klaro.initialize();
             }
         </script>
 
+        {% if not no_tracking %}
         <!-- Google Tag Manager -->
         <script>(function (w, d, s, l, i) {
             w[l] = w[l] || [];
@@ -92,6 +93,7 @@
             f.parentNode.insertBefore(j, f);
         })(window, document, 'script', 'dataLayer', 'GTM-TVCTJB6R');</script>
         <!-- End Google Tag Manager -->
+        {% endif %}
     {% endif %}
 </head>
 <body class="flex flex-col min-h-screen justify-between bg-base-100 text-base-content">
@@ -99,7 +101,7 @@
    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:btn focus:btn-primary">
     {% trans "Skip to main content" %}
 </a>
-{% if not debug and not is_preview %}
+{% if not debug and not is_preview and not no_tracking %}
     <!-- Google Tag Manager (noscript) -->
     <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVCTJB6R"
@@ -184,14 +186,7 @@
             <input name="next" type="hidden" value="{{ request.get_full_path }}"/>
             <select name="language" aria-label="{% trans 'Language select' %}"
                     class="field-sizing-fixed w-16 select select-ghost"
-                    onchange="(function(sel){
-                            var form = sel.form;
-                            var opt = sel.options[sel.selectedIndex];
-                            var nextInput = form.querySelector('input[name=next]');
-                            var nx = opt.getAttribute('data-next');
-                            if (nx) { nextInput.value = nx; }
-                            form.submit();
-                        })(this)">
+                    data-language-select>
                 {% get_current_language as LANGUAGE_CODE %}
                 <option value="de"
                         data-next="{% i18n_next 'de' %}"
@@ -245,9 +240,8 @@
                     class="site-footer-heading">{% trans "Explore" %}</p>
                 <ul>
                     <li><a href="{% url 'guides:list' %}" class="site-footer-link">{% trans "Guides" %}</a></li>
-                    <li><a href="{% url 'prompts:list' %}" class="site-footer-link">{% trans "Prompts" %}</a></li>
+                    <li><a href="{% url 'prompt_studio:workspace' %}" class="site-footer-link">{% trans "Prompt Studio" %}</a></li>
                     <li><a href="{% url 'catalog:list' %}" class="site-footer-link">{% trans "Tools" %}</a></li>
-                    <li><a href="{% url 'compare:index' %}" class="site-footer-link">{% trans "Comparisons" %}</a></li>
                     <li><a href="{% url 'usecases:list' %}" class="site-footer-link">{% trans "Use cases" %}</a></li>
                     <li><a href="{% url 'glossary:list' %}" class="site-footer-link">{% trans "Glossary" %}</a></li>
                 </ul>
@@ -287,8 +281,7 @@
                     <li><a href="{% url 'legal:legal-notice' %}" class="site-footer-link">{% trans "Legal notice" %}</a></li>
                     <li><a href="{% url 'legal:privacy' %}" class="site-footer-link">{% trans "Privacy policy" %}</a></li>
                     <li><a href="{% url 'legal:cookies' %}" class="site-footer-link">Cookies</a></li>
-                    {% if not is_preview %}<li><a href="#" class="site-footer-link"
-                           onclick="klaro.show(klaroConfig, true); return false;">{% trans "Cookie-Settings" %}</a></li>{% endif %}
+                    {% if not is_preview %}<li><a href="#" class="site-footer-link" data-cookie-settings>{% trans "Cookie-Settings" %}</a></li>{% endif %}
                     <li><a href="{% url 'legal:terms-of-use' %}" class="site-footer-link">{% trans "Terms of Use" %}</a></li>
                     <li><a href="{% url 'legal:copyright' %}" class="site-footer-link">{% trans "Copyright" %}</a></li>
                 </ul>
@@ -341,7 +334,7 @@
     </div>
 {% endif %}
 
-<script>
+<script{% if csp_nonce %} nonce="{{ csp_nonce }}"{% endif %}>
     document.addEventListener("DOMContentLoaded", () => {
         const toasts = document.querySelectorAll("#toast-container .alert");
 
@@ -362,7 +355,7 @@
     });
 </script>
 
-<script>
+<script{% if csp_nonce %} nonce="{{ csp_nonce }}"{% endif %}>
     // --- Theme toggle: syncs the switch to the theme the early head script already
     // applied, and persists manual choices in localStorage (no cookie, no consent gate). ---
     (function () {
@@ -403,7 +396,7 @@
 </script>
 
 
-<script>
+<script{% if csp_nonce %} nonce="{{ csp_nonce }}"{% endif %}>
     // --- Mobile nav dropdown: click/keyboard toggle, outside click, Escape ---
     (function () {
         const container = document.getElementById('mobile-nav-dropdown');

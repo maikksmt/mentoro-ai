@@ -7,9 +7,9 @@ from core.services import get_public_inventory
 NAV_SECTION_BY_APP = {
     "catalog": "catalog",
     "guides": "guides",
-    "prompts": "prompts",
+    "prompts": "prompt-studio",
+    "prompt_studio": "prompt-studio",
     "usecases": "usecases",
-    "compare": "compare",
     "search": "search",
     "glossary": "glossary",
 }

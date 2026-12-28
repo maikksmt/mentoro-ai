@@ -628,7 +628,6 @@ html {
     --guide: oklch(47% 0.19 295);
     --usecase: oklch(46% 0.11 152);
     --prompt: oklch(50% 0.15 42);
-    --compare: oklch(48% 0.18 355);
 }
 
 [data-theme="mentoroai-dark"] {
@@ -637,7 +636,6 @@ html {
     --guide: oklch(77% 0.12 295);
     --usecase: oklch(80% 0.12 152);
     --prompt: oklch(78% 0.12 48);
-    --compare: oklch(77% 0.13 355);
 }
 
 .btn-glossary, .badge-glossary, .kind-glossary, [data-kind="glossary"] { --intent: var(--glossary); }
@@ -645,14 +643,12 @@ html {
 .btn-guide, .badge-guide, .kind-guide, [data-kind="guides"] { --intent: var(--guide); }
 .btn-usecase, .badge-usecase, .kind-usecase, [data-kind="usecases"] { --intent: var(--usecase); }
 .btn-prompt, .badge-prompt, .kind-prompt, [data-kind="prompts"] { --intent: var(--prompt); }
-.btn-compare, .badge-compare, .kind-compare, [data-kind="comparisons"] { --intent: var(--compare); }
 
 .badge.badge-glossary,
 .badge.badge-tool,
 .badge.badge-guide,
 .badge.badge-usecase,
-.badge.badge-prompt,
-.badge.badge-compare {
+.badge.badge-prompt {
     border-color: transparent;
     background-color: color-mix(in oklab, var(--intent) 12%, var(--color-base-100));
     color: var(--intent);
@@ -1407,6 +1403,7 @@ dl mark {
 
 .catalog-filter-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
 }
@@ -1696,57 +1693,6 @@ dl mark {
 
 .area-overview :is(p, ul) {
     margin-block: 0.25rem;
-}
-
-/* Compared tools stand side by side, and each aspect starts on the same line
-   in every column. Every entry always has all six rows. */
-.compare-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
-    gap: 1rem;
-}
-
-.compare-entry {
-    padding: 1.125rem 1.25rem;
-    border: 1px solid var(--color-base-300);
-    border-radius: var(--radius-box);
-}
-
-.compare-entry > * + *:not(:empty) {
-    margin-top: 1rem;
-}
-
-.compare-entry .prose {
-    font-size: 0.9375rem;
-    line-height: 1.55;
-}
-
-.compare-entry .prose > :first-child {
-    margin-top: 0;
-}
-
-.compare-entry .prose > :last-child {
-    margin-bottom: 0;
-}
-
-@media (min-width: 720px) {
-    @supports (grid-template-rows: subgrid) {
-        .compare-entry {
-            display: grid;
-            grid-row: span 6;
-            grid-template-rows: subgrid;
-            row-gap: 0;
-        }
-    }
-}
-
-.compare-aspect {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    margin-bottom: 0.375rem;
-    font-size: 0.9375rem;
-    font-weight: 600;
 }
 
 /* ===========================================================
@@ -2949,4 +2895,772 @@ dl mark {
 
 [data-theme="mentoroai-dark"] .klaro .cookie-modal .cm-body a {
     color: var(--color-success);
+}
+
+/* ===========================================================
+   PROMPT STUDIO (public)
+   The library uses the head and the sub-navigation, the workspace all of it.
+   =========================================================== */
+
+.ps-head-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+.page-head.ps-head {
+    margin-bottom: 0.75rem;
+}
+
+.ps-nav {
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-base-300);
+}
+
+.ps-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.ps-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.875rem;
+    margin-bottom: -1px;
+    overflow-wrap: normal;
+    border-bottom: 3px solid transparent;
+    font-weight: 500;
+}
+
+.ps-nav a:hover {
+    border-bottom-color: var(--color-base-300);
+}
+
+.ps-nav a[aria-current] {
+    border-bottom-color: var(--color-primary);
+    font-weight: 600;
+}
+
+/* Keeps the footer below the screen, so that nothing jumps when the editor
+   takes this place. */
+#ps-loading {
+    min-height: 100vh;
+}
+
+/* Without JavaScript the explanation above it is enough. */
+@media (scripting: none) {
+    .ps-needs-js {
+        display: none;
+    }
+}
+
+.ps,
+.ps-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ps[hidden] {
+    display: none;
+}
+
+.ps-bar,
+.ps-side-head,
+.ps-part-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.ps-bar-actions,
+.ps-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ps-inline > .ps-field {
+    flex: 1 1 14rem;
+}
+
+.ps-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+.ps-editor,
+.ps-side,
+.ps-preview,
+.ps-review {
+    min-width: 0;
+}
+
+.ps-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ps-preview,
+.ps-review {
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-box);
+}
+
+.ps-side-head {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-base-300);
+}
+
+.ps-side-head h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.125rem;
+}
+
+.ps-side-body {
+    padding: 1rem;
+}
+
+/* A choice between a few states. The chosen one is filled and announced. */
+.ps-switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    padding: 0.1875rem;
+    border-radius: var(--radius-field);
+    background-color: var(--color-base-200);
+}
+
+.ps-switch button,
+.ps-switch label > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 2.5rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius-field) - 0.125rem);
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    overflow-wrap: normal;
+    cursor: pointer;
+}
+
+.ps-switch button[aria-pressed="true"],
+.ps-switch input:checked + span {
+    border-color: color-mix(in oklab, var(--color-base-content) 45%, transparent);
+    background-color: var(--color-base-100);
+    font-weight: 600;
+}
+
+.ps-switch input:focus-visible + span {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.ps-count:not(:empty) {
+    min-width: 1.375rem;
+    padding-inline: 0.375rem;
+    border-radius: 1rem;
+    background-color: var(--color-base-300);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Fields */
+.ps-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+@media (min-width: 640px) {
+    .ps-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ps-fields > .is-wide {
+        grid-column: 1 / -1;
+    }
+}
+
+.ps-field {
+    min-width: 0;
+}
+
+.ps-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.ps-first {
+    margin-top: 0;
+}
+
+.ps-textarea {
+    min-height: 0;
+    max-height: 32rem;
+    field-sizing: content;
+    line-height: 1.55;
+    resize: vertical;
+}
+
+.ps-textarea[rows="1"] { min-height: 2.75rem; }
+.ps-textarea[rows="2"] { min-height: 4rem; }
+.ps-textarea[rows="3"] { min-height: 5.5rem; }
+.ps-textarea[rows="4"] { min-height: 7rem; }
+.ps-textarea[rows="5"] { min-height: 8.75rem; }
+.ps-textarea[rows="10"] { min-height: 16rem; }
+
+.ps-textarea.is-free {
+    min-height: 20rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+}
+
+.ps-check {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.5rem;
+    cursor: pointer;
+}
+
+/* Safari enlarges the page when a field has smaller type. */
+@media (pointer: coarse) {
+    .ps :is(.input, .textarea, .select) {
+        font-size: 1rem;
+    }
+}
+
+.ps-level {
+    flex-shrink: 0;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 40%, transparent);
+    border-radius: var(--radius-selector);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.ps-level.is-conflict {
+    border-color: transparent;
+    background-color: var(--color-error);
+    color: var(--color-error-content);
+}
+
+.ps-level.is-missing {
+    border-color: transparent;
+    background-color: var(--color-warning);
+    color: var(--color-warning-content);
+}
+
+.ps-level.is-optional {
+    border-style: dashed;
+    font-weight: 500;
+}
+
+/* Foldable parts: a line, a title and what is inside */
+.ps-fold {
+    border-top: 1px solid var(--color-base-300);
+}
+
+/* Neighbours share one line instead of the usual gap. */
+.ps-fold + .ps-fold,
+.ps-fold + div > .ps-fold:first-child,
+div:has(> .ps-fold) + .ps-fold {
+    margin-top: -1rem;
+}
+
+.ps-tools > .ps-fold + .ps-fold {
+    margin-top: 0;
+}
+
+.ps-fold > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding-block: 0.5rem;
+    list-style: none;
+    cursor: pointer;
+}
+
+.ps-fold > summary::-webkit-details-marker {
+    display: none;
+}
+
+.ps-fold > summary::before {
+    content: "";
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline: 0.25rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+}
+
+.ps-fold[open] > summary::before {
+    transform: rotate(45deg);
+}
+
+.ps-fold-title {
+    font-weight: 600;
+}
+
+.ps-fold-note {
+    min-width: 0;
+    margin-left: auto;
+    font-size: 0.875rem;
+    text-align: right;
+    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+    overflow-wrap: anywhere;
+}
+
+.ps-fold-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+}
+
+.ps-fold-body > .btn {
+    align-self: flex-start;
+}
+
+.ps-entry {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+}
+
+.ps-entry + .ps-entry {
+    border-top: 1px dashed var(--color-base-300);
+}
+
+.ps-entry > :is(.ps-fields, div) {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+fieldset.ps-entry {
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+fieldset.ps-entry > .ps-fields {
+    flex-basis: calc(100% - 3.5rem);
+}
+
+fieldset.ps-entry > legend {
+    margin-bottom: 0.375rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.ps-blocks > li,
+.ps-unused > li,
+.ps-stored > li,
+.ps-version {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-block: 0.75rem;
+}
+
+:is(.ps-blocks, .ps-unused, .ps-stored, .ps-versions) > li + li {
+    border-top: 1px solid var(--color-base-300);
+}
+
+.ps-blocks > li > div,
+.ps-stored > li > div:first-child {
+    flex: 1 1 14rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ps-block-text,
+.ps-pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ps-version {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.ps-version-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+
+.ps-version-head > .ps-field {
+    flex: 1 1 14rem;
+}
+
+.ps-version .ps-fold {
+    border-top: 0;
+}
+
+.ps-order > li {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-bottom: 1px solid var(--color-base-300);
+}
+
+.ps-order .ps-check {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ps-order .is-off .ps-check {
+    text-decoration: line-through;
+}
+
+.ps-criteria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    column-gap: 1rem;
+}
+
+.ps-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-field);
+    background-color: var(--color-base-200);
+}
+
+.ps-resume {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ps-unused {
+    width: 100%;
+}
+
+.ps-empty {
+    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+}
+
+/* The prompt: exactly the characters that are copied */
+.ps-text {
+    max-height: 32rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-field);
+    background-color: var(--color-base-200);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+    tab-size: 4;
+}
+
+.ps-preview [data-ps-output] {
+    border-radius: var(--radius-field);
+    background-color: var(--color-base-200);
+}
+
+.ps-preview [data-ps-output] .ps-text {
+    max-height: none;
+    background: none;
+    overflow: visible;
+}
+
+.ps-message-part + .ps-message-part {
+    border-top: 1px solid var(--color-base-300);
+}
+
+.ps-part-head {
+    padding: 0.625rem 0.75rem 0;
+}
+
+.ps-part-head h3 {
+    font-weight: 600;
+}
+
+.ps-part {
+    display: flex;
+    align-items: flex-start;
+}
+
+.ps-part > .ps-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ps-icon-button {
+    flex-shrink: 0;
+}
+
+.ps-output-options {
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-base-300);
+}
+
+.ps-finding {
+    padding-block: 0.875rem;
+}
+
+.ps-finding:first-child {
+    padding-top: 0;
+}
+
+.ps-finding + .ps-finding {
+    border-top: 1px solid var(--color-base-300);
+}
+
+.ps-finding-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    overflow-wrap: anywhere;
+}
+
+.ps-finding .field-help {
+    margin-top: 0.25rem;
+}
+
+.ps-finding > .ps-inline,
+.ps-suggest {
+    margin-top: 0.625rem;
+}
+
+.ps-hints > ul {
+    padding-left: 1.125rem;
+    margin-top: 0.375rem;
+    list-style: disc;
+    font-size: 0.9375rem;
+}
+
+.ps-hints li + li {
+    margin-top: 0.375rem;
+}
+
+.ps-diff {
+    max-height: 36rem;
+    padding: 0.5rem 0;
+    border-radius: var(--radius-field);
+    background-color: var(--color-base-200);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    overflow-y: auto;
+}
+
+.ps-diff-line {
+    display: flex;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+    text-decoration: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ps-diff-line > :last-child {
+    min-width: 0;
+}
+
+.ps-diff-sign {
+    flex-shrink: 0;
+    width: 0.75rem;
+    font-weight: 700;
+}
+
+.ps-diff-line.is-removed {
+    background-color: color-mix(in oklab, var(--color-error) 13%, transparent);
+}
+
+.ps-diff-line.is-added {
+    background-color: color-mix(in oklab, var(--color-success) 14%, transparent);
+}
+
+.ps-diff mark {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    background: none;
+}
+
+.ps-status {
+    position: fixed;
+    z-index: 70;
+    inset-inline: 1rem;
+    bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.ps-message {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    max-width: 36rem;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    border-radius: var(--radius-field);
+    background-color: var(--color-neutral);
+    color: var(--color-neutral-content);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
+    pointer-events: auto;
+}
+
+.ps-message.is-problem {
+    background-color: var(--color-error);
+    color: var(--color-error-content);
+}
+
+.ps-message svg {
+    flex-shrink: 0;
+}
+
+.ps-message .btn-ghost {
+    color: inherit;
+}
+
+.ps-dialog-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}
+
+.ps-dialog-actions .btn {
+    height: auto;
+    min-height: 2.75rem;
+    padding-block: 0.5rem;
+}
+
+.ps-password-problem {
+    min-height: 1.5rem;
+    margin-top: 0.75rem;
+    font-weight: 500;
+}
+
+.ps-views {
+    display: none;
+}
+
+/* One part at a time, with a bar that keeps the change of view and the copy
+   button within reach of the thumb. */
+@media (max-width: 1023px) {
+    .ps[data-view="edit"] .ps-side,
+    .ps:not([data-view="edit"]) .ps-editor,
+    .ps[data-view="check"] .ps-preview,
+    .ps[data-view="result"] .ps-review {
+        display: none;
+    }
+
+    .ps-bar-actions {
+        gap: 0;
+    }
+
+    .ps-bar-actions #ps-new {
+        padding-inline: 0.5rem;
+    }
+
+    .ps-grid {
+        order: 1;
+    }
+
+    .ps-tools {
+        order: 2;
+    }
+
+    .ps-views {
+        position: sticky;
+        z-index: 50;
+        bottom: 0;
+        order: 3;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-inline: calc(-1 * var(--page-gutter));
+        padding: 0.5rem var(--page-gutter) calc(0.5rem + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--color-base-300);
+        background-color: var(--color-base-100);
+    }
+
+    .ps-views .ps-switch button {
+        padding-inline: 0.625rem;
+    }
+
+    .ps-views > .btn {
+        flex-shrink: 0;
+    }
+
+    .ps-status {
+        bottom: 5rem;
+    }
+}
+
+@media (max-width: 359px) {
+    .ps-views .ps-switch button {
+        gap: 0.25rem;
+        padding-inline: 0.3125rem;
+        font-size: 0.8125rem;
+    }
+}
+
+/* Large type or an open keyboard: the bar would take the room for the text. */
+@media (max-width: 1023px) and (max-height: 26rem) {
+    .ps-views {
+        position: static;
+    }
+}
+
+@media (min-width: 1024px) {
+    .ps-grid {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 2rem;
+        align-items: start;
+    }
+
+    /* The result stays in view while the form scrolls. */
+    .ps-side {
+        position: sticky;
+        top: 5rem;
+        max-height: calc(100vh - 6rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .ps-preview .ps-side-head {
+        position: sticky;
+        z-index: 1;
+        top: 0;
+        border-radius: var(--radius-box) var(--radius-box) 0 0;
+        background-color: var(--color-base-100);
+    }
 }

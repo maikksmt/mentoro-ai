@@ -157,9 +157,9 @@ class PageAccessTests(TestCase):
 
     def test_every_studio_url_demands_a_login_and_is_private(self):
         """Walks the URLconf, so a forgotten new endpoint fails here."""
-        obj = make_published("comparisons", self.author, self.editor)
+        obj = make_published("guides", self.author, self.editor)
         values = {
-            "type_key": "comparisons", "pk": obj.pk, "language": "en", "action": "archive",
+            "type_key": "guides", "pk": obj.pk, "language": "en", "action": "archive",
             "version_id": history(obj).first().pk,
         }
         (resolver,) = [

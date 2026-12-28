@@ -14,6 +14,33 @@ const IMAGE = Buffer.from(
     'MzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO' +
     '4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4DiD4wyOMzjO4LgDLYsCMBjXQYwAAAAASUVORK5CYII=', 'base64');
 
+// Google gets no requests from the tests, so that they never show up in the
+// statistics of the site. The address is dropped inside the page, because
+// catching requests turns off the cache of the browser: every page would load
+// its fonts and scripts again, and leaving it early aborts them.
+const GOOGLE = /^https:\/\/([\w-]+\.)*(googletagmanager|google-analytics|doubleclick|google)\.\w+\//;
+
+async function launch() {
+    const browser = await engine.launch();
+    const newContext = browser.newContext.bind(browser);
+    browser.newContext = async (options = {}) => {
+        const context = await newContext(options);
+        if (options.javaScriptEnabled === false) await context.route(GOOGLE, route => route.fulfill({status: 200, body: ''}));
+        else {
+            await context.addInitScript(({source}) => {
+                const google = new RegExp(source);
+                const {get, set} = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, 'src');
+                Object.defineProperty(HTMLScriptElement.prototype, 'src', {
+                    configurable: true, enumerable: true, get, set(value) { if (!google.test(value)) set.call(this, value); },
+                });
+            }, {source: GOOGLE.source});
+        }
+        return context;
+    };
+    browser.newPage = async options => (await browser.newContext(options)).newPage();
+    return browser;
+}
+
 async function signIn(browser, name, options = {}) {
     const context = await browser.newContext({viewport: {width: 1280, height: 900}, locale: 'de-DE', ...options});
     const page = await context.newPage();
@@ -33,6 +60,46 @@ async function signIn(browser, name, options = {}) {
     await page.fill('[name=password]', PASSWORD);
     await Promise.all([page.waitForURL(url => !url.pathname.includes('/login/')), page.press('[name=password]', 'Enter')]);
     return page;
+}
+
+// A visitor. What the page copies ends up in `window.copied`.
+async function openPage(browser, options) {
+    const context = await browser.newContext({viewport: {width: 1280, height: 900}, locale: 'de-DE', ...options});
+    // Reading the real clipboard needs a permission not every engine has.
+    await context.addInitScript(() => {
+        Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async text => { window.copied = text; }}});
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    page.problems = [];
+    page.on('pageerror', error => page.problems.push(error.message));
+    return page;
+}
+
+// Contrast of an element's text against what is behind it.
+function contrast(page, selector) {
+    return page.locator(selector).first().evaluate(async element => {
+        await new Promise(done => setTimeout(done, 400));
+        const canvas = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
+        const luminance = colour => {
+            canvas.fillStyle = colour;
+            canvas.fillRect(0, 0, 1, 1);
+            return Array.from(canvas.getImageData(0, 0, 1, 1).data).slice(0, 3).map(value => value / 255)
+                .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+                .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+        };
+        let behind = element;
+        while (behind.parentElement && /^(transparent|rgba\(0, 0, 0, 0\))$/.test(getComputedStyle(behind).backgroundColor)) behind = behind.parentElement;
+        const [low, high] = [luminance(getComputedStyle(element).color), luminance(getComputedStyle(behind).backgroundColor)].sort((a, b) => a - b);
+        return (high + 0.05) / (low + 0.05);
+    });
+}
+
+// The consent dialog comes first for every visitor and covers the page.
+async function refuseCookies(page) {
+    await page.goto(`${BASE}/de/`);
+    await page.click('#klaro .cm-btn-decline');
+    await page.waitForSelector('#klaro .cookie-modal', {state: 'detached'});
 }
 
 async function richText(page, index) {
@@ -76,12 +143,15 @@ async function play(flows, people, pages) {
             assert.deepEqual(pages.flatMap(page => page.problems.splice(0)), []);
             console.log(`ok      ${name}`);
         } catch (error) {
-            for (const page of pages) page.problems.length = 0;
             console.log(`FAILED  ${name}\n${error.stack}`);
+            for (const page of pages) {
+                const shown = await page.locator('#ps-status, #ps-dialog[open]').allInnerTexts().catch(() => []);
+                console.log([`at ${page.url()}`, ...shown, ...page.problems.splice(0)].filter(Boolean).join('\n'));
+            }
             failed = 1;
         }
     }
     return failed;
 }
 
-module.exports = {BASE, IMAGE, confirm, engine, insertBlueprint, play, richText, save, signIn, submitWith, typeRichText};
+module.exports = {BASE, IMAGE, confirm, contrast, insertBlueprint, launch, openPage, play, refuseCookies, richText, save, signIn, submitWith, typeRichText};

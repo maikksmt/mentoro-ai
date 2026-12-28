@@ -23,7 +23,6 @@ from django.urls import reverse
 from django.utils import timezone, translation
 
 from catalog.models import Category, Tool
-from compare.models import Comparison
 from core.models.editorial import EditorialWorkflowMixin
 
 
@@ -315,41 +314,6 @@ class PaginationQueryPreservationTests(CatalogUITestCase):
         segment = html[html.rindex("<nav", 0, nav_start):nav_end]
         self.assertFalse(_has_nested(segment, "a"))
         self.assertNotIn("<button", segment)
-
-
-class ComparisonListPaginationRegressionTests(CatalogUITestCase):
-    """Beta 9.8 bug fix: comparison_list.html passed its search term to the
-    shared pagination partial under the context name `q`, but the partial
-    reads `query` - so pagination silently dropped the active search term
-    (category, which happens to share its name, was unaffected)."""
-
-    @classmethod
-    def setUpTestData(cls):
-        with translation.override("en"):
-            for i in range(20):
-                c = Comparison.objects.create(
-                    status=EditorialWorkflowMixin.STATUS_PUBLISHED,
-                    published_at=timezone.now(),
-                )
-                c.create_translation(
-                    "en", title=f"Regression Comparison {i}", intro="i", body="b",
-                    slug=f"pagination-regression-{i}-en",
-                )
-
-    def test_pagination_preserves_the_search_term(self):
-        resp = self.client.get(reverse("compare:index"), {"q": "regression"})
-        self.assertEqual(resp.status_code, 200)
-        html = resp.content.decode()
-        href = _pagination_link_href(html)
-        self.assertIsNotNone(href, "expected a paginated result set")
-        self.assertIn("q=regression", href)
-
-    def test_reset_link_has_no_role_or_aria_pressed(self):
-        resp = self.client.get(reverse("compare:index"), {"q": "regression"})
-        html = resp.content.decode()
-        reset = re.search(r'<a[^>]*aria-label="Reset filters"[^>]*>', html).group(0)
-        self.assertNotIn("role=", reset)
-        self.assertNotIn("aria-pressed", reset)
 
 
 class OtherPaginatedListsUnaffectedTests(CatalogUITestCase):

@@ -82,7 +82,7 @@ class ActiveStateTests(NavigationTestCase):
 
     def test_search_page_does_not_activate_another_section(self):
         html = self.page("/en/search/")
-        for section in ("/en/guides/", "/en/catalog/", "/en/prompts/"):
+        for section in ("/en/guides/", "/en/catalog/", "/en/prompt-studio/"):
             anchor = re.search(
                 rf'<a[^>]*href="{re.escape(section)}"[^>]*>', html, re.DOTALL
             )

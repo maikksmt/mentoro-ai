@@ -1,6 +1,6 @@
 from typing import Any
 
-from django.db.models import Q, QuerySet
+from django.db.models import QuerySet
 from django.http import Http404, HttpRequest, HttpResponse
 from django.urls import reverse
 from django.utils.translation import get_language
@@ -8,60 +8,13 @@ from django.utils.translation import gettext as _
 from django.views.generic import DetailView, ListView
 
 from core.live_structure import public_tools
-from core.models.editorial import EditorialWorkflowMixin
 from core.seo.utils import absolute_url, get_og_image, localized_alternates, seo_text
 from core.services import related_prompts, to_teaser_item
 from core.views import SeoMixin
 
 from .live_author import resolve_prompt_live_author_display_name
 from .models import Prompt
-
-
-def _resolve_by_slug(qs: QuerySet[Prompt], slug: str, language_code: str) -> Prompt | None:
-    """
-    Beta 8.11: mirrors guides/views.py::_resolve_guide_by_slug() - once a
-    prompt has a live_i18n snapshot for language_code, that snapshot's slug
-    is the SOLE public slug for that language; the current (possibly
-    draft-in-progress) translation slug is not tried at all. Without this,
-    a prompt mid-revision immediately exposed its new, unpublished slug the
-    moment an editor changed it, independent of publish status - confirmed
-    via reproduction in prompts/tests/test_draft_slug_leak.py.
-
-    A narrow backward-compatibility fallback to the current translation's
-    public_slug/slug applies ONLY to prompts that are strictly `published`
-    AND have no live_i18n entry for this language at all (a historical
-    record predating the live-snapshot mechanism). Review/approved prompts
-    without a live snapshot for this language are excluded from that
-    fallback - visible_in_language() already requires a genuine live
-    revision for those statuses.
-
-    Language matching is scoped throughout (translations__language_code=
-    language_code), so a bilingual prompt's slug in the other language can
-    never resolve under this prefix either.
-    """
-    live_match = (
-        qs.filter(
-            Q(**{f"live_i18n__{language_code}__public_slug": slug})
-            | Q(**{f"live_i18n__{language_code}__slug": slug})
-        )
-        .distinct()
-        .first()
-    )
-    if live_match:
-        return live_match
-
-    compat_qs = (
-        qs.filter(status=EditorialWorkflowMixin.STATUS_PUBLISHED)
-        .exclude(live_i18n__has_key=language_code)
-    )
-    return (
-        compat_qs.filter(
-            Q(translations__language_code=language_code, translations__public_slug=slug)
-            | Q(translations__language_code=language_code, translations__slug=slug)
-        )
-        .distinct()
-        .first()
-    )
+from .public import prompts_for_tool, resolve_by_slug, tools_with_prompts
 
 
 class PromptListView(SeoMixin, ListView):
@@ -78,6 +31,15 @@ class PromptListView(SeoMixin, ListView):
         # with. Dropping both keeps the public list free of any auth_user
         # join.
         lang = get_language()
+        self.tool_slug = self.request.GET.get("tool", "")
+        self.tools = tools_with_prompts(lang)
+        # An unknown, hidden or unused tool is one case: no results. The answer
+        # must not reveal that a tool or an assignment exists unpublished.
+        self.active_tool = next((tool for tool in self.tools if tool.slug == self.tool_slug), None)
+        if self.active_tool:
+            return prompts_for_tool(self.active_tool, lang)
+        if self.tool_slug:
+            return Prompt.objects.none()
         qs = Prompt.objects.visible_in_language(lang)
         if not qs.ordered:
             qs = qs.order_by("-published_at", "-updated_at")
@@ -107,8 +69,12 @@ class PromptListView(SeoMixin, ListView):
                 "inLanguage": lang,
             },
         )
+        ctx["tools"] = self.tools
+        ctx["tool_slug"] = self.tool_slug
+        ctx["active_tool"] = self.active_tool
         ctx["crumbs"] = [
-            (_("Prompts"), self.request.path),
+            ("Prompt Studio", reverse("prompt_studio:workspace")),
+            (_("Templates"), self.request.path),
         ]
         return ctx
 
@@ -129,7 +95,7 @@ class PromptDetailView(SeoMixin, DetailView):
             raise Http404("Missing slug.")
         lang = get_language()
         qs = queryset or self.get_queryset()
-        obj = _resolve_by_slug(qs, slug, lang)
+        obj = resolve_by_slug(qs, slug, lang)
         if not obj:
             raise Http404("Prompt not found.")
         return obj
@@ -198,8 +164,12 @@ class PromptDetailView(SeoMixin, DetailView):
         rel_qs = related_prompts(obj, limit=3, language_code=lang)
         ctx["more"] = [to_teaser_item(p, "prompt") for p in rel_qs]
 
+        # The published slug; the preview of a draft has no private copy.
+        slug = self.kwargs["slug"]
+        ctx["workspace_url"] = f"{reverse('prompt_studio:workspace')}?template={slug}"
+
         ctx["crumbs"] = [
-            (_("Prompts"), reverse("prompts:list")),
+            (_("Prompt templates"), reverse("prompts:list")),
             (obj.display_title or _("Prompt"), self.request.path),
         ]
         return ctx

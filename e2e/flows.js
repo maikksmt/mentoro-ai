@@ -1,7 +1,7 @@
 // One story from the first draft to the published page and back, played by an
 // author, an editor and visitors. Later steps build on earlier ones.
 const assert = require('assert');
-const {BASE, IMAGE, engine, confirm, play, richText, save, signIn, typeRichText} = require('./browser');
+const {BASE, IMAGE, confirm, launch, play, richText, save, signIn, typeRichText} = require('./browser');
 
 const TITLE = '.studio-title-input';
 const SECTION = '[data-row=section]';
@@ -82,6 +82,23 @@ const flows = [
         assert(result.content.includes('<h2>Zwei</h2>'));
         assert(result.classes.includes('reading-column'));
         for (const plugin of ['preview', 'visualchars', 'quickbars', 'table']) assert(result.plugins.includes(plugin), plugin);
+    }],
+    ['the text uses the whole field, the preview the width of the site', async ({author}) => {
+        const id = await richText(author, 1);
+        const field = await author.evaluate(name => {
+            const editor = tinymce.get(name);
+            editor.focus();
+            const {left, right} = editor.getBody().getBoundingClientRect();
+            const view = editor.getWin();
+            return {left, right: view.document.documentElement.clientWidth - right, outline: view.getComputedStyle(editor.getBody()).outlineStyle};
+        }, id);
+        assert.deepEqual(field, {left: 16, right: 16, outline: 'none'});
+        await author.evaluate(name => tinymce.get(name).execCommand('mcePreview'), id);
+        const body = author.frameLocator('.tox-dialog iframe').locator('body.reading-column');
+        await body.waitFor();
+        assert.notEqual(await body.evaluate(element => getComputedStyle(element).maxWidth), 'none');
+        await author.keyboard.press('Escape');
+        await author.waitForSelector('.tox-dialog', {state: 'detached'});
     }],
     ['an image goes into the text', async ({author}) => {
         await author.goto(editorUrl);
@@ -204,7 +221,7 @@ async function decide(editor, button, note) {
 }
 
 (async () => {
-    const browser = await engine.launch();
+    const browser = await launch();
     const people = {
         browser, author: await signIn(browser, 'neu'), editor: await signIn(browser, 'editor'),
         visitor: await (await browser.newContext()).newPage(),

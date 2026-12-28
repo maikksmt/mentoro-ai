@@ -3,7 +3,7 @@
 
 {% block content %}
     {% comment %}
-        Order: what MentoroAI is and a search, the six areas for people who are
+        Order: what MentoroAI is and a search, the five areas for people who are
         new here, then the current content for people who come back. The areas
         are a compact directory, so current content stays within reach.
     {% endcomment %}
@@ -11,8 +11,8 @@
         <div>
             <h1 class="page-title">{% trans "Understand AI tools and use them effectively" %}</h1>
             <p class="page-lead mt-3 max-w-[60ch] text-base-content/85">
-                {% blocktrans %} Find the right tools, compare real alternatives, and follow practical guides
-                    and prompts to apply AI confidently in everyday life.{% endblocktrans %}
+                {% blocktrans %} Find the right tools, follow practical guides and write better prompts
+                    to apply AI confidently in everyday life.{% endblocktrans %}
             </p>
             <form role="search" method="get" action="{% url 'search:results' %}" class="search-field mt-5">
                 <label for="home-search" class="sr-only">{% trans "What are you looking for?" %}</label>
@@ -30,8 +30,7 @@
             {% endif %}
             <li>
                 <h2 class="font-semibold">{% trans "Already working with AI?" %}</h2>
-                <a href="{% url 'prompts:list' %}" class="home-path-link">{% trans "Find a prompt" %}{% heroicon_mini "arrow-right" size=18 %}</a>
-                <a href="{% url 'compare:index' %}" class="home-path-link">{% trans "Compare tools" %}{% heroicon_mini "arrow-right" size=18 %}</a>
+                <a href="{% url 'prompt_studio:workspace' %}" class="home-path-link">{% trans "Write or improve a prompt" %}{% heroicon_mini "arrow-right" size=18 %}</a>
             </li>
         </ul>
     </section>

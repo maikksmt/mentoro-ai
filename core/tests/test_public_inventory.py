@@ -11,7 +11,6 @@ from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
 from catalog.models import Category, Tool
-from compare.models import Comparison
 from core.models.editorial import EditorialWorkflowMixin
 from core.services import get_public_inventory, resolve_public_starter_guide
 from guides.models import Guide
@@ -144,11 +143,6 @@ class EditorialCountTests(InventoryTestCase):
                         published_at=None, extra={"persona": "Founder"})
         self.assertEqual(self._inv("en")["counts"]["usecases"], 1)
 
-    def test_published_comparisons_counted_drafts_excluded(self):
-        make_editorial(Comparison, slug="pub-cmp")
-        make_editorial(Comparison, slug="draft-cmp", status=EditorialWorkflowMixin.STATUS_DRAFT, published_at=None)
-        self.assertEqual(self._inv("en")["counts"]["comparisons"], 1)
-
     def test_guide_count_is_strictly_language_isolated(self):
         # Beta 8.10: GuideListView (and guides_count) now use
         # visible_in_language(), which never falls back across languages
@@ -276,7 +270,7 @@ class InventoryPerformanceTests(InventoryTestCase):
     # aggregate query for all of them.
     INVENTORY_TABLES = (
         "catalog_tool", "catalog_category", "guides_guide",
-        "prompts_prompt", "usecases_usecase", "compare_comparison",
+        "prompts_prompt", "usecases_usecase",
     )
 
     def _inventory_table_queries(self, ctx):
@@ -318,7 +312,7 @@ class InventoryPerformanceTests(InventoryTestCase):
         inventory_tables = {
             "catalog_tool", "catalog_category", "catalog_category_translation",
             "guides_guide", "guides_guide_translation", "prompts_prompt",
-            "usecases_usecase", "compare_comparison",
+            "usecases_usecase",
         }
         touched = [
             q["sql"] for q in ctx.captured_queries

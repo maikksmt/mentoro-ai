@@ -13,8 +13,6 @@ from django.utils import timezone
 from django.utils.translation import get_language, override
 
 from catalog.models import Category, Tool
-from compare.models import Comparison
-from compare.presentation import live_tool_ids_for_comparisons
 from core.live_structure import live_relation_ids, live_relation_sets
 from core.projections import public_content_url, public_content_value
 from core.text import visible_text
@@ -25,14 +23,13 @@ from usecases.models import UseCase
 logger = logging.getLogger(__name__)
 
 
-def get_latest_items(limit: int = 6, mix: tuple[int, int, int, int] = (4, 3, 2, 1),
+def get_latest_items(limit: int = 6, mix: tuple[int, int, int] = (4, 3, 2),
                       language_code: str | None = None) -> list[dict[str, Any]]:
     """
-    Returns a balanced, recency-sorted mix of Guides/Prompts/UseCases/
-    Comparisons based on mix; includes robust fallbacks when a type has too
-    few items.
+    Returns a balanced, recency-sorted mix of Guides/Prompts/UseCases based on
+    mix; includes robust fallbacks when a type has too few items.
 
-    Language handling (Beta 8.9a): all four types now use the strict,
+    Language handling (Beta 8.9a): all types use the strict,
     explicit-language visible_in_language(lang) (no cross-language fallback).
     Guide/UseCase were confirmed via empirical testing (Beta 8.9a) to leak
     EN-only content onto the DE homepage (and vice versa) under their
@@ -45,7 +42,7 @@ def get_latest_items(limit: int = 6, mix: tuple[int, int, int, int] = (4, 3, 2, 
     own, related persona-crash fix - see related_usecases()).
     """
     lang = language_code or get_language()
-    g_need, p_need, u_need, c_need = mix
+    g_need, p_need, u_need = mix
 
     # Wrapped in override(lang): to_teaser_item()'s reverse() calls resolve
     # the i18n_patterns URL prefix from Django's *ambient* active language,
@@ -59,19 +56,16 @@ def get_latest_items(limit: int = 6, mix: tuple[int, int, int, int] = (4, 3, 2, 
         g_qs: QuerySet = _safe_order_by_published(Guide.objects.visible_in_language(lang))
         p_qs: QuerySet = _safe_order_by_published(Prompt.objects.visible_in_language(lang))
         u_qs: QuerySet = _safe_order_by_published(UseCase.objects.visible_in_language(lang))
-        c_qs: QuerySet = _safe_order_by_published(Comparison.objects.visible_in_language(lang))
 
         items: list[dict[str, Any]] = []
 
         g_pick = list(g_qs[:g_need])
         p_pick = list(p_qs[:p_need])
         u_pick = list(u_qs[:u_need])
-        c_pick = list(c_qs[:c_need])
 
         items.extend([to_teaser_item(g, "guide") for g in g_pick])
         items.extend([to_teaser_item(p, "prompt") for p in p_pick])
         items.extend([to_teaser_item(u, "usecase") for u in u_pick])
-        items.extend([to_teaser_item(c, "comparison") for c in c_pick])
 
         # Fill remaining slots with the most recent leftover items (all types together)
         deficit = max(0, limit - len(items))
@@ -80,7 +74,6 @@ def get_latest_items(limit: int = 6, mix: tuple[int, int, int, int] = (4, 3, 2, 
                 *[("guide", g.pk) for g in g_pick],
                 *[("prompt", p.pk) for p in p_pick],
                 *[("usecase", u.pk) for u in u_pick],
-                *[("comparison", c.pk) for c in c_pick],
             }
 
             def rest(qs, kind):
@@ -93,7 +86,6 @@ def get_latest_items(limit: int = 6, mix: tuple[int, int, int, int] = (4, 3, 2, 
             merged.extend(list(rest(g_qs[g_need: g_need + limit * 2], "guide")))
             merged.extend(list(rest(p_qs[p_need: p_need + limit * 2], "prompt")))
             merged.extend(list(rest(u_qs[u_need: u_need + limit * 2], "usecase")))
-            merged.extend(list(rest(c_qs[c_need: c_need + limit * 2], "comparison")))
             merged.sort(key=lambda x: (x.get("date") or 0), reverse=True)
             items.extend(merged[:deficit])
 
@@ -205,43 +197,9 @@ def related_usecases(usecase, limit=6, language_code: str | None = None):
     )
 
 
-def related_comparisons(comparison: Comparison, limit: int = 6, language_code: str | None = None) -> list[Comparison]:
-    """
-    Comparisons sharing tools, then tool categories; see :func:`_rank_related`.
-    Only publicly visible tools of the published entries count.
-    """
-    if comparison is None:
-        return []
-    candidates = Comparison.objects.visible_in_language(language_code or get_language()).exclude(pk=comparison.pk)
-    source = live_tool_ids_for_comparisons(Comparison.objects.filter(pk=comparison.pk)).get(comparison.pk, set())
-    tools_by_pk = live_tool_ids_for_comparisons(candidates)
-
-    categories: dict[int, set] = {}
-    rows = Tool.objects.public().filter(pk__in=set(source).union(*tools_by_pk.values()))
-    for tool_id, category_id in rows.values_list("pk", "categories"):
-        categories.setdefault(tool_id, set())
-        if category_id is not None:
-            categories[tool_id].add(category_id)
-
-    def public_tools(ids) -> set:
-        return {tool_id for tool_id in ids if tool_id in categories}
-
-    def tool_categories(ids) -> set:
-        return set().union(*(categories[tool_id] for tool_id in public_tools(ids)))
-
-    return _rank_related(
-        candidates,
-        {
-            "tools": (public_tools(source), {pk: public_tools(ids) for pk, ids in tools_by_pk.items()}),
-            "categories": (tool_categories(source), {pk: tool_categories(ids) for pk, ids in tools_by_pk.items()}),
-        },
-        limit,
-    )
-
-
 # ---------- Public inventory (Beta 8.7) ----------
 
-PUBLIC_INVENTORY_CACHE_VERSION = "v6"  # v1 -> v2 (Beta 8.8): prompts_count is
+PUBLIC_INVENTORY_CACHE_VERSION = "v7"  # v1 -> v2 (Beta 8.8): prompts_count is
 # now language-strict (visible_in_language), so any v1 cache entry holds a
 # semantically wrong (language-independent) prompt count and must never be
 # served again after deployment - bumping the version key achieves that
@@ -249,6 +207,7 @@ PUBLIC_INVENTORY_CACHE_VERSION = "v6"  # v1 -> v2 (Beta 8.8): prompts_count is
 # now language-strict (visible_in_language) too, for the same reason.
 # v3 -> v4 (Beta 8.9a): usecases_count is now language-strict
 # (visible_in_language) too, matching UseCaseListView's hardened query.
+# v6 -> v7: comparisons are retired and no longer counted.
 # v5 -> v6: the starter guide comes from the published snapshot.
 # v4 -> v5 (Beta 8.10): guides_count is now language-strict
 # (visible_in_language) too, matching GuideListView's hardened query.
@@ -342,9 +301,6 @@ def _compute_public_inventory(lang: str) -> dict[str, Any]:
         # UseCases (Beta 8.9a): same strict query UseCaseListView now uses -
         # every counted use case's detail URL is reachable in lang.
         usecases_count = UseCase.objects.visible_in_language(lang).count()
-        # Comparisons (Beta 8.9): same strict query ComparisonListView now
-        # uses - every counted comparison's detail URL is reachable in lang.
-        comparisons_count = Comparison.objects.visible_in_language(lang).count()
 
         starter_guide = resolve_public_starter_guide(lang)
 
@@ -355,7 +311,6 @@ def _compute_public_inventory(lang: str) -> dict[str, Any]:
             "guides": guides_count,
             "prompts": prompts_count,
             "usecases": usecases_count,
-            "comparisons": comparisons_count,
         },
         "top_categories": top_categories,
         "starter_guide": starter_guide,
@@ -376,7 +331,7 @@ def forget_public_inventory() -> None:
 def get_public_inventory(language_code: str | None = None) -> dict[str, Any]:
     """
     Returns cached, language-isolated public inventory counts and highlights
-    (tool/category/guide/prompt/usecase/comparison counts, up to 6 well-
+    (tool/category/guide/prompt/usecase counts, up to 6 well-
     stocked categories, the public starter guide) for the homepage and
     global footer.
 
@@ -446,13 +401,6 @@ def _public_teaser_url(obj, kind: str, language_code: str | None = None) -> str:
     value) closes the same draft-slug leak fixed in
     guides/views.py::_resolve_guide_by_slug().
 
-    Beta 8.11: Comparison.get_absolute_url() now does the same (live_i18n
-    first, has_translation()-guarded translation fallback, "#" instead of
-    raising for a missing translation) - the former comparison-specific
-    branch here (which duplicated that same logic at this one call site
-    because the model method didn't do it yet) is gone; every kind now
-    goes through the same, single code path.
-
     Beta 10.4: delegates to core.projections.public_content_url, shared with
     the search adapters.
     """
@@ -510,15 +458,6 @@ def teaser_for_usecase(u: UseCase, language_code: str | None = None) -> str:
     return visible_text(src)
 
 
-def teaser_for_comparison(c: Comparison, language_code: str | None = None) -> str:
-    """Teaser builder for a Comparison - see teaser_for_guide for the rationale."""
-    src = (
-        _public_teaser_value(c, "intro", language_code)
-        or _public_teaser_value(c, "body", language_code)
-    )
-    return visible_text(src)
-
-
 def to_teaser_item(obj, kind: str, language_code: str | None = None) -> dict[str, Any]:
     """
     Factory that converts any supported object into the unified teaser dict
@@ -526,7 +465,7 @@ def to_teaser_item(obj, kind: str, language_code: str | None = None) -> dict[str
 
     Beta 8.10a: title/teaser/url all go through the live-revision-safe
     _public_teaser_value()/_public_teaser_url() helpers - a guide (or
-    prompt/use case/comparison) mid-revision must only ever surface its
+    prompt/use case) mid-revision must only ever surface its
     last published live title, intro/body and URL here, never the current
     draft translation or a draft slug.
     """
@@ -553,14 +492,6 @@ def to_teaser_item(obj, kind: str, language_code: str | None = None) -> dict[str
             "url": _public_teaser_url(obj, kind, language_code),
             "date": obj.public_updated_at,
             "badge": "Usecase",
-        }
-    if kind == "comparison":
-        return {
-            "title": _public_teaser_value(obj, "title", language_code),
-            "teaser": teaser_for_comparison(obj, language_code=language_code),
-            "url": _public_teaser_url(obj, kind, language_code),
-            "date": obj.public_updated_at,
-            "badge": "Comparison",
         }
     return {
         "title": str(obj),

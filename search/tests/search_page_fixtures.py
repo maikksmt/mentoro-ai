@@ -44,7 +44,6 @@ def mixed_results():
     return (
         make_result(SearchResultKind.PROMPT, 1),
         make_result(SearchResultKind.TOOL, 2),
-        make_result(SearchResultKind.COMPARISON, 3),
         make_result(SearchResultKind.GUIDE, 4),
         make_result(SearchResultKind.USE_CASE, 5),
     )

@@ -1,11 +1,10 @@
 """
 Published text around an editorial object, as database expressions.
 
-A guide's sections, a comparison's entries and the names of linked tools make
-up most of what a visitor reads, but they do not live in ``live_i18n``. Each
+A guide's sections and the names of linked tools make up most of what a visitor reads, but they do not live in ``live_i18n``. Each
 expression here follows the rule of the public page it belongs to:
 
-* the snapshot written on publishing (``live_structure``, ``live_entries``) is
+* the snapshot written on publishing (``live_structure``) is
   the only source once it exists;
 * content published before that snapshot existed shows its current rows, so
   those are searched - see :mod:`core.live_structure`;
@@ -47,40 +46,6 @@ _GUIDE_SECTIONS = """
         WHERE section.guide_id = guides_guide.id
     ) END
 """
-
-_COMPARISON_ENTRIES = """
-    CASE WHEN jsonb_typeof(compare_comparison.live_entries) = 'array' THEN (
-        SELECT jsonb_agg(entry.value -> 'translations' -> %s ORDER BY entry.ordinality)
-        FROM jsonb_array_elements(compare_comparison.live_entries)
-            WITH ORDINALITY AS entry
-        JOIN catalog_tool AS tool ON to_jsonb(tool.id) = entry.value -> 'tool_id'
-        WHERE tool.published_at <= %s
-    ) WHEN compare_comparison.live_entries IS NULL THEN (
-        SELECT jsonb_agg(
-            jsonb_build_array(text.label, text.summary, text.pros, text.cons, text.special)
-            ORDER BY entry.position, entry.id
-        )
-        FROM compare_comparisontoolentry AS entry
-        JOIN compare_comparisontoolentry_translation AS text ON text.master_id = entry.id
-        JOIN catalog_tool AS tool ON tool.id = entry.tool_id
-        WHERE entry.comparison_id = compare_comparison.id
-            AND text.language_code = %s AND tool.published_at <= %s
-    ) END
-"""
-
-_COMPARISON_TOOLS = """(
-    SELECT jsonb_agg(name.name ORDER BY name.name)
-    FROM catalog_tool_translation AS name
-    JOIN catalog_tool AS tool ON tool.id = name.master_id
-    WHERE name.language_code = %s AND tool.published_at <= %s AND CASE
-        WHEN compare_comparison.live_entries IS NOT NULL
-        THEN compare_comparison.live_entries
-            @> jsonb_build_array(jsonb_build_object('tool_id', tool.id))
-        ELSE EXISTS (
-            SELECT 1 FROM compare_comparisontoolentry AS entry
-            WHERE entry.comparison_id = compare_comparison.id AND entry.tool_id = tool.id
-        ) END
-)"""
 
 _PROMPT_TAGS = """
     CASE WHEN prompts_prompt.live_structure ? 'tags'
@@ -138,16 +103,6 @@ def guide_sections(language_code: str) -> RawSQL:
 
 def guide_categories(language_code: str) -> RawSQL:
     return _texts(_GUIDE_CATEGORIES, language_code)
-
-
-def comparison_entries(language_code: str) -> RawSQL:
-    """What a comparison says about each tool."""
-    now = timezone.now()
-    return _texts(_COMPARISON_ENTRIES, language_code, now, language_code, now)
-
-
-def comparison_tools(language_code: str) -> RawSQL:
-    return _texts(_COMPARISON_TOOLS, language_code, timezone.now())
 
 
 def prompt_tags(language_code: str) -> RawSQL:

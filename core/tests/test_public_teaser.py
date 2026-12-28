@@ -18,7 +18,6 @@ from django.test import TestCase
 from django.utils.translation import get_language
 from parler.utils.context import switch_language
 
-from compare.models import Comparison
 from core.models.editorial import EditorialWorkflowMixin
 from core.services import to_teaser_item
 from guides.models import Guide
@@ -172,56 +171,6 @@ class UseCaseTeaserLiveRevisionTests(TeaserLiveRevisionTestsBase):
         self.assertEqual(resp.status_code, 200)
 
 
-class ComparisonTeaserLiveRevisionTests(TeaserLiveRevisionTestsBase):
-    """Comparison has no display_title/display_intro/display_body
-    properties (a separate, documented, unfixed model gap) - the teaser
-    resolver reads its live_i18n snapshot directly instead. Like UseCase,
-    Comparison's visible_in_language() is strict published()-only, so the
-    realistic scenario is an in-place edit without republishing (see
-    _edit_translation_without_republishing())."""
-
-    def test_edit_without_republish_shows_live_values_not_draft(self):
-        c = Comparison.objects.create(status=EditorialWorkflowMixin.STATUS_APPROVED, author=self.author)
-        c.create_translation("en", title="Cmp Live Title", intro="Cmp live intro", body="b",
-                              slug="cmp-teaser-live")
-        c.publish(by=self.author)
-        c.save()
-
-        _edit_translation_without_republishing(
-            c, title="Cmp DRAFT Title", intro="Cmp DRAFT intro", slug="cmp-teaser-draft",
-        )
-
-        item = to_teaser_item(c, "comparison", language_code="en")
-        self.assertEqual(item["title"], "Cmp Live Title")
-        self.assertEqual(item["teaser"], "Cmp live intro")
-        self.assertTrue(item["url"].endswith("/compare/cmp-teaser-live/"))
-        self.assertNotIn("cmp-teaser-draft", item["url"])
-
-    def test_live_url_returns_200(self):
-        c = Comparison.objects.create(status=EditorialWorkflowMixin.STATUS_APPROVED, author=self.author)
-        c.create_translation("en", title="Cmp URL Title", intro="i", body="b", slug="cmp-teaser-url")
-        c.publish(by=self.author)
-        c.save()
-        _edit_translation_without_republishing(
-            c, title="Cmp URL Draft", intro="i2", slug="cmp-teaser-url-draft",
-        )
-        item = to_teaser_item(c, "comparison", language_code="en")
-        resp = self.client.get(item["url"])
-        self.assertEqual(resp.status_code, 200)
-
-    def test_comparison_without_live_snapshot_falls_back_to_current_translation(self):
-        # Documented behavior: a Comparison genuinely published without
-        # ever going through publish() (no live_i18n at all, matching
-        # existing Beta 8.9-era test fixtures) still gets a usable teaser
-        # via the current-translation fallback.
-        c = Comparison.objects.create(status=EditorialWorkflowMixin.STATUS_PUBLISHED)
-        c.create_translation("en", title="No Snapshot Title", intro="No snapshot intro", body="b",
-                              slug="cmp-no-snapshot")
-        item = to_teaser_item(c, "comparison", language_code="en")
-        self.assertEqual(item["title"], "No Snapshot Title")
-        self.assertEqual(item["teaser"], "No snapshot intro")
-
-
 class TeaserLanguageStateTests(TestCase):
     """Section G: the teaser helper must not mutate ambient Django
     language or the object's own Parler current-language state, and must
@@ -257,7 +206,7 @@ class TeaserLanguageStateTests(TestCase):
         self.assertNotEqual(item["title"], "EN Only Fallback Check")
 
     def test_missing_active_translation_yields_empty_title_not_foreign_language(self):
-        c = Comparison.objects.create(status=EditorialWorkflowMixin.STATUS_PUBLISHED)
-        c.create_translation("de", title="DE Only Cmp", intro="i", body="b", slug="de-only-cmp-fallback-check")
-        item = to_teaser_item(c, "comparison", language_code="en")
-        self.assertNotEqual(item["title"], "DE Only Cmp")
+        c = Guide.objects.create(status=EditorialWorkflowMixin.STATUS_PUBLISHED)
+        c.create_translation("de", title="DE Only Guide", intro="i", body="b", slug="de-only-cmp-fallback-check")
+        item = to_teaser_item(c, "guide", language_code="en")
+        self.assertNotEqual(item["title"], "DE Only Guide")

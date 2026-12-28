@@ -4,12 +4,12 @@
    Loaded into the editor iframe alongside the compiled public
    stylesheet (static/css/output.css). ALL content typography,
    colors, link styles, list markers, headings, tables, blockquotes,
-   code, the reading measure and the editorial DaisyUI/Tailwind
-   building blocks come from output.css together with the
+   code and the editorial DaisyUI/Tailwind building blocks come from output.css together with the
    `prose reading-column richtext-body` body_class - exactly the same
    rules the public richtext surface (article.prose.reading-column)
    resolves. This file must therefore NOT redefine any content
-   typography, color or width; it holds only genuine editor chrome.
+   typography or color; it holds only genuine editor chrome. The one
+   exception is the width while writing, see below.
 
    Before Beta 11.3 this file forced `color:#000 !important` on the
    body, headings, links and list markers, `background:#fff !important`
@@ -23,21 +23,25 @@
 =========================================================== */
 
 /* Editor canvas: fill the iframe with the theme's base surface via the
-   shared token (light = white today) instead of a hardcoded #fff, so the
-   area around the centered reading column matches the public page
-   background now and can follow a future dark-theme sync.
+   shared token instead of a hardcoded #fff, so it matches the background of
+   the public page in both themes.
 
-   The gutter lives on the canvas (html), NOT on the reading-column body,
-   deliberately mirroring the public layout: there the side padding sits on
-   the page container (.container.px-*) that WRAPS the centered
-   article.prose.reading-column, so on a wide surface it never narrows the
-   reading measure (the column's auto margins dominate) and on a narrow
-   surface it only keeps content off the edge. Putting the padding on the
-   body instead would inset the 70ch column itself and shorten the line
-   length vs. public. No `!important`, so nothing here fights content rules. */
+   The gutter lives on the canvas (html), NOT on the body, so that it also
+   keeps the reading column of the preview off the edge without shortening
+   its lines. */
 html {
     background-color: var(--color-base-100);
-    padding: 1.25rem 1.5rem;
+    padding: 1rem;
+}
+
+/* While writing, the text uses the whole field: a centered reading column
+   looked like a smaller field inside the field. Only the editable body has
+   this attribute; the preview of the editor keeps the line length of the
+   website. The frame around the field already shows the focus, a second one
+   inside it would only outline the text. */
+body.reading-column[contenteditable] {
+    max-width: none;
+    outline: none;
 }
 
 /* Restores the shared body font-family token. TinyMCE's own oxide skin

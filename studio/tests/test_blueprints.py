@@ -220,10 +220,10 @@ class PickerTests(TestCase):
             missing[key] = {name(field) for field in fields} - offered[key]
         self.assertEqual(offered, {
             "guides": {"intro", "body"}, "prompts": {"intro", "outro"}, "usecases": {"intro", "body", "outro"},
-            "comparisons": {"intro", "body", "summary", "pros", "cons", "special"}, "tools": {"long_description"},
+            "tools": {"long_description"},
         })
         self.assertEqual(missing, {
-            "guides": {"teaser"}, "prompts": {"body"}, "usecases": set(), "comparisons": set(),
+            "guides": {"teaser"}, "prompts": {"body"}, "usecases": set(),
             "tools": {"short_description"},
         })
 
@@ -263,10 +263,6 @@ class WorkflowTests(TestCase):
         page = signed_in(self.author).get(url_for("content_edit", guide) + "?content=en")
         self.assertContains(page, "German: Section 1 · Main text (1)")
 
-        comparison = make_content("comparisons", self.author)
-        comparison.tool_entries.first().translations.update(pros=blueprint_html("checklist", "en"))
-        self.assertEqual(self.refusal(comparison, SUBMIT, self.author), Refusal.PLACEHOLDERS)
-
     def test_approval_and_publication_check_again(self):
         """For content that got past the first check, such as a version
         submitted before it existed."""
@@ -282,7 +278,7 @@ class WorkflowTests(TestCase):
     def test_an_image_block_without_description_stays_a_draft(self):
         client = signed_in(self.author)
         field = {"prompts": "outro"}
-        for key, blueprint in zip(MODELS, IMAGE_KEYS + IMAGE_KEYS[:1], strict=True):
+        for key, blueprint in zip(MODELS, IMAGE_KEYS, strict=True):
             with self.subTest(key):
                 name = field.get(key, "body")
                 block = finished(blueprint_html(blueprint, "en"))
@@ -317,10 +313,6 @@ class WorkflowTests(TestCase):
         self.assertEqual(self.refusal(guide, SUBMIT, self.author), Refusal.IMAGE_DESCRIPTION)
         page = signed_in(self.author).get(url_for("content_edit", guide) + "?content=en")
         self.assertContains(page, "German: Section 1 · Main text (1)")
-
-        comparison = make_content("comparisons", self.author)
-        comparison.tool_entries.first().translations.update(pros='<img src="/a.png">')
-        self.assertEqual(self.refusal(comparison, SUBMIT, self.author), Refusal.IMAGE_DESCRIPTION)
 
         guide = make_content("guides", self.author, title="How <img src=x> works")
         self.assertEqual(act(guide, (SUBMIT, self.author)).status, "review")

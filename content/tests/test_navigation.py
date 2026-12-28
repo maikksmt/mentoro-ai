@@ -161,12 +161,6 @@ class ActiveNavSectionTests(TestCase):
     def test_usecases_detail_marks_usecases(self):
         self._assert_only_section_active(_get("usecases:detail", slug="nav-usecase"), "usecases")
 
-    def test_comparisons_list_marks_compare(self):
-        self._assert_only_section_active(_get("compare:index"), "compare")
-
-    def test_comparisons_detail_marks_compare(self):
-        self._assert_only_section_active(_get("compare:detail", slug="nav-comparison"), "compare")
-
     def test_glossary_list_marks_glossary(self):
         self._assert_only_section_active(_get("glossary:list"), "glossary")
 

@@ -23,6 +23,7 @@ from core.editorial_actions import (
 )
 from core.editorial_content import lock_content, workflow_token
 from core.editorial_payload import build_editorial_payload
+from core.retired import is_retired
 from core.review_binding import (
     invalidate_editorial_review_state,
     validate_approved_binding,
@@ -51,6 +52,7 @@ class Refusal(StrEnum):
     SLUG_CONFLICT = "slug_conflict"
     PLACEHOLDERS = "placeholders"
     IMAGE_DESCRIPTION = "image_description"
+    RETIRED = "retired"
 
 
 class WorkflowRefused(Exception):
@@ -141,6 +143,8 @@ def perform(obj, action: EditorialAction, *, actor, token: str, note: str = ""):
     """Run ``action`` and return the updated object, or raise
     :class:`WorkflowRefused`."""
     action = EditorialAction(action)
+    if is_retired(obj):
+        raise WorkflowRefused(Refusal.RETIRED)
     model = obj._meta.concrete_model
     note = note.strip()
     try:

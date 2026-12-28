@@ -92,7 +92,7 @@ A neutral ground with one strong blue.
 
 ### Content colours
 
-`--guide`, `--prompt`, `--tool`, `--compare`, `--usecase`, `--glossary`, each
+`--guide`, `--prompt`, `--tool`, `--usecase`, `--glossary`, each
 with a value for light and dark. Applied through `.kind-*` or `data-kind`, always
 together with the icon from `partials/_kind_icon.html` and usually the word.
 
@@ -128,10 +128,12 @@ No capital-letter labels above headings and no text in gradients.
 
 - Page frame 80rem, 1rem side padding on phones.
 - Lists of content `.card-grid`: columns from 20rem, `.is-narrow` from about
-  15.5rem for tools. Comparisons use `.compare-grid`, whose subgrid keeps
-  strengths and limits of all tools on the same line.
+  15.5rem for tools.
 - Detail pages share one reading axis for breadcrumbs, title and text. From
   1024px a long text has its outline beside it, below that it is folded above.
+- Prompt Studio (`.ps-*`): form and result side by side from 1024px, the result
+  stays in view. Below that one part at a time, with a bar at the lower edge for
+  changing the view and copying.
 - Studio: menu 16rem, content, settings 20rem from 1200px. While translating,
   the original takes the place of the settings, which move below.
 - Long rows of filters become one swipeable line below 640px.

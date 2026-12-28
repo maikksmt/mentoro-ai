@@ -2,7 +2,6 @@ from django.template import Context, Template
 from django.test import SimpleTestCase, TestCase
 from django.utils.safestring import SafeString
 
-from compare.templatetags.get_item import get_item
 from content.templatetags.richtext import richtext
 
 
@@ -44,11 +43,3 @@ class TestRichtextFilterAdapter(SimpleTestCase):
     def test_filter_empty_input(self):
         self.assertEqual(richtext(""), "")
         self.assertEqual(richtext(None), "")
-
-
-class TestTemplateTagGetItem(SimpleTestCase):
-    def test_dict_and_missing(self):
-        d = {"a": 1, "b": 0}
-        self.assertEqual(get_item(d, "a"), 1)
-        self.assertEqual(get_item(d, "b"), 0)
-        self.assertEqual(get_item(d, "x"), "")

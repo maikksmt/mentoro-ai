@@ -11,9 +11,6 @@ from django.utils import translation
 from lxml import html
 from reversion.models import Revision
 
-from catalog.models import Tool
-from compare.models import Comparison, ComparisonToolEntry
-from compare.presentation import public_tool_entries
 from core.editorial_revisions import history
 from core.editorial_workflow import Refusal, WorkflowRefused, perform, workflow_token
 from studio.tests.helpers import (
@@ -88,7 +85,7 @@ class ReadingTests(StudioContractTests):
 
 class NeverPublishedTests(StudioContractTests):
     def test_a_draft_that_was_never_published_is_nowhere(self):
-        lists = {"guides": "guides", "prompts": "prompts", "usecases": "usecases", "comparisons": "compare"}
+        lists = {"guides": "guides", "prompts": "prompts", "usecases": "usecases"}
         tool = make_tool()
         for key in MODELS:
             online = make_published(key, self.author, self.editor, title="Visible", tools=(tool,))
@@ -199,20 +196,6 @@ class LockingTests(StudioContractTests):
             with self.subTest(type=key):
                 self.assertTrue(writes)
                 self.assertLess(lock, writes[0])
-
-
-class DeletedToolTests(StudioContractTests):
-    def test_the_guard_is_in_the_studio_and_scripts_still_cascade(self):
-        """``tool.delete()`` in a script takes the entries along; the public
-        comparison then simply leaves the tool out."""
-        tools = make_tool("Gone"), make_tool("Stays")
-        comparison = make_published("comparisons", self.author, self.editor, tools=tools)
-        Tool.objects.get(pk=tools[0].pk).delete()
-        self.assertEqual(ComparisonToolEntry.objects.filter(comparison=comparison).count(), 1)
-        self.assertEqual(len(public_tool_entries(Comparison.objects.get(pk=comparison.pk), "en")), 1)
-        page = self.client.get(public_url(comparison))
-        self.assertEqual(page.status_code, 200)
-        self.assertContains(page, "Stays")
 
 
 class TextEditorTests(SimpleTestCase):

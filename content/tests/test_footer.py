@@ -8,6 +8,7 @@ from django.core.cache import cache
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import override
 
 from catalog.models import Category, Tool
 from guides.models import Guide
@@ -119,21 +120,37 @@ class FooterExploreGroupTests(TestCase):
     def setUp(self):
         cache.clear()
 
-    def test_all_six_explore_links_present_with_correct_language_urls(self):
+    def test_all_explore_links_present_with_correct_language_urls(self):
         resp = self.client.get("/de/")
         html = resp.content.decode()
         footer = html[html.find("<!-- Footer -->"):]
         self.assertIn(reverse("catalog:list"), footer)
         self.assertIn(reverse("guides:list"), footer)
-        self.assertIn(reverse("prompts:list"), footer)
         self.assertIn(reverse("usecases:list"), footer)
-        self.assertIn(reverse("compare:index"), footer)
+        self.assertIn(reverse("prompt_studio:workspace"), footer)
+        self.assertNotIn(reverse("compare:index"), footer)
         self.assertIn(reverse("glossary:list"), footer)
         # All URLs above already carry the /de/ prefix from reverse() under
         # the active language; double-check none accidentally use /en/.
         explore_start = footer.find('id="footer-explore-heading"')
         explore_end = footer.find("</nav>", explore_start)
         self.assertNotIn("/en/", footer[explore_start:explore_end])
+
+    def test_the_prompt_studio_is_the_only_way_to_the_prompts(self):
+        """One entry per page; the templates follow in the navigation of the area (#227)."""
+        for language in ("de", "en"):
+            with override(language):
+                studio, library = reverse("prompt_studio:workspace"), reverse("prompts:list")
+                pages = [f"/{language}/", reverse("what-to-find"), reverse("search:results") + "?q=xyzxyzxyz"]
+            for address in pages:
+                with self.subTest(address=address):
+                    html = self.client.get(address).content.decode()
+                    footer = html[html.index("<!-- Footer -->"):]
+                    self.assertEqual(footer.count(f'href="{studio}"'), 1)
+                    self.assertIn(f'href="{studio}"', html[:html.index("<!-- Footer -->")])
+                    self.assertNotIn(f'href="{library}"', html)
+            with self.subTest(address=studio):
+                self.assertContains(self.client.get(studio), f'<a href="{library}"')
 
 
 class FooterCategoriesTests(TestCase):
@@ -222,7 +239,8 @@ class FooterPreservedFunctionsTests(TestCase):
 
     def test_consent_settings_trigger_present(self):
         html = self.client.get("/en/").content.decode()
-        self.assertIn("klaro.show(klaroConfig, true)", html)
+        # The click is handled in static/js/site.js; e2e/readers.js opens the dialog.
+        self.assertIn("data-cookie-settings", html)
 
     def test_legal_links_present(self):
         html = self.client.get("/en/").content.decode()

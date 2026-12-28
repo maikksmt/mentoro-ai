@@ -31,7 +31,6 @@ from studio.tests.helpers import (
     make_people,
     make_published,
     make_submitted,
-    make_tool,
     make_user,
     press,
     public_url,
@@ -114,10 +113,6 @@ class ReviewTests(WorkflowTestCase):
             self.assertContains(page, text)
         self.assertNotContains(page, "Body de")
         self.assertContains(self.as_editor.get(url_for("review", obj) + "?content=de"), "Body de")
-        comparison = make_submitted("comparisons", self.author, tools=[make_tool("Compared tool")])
-        page = self.as_editor.get(url_for("review", comparison))
-        self.assertContains(page, "Compared tool")
-        self.assertContains(page, "Label 0 en")
 
     def test_reviewer_cannot_change_anything(self):
         obj = make_submitted("prompts", self.author)
@@ -158,7 +153,7 @@ class ReviewTests(WorkflowTestCase):
                 self.refused(Refusal.PERMISSION, obj, action, person, note="x")
 
     def test_second_decision_is_refused(self):
-        obj = make_submitted("comparisons", self.author)
+        obj = make_submitted("usecases", self.author)
         page = self.as_editor.get(url_for("review", obj))
         data = form_data(page, "decision")
         self.as_editor.post(url_for("review", obj), {**data, "decision": "rework", "note": "First"})
@@ -199,9 +194,6 @@ class ReviewTests(WorkflowTestCase):
         guide = act(make_submitted("guides", self.author), (APPROVE, self.editor))
         guide.sections.first().items.update(url="https://evil.example/")
         self.refused(Refusal.CONTENT_CHANGED, guide, PUBLISH, self.author)
-        comparison = act(make_submitted("comparisons", self.author), (APPROVE, self.editor))
-        comparison.tool_entries.first().delete()
-        self.refused(Refusal.CONTENT_CHANGED, comparison, PUBLISH, self.author)
 
     def test_queue_and_badge_agree_and_leave_out_own_content(self):
         for key in MODELS:
@@ -209,8 +201,8 @@ class ReviewTests(WorkflowTestCase):
         make_submitted("guides", self.editor)
         make_content("guides", self.author)
         page = self.as_editor.get(reverse("studio:reviews"))
-        self.assertContains(page, 'data-count="4"')
-        self.assertEqual(len(re.findall(r'href="/en/studio/reviews/\w+/\d+/"', page.content.decode())), 4)
+        self.assertContains(page, 'data-count="3"')
+        self.assertEqual(len(re.findall(r'href="/en/studio/reviews/\w+/\d+/"', page.content.decode())), 3)
 
     def test_update_shows_what_changes_for_visitors(self):
         obj = make_published("prompts", self.author, self.editor)
@@ -280,6 +272,34 @@ class NotificationTests(WorkflowTestCase):
         self.as_author.post(reverse("studio:feedback_read"), {"id": [entry.pk]})
         self.assertFalse(Notification.objects.filter(read_at=None).exists())
         self.assertNotContains(self.as_author.get(reverse("studio:dashboard")), "New review results")
+
+    def test_settled_results_disappear_from_badge_and_dashboard(self):
+        def shown():
+            page = self.as_author.get(reverse("studio:dashboard"))
+            counts = re.findall(r'data-count="(\d+)"', page.content.decode())
+            entries = [entry.event_type for entry in page.context["feedback"]]
+            self.assertEqual(counts, [str(len(entries))] if entries else [], "badge and list agree")
+            return entries
+
+        for key in MODELS:
+            with self.subTest(type=key):
+                obj = act(make_submitted(key, self.author), (REWORK, self.editor, "a"))
+                self.assertEqual(shown(), [Notification.REWORK_REQUESTED])
+                act(obj, (SUBMIT, self.author))
+                self.assertEqual(shown(), [])
+                act(obj, (REWORK, self.editor, "b"))
+                self.assertEqual(shown(), [Notification.REWORK_REQUESTED], "only the newest result counts")
+                act(obj, (SUBMIT, self.author), (APPROVE, self.editor))
+                self.assertEqual(shown(), [Notification.REVIEW_APPROVED])
+                act(obj, (PUBLISH, self.author))
+                self.assertEqual(shown(), [])
+
+    def test_result_about_deleted_content_stays_until_acknowledged(self):
+        obj = act(make_submitted("guides", self.author), (APPROVE, self.editor))
+        type(obj)._default_manager.filter(pk=obj.pk).delete()
+        page = self.as_author.get(reverse("studio:dashboard"))
+        self.assertContains(page, "New review results")
+        self.assertContains(page, 'data-count="1"')
 
     def test_nobody_reads_or_clears_foreign_notifications(self):
         decide(self.as_editor, make_submitted("guides", self.author), "rework", "Private words")
@@ -412,7 +432,7 @@ class ReviewsFromBeforeTheStudioTests(WorkflowTestCase):
                 self.assertEqual(fresh(obj).status, "published")
 
     def test_open_review_is_bound_to_what_the_reviewer_sees(self):
-        for key in ("guides", "usecases", "comparisons"):
+        for key in ("guides", "usecases"):
             obj = self.make_legacy(key)
             with self.subTest(type=key):
                 decide(self.as_editor, obj, "approve")
@@ -444,5 +464,5 @@ class ReviewsFromBeforeTheStudioTests(WorkflowTestCase):
         before = [workflow_token(obj) for obj in legacy]
         output = StringIO()
         call_command("audit_review_bindings", stdout=output)
-        self.assertIn("4 to be submitted again", output.getvalue())
+        self.assertIn("3 to be submitted again", output.getvalue())
         self.assertEqual([workflow_token(fresh(obj)) for obj in legacy], before)

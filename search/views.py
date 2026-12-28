@@ -108,7 +108,7 @@ class SearchResultsView(SeoMixin, TemplateView):
         context = super().get_context_data(**kwargs)
         title = _("Search Mentoro AI")
         description = _(
-            "Find AI tools, guides, prompts, use cases, comparisons, and explained terms."
+            "Find AI tools, guides, prompts, use cases, and explained terms."
         )
         context["seo"] = self.build_seo(
             self.request,

@@ -14,11 +14,9 @@ from dataclasses import field as dataclass_field
 from django.contrib.auth import get_user_model
 from parler.utils.context import switch_language
 
-from compare.models import Comparison
 from core.models.editorial import EditorialWorkflowMixin
 from guides.models import Guide
 from prompts.models import Prompt
-from search.adapters.comparisons import ComparisonSearchAdapter
 from search.adapters.guides import GuideSearchAdapter
 from search.adapters.prompts import PromptSearchAdapter
 from search.adapters.usecases import UseCaseSearchAdapter
@@ -80,22 +78,9 @@ ADAPTER_SPECS: tuple[AdapterSpec, ...] = (
         review_with_live_revision_is_public=True,
         required_extra={"persona": ""},
     ),
-    AdapterSpec(
-        name="comparison",
-        adapter_class=ComparisonSearchAdapter,
-        model=Comparison,
-        kind=SearchResultKind.COMPARISON,
-        url_prefix="compare",
-        text_fields=("intro", "body"),
-        # Beta 11.9 moved ComparisonQuerySet.visible_in_language() from
-        # published() to visible_on_site(), matching guide, prompt and use
-        # case. The widened branch additionally requires a published entry
-        # snapshot, which the real publish() in this module writes.
-        review_with_live_revision_is_public=True,
-    ),
 )
 
-#: The three adapters this slice introduces.
+#: The adapters this slice introduces.
 NEW_ADAPTER_SPECS = tuple(spec for spec in ADAPTER_SPECS if spec.name != "guide")
 
 

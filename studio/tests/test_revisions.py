@@ -8,7 +8,6 @@ from django.utils import translation
 from taggit.models import Tag
 
 from catalog.models import Category
-from compare.models import ComparisonToolEntry
 from core.editorial_content import editing
 from core.editorial_payload import build_editorial_payload, translated_field_names
 from core.editorial_revisions import history, payload_from_version, unrecorded_parts
@@ -73,9 +72,6 @@ class RestoreTests(RevisionTestCase):
                     self.assertEqual([text_of(s, "de").title for s in obj.sections.order_by("order")],
                                      ["Section 1 de", "Section 2 de"])
                     self.assertEqual(obj.sections.first().items.count(), 1)
-                if key == "comparisons":
-                    self.assertEqual([text_of(e).label for e in obj.tool_entries.order_by("position")],
-                                     ["Label 0 en", "Label 1 en"])
 
     def test_restoring_never_changes_what_is_public_or_whose_it_is(self):
         """An old revision stores status, author and live data as well. None
@@ -155,11 +151,7 @@ class ExactRestoreTests(RevisionTestCase):
                 add_text(item, "en", title="Later link", teaser="")
                 draft.is_starter = True
                 draft.categories.add(Category.objects.create())
-            if hasattr(draft, "tool_entries"):
-                entry = ComparisonToolEntry.objects.create(comparison=draft, tool=make_tool(), position=7)
-                add_text(entry, "en", label="Later entry", summary="")
-            else:
-                draft.tools.add(make_tool())
+            draft.tools.add(make_tool())
             if hasattr(draft, "tags"):
                 draft.tags.add("later")
 
@@ -172,11 +164,9 @@ class ExactRestoreTests(RevisionTestCase):
     def test_everything_removed_later_is_back_in_its_old_order(self):
         def empty(draft):
             text_of(draft, "de").delete()
-            for name in ("sections", "tool_entries"):
-                if hasattr(draft, name):
-                    getattr(draft, name).all().delete()
-            if not hasattr(draft, "tool_entries"):
-                draft.tools.clear()
+            if hasattr(draft, "sections"):
+                draft.sections.all().delete()
+            draft.tools.clear()
             if hasattr(draft, "tags"):
                 draft.tags.clear()
 
@@ -189,8 +179,6 @@ class ExactRestoreTests(RevisionTestCase):
             with self.subTest(type=key):
                 before = self.restore_first(obj, empty)
                 self.assertEqual(before, self.content_of(obj))
-                if key == "comparisons":
-                    self.assertEqual([entry.tool for entry in fresh(obj).tool_entries.order_by("position")], list(tools))
 
     def test_reordering_is_undone(self):
         def reverse_order(draft):
@@ -204,11 +192,9 @@ class ExactRestoreTests(RevisionTestCase):
 
     def test_deliberately_empty_parts_are_restored_as_empty(self):
         guide = make_content("guides", self.author, children=False)
-        comparison = make_content("comparisons", self.author, children=False)
         prompt = make_content("prompts", self.author)
         for obj, change in (
             (guide, lambda draft: add_text(GuideSection.objects.create(guide=draft, order=0), "en", title="New", body="")),
-            (comparison, lambda draft: ComparisonToolEntry.objects.create(comparison=draft, tool=make_tool(), position=0)),
             (prompt, lambda draft: draft.tags.set(["new"])),
         ):
             version = history(obj).first()
@@ -231,13 +217,11 @@ class ExactRestoreTests(RevisionTestCase):
 
     def test_parts_an_old_revision_never_recorded_are_kept_and_named(self):
         everything = ("review_payload_fingerprint", "live_structure")
-        section_text, entry_text = GuideSection._parler_meta.root_model, ComparisonToolEntry._parler_meta.root_model
+        section_text = GuideSection._parler_meta.root_model
         item_text = GuideItem._parler_meta.root_model
         cases = (
             ("guides", (GuideSection, section_text, GuideItem, item_text), "sections and links"),
             ("guides", (section_text, GuideItem, item_text), "links in sections"),
-            ("comparisons", (ComparisonToolEntry, entry_text), "compared tools"),
-            ("comparisons", (entry_text,), "texts of sections and compared tools"),
         )
         for key, missing, notice in cases:
             obj = make_content(key, self.author)
@@ -269,27 +253,24 @@ class ExactRestoreTests(RevisionTestCase):
             item = session.obj.sections.first().items.first()
             item.url, item.content_object = "", gone
             item.save()
-        comparison = make_content("comparisons", self.author, tools=(gone, stays))
         prompt = make_content("prompts", self.author)
         with editing(prompt, actor=self.author, comment="setup") as session:
             session.obj.tags.set(["gone", "renamed"])
-        versions = {obj: history(obj).first() for obj in (guide, comparison, prompt)}
+        versions = {obj: history(obj).first() for obj in (guide, prompt)}
         for obj in versions:
             edit(self.client, obj, title="Newer")
-        ComparisonToolEntry.objects.filter(tool=gone).delete()
         gone.delete()
         category.delete()
         Tag.objects.get(name="gone").delete()
         Tag.objects.filter(name="renamed").update(name="new name")
 
-        for obj, notices in ((guide, ("1 tool", "1 category", "1 linked page")), (comparison, ("1 tool",)), (prompt, ("1 tag",))):
+        for obj, notices in ((guide, ("1 tool", "1 category", "1 linked page")), (prompt, ("1 tag",))):
             page = self.client.get(url_for("content_version", obj, versions[obj].pk))
             for notice in notices:
                 self.assertContains(page, notice)
             self.assertEqual(self.restore(self.client, obj, versions[obj]).status_code, 302)
             self.assertEqual(text_of(obj).title, "First title en")
         self.assertEqual(list(guide.tools.all()), [stays])
-        self.assertEqual([entry.tool for entry in comparison.tool_entries.all()], [stays])
         self.assertEqual(list(fresh(prompt).tags.names()), ["new name"])
         self.assertEqual(self.client.get(url_for("content_edit", guide)).status_code, 200)
 
@@ -359,8 +340,6 @@ class DeleteAndRecoverTests(RevisionTestCase):
                 self.assertEqual(text_of(recovered, "de").title, "First title de")
                 if key == "guides":
                     self.assertEqual(recovered.sections.count(), 2)
-                if key == "comparisons":
-                    self.assertEqual(recovered.tool_entries.count(), 2)
                 self.assertEqual(self.client_class().get(public).status_code, 404)
                 self.assertEqual(self.client.post(link).status_code, 404, "only once")
 

@@ -1,6 +1,6 @@
 """
 Beta 8.9/8.9a: get_latest_items() ("Aktuelle Inhalte" on the homepage) must
-be language-safe for all four editorial content types. Prompts/Comparisons
+be language-safe for all editorial content types. Prompts
 were hardened in Beta 8.9; Guides/UseCases were confirmed via empirical
 testing in Beta 8.9a to leak EN-only content onto the DE homepage (and vice
 versa) under their previous .published manager (ambient-language
@@ -21,7 +21,6 @@ from django.utils.translation import get_language
 from parler.utils.context import switch_language
 
 from catalog.models import Tool
-from compare.models import Comparison
 from core.models.editorial import EditorialWorkflowMixin
 from core.services import get_latest_items
 from guides.models import Guide
@@ -36,15 +35,6 @@ def make_prompt(*, slug, languages=("en",), status=EditorialWorkflowMixin.STATUS
     for lang in languages:
         p.create_translation(lang, title=f"Prompt {slug}", intro="i", body="b", slug=f"{slug}-{lang}")
     return p
-
-
-def make_comparison(*, slug, languages=("en",), status=EditorialWorkflowMixin.STATUS_PUBLISHED, published_at=None):
-    if published_at is None and status == EditorialWorkflowMixin.STATUS_PUBLISHED:
-        published_at = timezone.now()
-    c = Comparison.objects.create(status=status, published_at=published_at)
-    for lang in languages:
-        c.create_translation(lang, title=f"Comparison {slug}", intro="i", body="b", slug=f"{slug}-{lang}")
-    return c
 
 
 def make_guide(*, slug, languages=("en",), status=EditorialWorkflowMixin.STATUS_PUBLISHED, published_at=None):
@@ -96,27 +86,6 @@ class LatestContentPromptLanguageTests(TestCase):
         items = get_latest_items(limit=20, language_code="en")
         prompt_items = [i for i in items if i["badge"] == "Prompt"]
         for item in prompt_items:
-            resp = self.client.get(item["url"])
-            self.assertEqual(resp.status_code, 200)
-
-
-class LatestContentComparisonLanguageTests(TestCase):
-    def test_en_only_comparison_absent_from_german_latest_items(self):
-        make_comparison(slug="en-only-cmp-latest", languages=("en",))
-        items = get_latest_items(limit=20, language_code="de")
-        self.assertFalse(any(i["badge"] == "Comparison" and "en-only-cmp-latest" in i["url"] for i in items))
-
-    def test_de_only_comparison_absent_from_english_latest_items(self):
-        make_comparison(slug="de-only-cmp-latest", languages=("de",))
-        items = get_latest_items(limit=20, language_code="en")
-        self.assertFalse(any(i["badge"] == "Comparison" and "de-only-cmp-latest" in i["url"] for i in items))
-
-    def test_all_comparison_links_in_latest_items_are_reachable(self):
-        for i in range(5):
-            make_comparison(slug=f"cmp-reach-{i}", languages=("en",))
-        items = get_latest_items(limit=20, language_code="en")
-        cmp_items = [i for i in items if i["badge"] == "Comparison"]
-        for item in cmp_items:
             resp = self.client.get(item["url"])
             self.assertEqual(resp.status_code, 200)
 
@@ -231,7 +200,6 @@ class LatestContentNoDuplicatesTests(TestCase):
     def test_no_duplicate_items_by_type_and_slug(self):
         for i in range(6):
             make_prompt(slug=f"noDup-{i}", languages=("en",))
-            make_comparison(slug=f"noDupC-{i}", languages=("en",))
             make_guide(slug=f"noDupG-{i}", languages=("en",))
             make_usecase(slug=f"noDupU-{i}", languages=("en",))
         items = get_latest_items(limit=20, language_code="en")
@@ -285,7 +253,7 @@ class ToolsFallbackPreservedOnHomepageTests(TestCase):
 class LatestContentEnglishGermanIsolationTests(TestCase):
     def test_homepage_shows_different_latest_content_per_language(self):
         make_prompt(slug="only-en-home", languages=("en",))
-        make_comparison(slug="only-de-home", languages=("de",))
+        make_guide(slug="only-de-home", languages=("de",))
 
         resp_en = self.client.get("/en/")
         resp_de = self.client.get("/de/")
@@ -311,15 +279,13 @@ class LatestContentMixAndLimitPreservedTests(TestCase):
             make_guide(slug=f"mix-guide-{i}", languages=("en",))
             make_prompt(slug=f"mix-prompt-{i}", languages=("en",))
             make_usecase(slug=f"mix-uc-{i}", languages=("en",))
-            make_comparison(slug=f"mix-cmp-{i}", languages=("en",))
         items = get_latest_items(language_code="en")
         self.assertLessEqual(len(items), 6)
 
-    def test_all_four_types_can_still_appear_together(self):
+    def test_all_types_can_still_appear_together(self):
         make_guide(slug="mix-check-guide", languages=("en",))
         make_prompt(slug="mix-check-prompt", languages=("en",))
         make_usecase(slug="mix-check-uc", languages=("en",))
-        make_comparison(slug="mix-check-cmp", languages=("en",))
         items = get_latest_items(limit=10, language_code="en")
         badges = {i["badge"] for i in items}
-        self.assertEqual(badges, {"Guide", "Prompt", "Usecase", "Comparison"})
+        self.assertEqual(badges, {"Guide", "Prompt", "Usecase"})

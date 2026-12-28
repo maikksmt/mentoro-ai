@@ -2,7 +2,7 @@
 
 They play what people do in a real browser: readers find and copy, an author
 writes, an editor reviews, an administrator looks after tools and categories.
-`readers.js`, `flows.js`, `blueprints.js` and `editing.js` check it,
+`readers.js`, `prompt-studio.js`, `flows.js`, `blueprints.js` and `editing.js` check it,
 `screenshots.js` takes pictures for a design review.
 
 ## Running
@@ -17,7 +17,7 @@ npm install --no-save playwright && npx playwright install chromium
 global installation works too: `export NODE_PATH=$(npm root -g)`.)
 
 ```bash
-e2e/run.sh                              # all flows, about three minutes
+e2e/run.sh                              # all flows, about four minutes
 e2e/run.sh flows "readers editing"      # only some parts
 E2E_BROWSER=firefox e2e/run.sh          # another engine: firefox or webkit
 e2e/run.sh screenshots /tmp/pictures    # the pictures; add names to take only some
@@ -35,7 +35,14 @@ adds long and varied content, among it a guide with all 17 blueprints.
 On GitHub, `.github/workflows/browsers.yml` runs all parts with Chromium, Firefox
 and WebKit for every pull request to `dev`.
 
+`e2e/rehearse-release.sh` is not one of them: it carries out
+[the release procedure](../docs/RELEASE_PROMPT_STUDIO.md) with the demo data and makes
+its steps fail.
+
 ## The flows
+
+82 for each browser: 21 readers, 27 Prompt Studio, 15 editorial cycle, 10
+blueprints, 9 long texts. The lists below sum them up.
 
 Readers (`readers.js`):
 
@@ -46,7 +53,26 @@ Readers (`readers.js`):
 5. Language and colours are switched and stay; the open language list hides
    nothing and works with keyboard and touch
 6. The menu on a phone with the keyboard; a message blocks nothing
-7. 17 pages at 320 to 1920 pixels; reading without JavaScript
+7. 18 pages at 320 to 1920 pixels; reading without JavaScript
+
+Prompt Studio (`prompt-studio.js`; add words of a flow's name to run only that one,
+`node e2e/prompt-studio.js "variables"`, against `e2e/run.sh serve`):
+
+1. From a task to a prompt; a hint is changed, applied, taken back, hidden
+2. A pasted prompt is revised beside its original; order for an agent
+3. Variables, export and import, tool and model, change of the area of use
+4. A published template becomes a private copy; test note, new version, order
+   for another AI
+5. Nothing typed leaves the browser or is stored unasked; storing and deleting
+6. Damaged and hostile files; no clipboard, no storage; leaving the page
+7. Other public pages with analytics allowed, and other tabs, find no readable
+   prompt; a page that opened the editor cannot reach into it
+8. Deleting that fails is not reported as done; a deleted project does not come
+   back from another tab; two tabs with the same project keep both states
+9. Full lists and texts that were not applied yet are never lost silently
+7. Keyboard, names and references, phone, 320 to 1440 pixels, both themes, large
+   text, less motion, no JavaScript
+8. Filter by tool, prompts on tool pages, menu, former comparison addresses
 
 Long texts and reference data (`editing.js`):
 
@@ -83,5 +109,8 @@ Blueprints (`blueprints.js`):
 8. The same blocks in editor, preview, review and on the site
 9. 1280, 820, 390 and 320 pixels; contrast in both themes
 10. An image without a description is held back, a decorative one is not
+
+Requests to Google are answered by the tests themselves, so that they never show
+up in the statistics of the site.
 
 Every flow also fails when the author's browser console reports an error.

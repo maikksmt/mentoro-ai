@@ -20,7 +20,6 @@ from django.utils import timezone, translation
 from parler.utils.context import switch_language
 
 from catalog.models import Tool
-from compare.models import Comparison
 from core.models.editorial import EditorialWorkflowMixin
 from guides.models import Guide
 from prompts.models import Prompt
@@ -96,13 +95,6 @@ class EditorialCardStructureTests(TestCase):
                 cls.usecase.persona = "Busy freelancer"
                 cls.usecase.save()
 
-            cls.comparison = Comparison.objects.create(
-                status=EditorialWorkflowMixin.STATUS_PUBLISHED, published_at=timezone.now()
-            )
-            cls.comparison.create_translation(
-                "en", title="EC Comparison", intro="Comparison intro", body="b", slug="ec-comparison-en"
-            )
-            cls.comparison.tools.add(cls.tool)
 
     def _cards_on(self, path):
         resp = self.client.get(path)
@@ -113,7 +105,7 @@ class EditorialCardStructureTests(TestCase):
         return cards
 
     def test_list_pages_render_the_shared_card_structure(self):
-        for path in ("/en/guides/", "/en/prompts/", "/en/usecases/", "/en/compare/"):
+        for path in ("/en/guides/", "/en/prompts/", "/en/usecases/"):
             with self.subTest(path=path):
                 self._cards_on(path)
 
@@ -121,7 +113,7 @@ class EditorialCardStructureTests(TestCase):
         self._cards_on("/en/")
 
     def test_no_nested_interactive_elements_in_any_card(self):
-        for path in ("/en/guides/", "/en/prompts/", "/en/usecases/", "/en/compare/", "/en/"):
+        for path in ("/en/guides/", "/en/prompts/", "/en/usecases/", "/en/"):
             for card in self._cards_on(path):
                 with self.subTest(path=path):
                     self.assertNotIn("<button", card)
@@ -131,7 +123,7 @@ class EditorialCardStructureTests(TestCase):
                     )
 
     def test_no_role_button_or_aria_pressed_on_card_links(self):
-        for path in ("/en/guides/", "/en/prompts/", "/en/usecases/", "/en/compare/", "/en/"):
+        for path in ("/en/guides/", "/en/prompts/", "/en/usecases/", "/en/"):
             for card in self._cards_on(path):
                 with self.subTest(path=path):
                     self.assertNotIn("role=\"button\"", card)
@@ -179,12 +171,6 @@ class EditorialCardStructureTests(TestCase):
         html = self.client.get("/en/usecases/").content.decode()
         card = next(c for c in _extract_cards(html) if "EC Usecase" in c)
         self.assertIn("Busy freelancer", card)
-
-    def test_involved_tools_survive_on_the_comparison_card(self):
-        html = self.client.get("/en/compare/").content.decode()
-        card = next(c for c in _extract_cards(html) if "EC Comparison" in c)
-        self.assertIn("EC Tool", card)
-        self.assertIn(f'/en/catalog/{self.tool.slug}/', card)
 
     def test_tool_catalog_cards_are_unaffected(self):
         """Tool cards are an explicitly separate card family and must not

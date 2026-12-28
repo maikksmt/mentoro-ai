@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test prompt_studio/tests/js/*.test.mjs",
     "dev": "tailwindcss -i ./assets/css/input.css -o ./static/css/output.css --watch",
     "build": "NODE_ENV=production tailwindcss -i ./assets/css/input.css -o ./static/css/output.css --minify",
     "vendor": "node scripts/vendor_tinymce.mjs",

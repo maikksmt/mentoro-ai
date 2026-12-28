@@ -14,6 +14,7 @@ from studio.tests.helpers import (
     form_data,
     make_content,
     make_people,
+    make_stored_comparison,
     make_tool,
     make_user,
     signed_in,
@@ -131,7 +132,7 @@ class ToolTests(ReferenceTestCase):
 
     def test_tool_used_in_a_comparison_cannot_be_deleted(self):
         tool = make_tool()
-        make_content("comparisons", self.author, tools=[tool], title="Uses it")
+        make_stored_comparison(self.author, tools=[tool], title="Uses it")
         url = reverse("studio:tools_delete", args=(tool.pk,))
         self.assertContains(self.client.get(url), "Uses it")
         self.assertRedirects(self.client.post(url), url)

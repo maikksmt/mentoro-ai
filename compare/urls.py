@@ -1,10 +1,11 @@
 from django.urls import path
 
-from .views import ComparisonDetailView, ComparisonListView
+from .views import comparison_gone
 
 app_name = "compare"
 
+# The names stay: stored comparisons still build their former address.
 urlpatterns = [
-    path("", ComparisonListView.as_view(), name="index"),
-    path("<slug:slug>/", ComparisonDetailView.as_view(), name="detail"),
+    path("", comparison_gone, name="index"),
+    path("<slug:slug>/", comparison_gone, name="detail"),
 ]

@@ -7,14 +7,24 @@ notification, and no calling surface can forget it.
 """
 from __future__ import annotations
 
+from django.apps import apps
 from django.contrib.contenttypes.models import ContentType
+from django.db.models import Exists, OuterRef, Q
 from django.utils import timezone
 
+from core.models.editorial import EditorialWorkflowMixin
 from core.models.notifications import EditorialWorkflowNotification
 
 _EVENTS = {
     "approve": EditorialWorkflowNotification.REVIEW_APPROVED,
     "request_rework": EditorialWorkflowNotification.REWORK_REQUESTED,
+}
+
+#: The status a result leads to. Once the content has another one, it was
+#: published, submitted again, edited or archived: the result is settled.
+_OPEN_STATUS = {
+    EditorialWorkflowNotification.REVIEW_APPROVED: EditorialWorkflowMixin.STATUS_APPROVED,
+    EditorialWorkflowNotification.REWORK_REQUESTED: EditorialWorkflowMixin.STATUS_REWORK,
 }
 
 
@@ -44,10 +54,35 @@ def notify_review_result(obj, *, transition: str, actor) -> None:
     )
 
 
-def unread_notifications(user):
+def _unread(user):
     return EditorialWorkflowNotification.objects.filter(recipient=user, read_at=None)
+
+
+def unread_notifications(user):
+    """
+    Unread results that still leave the author something to do.
+
+    Compared with the content's current status instead of being marked as read
+    by each action, so entries from before this rule are covered as well. Only
+    the newest result per content counts. Results about deleted content stay
+    until they are acknowledged.
+    """
+    newer = EditorialWorkflowNotification.objects.filter(
+        recipient=user,
+        content_type=OuterRef("content_type"),
+        object_id=OuterRef("object_id"),
+        pk__gt=OuterRef("pk"),
+    )
+    entries = _unread(user).exclude(Exists(newer))
+    models = [model for model in apps.get_models() if issubclass(model, EditorialWorkflowMixin)]
+    for model, content_type in ContentType.objects.get_for_models(*models).items():
+        content = model._default_manager.filter(pk=OuterRef("object_id"))
+        for event_type, status in _OPEN_STATUS.items():
+            settled = Exists(content.exclude(status=status))
+            entries = entries.exclude(Q(settled, content_type=content_type, event_type=event_type))
+    return entries
 
 
 def acknowledge(user, ids) -> int:
     """Mark ``ids`` as read - silently limited to the user's own entries."""
-    return unread_notifications(user).filter(pk__in=ids).update(read_at=timezone.now())
+    return _unread(user).filter(pk__in=ids).update(read_at=timezone.now())

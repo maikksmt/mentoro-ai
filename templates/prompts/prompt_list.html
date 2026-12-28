@@ -2,19 +2,52 @@
 {% load richtext i18n prompt_author %}
 {% block content %}
     {% include "partials/breadcrumbs.html" %}
-    {% trans "Prompts" as page_title %}
-    {% trans "Templates that significantly improve your AI responses." as page_lead %}
-    {% include "partials/_page_head.html" with kind="prompt" title=page_title lead=page_lead %}
+    {% trans "Prompt templates" as page_title %}
+    {% trans "Ready-made prompts to copy, or to adapt in the Prompt Studio." as page_lead %}
+    {% include "partials/_prompt_studio_nav.html" with area="templates" title=page_title lead=page_lead %}
+
+    {% if tools or tool_slug %}
+        <search class="catalog-filter-panel">
+            <form method="get" class="catalog-filter-grid">
+                <div class="catalog-filter-field catalog-filter-field-search">
+                    <label for="prompt-tool" class="catalog-filter-label">{% trans "Recommended AI tool" %}</label>
+                    <select id="prompt-tool" name="tool" class="select w-full" aria-describedby="prompt-tool-help">
+                        <option value="">{% trans "All AI tools" %}</option>
+                        {% for option in tools %}
+                            <option value="{{ option.slug }}"{% if option == active_tool %} selected{% endif %}>{{ option.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="catalog-filter-actions">
+                    <button class="btn btn-primary">{% trans "Filter" %}</button>
+                    {% if tool_slug %}
+                        <a href="." class="btn btn-ghost touch-target">{% trans "Reset" %}</a>
+                    {% endif %}
+                </div>
+            </form>
+            <p id="prompt-tool-help" class="field-help">{% trans "An editorial recommendation. Most prompts also work with other tools." %}</p>
+        </search>
+    {% endif %}
+    {% if active_tool %}
+        <p class="catalog-results-summary">
+            {% blocktrans count counter=page_obj.paginator.count %}{{ counter }} template{% plural %}{{ counter }} templates{% endblocktrans %} · {{ active_tool.name }}
+        </p>
+    {% endif %}
     <h2 class="sr-only">{% trans "All entries" %}</h2>
     <div class="card-grid">
         {% for obj in object_list %}
             {% include "partials/_editorial_card.html" with url=obj.get_absolute_url title=obj.display_title kind="prompt" date=obj.public_updated_at author_uses_snapshot=True author_display_name=obj|resolve_prompt_author intro=obj.display_intro|default:obj.display_body %}
         {% empty %}
             <div class="empty-state">
-                <span>{% trans "No published prompts found." %}</span>
+                {% if tool_slug %}
+                    <p>{% trans "There are no templates for this tool." %}</p>
+                    <a href="." class="btn btn-outline">{% trans "Show all templates" %}</a>
+                {% else %}
+                    <p>{% trans "No published prompts found." %}</p>
+                {% endif %}
             </div>
         {% endfor %}
     </div>
 
-    {% include "partials/pagination.html" %}
+    {% include "partials/pagination.html" with tool=active_tool.slug %}
 {% endblock %}

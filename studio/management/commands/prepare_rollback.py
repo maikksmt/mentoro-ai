@@ -18,7 +18,7 @@ from core.editorial_revisions import (
     draft_differs_from_published,
     reset_draft_to_published,
 )
-from studio.content_types import CONTENT_TYPES
+from studio.content_types import STORED_MODELS
 
 
 class Command(BaseCommand):
@@ -30,17 +30,17 @@ class Command(BaseCommand):
     @transaction.atomic
     def handle(self, *, apply, **options):
         total = 0
-        for spec in CONTENT_TYPES:
-            for obj in spec.model._default_manager.visible_on_site().order_by("pk"):
+        for key, model in STORED_MODELS.items():
+            for obj in model._default_manager.visible_on_site().order_by("pk"):
                 if not obj.live_i18n or not draft_differs_from_published(obj):
                     continue
                 total += 1
-                self.stdout.write(f"{spec.key} {obj.pk}: {obj.status}, author {obj.author_id}")
+                self.stdout.write(f"{key} {obj.pk}: {obj.status}, author {obj.author_id}")
                 if apply:
                     reset_draft_to_published(obj)
             if apply:
                 # The old release does not update this snapshot. Left in place it
                 # would be outdated when the new release comes back; without it,
                 # the current rows count, which now are the published ones.
-                spec.model._default_manager.order_by().update(live_structure=None)
+                model._default_manager.order_by().update(live_structure=None)
         self.stdout.write(f"{total} {'reset' if apply else 'to reset (nothing changed, use --apply)'}.")

@@ -12,7 +12,6 @@ from unittest.mock import patch
 from django.db import connection
 from django.test import SimpleTestCase, TestCase
 
-from search.adapters.comparisons import ComparisonSearchAdapter
 from search.adapters.guides import GuideSearchAdapter
 from search.adapters.prompts import PromptSearchAdapter
 from search.adapters.tools import ToolSearchAdapter
@@ -25,7 +24,6 @@ ADAPTER_CLASSES = (
     GuideSearchAdapter,
     PromptSearchAdapter,
     UseCaseSearchAdapter,
-    ComparisonSearchAdapter,
     ToolSearchAdapter,
 )
 
