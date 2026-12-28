@@ -8,7 +8,13 @@ from django.utils.translation import gettext as _
 from django.views.generic import DetailView, ListView
 
 from core.live_structure import public_tools
-from core.seo.utils import absolute_url, get_og_image, localized_alternates, seo_text
+from core.seo import schema
+from core.seo.utils import (
+    absolute_url,
+    get_og_image,
+    localized_alternates,
+    seo_description,
+)
 from core.services import related_prompts, to_teaser_item
 from core.views import SeoMixin
 
@@ -52,6 +58,10 @@ class PromptListView(SeoMixin, ListView):
         alts = localized_alternates(self.request, "prompts:list")
         title = _("AI prompts · MentoroAI")
         description = _("Browse ready-made AI prompts for writing, coding, learning, marketing and more.")
+        ctx["crumbs"] = [
+            ("Prompt Studio", reverse("prompt_studio:workspace")),
+            (_("Templates"), self.request.path),
+        ]
         ctx["seo"] = self.build_seo(
             self.request,
             title=title,
@@ -60,22 +70,16 @@ class PromptListView(SeoMixin, ListView):
             canonical=canonical,
             alternates=alts,
             og_image=get_og_image(),
-            json_ld={
-                "@context": "https://schema.org",
-                "@type": "CollectionPage",
-                "name": title,
-                "description": description,
-                "url": canonical,
-                "inLanguage": lang,
-            },
+            crumbs=ctx["crumbs"],
+            json_ld=schema.collection(
+                title=title, description=description, url=canonical, language=lang,
+                items=[(row.display_title, row.get_absolute_url(language=lang)) for row in ctx["object_list"]],
+                start=ctx["page_obj"].start_index(),
+            ),
         )
         ctx["tools"] = self.tools
         ctx["tool_slug"] = self.tool_slug
         ctx["active_tool"] = self.active_tool
-        ctx["crumbs"] = [
-            ("Prompt Studio", reverse("prompt_studio:workspace")),
-            (_("Templates"), self.request.path),
-        ]
         return ctx
 
 
@@ -107,7 +111,7 @@ class PromptDetailView(SeoMixin, DetailView):
         title = obj.display_title or obj.title
         # Live values: the raw fields would show an unpublished draft here.
         desc_source = obj.display_intro or obj.display_body or title
-        desc = seo_text(desc_source)[:155]
+        desc = seo_description(desc_source)
         canonical = absolute_url(self.request.path)
         og_img = getattr(obj, "hero_image_url", None)
         # Beta 11.11C4F: the public author name comes exclusively from the
@@ -122,20 +126,31 @@ class PromptDetailView(SeoMixin, DetailView):
         json_ld = {
             "@context": "https://schema.org",
             "@type": "CreativeWork",
+            "@id": f"{canonical}#prompt",
             "name": title,
             "description": desc,
             "url": canonical,
             "inLanguage": lang,
             "mainEntityOfPage": canonical,
+            "isPartOf": schema.website(),
+            "publisher": schema.publisher(),
+            **schema.person(author_name),
+            **schema.dates(obj),
         }
         if og_img:
             json_ld["image"] = [og_img]
 
+        ctx["crumbs"] = [
+            (_("Prompt templates"), reverse("prompts:list")),
+            (obj.display_title or _("Prompt"), self.request.path),
+        ]
         ctx["seo"] = self.build_seo(
             self.request,
             title=title,
             description=desc,
+            published=obj.published_at,
             date=obj.public_updated_at,
+            crumbs=ctx["crumbs"],
             author=author_name,
             og_type="article",
             canonical=canonical,
@@ -168,10 +183,6 @@ class PromptDetailView(SeoMixin, DetailView):
         slug = self.kwargs["slug"]
         ctx["workspace_url"] = f"{reverse('prompt_studio:workspace')}?template={slug}"
 
-        ctx["crumbs"] = [
-            (_("Prompt templates"), reverse("prompts:list")),
-            (obj.display_title or _("Prompt"), self.request.path),
-        ]
         return ctx
 
 

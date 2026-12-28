@@ -3,13 +3,6 @@
 
 {% block title %}<title>{% trans "Signup" %} – MentoroAI</title>{% endblock %}
 
-{% block meta_core %}
-    {{ block.super }}
-    <meta name="robots" content="noindex,follow">
-    {% with canonical=request.build_absolute_uri %}{% with seo_canonical=canonical %}{% endwith %}{% endwith %}
-    <meta name="description" content="{% trans 'Signup for MentoroAI.' %}">
-{% endblock %}
-
 {% block content %}
     <div class="form-page">
         <div class="mb-6">

@@ -335,8 +335,7 @@ const flows = [
         await store(page);
         assert(seen.length > 5);
         const foreign = seen.map(entry => (entry.startsWith('[') ? JSON.parse(entry)[1] : entry)).filter(url => !/^(blob|data):/.test(url) && !url.startsWith(BASE));
-        // Two pinned scripts every page loads, and nothing else.
-        assert.deepEqual(foreign.filter(url => !/^https:\/\/(cdn\.jsdelivr\.net\/npm\/htmx\.org@|cdn\.kiprotect\.com\/klaro\/)[^?#]*$/.test(url)), []);
+        assert.deepEqual(foreign, []);
         assert.deepEqual(seen.filter(entry => !/^\["GET"/.test(entry)), []);
         await follow(page, page.locator('.ps-nav a', {hasText: 'Vorlagen'}));
         assert.equal(path(page), '/de/prompts/');

@@ -306,7 +306,8 @@ This was tried with `39c4da6` against data edited in the Studio.
 
 `/ops/seo-check/` is a technical page. It now asks for technical admin access (the
 same rule as the Django Admin) instead of `is_staff` alone, so authors and editors
-with a leftover flag stay out.
+with a leftover flag stay out. What it checks and the command for the whole site:
+[`SEO_GEO.md`](SEO_GEO.md).
 
 ### Before the next production release
 

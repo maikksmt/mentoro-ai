@@ -28,14 +28,7 @@ class AccountDashboardView(LoginRequiredMixin, SeoMixin, TemplateView):
             canonical=canonical,
             og_image=get_og_image(),
             alternates=None,
-            json_ld={
-                "@context": "https://schema.org",
-                "@type": "ProfilePage",
-                "name": title,
-                "description": description,
-                "url": canonical,
-                "inLanguage": getattr(self.request, "LANGUAGE_CODE", "en"),
-            },
+            robots="noindex,nofollow",
         )
 
         context["user_account_form"] = UserAccountForm(instance=self.request.user)

@@ -77,6 +77,17 @@
                 </section>
             {% endif %}
 
+            {% if tool_pages %}
+                <section class="detail-section" aria-labelledby="tool-pages-title">
+                    <h2 id="tool-pages-title" class="section-title">{% trans "Guides and use cases with this tool" %}</h2>
+                    <div class="card-grid">
+                        {% for item in tool_pages %}
+                            {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.kind date=item.date intro=item.teaser tools=None %}
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+
             {% if related_tools %}
                 <section class="detail-section">
                     <h2 class="section-title">{% trans "Similar tools" %}</h2>

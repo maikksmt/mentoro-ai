@@ -1,10 +1,6 @@
 {% extends "base.html" %}
 {% load i18n %}
 
-{% block seo_title %}
-    <title>{% trans "Privacy Policy – MentoroAI" %}</title>
-{% endblock %}
-
 {% block content %}
     <section class="prose max-w-3xl mx-auto py-4">
         <h1>{% trans "Privacy Policy" %}</h1>
@@ -269,7 +265,7 @@
                 Technically necessary cookies include in particular session and security cookies
                 (such as "sessionid" and "csrftoken") as well as cookies required for navigation,
                 language selection and consent management (for example "django_language",
-                "htmx-current-path-for-history" and "CookieConsent").
+                "htmx-current-path-for-history" and "klaro").
                 Your selected light or dark theme is not stored in a cookie but locally in your
                 browser via localStorage (key "mentoroai-theme") and is not transmitted to us.
                 Details on the individual cookies, their purposes, categories and storage periods
@@ -313,17 +309,16 @@
             {% blocktrans %}
                 We use Google Tag Manager to manage and deploy website tags (e.g., Google Analytics).
                 Google Tag Manager itself does not typically set cookies and does not create user profiles.
-                When loading the Tag Manager, technical information (such as IP address and device information) may be transmitted to
-                Google.
-                The execution of non-essential tags is controlled by your consent via Klaro and Google Consent Mode v2.
+                We load it only after you have given your consent to the “Statistics” category in the Klaro dialog.
+                When it is loaded, technical information (such as IP address and device information) may be transmitted to
+                Google. Without your consent, no connection to Google Tag Manager is made.
+                If you withdraw your consent, it is no longer loaded from the next page you open.
             {% endblocktrans %}
         </p>
 
         <p>
             <strong>{% trans "Legal basis" %}:</strong>
-            {% blocktrans %}
-                The legal basis depends on the actual tag-loading configuration and the processing involved. Any non-essential access to your device requires consent under § 25 TDDDG; subsequent analytics processing is based on Art. 6(1)(a) GDPR. Technically necessary processing may be based on Art. 6(1)(f) GDPR if its requirements are satisfied.
-            {% endblocktrans %}
+            {% trans "Your consent under § 25(1) TDDDG for access to your device and under Art. 6(1)(a) GDPR for the processing of personal data." %}
         </p>
 
         <p>
@@ -339,11 +334,11 @@
                 If you give your consent to the “Statistics” category, we use Google Analytics 4 to analyze website usage.
                 We deploy Google Analytics 4 via Google Tag Manager.
                 Google Analytics 4 works with pseudonymized identifiers and does not store full IP addresses.
-                Google Consent Mode v2 ensures that no Analytics cookies are set before consent is given.
+                Before you give your consent, Google Analytics is not loaded, sets no cookies and receives no data.
             {% endblocktrans %}
         </p>
 
-        <p><strong>{% trans "Legal basis" %}:</strong> {% trans "Your consent under Art. 6(1)(a) GDPR." %}</p>
+        <p><strong>{% trans "Legal basis" %}:</strong> {% trans "Your consent under § 25(1) TDDDG for access to your device and under Art. 6(1)(a) GDPR for the processing of personal data." %}</p>
 
         <p>
             <strong>{% trans "Data transfer" %}:</strong>
@@ -443,8 +438,8 @@
 
 
         <h2>{% trans "Effective date" %}</h2>
-        <p>{% trans "This Privacy Policy was last substantively revised in October 2026." %}</p>
-        <p>Version 1.1</p>
+        <p>{% trans "This Privacy Policy was last substantively revised in December 2026." %}</p>
+        <p>Version 1.2</p>
 
     </section>
 {% endblock %}

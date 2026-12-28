@@ -1,4 +1,5 @@
 from django.test import TestCase
+from django.utils.translation import override
 from parler.utils.context import switch_language
 
 from catalog.models import Tool
@@ -26,8 +27,12 @@ class CatalogSitemapTests(TestCase):
             cls.p2.save()
 
     def test_items_include_tools(self):
-        sm = ToolSitemap()
-        items = list(sm.items())
+        with override("en"):
+            items = list(ToolSitemap().items())
         names = [t.name for t in items]
         self.assertIn("Visible One", names)
         self.assertIn("Visible Two", names)
+
+    def test_a_tool_without_a_german_text_is_not_in_the_german_sitemap(self):
+        with override("de"):
+            self.assertEqual(list(ToolSitemap().items()), [])

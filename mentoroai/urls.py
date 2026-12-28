@@ -3,32 +3,38 @@ from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseRedirect
+from django.templatetags.static import static as static_url
 from django.urls import include, path, re_path
 from django.views.generic import RedirectView, TemplateView
 from django.views.i18n import JavaScriptCatalog
 
 from accounts.views import AccountDashboardView
 from content.views.seo_check import seo_check_view
+from content.views.what_to_find import WhatToFindView
 from core.sitemaps import (
     AiHistorySitemap,
     GlossaryIndexSitemap,
     GlossaryTermSitemap,
     GuideSitemap,
     LegalSitemap,
+    OverviewSitemap,
     PromptSitemap,
     PromptStudioSitemap,
+    ToolCategorySitemap,
     ToolSitemap,
     UseCaseSitemap,
 )
 from core.views_i18n import ProjectCatalog, set_language_smart
 
 sitemaps = {
+    "overviews": OverviewSitemap,
     "guides": GuideSitemap,
     "prompt-studio": PromptStudioSitemap,
     "prompts": PromptSitemap,
     "usecases": UseCaseSitemap,
     "tools": ToolSitemap,
+    "tool-categories": ToolCategorySitemap,
     "ai-history": AiHistorySitemap,
     "glossary-index": GlossaryIndexSitemap,
     "glossary-terms": GlossaryTermSitemap,
@@ -45,7 +51,18 @@ urlpatterns = [
     path("health/", lambda request: HttpResponse("OK"), name="healthcheck"),
     path("robots.txt", TemplateView.as_view(template_name="robots.txt", content_type="text/plain", ),
          name="robots", ),
+    path("sitemap.xml", TemplateView.as_view(template_name="sitemap_index.xml", content_type="application/xml"),
+         name="sitemap-index"),
+    # Some crawlers ask for it here, whatever the pages say.
+    path("favicon.ico", lambda request: HttpResponseRedirect(static_url("img/favicon.ico")), name="favicon"),
 ]
+
+if settings.INDEXNOW_KEY:
+    # Proves that the key belongs to this website (docs/SEO_GEO.md).
+    urlpatterns += [
+        path(f"{settings.INDEXNOW_KEY}.txt",
+             lambda request: HttpResponse(settings.INDEXNOW_KEY, content_type="text/plain"), name="indexnow-key"),
+    ]
 
 urlpatterns += i18n_patterns(
     # Below the language prefix, so it speaks the language of the page.
@@ -60,7 +77,7 @@ urlpatterns += i18n_patterns(
     # Retired; answers 410
     path("compare/", include("compare.urls")),
     path("search/", include("search.urls", namespace="search")),
-    path("what-to-find/", TemplateView.as_view(template_name="content/what-to-find.html"), name="what-to-find"),
+    path("what-to-find/", WhatToFindView.as_view(), name="what-to-find"),
     path("newsletter/", include("newsletter.urls")),
     path("studio/", include("studio.urls", namespace="studio")),
     # Bookmarks and old links from before the Studio

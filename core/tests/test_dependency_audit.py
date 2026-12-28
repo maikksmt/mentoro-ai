@@ -1,5 +1,7 @@
 """The rules of scripts/audit_python.py, without asking the network."""
+import base64
 import datetime
+import hashlib
 import importlib.util
 import json
 import re
@@ -56,19 +58,23 @@ class AuditRulesTests(SimpleTestCase):
 
 
 class DeliveredScriptsTests(SimpleTestCase):
-    def test_scripts_from_other_hosts_have_a_checksum(self):
-        html = (Path(settings.BASE_DIR) / "templates/base.html").read_text(encoding="utf-8")
-        scripts = re.findall(r"<script[^>]*src=\"https://[^>]*>", html)
-        self.assertEqual(len(scripts), 2)
-        for tag in scripts:
-            with self.subTest(tag=tag):
-                self.assertRegex(tag, r'integrity="sha384-[\w+/=]{64}"')
-                self.assertIn('crossorigin="anonymous"', tag)
+    """htmx and Klaro lie in static/js; docs/SECURITY_CHECKS.md says where they come from."""
 
+    ROOT = Path(settings.BASE_DIR)
 
-class CdnVersionTests(SimpleTestCase):
-    def test_htmx_of_the_page_is_the_version_npm_audit_checks(self):
-        root = Path(settings.BASE_DIR)
-        checked = json.loads((root / "package.json").read_text())["devDependencies"]["htmx.org"]
-        page = (root / "templates" / "base.html").read_text(encoding="utf-8")
-        self.assertEqual(re.findall(r"npm/htmx\.org@([^/]+)/", page), [checked])
+    def test_pages_load_no_script_from_another_host(self):
+        page = (self.ROOT / "templates/base.html").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"<script[^>]*src=\"(?:https?:)?//[^>]*>", page), [])
+
+    def test_the_files_are_the_published_ones(self):
+        for name, checksum in {
+            "js/htmx.min.js": "/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz",
+            "js/klaro/klaro.js": "rVRC46lTERibmjDTC2gTrwxUkuDGs4MgOkxWDvRT57/guCeQkwzwItLmcXHSs7jv",
+        }.items():
+            with self.subTest(name=name):
+                digest = hashlib.sha384((self.ROOT / "static" / name).read_bytes()).digest()
+                self.assertEqual(base64.b64encode(digest).decode(), checksum)
+
+    def test_htmx_is_the_version_npm_audit_checks(self):
+        checked = json.loads((self.ROOT / "package.json").read_text())["devDependencies"]["htmx.org"]
+        self.assertIn(f'version:"{checked}"', (self.ROOT / "static/js/htmx.min.js").read_text(encoding="utf-8"))

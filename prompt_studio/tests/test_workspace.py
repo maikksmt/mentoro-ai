@@ -89,10 +89,9 @@ class PageTests(WorkspaceTestCase):
             if script.get("type") in ("application/json", "application/ld+json"):
                 continue
             with self.subTest(script=html.tostring(script)[:80]):
-                if script.get("src", "").startswith("https:"):
-                    self.assertIn(script.get("src"), sources.split())
-                    self.assertTrue(script.get("integrity"))
-                elif not script.get("src"):
+                if script.get("src"):
+                    self.assertTrue(script.get("src").startswith("/"))
+                else:
                     self.assertEqual(script.get("nonce"), nonce)
         self.assertEqual(page.xpath("//@*[starts-with(name(), 'on')]"), [])
 

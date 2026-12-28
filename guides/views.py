@@ -6,7 +6,13 @@ from django.utils.translation import gettext as _
 from django.views.generic import DetailView, ListView
 
 from core.models.editorial import EditorialWorkflowMixin
-from core.seo.utils import absolute_url, get_og_image, localized_alternates, seo_text
+from core.seo import schema
+from core.seo.utils import (
+    absolute_url,
+    get_og_image,
+    localized_alternates,
+    seo_description,
+)
 from core.services import related_guides, to_teaser_item
 from core.views import SeoMixin
 
@@ -97,22 +103,21 @@ class GuideListView(SeoMixin, ListView):
             "Browse practical AI guides and tutorials to learn step by step how to use AI tools in everyday life and work."
         )
         alts = localized_alternates(self.request, "guides:list")
+        ctx["crumbs"] = [(_("Guides"), reverse("guides:list"))]
         ctx["seo"] = self.build_seo(
             self.request,
             title=title,
             description=description,
             canonical=canonical,
             alternates=alts,
-            json_ld={
-                "@context": "https://schema.org",
-                "@type": "CollectionPage",
-                "name": title,
-                "description": description,
-                "url": canonical,
-                "inLanguage": lang,
-            },
+            og_image=get_og_image(),
+            crumbs=ctx["crumbs"],
+            json_ld=schema.collection(
+                title=title, description=description, url=canonical, language=lang,
+                items=[(guide.display_title, guide.get_absolute_url(language=lang)) for guide in ctx["object_list"]],
+                start=ctx["page_obj"].start_index(),
+            ),
         )
-        ctx["crumbs"] = [(_("Guides"), reverse("guides:list"))]
         return ctx
 
 
@@ -151,7 +156,7 @@ class GuideDetailView(SeoMixin, DetailView):
         # headline read the raw (live-revision-unsafe) properties.
         title = f"{obj.display_title}"
         desc_source = obj.display_intro or obj.display_body or obj.display_title
-        desc = seo_text(desc_source)[:155]
+        desc = seo_description(desc_source)
         canonical = absolute_url(self.request.path)
         og_img = getattr(obj, "hero_image_url", None)
         author_obj = getattr(obj, "author", None)
@@ -163,25 +168,24 @@ class GuideDetailView(SeoMixin, DetailView):
             url_name="guides:detail",  # optional, Fallback
             obj=obj,
         )
-        json_ld = {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": title,
-            "description": desc,
-            "url": canonical,
-            "inLanguage": lang,
-            "mainEntityOfPage": canonical,
-
-        }
+        json_ld = schema.article(
+            obj, title=title, description=desc, url=canonical, language=lang, author=author_name,
+        )
         if og_img:
             json_ld["image"] = [og_img]
 
+        ctx["crumbs"] = [
+            (_("Guides"), reverse("guides:list")),
+            (obj.display_title, self.request.path),
+        ]
         ctx["seo"] = self.build_seo(
             self.request,
             title=title,
             description=desc,
+            published=obj.published_at,
             date=obj.public_updated_at,
             author=author_name,
+            crumbs=ctx["crumbs"],
             og_type="article",
             canonical=canonical,
             og_image=get_og_image(og_img),
@@ -201,10 +205,6 @@ class GuideDetailView(SeoMixin, DetailView):
         ctx["display_sections"] = public_display_sections(obj)
         rel_qs = related_guides(obj, limit=3, language_code=lang)
         ctx["related_guides"] = [to_teaser_item(g, "guide") for g in rel_qs]
-        ctx["crumbs"] = [
-            (_("Guides"), reverse("guides:list")),
-            (obj.display_title, self.request.path),
-        ]
         return ctx
 
     def get_queryset(self):

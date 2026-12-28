@@ -3,10 +3,10 @@ from django.test import TestCase
 
 class ContentSitemapsTests(TestCase):
     def test_static_routes_present_in_content_sitemaps(self):
-        resp = self.client.get("/sitemap.xml")
-        self.assertIn(resp.status_code, (200, 302))
-        if resp.status_code == 302:
-            resp = self.client.get(resp.url)
+        index = self.client.get("/sitemap.xml").content.decode()
+        for language in ("de", "en"):
+            self.assertIn(f"/{language}/sitemap.xml</loc>", index)
+        resp = self.client.get("/en/sitemap.xml")
         self.assertEqual(resp.status_code, 200)
 
         xml = resp.content.decode()

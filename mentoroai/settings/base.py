@@ -284,6 +284,10 @@ REST_FRAMEWORK = {
 # --- SEO / Site Info ---
 SITE_NAME = "MentoroAI"
 SITE_URL = "https://www.mentoro-ai.com"
+SITE_CONTACT_EMAIL = "contact@mentoro-ai.com"
+SITE_REPOSITORY_URL = "https://github.com/maikksmt/mentoro-ai"
+# Key for IndexNow (docs/SEO_GEO.md). Without it nothing is ever submitted.
+INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "")
 SITE_ID = int(os.getenv("SITE_ID", "1"))
 
 AUTHENTICATION_BACKENDS = [
