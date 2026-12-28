@@ -1,7 +1,7 @@
 {% load i18n ai_history %}
 <section class="history-sources" aria-labelledby="sources">
     <h2 id="sources" class="section-title">{% trans "Sources" %}</h2>
-    <p>{% trans "Original works come first. Where a company reports on itself, or where the assessment comes from a third party, this is noted." %}</p>
+    <p>{% trans "Original works come first. Where a company reports on itself, or where the assessment comes from a third party, this is noted." %} {% trans "All links retrieved on" %} <time datetime="{{ research_date|date:"Y-m-d" }}">{{ research_date|date:"DATE_FORMAT" }}</time>.</p>
     {% for entry in chapters %}
         <h3>{{ entry.chapter.number }}. {{ entry.chapter.title }}</h3>
         <ol>

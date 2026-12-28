@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 03:16+0100\n"
+"POT-Creation-Date: 2026-12-28 03:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2726,6 +2726,10 @@ msgstr ""
 msgid ""
 "Original works come first. Where a company reports on itself, or where the "
 "assessment comes from a third party, this is noted."
+msgstr ""
+
+#: templates/content/ai_history/_sources.html:4
+msgid "All links retrieved on"
 msgstr ""
 
 #: templates/content/ai_history/_sources.html:17

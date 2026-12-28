@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 03:16+0100\n"
+"POT-Creation-Date: 2026-12-28 03:18+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2911,6 +2911,10 @@ msgid ""
 msgstr ""
 "Vorrang haben Originalarbeiten. Wo ein Unternehmen über sich selbst "
 "berichtet oder die Einordnung von Dritten stammt, steht es dabei."
+
+#: templates/content/ai_history/_sources.html:4
+msgid "All links retrieved on"
+msgstr "Alle Links abgerufen am"
 
 #: templates/content/ai_history/_sources.html:17
 msgid ""
