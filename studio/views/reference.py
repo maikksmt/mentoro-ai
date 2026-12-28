@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 
 import reversion
 from django.contrib import messages
+from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
@@ -20,6 +21,7 @@ from django.http import Http404
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.formats import date_format
 from django.utils.functional import Promise
 from django.utils.translation import get_language, gettext_lazy
 from django.utils.translation import gettext as _
@@ -38,6 +40,7 @@ from core.reference_revisions import (
     stored_payload,
 )
 from glossary.models import GlossaryTerm
+from prompts.models import Prompt
 from studio.access import StudioView
 from studio.documents import compare
 from studio.forms.reference import CategoryEditor, GlossaryEditor, TagEditor, ToolEditor
@@ -396,13 +399,13 @@ class ToolListView(ToolMixin, ReferenceListView):
     def details(self, obj):
         details = [obj.vendor, obj.get_pricing_model_display()]
         if obj.is_featured:
-            details.append(_("highlighted"))
+            details.append(_("on the homepage"))
         return [text for text in details if text]
 
     def entry(self, obj):
         entry = super().entry(obj)
         if obj.published_at > timezone.now():
-            entry.badge = _("scheduled")
+            entry.badge = _("hidden until %(date)s") % {"date": date_format(timezone.localtime(obj.published_at), "SHORT_DATE_FORMAT")}
         return entry
 
 
@@ -440,10 +443,18 @@ class CategoryMixin:
 
 class CategoryListView(CategoryMixin, ReferenceListView):
     def queryset(self):
-        return super().queryset().annotate(tool_total=Count("tools", distinct=True))
+        return super().queryset().annotate(
+            tool_total=Count("tools", distinct=True), guide_total=Count("guide", distinct=True),
+            example_total=Count("usecases", distinct=True),
+        )
 
     def details(self, obj):
-        return [_("%(count)s tools") % {"count": obj.tool_total}]
+        details = [_("%(count)s tools") % {"count": obj.tool_total}]
+        if obj.guide_total:
+            details.append(_("%(count)s guides") % {"count": obj.guide_total})
+        if obj.example_total:
+            details.append(_("%(count)s practical examples") % {"count": obj.example_total})
+        return details
 
 
 class CategoryEditView(CategoryMixin, ReferenceEditView):
@@ -478,10 +489,12 @@ class TagMixin:
 
 class TagListView(TagMixin, ReferenceListView):
     def queryset(self):
-        return Tag.objects.annotate(uses=Count("taggit_taggeditem_items")).order_by("name")
+        # Tools may still carry tags from before, but nothing reads them.
+        prompts = Q(taggit_taggeditem_items__content_type=ContentType.objects.get_for_model(Prompt))
+        return Tag.objects.annotate(uses=Count("taggit_taggeditem_items", filter=prompts)).order_by("name")
 
     def entry(self, obj):
-        return Entry(obj.name, self.edit_url(obj), [_("used %(count)s times") % {"count": obj.uses}])
+        return Entry(obj.name, self.edit_url(obj), [_("%(count)s prompts") % {"count": obj.uses}])
 
 
 class TagEditView(TagMixin, ReferenceEditView):
@@ -534,6 +547,20 @@ class GlossaryListView(GlossaryMixin, ReferenceListView):
         )
 
 
+def _topic_in(language: str, term: GlossaryTerm) -> str:
+    """What the topic of ``term`` is called in another language, going by the
+    terms that exist in both. Empty if none does: a German topic on an English
+    term would open a topic of its own."""
+    siblings = GlossaryTerm.objects.filter(
+        language=term.language, category=term.category
+    ).values("translation_group")
+    topic = (
+        GlossaryTerm.objects.filter(language=language, translation_group__in=siblings).exclude(category="")
+        .order_by().values("category").annotate(uses=Count("pk")).order_by("-uses", "category").first()
+    )
+    return topic["category"] if topic and term.category else ""
+
+
 class GlossaryEditView(GlossaryMixin, ReferenceEditView):
     """``pk`` names any row of the group, ``?content=`` the language. A missing
     language opens as an empty form that joins the same group."""
@@ -551,7 +578,8 @@ class GlossaryEditView(GlossaryMixin, ReferenceEditView):
             translation_group=anchor.translation_group, language=language
         ).first()
         return row or GlossaryTerm(
-            language=language, translation_group=anchor.translation_group, category=anchor.category
+            language=language, translation_group=anchor.translation_group,
+            category=_topic_in(language, anchor),
         )
 
     def get(self, request, pk=None):

@@ -64,6 +64,17 @@
         frames.forEach((frame) => observer.observe(frame));
     }
 
+    // Filters apply as soon as they are changed. Whoever steps through a list
+    // with the keyboard decides with the button when it is the right entry.
+    document.querySelectorAll('form[data-submit-on-change]').forEach((form) => {
+        let withKeys = false;
+        form.addEventListener('keydown', () => { withKeys = true; });
+        form.addEventListener('pointerdown', () => { withKeys = false; });
+        form.addEventListener('change', (event) => {
+            if (event.target.matches('select, [type=checkbox]') && !withKeys) form.requestSubmit();
+        });
+    });
+
     // Outline: folded above the text on small screens, always open beside it on
     // wide ones. The entry of the section being read is marked.
     const outline = document.querySelector('[data-outline]');

@@ -40,7 +40,7 @@ from django.utils.translation import gettext as _
 
 from core.editorial_preview import build_preview_seo_meta
 from core.seo.utils import seo_description
-from core.services import related_usecases, to_teaser_item
+from core.services import page_suggestions
 
 
 def _draft_translation_value(obj, field: str, language_code: str) -> str:
@@ -73,13 +73,9 @@ def build_draft_usecase_context(usecase, language_code: str) -> dict:
     Related content deliberately reuses the ordinary public helper: it runs
     against ``visible_in_language()`` and the live-revision-safe teaser
     values (``core.projections.public_content_value``/``public_content_url``
-    under the hood), so the preview's "Similar use cases" block shows public
-    data only and cannot surface anyone else's draft. ``related_usecases()``
-    itself reads the *source* use case's persona from its own live snapshot
-    (Beta 11.7B) - this function passes the draft ``usecase`` instance
-    through unchanged, so a draft persona edit here has exactly as much
-    effect on the ranking as it already has on the public page: none, until
-    republished.
+    under the hood), so the preview's "Similar practical examples" block shows public
+    data only and cannot surface anyone else's draft. The use case itself is
+    looked up as published too, so a draft edit has no effect on them.
 
     The SEO object is intentionally minimal: ``noindex,nofollow`` plus an
     empty canonical, no alternates and no JSON-LD. That keeps the preview URL
@@ -92,8 +88,6 @@ def build_draft_usecase_context(usecase, language_code: str) -> dict:
     body = _draft_translation_value(usecase, "body", language_code)
     outro = _draft_translation_value(usecase, "outro", language_code)
     persona = _draft_translation_value(usecase, "persona", language_code)
-
-    related = related_usecases(usecase, limit=3, language_code=language_code)
 
     return {
         "object": usecase,
@@ -110,11 +104,10 @@ def build_draft_usecase_context(usecase, language_code: str) -> dict:
         # `obj.tools.public()`). Preview output is therefore byte-identical to
         # before this slice.
         "tools": list(usecase.tools.all()),
-        "similar": [
-            to_teaser_item(u, "usecase", language_code=language_code) for u in related
-        ],
+        "categories": usecase.categories.all(),
+        **page_suggestions(usecase, language_code),
         "crumbs": [
-            (_("Usecases"), reverse("usecases:list")),
+            (_("Practical Examples"), reverse("usecases:list")),
             (title, ""),
         ],
         "seo": build_preview_seo_meta(

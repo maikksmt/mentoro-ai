@@ -370,3 +370,6 @@ CACHES = {
         "LOCATION": "mentoroai_cache_table",
     }
 }
+
+# "Marketing" and "marketing" are the same tag, whoever types it.
+TAGGIT_CASE_INSENSITIVE = True

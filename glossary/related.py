@@ -2,9 +2,10 @@
 What a term leads to: other terms, and content of the website.
 
 Every suggestion has a reason a reader can check. A term is related if one
-explanation uses the name of the other, a page if its title names the term, a
-chapter of the history of AI if its authors assigned the term to it. Where
-there is no such reason nothing is suggested; the same topic alone is none.
+explanation uses the name of the other, a page if its title names the term or
+its text links to it, a chapter of the history of AI if its authors assigned
+the term to it. Where there is no such reason nothing is suggested; the same
+topic alone is none.
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ from django.urls import reverse
 from django.utils.translation import override
 
 from content.ai_history.chapters import CHAPTERS
+from core.connections import MODELS, Connections
 from core.projections import public_content_value_expression
 from core.services import to_teaser_item
 from core.text import visible_text
@@ -124,19 +126,23 @@ _PAGES = (
 
 
 def pages_about(term: GlossaryTerm) -> list[dict]:
-    """Published guides, prompts and use cases that name the term in their title."""
-    pages = []
+    """Published guides, prompts and use cases that name the term in their
+    title, then those whose text leads to its explanation."""
+    keys = []
     for kind, model, translations in _PAGES:
         title = public_content_value_expression(translations, "title", language_code=term.language)
         visible = model.objects.visible_in_language(term.language)
         titles = visible.annotate(public_title=Cast(title, TextField())).order_by("-published_at", "-pk")
-        pks = [pk for pk, name in titles.values_list("pk", "public_title") if _mentions(name or "", term.term)]
-        pks = pks[: MAX_PAGES - len(pages)]
-        found = visible.in_bulk(pks) if pks else {}
-        pages += [{**to_teaser_item(found[pk], kind, term.language), "kind": kind} for pk in pks if pk in found]
-        if len(pages) == MAX_PAGES:
-            break
-    return pages
+        keys += [(kind, pk) for pk, name in titles.values_list("pk", "public_title") if _mentions(name or "", term.term)]
+    connections = Connections.load(term.language)
+    keys += [
+        key for key in connections.leading_to(("term", term.slug), MODELS, limit=len(keys) + MAX_PAGES)
+        if key not in keys
+    ]
+    return [
+        {**to_teaser_item(page, kind, term.language), "kind": kind}
+        for page, kind in connections.objects(keys[:MAX_PAGES])
+    ]
 
 
 def history_chapters(term: GlossaryTerm) -> list[dict]:

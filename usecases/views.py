@@ -8,7 +8,9 @@ from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django.views.generic import DetailView, ListView
 
-from core.live_structure import public_tools
+from catalog.filtering import CategoryFilterMixin
+from catalog.models import Category
+from core.live_structure import live_relation_ids, public_tools
 from core.models.editorial import EditorialWorkflowMixin, public_date_expression
 from core.seo import schema
 from core.seo.utils import (
@@ -17,7 +19,7 @@ from core.seo.utils import (
     localized_alternates,
     seo_description,
 )
-from core.services import related_usecases, to_teaser_item
+from core.services import page_suggestions
 from core.views import SeoMixin
 
 from .models import UseCase
@@ -78,7 +80,7 @@ def _resolve_by_slug(qs: QuerySet[UseCase], slug: str, language_code: str) -> Us
     )
 
 
-class UseCaseListView(SeoMixin, ListView):
+class UseCaseListView(CategoryFilterMixin, SeoMixin, ListView):
     paginate_by = 15
     template_name = "usecases/list.html"
     context_object_name = "object_list"
@@ -90,9 +92,8 @@ class UseCaseListView(SeoMixin, ListView):
         # card's detail URL must actually resolve under the active language
         # (see UseCaseDetailView's strict slug match, hardened alongside this).
         return (
-            UseCase.objects.visible_in_language(lang)
+            self.in_category(UseCase.objects.visible_in_language(lang), lang)
             .select_related("author", "reviewed_by")
-            .prefetch_related("tools")
             .order_by("-published_at", public_date_expression().desc())
         )
 
@@ -101,10 +102,11 @@ class UseCaseListView(SeoMixin, ListView):
         lang = get_language()
         canonical = absolute_url(self.request.path)
         alts = localized_alternates(self.request, "usecases:list")
-        ctx["crumbs"] = [(_("Usecases"), self.request.path)]
-        title = _("AI use cases · MentoroAI")
+        ctx.update(self.topic_context())
+        ctx["crumbs"] = [(_("Practical Examples"), self.request.path)]
+        title = _("Practical AI examples · MentoroAI")
         description = _(
-            "Practical AI use cases with clear examples, benefits and guidance for business tasks, research and creative work."
+            "Practical examples of AI at work: specific tasks with input, result, checks and limits, for everyday life, learning and work."
         )
         ctx["seo"] = self.build_seo(
             self.request,
@@ -194,8 +196,8 @@ class UseCaseDetailView(SeoMixin, DetailView):
             json_ld["image"] = [og_img]
 
         ctx["crumbs"] = [
-            (_("Usecases"), reverse("usecases:list")),
-            (obj.display_title or _("Use case"), self.request.path),
+            (_("Practical Examples"), reverse("usecases:list")),
+            (obj.display_title or _("Practical Example"), self.request.path),
         ]
         ctx["seo"] = self.build_seo(
             self.request,
@@ -220,8 +222,8 @@ class UseCaseDetailView(SeoMixin, DetailView):
         # renders exactly what the structured data advertises and never runs a
         # query of its own.
         ctx["tools"] = tools
-        rel_qs = related_usecases(obj, limit=3, language_code=lang)
-        ctx["similar"] = [to_teaser_item(u, "usecase") for u in rel_qs]
+        ctx["categories"] = Category.objects.with_public_tools(lang).filter(pk__in=live_relation_ids(obj, "categories"))
+        ctx.update(page_suggestions(obj, lang))
         ctx["lastmod"] = getattr(obj, "public_updated_at", None) or getattr(obj, "published_at", None) or getattr(obj,
                                                                                                            "created_at",
                                                                                                            None)

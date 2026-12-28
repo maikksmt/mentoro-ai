@@ -125,7 +125,7 @@ class PreviewLanguageIsolationTests(TestCase):
         html = self.client.get(preview_url(guide.pk, "de")).content.decode()
         # The breadcrumb root is a {% trans %} string; German is "Start"
         # too, so assert on a navigation label that actually differs.
-        self.assertIn("Anwendungsf", html)  # "Anwendungsfälle" (Use cases)
+        self.assertIn("Praxisbeispiele", html)
         self.assertIn('href="/de/guides/"', html)
 
     def test_ambient_language_is_restored_after_the_request(self):

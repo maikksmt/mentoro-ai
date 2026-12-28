@@ -14,7 +14,6 @@
                     <h1 class="page-title">{{ object.name }}</h1>
                     <p class="mt-1 text-base-content/80">
                         {% if object.vendor %}{% trans "Vendor" %}: <span class="font-medium">{{ object.vendor }}</span>{% endif %}
-                        {% if object.is_featured %}<span class="badge badge-tool ml-1">{% trans "Featured tool" %}</span>{% endif %}
                     </p>
                 </div>
             </header>
@@ -37,14 +36,14 @@
                         <dt>{% trans "Pricing" %}</dt>
                         <dd>
                             {% if object.pricing_model %}<span>{{ object.get_pricing_model_display }}</span>{% endif %}
-                            {% if object.free_tier %}<span class="fact-free">{% heroicon_mini "check" size=16 %}{% trans "Free Tier" %}</span>{% endif %}
+                            {% if object.free_tier and object.pricing_model != "free" and object.pricing_model != "freemium" %}<span class="fact-free">{% heroicon_mini "check" size=16 %}{% trans "Free Tier" %}</span>{% endif %}
                         </dd>
                     </div>
                 {% endif %}
                 {% if object.language_support %}
                     <div>
                         <dt>{% trans "Languages" %}</dt>
-                        <dd><span>{% for lang in object.language_support %}{% include "partials/_language_name.html" %}{% if not forloop.last %}, {% endif %}{% endfor %}</span></dd>
+                        <dd><span>{{ object.language_names|join:", " }}</span></dd>
                     </div>
                 {% endif %}
                 {% if object.categories.all %}
@@ -79,7 +78,7 @@
 
             {% if tool_pages %}
                 <section class="detail-section" aria-labelledby="tool-pages-title">
-                    <h2 id="tool-pages-title" class="section-title">{% trans "Guides and use cases with this tool" %}</h2>
+                    <h2 id="tool-pages-title" class="section-title">{% trans "Guides and practical examples with this tool" %}</h2>
                     <div class="card-grid">
                         {% for item in tool_pages %}
                             {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.kind date=item.date intro=item.teaser tools=None %}

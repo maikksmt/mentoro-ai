@@ -10,7 +10,7 @@ from django.test import TestCase
 
 from catalog.models import Category
 from core.models.editorial import EditorialWorkflowMixin
-from core.services import get_latest_items, related_guides
+from core.services import get_latest_items, page_suggestions
 from guides.models import Guide
 
 User = get_user_model()
@@ -88,23 +88,21 @@ class RelatedGuidesLiveRevisionTests(TestCase):
     def test_related_card_shows_live_title_intro_and_url(self):
         current = _publish_guide(author=self.author, slug="related-current", title="Related Current",
                                   intro="i", body="b")
-        current.categories.add(self.category)
 
         recommended = _publish_guide(author=self.author, slug="related-live-target",
                                       title="Related Live Title", intro="Related live intro",
                                       body="b")
-        recommended.categories.add(self.category)
         _begin_unpublished_revision(
             recommended, title="Related DRAFT Title", intro="Related DRAFT intro",
             slug="related-draft-target", author=self.author,
         )
-
-        result = related_guides(current, limit=6, language_code="en")
-        self.assertIn(recommended.pk, [g.pk for g in result])
+        Guide.objects.filter(pk__in=(current.pk, recommended.pk)).update(
+            live_structure={"categories": [self.category.pk]}
+        )
 
         resp = self.client.get("/en/guides/related-current/")
         self.assertEqual(resp.status_code, 200)
-        related_items = resp.context["related_guides"]
+        related_items = resp.context["similar"]
         match = next(item for item in related_items if item["url"].endswith("related-live-target/"))
         self.assertEqual(match["title"], "Related Live Title")
         self.assertIn("Related live intro", match["teaser"])
@@ -116,18 +114,17 @@ class RelatedGuidesLiveRevisionTests(TestCase):
         link_check = self.client.get(match["url"])
         self.assertEqual(link_check.status_code, 200)
 
-    def test_current_guide_excluded_ranking_and_limit_unchanged(self):
+    def test_the_guide_itself_is_never_suggested(self):
         current = _publish_guide(author=self.author, slug="related-exclude-current",
                                   title="Exclude Current", intro="i", body="b")
-        current.categories.add(self.category)
-        for i in range(10):
+        Guide.objects.filter(pk=current.pk).update(live_structure={"categories": [self.category.pk]})
+        for i in range(2):
             g = _publish_guide(author=self.author, slug=f"related-limit-{i}",
                                 title=f"Related Limit {i}", intro="i", body="b")
-            g.categories.add(self.category)
+            Guide.objects.filter(pk=g.pk).update(live_structure={"categories": [self.category.pk]})
 
-        result = related_guides(current, limit=3, language_code="en")
-        self.assertLessEqual(len(result), 3)
-        self.assertNotIn(current.pk, [g.pk for g in result])
+        titles = [item["title"] for item in page_suggestions(current, "en")["similar"]]
+        self.assertEqual(set(titles), {"Related Limit 0", "Related Limit 1"})
 
 
 class LatestContentGuideLiveRevisionTests(TestCase):

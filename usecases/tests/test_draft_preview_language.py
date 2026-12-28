@@ -82,7 +82,7 @@ class PreviewLanguageIsolationTests(TestCase):
     def test_page_chrome_is_rendered_in_the_requested_language(self):
         usecase = self._bilingual_usecase()
         html = self.client.get(preview_url(usecase.pk, "de")).content.decode()
-        self.assertIn("Anwendungsf", html)  # "Anwendungsfälle" (Use cases)
+        self.assertIn("Praxisbeispiele", html)
         self.assertIn('href="/de/usecases/"', html)
 
     def test_ambient_language_is_restored_after_the_request(self):

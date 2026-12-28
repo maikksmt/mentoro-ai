@@ -13,8 +13,9 @@ from django.core.cache import cache
 from django.test import TestCase
 from django.utils import translation
 
+from catalog.models import Tool
 from core.models.editorial import EditorialWorkflowMixin
-from core.services import related_usecases, to_teaser_item
+from core.services import page_suggestions
 from usecases.models import UseCase
 from usecases.tests.live_visibility_fixtures import (
     add_translation,
@@ -107,8 +108,10 @@ class ReworkKeepsThePublishedStateOnlineTests(TestCase):
         other = make_usecase(slug="rework-neighbour", title="Neighbour Live", author=self.author)
         publish(other, self.author)
 
-        related = related_usecases(UseCase.objects.get(pk=other.pk), limit=6, language_code="en")
-        items = [to_teaser_item(u, "usecase", language_code="en") for u in related]
+        tool = Tool.objects.create(slug="shared-by-both")
+        for usecase in (other, self.reworked):
+            UseCase.objects.filter(pk=usecase.pk).update(live_structure={"tools": [tool.pk]})
+        items = page_suggestions(UseCase.objects.get(pk=other.pk), "en")["similar"]
         titles = [i["title"] for i in items]
         self.assertIn(LIVE_TITLE, titles)
         self.assertNotIn(DRAFT_TITLE, titles)

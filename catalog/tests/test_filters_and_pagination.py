@@ -180,15 +180,13 @@ class CatalogActiveFiltersTests(CatalogUITestCase):
     def _get(self, **params):
         return self.client.get(reverse("catalog:list"), params)
 
-    def _current_chips(self, html):
-        return [
-            re.sub(r"<[^>]+>", "", chip).strip()
-            for chip in re.findall(r'<a[^>]*class="filter-chip"[^>]*aria-current="true"[^>]*>.*?</a>', html, re.DOTALL)
-        ]
+    def _chosen(self, html):
+        select = re.search(r'<select id="catalog-category".*?</select>', html, re.DOTALL).group(0)
+        return [text.strip() for text in re.findall(r"<option[^>]* selected>(.*?)</option>", select)]
 
-    def test_without_a_filter_all_categories_is_current_and_nothing_can_be_reset(self):
+    def test_without_a_filter_nothing_is_chosen_and_nothing_can_be_reset(self):
         html = self._get().content.decode()
-        self.assertEqual(self._current_chips(html), ["All categories"])
+        self.assertEqual(self._chosen(html), [])
         self.assertNotIn("catalog-filter-reset", html)
 
     def test_active_search_term_stays_in_the_field(self):
@@ -200,10 +198,16 @@ class CatalogActiveFiltersTests(CatalogUITestCase):
         self.assertNotIn("<script>alert(1)</script>", html)
         self.assertIn("&lt;script&gt;", html)
 
-    def test_active_category_is_the_only_current_chip(self):
+    def test_the_active_category_is_chosen_and_marked_in_the_directory(self):
         cat_slug = self.cat.safe_translation_getter("slug", language_code="en")
         html = self._get(category=cat_slug).content.decode()
-        self.assertEqual(self._current_chips(html), [self.cat.safe_translation_getter("name", language_code="en")])
+        name = self.cat.safe_translation_getter("name", language_code="en")
+        self.assertEqual(self._chosen(html), [f"{name} (1)"])
+        self.assertRegex(html, rf'<a href="\?category={cat_slug}" aria-current="true">{name}<span>1 tool</span>')
+
+    def test_every_category_stays_reachable_by_a_link(self):
+        """For search engines, and for everybody who would rather browse."""
+        self.assertIn(f'<a href="?category={self.cat.slug}">', self._get().content.decode())
 
     def test_free_tier_filter_stays_checked(self):
         checkbox = r'<input[^>]*id="catalog-free-tier"[^>]*>'

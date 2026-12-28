@@ -122,7 +122,7 @@ preview picture. The sitemap lists the page once per language.
 ## Global search
 
 The page does not appear in the site search. The search runs on PostgreSQL
-over the models of guides, prompts, tools, use cases and the glossary, and
+over the models of guides, prompts, tools, practical examples and the glossary, and
 each result belongs to one of these types. A page without a row in the
 database needs a result type of its own (adapter, filter, label, ranking and
 excerpt) that works on texts from templates. That is a task of its own:

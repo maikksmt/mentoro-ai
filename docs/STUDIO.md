@@ -115,7 +115,7 @@ Decisions worth knowing before you change something:
 | Function | Before | Studio |
 |---|---|---|
 | Guides with sections and links | Admin form with nested inlines | `studio:content_edit`, one page |
-| Prompts, use cases | Admin forms | `studio:content_edit` |
+| Prompts, practical examples | Admin forms | `studio:content_edit` |
 | Translations | Admin language tabs | language tabs with status |
 | My content, review queue | Workspace pages, status only | `studio:content`, `studio:reviews` |
 | Reading a submission | Admin draft preview, one language at a time | `studio:review`, read-only, all languages and nested rows |
@@ -136,7 +136,7 @@ edit form for revisions, and filer's folder and permission management.
 
 | Content | Versions recorded | History page, comparison, restore | Recovery after deletion |
 |---|---|---|---|
-| Guides, prompts, use cases | yes, with everything that belongs to them | yes, as a draft | yes |
+| Guides, prompts, practical examples | yes, with everything that belongs to them | yes, as a draft | yes |
 | Tools with pricing plans and affiliate data | yes, since the Studio | yes, **effective on the website at once** | no |
 | Categories, glossary terms | yes, since the Studio | yes, **effective on the website at once** | no |
 | Tags | no | no | no |
@@ -277,12 +277,12 @@ Existing reviews produce no notifications in hindsight.
 
 ### Reviews from before the Studio
 
-Guides, use cases and comparisons used to be approved without a record of what
+Guides, practical examples and comparisons used to be approved without a record of what
 exactly was approved. No migration invents one:
 
 - **Approved, not published:** cannot be published. The author sees why and
   submits again with one click.
-- **In review:** guides, use cases and comparisons are bound to what the reviewer
+- **In review:** guides, practical examples and comparisons are bound to what the reviewer
   sees when approving. A prompt without a valid binding goes back to the author.
 - **Published:** stays online unchanged.
 

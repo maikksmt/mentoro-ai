@@ -22,7 +22,7 @@ Select the types that apply:
 - [ ] Refactor
 - [ ] UI/UX update
 - [ ] Documentation
-- [ ] Content update (guides, prompts, use cases, glossary)
+- [ ] Content update (guides, prompts, practical examples, glossary)
 - [ ] Seeds update
 - [ ] DevOps / CI
 - [ ] Other (please describe)

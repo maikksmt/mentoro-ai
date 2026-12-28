@@ -74,7 +74,7 @@ class MixedResultsTests(SearchPageIntegrationTestCase):
         html = response.content.decode()
         self.assertEqual(response.status_code, 200)
         self.assertIn("4 results for", html)
-        for label in ("Tools", "Guides", "Prompts", "Use cases"):
+        for label in ("Tools", "Guides", "Prompts", "Practical Examples"):
             with self.subTest(label=label):
                 self.assertIn(f"{label}: 1", html)
 
