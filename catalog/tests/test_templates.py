@@ -1,5 +1,6 @@
 import re
 
+from django.template.loader import render_to_string
 from django.test import TestCase
 from django.urls import reverse
 from parler.utils.context import switch_language
@@ -148,3 +149,11 @@ class ToolCardFactTests(TestCase):
     def test_three_languages_and_the_number_of_further_ones(self):
         card = " ".join(self._card(language_support=["de", "en", "fr", "es", "it"]).split())
         self.assertIn("German, English, French +2", card)
+
+    def test_nordic_languages_and_czech_have_names(self):
+        for code, name in (
+            ("sv", "Swedish"), ("da", "Danish"), ("fi", "Finnish"), ("no", "Norwegian"), ("cs", "Czech"),
+        ):
+            with self.subTest(code=code):
+                rendered = render_to_string("partials/_language_name.html", {"lang": code})
+                self.assertEqual(rendered.strip(), name)

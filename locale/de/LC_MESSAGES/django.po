@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:13+0100\n"
+"POT-Creation-Date: 2026-12-28 18:17+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4688,8 +4688,8 @@ msgstr ""
 msgid ""
 "Use case: “Weekly Reports with AI – How Sandra Turns Numbers into Clear Text”"
 msgstr ""
-"Anwendungsfall: „Wochenberichte mit KI – wie Sandra aus Zahlen verständlichen "
-"Text macht“"
+"Anwendungsfall: „Wochenberichte mit KI – wie Sandra aus Zahlen "
+"verständlichen Text macht“"
 
 #: templates/content/what-to-find.html:166
 msgid "Explore Use Cases"
@@ -6018,7 +6018,7 @@ msgstr "Widerspruch gegen die Verarbeitung"
 
 #: templates/legal/privacy_policy.html:370
 msgid "Withdrawal of consent and objection"
-msgstr "Widerruf der Einwilligung und des Widerspruchs"
+msgstr "Widerruf der Einwilligung und Widerspruch"
 
 #: templates/legal/privacy_policy.html:372
 msgid ""
@@ -6719,6 +6719,26 @@ msgstr "Russisch"
 #: templates/partials/_language_name.html:2
 msgid "Chinese"
 msgstr "Chinesisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Swedish"
+msgstr "Schwedisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Danish"
+msgstr "Dänisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Finnish"
+msgstr "Finnisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Norwegian"
+msgstr "Norwegisch"
+
+#: templates/partials/_language_name.html:2
+msgid "Czech"
+msgstr "Tschechisch"
 
 #: templates/partials/_language_name.html:2 templates/studio/base.html:70
 msgid "More"

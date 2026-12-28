@@ -150,6 +150,7 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - the overview of content areas names a guide and a use case that exist and no
   longer promises screenshots; the German privacy policy says "Sie" throughout
   and "Do Not Track" untranslated, the cookie policy spells "Forgery" correctly
+- tools show Swedish, Danish, Finnish, Norwegian and Czech by name, not as a code
 - `manage.py` commands warn when compiled translations are missing or older than
   their sources (`mentoroai.W001`)
 - the notice and counter for review results disappear once nothing is left to do,

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:13+0100\n"
+"POT-Creation-Date: 2026-12-28 18:17+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5934,6 +5934,26 @@ msgstr ""
 
 #: templates/partials/_language_name.html:2
 msgid "Chinese"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Swedish"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Danish"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Finnish"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Norwegian"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Czech"
 msgstr ""
 
 #: templates/partials/_language_name.html:2 templates/studio/base.html:70
