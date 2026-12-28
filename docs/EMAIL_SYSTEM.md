@@ -8,8 +8,8 @@ Checked against Django 5.2.20 and django-allauth 65.23.4.
 | E-mail (preview name) | Sent when | To | Active |
 |---|---|---|---|
 | `email_confirmation` | An address is added, the confirmation is requested again, or somebody signs in with an unconfirmed address | that address | yes |
-| `email_confirmation_signup` | Registration, also through Google or GitHub | new user | with `ACCOUNT_SIGNUP_ENABLED` (off) |
-| `account_already_exists` | Registration with an address that has an account | account owner | with `ACCOUNT_SIGNUP_ENABLED` (off) |
+| `email_confirmation_signup` | Registration; through Google or GitHub only if the address is not confirmed there | new user | with `DJANGO_ACCOUNT_SIGNUP_ENABLED` (off) |
+| `account_already_exists` | Registration with an address that has an account | account owner | with `DJANGO_ACCOUNT_SIGNUP_ENABLED` (off) |
 | `password_reset_key` | "Forgot password" | account owner | yes |
 | `unknown_account` | "Forgot password" with an address without account; the page looks the same in both cases | that address | yes |
 | `password_changed`, `password_reset`, `password_set` | The password was changed, reset, set for the first time | account owner | with `ACCOUNT_EMAIL_NOTIFICATIONS` (off) |

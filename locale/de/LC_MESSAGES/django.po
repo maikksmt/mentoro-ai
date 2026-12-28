@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 22:23+0100\n"
+"POT-Creation-Date: 2026-12-28 23:47+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2369,7 +2369,7 @@ msgstr ""
 "unvollständig sein."
 
 #: templates/400.html:26 templates/403.html:25 templates/404.html:32
-#: templates/500.html:25 templates/compare/gone.html:17
+#: templates/429.html:25 templates/500.html:25 templates/compare/gone.html:17
 msgid "Go to homepage"
 msgstr "Zurück zur Startseite"
 
@@ -2436,6 +2436,26 @@ msgid ""
 msgstr ""
 "Tipp: Überprüfe die URL auf Fehler oder verwende die Suchfunktion, um "
 "Inhalte zu finden."
+
+#: templates/429.html:5
+msgid "Too many attempts – MentoroAI"
+msgstr "Zu viele Versuche – MentoroAI"
+
+#: templates/429.html:13
+msgid "Error 429"
+msgstr "Fehler 429"
+
+#: templates/429.html:16
+msgid "Too many attempts"
+msgstr "Zu viele Versuche"
+
+#: templates/429.html:20
+msgid ""
+"To protect against automated requests, this is limited. Please try again "
+"later."
+msgstr ""
+"Zum Schutz vor automatisierten Anfragen ist das begrenzt. Bitte versuche es "
+"später noch einmal."
 
 #: templates/500.html:5
 msgid "Internal server error – MentoroAI"
@@ -3168,14 +3188,13 @@ msgstr "Mit GitHub registrieren"
 msgid "or sign up with e-mail"
 msgstr "oder mit E-Mail registrieren"
 
-#: templates/account/signup.html:82
+#: templates/account/signup.html:83
 msgid ""
-"Please confirm your email address. Your account will then be activated by "
-"an\n"
-"                            administrator."
+"Please confirm your email address. You can sign in after that. An "
+"administrator decides who may write as an author."
 msgstr ""
-"Bitte bestätige deine E-Mail-Adresse. Dein Konto wird anschließend von einem "
-"Administrator aktiviert."
+"Bitte bestätige deine E-Mail-Adresse. Danach kannst du dich anmelden. Wer als "
+"Autor schreiben darf, entscheidet ein Administrator."
 
 #: templates/account/signup.html:94
 msgid "I already have an account"
