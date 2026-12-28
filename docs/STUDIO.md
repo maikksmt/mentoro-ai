@@ -177,6 +177,37 @@ Studio. The file itself is served to anybody who knows its address, before
 publication too. This was the same before the Studio. The names are random; do
 not upload anything confidential.
 
+### Planned publication
+
+Guides, prompts and practical examples can carry a publication date ("Publication date" in
+the editor, German time). It can be set from the first saved draft on, for the
+first publication as well as for the next version of something that is online.
+
+- **The date does not replace the review.** Only a version approved *before* the
+  date goes online by itself. If the approval comes later, nothing happens until the
+  author publishes or chooses a new date. A change after the approval makes
+  it a draft again, as always; the date stays and needs a new approval in time.
+- **Until then nothing changes for visitors.** The content stays "approved"; the
+  version that is online stays online.
+- **Same way as the button.** `core/editorial_schedule.py` calls
+  `core.editorial_workflow.perform` in the name of whoever set the date, with every
+  check: permission, address, starter guide, examples, reviewed content.
+- **A refusal is reported once.** The date is removed and the author finds the
+  reason on the overview. An unexpected error is logged and tried again a minute later.
+- Publishing by hand and archiving remove the date. Setting and removing it are in
+  the version history.
+
+**It needs a job on the server**, running every minute with the environment of the
+web application:
+
+```cron
+* * * * * cd /path/to/mentoro-ai && /path/to/venv/bin/python manage.py publish_scheduled
+```
+
+Running late or twice does no harm: what was missed is published by the next run. Ten
+minutes after a date nobody carried out, the editor and the lists say that automatic
+publishing did not run.
+
 ### Glossary terms
 
 The explanation of a term has the full text editor, the short definition is plain
@@ -244,6 +275,8 @@ The former writing endpoints, `/admin/<editorial app>/…` and
 |---|---|
 | `core.0001_editorial_notification` | review results for authors |
 | `guides.0011`, `prompts.0010`, `usecases.0008`, `compare.0009` | nullable `live_structure` column |
+| `guides.0012`, `prompts.0011`, `usecases.0010`, `compare.0010` | `publish_at` and `publish_scheduled_by` for planned publication |
+| `core.0002` | notification "not published as planned" |
 
 All migrations only add. No existing row is rewritten. Content published earlier
 has no `live_structure` yet; its public page keeps working as before, and the
@@ -272,7 +305,8 @@ Existing reviews produce no notifications in hindsight.
    glossary terms from `glossary/translation_pairs.csv` it would link; `--apply`
    links them. Only the English term's `translation_group` changes. `--undo --apply`
    separates every pair of the list again, including pairs linked by hand.
-7. Check with one account per role: open the Studio, write a draft, submit,
+7. Set up the job for planned publication, see [above](#planned-publication).
+8. Check with one account per role: open the Studio, write a draft, submit,
    approve, publish.
 
 ### Reviews from before the Studio
@@ -322,6 +356,7 @@ and should happen first. See the acceptance report and the pull request.
 | `studio/tests/test_access.py` | every role against every kind of page, direct addresses, former admin addresses, privacy of the pages |
 | `studio/tests/test_editing.py` | saving, languages, nested rows, manipulated input, conflicts, lists |
 | `studio/tests/test_workflow.py` | all actions for all types, review page, notifications, concurrency |
+| `studio/tests/test_planned_publication.py` | dates: setting, review, going online, refusals, errors, a job that does not run |
 | `studio/tests/test_revisions.py` | history, restore, recovery, language versions |
 | `studio/tests/test_reference.py` | tools, plans, affiliate data, categories, tags, glossary with formatted explanations |
 | `studio/tests/test_media.py` | upload checks, visibility, deletion |

@@ -1,0 +1,22 @@
+{% load i18n tz %}
+{% get_current_timezone as time_zone %}
+<details class="studio-details" id="planned-date"{% if obj.publish_at %} open{% endif %}>
+    <summary>{% trans "Publication date" %}</summary>
+    <div class="studio-details-body">
+        {% if obj.planned_publication_overdue %}
+            <p class="studio-callout is-warning mb-3">{% blocktrans with date=obj.publish_at|date:"SHORT_DATETIME_FORMAT" %}This should have gone online on {{ date }}, but automatic publishing did not run. Please tell an administrator, or publish it yourself.{% endblocktrans %}</p>
+        {% elif obj.planned_date_missed %}
+            <p class="studio-callout is-warning mb-3">{% blocktrans with date=obj.publish_at|date:"SHORT_DATETIME_FORMAT" %}The planned date {{ date }} passed before the approval, so nothing goes online by itself. Choose a new date or publish it yourself after the approval.{% endblocktrans %}</p>
+        {% elif obj.publish_at and obj.status != "approved" %}
+            <p class="studio-help mt-0 mb-3">{% blocktrans with date=obj.publish_at|date:"SHORT_DATETIME_FORMAT" %}Planned for {{ date }}. It has to be approved by then.{% endblocktrans %}</p>
+        {% elif not obj.publish_at %}
+            <p class="studio-help mt-0 mb-3">{% trans "Without a date, you publish it yourself after the approval. With a date, the approved version goes online by itself." %}</p>
+        {% endif %}
+        <label class="studio-label" for="publish-at">{% trans "Goes online on" %}</label>
+        <input id="publish-at" class="input w-full" type="datetime-local" name="publish_at" form="plan-form" required
+               min="{{ now|date:"Y-m-d\TH:i" }}" value="{{ obj.publish_at|date:"Y-m-d\TH:i" }}" aria-describedby="publish-at-help">
+        <p id="publish-at-help" class="studio-help">{% blocktrans %}Time zone: {{ time_zone }}. Applies to all language versions.{% endblocktrans %}</p>
+        <button class="btn btn-block btn-sm mt-3" form="plan-form" data-needs-saved>{% if obj.publish_at %}{% trans "Change date" %}{% else %}{% trans "Plan publication" %}{% endif %}</button>
+        {% if obj.publish_at %}<button class="btn btn-ghost btn-block btn-sm mt-1" form="plan-form" formaction="{% url 'studio:content_action' spec.key obj.pk 'unplan' %}" formnovalidate data-needs-saved>{% trans "Remove date" %}</button>{% endif %}
+    </div>
+</details>

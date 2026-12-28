@@ -10,6 +10,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- planned publication: guides, prompts and practical examples get a date in the Studio and go
+  online by themselves once approved; needs `publish_scheduled` to run every minute on
+  the server (`docs/STUDIO.md`)
 - topics above the lists of practical examples and guides: both use the categories of
   the AI tools, and category pages in the catalogue lead to the examples too. An
   assignment becomes public with the release, like every other change

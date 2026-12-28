@@ -1,4 +1,5 @@
 import logging
+from datetime import timedelta
 
 from django.conf import settings
 from django.db import models
@@ -231,6 +232,15 @@ class EditorialWorkflowMixin(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     is_published = models.BooleanField(default=False)
     published_at = models.DateTimeField(null=True, blank=True)
+    #: When the next version is to go online by itself. Only a wish until the
+    #: content is approved; ``core.editorial_schedule`` carries it out through the
+    #: ordinary publish action. Publishing and archiving clear it.
+    publish_at = models.DateTimeField(null=True, blank=True, editable=False)
+    #: In whose name (and with whose permission) that happens.
+    publish_scheduled_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, editable=False,
+        on_delete=models.SET_NULL, related_name="+",
+    )
     objects = EditorialManager()
     published = PublishedOnlyManager()
     submitted_for_review_at = models.DateTimeField(null=True, blank=True)
@@ -331,6 +341,33 @@ class EditorialWorkflowMixin(models.Model):
         stamp = (self.live_structure or {}).get("updated_at")
         return (parse_datetime(stamp) if stamp else None) or self.updated_at
 
+    #: How long after ``publish_at`` a missing publication counts as a fault.
+    PUBLISH_GRACE = timedelta(minutes=10)
+
+    @property
+    def planned_date_missed(self) -> bool:
+        """The date passed before there was an approval, so nothing happens by
+        itself any more: an approval must never publish unexpectedly."""
+        if self.publish_at is None:
+            return False
+        approved_at = self.reviewed_at if self.status == self.STATUS_APPROVED else None
+        return self.publish_at <= (approved_at or timezone.now())
+
+    @property
+    def planned_publication_overdue(self) -> bool:
+        """Approved in time, but nothing published it: ``publish_scheduled`` is
+        not running on the server."""
+        return (
+            self.publish_at is not None
+            and self.status == self.STATUS_APPROVED
+            and not self.planned_date_missed
+            and self.publish_at + self.PUBLISH_GRACE < timezone.now()
+        )
+
+    def _clear_planned_publication(self) -> None:
+        self.publish_at = None
+        self.publish_scheduled_by = None
+
     def _update_live_snapshot(self) -> None:
         if not hasattr(self, "live_i18n"):
             return
@@ -397,6 +434,7 @@ class EditorialWorkflowMixin(models.Model):
             self.published_at = now
 
         self.updated_at = now
+        self._clear_planned_publication()
         if note:
             self.review_note = note
         self._update_live_snapshot()
@@ -432,6 +470,7 @@ class EditorialWorkflowMixin(models.Model):
         of its two callers.
         """
         self.is_published = False
+        self._clear_planned_publication()
         if note:
             self.review_note = note
 

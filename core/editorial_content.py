@@ -73,10 +73,11 @@ def lock_content(model, pk):
 
 
 def workflow_token(obj) -> str:
-    """Identifies status *and* content a decision was based on. Repeating a
+    """Identifies status, planned date *and* content a decision was based on. Repeating a
     submitted form, or deciding on an outdated page, no longer matches."""
     submitted = obj.submitted_for_review_at.isoformat() if obj.submitted_for_review_at else ""
-    basis = "|".join((obj.status, submitted, editorial_fingerprint(obj)))
+    planned = obj.publish_at.isoformat() if obj.publish_at else ""
+    basis = "|".join((obj.status, submitted, planned, editorial_fingerprint(obj)))
     return hashlib.sha256(basis.encode()).hexdigest()
 
 

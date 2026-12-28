@@ -53,6 +53,7 @@ class Refusal(StrEnum):
     PLACEHOLDERS = "placeholders"
     IMAGE_DESCRIPTION = "image_description"
     RETIRED = "retired"
+    DATE_NOT_AHEAD = "date_not_ahead"
 
 
 class WorkflowRefused(Exception):

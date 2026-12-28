@@ -1,7 +1,7 @@
 // One story from the first draft to the published page and back, played by an
 // author, an editor and visitors. Later steps build on earlier ones.
 const assert = require('assert');
-const {BASE, IMAGE, confirm, launch, play, richText, save, signIn, typeRichText} = require('./browser');
+const {BASE, IMAGE, confirm, launch, play, richText, save, signIn, submitWith, typeRichText} = require('./browser');
 
 const TITLE = '.studio-title-input';
 const SECTION = '[data-row=section]';
@@ -162,6 +162,17 @@ const flows = [
         await author.click('button[data-confirm*="Prüfung einreichen"]');
         await confirm(author);
         await decide(editor, 'Freigeben');
+    }],
+    ['a date for the publication is set, survives and is removed', async ({author}) => {
+        await inEditor(author);
+        await author.click('#planned-date summary');
+        await author.fill('#publish-at', '2099-01-02T09:30');
+        assert(!(await author.textContent('[data-save-state]')).includes('Nicht gespeichert'));
+        await submitWith(author, '#planned-date button:has-text("Veröffentlichung planen")');
+        assert((await mainText(author)).includes('geht am 02.01.2099 09:30 von selbst online'));
+        assert.equal(await author.inputValue('#publish-at'), '2099-01-02T09:30');
+        await submitWith(author, '#planned-date button:has-text("Termin entfernen")');
+        assert.equal(await author.locator('#planned-date[open]').count(), 0);
     }],
     ['publishing puts it on the site', async ({author, visitor}) => {
         await inEditor(author);

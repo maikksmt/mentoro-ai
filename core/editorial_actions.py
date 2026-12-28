@@ -210,7 +210,9 @@ _ACTION_SPECS: dict[EditorialAction, _ActionSpec] = {
         transition="archive",
         comment="archive",
         default_note="",
-        save_fields=("status", "review_note", "is_published", "updated_at"),
+        save_fields=(
+            "status", "review_note", "is_published", "publish_at", "publish_scheduled_by", "updated_at",
+        ),
         clears_is_published=True,
         writes_publish_marker=False,
     ),

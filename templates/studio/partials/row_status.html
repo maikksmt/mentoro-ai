@@ -2,4 +2,5 @@
 <span class="inline-flex flex-wrap items-center gap-1.5">
     <span class="badge badge-soft {{ row.obj.status|status_tone }}">{{ row.obj.status|status_label }}</span>
     {% if row.has_unpublished_changes %}<span class="badge badge-outline badge-success" title="{% trans "An earlier version is online. Your changes are not published yet." %}">{% trans "Online, changed" %}</span>{% endif %}
+    {% if row.obj.publish_at %}{% if row.obj.planned_date_missed or row.obj.planned_publication_overdue %}<span class="badge badge-outline badge-warning">{% trans "Planned date passed" %}</span>{% else %}<span class="badge badge-outline badge-info">{% blocktrans with date=row.obj.publish_at|date:"SHORT_DATETIME_FORMAT" %}Planned: {{ date }}{% endblocktrans %}</span>{% endif %}{% endif %}
 </span>

@@ -8,10 +8,12 @@ from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 
 from core.editorial_notifications import acknowledge
+from core.editorial_workflow import Refusal
 from core.models import EditorialWorkflowNotification
 from core.richtext.blueprints import BLUEPRINTS, CATEGORIES
 from studio.access import EditorialView, StudioView
 from studio.content_types import CONTENT_TYPES, content_type_for
+from studio.messages import REFUSED
 from studio.queries import (
     offered_notifications,
     recent_rows,
@@ -31,9 +33,11 @@ def feedback_entries(user, limit: int = 10):
         content = model._default_manager.filter(pk=entry.object_id, author=user).first()
         entry.exists = content is not None
         entry.title = best_title(content)[0] if content else entry.content_label
-        entry.is_rework = entry.event_type == EditorialWorkflowNotification.REWORK_REQUESTED
+        entry.is_problem = entry.event_type != EditorialWorkflowNotification.REVIEW_APPROVED
+        if entry.event_type == EditorialWorkflowNotification.PLANNED_PUBLICATION_FAILED:
+            entry.note = REFUSED[Refusal(entry.note)]
     # What needs work comes before good news; newest first within both.
-    return sorted(entries, key=lambda entry: not entry.is_rework)
+    return sorted(entries, key=lambda entry: not entry.is_problem)
 
 
 class DashboardView(StudioView):

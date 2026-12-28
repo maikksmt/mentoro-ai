@@ -17,7 +17,7 @@ from core.editorial_workflow import (
 from studio.access import EditorialView
 from studio.content_types import CONTENT_TYPES, get_content_type
 from studio.documents import build_document, compare, languages_of
-from studio.messages import DONE, REFUSED
+from studio.messages import REFUSED, done_message
 from studio.queries import build_row, review_queue, review_rows
 from studio.state import preferred_language
 
@@ -109,11 +109,11 @@ class ReviewDetailView(ReviewView):
             return redirect("studio:reviews")
         note = request.POST.get("note", "")[:5000]
         try:
-            perform(obj, action, actor=request.user, token=request.POST.get("token", ""), note=note)
+            obj = perform(obj, action, actor=request.user, token=request.POST.get("token", ""), note=note)
         except WorkflowRefused as refused:
             return self.get(
                 request, type_key, pk, status=409 if refused.reason == Refusal.STALE else 422,
                 note=note, note_error=REFUSED[refused.reason],
             )
-        messages.success(request, DONE[action])
+        messages.success(request, done_message(action, obj))
         return redirect("studio:reviews")

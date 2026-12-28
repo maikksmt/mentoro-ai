@@ -1,6 +1,8 @@
 """Wording for workflow results and refusals, in one place."""
 from __future__ import annotations
 
+from django.utils import timezone
+from django.utils.formats import date_format
 from django.utils.translation import gettext_lazy as _
 
 from core.editorial_actions import EditorialAction
@@ -15,6 +17,17 @@ DONE = {
     EditorialAction.RESTORE_TO_DRAFT: _("Back in your drafts."),
 }
 
+
+def done_message(action: EditorialAction, obj):
+    if action == EditorialAction.APPROVE and obj.publish_at and not obj.planned_date_missed:
+        return _("Approved. It goes online by itself on %(date)s.") % {"date": planned_date(obj)}
+    return DONE[action]
+
+
+def planned_date(obj) -> str:
+    return date_format(timezone.localtime(obj.publish_at), "SHORT_DATETIME_FORMAT")
+
+
 REFUSED = {
     Refusal.PERMISSION: _("You cannot do this with this content."),
     Refusal.STALE: _("Something changed since you opened this page. Please check the current state and try again."),
@@ -26,6 +39,7 @@ REFUSED = {
     Refusal.STARTER_CONFLICT: _("Another guide is already published as the starter guide. Remove the setting there first, or here."),
     Refusal.SLUG_CONFLICT: _("The web address is already used by another published page. Please change it."),
     Refusal.PLACEHOLDERS: _("Example texts or images from a blueprint are still in the content. Please replace or remove them first. “Next step” shows where they are."),
+    Refusal.DATE_NOT_AHEAD: _("Please choose a date and time in the future."),
     Refusal.RETIRED: _("This type of content is no longer offered."),
     Refusal.IMAGE_DESCRIPTION: _("An image has no description. Please describe what it shows, or mark it as decorative if it adds no information. “Next step” shows where it is."),
 }

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 21:44+0100\n"
+"POT-Creation-Date: 2026-12-28 22:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -235,7 +235,7 @@ msgstr ""
 #: compare/models.py:141 guides/models.py:82 guides/models.py:235
 #: guides/models.py:325 prompts/models.py:65 studio/documents.py:78
 #: studio/forms/content.py:47 templates/ops/seo_check.html:36
-#: templates/studio/content/list.html:42 usecases/models.py:99
+#: templates/studio/content/list.html:43 usecases/models.py:99
 msgid "Title"
 msgstr ""
 
@@ -495,19 +495,23 @@ msgid ""
 "area of MentoroAI is for and which one answers your question."
 msgstr ""
 
-#: core/models/notifications.py:21
+#: core/models/notifications.py:23
 msgid "Review approved"
 msgstr ""
 
-#: core/models/notifications.py:22 studio/views/revisions.py:35
+#: core/models/notifications.py:24 studio/views/revisions.py:35
 msgid "Rework requested"
 msgstr ""
 
-#: core/models/notifications.py:48
+#: core/models/notifications.py:25
+msgid "Not published as planned"
+msgstr ""
+
+#: core/models/notifications.py:51
 msgid "Editorial notification"
 msgstr ""
 
-#: core/models/notifications.py:49
+#: core/models/notifications.py:52
 msgid "Editorial notifications"
 msgstr ""
 
@@ -875,7 +879,7 @@ msgid "Shown first in the guide list and used as the homepage starter CTA."
 msgstr ""
 
 #: guides/models.py:99 search/presentation.py:31 studio/content_types.py:39
-#: studio/views/content.py:434 templates/glossary/glossary_detail.html:41
+#: studio/views/content.py:467 templates/glossary/glossary_detail.html:41
 #: templates/partials/_editorial_card.html:7
 msgid "Guide"
 msgstr ""
@@ -1006,7 +1010,7 @@ msgid "Select the AI tool for which this prompt has been optimized."
 msgstr ""
 
 #: prompts/models.py:81 prompts/views.py:145 search/presentation.py:32
-#: studio/content_types.py:50 studio/views/content.py:434
+#: studio/content_types.py:50 studio/views/content.py:467
 #: templates/glossary/glossary_detail.html:41
 #: templates/partials/_editorial_card.html:9
 #: templates/prompt_studio/workspace.html:91
@@ -1042,7 +1046,7 @@ msgid "Tool"
 msgstr ""
 
 #: search/presentation.py:34 studio/content_types.py:61
-#: studio/views/content.py:434 templates/glossary/glossary_detail.html:41
+#: studio/views/content.py:467 templates/glossary/glossary_detail.html:41
 #: templates/partials/_editorial_card.html:11 usecases/models.py:115
 #: usecases/views.py:200
 msgid "Practical Example"
@@ -1190,8 +1194,8 @@ msgstr ""
 #: search/templates/search/results.html:98 templates/glossary/_results.html:5
 #: templates/studio/blueprints/picker.html:3
 #: templates/studio/content/list.html:20 templates/studio/content/list.html:28
-#: templates/studio/content/list.html:31 templates/studio/content/list.html:37
-#: templates/studio/content/list.html:47 templates/studio/reviews/queue.html:7
+#: templates/studio/content/list.html:31 templates/studio/content/list.html:38
+#: templates/studio/content/list.html:48 templates/studio/reviews/queue.html:7
 msgid "All"
 msgstr ""
 
@@ -1227,7 +1231,7 @@ msgstr ""
 #: studio/documents.py:79 studio/forms/content.py:48
 #: studio/forms/reference.py:70 studio/forms/reference.py:308
 #: studio/forms/reference.py:362 studio/forms/reference.py:472
-#: templates/studio/content/editor.html:102
+#: templates/studio/content/editor.html:105
 msgid "Web address"
 msgstr ""
 
@@ -1689,89 +1693,98 @@ msgid ""
 "and at the top of the page."
 msgstr ""
 
-#: studio/messages.py:10
+#: studio/messages.py:12
 msgid "Submitted for review. You will see the result here in the Studio."
 msgstr ""
 
-#: studio/messages.py:11
+#: studio/messages.py:13
 msgid "Approved. The author can publish it now."
 msgstr ""
 
-#: studio/messages.py:12
+#: studio/messages.py:14
 msgid "Sent back to the author with your feedback."
 msgstr ""
 
-#: studio/messages.py:13
+#: studio/messages.py:15
 msgid "Published. It is online now."
 msgstr ""
 
-#: studio/messages.py:14
+#: studio/messages.py:16
 msgid "Archived. It is no longer online."
 msgstr ""
 
-#: studio/messages.py:15
+#: studio/messages.py:17
 msgid "Back in your drafts."
 msgstr ""
 
-#: studio/messages.py:19
+#: studio/messages.py:23
+#, python-format
+msgid "Approved. It goes online by itself on %(date)s."
+msgstr ""
+
+#: studio/messages.py:32
 msgid "You cannot do this with this content."
 msgstr ""
 
-#: studio/messages.py:20 studio/views/content.py:402
-#: studio/views/reference.py:327 studio/views/revisions.py:121
+#: studio/messages.py:33 studio/views/content.py:435
+#: studio/views/reference.py:327 studio/views/revisions.py:123
 msgid ""
 "Something changed since you opened this page. Please check the current state "
 "and try again."
 msgstr ""
 
-#: studio/messages.py:21
+#: studio/messages.py:34
 msgid "That is not possible in the current state."
 msgstr ""
 
-#: studio/messages.py:22
+#: studio/messages.py:35
 msgid ""
 "The content no longer matches what was reviewed. It has to be submitted for "
 "review again."
 msgstr ""
 
-#: studio/messages.py:23
+#: studio/messages.py:36
 msgid ""
 "This was submitted before reviews recorded their exact content, so it has to "
 "be submitted for review again."
 msgstr ""
 
-#: studio/messages.py:24
+#: studio/messages.py:37
 msgid "Please explain what should be changed."
 msgstr ""
 
-#: studio/messages.py:25
+#: studio/messages.py:38
 msgid ""
 "Every language version needs at least a title and all required details "
 "before it can be submitted."
 msgstr ""
 
-#: studio/messages.py:26
+#: studio/messages.py:39
 msgid ""
 "Another guide is already published as the starter guide. Remove the setting "
 "there first, or here."
 msgstr ""
 
-#: studio/messages.py:27
+#: studio/messages.py:40
 msgid ""
 "The web address is already used by another published page. Please change it."
 msgstr ""
 
-#: studio/messages.py:28
+#: studio/messages.py:41
 msgid ""
 "Example texts or images from a blueprint are still in the content. Please "
 "replace or remove them first. “Next step” shows where they are."
 msgstr ""
 
-#: studio/messages.py:29
+#: studio/messages.py:42
+msgid "Please choose a date and time in the future."
+msgstr ""
+
+#: studio/messages.py:43
 msgid "This type of content is no longer offered."
 msgstr ""
 
-#: studio/messages.py:30
+#: studio/messages.py:44
 msgid ""
 "An image has no description. Please describe what it shows, or mark it as "
 "decorative if it adds no information. “Next step” shows where it is."
@@ -1818,7 +1831,7 @@ msgstr ""
 msgid "Published"
 msgstr ""
 
-#: studio/state.py:22 studio/views/revisions.py:39
+#: studio/state.py:22 studio/views/revisions.py:41
 msgid "Archived"
 msgstr ""
 
@@ -1852,80 +1865,100 @@ msgstr ""
 msgid "nobody"
 msgstr ""
 
-#: studio/views/content.py:142 templates/studio/content/next_step.html:36
+#: studio/views/content.py:146 templates/studio/content/next_step.html:36
 msgid "Review"
 msgstr ""
 
-#: studio/views/content.py:143 templates/studio/content/next_step.html:26
+#: studio/views/content.py:147 templates/studio/content/next_step.html:26
 msgid "Submit"
 msgstr ""
 
-#: studio/views/content.py:143 templates/studio/content/next_step.html:31
+#: studio/views/content.py:147 templates/studio/content/next_step.html:31
 msgid "Publish"
 msgstr ""
 
-#: studio/views/content.py:143 templates/studio/content/next_step.html:40
+#: studio/views/content.py:147 templates/studio/content/next_step.html:40
 #: templates/studio/reviews/detail.html:27
 msgid "Approve"
 msgstr ""
 
-#: studio/views/content.py:151
+#: studio/views/content.py:155
 #, python-format
 msgid "Nothing was saved yet: %(count)d field needs your attention."
 msgid_plural "Nothing was saved yet: %(count)d fields need your attention."
 msgstr[0] ""
 msgstr[1] ""
 
-#: studio/views/content.py:196
+#: studio/views/content.py:200
 msgid "Saved as a draft."
 msgstr ""
 
-#: studio/views/content.py:228
+#: studio/views/content.py:232
 msgid ""
 "Saved as a draft. The published version stays online until you publish again."
 msgstr ""
 
-#: studio/views/content.py:230
+#: studio/views/content.py:234
 msgid ""
 "Saved. Because the content changed, it is a draft again and needs a new "
 "review."
 msgstr ""
 
-#: studio/views/content.py:233 studio/views/media.py:230
+#: studio/views/content.py:237 studio/views/media.py:230
 #: studio/views/reference.py:198
 msgid "Saved."
 msgstr ""
 
-#: studio/views/content.py:235
+#: studio/views/content.py:239
 msgid "Nothing changed, everything is already saved."
 msgstr ""
 
-#: studio/views/content.py:273
+#: studio/views/content.py:277
 msgid "Taken back. You can continue editing."
 msgstr ""
 
-#: studio/views/content.py:315
+#: studio/views/content.py:304
+msgid "Please enter a valid date and time."
+msgstr ""
+
+#: studio/views/content.py:312
+msgid "The planned date is removed."
+msgstr ""
+
+#: studio/views/content.py:314
+#, python-format
+msgid "Planned. It goes online by itself on %(date)s."
+msgstr ""
+
+#: studio/views/content.py:318
+#, python-format
+msgid ""
+"Planned for %(date)s. It only goes online then if it has been approved by "
+"that time."
+msgstr ""
+
+#: studio/views/content.py:348
 msgid "This language version is not online."
 msgstr ""
 
-#: studio/views/content.py:376
+#: studio/views/content.py:409
 #, python-format
 msgid "“%(title)s” was deleted."
 msgstr ""
 
-#: studio/views/content.py:392
+#: studio/views/content.py:425
 msgid "The last language version cannot be removed."
 msgstr ""
 
-#: studio/views/content.py:404
+#: studio/views/content.py:437
 msgid "Language version removed."
 msgstr ""
 
-#: studio/views/content.py:435
+#: studio/views/content.py:468
 msgid "AI tool"
 msgstr ""
 
-#: studio/views/dashboard.py:70
+#: studio/views/dashboard.py:74
 msgid "Feedback marked as read."
 msgstr ""
 
@@ -2077,76 +2110,84 @@ msgstr ""
 msgid "Submitted for review"
 msgstr ""
 
-#: studio/views/revisions.py:38
-msgid "Submission taken back"
+#: studio/views/revisions.py:38 templates/studio/content/list.html:35
+msgid "Publication planned"
+msgstr ""
+
+#: studio/views/revisions.py:39
+msgid "Planned publication removed"
 msgstr ""
 
 #: studio/views/revisions.py:40
-msgid "Saved before restoring"
-msgstr ""
-
-#: studio/views/revisions.py:41
-msgid "Draft saved before a technical rollback"
+msgid "Submission taken back"
 msgstr ""
 
 #: studio/views/revisions.py:42
-msgid "Reset to the published version"
+msgid "Saved before restoring"
 msgstr ""
 
 #: studio/views/revisions.py:43
-msgid "State before the first recorded change"
+msgid "Draft saved before a technical rollback"
 msgstr ""
 
 #: studio/views/revisions.py:44
-msgid "Earlier version restored"
+msgid "Reset to the published version"
 msgstr ""
 
 #: studio/views/revisions.py:45
-msgid "Taken out of the archive"
+msgid "State before the first recorded change"
 msgstr ""
 
 #: studio/views/revisions.py:46
-msgid "Recovered after deletion"
+msgid "Earlier version restored"
 msgstr ""
 
 #: studio/views/revisions.py:47
-msgid "Language version removed"
+msgid "Taken out of the archive"
 msgstr ""
 
 #: studio/views/revisions.py:48
-msgid "Deleted"
+msgid "Recovered after deletion"
 msgstr ""
 
 #: studio/views/revisions.py:49
+msgid "Language version removed"
+msgstr ""
+
+#: studio/views/revisions.py:50
+msgid "Deleted"
+msgstr ""
+
+#: studio/views/revisions.py:51
 msgid "Created"
 msgstr ""
 
-#: studio/views/revisions.py:57
+#: studio/views/revisions.py:59
 msgid "Edited"
 msgstr ""
 
-#: studio/views/revisions.py:72
+#: studio/views/revisions.py:74
 msgid ""
 "Every saved version. Open one to read it, compare it with the current draft "
 "or restore it."
 msgstr ""
 
-#: studio/views/revisions.py:124
+#: studio/views/revisions.py:126
 msgid "The earlier version is your current draft now."
 msgstr ""
 
-#: studio/views/revisions.py:126
+#: studio/views/revisions.py:128
 msgid "This version is identical to the current draft."
 msgstr ""
 
-#: studio/views/revisions.py:147 templates/studio/content/editor.html:3
+#: studio/views/revisions.py:149 templates/studio/content/editor.html:3
 #: templates/studio/content/editor.html:17
 #: templates/studio/partials/content_row.html:4
 #: templates/studio/partials/review_row.html:4
 msgid "Untitled"
 msgstr ""
 
-#: studio/views/revisions.py:160
+#: studio/views/revisions.py:162
 msgid "Recovered as a draft."
 msgstr ""
 
@@ -6639,7 +6680,7 @@ msgstr ""
 
 #: templates/studio/base.html:26 templates/studio/base.html:41
 #: templates/studio/content/choose_type.html:3
-#: templates/studio/content/list.html:72
+#: templates/studio/content/list.html:73
 msgid "Create content"
 msgstr ""
 
@@ -6825,22 +6866,29 @@ msgid ""
 msgstr ""
 
 #: templates/studio/content/editor.html:53
+#, python-format
+msgid ""
+"This version is approved and goes online by itself on %(date)s. If you "
+"change it, it needs a new review first."
+msgstr ""
+
+#: templates/studio/content/editor.html:55
 msgid ""
 "This version is approved and ready to publish. If you change it, it needs a "
 "new review."
 msgstr ""
 
-#: templates/studio/content/editor.html:55
+#: templates/studio/content/editor.html:57
 msgid ""
 "You are editing content that is online. Visitors keep seeing the published "
 "version until your changes are reviewed and published."
 msgstr ""
 
-#: templates/studio/content/editor.html:57
+#: templates/studio/content/editor.html:59
 msgid "This content is archived and not online."
 msgstr ""
 
-#: templates/studio/content/editor.html:61
+#: templates/studio/content/editor.html:63
 #: templates/studio/content/version.html:8
 #: templates/studio/partials/language_tabs.html:2
 #: templates/studio/reference/form_base.html:15
@@ -6848,81 +6896,81 @@ msgstr ""
 msgid "Language of the content"
 msgstr ""
 
-#: templates/studio/content/editor.html:69
+#: templates/studio/content/editor.html:71
 #, python-format
 msgid "Show the %(language)s version for reference"
 msgstr ""
 
-#: templates/studio/content/editor.html:70
+#: templates/studio/content/editor.html:72
 #, python-format
 msgid "%(language)s version"
 msgstr ""
 
-#: templates/studio/content/editor.html:75
+#: templates/studio/content/editor.html:77
 #, python-format
 msgid "There is no %(language)s version yet. It is created when you save."
 msgstr ""
 
-#: templates/studio/content/editor.html:82
+#: templates/studio/content/editor.html:84
 msgid "Sections"
 msgstr ""
 
-#: templates/studio/content/editor.html:82
+#: templates/studio/content/editor.html:84
 msgid "Open all"
 msgstr ""
 
-#: templates/studio/content/editor.html:82
+#: templates/studio/content/editor.html:84
 msgid "Fold all"
 msgstr ""
 
-#: templates/studio/content/editor.html:83
+#: templates/studio/content/editor.html:85
 msgid ""
 "Divide longer guides into steps. Each section can link to related content."
 msgstr ""
 
-#: templates/studio/content/editor.html:85
+#: templates/studio/content/editor.html:87
 msgid "Add section"
 msgstr ""
 
-#: templates/studio/content/editor.html:90
+#: templates/studio/content/editor.html:92
 msgid "Settings and actions"
 msgstr ""
 
-#: templates/studio/content/editor.html:92
+#: templates/studio/content/editor.html:94
 msgid "Next step"
 msgstr ""
 
-#: templates/studio/content/editor.html:97
+#: templates/studio/content/editor.html:100
 #: templates/studio/reference/glossary_form.html:12
 #: templates/studio/reference/glossary_form.html:13
 #: templates/studio/reference/tool_form.html:16
 msgid "Settings"
 msgstr ""
 
-#: templates/studio/content/editor.html:97
+#: templates/studio/content/editor.html:100
 #: templates/studio/reference/tool_form.html:16
 msgid "Apply to all language versions."
 msgstr ""
 
-#: templates/studio/content/editor.html:103
+#: templates/studio/content/editor.html:106
 msgid ""
 "Careful: changing it breaks existing links to the page after the next "
 "publication."
 msgstr ""
 
-#: templates/studio/content/editor.html:107
+#: templates/studio/content/editor.html:110
 msgid "Versions"
 msgstr ""
 
-#: templates/studio/content/editor.html:110
+#: templates/studio/content/editor.html:113
 msgid "Open the published page"
 msgstr ""
 
-#: templates/studio/content/editor.html:111
+#: templates/studio/content/editor.html:114
 msgid "Compare draft and published version"
 msgstr ""
 
-#: templates/studio/content/editor.html:113
+#: templates/studio/content/editor.html:116
 #: templates/studio/content/history.html:3
 #: templates/studio/content/history.html:5
 #: templates/studio/content/version.html:6
@@ -6984,80 +7032,80 @@ msgstr ""
 msgid "Not online"
 msgstr ""
 
-#: templates/studio/content/list.html:36
+#: templates/studio/content/list.html:37
 msgid "Translation"
 msgstr ""
 
-#: templates/studio/content/list.html:37
+#: templates/studio/content/list.html:38
 #, python-format
 msgid "%(language)s is missing"
 msgstr ""
 
-#: templates/studio/content/list.html:38
+#: templates/studio/content/list.html:39
 msgid "Sort by"
 msgstr ""
 
-#: templates/studio/content/list.html:40
+#: templates/studio/content/list.html:41
 msgid "Last changed first"
 msgstr ""
 
-#: templates/studio/content/list.html:41
+#: templates/studio/content/list.html:42
 msgid "Longest unchanged first"
 msgstr ""
 
-#: templates/studio/content/list.html:43
+#: templates/studio/content/list.html:44
 msgid "Last published first"
 msgstr ""
 
-#: templates/studio/content/list.html:46
+#: templates/studio/content/list.html:47
 msgid "Author"
 msgstr ""
 
-#: templates/studio/content/list.html:52
+#: templates/studio/content/list.html:53
 msgid "Apply"
 msgstr ""
 
-#: templates/studio/content/list.html:56
+#: templates/studio/content/list.html:57
 msgid "Whose content"
 msgstr ""
 
-#: templates/studio/content/list.html:57
+#: templates/studio/content/list.html:58
 msgid "Mine"
 msgstr ""
 
-#: templates/studio/content/list.html:58
+#: templates/studio/content/list.html:59
 msgid "Everybody's"
 msgstr ""
 
-#: templates/studio/content/list.html:62 templates/studio/reference/list.html:7
+#: templates/studio/content/list.html:63 templates/studio/reference/list.html:7
 #, python-format
 msgid "%(total)s entry"
 msgid_plural "%(total)s entries"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/studio/content/list.html:62
+#: templates/studio/content/list.html:63
 msgid "Clear filters"
 msgstr ""
 
-#: templates/studio/content/list.html:67
+#: templates/studio/content/list.html:68
 msgid "Nothing matches these filters."
 msgstr ""
 
-#: templates/studio/content/list.html:70
+#: templates/studio/content/list.html:71
 msgid "You have not written anything here yet"
 msgstr ""
 
-#: templates/studio/content/list.html:70
+#: templates/studio/content/list.html:71
 #: templates/studio/reference/list.html:14
 msgid "Nothing here yet"
 msgstr ""
 
-#: templates/studio/content/list.html:71
+#: templates/studio/content/list.html:72
 msgid "Everything you write appears in this list."
 msgstr ""
 
-#: templates/studio/content/list.html:73
+#: templates/studio/content/list.html:74
 msgid "Show everybody's content"
 msgstr ""
 
@@ -7132,7 +7180,13 @@ msgid "Submit for review"
 msgstr ""
 
 #: templates/studio/content/next_step.html:29
-msgid "Approved. Publish it whenever you like."
+#, python-format
+msgid ""
+"Approved. It goes online by itself on %(date)s. You can also publish it now."
+msgstr ""
+
+#: templates/studio/content/next_step.html:29
+msgid "Approved. Publish it whenever you like, or plan a date below."
 msgstr ""
 
 #: templates/studio/content/next_step.html:31
@@ -7226,6 +7280,56 @@ msgstr ""
 #: templates/studio/content/next_step.html:62
 #, python-format
 msgid "Remove %(language)s version"
+msgstr ""
+
+#: templates/studio/content/planned_date.html:4
+msgid "Publication date"
+msgstr ""
+
+#: templates/studio/content/planned_date.html:7
+#, python-format
+msgid ""
+"This should have gone online on %(date)s, but automatic publishing did not "
+"run. Please tell an administrator, or publish it yourself."
+msgstr ""
+
+#: templates/studio/content/planned_date.html:9
+#, python-format
+msgid ""
+"The planned date %(date)s passed before the approval, so nothing goes online "
+"by itself. Choose a new date or publish it yourself after the approval."
+msgstr ""
+
+#: templates/studio/content/planned_date.html:11
+#, python-format
+msgid "Planned for %(date)s. It has to be approved by then."
+msgstr ""
+
+#: templates/studio/content/planned_date.html:13
+msgid ""
+"Without a date, you publish it yourself after the approval. With a date, the "
+"approved version goes online by itself."
+msgstr ""
+
+#: templates/studio/content/planned_date.html:15
+msgid "Goes online on"
+msgstr ""
+
+#: templates/studio/content/planned_date.html:18
+#, python-format
+msgid "Time zone: %(time_zone)s. Applies to all language versions."
+msgstr ""
+
+#: templates/studio/content/planned_date.html:19
+msgid "Change date"
+msgstr ""
+
+#: templates/studio/content/planned_date.html:19
+msgid "Plan publication"
+msgstr ""
+
+#: templates/studio/content/planned_date.html:20
+msgid "Remove date"
 msgstr ""
 
 #: templates/studio/content/section.html:5
@@ -7442,7 +7546,9 @@ msgid ""
 msgstr ""
 
 #: templates/studio/help.html:12
-msgid "You decide when it goes online."
+msgid ""
+"You decide when it goes online: at once, or by itself on a date you choose. "
+"You can already set the date while you write."
 msgstr ""
 
 #: templates/studio/help.html:13
@@ -7928,6 +8034,15 @@ msgstr ""
 msgid "Online, changed"
 msgstr ""
 
+#: templates/studio/partials/row_status.html:5
+msgid "Planned date passed"
+msgstr ""
+
+#: templates/studio/partials/row_status.html:5
+#, python-format
+msgid "Planned: %(date)s"
+msgstr ""
+
 #: templates/studio/partials/row_tools.html:3
 msgid "Drag to reorder"
 msgstr ""
@@ -8065,6 +8180,11 @@ msgstr ""
 
 #: templates/studio/reviews/detail.html:18
 msgid "Applies to all language versions."
+msgstr ""
+
+#: templates/studio/reviews/detail.html:18
+#, python-format
+msgid "After approval, it goes online by itself on %(date)s."
 msgstr ""
 
 #: templates/studio/reviews/detail.html:18
