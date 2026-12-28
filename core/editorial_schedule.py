@@ -86,7 +86,8 @@ def publish_due() -> Outcome:
     """Publish everything that is due, each in a transaction of its own."""
     outcome = Outcome()
     for model in apps.get_models():
-        if not issubclass(model, EditorialWorkflowMixin) or is_retired(model):
+        # A proxy would list the rows of its concrete model a second time.
+        if model._meta.proxy or not issubclass(model, EditorialWorkflowMixin) or is_retired(model):
             continue
         for pk in list(due(model).values_list("pk", flat=True)):
             label = f"{model._meta.label_lower} #{pk}"
