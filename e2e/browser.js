@@ -62,6 +62,11 @@ async function signIn(browser, name, options = {}) {
     return page;
 }
 
+async function switchLanguage(page, language) {
+    await page.click('#language-trigger');
+    await page.click(`#language-menu [value=${language}]`);
+}
+
 // A visitor. What the page copies ends up in `window.copied`.
 async function openPage(browser, options) {
     const context = await browser.newContext({viewport: {width: 1280, height: 900}, locale: 'de-DE', ...options});
@@ -154,4 +159,4 @@ async function play(flows, people, pages) {
     return failed;
 }
 
-module.exports = {BASE, IMAGE, confirm, contrast, insertBlueprint, launch, openPage, play, refuseCookies, richText, save, signIn, submitWith, typeRichText};
+module.exports = {BASE, IMAGE, confirm, contrast, insertBlueprint, launch, openPage, play, refuseCookies, richText, save, signIn, submitWith, switchLanguage, typeRichText};

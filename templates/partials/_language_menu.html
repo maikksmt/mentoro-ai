@@ -1,0 +1,29 @@
+{# The language switch: every entry says its own language and leads to the same page in it. #}
+{% load i18n i18n_next %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_available_languages as LANGUAGES %}
+<button type="button" id="language-trigger" class="btn btn-ghost global-nav-item header-control"
+        popovertarget="language-menu">
+    <span class="max-[24rem]:hidden">{% heroicon_outline "globe-alt" size=20 aria_hidden="true" %}</span>
+    <span class="sr-only">{% trans "Language select" %}:</span>
+    <span class="uppercase">{{ LANGUAGE_CODE }}</span>
+</button>
+<div id="language-menu" class="header-menu" popover>
+    <ul>
+        {% for code, name in LANGUAGES %}
+            {% get_language_info for code as language %}
+            <li>
+                {# A form and not a link: the choice is remembered, also for pages without a language in their address. #}
+                <form action="{% url 'set_language' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{% i18n_next code %}">
+                    <button name="language" value="{{ code }}" lang="{{ code }}" class="header-menu-item"
+                            {% if code == LANGUAGE_CODE %}aria-current="true"{% endif %}>
+                        <span class="grow">{{ language.name_local|capfirst }}</span>
+                        {% if code == LANGUAGE_CODE %}{% heroicon_mini "check" size=20 aria_hidden="true" %}{% endif %}
+                    </button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+</div>

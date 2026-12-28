@@ -1,7 +1,7 @@
 // The page "The History of Artificial Intelligence": reading, jumping,
 // filtering, in both languages and themes, with and without JavaScript.
 const assert = require('assert');
-const {BASE, contrast, launch, openPage, play, refuseCookies} = require('./browser');
+const {BASE, contrast, launch, openPage, play, refuseCookies, switchLanguage} = require('./browser');
 
 const URLS = {de: `${BASE}/de/ai-history/`, en: `${BASE}/en/ai-history/`};
 const WIDTHS = [320, 390, 768, 1024, 1440];
@@ -67,7 +67,7 @@ const flows = [
     }],
     ['switching the language stays on the page', async ({reader}) => {
         await reader.goto(URLS.de);
-        await Promise.all([reader.waitForNavigation(), reader.selectOption('header select[name=language]', 'en')]);
+        await Promise.all([reader.waitForNavigation(), switchLanguage(reader, 'en')]);
         assert.equal(reader.url(), URLS.en);
         assert.equal(await reader.getAttribute('html', 'lang'), 'en');
     }],

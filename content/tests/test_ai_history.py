@@ -197,7 +197,7 @@ class AiHistoryPageTests(TestCase):
     def test_switching_the_language_stays_on_the_page(self):
         for language, other in (("de", "en"), ("en", "de")):
             with self.subTest(to=other):
-                option = re.search(rf'<option value="{other}"[^>]*data-next="([^"]+)"', self._html(language))
+                option = re.search(rf'name="next" value="([^"]+)">\s*<button name="language" value="{other}"', self._html(language))
                 self.assertEqual(option[1], URLS[other])
                 response = self.client.post("/i18n/setlang/", {"language": other, "next": option[1]})
                 self.assertRedirects(response, URLS[other])

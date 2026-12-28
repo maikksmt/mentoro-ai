@@ -10,7 +10,7 @@ Design rules are in [`../DESIGN.md`](../DESIGN.md), users and purpose in
 
 | Area | Pages | Templates |
 |---|---|---|
-| Frame | header, mobile menu, account row, footer, messages, preview banner | `base.html`, `partials/_nav_links.html` |
+| Frame | header with language and account menu, mobile menu, footer, messages, preview banner | `base.html`, `partials/_nav_links.html`, `partials/_language_menu.html`, `partials/_user_menu.html` |
 | Entrance | home, "What can I find on MentoroAI?" | `content/` |
 | Topic page | the history of AI: timeline, eight chapters, diagrams, sources ([AI_HISTORY.md](AI_HISTORY.md)) | `content/ai_history/` |
 | Lists | guides, prompts, tools (search, free tier, categories), use cases, glossary (search, letters, topics), search results | `*/…_list.html`, `search/results.html` |
