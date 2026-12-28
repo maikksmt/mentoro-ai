@@ -92,7 +92,8 @@ Sources: [Google](https://developers.google.com/search/docs/crawling-indexing/go
 [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers).
 
 - Search and user requests stay allowed: they bring readers and citations.
-- **Training is the owner's decision.** Changing it means a group per bot (`GPTBot`,
+- **Training is the owner's decision.** On 28 December 2026 Maik decided to keep allowing it.
+  Changing it means a group per bot (`GPTBot`,
   `ClaudeBot`, `Google-Extended`). A bot with its own group ignores the `*` group, so the
   private paths must be repeated there. The search bots are separate and stay unaffected.
 - No exception from rate limits or security rules because of a user agent; anyone can send one.
