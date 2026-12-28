@@ -1,0 +1,35 @@
+{% load ai_history %}
+<p>In den 1990er-Jahren sprachen viele Forschende ungern von „künstlicher Intelligenz“. Der Begriff klang nach gebrochenen Versprechen. Lieber sagten sie maschinelles Lernen, Mustererkennung oder Spracherkennung. Unter diesen nüchternen Namen gelang, was zuvor gescheitert war: Systeme, die im Alltag funktionierten.</p>
+
+<h3 id="learning-from-data-probability">Rechnen mit dem Zweifel</h3>
+<p>Regeln kennen nur wahr und falsch. Die Welt kennt „wahrscheinlich“. Judea Pearl entwickelte in den 1980er-Jahren bayessche Netze, in denen Ursachen und Folgen durch Wahrscheinlichkeiten verbunden sind. Trifft ein neuer Hinweis ein, etwa ein Laborwert, werden alle verbundenen Einschätzungen neu berechnet.{% cite "pearl1988" %} So ließ sich mit Unsicherheit rechnen, ohne sie wegzudefinieren.</p>
+{% people "pearl" %}
+<p>In der Spracherkennung setzte sich ein ähnlicher Gedanke durch. Statt Lautregeln zu schreiben, bestimmten Verfahren wie das Hidden-Markov-Modell, welche Wortfolge die gehörten Laute am wahrscheinlichsten erzeugt hat.{% cite "rabiner1989" %} Bei IBM übertrug eine Gruppe um Peter Brown das Prinzip 1990 auf die Übersetzung. Ihr System lernte aus den zweisprachigen Protokollen des kanadischen Parlaments, welche französischen und englischen Wörter zusammengehören, ohne eine einzige Grammatikregel.{% cite "brown1990" %}</p>
+{% turning "Vom Aufschreiben zum Auszählen" %}
+<p>In der Sprachverarbeitung kehrte sich die Arbeitsweise um. Fachleute formulierten nicht mehr das Wissen, sie sammelten Beispiele und ein passendes Lernverfahren. Die Qualität hing nun daran, wie viele und wie gute Daten es gab.</p>
+{% endturning %}
+
+<h3 id="learning-from-data-toolbox">Ein Werkzeugkasten entsteht</h3>
+<p>Es gab nicht das eine Lernverfahren, sondern viele, und jedes hatte seine Stärken. <strong>Entscheidungsbäume</strong> stellen nacheinander einfache Fragen und finden die besten Fragen selbst. Ross Quinlan in Sydney machte sie 1986 mit ID3 bekannt.{% cite "quinlan1986" %} Leo Breiman kombinierte 2001 Hunderte solcher Bäume zu einem „Random Forest“, der gemeinsam abstimmt und dadurch zuverlässiger urteilt.{% cite "breiman2001" %}</p>
+{% people "cortes-vapnik" %}
+<p><strong>Support Vector Machines</strong> suchen die Grenze, die zwei Gruppen mit möglichst großem Abstand trennt. Corinna Cortes und Vladimir Vapnik beschrieben 1995 die Form, die auch mit Ausreißern umgehen kann.{% cite "cortes1995" %} Für mehr als ein Jahrzehnt waren solche Verfahren oft die bessere Wahl als neuronale Netze: Sie brauchten weniger Daten und ließen sich mathematisch gut verstehen. Viele Vorhersagen aus Tabellen, etwa zu Ausfallrisiken oder Nachfrage, beruhen noch heute auf Bäumen und verwandten Methoden.</p>
+
+<h3 id="learning-from-data-reward">Lernen durch Belohnung</h3>
+<p>Eine dritte Art des Lernens braucht weder Regeln noch richtige Antworten, sondern nur eine Rückmeldung: gut oder schlecht. Beim <strong>bestärkenden Lernen</strong> probiert ein Programm aus und merkt sich, was zum Erfolg führte. Schwierig ist, dass die Belohnung oft erst viel später kommt. Welcher Zug hat das Spiel entschieden? Richard Sutton lieferte 1988 ein Verfahren, das Vorhersagen laufend mit späteren Vorhersagen abgleicht.{% cite "sutton1988" %} Gerald Tesauro ließ bei IBM ein Netz damit Backgammon gegen sich selbst spielen. TD-Gammon erreichte fast das Niveau der weltbesten Spieler und veränderte sogar, wie Profis bestimmte Eröffnungen spielen.{% cite "tesauro1995" %}</p>
+
+<h3 id="learning-from-data-deep-blue">Deep Blue und das Missverständnis</h3>
+<p>Im Mai 1997 schlug der IBM-Rechner Deep Blue den Schachweltmeister Garri Kasparow in einem Wettkampf über sechs Partien. Die Schlagzeilen sprachen vom Sieg der Maschine über den Geist. Technisch war Deep Blue das Gegenteil eines lernenden Systems. Es durchsuchte mit eigens gebauten Chips Millionen von Stellungen pro Sekunde und bewertete sie mit Kriterien, die Menschen festgelegt hatten.{% cite "campbell2002" %}</p>
+{% figure "deep-blue" %}
+<p>Deep Blue konnte Schach und sonst nichts, nicht einmal Dame. Solche Systeme nennt man heute <strong>schwache</strong> oder spezialisierte KI. Das Wort sagt nichts über ihre Leistung, nur über ihre Breite. Der Sieg zeigte, dass eine Aufgabe, die Menschen als Gipfel des Denkens gilt, für Maschinen leichter sein kann als eine, die jedes Kind beherrscht, etwa eine Tasse im Regal zu erkennen.</p>
+
+<h3 id="learning-from-data-networks">Netze im Hintergrund</h3>
+<p>Neuronale Netze waren in dieser Zeit nicht verschwunden, nur unmodern. In München beschrieben Sepp Hochreiter und Jürgen Schmidhuber 1997 das <strong>Long Short-Term Memory</strong>. Ein gewöhnliches Netz vergisst bei langen Texten schnell den Anfang. LSTM bekam Speicherzellen, die Wichtiges über viele Schritte festhalten.{% cite "hochreiter1997" %} Fast zwanzig Jahre später steckte es in Übersetzungsdiensten und Sprachassistenten.</p>
+{% people "hochreiter-schmidhuber" %}
+<p>Auch die faltenden Netze fanden eine Nische. LeCun, Léon Bottou, Yoshua Bengio und Patrick Haffner beschrieben 1998 ein System, das in den USA täglich mehrere Millionen Bankschecks las.{% cite "lecun1998" %} Trainiert und verglichen wurde mit MNIST, einer Sammlung handgeschriebener Ziffern, an der bis heute Generationen von Studierenden üben.</p>
+{% figure "mnist" %}
+
+<h3 id="learning-from-data-web">Das Netz wird zum Datenspeicher</h3>
+<p>Der größte Umbruch kam von außen. Mit dem World Wide Web entstanden Texte, Bilder und Klicks in nie dagewesener Menge. Google ordnete Suchergebnisse ab 1998 danach, welche Seiten wie aufeinander verweisen.{% cite "brin1998" %} Spamfilter lernten aus markierten E-Mails, Onlineshops aus Einkäufen. 2001 stellten Paul Viola und Michael Jones ein Verfahren vor, das Gesichter in Echtzeit fand und bald in Digitalkameras steckte.{% cite "viola2001" %} KI war im Alltag angekommen, ohne dass viele es bemerkten.</p>
+<p>Auf der Straße zeigte sich der Fortschritt 2005. Das Auto Stanley aus Stanford fuhr ohne Mensch am Steuer über 200 Kilometer durch die Mojave-Wüste und gewann damit einen Wettbewerb der DARPA. Es hatte unter anderem gelernt, befahrbaren Boden an seinem Aussehen zu erkennen.{% cite "thrun2006" %}</p>
+<p>2009 fassten drei Google-Forscher die Erfahrung des Jahrzehnts zusammen: Einfache Modelle mit sehr vielen Daten schlagen oft ausgefeilte Modelle mit wenigen.{% cite "halevy2009" %} Im selben Jahr zeigte ein Team um Andrew Ng, dass Grafikprozessoren aus Spielecomputern große Netze bis zu 70-mal schneller trainieren als gewöhnliche Prozessoren.{% cite "raina2009" %} Daten und Rechenleistung lagen bereit. Es fehlte der Moment, in dem beides mit den alten Ideen zusammentraf.</p>
+{% graphic "data-hardware-training" %}

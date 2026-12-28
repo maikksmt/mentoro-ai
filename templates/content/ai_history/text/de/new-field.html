@@ -1,0 +1,29 @@
+{% load ai_history %}
+<p>Im August 1955 schickten vier Forscher einen Förderantrag an die Rockefeller-Stiftung. John McCarthy, Marvin Minsky, Nathaniel Rochester und Claude Shannon wollten im folgenden Sommer zehn Fachleute für zwei Monate am Dartmouth College versammeln. Der Antrag beruhte auf einer Vermutung: Jeder Aspekt des Lernens und jedes andere Merkmal von Intelligenz lasse sich im Prinzip so genau beschreiben, dass eine Maschine es nachahmen kann. Das Vorhaben nannten sie „artificial intelligence“.{% cite "dartmouth1955" %}</p>
+
+<h3 id="new-field-dartmouth">Ein Sommer in Dartmouth</h3>
+<p>Der Workshop von 1956 war kleiner und loser, als sein Ruf vermuten lässt. Die Gäste kamen und gingen, eine gemeinsame Theorie entstand nicht. Dass ein ausgewählter Kreis in einem Sommer „bedeutende Fortschritte“ erzielen könne, wie es im Antrag hieß, war weit zu optimistisch. Trotzdem gilt Dartmouth als Gründungsort des Fachs: Es bekam dort einen Namen, ein Programm und einen Kreis von Menschen, die über Jahrzehnte die wichtigsten Labore leiteten.{% cite "dartmouth-founding" %}</p>
+{% figure "dartmouth-hall" %}
+{% people "mccarthy" "minsky" %}
+<p>Ein Nullpunkt war Dartmouth nicht. Kybernetik, Logik und Nervennetze wurden längst erforscht, auch in Großbritannien und der Sowjetunion. Der neue Name setzte aber einen Akzent. Er lenkte den Blick auf Denken als Umgang mit Symbolen und weg von Rückkopplung und Nervenzellen.</p>
+
+<h3 id="new-field-symbols">Denken als Umgang mit Symbolen</h3>
+<p>Das eindrucksvollste Ergebnis brachten zwei Gäste bereits mit. Allen Newell und Herbert Simon hatten mit dem Programmierer Cliff Shaw den Logic Theorist entwickelt. Er bewies Sätze aus den „Principia Mathematica“, einem Grundlagenwerk der Logik. Dabei probierte er nicht blind alles durch, sondern nutzte Faustregeln, sogenannte Heuristiken, um aussichtsreiche Wege zuerst zu verfolgen.{% cite "newell1956" %}</p>
+{% people "newell-simon-shaw" %}
+<p>Daraus wuchs die <strong>symbolische KI</strong>. Ihre Grundidee: Wissen steht in lesbaren Symbolen, etwa „Sokrates ist ein Mensch“, und Denken heißt, diese Symbole nach Regeln umzuformen. McCarthy entwarf dafür die Programmiersprache Lisp, die er 1960 beschrieb. Programme und Daten haben darin dieselbe Form, sodass ein Programm andere Programme bearbeiten kann.{% cite "mccarthy1960" %} Lisp blieb über Jahrzehnte die wichtigste Sprache der KI-Forschung.</p>
+
+<h3 id="new-field-learning">Maschinen, die üben</h3>
+<p>Parallel dazu entstanden Programme, die besser wurden, ohne dass jemand ihre Regeln änderte. Arthur Samuel ließ bei IBM einen Computer Dame spielen, auch gegen sich selbst. 1959 berichtete er, dass das Programm nach wenigen Stunden Übung besser spielen konnte als er selbst. Seine Arbeit machte den Begriff „machine learning“ bekannt.{% cite "samuel1959" %}</p>
+<p>Noch mehr Aufsehen erregte der Psychologe Frank Rosenblatt. Sein <strong>Perzeptron</strong> griff das Neuron von McCulloch und Pitts auf und gab ihm, was ihm gefehlt hatte: veränderbare Gewichte. Nach jedem Fehler wurden sie ein wenig angepasst.{% cite "rosenblatt1958" %} Bei einer Vorführung im Juli 1958 lernte ein raumgroßer IBM 704, Lochkarten mit einer Markierung links von solchen mit einer Markierung rechts zu unterscheiden. Dafür genügten 50 Versuche.{% cite "cornell-perceptron" %}</p>
+{% turning "Lernen aus Fehlern" %}
+<p>Bis dahin mussten Menschen festlegen, worauf eine Maschine achtet. Das Perzeptron fand die passenden Gewichte selbst, allein aus Beispielen und Korrekturen. Dieses Prinzip trägt noch heute Modelle mit Milliarden von Gewichten.</p>
+{% endturning %}
+<p>Die US-Marine finanzierte das Projekt, und die Zeitschrift „The New Yorker“ sah darin den ersten ernsthaften Rivalen des menschlichen Gehirns. Rosenblatt selbst kündigte eine Maschine an, die ihre Umgebung ohne menschliche Anleitung erkennt.{% cite "cornell-perceptron" %} Zwischen Kartenmarkierung und Weltverständnis lag allerdings ein Abstand, den damals kaum jemand bezifferte.</p>
+{% figure "perceptron" %}
+{% people "rosenblatt" %}
+
+<h3 id="new-field-promises">Große Worte</h3>
+<p>Auch im symbolischen Lager war das Selbstvertrauen groß. Herbert Simon sagte im November 1957 voraus, binnen zehn Jahren werde ein Computer Schachweltmeister sein und einen wichtigen neuen mathematischen Satz entdecken und beweisen.{% cite "simon1958" %} Merk dir diese Prognose. Beim Schach dauerte es vierzig Jahre, bei der Mathematik fast siebzig.</p>
+<p>So entstanden in wenigen Jahren beide Hauptlinien der KI. Die eine schreibt Wissen auf, die andere lernt es aus Beispielen. Das folgende Schaubild stellt sie gegenüber.</p>
+{% graphic "rules-vs-learning" %}
+<p>Geforscht wurde nicht nur in den USA. In Kiew entwickelte Oleksij Iwachnenko in den 1960er-Jahren Verfahren, die Netze Schicht für Schicht aufbauen und deren Aufbau er 1971 ausführlich beschrieb.{% cite "ivakhnenko1971" %} In Japan veröffentlichte Shun-ichi Amari 1967 eine Lernregel für Netze, die ihre Gewichte schrittweise in Richtung kleinerer Fehler verschiebt.{% cite "amari1967" %} Beide Arbeiten wurden im Westen lange kaum beachtet. Heute gelten sie als frühe Vorläufer des Deep Learning.</p>

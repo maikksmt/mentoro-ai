@@ -1,0 +1,32 @@
+{% extends "content/ai_history/_graphic.html" %}
+{% load i18n %}
+{% block title %}{% trans "What happens inside a transformer" %}{% endblock %}
+{% block body %}
+    <ol class="hg-stack">
+        <li>
+            <h5>{% trans "Break down the text" %}</h5>
+            <p>{% trans "The text is split into pieces, called tokens. Each becomes a series of numbers that also contains its position." %}</p>
+            <p class="hg-tokens"><span>{% trans "The" context "attention example" %}</span> <span>{% trans "bank" context "attention example" %}</span> <span>{% trans "by" context "attention example" %}</span> <span>{% trans "the" context "attention example" %}</span> <span>{% trans "river" context "attention example" %}</span> <span>{% trans "was" context "attention example" %}</span></p>
+        </li>
+        <li>
+            <h5>{% trans "Attention: who matters to whom?" %}</h5>
+            <p>{% trans "For “bank”, “river” counts the most. The number series of “bank” takes over something of “river”." %}</p>
+            <p class="hg-tokens"><span style="--weight: 5%">{% trans "The" context "attention example" %} <small>5%</small></span> <span class="is-focus">{% trans "bank" context "attention example" %}</span> <span style="--weight: 10%">{% trans "by" context "attention example" %} <small>10%</small></span> <span style="--weight: 5%">{% trans "the" context "attention example" %} <small>5%</small></span> <span style="--weight: 65%">{% trans "river" context "attention example" %} <small>65%</small></span> <span style="--weight: 15%">{% trans "was" context "attention example" %} <small>15%</small></span></p>
+        </li>
+        <li>
+            <h5>{% trans "Process further" %}</h5>
+            <p>{% trans "A small neural network works on every series of numbers individually. Steps 2 and 3 are repeated in many layers, in GPT-3 in 96." %}</p>
+        </li>
+        <li>
+            <h5>{% trans "Predict the next piece" %}</h5>
+            <p>{% trans "At the end there is a probability for every possible token. One is selected, appended, and the process starts again." %}</p>
+            <ul class="hg-odds">
+                <li><span>{% trans "wet" context "attention example" %}</span> <span class="hg-bar" style="--share: 46%"></span> 46%</li>
+                <li><span>{% trans "steep" context "attention example" %}</span> <span class="hg-bar" style="--share: 31%"></span> 31%</li>
+                <li><span>{% trans "closed" context "attention example" %}</span> <span class="hg-bar" style="--share: 2%"></span> 2%</li>
+            </ul>
+        </li>
+    </ol>
+{% endblock %}
+{% block caption %}{% trans "Greatly simplified, with made-up percentages. A real model runs many such attention calculations in parallel." %}{% endblock %}
+{% block description %}<p>{% trans "Four steps follow one another. The sentence is split into tokens. Attention determines how strongly each word influences the others; for “bank” the greatest share comes from “river”. A small network processes the result, and both are repeated layer by layer. Finally the model outputs probabilities for the next word: “wet” and “steep” are likely, “closed”, which would suit a financial institution, hardly is." %}</p>{% endblock %}

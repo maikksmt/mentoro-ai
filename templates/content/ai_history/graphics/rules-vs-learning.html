@@ -1,0 +1,27 @@
+{% extends "content/ai_history/_graphic.html" %}
+{% load i18n %}
+{% block title %}{% trans "Two ways to a spam filter" %}{% endblock %}
+{% block body %}
+    <div class="hg-pair">
+        <section>
+            <h5>{% trans "Write down rules" %}</h5>
+            <ol class="hg-flow">
+                <li>{% trans "An expert thinks about what gives spam away." %}</li>
+                <li>{% trans "The expert writes: if “prize” and “click immediately” appear, then spam." %}</li>
+                <li>{% trans "The computer applies the rule word for word." %}</li>
+                <li class="is-result">{% trans "The result can be explained, but “pr1ze” slips through." %}</li>
+            </ol>
+        </section>
+        <section>
+            <h5>{% trans "Learn from examples" %}</h5>
+            <ol class="hg-flow">
+                <li>{% trans "People mark thousands of emails as spam or not spam." %}</li>
+                <li>{% trans "A learning method looks for patterns that separate the two." %}</li>
+                <li>{% trans "The result is a model full of weights." %}</li>
+                <li class="is-result">{% trans "“pr1ze” is noticed too, but the reasons are hard to read off." %}</li>
+            </ol>
+        </section>
+    </div>
+{% endblock %}
+{% block caption %}{% trans "In one case the knowledge comes from the head of an expert, in the other from data. Many systems today combine both." %}{% endblock %}
+{% block description %}<p>{% trans "Two sequences stand side by side. On the left a person writes the rule and the machine carries it out; the result is explainable but rigid. On the right people provide marked examples from which the machine derives the pattern itself; the result is flexible but harder to explain and only as good as the examples." %}</p>{% endblock %}

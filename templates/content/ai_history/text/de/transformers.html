@@ -1,0 +1,41 @@
+{% load ai_history %}
+<p>Im Juni 2017 veröffentlichten acht Forschende, die meisten von ihnen bei Google, einen Aufsatz mit dem Titel „Attention Is All You Need“. Es ging um maschinelle Übersetzung. Dass die beschriebene Bauform bald auch Bilder, Proteine und Programmcode verarbeiten würde, stand dort nicht.{% cite "vaswani2017" %} Fast jedes große Sprachmodell, das du heute benutzt, geht auf sie zurück.</p>
+
+<h3 id="transformers-attention">Aufmerksamkeit genügt</h3>
+<p>Bisherige Sprachnetze lasen einen Text Wort für Wort, wie mit dem Finger unter der Zeile. Das war langsam, weil jeder Schritt auf den vorigen warten musste. Der <strong>Transformer</strong> betrachtet alle Wörter eines Abschnitts gleichzeitig. Für jedes Wort berechnet er, wie wichtig jedes andere für dessen Bedeutung ist. Im Satz „Die Bank neben dem Fluss war nass“ hilft „Fluss“ zu verstehen, dass es nicht um Geld geht.</p>
+<p>Weil alle diese Berechnungen nebeneinander laufen können, passt die Bauform hervorragend zu Grafikprozessoren. Das beste Modell des Aufsatzes trainierte dreieinhalb Tage auf acht Grafikkarten und übertraf die bisherigen Übersetzungssysteme.{% cite "vaswani2017" %}</p>
+{% graphic "transformer" %}
+{% people "transformer-team" %}
+
+<h3 id="transformers-pretraining">Erst lesen, dann lernen</h3>
+<p>Fast gleichzeitig setzte sich eine neue Arbeitsteilung durch. Früher trainierte man für jede Aufgabe ein eigenes Modell und brauchte dafür viele von Hand beschriftete Beispiele. Jetzt ließ man ein Modell zuerst riesige Mengen gewöhnlichen Text lesen und Lücken füllen oder das nächste Wort vorhersagen. Beschriften muss das niemand, denn die Lösung steht ja im Text. Danach genügt wenig zusätzliches Training für die eigentliche Aufgabe. Das heißt <strong>Vortraining und Transferlernen</strong>.</p>
+<p>2018 zeigten mehrere Gruppen, wie gut das funktioniert. Jeremy Howard und Sebastian Ruder übertrugen das Prinzip auf die Textklassifikation.{% cite "howard2018" %} OpenAI verband es mit dem Transformer zu GPT.{% cite "radford2018" %} Google folgte mit BERT, das den Zusammenhang links und rechts von einem Wort zugleich nutzt.{% cite "devlin2018" %} BERT eignet sich vor allem, um Texte einzuordnen und zu durchsuchen. GPT sagt immer das nächste Textstück voraus und kann dadurch schreiben.</p>
+
+<h3 id="transformers-scale">Größer, und plötzlich anders</h3>
+<p>Dann begann ein Wettlauf um Größe, und er hatte einen Grund. Forschende bei OpenAI beschrieben 2020, dass die Vorhersagen von Sprachmodellen recht gleichmäßig besser werden, wenn Modell, Datenmenge und Rechenaufwand zusammen wachsen.{% cite "kaplan2020" %} Fortschritt schien damit planbar, solange jemand die Rechnung bezahlte.</p>
+<p>GPT-3 hatte 2020 bereits 175 Milliarden Parameter, also einstellbare Zahlenwerte. Überraschend war weniger die Größe als das Verhalten. Das Modell löste Aufgaben, für die es nie eigens trainiert worden war, wenn man ihm im Text ein paar Beispiele zeigte.{% cite "brown2020" %} Aus dem Programmieren einer Maschine wurde ein Gespräch mit ihr. Hier beginnt das, was heute <strong>Prompting</strong> heißt.</p>
+{% turning "Ein Modell, viele Aufgaben" %}
+<p>2021 gab eine Stanforder Gruppe solchen Modellen den Namen „foundation models“, auf Deutsch Basismodelle. Sie werden einmal aufwendig trainiert und dann für vieles angepasst. Die Gruppe benannte auch die Gefahr: Fehler und Schieflagen des Basismodells vererben sich an alles, was darauf aufbaut.{% cite "bommasani2021" %}</p>
+{% endturning %}
+
+<h3 id="transformers-terms">Vier Wörter, die oft verwechselt werden</h3>
+<dl class="history-terms">
+<div><dt>Architektur</dt><dd>der Bauplan, zum Beispiel der Transformer</dd></div>
+<div><dt>Training</dt><dd>der Vorgang, in dem aus Daten und Rechenzeit die Gewichte entstehen</dd></div>
+<div><dt>Modell</dt><dd>das Ergebnis, zum Beispiel GPT-3 oder BERT</dd></div>
+<div><dt>Anwendung</dt><dd>das Produkt, das du bedienst, zum Beispiel ein Chatbot mit Suche und Filtern</dd></div>
+</dl>
+
+<h3 id="transformers-images">Bilder aus Rauschen</h3>
+<p>Auch bei Bildern änderte sich das Rezept. <strong>Diffusionsmodelle</strong> lernen, Rauschen schrittweise aus einem Bild zu entfernen. Beginnt man mit reinem Zufallsrauschen und wiederholt das oft genug, entsteht ein neues Bild. 2020 zeigte ein Team in Berkeley, dass sich so hochwertige Bilder erzeugen lassen.{% cite "ho2020" %}</p>
+<p>Anfang 2021 rückten Bild und Sprache zusammen. CLIP lernte aus 400 Millionen Bildern samt ihren Beschreibungen, welcher Text zu welchem Bild passt.{% cite "radford2021" %} DALL·E erzeugte Bilder nach einer Beschreibung in Worten.{% cite "ramesh2021" %} Die Zutaten der heutigen Bildgeneratoren lagen bereit.</p>
+
+<h3 id="transformers-science">Ein Rätsel der Biologie</h3>
+<p>Der vielleicht größte wissenschaftliche Erfolg dieser Jahre hat nichts mit Plaudern zu tun. Proteine sind lange Ketten, die sich zu komplizierten Formen falten, und die Form bestimmt, was sie im Körper tun. Seit rund fünfzig Jahren suchte die Biologie nach einem Weg, die Form aus der Kette vorherzusagen. AlphaFold 2 von DeepMind schaffte das 2020 für viele Proteine mit einer Genauigkeit, die an Laborexperimente heranreicht.{% cite "jumper2021" %}</p>
+{% people "alphafold-team" %}
+<p>Demis Hassabis und John Jumper erhielten dafür 2024 zusammen mit David Baker, der neue Proteine entwirft, den Nobelpreis für Chemie. Inzwischen liegen Vorhersagen für fast alle rund 200 Millionen bekannten Proteine vor.{% cite "nobel2024chemistry" %} Der Erfolg ruht auf jahrzehntelanger Laborarbeit: Ohne die öffentlich gesammelten Proteinstrukturen hätte es nichts zu lernen gegeben.</p>
+
+<h3 id="transformers-critique">Wer fehlt in den Daten?</h3>
+<p>Wer aus Daten lernt, lernt auch deren Schieflagen. Joy Buolamwini und Timnit Gebru prüften 2018 drei kommerzielle Programme, die das Geschlecht auf Porträts bestimmen. Bei hellhäutigen Männern lag die Fehlerquote bei höchstens 0,8 Prozent, bei dunkelhäutigen Frauen bei bis zu 34,7 Prozent.{% cite "buolamwini2018" %} Ein guter Durchschnitt hatte verdeckt, für wen die Technik nicht funktionierte.</p>
+{% people "buolamwini-gebru" %}
+<p>2021 fragten Emily Bender, Timnit Gebru, Angelina McMillan-Major und Margaret Mitchell, ob Sprachmodelle zu groß werden können. Sie warnten vor Umweltkosten, vor kaum noch überschaubaren Trainingsdaten und davor, flüssigen Text mit Verständnis zu verwechseln.{% cite "bender2021" %} Es ist Weizenbaums Warnung in neuer Größenordnung. Gut ein Jahr später bekam die ganze Welt Gelegenheit, sie zu prüfen.</p>

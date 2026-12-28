@@ -11,6 +11,7 @@ from django.views.i18n import JavaScriptCatalog
 from accounts.views import AccountDashboardView
 from content.views.seo_check import seo_check_view
 from core.sitemaps import (
+    AiHistorySitemap,
     GlossaryIndexSitemap,
     GlossaryTermSitemap,
     GuideSitemap,
@@ -28,6 +29,7 @@ sitemaps = {
     "prompts": PromptSitemap,
     "usecases": UseCaseSitemap,
     "tools": ToolSitemap,
+    "ai-history": AiHistorySitemap,
     "glossary-index": GlossaryIndexSitemap,
     "glossary-terms": GlossaryTermSitemap,
     "legal": LegalSitemap,

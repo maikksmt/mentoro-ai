@@ -1,0 +1,14 @@
+{% load i18n ai_history %}
+<aside class="history-people" aria-label="{% trans "Profile:" %} {% for profile, portrait in profiles %}{{ profile.name }}{% if not forloop.last %}, {% endif %}{% endfor %}">
+    {% for profile, portrait in profiles %}
+        <div class="history-person">
+            {% if portrait %}{% picture portrait.id %}{% endif %}
+            <div>
+                <p class="history-person-name">{{ profile.name }}</p>
+                <p class="history-person-role">{{ profile.role }}{% if profile.lived %}, {{ profile.lived }}{% endif %}</p>
+            </div>
+            <p class="history-person-text">{{ profile.text }}{% cite profile.sources %}</p>
+            {% if portrait %}<p class="history-person-credit">{% credit portrait %}</p>{% endif %}
+        </div>
+    {% endfor %}
+</aside>

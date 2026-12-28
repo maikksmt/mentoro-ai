@@ -1,0 +1,19 @@
+{% extends "content/ai_history/_graphic.html" %}
+{% load i18n static %}
+{% block title %}{% trans "From one medium to another" %}{% endblock %}
+{% block body %}
+    <div class="hg-media">
+        <ul aria-label="{% trans "Input" %}"><li>{% trans "Text" %}</li><li>{% trans "Image" %}</li><li>{% trans "Sound" %}</li></ul>
+        <p>{% blocktrans %}<strong>Shared space of numbers</strong> The word “lighthouse” and a photo of one end up close together.{% endblocktrans %}</p>
+        <ul aria-label="{% trans "Output" %}"><li>{% trans "Text" %}</li><li>{% trans "Image" %}</li><li>{% trans "Sound" %}</li></ul>
+    </div>
+    <h5>{% trans "How an image emerges from noise" %}</h5>
+    <ol class="hg-noise">
+        <li><img src="{% static "img/ai-history/noise-1.webp" %}" width="240" height="240" alt="{% trans "Nothing but coloured noise" %}" loading="lazy" decoding="async"> {% trans "Pure chance" %}</li>
+        <li><img src="{% static "img/ai-history/noise-2.webp" %}" width="240" height="240" alt="{% trans "Light and dark areas can be guessed in the noise" %}" loading="lazy" decoding="async"> {% trans "First areas" %}</li>
+        <li><img src="{% static "img/ai-history/noise-3.webp" %}" width="240" height="240" alt="{% trans "A tower on a coast can be made out in the noise" %}" loading="lazy" decoding="async"> {% trans "Shapes" %}</li>
+        <li><img src="{% static "img/ai-history/noise-4.webp" %}" width="240" height="240" alt="{% trans "Clear drawing of a lighthouse in front of the sea" %}" loading="lazy" decoding="async"> {% trans "Finished image" %}</li>
+    </ol>
+{% endblock %}
+{% block caption %}{% trans "The description “a lighthouse by the sea” steers every step. Own drawing with noise added by calculation, not the output of an AI model." %}{% endblock %}
+{% block description %}<p>{% trans "At the top, text, image and sound are translated into a shared space of numbers, from which text, image or sound can be produced again. Below, four images show the path of a diffusion model: it starts with random dots and removes a little noise in every step until a lighthouse by the sea can be seen." %}</p>{% endblock %}

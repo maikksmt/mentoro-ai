@@ -1,0 +1,10 @@
+{% load i18n %}
+<figure class="history-graphic" id="graphic-{{ name }}" aria-labelledby="graphic-{{ name }}-title">
+    <h4 id="graphic-{{ name }}-title">{% block title %}{% endblock %}</h4>
+    {% block body %}{% endblock %}
+    <figcaption>{% block caption %}{% endblock %}</figcaption>
+    <details>
+        <summary>{% trans "The diagram in words" %}</summary>
+        {% block description %}{% endblock %}
+    </details>
+</figure>

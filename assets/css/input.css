@@ -3664,3 +3664,918 @@ fieldset.ps-entry > legend {
         background-color: var(--color-base-100);
     }
 }
+
+/* ===========================================================
+   HISTORY OF AI
+   One long illustrated text. From 80rem on, small pictures and profiles stand
+   in a margin beside the text; below that they stand between the paragraphs.
+   =========================================================== */
+.history {
+    --history-margin: 0rem;
+    --history-quiet: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+}
+
+.history-hero {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.history-hero .page-title {
+    margin-top: 0.75rem;
+    hyphens: manual;
+}
+
+.history-hero .page-title span {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: 0.6em;
+    font-weight: 500;
+    color: var(--history-quiet);
+}
+
+.history-hero .page-lead {
+    margin-top: 1rem;
+    max-width: 46ch;
+    color: color-mix(in oklab, var(--color-base-content) 85%, transparent);
+}
+
+.history-stand {
+    margin-block: 1rem 0.25rem;
+    font-size: 0.9375rem;
+    color: var(--history-quiet);
+}
+
+.history-hero .history-figure {
+    margin: 0;
+}
+
+@media (min-width: 1024px) {
+    .history-hero {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 3rem;
+        align-items: center;
+        padding-block: 1rem 2rem;
+    }
+
+    .history-hero .page-title {
+        font-size: 2.75rem;
+    }
+}
+
+/* --- Pictures --- */
+.history-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-box);
+    background-color: var(--color-base-200);
+}
+
+.history-figure figcaption,
+.history-graphic figcaption {
+    margin-top: 0.625rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--history-quiet);
+}
+
+.history-credit {
+    font-size: 0.8125rem;
+}
+
+.history-credit a,
+.history-sources a,
+.history-chapter > footer a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.history-credit a:hover,
+.history-sources a:hover,
+.history-chapter > footer a:hover {
+    text-decoration-thickness: 2px;
+}
+
+/* --- Text --- */
+.history-layout {
+    margin-top: 1.5rem;
+}
+
+.history-text {
+    max-width: none;
+    padding-right: var(--history-margin);
+}
+
+.history-text > :is(p, ul, ol, dl, h2, h3) {
+    max-width: 40rem;
+}
+
+.history-text :is(h2, h3),
+.history-chapter h2,
+.history [id] {
+    scroll-margin-top: 1rem;
+}
+
+.history-text > h3 {
+    margin-top: 2.5rem;
+}
+
+.history-chapter {
+    container-type: inline-size;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-base-300);
+}
+
+.history-chapter > header {
+    margin-bottom: 1.5rem;
+}
+
+.history-chapter h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.history-number {
+    margin-right: 0.75rem;
+    color: var(--color-primary);
+}
+
+.history-period {
+    margin-top: 0.5rem;
+    font-weight: 600;
+    color: var(--history-quiet);
+}
+
+.history-chapter > header .page-lead {
+    margin-top: 0.75rem;
+    max-width: 44ch;
+}
+
+.history-chapter > footer {
+    clear: both;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    max-width: 40rem;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+}
+
+.history-next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.75rem;
+    font-weight: 600;
+}
+
+.history-next a {
+    padding-block: 0.375rem;
+    color: var(--color-primary);
+}
+
+.history-cite {
+    margin-left: 0.125rem;
+    font-size: 0.75em;
+    line-height: 0;
+    white-space: nowrap;
+}
+
+.history-cite a {
+    padding: 0.25rem 0.125rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--color-primary);
+}
+
+.history-cite a:hover {
+    text-decoration: underline;
+}
+
+.history-terms > div {
+    padding-block: 0.625rem;
+    border-top: 1px solid var(--color-base-300);
+}
+
+.history-terms :is(dt, dd) {
+    margin: 0;
+    padding: 0;
+}
+
+.history-outlook-note {
+    padding: 0.75rem 1rem;
+    border: 1px dashed color-mix(in oklab, var(--color-base-content) 35%, transparent);
+    border-radius: var(--radius-box);
+}
+
+/* --- Set apart from the text: turning points, profiles, diagrams --- */
+.history-turning {
+    max-width: 40rem;
+    margin-block: 2rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-box);
+    background-color: var(--color-base-200);
+}
+
+.history-turning h4 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.history-turning h4 span {
+    color: var(--color-primary);
+}
+
+.history-turning p {
+    margin: 0;
+}
+
+.history-text .history-figure {
+    max-width: 40rem;
+    margin-block: 2rem;
+}
+
+.history-text .history-figure.is-margin {
+    max-width: 20rem;
+}
+
+.history-text .history-figure :is(img, picture) {
+    margin: 0;
+}
+
+.history-people {
+    max-width: 40rem;
+    margin-block: 1.75rem;
+    border-block: 1px solid var(--color-base-300);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+}
+
+.history-person {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.5rem 0.875rem;
+    align-items: center;
+    padding-block: 1rem;
+}
+
+.history-person + .history-person {
+    border-top: 1px solid var(--color-base-300);
+}
+
+.history-person > :is(p, div:first-child) {
+    grid-column: 1 / -1;
+}
+
+.history-text .history-person :is(p, img, picture) {
+    margin: 0;
+}
+
+.history-person img {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+}
+
+.history-person-name {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.history-person-role,
+.history-person-credit {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--history-quiet);
+}
+
+.history-graphic {
+    clear: both;
+    margin-block: 2.5rem;
+    padding: 1.25rem 1rem;
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-box);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.history-text .history-graphic :is(h4, h5, p, ol, ul, li, table, img) {
+    margin: 0;
+    padding: 0;
+}
+
+.history-text .history-graphic h4 {
+    margin-bottom: 1.25rem;
+    font-family: var(--font-heading);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.history-graphic h5 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.history-text .history-graphic figcaption {
+    margin-top: 1.25rem;
+}
+
+.history-graphic details {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.history-graphic summary {
+    width: fit-content;
+    padding-block: 0.25rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.history-text .history-graphic details p {
+    max-width: 44rem;
+    margin-top: 0.25rem;
+}
+
+@media (min-width: 640px) {
+    .history-graphic {
+        padding: 1.5rem;
+    }
+}
+
+/* The margin needs room beside the text. The container and not the window
+   decides, so that large type goes back to one column in time. */
+@container (min-width: 58rem) {
+    .history-text {
+        --history-margin: 20rem;
+    }
+
+    .history-text > :is(.history-people, .history-figure.is-margin) {
+        float: right;
+        clear: right;
+        width: 17.5rem;
+        margin: 0.25rem calc(-1 * var(--history-margin)) 1.75rem 0;
+    }
+
+    .history-text > .history-graphic {
+        margin-right: calc(-1 * var(--history-margin));
+    }
+}
+
+/* --- Diagrams --- */
+/* The tables here are small enough to do without the scrolling frame. */
+.history-graphic .table-scroll {
+    margin: 0;
+    background: none;
+}
+
+.history-graphic table {
+    width: 100%;
+    min-width: 0;
+    font-size: inherit;
+}
+
+@media (max-width: 639px) {
+    .history-graphic table {
+        font-size: 0.875rem;
+    }
+}
+
+.history-graphic caption {
+    padding-bottom: 0.5rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+.history-text .history-graphic :is(th, td) {
+    padding: 0.5rem 0.625rem 0.5rem 0;
+    text-align: left;
+    vertical-align: top;
+    hyphens: auto;
+}
+
+.history-graphic svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.hg-stroke {
+    stroke: color-mix(in oklab, var(--color-base-content) 38%, transparent);
+}
+
+.hg-stroke.is-strong {
+    stroke: var(--color-primary);
+}
+
+.hg-node circle {
+    fill: var(--color-base-100);
+    stroke: var(--color-base-content);
+    stroke-width: 2;
+}
+
+.hg-node .is-on {
+    fill: var(--color-primary);
+    stroke: var(--color-primary);
+}
+
+.hg-label text {
+    fill: var(--color-base-content);
+    font-size: 17px;
+    font-weight: 600;
+    text-anchor: middle;
+}
+
+.hg-label .is-large {
+    font-size: 24px;
+}
+
+.hg-label .is-on {
+    fill: var(--color-primary-content);
+}
+
+.hg-neuron {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+.hg-neuron svg {
+    max-width: 24rem;
+}
+
+.hg-steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    counter-reset: hg;
+}
+
+.history-text .history-graphic :is(.hg-steps, .hg-flow, .hg-stack, .hg-noise, .hg-three, .hg-odds, .hg-media ul) {
+    list-style: none;
+}
+
+.history-text .history-graphic .hg-steps > li,
+.history-text .history-graphic .hg-stack > li {
+    position: relative;
+    padding-left: 2.25rem;
+    counter-increment: hg;
+}
+
+:is(.hg-steps, .hg-stack) > li::before {
+    content: counter(hg);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-primary);
+}
+
+.hg-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+}
+
+/* Steps joined by a line */
+.history-text .history-graphic .hg-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0.75rem;
+}
+
+.history-text .history-graphic .hg-flow > li {
+    position: relative;
+    padding: 0 0 1rem 1.5rem;
+}
+
+.hg-flow > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.4375rem;
+    width: 0.6875rem;
+    height: 0.6875rem;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    background-color: var(--color-base-100);
+}
+
+.hg-flow > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 0.28125rem;
+    top: 1.25rem;
+    bottom: -0.3125rem;
+    border-left: 2px solid color-mix(in oklab, var(--color-base-content) 25%, transparent);
+}
+
+.hg-flow > .is-result::before {
+    background-color: var(--color-primary);
+}
+
+.hg-flow > li > :is(span, strong) {
+    display: block;
+}
+
+.hg-flow > li > span {
+    color: var(--history-quiet);
+}
+
+.hg-three {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.history-text .history-graphic .hg-three > li {
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--color-primary);
+}
+
+.history-text .history-graphic .hg-scale {
+    margin-top: 1.75rem;
+}
+
+.hg-bar {
+    display: block;
+    width: var(--share);
+    height: 0.625rem;
+    margin-block: 0.3125rem;
+    border-radius: 2px;
+    background-color: var(--color-primary);
+}
+
+.hg-lines tbody th {
+    white-space: nowrap;
+}
+
+/* The line of each column is drawn on its left, dashed in quiet years. */
+.history-text .history-graphic .hg-lines :is(td, thead th + th) {
+    width: 41%;
+    padding-left: 0.875rem;
+}
+
+.hg-lines td {
+    border-left: 3px solid var(--color-primary);
+}
+
+.hg-lines td.is-quiet {
+    border-left-style: dashed;
+    color: var(--history-quiet);
+}
+
+.hg-lines .is-joined td {
+    border-inline: 3px solid var(--color-primary);
+    background-color: color-mix(in oklab, var(--color-primary) 9%, var(--color-base-100));
+    font-weight: 600;
+}
+
+.hg-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    counter-reset: hg;
+}
+
+.hg-tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+.history-text .history-graphic .hg-tokens {
+    margin-top: 0.625rem;
+}
+
+.hg-tokens span {
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-selector);
+    background-color: color-mix(in oklab, var(--color-primary) calc(var(--weight, 0%) * 0.5), var(--color-base-100));
+}
+
+.hg-tokens .is-focus {
+    border-color: var(--color-primary);
+    font-weight: 700;
+}
+
+.hg-tokens small {
+    font-size: 0.8125rem;
+}
+
+.history-text .history-graphic .hg-odds {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    margin-top: 0.625rem;
+    max-width: 24rem;
+}
+
+.hg-odds li {
+    display: grid;
+    grid-template-columns: minmax(0, 6.5rem) minmax(1rem, 1fr) auto;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.hg-media {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+}
+
+.hg-media ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.history-text .history-graphic .hg-media li {
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-selector);
+}
+
+.history-text .history-graphic .hg-media p {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-field);
+    background-color: color-mix(in oklab, var(--color-primary) 9%, var(--color-base-100));
+}
+
+.hg-media p strong {
+    display: block;
+}
+
+.history-text .history-graphic .hg-noise {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.history-text .history-graphic .hg-noise img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 0.375rem;
+    border-radius: var(--radius-field);
+}
+
+@media (min-width: 768px) {
+    .hg-neuron {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+        align-items: center;
+        gap: 1.5rem 2rem;
+    }
+
+    .hg-neuron .hg-steps {
+        grid-column: 1 / -1;
+    }
+
+    .hg-pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hg-steps.is-row,
+    .hg-neuron .hg-steps,
+    .hg-three {
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+        gap: 1.25rem 1.5rem;
+    }
+
+    .hg-media {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .hg-media ul {
+        flex-direction: column;
+    }
+}
+
+/* --- Timeline --- */
+.history-timeline-section {
+    margin-top: 3.5rem;
+}
+
+.history-timeline-section > p {
+    margin-top: 0.75rem;
+    max-width: 40rem;
+}
+
+.history-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-block: 1.25rem 1.5rem;
+}
+
+.history-filter legend {
+    float: left;
+    margin-right: 0.25rem;
+    padding-block: 0.5rem;
+    font-weight: 600;
+}
+
+.history-filter label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    cursor: pointer;
+}
+
+.history-timeline {
+    max-width: 52rem;
+}
+
+.history-timeline > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+    padding: 0 0 1.5rem 1.75rem;
+}
+
+.history-timeline > li::before {
+    content: "";
+    position: absolute;
+    left: 0.0625rem;
+    top: 0.4375rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    background-color: var(--color-base-100);
+}
+
+.history-timeline > li::after {
+    content: "";
+    position: absolute;
+    left: 0.375rem;
+    top: 1.3125rem;
+    bottom: -0.3125rem;
+    border-left: 2px solid var(--color-base-300);
+}
+
+.history-timeline > li:last-child::after {
+    display: none;
+}
+
+.history-timeline > .is-turning::before {
+    background-color: var(--color-primary);
+}
+
+.history-year {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--history-quiet);
+}
+
+.is-turning > .history-year {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.history-milestone-title a {
+    display: inline-block;
+    padding-block: 0.125rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-base-content) 35%, transparent);
+    text-underline-offset: 3px;
+}
+
+.history-milestone-title a:hover {
+    color: var(--color-primary);
+    text-decoration-color: currentColor;
+}
+
+.history-line {
+    font-size: 0.8125rem;
+    color: var(--history-quiet);
+}
+
+@media (min-width: 640px) {
+    .history-timeline > li {
+        grid-template-columns: 6.5rem minmax(0, 1fr);
+    }
+}
+
+/* The filter works without JavaScript. */
+.history-timeline-section:has([value="rules"]:checked) li:not([data-line="rules"]),
+.history-timeline-section:has([value="learning"]:checked) li:not([data-line="learning"]),
+.history-timeline-section:has([value="machines"]:checked) li:not([data-line="machines"]),
+.history-timeline-section:has([value="society"]:checked) li:not([data-line="society"]) {
+    display: none;
+}
+
+/* --- Sources --- */
+.history-sources {
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-base-300);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+}
+
+.history-sources > p {
+    margin-top: 0.75rem;
+    max-width: 40rem;
+}
+
+.history-sources h3 {
+    margin: 2rem 0 0.75rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.125rem;
+}
+
+.history-sources ol {
+    padding-left: 2.25rem;
+    list-style: decimal;
+}
+
+.history-sources ul {
+    margin-top: 1rem;
+}
+
+.history-sources li {
+    margin-bottom: 0.625rem;
+    padding-left: 0.25rem;
+    break-inside: avoid;
+    overflow-wrap: anywhere;
+}
+
+.history-sources li:target {
+    border-radius: var(--radius-selector);
+    background-color: color-mix(in oklab, var(--color-primary) 13%, transparent);
+}
+
+@media (min-width: 1024px) {
+    .history-sources :is(ol, ul) {
+        columns: 2;
+        column-gap: 2.5rem;
+    }
+}
+
+/* On a phone the folded outline stays within reach for the whole text. */
+@media (max-width: 1023px) and (min-height: 30rem) {
+    .history .toc {
+        position: sticky;
+        z-index: 5;
+        top: 4.5rem;
+        max-width: none;
+        max-height: calc(100vh - 6rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background-color: var(--color-base-100);
+    }
+
+    .history [id] {
+        scroll-margin-top: 3.5rem;
+    }
+}
+
+/* --- Entry on the home page --- */
+.home-history {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.home-history img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-box);
+}
+
+.home-history p {
+    max-width: 48ch;
+    margin-bottom: 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .home-history {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 2.5rem;
+        align-items: center;
+    }
+}

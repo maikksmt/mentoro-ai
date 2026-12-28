@@ -1,0 +1,28 @@
+{% load ai_history %}
+<p>Der Neuanfang begann mit einem Perspektivwechsel. Statt nach allgemeinen Gesetzen des Denkens zu suchen, konzentrierte sich eine Gruppe in Stanford auf sehr enge Gebiete. Ihre Überzeugung: Nicht besonders schlaues Schließen macht ein Programm nützlich, sondern viel Fachwissen.</p>
+
+<h3 id="expert-systems-knowledge">Wissen ist Macht</h3>
+<p>Das Vorbild war DENDRAL, das 1965 begann und an dem der Informatiker Edward Feigenbaum, der Genetiker Joshua Lederberg, der Chemiker Carl Djerassi und Bruce Buchanan arbeiteten. Das Programm schloss aus Messdaten auf den Aufbau von Molekülen und nutzte dafür Regeln aus der Chemie.{% cite "dendral1993" %} In den 1970er-Jahren folgte MYCIN. Es stellte Fragen zu einer Infektion und empfahl Antibiotika. In einer verblindeten Prüfung beurteilten Fachleute seine Vorschläge mindestens so gut wie die von erfahrenen Ärztinnen und Ärzten.{% cite "mycin1979" %}</p>
+<p>Solche <strong>Expertensysteme</strong> trennen zwei Dinge: eine Wissensbasis aus Regeln der Form „Wenn A und B, dann C“ und eine Maschine, die diese Regeln anwendet. Das hatte einen großen Vorteil, den viele heutige Systeme nicht haben: Man konnte nachlesen, welche Regeln zu einem Ergebnis geführt hatten. In den klinischen Alltag kam MYCIN dennoch nicht. Fragen der Haftung und die Einbindung in die Arbeitsabläufe waren ungelöst.</p>
+
+<h3 id="expert-systems-boom">Der Boom</h3>
+<p>Dass sich mit Regeln Geld sparen lässt, zeigte der Computerhersteller DEC. Seine VAX-Rechner bestanden aus vielen Einzelteilen, die zueinander passen mussten. Das Programm R1, später XCON genannt, prüfte und ergänzte die Bestellungen anhand von Regeln, die John McDermott an der Carnegie Mellon University zusammengetragen hatte.{% cite "mcdermott1982" %} Unternehmen in vielen Branchen folgten dem Beispiel, und es entstand ein Markt für Spezialrechner, die Lisp besonders schnell ausführten.</p>
+{% figure "vax" %}
+<p>Auch die Politik stieg ein. Japan startete 1982 das Projekt der „fünften Computergeneration“: Parallelrechner, die auf logischem Schließen beruhen.{% cite "shapiro1983" %} Als Grundlage diente Prolog, eine Sprache, die Alain Colmerauer und Philippe Roussel Anfang der 1970er-Jahre in Marseille entwickelt hatten.{% cite "colmerauer1993" %} Aus Sorge, abgehängt zu werden, legten auch die USA und europäische Staaten große Programme auf.</p>
+{% figure "mission-control" %}
+
+<h3 id="expert-systems-bottleneck">Der Flaschenhals</h3>
+<p>Mit jeder neuen Regel wuchs die Pflege. Wissen musste in Gesprächen mühsam aus Fachleuten herausgefragt werden, und vieles davon konnten sie selbst nicht in Worte fassen. Regeln widersprachen sich, veralteten und versagten, sobald ein Fall etwas außerhalb ihres Gebiets lag. Ein System für Infektionen wusste alles über seine Bakterien und nichts über die Menschen, die daran erkrankten.</p>
+<p>Douglas Lenat zog daraus den radikalsten Schluss. Sein Projekt Cyc sollte ab 1984 das Alltagswissen selbst aufschreiben, Satz für Satz.{% cite "lenat1995" %} Es wurde zu einem der längsten Vorhaben der KI-Geschichte und machte vor allem sichtbar, wie viel wir wissen, ohne es je auszusprechen.</p>
+{% turning "Der zweite Winter" %}
+<p>Ab 1987 brach der Markt ein. Gewöhnliche Arbeitsplatzrechner wurden so schnell, dass sich teure Lisp-Maschinen nicht mehr lohnten. Viele Expertensysteme waren im Unterhalt zu aufwendig, und staatliche Programme wurden gekürzt.{% cite "toosi2021" %} Verschwunden ist die Technik nicht. Regelwerke prüfen bis heute Kreditanträge, Steuererklärungen und Konfigurationen, nur nennt sie kaum noch jemand KI.</p>
+{% endturning %}
+
+<h3 id="expert-systems-networks">Die Rückkehr der Netze</h3>
+<p>Während die Regeln regierten, arbeitete eine kleinere Gemeinschaft an neuronalen Netzen weiter. In Japan stellte Kunihiko Fukushima 1980 das Neocognitron vor. Es war dem Sehsystem nachempfunden und erkannte Muster auch dann, wenn sie im Bild verschoben waren.{% cite "fukushima1980" %} Der Physiker John Hopfield zeigte 1982, wie ein Netz Muster speichert und aus Bruchstücken wiederherstellt.{% cite "hopfield1982" %}</p>
+{% people "fukushima" %}
+<p>Es blieb die Frage, wie man mehrere Schichten trainiert. Wenn das Ergebnis falsch ist: Welches der vielen Gewichte im Inneren ist schuld? Die Antwort heißt <strong>Backpropagation</strong>. Der Fehler wird von der Ausgabe rückwärts durch das Netz gerechnet, und jedes Gewicht erfährt, wie stark es beteiligt war. Danach wird es ein kleines Stück korrigiert.</p>
+{% people "rumelhart-hinton-williams" %}
+<p>Dieses Verfahren hat viele Eltern. Seppo Linnainmaa in Helsinki beschrieb den mathematischen Kern 1970 in seiner Abschlussarbeit und 1976 in einem Aufsatz, ohne neuronale Netze im Sinn zu haben.{% cite "linnainmaa1976" %} Paul Werbos schlug ihn in den 1970er-Jahren für lernende Netze vor.{% cite "werbos1990" %} Den Durchbruch brachte 1986 ein kurzer Aufsatz von David Rumelhart, Geoffrey Hinton und Ronald Williams. Er zeigte anschaulich, dass Netze dabei in ihren inneren Schichten eigene, sinnvolle Merkmale entwickeln.{% cite "rumelhart1986" %}</p>
+<p>1989 bewährte sich die Methode an einem echten Problem. Yann LeCun und sein Team bei den Bell Labs trainierten ein Netz darauf, handgeschriebene Postleitzahlen auf Briefen zu lesen.{% cite "lecun1989" %} Es war ein <strong>faltendes Netz</strong> (convolutional network): Kleine Filter suchen überall im Bild nach denselben Mustern, ähnlich wie im Neocognitron. Die Bauform wird in Kapitel 6 die Welt verändern. Zunächst fehlten ihr aber Daten und Rechenleistung.</p>
+{% graphic "network" %}

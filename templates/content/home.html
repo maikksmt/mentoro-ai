@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ai_history %}
 
 {% block content %}
     {% comment %}
@@ -72,6 +72,15 @@
             </div>
         </section>
     {% endif %}
+
+    <section class="home-section home-history" aria-labelledby="home-history-heading">
+        {% picture "computer-room" %}
+        <div>
+            <h2 id="home-history-heading" class="home-section-heading">{% trans "How did AI actually come about?" %}</h2>
+            <p>{% trans "From the first model of a nerve cell in 1943 to the AI agents of 2026: eight chapters about great ideas, two winters and the people behind them." %}</p>
+            <a href="{% url 'content:ai-history' %}" class="home-path-link">{% trans "Read the history of AI" %}{% heroicon_mini "arrow-right" size=18 %}</a>
+        </div>
+    </section>
 
     <section class="home-section">
         {% include "partials/author_info_card.html" %}

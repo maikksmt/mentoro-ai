@@ -118,6 +118,20 @@ class PromptStudioSitemap(Sitemap):
             return reverse(item)
 
 
+class AiHistorySitemap(Sitemap):
+    """The topic page "The History of Artificial Intelligence"."""
+
+    changefreq = "yearly"
+    priority = 0.7
+
+    def items(self):
+        return ["content:ai-history"]
+
+    def location(self, item):
+        with override(get_language() or DEFAULT_LANG):
+            return reverse(item)
+
+
 class ToolSitemap(BasePublishableSitemap):
     changefreq = "weekly"
     priority = 0.6

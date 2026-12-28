@@ -1,0 +1,21 @@
+{% extends "content/ai_history/_graphic.html" %}
+{% load i18n ai_history %}
+{% block title %}{% trans "Three ingredients that need each other" %}{% endblock %}
+{% block body %}
+    <ul class="hg-three">
+        <li><h5>{% trans "Data" %}</h5><p>{% trans "Examples from which something can be learned. Too few, and the model only learns them by heart." %}</p></li>
+        <li><h5>{% trans "Hardware" %}</h5><p>{% trans "Chips that carry out many simple calculations at once. Too slow, and training takes years." %}</p></li>
+        <li><h5>{% trans "Training method" %}</h5><p>{% trans "The procedure that turns examples into weights. Too clumsy, and the network learns nothing." %}</p></li>
+    </ul>
+    <table class="hg-scale">
+        <caption>{% trans "How the number of weights grew" %}</caption>
+        <thead><tr><th scope="col">{% trans "Network" %}</th><th scope="col">{% trans "Adjustable weights" %}</th><th scope="col">{% trans "Trained with" %}</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">{% trans "Postcode network, 1989" %}{% cite "lecun1989" %}</th><td><span class="hg-bar" style="--share: 36%"></span>{% trans "about 10,000" %}</td><td>{% trans "7,291 images of digits" %}</td></tr>
+            <tr><th scope="row">AlexNet, 2012{% cite "krizhevsky2012" %}</th><td><span class="hg-bar" style="--share: 69%"></span>{% trans "60 million" %}</td><td>{% trans "1.2 million photos" %}</td></tr>
+            <tr><th scope="row">GPT-3, 2020{% cite "brown2020" %}</th><td><span class="hg-bar" style="--share: 100%"></span>{% trans "175 billion" %}</td><td>{% trans "300 billion pieces of text" %}</td></tr>
+        </tbody>
+    </table>
+{% endblock %}
+{% block caption %}{% trans "The bars are logarithmic: every further eleventh of the full width means ten times as many weights." %}{% endblock %}
+{% block description %}<p>{% trans "Data, hardware and training method limit each other. Only when all three grow together does the result improve. Between 1989 and 2020 the number of weights grew from about ten thousand to 175 billion, more than ten million times as many. On an ordinary scale the first two bars would be invisible." %}</p>{% endblock %}

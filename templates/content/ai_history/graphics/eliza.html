@@ -1,0 +1,13 @@
+{% extends "content/ai_history/_graphic.html" %}
+{% load i18n %}
+{% block title %}{% trans "ELIZA's trick, step by step" %}{% endblock %}
+{% block body %}
+    <ol class="hg-flow is-row">
+        <li><span>{% trans "You write" %}</span> <strong>{% trans "“I am worried about my work.”" %}</strong></li>
+        <li><span>{% trans "The pattern matches" %}</span> <strong>{% trans "I am …" %}</strong></li>
+        <li><span>{% trans "The rest is turned around" %}</span> <strong>{% trans "my work becomes your work" %}</strong></li>
+        <li class="is-result"><span>{% trans "ELIZA replies" %}</span> <strong>{% trans "“How long have you been worried about your work?”" %}</strong></li>
+    </ol>
+{% endblock %}
+{% block caption %}{% trans "Own example based on the principle of 1966. The program does not know what work is or what worry feels like." %}{% endblock %}
+{% block description %}<p>{% trans "The sentence is compared with stored patterns. The pattern “I am …” fits, the remainder is taken over, “my” becomes “your”, and everything is inserted into a prepared question. No step involves meaning." %}</p>{% endblock %}

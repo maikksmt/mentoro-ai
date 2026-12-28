@@ -1,0 +1,5 @@
+{% load ai_history %}
+<figure class="history-figure is-{{ image.layout }}">
+    {% picture image.id eager %}
+    <figcaption>{{ image.caption }} {% credit image %}</figcaption>
+</figure>

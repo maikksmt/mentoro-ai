@@ -1,0 +1,17 @@
+{% extends "content/ai_history/_graphic.html" %}
+{% load i18n ai_history %}
+{% block title %}{% trans "Brilliant here, lost there" %}{% endblock %}
+{% block body %}
+    <table class="hg-scale">
+        <caption>{% trans "Share of tasks solved by the best systems" %}{% cite "aiindex2026" %}</caption>
+        <thead><tr><th scope="col">{% trans "Task" %}</th><th scope="col">{% trans "Success" %}</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">{% trans "Fix errors in program code (SWE-bench Verified)" %}</th><td><span class="hg-bar" style="--share: 97%"></span>{% trans "almost 100 per cent" %}</td></tr>
+            <tr><th scope="row">{% trans "Complete tasks on a computer (OSWorld)" %}</th><td><span class="hg-bar" style="--share: 66%"></span>{% trans "about 66 per cent" %}</td></tr>
+            <tr><th scope="row">{% trans "Read the time from an analogue clock" %}</th><td><span class="hg-bar" style="--share: 50.1%"></span>{% trans "50.1 per cent" %}</td></tr>
+            <tr><th scope="row">{% trans "Do household tasks with a robot" %}</th><td><span class="hg-bar" style="--share: 12%"></span>{% trans "12 per cent" %}</td></tr>
+        </tbody>
+    </table>
+{% endblock %}
+{% block caption %}{% trans "As reported by the AI Index of April 2026. The values come from different tests and cannot be offset against each other. They show how little one ability says about another." %}{% endblock %}
+{% block description %}<p>{% trans "Four bars of different length. Correcting program code almost always succeeds, tasks on a computer in about two of three cases, reading a clock in half of all cases, and household tasks with a robot in about one of eight." %}</p>{% endblock %}

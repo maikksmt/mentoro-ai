@@ -12,6 +12,7 @@ Design rules are in [`../DESIGN.md`](../DESIGN.md), users and purpose in
 |---|---|---|
 | Frame | header, mobile menu, account row, footer, messages, preview banner | `base.html`, `partials/_nav_links.html` |
 | Entrance | home, "What can I find on MentoroAI?" | `content/` |
+| Topic page | the history of AI: timeline, eight chapters, diagrams, sources ([AI_HISTORY.md](AI_HISTORY.md)) | `content/ai_history/` |
 | Lists | guides, prompts, tools (search, free tier, categories), use cases, glossary (search, letters), search results | `*/…_list.html`, `search/results.html` |
 | Prompt Studio | create, improve, templates | `prompt_studio/`, `prompts/`, `partials/_prompt_studio_nav.html`, `static/js/prompt-studio/` |
 | Details | guide with sections, prompt, tool, use case, glossary term | `*/…_detail.html` |
