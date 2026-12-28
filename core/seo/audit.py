@@ -261,9 +261,9 @@ class Audit:
                     other = next(row.path for row in group if row is not result)
                     result.add("warn", name, _("is the same as on %(path)s") % {"path": other})
 
-    def check_links(self, results: Iterable[SeoResult]) -> bool:
-        """Links of the checked pages that lead nowhere. False: there were too
-        many for one run."""
+    def check_links(self, results: Iterable[SeoResult], limit: int | None = MAX_LINKS) -> bool:
+        """Links of the checked pages that lead nowhere. False: there were more
+        than ``limit``, which keeps a request short; ``None`` follows all."""
         sources = defaultdict(list)
         for result in results:
             page = self._pages.get(result.path)
@@ -275,9 +275,9 @@ class Audit:
                 target = self._local(urljoin(absolute_url(result.path), href.split("#")[0]))
                 if target and not target.startswith(("/media/", "/static/")):
                     sources[target].append(result)
-        for target in list(sources)[:MAX_LINKS]:
+        for target in list(sources)[:limit]:
             status = self._page(target).status
             if status != 200:
                 for result in sources[target]:
                     result.add("error", "links", _("%(path)s answers %(status)s") % {"path": target, "status": status})
-        return len(sources) <= MAX_LINKS
+        return limit is None or len(sources) <= limit
