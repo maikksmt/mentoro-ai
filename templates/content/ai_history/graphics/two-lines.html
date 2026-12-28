@@ -1,0 +1,20 @@
+{% extends "content/ai_history/_graphic.html" %}
+{% load i18n %}
+{% block title %}{% trans "Two lines through seventy years" %}{% endblock %}
+{% block body %}
+    <table class="hg-lines">
+        <thead><tr><th scope="col">{% trans "Period" %}</th><th scope="col">{% trans "Symbols and rules" %}</th><th scope="col">{% trans "Networks and learning" %}</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">{% trans "1950s" %}</th><td>{% trans "Logic Theorist proves theorems" %}</td><td>{% trans "The perceptron learns from errors" %}</td></tr>
+            <tr><th scope="row">{% trans "1960s" %}</th><td>{% trans "Lisp, planning, dialogue programs" %}</td><td>{% trans "Limits of the single layer" %}</td></tr>
+            <tr><th scope="row">{% trans "1970s" %}</th><td>{% trans "First AI winter, then expert knowledge" %}</td><td class="is-quiet">{% trans "Little funding, research continues in small groups" %}</td></tr>
+            <tr><th scope="row">{% trans "1980s" %}</th><td>{% trans "Boom and collapse of expert systems" %}</td><td>{% trans "Neocognitron and backpropagation" %}</td></tr>
+            <tr><th scope="row">{% trans "1990s" %}</th><td>{% trans "Deep Blue wins with search" %}</td><td class="is-quiet">{% trans "LSTM and convolutional networks, hardly noticed" %}</td></tr>
+            <tr><th scope="row">2012</th><td class="is-quiet">{% trans "Rules continue to work in the background" %}</td><td>{% trans "AlexNet, breakthrough of deep learning" %}</td></tr>
+            <tr class="is-joined"><th scope="row">2016</th><td colspan="2">{% trans "AlphaGo joins learned networks and classical search" %}</td></tr>
+            <tr class="is-joined"><th scope="row">2026</th><td colspan="2">{% trans "Language models write proofs, a logic program checks them" %}</td></tr>
+        </tbody>
+    </table>
+{% endblock %}
+{% block caption %}{% trans "Neither line ever broke off entirely. The strongest results often came where they met." %}{% endblock %}
+{% block description %}<p>{% trans "The table reads from top to bottom. Two vertical lines run side by side: symbols and rules on the left, networks and learning on the right. A dashed line marks quieter phases. At AlphaGo in 2016 and at the machine proofs of 2026 both lines run together." %}</p>{% endblock %}

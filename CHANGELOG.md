@@ -13,6 +13,12 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - one design for all e-mails to users, in German and English, as HTML and plain text,
   light and dark; `preview_emails` writes them to files without sending anything
   (`docs/EMAIL_SYSTEM.md`)
+- "The History of Artificial Intelligence" at `/de/ai-history/` and
+  `/en/ai-history/` (#128): eight chapters from the 1930s to the end of 2026,
+  a timeline that can be filtered, profiles, historical pictures, nine
+  diagrams with a version in words, and a list of sources. The page works
+  without JavaScript and is kept in the code, not in the Studio
+  (`docs/AI_HISTORY.md`)
 - Prompt Studio at `/de/prompt-studio/` and `/en/prompt-studio/`: write, check
   and improve own prompts, free and without an account. Eleven areas of use, a
   basic and an advanced editor, variables, text blocks, targets with hints from

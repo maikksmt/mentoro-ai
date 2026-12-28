@@ -1,0 +1,33 @@
+{% load ai_history %}
+<p>Ende September 2012 wurden die Ergebnisse eines Wettbewerbs bekannt, den außerhalb des Fachs kaum jemand verfolgte. Programme sollten auf Fotos erkennen, was zu sehen ist. Ein Team aus Toronto lag so weit vorn, dass danach kaum jemand weiterarbeitete wie zuvor. In den folgenden vier Jahren änderte sich fast alles, was die Computerforschung über Sehen, Hören und Spielen zu wissen meinte.</p>
+
+<h3 id="deep-learning-imagenet">Eine Bildersammlung als Wette</h3>
+<p>Die Vorgeschichte beginnt mit einer unpopulären Idee. Während die meisten an besseren Algorithmen arbeiteten, war Fei-Fei Li überzeugt, dass es an Daten fehlt. Kinder lernen sehen, weil sie unzählige Dinge sehen. Also baute sie mit ihrem Team ImageNet auf, eine nach Begriffen geordnete Bildersammlung. 2009 umfasste sie 3,2 Millionen Bilder,{% cite "deng2009" %} später mehr als 14 Millionen.{% cite "russakovsky2015" %}</p>
+{% people "li" %}
+<p>Beschriftet wurden sie von Tausenden Menschen über die Plattform Amazon Mechanical Turk, in vielen kleinen Einzelaufträgen.{% cite "russakovsky2015" %} Diese Arbeit ist in der Erfolgsgeschichte des Deep Learning leicht zu übersehen. Ohne sie hätte es den Durchbruch nicht gegeben.</p>
+
+<h3 id="deep-learning-alexnet">AlexNet</h3>
+<p>Seit 2010 traten Forschungsteams jährlich mit einer Auswahl von 1.000 Bildkategorien gegeneinander an. 2012 reichten Alex Krizhevsky, Ilya Sutskever und Geoffrey Hinton ein tiefes faltendes Netz ein. Unter seinen fünf besten Vorschlägen fehlte die richtige Antwort nur bei 15,3 Prozent der Bilder. Das zweitbeste Team kam auf 26,2 Prozent.{% cite "krizhevsky2012" %}</p>
+{% turning "Alte Idee, neue Zutaten" %}
+<p>Im Kern war AlexNet ein Nachfahre der Netze, mit denen LeCun 1989 Postleitzahlen gelesen hatte. Neu war die Größe: 60 Millionen Gewichte, gut eine Million Trainingsbilder und zwei Grafikkarten, wie sie in Spielecomputern steckten. Knapp eine Woche Training genügte.{% cite "krizhevsky2012" %} Nicht ein einzelner Einfall gab den Ausschlag, sondern das Zusammentreffen von Daten, Hardware und Verfahren.</p>
+{% endturning %}
+<p>Ganz allein stand Toronto nicht. In der Schweiz hatte die Gruppe um Dan Cireşan und Jürgen Schmidhuber mit tiefen Netzen auf Grafikprozessoren schon vorher Wettbewerbe gewonnen, etwa beim Erkennen von Verkehrszeichen.{% cite "ciresan2012" %} ImageNet war aber groß und bekannt genug, um ein ganzes Fach umzustimmen.</p>
+
+<h3 id="deep-learning-why">Warum es plötzlich funktionierte</h3>
+<p><strong>Deep Learning</strong> heißt Lernen mit vielen Schichten. Bei Bildern reagieren die ersten auf Kanten und Farben, die mittleren auf Formen und Muster, die letzten auf ganze Gegenstände. Niemand legt diese Merkmale fest, sie entstehen im Training.{% cite "lecun2015" %}</p>
+{% people "hinton" "lecun" "bengio" %}
+<p>Eine Grafikkarte berechnet Tausende einfache Operationen gleichzeitig. Genau das braucht ein neuronales Netz. Hinzu kamen Kniffe, die tiefe Netze stabiler machten. Beim „Dropout“ werden während des Trainings zufällig Neuronen abgeschaltet, damit sich das Netz nicht auf einzelne Merkmale verlässt.{% cite "srivastava2014" %} Eine Gruppe bei Microsoft in Peking baute 2015 Abkürzungen ein, über die Signale Schichten überspringen können. So ließen sich Netze mit 152 Schichten trainieren.{% cite "he2015" %}</p>
+
+<h3 id="deep-learning-language">Hören, übersetzen, erfinden</h3>
+<p>Der Umbruch blieb nicht bei Bildern. Schon 2012 berichteten vier konkurrierende Gruppen aus Toronto, von Microsoft, Google und IBM gemeinsam, dass tiefe Netze Sprache deutlich besser erkennen als die bisherigen Verfahren.{% cite "hinton2012" %} 2013 zeigte Tomáš Mikolov mit Kollegen bei Google, wie Wörter zu Zahlenreihen werden, deren Abstände Bedeutungen widerspiegeln: „König“ liegt näher bei „Königin“ als bei „Kürbis“.{% cite "mikolov2013" %}</p>
+<p>2014 beseitigte ein Team in Montréal einen Engpass der maschinellen Übersetzung. Bis dahin musste ein Netz den ganzen Satz in eine feste Zahlenreihe pressen. Dzmitry Bahdanau, Kyunghyun Cho und Yoshua Bengio ließen es stattdessen bei jedem Wort neu entscheiden, auf welche Stellen des Originals es achtet.{% cite "bahdanau2014" %} Diese <strong>Attention</strong> war als Zusatz gedacht. Drei Jahre später wurde sie zum Hauptdarsteller. Google stellte seinen Übersetzungsdienst ab 2016 auf neuronale Netze um.{% cite "wu2016" %}</p>
+<p>Im selben Jahr 2014 lernten Netze auch, Neues zu erzeugen. Ian Goodfellow und sein Team ließen zwei Netze gegeneinander antreten: Eines fälscht Bilder, das andere versucht, Fälschungen zu erkennen. Beide werden dabei besser.{% cite "goodfellow2014" %} Diese „Generative Adversarial Networks“ prägten die Bilderzeugung der folgenden Jahre und lieferten auch die Technik für frühe Deepfakes.</p>
+
+<h3 id="deep-learning-alphago">Zug 37</h3>
+<p>Go galt als Bollwerk des menschlichen Spiels. Es gibt zu viele mögliche Züge, um sie wie im Schach durchzurechnen. Ein Team von DeepMind in London verband tiefe Netze, bestärkendes Lernen und gezielte Suche. Im Oktober 2015 schlug AlphaGo den Europameister Fan Hui mit fünf zu null.{% cite "silver2016" %} Im März 2016 folgte in Seoul ein Sieg gegen Lee Sedol, einen der stärksten Spieler der Welt, mit vier zu eins.{% cite "silver2017" %} Der 37. Zug der zweiten Partie wirkte auf Fachleute zunächst wie ein Fehler und erwies sich als brillant.</p>
+<p>AlphaGo war kein reines Lernsystem. Es verband die beiden Traditionen, die du aus Kapitel 2 kennst: Gelernte Netze schlugen aussichtsreiche Züge vor, eine klassische Suche prüfte sie. Der Nachfolger AlphaGo Zero kam 2017 ohne menschliche Partien aus und lernte nur aus Spielen gegen sich selbst.{% cite "silver2017" %}</p>
+
+<h3 id="deep-learning-limits">Die Kehrseite</h3>
+<p>Mit den Erfolgen wurden auch Schwächen sichtbar. Schon 2013 zeigten Forschende, dass winzige, für Menschen unsichtbare Änderungen an einem Bild genügen, damit ein Netz etwas völlig Falsches erkennt.{% cite "szegedy2013" %} Netze sehen offenbar anders als wir. Zudem lässt sich schwer nachvollziehen, warum sie zu einem Ergebnis kommen. Was Expertensysteme immerhin konnten, nämlich ihre Regeln vorzeigen, war verloren gegangen.</p>
+<p>Und das Machtgefüge verschob sich. Große Datensätze und viele Grafikkarten hatten vor allem Technologiekonzerne. Führende Köpfe wechselten von den Universitäten in deren Labore. Ein Spielzug, ein Übersetzungsdienst, eine Fotosuche: Aus Grundlagenforschung war ein Geschäft geworden.</p>
+{% graphic "two-lines" %}

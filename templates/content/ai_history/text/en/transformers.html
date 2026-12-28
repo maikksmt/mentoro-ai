@@ -1,0 +1,41 @@
+{% load ai_history %}
+<p>In June 2017 eight researchers, most of them at Google, published a paper entitled “Attention Is All You Need”. It was about machine translation. It did not say that the design it described would soon be processing images, proteins and program code as well.{% cite "vaswani2017" %} Almost every large language model you use today goes back to it.</p>
+
+<h3 id="transformers-attention">Attention is enough</h3>
+<p>Earlier language networks read a text word by word, as if with a finger under the line. That was slow, because every step had to wait for the one before. The <strong>transformer</strong> looks at all the words of a passage at the same time. For each word it calculates how important every other one is for its meaning. In the sentence “The bank by the river was wet”, “river” helps to understand that this is not about money.</p>
+<p>Because all these calculations can run side by side, the design suits graphics processors extremely well. The best model in the paper trained for three and a half days on eight graphics cards and surpassed the previous translation systems.{% cite "vaswani2017" %}</p>
+{% graphic "transformer" %}
+{% people "transformer-team" %}
+
+<h3 id="transformers-pretraining">First read, then learn</h3>
+<p>At almost the same time a new division of labour took hold. In the past a separate model was trained for every task, which required many examples labelled by hand. Now a model was first made to read huge amounts of ordinary text and to fill gaps or predict the next word. Nobody has to label that, because the solution is already in the text. After that, a little additional training is enough for the actual task. This is called <strong>pre-training and transfer learning</strong>.</p>
+<p>In 2018 several groups showed how well this works. Jeremy Howard and Sebastian Ruder carried the principle over to text classification.{% cite "howard2018" %} OpenAI combined it with the transformer to create GPT.{% cite "radford2018" %} Google followed with BERT, which uses the context to the left and to the right of a word at once.{% cite "devlin2018" %} BERT is suited above all to classifying and searching texts. GPT always predicts the next piece of text and can therefore write.</p>
+
+<h3 id="transformers-scale">Bigger, and suddenly different</h3>
+<p>Then a race for size began, and it had a reason. In 2020 researchers at OpenAI described how the predictions of language models improve quite steadily when model, amount of data and computation grow together.{% cite "kaplan2020" %} Progress seemed to have become something that could be planned, as long as somebody paid the bill.</p>
+<p>In 2020 GPT-3 already had 175 billion parameters, that is, adjustable numerical values. The surprise was less its size than its behaviour. The model solved tasks for which it had never been specifically trained if it was shown a few examples in the text.{% cite "brown2020" %} Programming a machine turned into a conversation with it. This is where what we now call <strong>prompting</strong> begins.</p>
+{% turning "One model, many tasks" %}
+<p>In 2021 a Stanford group gave such models the name “foundation models”. They are trained once, at great expense, and then adapted for many purposes. The group also named the danger: errors and biases of the foundation model are passed on to everything built on top of it.{% cite "bommasani2021" %}</p>
+{% endturning %}
+
+<h3 id="transformers-terms">Four words that are often confused</h3>
+<dl class="history-terms">
+<div><dt>Architecture</dt><dd>the blueprint, for example the transformer</dd></div>
+<div><dt>Training</dt><dd>the process in which data and computing time produce the weights</dd></div>
+<div><dt>Model</dt><dd>the result, for example GPT-3 or BERT</dd></div>
+<div><dt>Application</dt><dd>the product you operate, for example a chatbot with search and filters</dd></div>
+</dl>
+
+<h3 id="transformers-images">Images out of noise</h3>
+<p>For images, too, the recipe changed. <strong>Diffusion models</strong> learn to remove noise from an image step by step. Start with pure random noise, repeat this often enough, and a new image appears. In 2020 a team at Berkeley showed that high-quality images can be generated in this way.{% cite "ho2020" %}</p>
+<p>In early 2021 image and language moved closer together. From 400 million images with their descriptions, CLIP learned which text matches which image.{% cite "radford2021" %} DALL·E generated images from a description in words.{% cite "ramesh2021" %} The ingredients of today's image generators were ready.</p>
+
+<h3 id="transformers-science">A riddle of biology</h3>
+<p>Perhaps the greatest scientific success of these years has nothing to do with chatting. Proteins are long chains that fold into complicated shapes, and the shape determines what they do in the body. For about fifty years biology had been looking for a way to predict the shape from the chain. In 2020 AlphaFold 2 from DeepMind managed this for many proteins with an accuracy that comes close to laboratory experiments.{% cite "jumper2021" %}</p>
+{% people "alphafold-team" %}
+<p>For this Demis Hassabis and John Jumper received the 2024 Nobel Prize in Chemistry, together with David Baker, who designs new proteins. Predictions are now available for almost all of the roughly 200 million known proteins.{% cite "nobel2024chemistry" %} The success rests on decades of laboratory work: without the publicly collected protein structures there would have been nothing to learn from.</p>
+
+<h3 id="transformers-critique">Who is missing from the data?</h3>
+<p>Whoever learns from data also learns its biases. In 2018 Joy Buolamwini and Timnit Gebru tested three commercial programs that determine gender from portraits. For lighter-skinned men the error rate was at most 0.8 per cent, for darker-skinned women up to 34.7 per cent.{% cite "buolamwini2018" %} A good average had concealed for whom the technology did not work.</p>
+{% people "buolamwini-gebru" %}
+<p>In 2021 Emily Bender, Timnit Gebru, Angelina McMillan-Major and Margaret Mitchell asked whether language models can become too big. They warned of environmental costs, of training data that could hardly be surveyed any more and of mistaking fluent text for understanding.{% cite "bender2021" %} It is Weizenbaum's warning on a new scale. A good year later the whole world was given the opportunity to test it.</p>

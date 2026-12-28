@@ -1,0 +1,35 @@
+{% load ai_history %}
+<p>In the 1990s many researchers were reluctant to speak of “artificial intelligence”. The term sounded of broken promises. They preferred to say machine learning, pattern recognition or speech recognition. Under these sober names, what had failed before succeeded: systems that worked in everyday life.</p>
+
+<h3 id="learning-from-data-probability">Calculating with doubt</h3>
+<p>Rules know only true and false. The world knows “probably”. In the 1980s Judea Pearl developed Bayesian networks, in which causes and effects are linked by probabilities. When a new clue arrives, such as a laboratory value, all connected estimates are recalculated.{% cite "pearl1988" %} Uncertainty could now be handled without being defined away.</p>
+{% people "pearl" %}
+<p>A similar idea prevailed in speech recognition. Instead of writing rules for sounds, methods such as the hidden Markov model determined which sequence of words was most likely to have produced the sounds heard.{% cite "rabiner1989" %} At IBM a group around Peter Brown carried the principle over to translation in 1990. From the bilingual records of the Canadian parliament their system learned which French and English words belong together, without a single rule of grammar.{% cite "brown1990" %}</p>
+{% turning "From writing down to counting" %}
+<p>In language processing the way of working was turned around. Experts no longer formulated the knowledge; they collected examples and a suitable learning method. Quality now depended on how much data there was and how good it was.</p>
+{% endturning %}
+
+<h3 id="learning-from-data-toolbox">A toolbox takes shape</h3>
+<p>There was not one learning method but many, and each had its strengths. <strong>Decision trees</strong> ask simple questions one after another and find the best questions themselves. Ross Quinlan in Sydney made them widely known in 1986 with ID3.{% cite "quinlan1986" %} In 2001 Leo Breiman combined hundreds of such trees into a “random forest” that votes together and therefore judges more reliably.{% cite "breiman2001" %}</p>
+{% people "cortes-vapnik" %}
+<p><strong>Support vector machines</strong> look for the boundary that separates two groups with the widest possible margin. In 1995 Corinna Cortes and Vladimir Vapnik described the form that can also cope with outliers.{% cite "cortes1995" %} For more than a decade such methods were often the better choice than neural networks: they needed less data and could be understood well mathematically. Many predictions from tables, for instance of default risk or demand, still rely on trees and related methods.</p>
+
+<h3 id="learning-from-data-reward">Learning through reward</h3>
+<p>A third kind of learning needs neither rules nor correct answers, only feedback: good or bad. In <strong>reinforcement learning</strong> a program tries things out and remembers what led to success. The difficulty is that the reward often comes much later. Which move decided the game? In 1988 Richard Sutton provided a method that continually compares predictions with later predictions.{% cite "sutton1988" %} At IBM Gerald Tesauro used it to let a network play backgammon against itself. TD-Gammon came close to the level of the world's best players and even changed how professionals play certain openings.{% cite "tesauro1995" %}</p>
+
+<h3 id="learning-from-data-deep-blue">Deep Blue and the misunderstanding</h3>
+<p>In May 1997 the IBM computer Deep Blue beat the world chess champion Garry Kasparov in a match over six games. The headlines spoke of the victory of the machine over the mind. Technically Deep Blue was the opposite of a learning system. With specially built chips it searched millions of positions per second and evaluated them by criteria that people had set.{% cite "campbell2002" %}</p>
+{% figure "deep-blue" %}
+<p>Deep Blue could play chess and nothing else, not even checkers. Today such systems are called <strong>narrow</strong> or specialised AI. The word says nothing about their performance, only about their breadth. The victory showed that a task people regard as the summit of thought can be easier for machines than one every child masters, such as spotting a cup on a shelf.</p>
+
+<h3 id="learning-from-data-networks">Networks in the background</h3>
+<p>Neural networks had not disappeared in this period, they were merely out of fashion. In Munich Sepp Hochreiter and Jürgen Schmidhuber described <strong>long short-term memory</strong> in 1997. With long texts an ordinary network soon forgets the beginning. LSTM received memory cells that hold on to what matters over many steps.{% cite "hochreiter1997" %} Almost twenty years later it was at work in translation services and voice assistants.</p>
+{% people "hochreiter-schmidhuber" %}
+<p>Convolutional networks found a niche as well. In 1998 LeCun, Léon Bottou, Yoshua Bengio and Patrick Haffner described a system that read several million bank cheques a day in the United States.{% cite "lecun1998" %} Training and comparison used MNIST, a collection of handwritten digits on which generations of students still practise.</p>
+{% figure "mnist" %}
+
+<h3 id="learning-from-data-web">The web becomes a data store</h3>
+<p>The greatest upheaval came from outside. With the World Wide Web, texts, images and clicks appeared in unprecedented quantities. From 1998 Google ranked search results by which pages link to each other and how.{% cite "brin1998" %} Spam filters learned from marked emails, online shops from purchases. In 2001 Paul Viola and Michael Jones presented a method that found faces in real time and was soon built into digital cameras.{% cite "viola2001" %} AI had arrived in everyday life without many people noticing.</p>
+<p>On the road the progress became visible in 2005. The car Stanley from Stanford drove more than 200 kilometres through the Mojave Desert with nobody at the wheel and won a DARPA competition. Among other things it had learned to recognise drivable ground by its appearance.{% cite "thrun2006" %}</p>
+<p>In 2009 three Google researchers summed up the experience of the decade: simple models with a great deal of data often beat sophisticated models with little.{% cite "halevy2009" %} In the same year a team around Andrew Ng showed that graphics processors from gaming computers train large networks up to 70 times faster than ordinary processors.{% cite "raina2009" %} Data and computing power were ready. What was missing was the moment when both would meet the old ideas.</p>
+{% graphic "data-hardware-training" %}

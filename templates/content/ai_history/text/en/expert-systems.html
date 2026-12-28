@@ -1,0 +1,28 @@
+{% load ai_history %}
+<p>The new start began with a change of perspective. Instead of searching for general laws of thought, a group at Stanford concentrated on very narrow fields. Its conviction: what makes a program useful is not especially clever reasoning but a great deal of specialist knowledge.</p>
+
+<h3 id="expert-systems-knowledge">Knowledge is power</h3>
+<p>The model was DENDRAL, which began in 1965 and on which the computer scientist Edward Feigenbaum, the geneticist Joshua Lederberg, the chemist Carl Djerassi and Bruce Buchanan worked. From measurements the program inferred the structure of molecules, using rules from chemistry.{% cite "dendral1993" %} MYCIN followed in the 1970s. It asked questions about an infection and recommended antibiotics. In a blinded evaluation, experts judged its suggestions to be at least as good as those of experienced physicians.{% cite "mycin1979" %}</p>
+<p>Such <strong>expert systems</strong> separate two things: a knowledge base of rules in the form “If A and B, then C”, and a machine that applies these rules. This had a great advantage that many systems today lack: you could read up which rules had led to a result. Even so, MYCIN never entered routine clinical use. Questions of liability and of how to fit it into the working day remained unsolved.</p>
+
+<h3 id="expert-systems-boom">The boom</h3>
+<p>The computer manufacturer DEC showed that rules can save money. Its VAX computers consisted of many individual parts that had to fit together. The program R1, later called XCON, checked and completed the orders using rules that John McDermott had compiled at Carnegie Mellon University.{% cite "mcdermott1982" %} Companies in many industries followed the example, and a market arose for special computers that ran Lisp particularly fast.</p>
+{% figure "vax" %}
+<p>Politics joined in too. In 1982 Japan launched the “fifth generation” computer project: parallel computers based on logical inference.{% cite "shapiro1983" %} Its foundation was Prolog, a language that Alain Colmerauer and Philippe Roussel had developed in Marseille in the early 1970s.{% cite "colmerauer1993" %} Fearing that they would be left behind, the United States and European countries set up large programmes as well.</p>
+{% figure "mission-control" %}
+
+<h3 id="expert-systems-bottleneck">The bottleneck</h3>
+<p>With every new rule the maintenance grew. Knowledge had to be laboriously drawn out of experts in interviews, and much of it they could not put into words themselves. Rules contradicted each other, became outdated and failed as soon as a case lay slightly outside their field. A system for infections knew everything about its bacteria and nothing about the people who fell ill from them.</p>
+<p>Douglas Lenat drew the most radical conclusion. From 1984 his project Cyc set out to write down everyday knowledge itself, sentence by sentence.{% cite "lenat1995" %} It became one of the longest undertakings in the history of AI and above all made visible how much we know without ever saying it.</p>
+{% turning "The second winter" %}
+<p>From 1987 the market collapsed. Ordinary workstations became so fast that expensive Lisp machines no longer paid off. Many expert systems were too costly to maintain, and government programmes were cut.{% cite "toosi2021" %} The technology has not disappeared. Sets of rules still check loan applications, tax returns and configurations; hardly anyone calls them AI any more.</p>
+{% endturning %}
+
+<h3 id="expert-systems-networks">The return of the networks</h3>
+<p>While the rules reigned, a smaller community kept working on neural networks. In Japan Kunihiko Fukushima presented the neocognitron in 1980. It was modelled on the visual system and recognised patterns even when they were shifted within the image.{% cite "fukushima1980" %} In 1982 the physicist John Hopfield showed how a network stores patterns and restores them from fragments.{% cite "hopfield1982" %}</p>
+{% people "fukushima" %}
+<p>The question remained how to train several layers. If the result is wrong, which of the many weights inside is to blame? The answer is called <strong>backpropagation</strong>. The error is calculated backwards through the network from the output, and every weight learns how strongly it was involved. Then it is corrected by a small step.</p>
+{% people "rumelhart-hinton-williams" %}
+<p>This method has many parents. Seppo Linnainmaa in Helsinki described the mathematical core in his thesis of 1970 and in a paper of 1976, without having neural networks in mind.{% cite "linnainmaa1976" %} Paul Werbos proposed it for learning networks in the 1970s.{% cite "werbos1990" %} The breakthrough came in 1986 with a short paper by David Rumelhart, Geoffrey Hinton and Ronald Williams. It showed vividly that networks develop meaningful features of their own in their inner layers.{% cite "rumelhart1986" %}</p>
+<p>In 1989 the method proved itself on a real problem. Yann LeCun and his team at Bell Labs trained a network to read handwritten postcodes on letters.{% cite "lecun1989" %} It was a <strong>convolutional network</strong>: small filters look for the same patterns everywhere in the image, much as in the neocognitron. In chapter 6 this design will change the world. For the time being it lacked data and computing power.</p>
+{% graphic "network" %}
