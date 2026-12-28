@@ -138,6 +138,7 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - further pages of lists were kept out of search engines, and with them most ways
   to tools and terms; searches and filters still are
 - login, account and newsletter pages asked to be indexed
+- `seo_check --links` stopped after 300 links; it now follows all of them
 - `og:type`, picture description, author and dates were missing in the metadata;
   use cases used a type that does not exist at schema.org
 - glossary: "Überwachtes Lernen" stood behind "Z" and was missing under "U"; HTML
@@ -147,6 +148,10 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - browser titles and descriptions of legal pages follow the language of the page;
   a missing page says so in its title
 - wrong or uneven German texts, such as "Mit Google anmelden" on the sign-up page
+- the overview of content areas names a guide and a use case that exist and no
+  longer promises screenshots; the German privacy policy says "Sie" throughout
+  and "Do Not Track" untranslated, the cookie policy spells "Forgery" correctly
+- tools show Swedish, Danish, Finnish, Norwegian and Czech by name, not as a code
 - `manage.py` commands warn when compiled translations are missing or older than
   their sources (`mentoroai.W001`)
 - the notice and counter for review results disappear once nothing is left to do,

@@ -360,7 +360,8 @@ class AuditTests(SeoTestCase):
         audit = Audit(host="testserver", secure=False)
         results = [audit.check("/en/glossary/token-en/"), audit.check("/en/glossary/token-again/")]
         audit.compare(results)
-        self.assertTrue(audit.check_links(results))
+        self.assertFalse(audit.check_links(results, limit=1))
+        self.assertTrue(audit.check_links(results, limit=None))
         self.assertIn("title", {issue.field for issue in results[0].issues})
         self.assertIn("/en/guides/gone/", " ".join(issue.msg for issue in results[1].issues if issue.field == "links"))
 
