@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 15:45+0100\n"
+"POT-Creation-Date: 2026-12-28 15:54+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5070,11 +5070,12 @@ msgid ""
 "                Statistics cookies are only activated after you have given "
 "explicit consent\n"
 "                in the “Statistics” category in the Klaro dialog.\n"
-"                Before consent is granted, Google Consent Mode v2 ensures "
-"that no Analytics cookies are stored;\n"
-"                depending on the configured consent mode, technical requests "
-"to Google services may still occur. Such requests can be relevant to data "
-"protection even without cookies; see our Privacy Policy.\n"
+"                Google Tag Manager and Google Analytics are loaded only "
+"after this consent; before that, they neither\n"
+"                store cookies nor send requests to Google. If you withdraw "
+"your consent, they are no longer loaded\n"
+"                from the next page you open. More on this in our Privacy "
+"Policy.\n"
 "            "
 msgstr ""
 "\n"
@@ -5083,13 +5084,14 @@ msgstr ""
 "Google Analytics 4 wird über den Google Tag Manager eingebunden.\n"
 "Statistik-Cookies werden erst aktiviert, nachdem Sie im Klaro-Dialog unter "
 "der Kategorie „Statistik“ Ihre ausdrückliche Einwilligung erteilt haben.\n"
-"Bevor eine Einwilligung erfolgt, stellt der Google Consent Mode v2 sicher, "
-"dass keine Analytics-Cookies gespeichert werden; je nach Konfiguration des "
-"Consent Mode kann es dennoch zu technischen Anfragen an Google-Dienste "
-"kommen. Solche Anfragen können auch ohne Cookies datenschutzrelevant sein – "
-"weitere Informationen finden Sie in unserer Datenschutzerklärung."
+"Google Tag Manager und Google Analytics werden erst nach dieser Einwilligung "
+"geladen; vorher setzen sie keine Cookies und senden keine Anfragen an "
+"Google.\n"
+"Widerrufen Sie Ihre Einwilligung, werden sie ab der nächsten aufgerufenen "
+"Seite nicht mehr geladen.\n"
+"Weitere Informationen finden Sie in unserer Datenschutzerklärung."
 
-#: templates/legal/cookie_policy.html:102
+#: templates/legal/cookie_policy.html:103
 msgid ""
 "used to distinguish users and generate anonymous statistics (typically "
 "expires after 2 years)"
@@ -5097,7 +5099,7 @@ msgstr ""
 "Dient zur Unterscheidung von Benutzern und zur Erstellung anonymer "
 "Statistiken (läuft in der Regel nach 2 Jahren ab)"
 
-#: templates/legal/cookie_policy.html:106
+#: templates/legal/cookie_policy.html:107
 msgid ""
 "used to maintain session state for Google Analytics 4 (typically expires "
 "after 1 year)"
@@ -5105,11 +5107,11 @@ msgstr ""
 "Wird verwendet, um den Sitzungsstatus für Google Analytics 4 "
 "aufrechtzuerhalten (läuft in der Regel nach einem Jahr ab)."
 
-#: templates/legal/cookie_policy.html:110
+#: templates/legal/cookie_policy.html:111
 msgid "Cookie control"
 msgstr "Cookie-Steuerung"
 
-#: templates/legal/cookie_policy.html:112
+#: templates/legal/cookie_policy.html:113
 msgid ""
 "\n"
 "                You can change or withdraw your consent at any time using "
@@ -5127,7 +5129,7 @@ msgstr ""
 "Darüber hinaus können Cookies über Ihre Browsereinstellungen blockiert oder "
 "gelöscht werden."
 
-#: templates/legal/cookie_policy.html:119
+#: templates/legal/cookie_policy.html:120
 msgid ""
 "\n"
 "                Klaro also controls the execution of tracking technologies "
@@ -5621,8 +5623,8 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:165
 #: templates/legal/privacy_policy.html:219
-#: templates/legal/privacy_policy.html:319
-#: templates/legal/privacy_policy.html:342
+#: templates/legal/privacy_policy.html:320
+#: templates/legal/privacy_policy.html:341
 msgid "Legal basis"
 msgstr "Rechtsgrundlage"
 
@@ -5664,8 +5666,8 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:179
 #: templates/legal/privacy_policy.html:232
-#: templates/legal/privacy_policy.html:326
-#: templates/legal/privacy_policy.html:345
+#: templates/legal/privacy_policy.html:325
+#: templates/legal/privacy_policy.html:344
 msgid "Data transfer"
 msgstr "Datenübermittlung"
 
@@ -5680,7 +5682,7 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:185
 #: templates/legal/privacy_policy.html:238
-#: templates/legal/privacy_policy.html:351
+#: templates/legal/privacy_policy.html:350
 msgid ""
 "\n"
 "                Where data is transferred to countries outside the European "
@@ -5811,7 +5813,7 @@ msgid ""
 "required for navigation,\n"
 "                language selection and consent management (for example "
 "\"django_language\",\n"
-"                \"htmx-current-path-for-history\" and \"CookieConsent\").\n"
+"                \"htmx-current-path-for-history\" and \"klaro\").\n"
 "                Your selected light or dark theme is not stored in a cookie "
 "but locally in your\n"
 "                browser via localStorage (key \"mentoroai-theme\") and is "
@@ -5826,7 +5828,7 @@ msgstr ""
 "Cookies (wie „sessionid“ und „csrftoken“) sowie Cookies, die für die "
 "Navigation,\n"
 "die Sprachauswahl und die Einwilligungsverwaltung erforderlich sind (z. B. "
-"„django_language“, „htmx-current-path-for-history“ und „CookieConsent“).\n"
+"„django_language“, „htmx-current-path-for-history“ und „klaro“).\n"
 "Ihr ausgewähltes helles oder dunkles Design wird nicht in einem Cookie, "
 "sondern lokal in Ihrem Browser über localStorage (Schlüssel „mentoroai-"
 "theme“) gespeichert und nicht an uns übermittelt.\n"
@@ -5918,11 +5920,14 @@ msgid ""
 "(e.g., Google Analytics).\n"
 "                Google Tag Manager itself does not typically set cookies and "
 "does not create user profiles.\n"
-"                When loading the Tag Manager, technical information (such as "
-"IP address and device information) may be transmitted to\n"
-"                Google.\n"
-"                The execution of non-essential tags is controlled by your "
-"consent via Klaro and Google Consent Mode v2.\n"
+"                We load it only after you have given your consent to the "
+"“Statistics” category in the Klaro dialog.\n"
+"                When it is loaded, technical information (such as IP address "
+"and device information) may be transmitted to\n"
+"                Google. Without your consent, no connection to Google Tag "
+"Manager is made.\n"
+"                If you withdraw your consent, it is no longer loaded from "
+"the next page you open.\n"
 "            "
 msgstr ""
 "\n"
@@ -5930,32 +5935,27 @@ msgstr ""
 "zu verwalten und einzusetzen.\n"
 "Google Tag Manager selbst setzt in der Regel keine Cookies und erstellt "
 "keine Nutzerprofile.\n"
-"Beim Laden des Tag Managers können technische Informationen (wie IP-Adresse "
-"und Geräteinformationen) an Google übertragen werden.\n"
-"Die Ausführung nicht essenzieller Tags wird durch Ihre Zustimmung über Klaro "
-"und Google Consent Mode v2 gesteuert."
+"Wir laden ihn erst, nachdem Sie im Klaro-Dialog in die Kategorie „Statistik“ "
+"eingewilligt haben.\n"
+"Beim Laden können technische Informationen (wie IP-Adresse und "
+"Geräteinformationen) an Google übertragen werden.\n"
+"Ohne Ihre Einwilligung wird keine Verbindung zum Google Tag Manager "
+"aufgebaut.\n"
+"Widerrufen Sie Ihre Einwilligung, wird er ab der nächsten aufgerufenen Seite "
+"nicht mehr geladen."
 
-#: templates/legal/privacy_policy.html:320
+#: templates/legal/privacy_policy.html:321
+#: templates/legal/privacy_policy.html:341
 msgid ""
-"\n"
-"                The legal basis depends on the actual tag-loading "
-"configuration and the processing involved. Any non-essential access to your "
-"device requires consent under § 25 TDDDG; subsequent analytics processing is "
-"based on Art. 6(1)(a) GDPR. Technically necessary processing may be based on "
-"Art. 6(1)(f) GDPR if its requirements are satisfied.\n"
-"            "
+"Your consent under § 25(1) TDDDG for access to your device and under Art. "
+"6(1)(a) GDPR for the processing of personal data."
 msgstr ""
-"\n"
-"Die Rechtsgrundlage hängt von der konkreten Konfiguration der Tag-Einbindung "
-"sowie der damit verbundenen Datenverarbeitung ab. Jeder nicht unbedingt "
-"erforderliche Zugriff auf Ihr Endgerät bedarf einer Einwilligung gemäß § 25 "
-"TDDDG; die nachgelagerte Analyse-Verarbeitung stützt sich auf Art. 6 Abs. 1 "
-"lit. a DSGVO. Technisch notwendige Verarbeitungsvorgänge können auf Art. 6 "
-"Abs. 1 lit. f DSGVO gestützt werden, sofern die entsprechenden "
-"Voraussetzungen erfüllt sind."
+"Ihre Einwilligung nach § 25 Abs. 1 TDDDG für den Zugriff auf Ihr Endgerät "
+"und nach Art. 6 Abs. 1 lit. a DSGVO für die Verarbeitung personenbezogener "
+"Daten."
 
-#: templates/legal/privacy_policy.html:327
-#: templates/legal/privacy_policy.html:346
+#: templates/legal/privacy_policy.html:326
+#: templates/legal/privacy_policy.html:345
 msgid ""
 "\n"
 "                Data may be transferred to Google LLC in the United States. "
@@ -5966,11 +5966,11 @@ msgstr ""
 "Daten können an Google LLC in den Vereinigten Staaten übertragen werden. "
 "Google beteiligt sich am EU-US-Datenschutzrahmen."
 
-#: templates/legal/privacy_policy.html:332
+#: templates/legal/privacy_policy.html:331
 msgid "Google Analytics 4"
 msgstr "Google Analytics 4"
 
-#: templates/legal/privacy_policy.html:334
+#: templates/legal/privacy_policy.html:333
 msgid ""
 "\n"
 "                If you give your consent to the “Statistics” category, we "
@@ -5978,56 +5978,52 @@ msgid ""
 "                We deploy Google Analytics 4 via Google Tag Manager.\n"
 "                Google Analytics 4 works with pseudonymized identifiers and "
 "does not store full IP addresses.\n"
-"                Google Consent Mode v2 ensures that no Analytics cookies are "
-"set before consent is given.\n"
+"                Before you give your consent, Google Analytics is not "
+"loaded, sets no cookies and receives no data.\n"
 "            "
 msgstr ""
 "\n"
-"Wenn Sie Ihre Einwilligung zur Kategorie „Statistiken“ geben, verwenden wir "
+"Wenn Sie Ihre Einwilligung zur Kategorie „Statistik“ geben, verwenden wir "
 "Google Analytics 4 zur Analyse der Website-Nutzung.\n"
 "Wir setzen Google Analytics 4 über den Google Tag Manager ein.\n"
 "Google Analytics 4 arbeitet mit pseudonymisierten Identifikatoren und "
 "speichert keine vollständigen IP-Adressen.\n"
-"Der Google Consent Mode v2 stellt sicher, dass vor der Einwilligung keine "
-"Analytics-Cookies gesetzt werden."
+"Vor Ihrer Einwilligung wird Google Analytics nicht geladen, setzt keine "
+"Cookies und erhält keine Daten."
 
-#: templates/legal/privacy_policy.html:342
-msgid "Your consent under Art. 6(1)(a) GDPR."
-msgstr "Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO."
-
-#: templates/legal/privacy_policy.html:361
+#: templates/legal/privacy_policy.html:360
 msgid "Your rights"
 msgstr "Ihre Rechte"
 
-#: templates/legal/privacy_policy.html:363
+#: templates/legal/privacy_policy.html:362
 msgid "Access to your stored data"
 msgstr "Auskunft über deine gespeicherten Daten"
 
-#: templates/legal/privacy_policy.html:364
+#: templates/legal/privacy_policy.html:363
 msgid "Rectification of inaccurate data"
 msgstr "Berichtigung unrichtiger Daten"
 
-#: templates/legal/privacy_policy.html:365
+#: templates/legal/privacy_policy.html:364
 msgid "Erasure ('right to be forgotten')"
 msgstr "Löschung ('Recht, vergessen zu werden')"
 
-#: templates/legal/privacy_policy.html:366
+#: templates/legal/privacy_policy.html:365
 msgid "Restriction of processing"
 msgstr "Einschränkung der Verarbeitung"
 
-#: templates/legal/privacy_policy.html:367
+#: templates/legal/privacy_policy.html:366
 msgid "Data portability"
 msgstr "Datenübertragbarkeit"
 
-#: templates/legal/privacy_policy.html:368
+#: templates/legal/privacy_policy.html:367
 msgid "Objection to processing"
 msgstr "Widerspruch gegen die Verarbeitung"
 
-#: templates/legal/privacy_policy.html:371
+#: templates/legal/privacy_policy.html:370
 msgid "Withdrawal of consent and objection"
 msgstr "Widerruf der Einwilligung und des Widerspruchs"
 
-#: templates/legal/privacy_policy.html:373
+#: templates/legal/privacy_policy.html:372
 msgid ""
 "\n"
 "                You may withdraw your consent at any time with effect for "
@@ -6046,11 +6042,11 @@ msgstr ""
 "Die Rechtmäßigkeit der vor dem Widerruf erfolgten Verarbeitung bleibt davon "
 "unberührt."
 
-#: templates/legal/privacy_policy.html:380
+#: templates/legal/privacy_policy.html:379
 msgid "Right to lodge a complaint"
 msgstr "Recht auf Beschwerde"
 
-#: templates/legal/privacy_policy.html:382
+#: templates/legal/privacy_policy.html:381
 msgid ""
 "\n"
 "                You have the right to lodge a complaint with a supervisory "
@@ -6065,11 +6061,11 @@ msgstr ""
 "insbesondere in dem EU-Mitgliedstaat Ihres gewöhnlichen Aufenthalts,\n"
 "Ihres Arbeitsplatzes oder des Ortes der mutmaßlichen Rechtsverletzung."
 
-#: templates/legal/privacy_policy.html:390
+#: templates/legal/privacy_policy.html:389
 msgid "Data security"
 msgstr "Datensicherheit"
 
-#: templates/legal/privacy_policy.html:392
+#: templates/legal/privacy_policy.html:391
 msgid ""
 "\n"
 "                We use technical and organizational measures to protect your "
@@ -6084,7 +6080,7 @@ msgstr ""
 "Diese Maßnahmen werden fortlaufend an die technologischen Entwicklungen "
 "angepasst."
 
-#: templates/legal/privacy_policy.html:398
+#: templates/legal/privacy_policy.html:397
 msgid ""
 "\n"
 "                Our servers are hosted within the European Union and are "
@@ -6097,11 +6093,11 @@ msgstr ""
 "durch moderne Sicherheitsmaßnahmen geschützt wie Verschlüsselung, Firewalls "
 "und Zugriffskontrollen."
 
-#: templates/legal/privacy_policy.html:404
+#: templates/legal/privacy_policy.html:403
 msgid "Do Not Track signals"
 msgstr "Signale nicht verfolgen"
 
-#: templates/legal/privacy_policy.html:406
+#: templates/legal/privacy_policy.html:405
 msgid ""
 "\n"
 "                Our website does not currently respond to \"Do Not Track\" "
@@ -6115,11 +6111,11 @@ msgstr ""
 "Tracking-Technologien werden ausschließlich mit ausdrücklicher Zustimmung "
 "des Nutzers gesteuert."
 
-#: templates/legal/privacy_policy.html:412
+#: templates/legal/privacy_policy.html:411
 msgid "Automated decision-making"
 msgstr "Automatisierte Entscheidungsfindung"
 
-#: templates/legal/privacy_policy.html:414
+#: templates/legal/privacy_policy.html:413
 msgid ""
 "\n"
 "                We do not use automated decision-making or profiling within "
@@ -6130,11 +6126,11 @@ msgstr ""
 "Wir verwenden keine automatisierte Entscheidungsfindung oder Profiling im "
 "Sinne von Art. 22 DSGVO."
 
-#: templates/legal/privacy_policy.html:419
+#: templates/legal/privacy_policy.html:418
 msgid "Children"
 msgstr "Minderjährige"
 
-#: templates/legal/privacy_policy.html:421
+#: templates/legal/privacy_policy.html:420
 msgid ""
 "\n"
 "                This website is intended for a general audience.\n"
@@ -6152,11 +6148,11 @@ msgstr ""
 "Wenn Sie glauben, dass ein Kind uns personenbezogene Daten zur Verfügung "
 "gestellt hat, kontaktieren Sie uns bitte."
 
-#: templates/legal/privacy_policy.html:429
+#: templates/legal/privacy_policy.html:428
 msgid "Changes to this Privacy Policy"
 msgstr "Änderungen an dieser Datenschutzrichtlinie"
 
-#: templates/legal/privacy_policy.html:431
+#: templates/legal/privacy_policy.html:430
 msgid ""
 "\n"
 "                We may update this Privacy Policy from time to time.\n"
@@ -6176,14 +6172,14 @@ msgstr ""
 "Die aktuelle Version ist immer auf dieser Seite verfügbar; das „Datum des "
 "Inkrafttretens” gibt an, wann die Erklärung zuletzt geändert wurde."
 
-#: templates/legal/privacy_policy.html:441
+#: templates/legal/privacy_policy.html:440
 msgid "Effective date"
 msgstr "Datum des Inkrafttretens"
 
-#: templates/legal/privacy_policy.html:442
-msgid "This Privacy Policy was last substantively revised in October 2026."
+#: templates/legal/privacy_policy.html:441
+msgid "This Privacy Policy was last substantively revised in December 2026."
 msgstr ""
-"Diese Datenschutzerklärung wurde zuletzt im Oktober 2026 inhaltlich "
+"Diese Datenschutzerklärung wurde zuletzt im Dezember 2026 inhaltlich "
 "überarbeitet."
 
 #: templates/legal/terms_of_use.html:8
@@ -8906,6 +8902,28 @@ msgid ""
 msgstr ""
 "Praktische KI-Anwendungsfälle mit klaren Beispielen, Vorteilen und "
 "Anleitungen für geschäftliche Aufgaben, Forschung und kreative Arbeit."
+
+#~ msgid ""
+#~ "\n"
+#~ "                The legal basis depends on the actual tag-loading "
+#~ "configuration and the processing involved. Any non-essential access to "
+#~ "your device requires consent under § 25 TDDDG; subsequent analytics "
+#~ "processing is based on Art. 6(1)(a) GDPR. Technically necessary "
+#~ "processing may be based on Art. 6(1)(f) GDPR if its requirements are "
+#~ "satisfied.\n"
+#~ "            "
+#~ msgstr ""
+#~ "\n"
+#~ "Die Rechtsgrundlage hängt von der konkreten Konfiguration der Tag-"
+#~ "Einbindung sowie der damit verbundenen Datenverarbeitung ab. Jeder nicht "
+#~ "unbedingt erforderliche Zugriff auf Ihr Endgerät bedarf einer "
+#~ "Einwilligung gemäß § 25 TDDDG; die nachgelagerte Analyse-Verarbeitung "
+#~ "stützt sich auf Art. 6 Abs. 1 lit. a DSGVO. Technisch notwendige "
+#~ "Verarbeitungsvorgänge können auf Art. 6 Abs. 1 lit. f DSGVO gestützt "
+#~ "werden, sofern die entsprechenden Voraussetzungen erfüllt sind."
+
+#~ msgid "Your consent under Art. 6(1)(a) GDPR."
+#~ msgstr "Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO."
 
 #~ msgid ""
 #~ "This AI tool enhances modern workflows and helps streamline key tasks "

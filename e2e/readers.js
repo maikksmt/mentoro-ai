@@ -180,6 +180,12 @@ const flows = [
         await page.goto(`${BASE}/de/catalog/`);
         await page.waitForFunction(() => dataLayer.some(entry => entry.event === 'gtm.js'));
         assert.equal(await started(), 1);
+        await page.click('[data-cookie-settings]');
+        await page.click('#klaro label[for=purpose-item-statistics]');
+        await page.click('#klaro .cm-btn-accept');
+        await page.goto(`${BASE}/de/`);
+        await page.waitForFunction(() => dataLayer.some(entry => entry[1] === 'update'));
+        assert.equal(await started(), 0);
         await page.context().close();
     }],
     ['the open language list covers what is behind it', async ({browser}) => {

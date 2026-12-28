@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 15:45+0100\n"
+"POT-Creation-Date: 2026-12-28 15:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4654,31 +4654,32 @@ msgid ""
 "                Statistics cookies are only activated after you have given "
 "explicit consent\n"
 "                in the “Statistics” category in the Klaro dialog.\n"
-"                Before consent is granted, Google Consent Mode v2 ensures "
-"that no Analytics cookies are stored;\n"
-"                depending on the configured consent mode, technical requests "
-"to Google services may still occur. Such requests can be relevant to data "
-"protection even without cookies; see our Privacy Policy.\n"
+"                Google Tag Manager and Google Analytics are loaded only "
+"after this consent; before that, they neither\n"
+"                store cookies nor send requests to Google. If you withdraw "
+"your consent, they are no longer loaded\n"
+"                from the next page you open. More on this in our Privacy "
+"Policy.\n"
 "            "
 msgstr ""
 
-#: templates/legal/cookie_policy.html:102
+#: templates/legal/cookie_policy.html:103
 msgid ""
 "used to distinguish users and generate anonymous statistics (typically "
 "expires after 2 years)"
 msgstr ""
 
-#: templates/legal/cookie_policy.html:106
+#: templates/legal/cookie_policy.html:107
 msgid ""
 "used to maintain session state for Google Analytics 4 (typically expires "
 "after 1 year)"
 msgstr ""
 
-#: templates/legal/cookie_policy.html:110
+#: templates/legal/cookie_policy.html:111
 msgid "Cookie control"
 msgstr ""
 
-#: templates/legal/cookie_policy.html:112
+#: templates/legal/cookie_policy.html:113
 msgid ""
 "\n"
 "                You can change or withdraw your consent at any time using "
@@ -4690,7 +4691,7 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/cookie_policy.html:119
+#: templates/legal/cookie_policy.html:120
 msgid ""
 "\n"
 "                Klaro also controls the execution of tracking technologies "
@@ -5076,8 +5077,8 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:165
 #: templates/legal/privacy_policy.html:219
-#: templates/legal/privacy_policy.html:319
-#: templates/legal/privacy_policy.html:342
+#: templates/legal/privacy_policy.html:320
+#: templates/legal/privacy_policy.html:341
 msgid "Legal basis"
 msgstr ""
 
@@ -5109,8 +5110,8 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:179
 #: templates/legal/privacy_policy.html:232
-#: templates/legal/privacy_policy.html:326
-#: templates/legal/privacy_policy.html:345
+#: templates/legal/privacy_policy.html:325
+#: templates/legal/privacy_policy.html:344
 msgid "Data transfer"
 msgstr ""
 
@@ -5123,7 +5124,7 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:185
 #: templates/legal/privacy_policy.html:238
-#: templates/legal/privacy_policy.html:351
+#: templates/legal/privacy_policy.html:350
 msgid ""
 "\n"
 "                Where data is transferred to countries outside the European "
@@ -5217,7 +5218,7 @@ msgid ""
 "required for navigation,\n"
 "                language selection and consent management (for example "
 "\"django_language\",\n"
-"                \"htmx-current-path-for-history\" and \"CookieConsent\").\n"
+"                \"htmx-current-path-for-history\" and \"klaro\").\n"
 "                Your selected light or dark theme is not stored in a cookie "
 "but locally in your\n"
 "                browser via localStorage (key \"mentoroai-theme\") and is "
@@ -5286,27 +5287,26 @@ msgid ""
 "(e.g., Google Analytics).\n"
 "                Google Tag Manager itself does not typically set cookies and "
 "does not create user profiles.\n"
-"                When loading the Tag Manager, technical information (such as "
-"IP address and device information) may be transmitted to\n"
-"                Google.\n"
-"                The execution of non-essential tags is controlled by your "
-"consent via Klaro and Google Consent Mode v2.\n"
+"                We load it only after you have given your consent to the "
+"“Statistics” category in the Klaro dialog.\n"
+"                When it is loaded, technical information (such as IP address "
+"and device information) may be transmitted to\n"
+"                Google. Without your consent, no connection to Google Tag "
+"Manager is made.\n"
+"                If you withdraw your consent, it is no longer loaded from "
+"the next page you open.\n"
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:320
+#: templates/legal/privacy_policy.html:321
+#: templates/legal/privacy_policy.html:341
 msgid ""
-"\n"
-"                The legal basis depends on the actual tag-loading "
-"configuration and the processing involved. Any non-essential access to your "
-"device requires consent under § 25 TDDDG; subsequent analytics processing is "
-"based on Art. 6(1)(a) GDPR. Technically necessary processing may be based on "
-"Art. 6(1)(f) GDPR if its requirements are satisfied.\n"
-"            "
+"Your consent under § 25(1) TDDDG for access to your device and under Art. "
+"6(1)(a) GDPR for the processing of personal data."
 msgstr ""
 
-#: templates/legal/privacy_policy.html:327
-#: templates/legal/privacy_policy.html:346
+#: templates/legal/privacy_policy.html:326
+#: templates/legal/privacy_policy.html:345
 msgid ""
 "\n"
 "                Data may be transferred to Google LLC in the United States. "
@@ -5314,11 +5314,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:332
+#: templates/legal/privacy_policy.html:331
 msgid "Google Analytics 4"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:334
+#: templates/legal/privacy_policy.html:333
 msgid ""
 "\n"
 "                If you give your consent to the “Statistics” category, we "
@@ -5326,48 +5326,44 @@ msgid ""
 "                We deploy Google Analytics 4 via Google Tag Manager.\n"
 "                Google Analytics 4 works with pseudonymized identifiers and "
 "does not store full IP addresses.\n"
-"                Google Consent Mode v2 ensures that no Analytics cookies are "
-"set before consent is given.\n"
+"                Before you give your consent, Google Analytics is not "
+"loaded, sets no cookies and receives no data.\n"
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:342
-msgid "Your consent under Art. 6(1)(a) GDPR."
-msgstr ""
-
-#: templates/legal/privacy_policy.html:361
+#: templates/legal/privacy_policy.html:360
 msgid "Your rights"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:363
+#: templates/legal/privacy_policy.html:362
 msgid "Access to your stored data"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:364
+#: templates/legal/privacy_policy.html:363
 msgid "Rectification of inaccurate data"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:365
+#: templates/legal/privacy_policy.html:364
 msgid "Erasure ('right to be forgotten')"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:366
+#: templates/legal/privacy_policy.html:365
 msgid "Restriction of processing"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:367
+#: templates/legal/privacy_policy.html:366
 msgid "Data portability"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:368
+#: templates/legal/privacy_policy.html:367
 msgid "Objection to processing"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:371
+#: templates/legal/privacy_policy.html:370
 msgid "Withdrawal of consent and objection"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:373
+#: templates/legal/privacy_policy.html:372
 msgid ""
 "\n"
 "                You may withdraw your consent at any time with effect for "
@@ -5379,11 +5375,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:380
+#: templates/legal/privacy_policy.html:379
 msgid "Right to lodge a complaint"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:382
+#: templates/legal/privacy_policy.html:381
 msgid ""
 "\n"
 "                You have the right to lodge a complaint with a supervisory "
@@ -5394,11 +5390,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:390
+#: templates/legal/privacy_policy.html:389
 msgid "Data security"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:392
+#: templates/legal/privacy_policy.html:391
 msgid ""
 "\n"
 "                We use technical and organizational measures to protect your "
@@ -5408,7 +5404,7 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:398
+#: templates/legal/privacy_policy.html:397
 msgid ""
 "\n"
 "                Our servers are hosted within the European Union and are "
@@ -5417,11 +5413,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:404
+#: templates/legal/privacy_policy.html:403
 msgid "Do Not Track signals"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:406
+#: templates/legal/privacy_policy.html:405
 msgid ""
 "\n"
 "                Our website does not currently respond to \"Do Not Track\" "
@@ -5431,11 +5427,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:412
+#: templates/legal/privacy_policy.html:411
 msgid "Automated decision-making"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:414
+#: templates/legal/privacy_policy.html:413
 msgid ""
 "\n"
 "                We do not use automated decision-making or profiling within "
@@ -5443,11 +5439,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:419
+#: templates/legal/privacy_policy.html:418
 msgid "Children"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:421
+#: templates/legal/privacy_policy.html:420
 msgid ""
 "\n"
 "                This website is intended for a general audience.\n"
@@ -5459,11 +5455,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:429
+#: templates/legal/privacy_policy.html:428
 msgid "Changes to this Privacy Policy"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:431
+#: templates/legal/privacy_policy.html:430
 msgid ""
 "\n"
 "                We may update this Privacy Policy from time to time.\n"
@@ -5476,12 +5472,12 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:441
+#: templates/legal/privacy_policy.html:440
 msgid "Effective date"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:442
-msgid "This Privacy Policy was last substantively revised in October 2026."
+#: templates/legal/privacy_policy.html:441
+msgid "This Privacy Policy was last substantively revised in December 2026."
 msgstr ""
 
 #: templates/legal/terms_of_use.html:8
