@@ -233,7 +233,8 @@ class AiHistoryPageTests(TestCase):
     def test_footer_and_home_page_lead_to_the_page(self):
         for language, url in URLS.items():
             html = self.client.get(f"/{language}/").content.decode()
-            self.assertEqual(html.count(f'href="{url}"'), 2)
+            # Footer, section on the home page, roadmap.
+            self.assertEqual(html.count(f'href="{url}"'), 3)
 
     def test_only_existing_public_entries_are_linked(self):
         self.assertNotIn("Im Glossar:", self._html("de"))
