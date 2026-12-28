@@ -6,7 +6,13 @@ from django.test import TestCase
 from lxml import html
 
 from core.editorial_content import editing
-from studio.tests.helpers import make_content, make_people, make_published, make_tool, public_url
+from studio.tests.helpers import (
+    make_content,
+    make_people,
+    make_published,
+    make_tool,
+    public_url,
+)
 
 
 class PagesWithToolTests(TestCase):
