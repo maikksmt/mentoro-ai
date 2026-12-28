@@ -31,8 +31,6 @@ _SAME_TAG = {"b": "strong", "i": "em"}
 _TAG_OR_GAP = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)[^>]*>|\n[^\S\n]*\n\s*")
 _BREAK = re.compile(r"(<br\b[^>]*>)[^\S\n]*\n|\n")
 _ENTITY = re.compile(r"&([a-zA-Z][a-zA-Z0-9]*;)")
-#: Entities that mean something else, or nothing visible, as a character.
-_KEPT_ENTITIES = frozenset({"amp;", "lt;", "gt;", "quot;", "apos;", "nbsp;", "shy;", "ensp;", "emsp;", "thinsp;"})
 
 
 class _Split(HTMLParser):
@@ -140,11 +138,21 @@ def explanation_html(text: str) -> SafeString:
     return mark_safe(with_paragraphs(render_content(text)).replace("<p></p>", ""))  # nosec B308 B703  # sanitized above
 
 
+def _as_letter(match: re.Match) -> str:
+    """The character an entity stands for, if it can be nothing but text.
+
+    Every character with a meaning in HTML is ASCII, whatever its entity is
+    called: "&lt;", "&LT;" and "&nvlt;" all begin with "<". Spaces and invisible
+    characters stay as well, an author could not tell them apart."""
+    character = html5.get(match[1], "")
+    is_text = character.isprintable() and not any(char.isascii() or char.isspace() for char in character)
+    return character if character and is_text else match[0]
+
+
 def readable_entities(html: str) -> str:
-    """The editor writes "&uuml;". As a letter it can be found by the search."""
-    return _ENTITY.sub(
-        lambda match: match[0] if match[1] in _KEPT_ENTITIES else html5.get(match[1], match[0]), html
-    )
+    """The editor writes "&uuml;". As a letter it can be found by the search.
+    Never turns text into markup."""
+    return _ENTITY.sub(_as_letter, html)
 
 
 class _Content(HTMLParser):

@@ -1,3 +1,6 @@
+from html import unescape
+from html.entities import html5
+
 from django.test import SimpleTestCase
 
 from glossary.explanation import (
@@ -62,6 +65,30 @@ class ExplanationTests(SimpleTestCase):
 
     def test_umlauts_are_stored_as_letters(self):
         self.assertEqual(readable_entities("&Uuml;ber &lt;b&gt; &amp;uuml; &nbsp;&unknown;"), "Über &lt;b&gt; &amp;uuml; &nbsp;&unknown;")
+
+    def test_no_entity_becomes_markup(self):
+        """Whatever it is called: "&LT;" is "<", and so is the beginning of "&nvlt;"."""
+        for name, character in html5.items():
+            if not name.endswith(";"):
+                continue
+            entity = f"&{name}"
+            with self.subTest(entity=entity):
+                result = readable_entities(entity)
+                self.assertEqual(unescape(result), character)
+                if result != entity:
+                    self.assertFalse(any(char.isascii() for char in result))
+
+    def test_an_example_of_html_stays_an_example(self):
+        for text in (
+            "<p>&LT;script&GT;alert(1)&LT;/script&GT;</p>", "<p>&lt;b&gt;fett&lt;/b&gt;</p>", "<p>&nvlt;img src=x&nvgt;</p>",
+            '<a href="/x" title="a&QUOT; onclick=&QUOT;alert(1)">x</a>', "<p>&AMP;lt;b&AMP;gt; &amp;lt;b&amp;gt;</p>",
+            '<a href="javascript&colon;alert(1)">x</a>', "<p>a&Tab;b&NewLine;c&lbrace;&grave;&num;</p>",
+            "<p>&nbsp;&shy;&zwj;&ZeroWidthSpace;&rlm;&ensp;&#60;b&#x3e;</p>",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(readable_entities(text), text)
+                self.assertEqual(explanation_html(readable_entities(text)), explanation_html(text))
+        self.assertIn("alert(1)", explanation_html(readable_entities("<p>&LT;script&GT;alert(1)&LT;/script&GT;</p>")))
 
     def test_same_content(self):
         self.assertTrue(same_content("<p>&Uuml;ber <b>uns</b></p>\n<ul>\n<li>a</li></ul>", "<p>Über  <strong>uns</strong></p><ul><li>a</li>\n</ul>"))

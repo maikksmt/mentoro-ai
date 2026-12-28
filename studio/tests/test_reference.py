@@ -262,6 +262,16 @@ class ExplanationTests(ReferenceTestCase):
         for trace in ("alert(1)", "<script>alert(2)", "alert(3)", "javascript:alert"):
             self.assertNotIn(trace, page)
 
+    def test_html_written_as_text_is_saved_as_text(self):
+        """An explanation of HTML shows tags. None of them may become one."""
+        text = '<p>&Uuml;ber &LT;script&GT;alert(1)&LT;/script&GT; und <a href="/x/" title="&QUOT; onclick=&QUOT;alert(2)">Link</a></p>'
+        self.save(self.url, **{self.FIELD: text})
+        self.assertEqual(self.stored(), text.replace("&Uuml;", "Ü"))
+        page = self.public()
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", page)
+        self.assertNotIn("<script>alert(1)", page)
+        self.assertNotRegex(page, r'<a [^>]*" onclick=')
+
     def test_examples_and_images_without_description_are_refused(self):
         for text in (blueprint_html("infobox_tip", "de"), '<p>x</p><img src="/media/new.png" alt="">'):
             with self.subTest(text=text[:40]):
