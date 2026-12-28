@@ -19,7 +19,7 @@ from html.parser import HTMLParser
 from django.utils.safestring import SafeString, mark_safe
 from django.utils.text import slugify
 
-from core.richtext.render import render_content
+from core.richtext.links import render_page_content
 
 #: Fewer entries than this do not need an outline.
 MIN_ENTRIES = 3
@@ -130,13 +130,13 @@ def build_outline(body, sections=(), *, before=None, after=None) -> dict:
     ``entries`` is empty when the text is too short to need an outline; the
     text is then rendered without extra ids.
     """
-    html = render_content(body)
-    section_bodies = [render_content(section.body) for section in sections or ()]
+    html = render_page_content(body)
+    section_bodies = [render_page_content(section.body) for section in sections or ()]
 
-    first = _Scan(render_content(before)).ids
+    first = _Scan(render_page_content(before)).ids
     scan = _Scan(html, seen=first)
     taken = scan.ids | RESERVED_IDS
-    for other in (*section_bodies, render_content(after)):
+    for other in (*section_bodies, render_page_content(after)):
         taken |= _Scan(other).ids
 
     entries: list[tuple[str, str]] = []

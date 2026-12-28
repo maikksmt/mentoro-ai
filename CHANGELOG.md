@@ -101,6 +101,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - content approved earlier without a record of the approved version has to be
   submitted again before it can be published
 - the SEO check asks for technical admin access instead of staff status alone
+- links to other websites always open in a new tab, in texts written in the Studio
+  too; stored texts are unchanged, links within MentoroAI stay in the same tab
 
 ### Fixed
 
