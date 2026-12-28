@@ -18,7 +18,7 @@ from html.parser import HTMLParser
 
 from django.utils.safestring import SafeString, mark_safe
 
-from core.richtext import render_content
+from core.richtext import render_page_content
 
 _BLOCKS = frozenset(
     ["address", "article", "aside", "blockquote", "details", "div", "dl", "fieldset", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "main", "nav", "ol", "p", "pre", "section", "table", "ul"]
@@ -135,7 +135,7 @@ def explanation_html(text: str) -> SafeString:
     """What visitors see."""
     # Sanitized first: only paragraphs and line breaks are added to it, and an
     # empty paragraph the sanitizer closed on its own is taken away.
-    return mark_safe(with_paragraphs(render_content(text)).replace("<p></p>", ""))  # nosec B308 B703  # sanitized above
+    return mark_safe(with_paragraphs(render_page_content(text)).replace("<p></p>", ""))  # nosec B308 B703  # sanitized above
 
 
 def _as_letter(match: re.Match) -> str:

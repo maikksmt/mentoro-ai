@@ -90,6 +90,11 @@ class ExplanationTests(SimpleTestCase):
                 self.assertEqual(explanation_html(readable_entities(text)), explanation_html(text))
         self.assertIn("alert(1)", explanation_html(readable_entities("<p>&LT;script&GT;alert(1)&LT;/script&GT;</p>")))
 
+    def test_only_links_to_other_websites_open_in_a_new_tab(self):
+        page = explanation_html('Mehr <a href="https://example.com/x">dort</a> und <a href="/de/guides/">hier</a>.')
+        self.assertIn('<a href="https://example.com/x" target="_blank" rel="noopener">dort</a>', page)
+        self.assertRegex(page, r'<a href="/de/guides/"(?![^>]*target)[^>]*>hier</a>')
+
     def test_same_content(self):
         self.assertTrue(same_content("<p>&Uuml;ber <b>uns</b></p>\n<ul>\n<li>a</li></ul>", "<p>Über  <strong>uns</strong></p><ul><li>a</li>\n</ul>"))
         for other in ("<p>Unter uns</p>", "<p>Über <em>uns</em></p>", "<p>Über uns</p><p></p>"):
