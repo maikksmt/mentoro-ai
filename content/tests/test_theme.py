@@ -123,3 +123,5 @@ class ThemeKlaroRegressionTests(TestCase):
         self.assertIn("js/klaro/config", html)
         self.assertIn("cdn.kiprotect.com/klaro", html)
         self.assertIn("googletagmanager.com/gtm.js", html)
+        # Only config.js starts it, after consent; a frame would not wait.
+        self.assertNotIn("googletagmanager.com/ns.html", html)

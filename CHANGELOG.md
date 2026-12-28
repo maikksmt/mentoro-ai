@@ -85,6 +85,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Google Tag Manager and Analytics load only after consent to statistics; before,
+  they loaded at once and sent a request without cookies
 - `/sitemap.xml` is an index of both languages; the sitemaps also list overviews and
   the home page, and tools only in languages they are translated into
 - the preview picture for social networks is a JPEG of 45 KB instead of 1.6 MB

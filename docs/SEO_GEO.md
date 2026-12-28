@@ -159,6 +159,8 @@ Targets at the 75th percentile of real visits
 200 ms, CLS 0.1. Laboratory values find causes; they do not replace field data, and with
 few visitors missing field data means nothing. Images need width and height, below the first screen
 `loading="lazy"`. New scripts and fonts need a reason.
+Google Tag Manager loads only after consent to statistics (`js/klaro/config.js`), so it costs
+no one else anything.
 
 ## 5. Checks and monitoring
 
@@ -186,7 +188,7 @@ for a few addresses. Lengths are hints, not errors.
 
 In Analytics, add a channel group "AI search" above "Referral", source matching
 `chatgpt\.com|chat\.openai\.com|perplexity\.ai|copilot\.microsoft\.com|gemini\.google\.com|claude\.ai`.
-It counts too few visits: only visitors who agreed, only those with a referrer. Visits from Google's AI
+It counts too few visits: only visitors who agreed (nothing is sent for the others), only those with a referrer. Visits from Google's AI
 Overviews appear as ordinary Google search. No further tracking service.
 
 ### IndexNow

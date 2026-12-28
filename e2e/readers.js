@@ -163,6 +163,25 @@ const flows = [
         await reader.click('#klaro .cm-btn-accept');
         await reader.waitForSelector('#klaro .cookie-modal', {state: 'detached'});
     }],
+    ['statistics start with the consent and not before', async ({browser}) => {
+        const page = await openPage(browser);
+        const started = () => page.evaluate(() => dataLayer.filter(entry => entry.event === 'gtm.js').length);
+        await page.goto(`${BASE}/de/`);
+        await page.waitForSelector('#klaro .cookie-modal');
+        assert.equal(await started(), 0);
+        await page.click('#klaro .cm-btn-decline');
+        await page.goto(`${BASE}/de/guides/`);
+        await page.waitForFunction(() => window.klaro);
+        assert.equal(await started(), 0);
+        await page.click('[data-cookie-settings]');
+        await page.click('#klaro label[for=purpose-item-statistics]');
+        await page.click('#klaro .cm-btn-accept');
+        await page.waitForFunction(() => dataLayer.some(entry => entry.event === 'gtm.js'));
+        await page.goto(`${BASE}/de/catalog/`);
+        await page.waitForFunction(() => dataLayer.some(entry => entry.event === 'gtm.js'));
+        assert.equal(await started(), 1);
+        await page.context().close();
+    }],
     ['the open language list covers what is behind it', async ({browser}) => {
         for (const [theme, viewport] of [['dark', {width: 1280, height: 800}], ['light', {width: 1280, height: 800}], ['dark', {width: 390, height: 800}]]) {
             // An editor has a second row of links right below the list.
