@@ -268,7 +268,11 @@ Existing reviews produce no notifications in hindsight.
    from exactly the accounts you name.
 5. Optional: `python manage.py adopt_tinymce_images` shows which old images the
    library does not know yet; `--apply` adds them.
-6. Check with one account per role: open the Studio, write a draft, submit,
+6. Optional: `python manage.py link_glossary_terms` shows which German and English
+   glossary terms from `glossary/translation_pairs.csv` it would link; `--apply`
+   links them. Only the English term's `translation_group` changes. `--undo --apply`
+   separates every pair of the list again, including pairs linked by hand.
+7. Check with one account per role: open the Studio, write a draft, submit,
    approve, publish.
 
 ### Reviews from before the Studio
