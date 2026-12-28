@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:10+0100\n"
+"POT-Creation-Date: 2026-12-28 20:32+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: accounts/views.py:20
+#: accounts/views.py:20 templates/partials/_user_menu.html:22
 msgid "My account"
 msgstr ""
 
@@ -120,7 +120,7 @@ msgid ""
 msgstr ""
 
 #: catalog/views.py:101 catalog/views.py:225 search/presentation.py:30
-#: search/templates/search/results.html:61 templates/base.html:230
+#: search/templates/search/results.html:61 templates/base.html:188
 #: templates/content/what-to-find.html:22
 #: templates/partials/_editorial_card.html:45
 #: templates/partials/_entry_cards.html:35 templates/partials/_nav_links.html:5
@@ -307,7 +307,7 @@ msgid ""
 "and AI agents, with a timeline, historical pictures, diagrams and sources."
 msgstr ""
 
-#: content/views/ai_history.py:70 templates/base.html:233
+#: content/views/ai_history.py:70 templates/base.html:191
 #: templates/glossary/glossary_detail.html:43
 msgid "History of AI"
 msgstr ""
@@ -399,7 +399,7 @@ msgid ""
 "trademarks for MentoroAI."
 msgstr ""
 
-#: content/views/what_to_find.py:18 templates/base.html:260
+#: content/views/what_to_find.py:18 templates/base.html:218
 #: templates/partials/_entry_cards.html:8
 msgid "What can I find on MentoroAI?"
 msgstr ""
@@ -798,7 +798,7 @@ msgstr ""
 #: guides/models.py:100 guides/presentation.py:270 guides/views.py:106
 #: guides/views.py:194 search/presentation.py:31
 #: search/templates/search/results.html:59 studio/content_types.py:40
-#: templates/base.html:228 templates/content/ai_history/page.html:69
+#: templates/base.html:186 templates/content/ai_history/page.html:69
 #: templates/content/what-to-find.html:19 templates/guides/guide_list.html:6
 #: templates/partials/_entry_cards.html:13 templates/partials/_nav_links.html:3
 #: templates/studio/base.html:55
@@ -855,7 +855,7 @@ msgstr ""
 msgid "Reason (optional)"
 msgstr ""
 
-#: newsletter/views.py:25 templates/base.html:281
+#: newsletter/views.py:25 templates/base.html:239
 msgid "Newsletter"
 msgstr ""
 
@@ -963,7 +963,7 @@ msgid "Use case"
 msgstr ""
 
 #: search/presentation.py:34 search/templates/search/results.html:62
-#: studio/content_types.py:62 templates/base.html:231
+#: studio/content_types.py:62 templates/base.html:189
 #: templates/partials/_entry_cards.html:46 templates/partials/_nav_links.html:6
 #: templates/studio/base.html:57
 msgid "Use cases"
@@ -992,7 +992,7 @@ msgid "What are you looking for?"
 msgstr ""
 
 #: search/templates/search/results.html:23 templates/404.html:27
-#: templates/base.html:139 templates/catalog/tool_list.html:14
+#: templates/base.html:138 templates/catalog/tool_list.html:14
 #: templates/catalog/tool_list.html:36 templates/content/home.html:22
 #: templates/glossary/glossary_list.html:29
 #: templates/studio/content/list.html:14 templates/studio/media/library.html:9
@@ -1037,7 +1037,7 @@ msgstr ""
 msgid "Or browse a section"
 msgstr ""
 
-#: search/templates/search/results.html:60 templates/base.html:229
+#: search/templates/search/results.html:60 templates/base.html:187
 #: templates/content/ai_history/page.html:69
 #: templates/content/what-to-find.html:20
 #: templates/legal/privacy_policy.html:279
@@ -1047,7 +1047,7 @@ msgid "Prompt Studio"
 msgstr ""
 
 #: search/templates/search/results.html:63 studio/views/reference.py:503
-#: templates/base.html:232 templates/content/ai_history/page.html:69
+#: templates/base.html:190 templates/content/ai_history/page.html:69
 #: templates/content/what-to-find.html:18
 #: templates/partials/_entry_cards.html:57 templates/partials/_nav_links.html:7
 #: templates/studio/base.html:67
@@ -2570,7 +2570,7 @@ msgstr ""
 
 #: templates/account/login.html:4 templates/account/login.html:87
 #: templates/account/password_reset_from_key_done.html:15
-#: templates/base.html:114 templates/base.html:166
+#: templates/partials/_user_menu.html:47
 #: templates/partials/author_info_card.html:43
 msgid "Login"
 msgstr ""
@@ -2620,8 +2620,7 @@ msgid "New registrations are currently closed"
 msgstr ""
 
 #: templates/account/logout.html:4 templates/account/logout.html:9
-#: templates/account/logout.html:21 templates/base.html:112
-#: templates/base.html:163
+#: templates/account/logout.html:21 templates/partials/_user_menu.html:42
 msgid "Logout"
 msgstr ""
 
@@ -2867,103 +2866,72 @@ msgstr ""
 msgid "Mobile menu"
 msgstr ""
 
-#: templates/base.html:123
+#: templates/base.html:113
+msgid "Light colours"
+msgstr ""
+
+#: templates/base.html:122
 msgid "Main navigation"
 msgstr ""
 
-#: templates/base.html:148
+#: templates/base.html:147
 msgid "Toggle theme"
 msgstr ""
 
-#: templates/base.html:173
-msgid "Language select"
-msgstr ""
-
-#: templates/base.html:193
+#: templates/base.html:167
 msgid "Preview of the saved draft. Visitors cannot see this page."
 msgstr ""
 
-#: templates/base.html:194
+#: templates/base.html:168
 msgid "Back to the editor"
 msgstr ""
 
-#: templates/base.html:197 templates/studio/base.html:83
-msgid "Your account"
-msgstr ""
-
-#: templates/base.html:199
-msgid "Dashboard"
-msgstr ""
-
-#: templates/base.html:201 templates/studio/base.html:44
-msgid "Studio"
-msgstr ""
-
-#: templates/base.html:204 templates/studio/base.html:54
-#: templates/studio/content/list.html:3 templates/studio/content/list.html:9
-msgid "My content"
-msgstr ""
-
-#: templates/base.html:205 templates/studio/base.html:47
-msgid "new review results"
-msgstr ""
-
-#: templates/base.html:208 templates/studio/base.html:49
-#: templates/studio/reviews/detail.html:6 templates/studio/reviews/queue.html:3
-#: templates/studio/reviews/queue.html:5
-msgid "Reviews"
-msgstr ""
-
-#: templates/base.html:209 templates/studio/base.html:49
-msgid "open reviews"
-msgstr ""
-
-#: templates/base.html:226
+#: templates/base.html:184
 msgid "Explore"
 msgstr ""
 
-#: templates/base.html:240
+#: templates/base.html:198
 msgid "Browse categories"
 msgstr ""
 
-#: templates/base.html:251 templates/partials/_editorial_card.html:18
+#: templates/base.html:209 templates/partials/_editorial_card.html:18
 msgid "Start here"
 msgstr ""
 
-#: templates/base.html:261 templates/content/about.html:7
+#: templates/base.html:219 templates/content/about.html:7
 msgid "About MentoroAI"
 msgstr ""
 
-#: templates/base.html:267
+#: templates/base.html:225
 msgid "Legal"
 msgstr ""
 
-#: templates/base.html:269
+#: templates/base.html:227
 msgid "Legal notice"
 msgstr ""
 
-#: templates/base.html:270 templates/base.html:294
+#: templates/base.html:228 templates/base.html:252
 #: templates/prompt_studio/workspace.html:111
 msgid "Privacy policy"
 msgstr ""
 
-#: templates/base.html:272
+#: templates/base.html:230
 msgid "Cookie-Settings"
 msgstr ""
 
-#: templates/base.html:273 templates/legal/terms_of_use.html:6
+#: templates/base.html:231 templates/legal/terms_of_use.html:6
 msgid "Terms of Use"
 msgstr ""
 
-#: templates/base.html:274 templates/partials/_seo_meta.html:25
+#: templates/base.html:232 templates/partials/_seo_meta.html:25
 msgid "Copyright"
 msgstr ""
 
-#: templates/base.html:284
+#: templates/base.html:242
 msgid "MentoroAI on GitHub"
 msgstr ""
 
-#: templates/base.html:290
+#: templates/base.html:248
 msgid ""
 "\n"
 "                    We only use your data to run MentoroAI and improve our "
@@ -2971,12 +2939,12 @@ msgid ""
 "                "
 msgstr ""
 
-#: templates/base.html:300
+#: templates/base.html:258
 #, python-format
 msgid "Made with %(heart)s for coding"
 msgstr ""
 
-#: templates/base.html:319 templates/partials/features_open.html:91
+#: templates/base.html:277 templates/partials/features_open.html:91
 #: templates/partials/features_open.html:96
 #: templates/studio/partials/dialogs.html:11
 #: templates/studio/partials/dialogs.html:18
@@ -5983,6 +5951,10 @@ msgstr ""
 msgid "To glossary"
 msgstr ""
 
+#: templates/partials/_language_menu.html:8
+msgid "Language select"
+msgstr ""
+
 #: templates/partials/_language_name.html:2
 msgid "French"
 msgstr ""
@@ -6080,6 +6052,36 @@ msgstr ""
 
 #: templates/partials/_tool_card.html:20
 msgid "Rating"
+msgstr ""
+
+#: templates/partials/_user_menu.html:7 templates/partials/_user_menu.html:18
+#: templates/studio/base.html:83
+msgid "Your account"
+msgstr ""
+
+#: templates/partials/_user_menu.html:10 templates/partials/_user_menu.html:26
+#: templates/studio/base.html:47
+msgid "new review results"
+msgstr ""
+
+#: templates/partials/_user_menu.html:10 templates/partials/_user_menu.html:31
+#: templates/studio/base.html:49
+msgid "open reviews"
+msgstr ""
+
+#: templates/partials/_user_menu.html:25 templates/studio/base.html:54
+#: templates/studio/content/list.html:3 templates/studio/content/list.html:9
+msgid "My content"
+msgstr ""
+
+#: templates/partials/_user_menu.html:30 templates/studio/base.html:49
+#: templates/studio/reviews/detail.html:6 templates/studio/reviews/queue.html:3
+#: templates/studio/reviews/queue.html:5
+msgid "Reviews"
+msgstr ""
+
+#: templates/partials/_user_menu.html:35 templates/studio/base.html:77
+msgid "Technical administration"
 msgstr ""
 
 #: templates/partials/author_info_card.html:4
@@ -6541,6 +6543,10 @@ msgstr ""
 msgid "Close menu"
 msgstr ""
 
+#: templates/studio/base.html:44
+msgid "Studio"
+msgstr ""
+
 #: templates/studio/base.html:52
 msgid "Content"
 msgstr ""
@@ -6562,10 +6568,6 @@ msgstr ""
 #: templates/studio/base.html:75 templates/studio/help.html:3
 #: templates/studio/help.html:5 templates/studio/layout_examples.html:6
 msgid "Help and style guide"
-msgstr ""
-
-#: templates/studio/base.html:77
-msgid "Technical administration"
 msgstr ""
 
 #: templates/studio/base.html:86

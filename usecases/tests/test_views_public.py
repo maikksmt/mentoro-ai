@@ -82,7 +82,7 @@ class TestPublicViews(TestCase):
         resp = self.client.get(reverse("usecases:detail", kwargs={"slug": "a"}), HTTP_ACCEPT_LANGUAGE="en")
         self.assertEqual(resp.status_code, 200)
         html = resp.content.decode()
-        # Robustere Erwartungen: canonical + Language-Select vorhanden
+        # Robustere Erwartungen: canonical + Sprachwechsler vorhanden
         self.assertIn('rel="canonical"', html)
         self.assertIn('name="language"', html)
 
