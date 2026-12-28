@@ -66,3 +66,30 @@ class PrivacyPolicyThemeSectionTests(TestCase):
         self.assertIn("Cookies, tracking and consent management", html)
         self.assertIn("Consent management (Klaro)", html)
         self.assertIn("Google Tag Manager", html)
+
+
+class GermanLegalWordingTests(TestCase):
+    """The German legal pages address readers as "Sie" throughout."""
+
+    def _main_html(self, name):
+        with translation.override("de"):
+            resp = self.client.get(reverse(name))
+        self.assertEqual(resp.status_code, 200)
+        # Navigation and footer say "du", like the rest of the site.
+        return resp.content.decode().split('<section class="prose', 1)[1].split("</section>", 1)[0]
+
+    def test_formal_address_only(self):
+        for name in ("legal:privacy", "legal:cookies"):
+            with self.subTest(page=name):
+                self.assertNotRegex(self._main_html(name), r"\b([Dd]u|[Dd]ich|[Dd]ir|[Dd]ein(e[mnrs]?)?)\b")
+
+    def test_consent_cookie_has_the_configured_name(self):
+        for name in ("legal:privacy", "legal:cookies"):
+            with self.subTest(page=name):
+                html = self._main_html(name)
+                self.assertIn("klaro", html)
+                self.assertNotIn("CookieConsent", html)
+
+    def test_technical_terms_are_not_garbled(self):
+        self.assertIn("Cross-Site-Request-Forgery", self._main_html("legal:cookies"))
+        self.assertIn("<h2>„Do Not Track“-Signale</h2>", self._main_html("legal:privacy"))

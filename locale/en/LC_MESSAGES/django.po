@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 15:56+0100\n"
+"POT-Creation-Date: 2026-12-28 18:17+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4210,7 +4210,7 @@ msgid "Tips, case studies, and common mistakes"
 msgstr ""
 
 #: templates/content/what-to-find.html:74
-msgid "Hands-on tone, often including screenshots or example prompts"
+msgid "Hands-on tone, often including example prompts"
 msgstr ""
 
 #: templates/content/what-to-find.html:78
@@ -4242,8 +4242,7 @@ msgstr ""
 
 #: templates/content/what-to-find.html:93
 msgid ""
-"Guide: “Save time with AI in everyday office tasks – reports, emails & "
-"meetings.”"
+"Guide: “AI in Everyday Office Work: Emails, Meetings and Reports Made Easier”"
 msgstr ""
 
 #: templates/content/what-to-find.html:97
@@ -4327,10 +4326,8 @@ msgid ""
 msgstr ""
 
 #: templates/content/what-to-find.html:162
-#, python-format
 msgid ""
-"Use Case: \"Summarizing insurance reports with AI – saving 60 %% of "
-"processing time.\""
+"Use case: “Weekly Reports with AI – How Sandra Turns Numbers into Clear Text”"
 msgstr ""
 
 #: templates/content/what-to-find.html:166
@@ -4350,7 +4347,7 @@ msgid "Short description, main functions, and typical use cases"
 msgstr ""
 
 #: templates/content/what-to-find.html:181
-msgid "Screenshots or sample workflows"
+msgid "Pricing and supported languages"
 msgstr ""
 
 #: templates/content/what-to-find.html:182
@@ -5937,6 +5934,26 @@ msgstr ""
 
 #: templates/partials/_language_name.html:2
 msgid "Chinese"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Swedish"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Danish"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Finnish"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Norwegian"
+msgstr ""
+
+#: templates/partials/_language_name.html:2
+msgid "Czech"
 msgstr ""
 
 #: templates/partials/_language_name.html:2 templates/studio/base.html:70
