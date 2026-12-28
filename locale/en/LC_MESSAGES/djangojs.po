@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 21:34+0100\n"
+"POT-Creation-Date: 2026-12-28 20:32+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -803,20 +803,20 @@ msgstr ""
 msgid "Stay here"
 msgstr ""
 
-#: static/js/prompt-studio/main.js:468
+#: static/js/prompt-studio/main.js:464
 msgid "This template is not available. You can start with an empty prompt."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:469
+#: static/js/prompt-studio/main.js:465
 msgid ""
 "This tool is not in the catalogue. The prompt stays independent of a tool."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:470
+#: static/js/prompt-studio/main.js:466
 msgid "Copy of \"{title}\". The published template stays unchanged."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:473
+#: static/js/prompt-studio/main.js:469
 msgid "{count} project is stored on this device."
 msgid_plural "{count} projects are stored on this device."
 msgstr[0] ""

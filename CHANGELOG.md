@@ -115,6 +115,10 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   plans and affiliate data as internal; language codes are checked; categories, tags
   and terms refuse a name that exists; new language versions of a term start with the
   topic of their language; tags in use are listed; tags ignore case
+- the header has an account menu with a person's own pages, waiting reviews and signing
+  out, and a language menu that names each language in itself and works without
+  JavaScript; the way into the Studio stands in the main navigation for those who
+  may use it, and the second row of links is gone
 - Google Tag Manager and Analytics load only after consent to statistics; before,
   they loaded at once and sent a request without cookies. Cookie policy and privacy
   policy (version 1.2) say so in both languages

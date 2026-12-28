@@ -4,10 +4,12 @@
 
     const texts = document.currentScript.dataset;
 
-    document.querySelector('[data-language-select]')?.addEventListener('change', ({target}) => {
-        const {next} = target.selectedOptions[0].dataset;
-        if (next) target.form.elements.next.value = next;
-        target.form.submit();
+    // The menus in the header are popovers: the browser opens and closes them. Only
+    // tabbing past the last entry would leave one open over the page.
+    document.querySelectorAll('.header-menu').forEach((menu) => {
+        menu.addEventListener('focusout', ({relatedTarget}) => {
+            if (relatedTarget && !menu.contains(relatedTarget) && relatedTarget.getAttribute('popovertarget') !== menu.id) menu.hidePopover();
+        });
     });
     document.querySelector('[data-cookie-settings]')?.addEventListener('click', (event) => {
         event.preventDefault();
