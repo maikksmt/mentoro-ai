@@ -38,6 +38,8 @@ RESERVED_IDS = frozenset(
         "github-logo",
         "global-search-link",
         "klaro",
+        "language-menu",
+        "language-trigger",
         "main-content",
         "mobile-nav-dropdown",
         "mobile-nav-menu",
@@ -46,6 +48,8 @@ RESERVED_IDS = frozenset(
         "more-about-term",
         "related-terms",
         "toast-container",
+        "user-menu",
+        "user-menu-trigger",
         # Not an element: every browser scrolls to the start of the page.
         "top",
     }

@@ -152,6 +152,9 @@ card; inside a panel, lines divide.
 
 - **Buttons** `.btn`: filled for the one main action, outline for the second,
   ghost for the rest. 40px high; small ones carry `.touch-target` on the website.
+- **Header menus** `.header-menu`: language and account, as popovers below their
+  buttons; the browser closes them with Escape and a click beside them. Languages are
+  written in their own language, without flags.
 - **Editorial card** `partials/_editorial_card.html`: kind, title, summary,
   facts, action. The whole card is the target through `.card-link`; links inside
   it carry `.card-above`.

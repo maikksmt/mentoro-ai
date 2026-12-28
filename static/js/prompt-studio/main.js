@@ -378,7 +378,7 @@ function step(direction) {
 
 const unsaved = () => AREAS.map((mode) => slots[mode]).filter(isUnsaved);
 
-/** Offer to keep the work before a link or the language menu leaves the page. */
+/** Offer to keep the work before a link or a form of the header leaves the page. */
 async function mayLeave() {
     await storeAll();
     const entries = unsaved();
@@ -411,20 +411,16 @@ document.addEventListener('click', async (event) => {
     }
 });
 
-// The language menu submits by itself. Caught on the way down, it can wait for an answer.
-const languageMenu = document.querySelector('form select[name="language"]');
-document.addEventListener('change', async (event) => {
-    if (event.target !== languageMenu || leaving) return;
-    if (!unsaved().length) return;
-    event.stopImmediatePropagation();
-    const chosen = languageMenu.value;
-    languageMenu.value = data.language;
+// Switching the language and signing out are forms in the header.
+document.addEventListener('submit', async (event) => {
+    const { target: form, submitter } = event;
+    if (!form.closest('header') || leaving || !unsaved().length) return;
+    event.preventDefault();
     if (await mayLeave()) {
         leaving = true;
-        languageMenu.value = chosen;
-        languageMenu.dispatchEvent(new Event('change', { bubbles: true }));
+        form.requestSubmit(submitter);
     }
-}, true);
+});
 
 window.addEventListener('beforeunload', (event) => {
     if (leaving || !unsaved().length) return;
@@ -457,7 +453,7 @@ async function start() {
         // Back to the plain address: reloading or switching the language must
         // not fetch the template again over the visitor's own text.
         history.replaceState(null, '', location.pathname + (next === 'improve' ? '#improve' : location.hash));
-        languageMenu?.querySelectorAll('option').forEach((option) => { option.dataset.next = option.dataset.next.split('?')[0]; });
+        document.querySelectorAll('header input[name="next"]').forEach((next) => { next.value = next.value.split('?')[0]; });
     }
     const { count } = await storage.refresh();
     byId('ps-loading').remove();

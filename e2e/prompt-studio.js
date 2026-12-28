@@ -2,7 +2,7 @@
 // finished one, and proof that nothing of it leaves the browser.
 const assert = require('assert');
 const fs = require('fs');
-const {BASE, contrast, launch, openPage, play, refuseCookies} = require('./browser');
+const {BASE, contrast, launch, openPage, play, refuseCookies, switchLanguage} = require('./browser');
 
 const WIDTHS = [320, 390, 768, 1024, 1440];
 const STORAGE_KEY = 'mentoroai-prompt-studio';
@@ -263,7 +263,7 @@ const flows = [
         assert.deepEqual(lines(own), lines(published));
         await fill(page, {base: `${own}\n${SECRET}`});
         // Reloading does not bring the template back over the visitor's text.
-        assert.equal(await page.locator('header select[name=language] option[value=en]').getAttribute('data-next').then(next => next.includes('template')), false);
+        assert.equal(await page.locator('#language-menu form:has([value=en]) [name=next]').inputValue().then(next => next.includes('template')), false);
         await page.locator('.ps-nav a', {hasText: 'Vorlagen'}).click();
         await answer(page, 'Ohne Speichern verlassen');
         await page.waitForURL('**/de/prompts/');
@@ -648,17 +648,17 @@ const flows = [
         await page.locator('.ps-nav a', {hasText: 'Verbessern'}).click();
         await page.locator('.ps-nav a', {hasText: 'Erstellen'}).click();
         assert.equal(await page.inputValue('#ps-field-task'), 'Nicht verlieren.');
-        await page.click('header .theme-swap');
+        await page.click('header .swap');
         assert.equal(await page.inputValue('#ps-field-task'), 'Nicht verlieren.');
-        await page.selectOption('header select[name=language]', 'en');
+        await switchLanguage(page, 'en');
         await answer(page, 'Hier bleiben');
         assert.equal(await page.inputValue('#ps-field-task'), 'Nicht verlieren.');
-        assert.equal(await page.inputValue('header select[name=language]'), 'de');
+        assert.equal(await page.getAttribute('html', 'lang'), 'de');
         // Interface and prompt have languages of their own.
         await page.selectOption('#ps-prompt-language', 'en');
         await fill(page, {context: 'Bleibt deutsch.'});
         assert.match(await output(page), /## Task[\s\S]*Nicht verlieren\.[\s\S]*## Context[\s\S]*Bleibt deutsch\./);
-        await page.selectOption('header select[name=language]', 'en');
+        await switchLanguage(page, 'en');
         await answer(page, 'Auf diesem Gerät speichern und verlassen');
         await Promise.all([page.waitForURL('**/en/prompt-studio/**'), enterPassword(page)]);
         await page.click('#ps-resume-open');

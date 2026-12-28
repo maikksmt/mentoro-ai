@@ -116,7 +116,7 @@ class I18nNextGuideMissingTranslationTests(TestCase):
         # The "de" switcher option must not point at the EN slug under a
         # /de/ prefix (the confirmed pre-fix bug); staying on the current
         # working EN URL is the accepted fixed behavior.
-        self.assertNotIn('data-next="/de/guides/page-render-check-guide-en/"', html)
+        self.assertNotIn('name="next" value="/de/guides/page-render-check-guide-en/"', html)
 
 
 class I18nNextMissingTranslationDoesNotCrashTests(TestCase):

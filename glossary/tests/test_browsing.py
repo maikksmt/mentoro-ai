@@ -121,7 +121,8 @@ class FilterTests(GlossaryTestCase):
     def test_the_current_letter_is_marked(self):
         response = self.page(letter="T")
         self.assertContains(response, 'href="/de/glossary/?letter=T" aria-current="true"')
-        self.assertContains(response, 'aria-current="true"', count=1)
+        # The language menu in the header marks its own entry.
+        self.assertEqual(response.content.decode().split("</header>", 1)[1].count('aria-current="true"'), 1)
 
     def test_topic_in_two_spellings(self):
         self.assertEqual(self.found(category="technik"), ["3D-Generierung", "Embedding", "Security-Token"])
@@ -250,12 +251,12 @@ class DetailTests(GlossaryTestCase):
 
     def test_the_language_switch_knows_terms_with_the_same_address(self):
         german = create("Modell", slug="modell")
-        self.assertContains(self.detail(german), 'data-next="/en/glossary/"')
+        self.assertContains(self.detail(german), 'name="next" value="/en/glossary/"')
         english = create("Model", slug="modell", language="en")
-        self.assertContains(self.detail(german), 'data-next="/en/glossary/modell/"')
+        self.assertContains(self.detail(german), 'name="next" value="/en/glossary/modell/"')
         # The English term belongs to another German one.
         create("Vorbild", slug="vorbild", translation_group=english.translation_group)
-        self.assertNotContains(self.detail(german), 'data-next="/en/glossary/modell/"')
+        self.assertNotContains(self.detail(german), 'name="next" value="/en/glossary/modell/"')
 
 
 class RelatedTests(TestCase):
