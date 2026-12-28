@@ -38,7 +38,7 @@
         data-scroll-label="{% trans "Scrollable content" %}"></script>
 
     {% block title %}<title>{% if seo and seo.title %}{{ seo.title }}{% else %}{{ SITE_NAME|default:"MentoroAI" }}{% endif %}</title>{% endblock %}
-    {% include "partials/_seo_meta.html" %}
+    {% block seo_meta %}{% include "partials/_seo_meta.html" %}{% endblock %}
     {% block javascript_catalog %}<script src="{% url 'javascript-catalog' %}" async></script>{% endblock %}
     <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"
             integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz"

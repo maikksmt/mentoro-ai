@@ -2,21 +2,6 @@
 {% load i18n %}
 {% block title %}<title>{{ seo_title }} – MentoroAI</title>{% endblock %}
 
-{% block meta_core %}
-    {{ block.super }}
-    <meta name="robots" content="noindex,follow">
-{% endblock %}
-
-{% block meta_og %}
-    {{ block.super }}
-{% endblock %}
-
-{% block jsonld %}
-    <script type="application/ld+json">
-        {"@context":"https://schema.org","@type":"WebPage",
-         "name":{{ seo_title }},"url":"{{ request.build_absolute_uri }}"}
-    </script>
-{% endblock %}
 {% block content %}
     <div class="form-page">
         <h1 class="page-title mb-6">{% trans "Subscribe to Newsletter" %}</h1>

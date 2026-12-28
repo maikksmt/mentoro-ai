@@ -184,6 +184,7 @@ redis==6.4.0
     # via -r requirements.in
 requests==2.34.2
     # via
+    #   -r requirements.in
     #   cachecontrol
     #   django-rosetta
     #   pip-audit

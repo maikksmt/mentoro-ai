@@ -11,6 +11,9 @@ from taggit.managers import TaggableManager
 
 
 class Category(TranslatableModel):
+    #: With fewer tools the page of a category says no more than the tools do.
+    MIN_TOOLS_FOR_SEARCH = 3
+
     translations = TranslatedFields(
         name=models.CharField(max_length=120),
         slug=models.SlugField(_("Slug"), max_length=220, unique=True),

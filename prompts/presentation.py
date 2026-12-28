@@ -33,7 +33,7 @@ from django.urls import reverse
 from django.utils.translation import gettext as _
 
 from core.editorial_preview import build_preview_seo_meta
-from core.seo.utils import seo_text
+from core.seo.utils import seo_description
 from core.services import related_prompts, to_teaser_item
 
 
@@ -105,7 +105,7 @@ def build_draft_prompt_context(prompt, language_code: str) -> dict:
         ],
         "seo": build_preview_seo_meta(
             title=title,
-            description=seo_text(intro or body or title)[:155],
+            description=seo_description(intro or body or title),
         ),
         "is_preview": True,
         "preview_language": language_code,

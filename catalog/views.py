@@ -1,16 +1,38 @@
+from urllib.parse import urlencode
+
+from django.conf import settings
 from django.db.models import Q
 from django.http import Http404
 from django.urls import reverse
-from django.utils.translation import get_language
+from django.utils.translation import get_language, override
 from django.utils.translation import gettext as _
 from django.views.generic import DetailView, ListView
 
-from core.seo.utils import absolute_url, get_og_image, localized_alternates, seo_text
-from core.services import to_teaser_item
+from core.seo import schema
+from core.seo.types import AltHref
+from core.seo.utils import (
+    absolute_url,
+    get_og_image,
+    localized_alternates,
+    seo_description,
+)
+from core.services import pages_with_tool, to_teaser_item
+from core.text import visible_text
 from core.views import SeoMixin
 from prompts.public import prompts_for_tool
 
 from .models import Category, Tool
+
+
+def category_alternates(category: Category) -> list[AltHref]:
+    """The page of a category in every language that has a name for it."""
+    alternates = []
+    for row in category.translations.all():
+        with override(row.language_code):
+            url = f"{absolute_url(reverse('catalog:list'))}?{urlencode({'category': row.slug})}"
+        alternates.append(AltHref(lang=row.language_code, url=url))
+    default = next((a.url for a in alternates if a.lang == settings.LANGUAGE_CODE), alternates[0].url)
+    return [*alternates, AltHref(lang="x-default", url=default)]
 
 
 class ToolListView(SeoMixin, ListView):
@@ -76,6 +98,15 @@ class ToolListView(SeoMixin, ListView):
 
         canonical = absolute_url(self.request.path)
         alts = localized_alternates(self.request, "catalog:list")
+        crumbs = [(_("Tools"), self.request.path)]
+        indexable_query = {}
+        if active_cat and ctx["paginator"].count >= Category.MIN_TOOLS_FOR_SEARCH:
+            indexable_query = {"category": active_cat.slug}
+            title = _("AI tools for %(category)s · MentoroAI") % {"category": active_cat.name}
+            description = visible_text(active_cat.description) or _(
+                "AI tools in the category %(category)s: what they can do, what they cost and which languages they support."
+            ) % {"category": active_cat.name}
+            alts = category_alternates(active_cat)
         ctx["seo"] = self.build_seo(
             self.request,
             title=title,
@@ -83,14 +114,13 @@ class ToolListView(SeoMixin, ListView):
             canonical=canonical,
             alternates=alts,
             og_image=get_og_image(),
-            json_ld={
-                "@context": "https://schema.org",
-                "@type": "CollectionPage",
-                "name": title,
-                "description": description,
-                "url": canonical,
-                "inLanguage": lang,
-            },
+            crumbs=crumbs,
+            indexable_query=indexable_query,
+            json_ld=schema.collection(
+                title=title, description=description, url=canonical, language=lang,
+                items=[(tool.name, tool.get_absolute_url(lang)) for tool in ctx["object_list"]],
+                start=ctx["page_obj"].start_index(),
+            ),
         )
 
         ctx.update(
@@ -100,9 +130,7 @@ class ToolListView(SeoMixin, ListView):
                 "category": category_slug,
                 "active_cat": active_cat,
                 "categories": categories,
-                "crumbs": [
-                    (_("Tools"), self.request.path),
-                ],
+                "crumbs": crumbs,
             }
         )
         return ctx
@@ -160,45 +188,52 @@ class ToolDetailView(SeoMixin, DetailView):
         lang = get_language()
 
         title_ = obj.safe_translation_getter("name", any_language=True) or str(obj)
-        title = f"{title_} · MentoroAI"
-        outro = _("This AI tool enhances modern workflows and helps streamline key tasks across various use cases. ")
-
-        if obj.short_description:
-            desc_raw = obj.short_description + outro
-        elif obj.name:
-            desc_raw = obj.name + outro
-        else:
-            desc_raw = obj.long_description or outro
-
-        desc = seo_text(desc_raw)[:155]
+        title = _("%(tool)s – AI tool · MentoroAI") % {"tool": title_}
+        desc = seo_description(obj.short_description, obj.long_description) or title_
         canonical = absolute_url(self.request.path)
         og_img = getattr(obj, "hero_image_url", None)
-        alts = localized_alternates(self.request, "catalog:detail", {"slug": obj.slug})
-        json_ld = {
-            "@context": "https://schema.org",
+        alts = localized_alternates(self.request, obj=obj)
+        # The page is ours, the tool is its vendor's. The stored rating is no
+        # review with a method behind it and therefore stays out.
+        tool = {
             "@type": "SoftwareApplication",
+            "@id": f"{canonical}#tool",
+            "name": title_,
+            "description": visible_text(obj.short_description) or desc,
+        }
+        if obj.website:
+            tool["url"] = obj.website
+        if obj.logo:
+            tool["image"] = absolute_url(obj.logo.url)
+        if categories := [category.name for category in obj.categories.all()]:
+            tool["applicationCategory"] = categories
+        if obj.vendor:
+            tool["provider"] = {"@type": "Organization", "name": obj.vendor}
+        json_ld = {
+            "@context": schema.CONTEXT,
+            "@type": "WebPage",
+            "@id": f"{canonical}#webpage",
             "name": title,
             "description": desc,
             "url": canonical,
             "inLanguage": lang,
+            "isPartOf": schema.website(),
+            "publisher": schema.publisher(),
+            "mainEntity": tool,
         }
-        if og_img:
-            json_ld["image"] = [og_img]
-
-        if getattr(obj, "website", None):
-            json_ld["applicationCategory"] = "AIApplication"
-        if getattr(obj, "vendor", None):
-            json_ld["provider"] = {
-                "@type": "Organization",
-                "name": obj.vendor,
-            }
+        crumbs = [
+            (_("Tools"), reverse("catalog:list")),
+            (title_, self.request.path),
+        ]
 
         ctx["seo"] = self.build_seo(
             self.request,
             title=title,
             description=desc,
-            date=obj.updated_at,
             canonical=canonical,
+            crumbs=crumbs,
+            # Without a translation the page shows the text of another language.
+            robots=None if obj.has_translation(lang) else "noindex,follow",
             og_image=get_og_image(og_img),
             alternates=alts,
             json_ld=json_ld,
@@ -208,10 +243,8 @@ class ToolDetailView(SeoMixin, DetailView):
             {
                 "related_tools": self._related_tools(obj),
                 **self._prompts(obj),
-                "crumbs": [
-                    (_("Tools"), reverse("catalog:list")),
-                    (obj.safe_translation_getter("name", any_language=True), self.request.path),
-                ],
+                "tool_pages": [{**to_teaser_item(page, kind), "kind": kind} for page, kind in pages_with_tool(obj)],
+                "crumbs": crumbs,
             }
         )
         return ctx

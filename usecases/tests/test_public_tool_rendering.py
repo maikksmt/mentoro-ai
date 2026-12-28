@@ -5,7 +5,7 @@ open.
 Same defect and same fix as ``prompts/tests/test_public_tool_rendering.py``
 (see that module for the full contract), with one addition specific to this
 surface: ``UseCaseDetailView.get_context_data()`` also copies the linked tools
-into the page's JSON-LD ``about`` block, with ``absolute_url(...)`` links. That
+into the page's JSON-LD ``mentions`` block, with ``absolute_url(...)`` links. That
 is a second public output of the same unfiltered M2M, so a non-public tool
 leaked into structured data as well - asserted separately below.
 
@@ -120,13 +120,13 @@ class PublishedUseCaseToolRenderingTests(TestCase):
             json.loads(chunk.split("</script>", 1)[0])
             for chunk in html.split('type="application/ld+json">')[1:]
         ]
-        about_names = [
+        mentioned = [
             entry.get("name")
             for block in blocks
-            for entry in (block.get("about") or [])
+            for entry in (block.get("mentions") or [])
         ]
-        self.assertIn("ToolNamed4b-uc-ld-publicEN", about_names)
-        self.assertNotIn("ToolNamed4b-uc-ld-hiddenEN", about_names)
+        self.assertIn("ToolNamed4b-uc-ld-publicEN", mentioned)
+        self.assertNotIn("ToolNamed4b-uc-ld-hiddenEN", mentioned)
 
     # -- 5.3 mixed list keeps its relative order ------------------------
 

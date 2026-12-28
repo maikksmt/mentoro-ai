@@ -1,20 +1,8 @@
 {% extends "base.html" %}
 {% load i18n %}
 
-{% with seo_title="SEO Check" seo_description="Internal SEO Smoke Test" seo_canonical=request.build_absolute_uri seo_robots="noindex,follow" %}
-
-{% endwith %}
-
 {% block title %}<title>SEO Check – MentoroAI</title>{% endblock %}
 
-{% block meta_core %}
-    {{ block.super }}
-    <meta name="robots" content="noindex,follow">
-    {% with canonical=request.build_absolute_uri %}
-        <meta name="description" content="{% trans "Check public pages for basic SEO tags." %}">
-        {% with seo_canonical=canonical %}{% endwith %}
-    {% endwith %}
-{% endblock %}
 {% block content %}
     <div class="max-w-none mx-auto py-8">
         <h1 class="text-2xl font-bold mb-4">{% blocktrans %}SEO Smoke Test{% endblocktrans %}</h1>
@@ -25,12 +13,19 @@
             <label class="block mb-2 font-medium">{% blocktrans %}Path(s) – one path per line (e.g.
                 <code>/de/glossar/</code>){% endblocktrans %}</label>
             <textarea name="paths" rows="8" class="textarea textarea-bordered w-full">{{ raw_paths }}</textarea>
+            <label class="mt-3 flex items-center gap-2">
+                <input type="checkbox" name="links" value="1" class="checkbox checkbox-sm"{% if with_links %} checked{% endif %}>
+                {% trans "Also follow the links of these pages (takes longer)" %}
+            </label>
+            <p class="mt-2 text-sm">{% blocktrans %}Up to {{ max_paths }} pages at once. The command <code>manage.py seo_check</code> takes the whole sitemap.{% endblocktrans %}</p>
             <div class="mt-3">
                 <button class="btn btn-primary">{% trans "Check" %}</button>
                 <a class="btn btn-ghost ml-2" href="" >{% trans "Reset" %}</a>
             </div>
         </form>
 
+        {% if left_out %}<p class="mb-4 text-warning">{% blocktrans count counter=left_out %}{{ counter }} page was left out.{% plural %}{{ counter }} pages were left out.{% endblocktrans %}</p>{% endif %}
+        {% if not links_complete %}<p class="mb-4 text-warning">{% trans "There were too many links for one run. Check fewer pages at once." %}</p>{% endif %}
         {% if results %}
             <div class="overflow-x-auto">
                 <table class="table table-zebra w-full">

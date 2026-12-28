@@ -10,6 +10,16 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- rules for search engines and AI search, a table of crawlers and a catalogue of
+  questions for checking visibility (`docs/SEO_GEO.md`)
+- `seo_check`, a command that checks every address of the sitemaps, and the same
+  checks on `/ops/seo-check/`: canonical, hreflang both ways, duplicates, sitemap,
+  structured data and links
+- `submit_indexnow`, a command that reports changed public pages to Bing and
+  others; it needs `INDEXNOW_KEY` and sends nothing without `--apply`
+- tool pages lead to the published guides and use cases that work with the tool
+- catalog categories with at least three tools have a title, a description and a
+  place in search engines; structured data names publisher, breadcrumbs, dates
 - glossary: filter by topic, related terms, links to guides and other pages that are
   about a term, and the full text editor for explanations in the Studio
   (`docs/GLOSSARY.md`)
@@ -75,6 +85,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- `/sitemap.xml` is an index of both languages; the sitemaps also list overviews and
+  the home page, and tools only in languages they are translated into
+- the preview picture for social networks is a JPEG of 45 KB instead of 1.6 MB
 - glossary: one compact alphabetical list, one search with the same rules and order
   everywhere, filters that keep each other and are part of the address; terms from
   before the editor are shown and compared with proper paragraphs, their stored
@@ -117,6 +130,11 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- further pages of lists were kept out of search engines, and with them most ways
+  to tools and terms; searches and filters still are
+- login, account and newsletter pages asked to be indexed
+- `og:type`, picture description, author and dates were missing in the metadata;
+  use cases used a type that does not exist at schema.org
 - glossary: "Überwachtes Lernen" stood behind "Z" and was missing under "U"; HTML
   tags were searched; two lists of results at once; the language switch did not
   find an unlinked term with the same address
@@ -139,6 +157,7 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- structured data escapes `<`, `>` and `&`, so a stored text cannot end the script
 - all known vulnerabilities with a fixed version closed: Django 5.2.20,
   django-allauth 65.23.4, Django REST framework 3.18.3, Pillow 13.0.0,
   cryptography 50.0.2, PyJWT 2.15.1, django-filer 3.6.0, bleach 6.4.0, gunicorn

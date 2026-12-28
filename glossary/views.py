@@ -11,9 +11,15 @@ from django.utils.translation import get_language, override
 from django.utils.translation import gettext as _
 from django.views.generic import DetailView, ListView
 
+from core.seo import schema
 from core.seo.types import AltHref
-from core.seo.utils import absolute_url, get_og_image, localized_alternates
-from core.text import summarize_html, visible_text
+from core.seo.utils import (
+    absolute_url,
+    get_og_image,
+    localized_alternates,
+    seo_description,
+)
+from core.text import visible_text
 from core.views import SeoMixin
 from search.snippets import build_search_snippet
 
@@ -22,9 +28,6 @@ from .explanation import explanation_html
 from .models import GlossaryTerm
 from .names import topic_key, topic_name
 from .related import history_chapters, pages_about, related_terms
-
-#: About as much as search engines show.
-DESCRIPTION_LENGTH = 155
 
 
 class GlossaryListView(SeoMixin, ListView):
@@ -85,7 +88,7 @@ class GlossaryListView(SeoMixin, ListView):
             return ctx
 
         canonical = absolute_url(self.request.path)
-        title = _("AI glossary")
+        title = _("AI glossary · MentoroAI")
         description = _(
             "Understand key terms in AI, machine learning and data science with clear, beginner-friendly definitions."
         )
@@ -97,15 +100,28 @@ class GlossaryListView(SeoMixin, ListView):
             alternates=localized_alternates(self.request, "glossary:list"),
             og_image=get_og_image(),
             json_ld={
-                "@context": "https://schema.org",
-                "@type": "CollectionPage",
-                "name": title,
-                "description": description,
-                "url": canonical,
-                "inLanguage": glossary.language,
+                **schema.collection(title=title, description=description, url=canonical, language=glossary.language),
+                "mainEntity": {
+                    **self.term_set(canonical),
+                    "inLanguage": glossary.language,
+                    "hasDefinedTerm": [
+                        {
+                            "@type": "DefinedTerm",
+                            "@id": f"{url}#term",
+                            "name": term.term,
+                            "url": url,
+                        }
+                        for term in terms for url in [absolute_url(term.get_absolute_url())]
+                    ],
+                },
             },
         )
         return ctx
+
+    @staticmethod
+    def term_set(list_url: str) -> dict[str, str]:
+        """The glossary as one collection, the same on the list and on every term."""
+        return {"@type": "DefinedTermSet", "@id": f"{list_url}#terms", "name": _("AI glossary"), "url": list_url}
 
     def _terms_on(self, page) -> list[GlossaryTerm]:
         """The terms of one page. Explanations are loaded only where a search
@@ -158,12 +174,12 @@ class GlossaryDetailView(SeoMixin, DetailView):
             .only("language", "slug")
         )
         definition = visible_text(term.short_definition)
-        description = summarize_html(term.long_definition, DESCRIPTION_LENGTH) or f"{term.term} · {definition}"
+        description = seo_description(term.long_definition) or f"{term.term} · {definition}"
         canonical = absolute_url(self.request.path)
         list_url = reverse("glossary:list")
         ctx["seo"] = self.build_seo(
             self.request,
-            title=f"{term.term} · MentoroAI",
+            title=_("%(term)s – AI glossary · MentoroAI") % {"term": term.term},
             description=description,
             canonical=canonical,
             og_image=get_og_image(),
@@ -171,13 +187,13 @@ class GlossaryDetailView(SeoMixin, DetailView):
             json_ld={
                 "@context": "https://schema.org",
                 "@type": "DefinedTerm",
+                "@id": f"{canonical}#term",
                 "name": term.term,
                 "description": definition,
                 "url": canonical,
                 "inLanguage": term.language,
-                "inDefinedTermSet": {
-                    "@type": "DefinedTermSet", "name": _("AI glossary"), "url": absolute_url(list_url),
-                },
+                "mainEntityOfPage": canonical,
+                "inDefinedTermSet": GlossaryListView.term_set(absolute_url(list_url)),
                 "termCode": term.slug,
             },
         )

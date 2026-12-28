@@ -61,7 +61,8 @@ class AccountDashboardGetTests(TestCase):
         seo = resp.context["seo"]
         self.assertEqual(seo.title, "My account")
         self.assertTrue(seo.canonical.endswith(reverse("account_dashboard")))
-        self.assertEqual(seo.json_ld["@type"], "ProfilePage")
+        self.assertIn("noindex", seo.robots)
+        self.assertIsNone(seo.json_ld)
 
 
 class AccountDashboardPostTests(TestCase):

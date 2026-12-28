@@ -197,6 +197,18 @@ def related_usecases(usecase, limit=6, language_code: str | None = None):
     )
 
 
+def pages_with_tool(tool, limit=4, language_code: str | None = None) -> list[tuple[Any, str]]:
+    """Published guides and use cases that work with ``tool``, newest first, with their kind."""
+    lang = language_code or get_language()
+    found = []
+    for model, kind in ((Guide, "guide"), (UseCase, "usecase")):
+        visible = model.objects.visible_in_language(lang)
+        matching = [pk for pk, tool_ids in live_relation_sets(visible, "tools").items() if tool.pk in tool_ids]
+        if matching:
+            found += [(obj, kind) for obj in visible.filter(pk__in=matching).order_by("-published_at", "-pk")[:limit]]
+    return found
+
+
 # ---------- Public inventory (Beta 8.7) ----------
 
 PUBLIC_INVENTORY_CACHE_VERSION = "v7"  # v1 -> v2 (Beta 8.8): prompts_count is

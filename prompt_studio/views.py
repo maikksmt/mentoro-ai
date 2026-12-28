@@ -12,6 +12,7 @@ from django.views.generic import TemplateView
 
 from catalog.models import Tool
 from core.live_structure import public_tools
+from core.seo import schema
 from core.seo.utils import absolute_url, get_og_image, localized_alternates
 from core.views import SeoMixin
 from prompts.models import Prompt
@@ -95,6 +96,7 @@ class PromptStudioView(SeoMixin, TemplateView):
             "Write, check and improve your own AI prompts for free. No account, and your text stays in your browser."
         )
         canonical = absolute_url(self.request.path)
+        ctx["crumbs"] = [("Prompt Studio", self.request.path)]
         ctx["seo"] = self.build_seo(
             self.request,
             title=title,
@@ -103,6 +105,7 @@ class PromptStudioView(SeoMixin, TemplateView):
             canonical=canonical,
             alternates=localized_alternates(self.request, "prompt_studio:workspace"),
             og_image=get_og_image(),
+            crumbs=ctx["crumbs"],
             json_ld={
                 "@context": "https://schema.org",
                 "@type": "WebApplication",
@@ -113,9 +116,10 @@ class PromptStudioView(SeoMixin, TemplateView):
                 "applicationCategory": "UtilitiesApplication",
                 "operatingSystem": "Web",
                 "isAccessibleForFree": True,
+                "isPartOf": schema.website(),
+                "publisher": schema.publisher(),
             },
         )
-        ctx["crumbs"] = [("Prompt Studio", self.request.path)]
         ctx["no_tracking"] = True
         ctx["tools"] = tools
         ctx["studio_data"] = {

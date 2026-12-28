@@ -2,7 +2,7 @@
 {% load i18n richtext %}
 {% block content %}
     {% include "partials/breadcrumbs.html" %}
-    {% trans "AI Tools" as page_title %}
+    {% if active_cat %}{% blocktrans asvar page_title with category=active_cat.name %}AI tools: {{ category }}{% endblocktrans %}{% else %}{% trans "AI Tools" as page_title %}{% endif %}
     {% trans "Quickly find the right AI tools for your tasks." as page_lead %}
     {% include "partials/_page_head.html" with kind="tool" title=page_title lead=page_lead %}
     <section class="catalog-filter-panel" aria-label="{% trans "Filter: " %}">
