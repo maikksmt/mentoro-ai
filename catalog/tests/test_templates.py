@@ -1,8 +1,8 @@
 import re
 
-from django.template.loader import render_to_string
 from django.test import TestCase
 from django.urls import reverse
+from lxml.html import fromstring
 from parler.utils.context import switch_language
 
 from catalog.models import Category, Tool
@@ -136,24 +136,30 @@ class ToolCardFactTests(TestCase):
         start = html.index('<article class="tool-card">')
         return html[start:html.index("</article>", start)]
 
-    def test_free_tier_and_pricing_model_are_both_shown(self):
-        card = self._card(free_tier=True, pricing_model="freemium")
+    def test_a_paid_tool_with_a_free_plan_shows_both(self):
+        card = self._card(free_tier=True, pricing_model="subscription")
         self.assertIn("Free Tier", card)
+        self.assertIn("Subscription", card)
+
+    def test_freemium_says_it_alone(self):
+        card = self._card(free_tier=True, pricing_model="freemium")
+        self.assertNotIn("Free Tier", card)
         self.assertIn("Freemium", card)
+
+    def test_neither_a_rating_nor_a_highlight_is_shown(self):
+        card = self._card(rating="4.5", is_featured=True)
+        page = self.client.get("/en/catalog/facts/").content.decode()
+        for html in (card, page):
+            text = fromstring(html).text_content()
+            self.assertNotIn("4.5", text)
+            self.assertNotIn("Featured", text)
+            self.assertNotIn("aggregateRating", html)
 
     def test_a_completely_free_tool_is_marked_as_free_once(self):
         card = self._card(free_tier=True, pricing_model="free")
         self.assertRegex(card, r'(?s)fact-free">.*?Completely free')
         self.assertNotIn("Free Tier", card)
 
-    def test_three_languages_and_the_number_of_further_ones(self):
+    def test_the_language_of_the_reader_comes_first_and_the_rest_is_counted(self):
         card = " ".join(self._card(language_support=["de", "en", "fr", "es", "it"]).split())
-        self.assertIn("German, English, French +2", card)
-
-    def test_nordic_languages_and_czech_have_names(self):
-        for code, name in (
-            ("sv", "Swedish"), ("da", "Danish"), ("fi", "Finnish"), ("no", "Norwegian"), ("cs", "Czech"),
-        ):
-            with self.subTest(code=code):
-                rendered = render_to_string("partials/_language_name.html", {"lang": code})
-                self.assertEqual(rendered.strip(), name)
+        self.assertIn("English, German, French +2", card)

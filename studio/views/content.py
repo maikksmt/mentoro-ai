@@ -431,7 +431,7 @@ class LinkLookupView(EditorialView):
         query = request.GET.get("q", "").replace("\x00", "").strip()[:100]
         language = edited_language(request, get_language())
         labels = {
-            "guide": _("Guide"), "prompt": _("Prompt"), "usecase": _("Use case"),
+            "guide": _("Guide"), "prompt": _("Prompt"), "usecase": _("Practical Example"),
             "tool": _("AI tool"),
         }
         kinds = [request.GET["kind"]] if request.GET.get("kind") in labels else list(labels)

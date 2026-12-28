@@ -22,7 +22,10 @@ from django import forms
 from django.contrib.contenttypes.models import ContentType as DjangoContentType
 from django.core.exceptions import BadRequest
 from django.core.validators import URLValidator
+from django.db.models import Count, Q
+from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
+from taggit.models import Tag
 
 from catalog.models import Category, Tool
 from compare.models import Comparison
@@ -52,7 +55,7 @@ LABELS = {
 HELP = {
     "title": _("Say what readers will get. This is the headline and the search result title."),
     "slug": _("Last part of the page's address. Leave empty to derive it from the title."),
-    "persona": _("Who is this for? For example: marketing teams, teachers, freelancers."),
+    "persona": _("Optional: only if the example suits one group in particular, such as teachers or developers. No names and no ages."),
     "intro": _("Two or three sentences shown in lists and above the text."),
 }
 PROMPT_LABELS = {"body": _("Prompt text"), "outro": _("Tips and variations")}
@@ -141,7 +144,19 @@ class SettingsForm(forms.ModelForm):
                 self.fields[name].queryset = (
                     model.objects.order_by("pk").prefetch_related("translations").distinct()
                 )
+        if "tags" in self.fields and (used := most_used_tags()):
+            help_text = self.fields["tags"].help_text
+            self.fields["tags"].help_text = format_lazy(
+                "{} {}", help_text, _("Already in use: %(tags)s.") % {"tags": ", ".join(used)}
+            )
         style_fields(self)
+
+
+def most_used_tags(limit: int = 15) -> list[str]:
+    """What prompts are tagged with, so that authors use the same words."""
+    prompts = DjangoContentType.objects.get_for_model(Prompt)
+    uses = Count("taggit_taggeditem_items", filter=Q(taggit_taggeditem_items__content_type=prompts))
+    return list(Tag.objects.annotate(uses=uses).filter(uses__gt=0).order_by("-uses", "name").values_list("name", flat=True)[:limit])
 
 
 _SETTINGS_WIDGETS = {"tools": SplitChoices(), "categories": SplitChoices()}
@@ -178,8 +193,8 @@ EDITORS = {
             Guide,
             ("categories", "tools", "is_starter"),
             {
-                "categories": _("Helps readers find the guide."),
-                "tools": _("AI tools the guide deals with."),
+                "categories": _("What the guide is about: one or two. It then also appears with the AI tools of the category."),
+                "tools": _("Only tools the guide really explains. It then also appears on their pages."),
                 "is_starter": _("Shown first in the guide list and linked on the homepage. Only one published guide can be the starter guide."),
             },
         ),
@@ -191,8 +206,8 @@ EDITORS = {
             Prompt,
             ("tools", "tags"),
             {
-                "tools": _("AI tools this prompt was written for."),
-                "tags": _("Keywords, separated by commas."),
+                "tools": _("Only if the prompt was written or tested for them. Leave empty if it works anywhere."),
+                "tags": _("Two or three keywords, separated by commas. They help the search and connect similar prompts."),
             },
         ),
         text=text_form(
@@ -202,7 +217,9 @@ EDITORS = {
         writing=("intro", "body", "outro"),
     ),
     UseCase: EditorSpec(
-        settings=settings_form(UseCase, ("tools",), {"tools": _("AI tools used in this use case.")}),
+        settings=settings_form(UseCase, ("categories", "tools"), {
+            "categories": _("What the task is about: one or two. Readers can choose the examples by it, and similar ones are found by it."),
+            "tools": _("AI tools used in the example. It then also appears on their pages.")}),
         text=text_form(
             UseCase, ("title", "slug", "persona", "intro", "body", "outro"), base=RootTextForm
         ),

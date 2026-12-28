@@ -184,7 +184,7 @@ class ResultStateTests(SearchViewTestCase):
             response=make_response(results=mixed_results()),
         )
         html = response.content.decode()
-        for label in ("Tools", "Guides", "Prompts", "Use cases"):
+        for label in ("Tools", "Guides", "Prompts", "Practical Examples"):
             with self.subTest(label=label):
                 self.assertIn(f"{label}: 1", html)
 
@@ -194,7 +194,7 @@ class ResultStateTests(SearchViewTestCase):
             response=make_response(results=(make_result(SearchResultKind.TOOL, 1),)),
         )
         self.assertContains(response, "Tools: 1")
-        for label in ("Guides", "Prompts", "Use cases"):
+        for label in ("Guides", "Prompts", "Practical Examples"):
             with self.subTest(label=label):
                 self.assertNotContains(response, f"{label}: 0")
 

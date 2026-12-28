@@ -8,7 +8,7 @@
             {% elif kind == "prompt" %}
                 <span class="kind-label kind-prompt badge-prompt">{% include "partials/_kind_icon.html" with size=16 %}{% trans "Prompt" %}</span>
             {% elif kind == "usecase" %}
-                <span class="kind-label kind-usecase badge-usecase">{% include "partials/_kind_icon.html" with size=16 %}{% trans "Use case" %}</span>
+                <span class="kind-label kind-usecase badge-usecase">{% include "partials/_kind_icon.html" with size=16 %}{% trans "Practical Example" %}</span>
             {% elif kind == "tool" %}
                 <span class="kind-label kind-tool badge-tool">{% include "partials/_kind_icon.html" with size=16 %}{% trans "Tool" %}</span>
             {% elif kind == "link" %}
@@ -36,7 +36,7 @@
         {% endwith %}
 
         {% if persona %}
-            <p class="editorial-card-extra">{% trans "Persona:" %} {{ persona }}</p>
+            <p class="editorial-card-extra">{% trans "For whom:" %} {{ persona }}</p>
         {% endif %}
 
         {% if tools %}

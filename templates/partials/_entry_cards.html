@@ -43,11 +43,11 @@
         <a href="{% url 'usecases:list' %}" class="home-entry-card btn-usecase{% if not public_inventory.counts.usecases %} home-entry-card-muted{% endif %}">
             <span class="kind-icon">{% include "partials/_kind_icon.html" with kind="usecase" size=22 %}</span>
             <div class="home-entry-card-body">
-                <h3 class="home-entry-card-title">{% trans "Use cases" %}</h3>
+                <h3 class="home-entry-card-title">{% trans "Practical Examples" %}</h3>
                 <p class="home-entry-card-desc">{% trans "Others are already using AI - real-world examples from everyday life and work." %}</p>
                 <div class="home-entry-card-meta">
-                    <p>{% blocktrans count counter=public_inventory.counts.usecases %}{{ counter }} use case{% plural %}{{ counter }} use cases{% endblocktrans %}</p>
-                    <span class="home-entry-card-action">{% trans "To the use cases" %}</span>
+                    <p>{% blocktrans count counter=public_inventory.counts.usecases %}{{ counter }} practical example{% plural %}{{ counter }} practical examples{% endblocktrans %}</p>
+                    <span class="home-entry-card-action">{% trans "To the practical examples" %}</span>
                 </div>
             </div>
         </a>

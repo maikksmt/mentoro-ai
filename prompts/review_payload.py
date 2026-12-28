@@ -51,7 +51,7 @@ Everything reviewable content-wise lives in translations or in two relations:
   text anywhere on the site (confirmed via
   ``templates/prompts/prompt_list.html``/``prompt_detail.html`` and
   ``search/adapters/prompts.py``'s explicit exclusion) - they only drive
-  ``core.services.related_prompts()``'s similarity ranking. Membership is
+  the search and ``core.connections``. Membership is
   still included unconditionally, because a later slice's stale-detection
   must be able to notice a changed tag set even though C1 does not yet wire
   that check to anything (see the Beta 11.11B1 taggit-boundary note below).

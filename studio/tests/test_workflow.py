@@ -233,7 +233,7 @@ class RefusalTests(WorkflowTestCase):
 
     def test_incomplete_translation_cannot_be_submitted(self):
         obj = make_content("usecases", self.author)
-        add_text(obj, "de", title="Ohne Zielgruppe", slug="ohne", persona="", intro="", body="")
+        add_text(obj, "de", title="", slug="ohne", persona="", intro="", body="")
         self.refused(Refusal.INCOMPLETE, obj, SUBMIT, self.author)
         response = press(self.as_author, obj, SUBMIT)
         self.assertContains(self.as_author.get(response.url), "needs at least a title")

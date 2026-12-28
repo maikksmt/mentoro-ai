@@ -162,7 +162,7 @@ def _catalogue():
     )):
         tool = Tool.objects.create(
             slug=name.lower().replace(" ", "-"), vendor=f"Anbieter {name}", website="https://example.com",
-            language_support=["de", "en"], pricing_model="freemium", free_tier=True, rating="4.5",
+            language_support=["de", "en"], pricing_model="freemium", free_tier=True,
         )
         tool.categories.add(categories[number % 3])
         _texts(tool, de={"name": name, "short_description": f"<p>{name} kurz erklärt.</p>",

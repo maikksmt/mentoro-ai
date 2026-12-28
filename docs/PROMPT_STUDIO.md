@@ -205,4 +205,4 @@ The guide "How to Improve Your Prompts" (#127) is published in both languages. N
 it nor the missing templates hold back the release of the Prompt Studio.
 
 A suggestion for the order: writing, summarising, programming, research. They
-are the tasks the existing guides and use cases already talk about.
+are the tasks the existing guides and practical examples already talk about.

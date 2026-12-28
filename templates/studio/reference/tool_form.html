@@ -4,14 +4,17 @@
 <div class="studio-editor-grid">
     <div class="min-w-0 space-y-6" lang="{{ language }}">
         {% studio_field editor.text.name large=True %}{% studio_field editor.text.short_description %}{% studio_field editor.text.long_description %}
-        <section aria-labelledby="tiers-heading"><h2 id="tiers-heading" class="studio-h2 mb-3">{% trans "Pricing plans" %}</h2>
+        <details class="studio-details"{% if editor.tiers or editor.affiliates %} open{% endif %}><summary>{% trans "Internal: pricing plans and affiliate programmes" %}</summary><div class="studio-details-body space-y-6">
+        <section aria-labelledby="tiers-heading"><h2 id="tiers-heading" class="studio-h2">{% trans "Pricing plans" %}</h2><p class="studio-help mb-3">{% trans "Internal information, not shown on the website. Prices change often; readers find them on the provider's website." %}</p>
             <div data-rows="tier" data-template="tier-template" class="space-y-4">{% for tier in editor.tiers %}{% include "studio/reference/tier.html" %}{% endfor %}</div>
             <button type="button" class="btn btn-dash w-full mt-4" data-add-row="tier">{% heroicon_outline "plus" size=18 aria_hidden="true" %}{% trans "Add plan" %}</button></section>
         <section aria-labelledby="affiliates-heading"><h2 id="affiliates-heading" class="studio-h2">{% trans "Affiliate programmes" %}</h2><p class="studio-help mb-3">{% trans "Internal information, not shown on the website. Applies to all languages." %}</p>
             <div data-rows="affiliate" data-template="affiliate-template" class="space-y-4">{% for affiliate in editor.affiliates %}{% include "studio/reference/affiliate.html" %}{% endfor %}</div>
             <button type="button" class="btn btn-dash w-full mt-4" data-add-row="affiliate">{% heroicon_outline "plus" size=18 aria_hidden="true" %}{% trans "Add affiliate programme" %}</button></section>
+        </div></details>
     </div>
-    <aside class="studio-panel space-y-5" aria-label="{% trans "Settings" %}"><div><h2 class="studio-h3">{% trans "Settings" %}</h2><p class="studio-help">{% trans "Apply to all language versions." %} {% trans "Changes are visible on the website immediately." %}</p></div>{% for field in editor.settings %}{% studio_field field %}{% endfor %}</aside>
+    <aside class="studio-panel space-y-5" aria-label="{% trans "Settings" %}"><div><h2 class="studio-h3">{% trans "Settings" %}</h2><p class="studio-help">{% trans "Apply to all language versions." %} {% trans "Changes are visible on the website immediately." %}</p></div>{% for field in editor.settings.everyday_fields %}{% studio_field field %}{% endfor %}
+        <details class="studio-details"{% if editor.settings.technical_open %} open{% endif %}><summary>{% trans "Visibility and address" %}</summary><div class="studio-details-body space-y-5">{% for field in editor.settings.technical_fields %}{% studio_field field %}{% endfor %}</div></details></aside>
 </div>
 {% endblock %}
 {% block after_form %}

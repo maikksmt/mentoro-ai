@@ -12,7 +12,14 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from taggit.models import Tag
 
-from catalog.models import AffiliateProgram, Category, PricingTier, Tool
+from catalog import languages
+from catalog.models import (
+    FREE_PRICING_MODELS,
+    AffiliateProgram,
+    Category,
+    PricingTier,
+    Tool,
+)
 from glossary.explanation import readable_entities, same_content, with_paragraphs
 from glossary.models import GlossaryTerm
 from studio.forms.content import read_keys, translation_row
@@ -34,19 +41,31 @@ class StyledModelForm(forms.ModelForm):
         style_fields(self)
 
 
+def refuse_duplicate(form, name: str, others) -> str:
+    """The value of a name field, unless another entry already has that name.
+    An existing duplicate can still be edited."""
+    value = " ".join(form.cleaned_data[name].split())
+    if name in form.changed_data and others.filter(**{f"{name}__iexact": value}).exists():
+        raise forms.ValidationError(_("An entry with this name already exists. Please use that one or choose another name."))
+    return value
+
+
 class ToolForm(StyledModelForm):
     languages = forms.CharField(
         label=_("Supported languages"),
         required=False,
-        help_text=_("Comma-separated: two-letter codes such as en, de, fr, full names for others, “+” for more."),
+        help_text=_("Languages of the user interface according to the provider. Two-letter codes separated by commas, such as de, en, fr; “+” for more. Leave empty if unknown."),
     )
+    #: Shown behind a disclosure: set once, or by the way.
+    TECHNICAL = ("published_at", "is_featured", "slug")
 
     class Meta:
         model = Tool
         fields = (
-            "slug", "vendor", "website", "logo", "categories", "tags", "pricing_model",
-            "free_tier", "rating", "is_featured", "published_at",
+            "vendor", "website", "logo", "categories", "pricing_model",
+            "free_tier", "published_at", "is_featured", "slug",
         )
+        # The version history also names what is no longer edited.
         labels = {  # noqa: RUF012
             "slug": _("Web address"),
             "vendor": _("Provider"),
@@ -57,12 +76,15 @@ class ToolForm(StyledModelForm):
             "pricing_model": _("Pricing model"),
             "free_tier": _("Can be used for free"),
             "rating": _("Rating (0 to 5)"),
-            "is_featured": _("Highlight in the catalogue"),
+            "is_featured": _("Show on the homepage"),
             "published_at": _("Visible from"),
         }
         help_texts = {  # noqa: RUF012
             "slug": SLUG_HELP,
-            "tags": _("Keywords, separated by commas."),
+            "website": _("Without it the page has no button to the provider."),
+            "categories": _("What people mainly use the tool for: one to three. Similar tools are found by them."),
+            "free_tier": _("A free plan or a free basic version, not just a trial period. Implied by “Completely free”."),
+            "is_featured": _("The homepage shows the six chosen tools that changed last."),
             "published_at": _("A date in the future keeps the tool hidden until then."),
         }
         widgets = {  # noqa: RUF012
@@ -75,15 +97,38 @@ class ToolForm(StyledModelForm):
         self.fields["slug"].required = False
         self.fields["categories"].queryset = Category.objects.order_by("pk").prefetch_related("translations")
         self.fields["languages"].initial = ", ".join(self.instance.language_support or [])
+        # "Freemium" says the same as a paid model plus "can be used for free".
+        self.fields["pricing_model"].choices = [
+            choice for choice in self.fields["pricing_model"].choices
+            if choice[0] != "freemium" or self.instance.pricing_model == "freemium"
+        ]
+
+    @property
+    def everyday_fields(self) -> list:
+        return [field for field in self if field.name not in self.TECHNICAL]
+
+    @property
+    def technical_fields(self) -> list:
+        return [self[name] for name in self.TECHNICAL]
+
+    @property
+    def technical_open(self) -> bool:
+        return self.instance.published_at > timezone.now() or any(self[name].errors for name in self.TECHNICAL)
 
     def clean_languages(self):
-        return [part.strip() for part in self.cleaned_data["languages"].split(",") if part.strip()]
+        try:
+            return languages.normalized(self.cleaned_data["languages"].split(","))
+        except languages.UnknownLanguageCode as error:
+            raise forms.ValidationError(
+                _("“%(code)s” is not a known language code. Please enter the full name of the language."),
+                params={"code": str(error)},
+            ) from error
 
-    def clean_rating(self):
-        rating = self.cleaned_data["rating"]
-        if rating is not None and not 0 <= rating <= 5:
-            raise forms.ValidationError(_("Please enter a value between 0 and 5."))
-        return rating
+    def clean(self):
+        cleaned = super().clean()
+        if cleaned.get("pricing_model") in FREE_PRICING_MODELS:
+            cleaned["free_tier"] = True
+        return cleaned
 
     def save(self, commit=True):
         self.instance.language_support = self.cleaned_data["languages"]
@@ -261,11 +306,19 @@ class CategoryForm(StyledModelForm):
         model = Category._parler_meta.root_model
         fields = ("name", "slug", "description")
         labels = {"name": _("Name"), "slug": _("Web address"), "description": _("Description")}  # noqa: RUF012
-        help_texts = {"slug": SLUG_HELP}  # noqa: RUF012
+        help_texts = {  # noqa: RUF012
+            "name": _("What people want to do, not a product or a vendor. A new category is worth it from three tools."),
+            "slug": SLUG_HELP,
+            "description": _("One or two sentences. Search engines show them with the page of the category."),
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["slug"].required = False
+
+    def clean_name(self):
+        others = type(self.instance).objects.filter(language_code=self.instance.language_code)
+        return refuse_duplicate(self, "name", others.exclude(master=self.instance.master_id))
 
     def clean_slug(self):
         return self.cleaned_data["slug"] or self.instance.slug or free_slug(
@@ -350,6 +403,10 @@ class GlossaryForm(StyledModelForm):
             .order_by("-uses", "category").values_list("category", flat=True)
         )
 
+    def clean_term(self):
+        others = GlossaryTerm.objects.filter(language=self.instance.language)
+        return refuse_duplicate(self, "term", others.exclude(pk=self.instance.pk))
+
     @property
     def link_suggestion(self) -> GlossaryTerm | None:
         """A term with the same address that nobody has linked so far."""
@@ -418,6 +475,9 @@ class TagForm(StyledModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["slug"].required = False
+
+    def clean_name(self):
+        return refuse_duplicate(self, "name", Tag.objects.exclude(pk=self.instance.pk))
 
     def clean_slug(self):
         return self.cleaned_data["slug"] or self.instance.slug or free_slug(

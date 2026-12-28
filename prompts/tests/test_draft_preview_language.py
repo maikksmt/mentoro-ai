@@ -81,7 +81,7 @@ class PreviewLanguageIsolationTests(TestCase):
     def test_page_chrome_is_rendered_in_the_requested_language(self):
         prompt = self._bilingual_prompt()
         html = self.client.get(preview_url(prompt.pk, "de")).content.decode()
-        self.assertIn("Anwendungsf", html)  # "Anwendungsfälle" (Use cases)
+        self.assertIn("Praxisbeispiele", html)
         self.assertIn('href="/de/prompts/"', html)
 
     def test_copy_label_is_rendered_in_the_requested_language(self):

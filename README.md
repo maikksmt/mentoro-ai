@@ -13,7 +13,7 @@
 
 **MentoroAI** is a multilingual **AI learning platform** designed to make Artificial Intelligence accessible for
 beginners, creators, and professionals.
-It brings together **AI tools**, **guides**, a **Prompt Studio** with a prompt library, and **use cases** in a clean
+It brings together **AI tools**, **guides**, a **Prompt Studio** with a prompt library, and **practical examples** in a clean
 and structured way.
 
 - **Tech Stack:** Django 5.2 (Python 3.12), Tailwind CSS, DaisyUI, Heroicons
@@ -39,8 +39,8 @@ If you support this mission, leaving a ⭐ helps others discover the project.
 | **Guides**             | Beginner-friendly explanations             |
 | **Prompt Studio**      | Write, check and improve own prompts, entirely in the browser |
 | **Prompt Templates**   | Ready-to-use prompts, to copy or adapt     |
-| **Use Cases**          | Real-world examples                        |
-| **Global Search**      | PostgreSQL full-text search across tools, guides, prompts and use cases, in English and German |
+| **Practical Examples** | AI at work on specific tasks               |
+| **Global Search**      | PostgreSQL full-text search across tools, guides, prompts and practical examples, in English and German |
 | **Multilingual**       | English + German content                   |
 | **Starter Guide**      | Step-by-step introduction                  |
 | **Editorial Workflow** | MentoroAI Studio with Author / Editor / Admin roles |
@@ -130,7 +130,7 @@ See: `LICENSE.txt`
 
 **MentoroAI** ist eine moderne, mehrsprachige **Lernplattform für Künstliche Intelligenz**, die Anfänger, Kreative und
 Profis unterstützt, KI richtig zu verstehen und praktisch einzusetzen.
-Die Plattform bietet **AI-Tools**, **Guides**, ein **Prompt Studio** mit Prompt-Vorlagen und **Use Cases** in einer klar
+Die Plattform bietet **AI-Tools**, **Guides**, ein **Prompt Studio** mit Prompt-Vorlagen und **Praxisbeispiele** in einer klar
 strukturierten Oberfläche.
 
 - **Tech Stack:** Django 5.2 (Python 3.12), Tailwind CSS, DaisyUI, Heroicons
@@ -157,8 +157,8 @@ Wenn dir die Mission gefällt, freue ich mich über ein ⭐ Sternchen.
 | **Guides**             | Verständliche Erklärungen                  |
 | **Prompt Studio**      | Eigene Prompts schreiben, prüfen und verbessern, vollständig im Browser |
 | **Prompt-Vorlagen**    | Fertige Prompts zum Kopieren oder Anpassen |
-| **Use Cases**          | Praxisbeispiele                            |
-| **Globale Suche**      | PostgreSQL-Volltextsuche über Tools, Guides, Prompts und Use Cases, auf Deutsch und Englisch |
+| **Praxisbeispiele**    | KI an konkreten Aufgaben                   |
+| **Globale Suche**      | PostgreSQL-Volltextsuche über Tools, Guides, Prompts und Praxisbeispiele, auf Deutsch und Englisch |
 | **Mehrsprachig**       | Deutsch + Englisch                         |
 | **Starter Guide**      | Leichter Einstieg                          |
 | **Editorial Workflow** | MentoroAI Studio mit Rollen-System         |

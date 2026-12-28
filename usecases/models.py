@@ -6,7 +6,7 @@ from django.utils.translation import gettext_lazy as _
 from parler.models import TranslatableModel, TranslatedFields
 from parler.utils.context import switch_language
 
-from catalog.models import Tool
+from catalog.models import Category, Tool
 from core.models.editorial import (
     EditorialManager,
     EditorialQuerySet,
@@ -102,16 +102,18 @@ class UseCase(EditorialWorkflowMixin, TranslatableModel):
         outro=models.TextField(_("Outro"), blank=True),
         slug=models.SlugField(_("Slug"), max_length=220, unique=True),
         public_slug=models.SlugField(_("Public slug"), max_length=220, unique=True, null=True, blank=True),
-        persona=models.CharField(_("Persona"), max_length=100),
+        persona=models.CharField(_("Audience"), max_length=100, blank=True),
     )
 
     tools = models.ManyToManyField(Tool, related_name="usecases", blank=True)
+    #: What the example is about, in the same words as guides and AI tools.
+    categories = models.ManyToManyField(Category, related_name="usecases", blank=True)
 
     objects = UseCaseManager()
 
     class Meta:
-        verbose_name = _("Usecase")
-        verbose_name_plural = _("Usecases")
+        verbose_name = _("Practical Example")
+        verbose_name_plural = _("Practical Examples")
 
     def __str__(self) -> str:
         return self.safe_translation_getter("title", any_language=True) or f"UseCase #{self.pk}"

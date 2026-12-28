@@ -1,0 +1,11 @@
+{# Cards of editorial pages below a text: items (teasers with their kind), heading #}
+{% if items %}
+    <section class="detail-section">
+        <h2 class="section-title">{{ heading }}</h2>
+        <div class="card-grid">
+            {% for item in items %}
+                {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.kind date=item.date intro=item.teaser tools=None %}
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}

@@ -6,13 +6,15 @@
     {% trans "Guides" as page_title %}
     {% trans "Step-by-step instructions on AI topics – understandable and practical." as page_lead %}
     {% include "partials/_page_head.html" with kind="guide" title=page_title lead=page_lead %}
-    <h2 class="sr-only">{% trans "All entries" %}</h2>
+    {% include "partials/_topics.html" %}
+    <h2 class="sr-only">{% if topic %}{{ topic.name }}{% else %}{% trans "All entries" %}{% endif %}</h2>
     <div class="card-grid">
         {% for obj in object_list %}
             {% include "partials/_editorial_card.html" with url=obj.get_absolute_url title=obj.display_title kind="guide" is_starter=obj.public_is_starter date=obj.public_updated_at author=obj.author intro=obj.display_intro|default:obj.display_body %}
         {% empty %}
             <div class="empty-state">
                 <span>{% trans "No published guides available." %}</span>
+                {% if category %}<a href="." class="btn btn-outline">{% trans "Show all topics" %}</a>{% endif %}
             </div>
         {% endfor %}
     </div>

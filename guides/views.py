@@ -5,6 +5,9 @@ from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django.views.generic import DetailView, ListView
 
+from catalog.filtering import CategoryFilterMixin
+from catalog.models import Category
+from core.live_structure import live_relation_ids, public_tools
 from core.models.editorial import EditorialWorkflowMixin
 from core.seo import schema
 from core.seo.utils import (
@@ -13,7 +16,7 @@ from core.seo.utils import (
     localized_alternates,
     seo_description,
 )
-from core.services import related_guides, resolve_public_starter_guide, to_teaser_item
+from core.services import page_suggestions, resolve_public_starter_guide
 from core.views import SeoMixin
 
 from .models import Guide, GuideItem, GuideSection
@@ -75,7 +78,7 @@ def _resolve_guide_by_slug(qs, slug: str, language_code: str) -> Guide | None:
     )
 
 
-class GuideListView(SeoMixin, ListView):
+class GuideListView(CategoryFilterMixin, SeoMixin, ListView):
     paginate_by = 15
     template_name = "guides/guide_list.html"
     context_object_name = "object_list"
@@ -88,9 +91,8 @@ class GuideListView(SeoMixin, ListView):
         # language (see GuideDetailView's strict slug match, hardened
         # alongside this).
         return (
-            Guide.objects.visible_in_language(lang)
+            self.in_category(Guide.objects.visible_in_language(lang), lang)
             .select_related("author", "reviewed_by")
-            .prefetch_related("categories__translations", "tools__translations")
             .ordered_for_listing()
         )
 
@@ -103,6 +105,7 @@ class GuideListView(SeoMixin, ListView):
             "Browse practical AI guides and tutorials to learn step by step how to use AI tools in everyday life and work."
         )
         alts = localized_alternates(self.request, "guides:list")
+        ctx.update(self.topic_context())
         ctx["crumbs"] = [(_("Guides"), reverse("guides:list"))]
         ctx["seo"] = self.build_seo(
             self.request,
@@ -219,8 +222,10 @@ class GuideDetailView(SeoMixin, DetailView):
         # draft instead (see guides/presentation.py); the public path never
         # sees a preview flag.
         ctx["display_sections"] = public_display_sections(obj)
-        rel_qs = related_guides(obj, limit=3, language_code=lang)
-        ctx["related_guides"] = [to_teaser_item(g, "guide") for g in rel_qs]
+        # As published, like everything else here; see core.live_structure.
+        ctx["tools"] = public_tools(obj)
+        ctx["categories"] = Category.objects.with_public_tools(lang).filter(pk__in=live_relation_ids(obj, "categories"))
+        ctx.update(page_suggestions(obj, lang))
         return ctx
 
     def get_queryset(self):

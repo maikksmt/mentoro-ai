@@ -34,7 +34,7 @@ from django.utils.translation import gettext as _
 
 from core.editorial_preview import build_preview_seo_meta
 from core.seo.utils import seo_description
-from core.services import related_prompts, to_teaser_item
+from core.services import page_suggestions
 
 
 def _draft_translation_value(obj, field: str, language_code: str) -> str:
@@ -80,8 +80,6 @@ def build_draft_prompt_context(prompt, language_code: str) -> dict:
     body = _draft_translation_value(prompt, "body", language_code)
     outro = _draft_translation_value(prompt, "outro", language_code)
 
-    related = related_prompts(prompt, limit=3, language_code=language_code)
-
     return {
         "object": prompt,
         "display_title": title,
@@ -96,9 +94,7 @@ def build_draft_prompt_context(prompt, language_code: str) -> dict:
         # `obj.tools.public()`). Preview output is therefore byte-identical to
         # before this slice.
         "tools": list(prompt.tools.all()),
-        "more": [
-            to_teaser_item(p, "prompt", language_code=language_code) for p in related
-        ],
+        **page_suggestions(prompt, language_code),
         "crumbs": [
             (_("Prompts"), reverse("prompts:list")),
             (title, ""),

@@ -10,6 +10,17 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- topics above the lists of practical examples and guides: both use the categories of
+  the AI tools, and category pages in the catalogue lead to the examples too. An
+  assignment becomes public with the release, like every other change
+- rules for writing practical examples (`docs/PRACTICAL_EXAMPLES.md`)
+- guides, use cases and prompt templates lead to the pages of the other types that
+  link to them or are linked in them ("Goes well with this"); guides also name their
+  AI tools, catalogue categories their guides, and glossary terms the pages that link
+  to them (`docs/INFORMATION_ARCHITECTURE.md`)
+- `content_structure_report`, a read-only command that counts how categories, tags,
+  topics and links are used, and `trim_tool_categories`, a reviewed clean-up of tool
+  categories that writes nothing without `--apply`
 - "About MentoroAI" at `/de/about/` and `/en/about/`: how texts are made and what AI
   does, how tools are selected, independence and where to report mistakes
 - rules for search engines and AI search, a table of crawlers and a catalogue of
@@ -87,6 +98,23 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- use cases are now called **Practical Examples** ("Praxisbeispiele") everywhere:
+  website, search, Studio and structured data. Addresses stay as they are
+- the audience of a practical example is optional; it no longer has to name a person
+- the 31 categories of the AI tools are a selection beside the search and a list of
+  links below the tools, instead of a wall of buttons before the first tool. Selection
+  and "Can be used for free" apply at once
+- similar guides, use cases, templates and tools need a reason: a link, or something
+  in common that sets them apart. The lists are no longer filled up with the newest
+  pages, and the example person of a use case no longer decides
+- the catalogue finds tools like the search of the website: words of the text instead
+  of its HTML, typing errors included, the best result first
+- the free filter includes "Completely free" and "Freemium"; categories without a
+  public tool are not offered; languages name the reader's own first
+- Studio: the tool form puts visibility and address behind a disclosure and marks
+  plans and affiliate data as internal; language codes are checked; categories, tags
+  and terms refuse a name that exists; new language versions of a term start with the
+  topic of their language; tags in use are listed; tags ignore case
 - Google Tag Manager and Analytics load only after consent to statistics; before,
   they loaded at once and sent a request without cookies. Cookie policy and privacy
   policy (version 1.2) say so in both languages
@@ -163,6 +191,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Removed
 
+- rating and "Featured" badge of tools on the website; rating, tags and "Freemium" in
+  the tool form. The stored values are kept
 - `/glossary/autocomplete/` and an unused glossary API view; the list answers both
 - comparisons as public and editable content. Their addresses answer 410; texts,
   versions and images stay stored (`docs/COMPARISONS_RETIREMENT.md`)

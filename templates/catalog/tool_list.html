@@ -6,10 +6,7 @@
     {% trans "Quickly find the right AI tools for your tasks." as page_lead %}
     {% include "partials/_page_head.html" with kind="tool" title=page_title lead=page_lead %}
     <section class="catalog-filter-panel" aria-label="{% trans "Filter: " %}">
-        <form method="get" class="catalog-filter-grid">
-            {% if category %}
-                <input type="hidden" name="category" value="{{ category }}">
-            {% endif %}
+        <form method="get" class="catalog-filter-grid" data-submit-on-change>
             <div class="catalog-filter-field catalog-filter-field-search">
                 <label for="catalog-search-input" class="catalog-filter-label">{% trans "Search" %}</label>
                 <div class="input w-full">
@@ -22,6 +19,17 @@
                            class="grow"/>
                 </div>
             </div>
+            {% if categories %}
+                <div class="catalog-filter-field catalog-filter-field-select">
+                    <label for="catalog-category" class="catalog-filter-label">{% trans "Category" %}</label>
+                    <select id="catalog-category" name="category" class="select w-full">
+                        <option value="">{% trans "All categories" %}</option>
+                        {% for cat in categories %}
+                            <option value="{{ cat.slug }}"{% if cat == active_cat %} selected{% endif %}>{{ cat.name }} ({{ cat.tool_count }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            {% endif %}
             <label class="catalog-filter-field catalog-filter-field-checkbox" for="catalog-free-tier">
                 <input type="checkbox"
                        id="catalog-free-tier"
@@ -29,7 +37,7 @@
                        name="free"
                        value="1"
                        {% if free %}checked{% endif %}/>
-                <span class="label-text">{% trans "Only with Free-Tier" %}</span>
+                <span class="label-text">{% trans "Can be used for free" %}</span>
             </label>
             <div class="catalog-filter-actions">
                 <button class="btn btn-primary">
@@ -44,17 +52,6 @@
                 {% endif %}
             </div>
         </form>
-        {% if categories %}
-            <nav class="filter-chips" aria-label="{% trans "Categories" %}">
-                <a href="?{% if q %}q={{ q|urlencode }}{% endif %}{% if free %}{% if q %}&{% endif %}free=1{% endif %}"
-                   class="filter-chip" {% if not category %}aria-current="true"{% endif %}>{% trans "All categories" %}</a>
-                {% for cat in categories %}
-                    <a href="?category={{ cat.slug }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if free %}&free=1{% endif %}"
-                       class="filter-chip" {% if active_cat.slug == cat.slug %}aria-current="true"{% endif %}>{{ cat.name }}</a>
-                {% endfor %}
-            </nav>
-        {% endif %}
-
     </section>
 
     <p class="catalog-results-summary">
@@ -77,4 +74,18 @@
     </div>
 
     {% include "partials/pagination.html" with page_obj=page_obj query=q category=category free=free %}
+
+    {% trans "Guides and practical examples on this topic" as guides_heading %}
+    {% include "partials/_page_cards.html" with items=category_pages heading=guides_heading %}
+
+    {% if categories %}
+        <nav class="detail-section" aria-labelledby="category-directory-title">
+            <h2 id="category-directory-title" class="section-title">{% trans "Browse by category" %}</h2>
+            <ul class="category-directory">
+                {% for cat in categories %}
+                    <li><a href="?category={{ cat.slug|urlencode }}"{% if cat == active_cat %} aria-current="true"{% endif %}>{{ cat.name }}<span>{% blocktrans count counter=cat.tool_count %}{{ counter }} tool{% plural %}{{ counter }} tools{% endblocktrans %}</span></a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+    {% endif %}
 {% endblock %}

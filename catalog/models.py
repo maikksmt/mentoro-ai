@@ -9,6 +9,20 @@ from parler.managers import TranslatableManager, TranslatableQuerySet
 from parler.models import TranslatableModel, TranslatedFields
 from taggit.managers import TaggableManager
 
+from catalog import languages
+
+
+class CategoryQuerySet(TranslatableQuerySet):
+    def with_public_tools(self, language_code: str):
+        """Categories that lead to at least one tool, by their name."""
+        public = models.Q(tools__published_at__lte=timezone.now())
+        return (
+            self.translated(language_code)
+            .annotate(tool_count=models.Count("tools", filter=public, distinct=True))
+            .filter(tool_count__gt=0)
+            .order_by("translations__name", "pk")
+        )
+
 
 class Category(TranslatableModel):
     #: With fewer tools the page of a category says no more than the tools do.
@@ -19,7 +33,7 @@ class Category(TranslatableModel):
         slug=models.SlugField(_("Slug"), max_length=220, unique=True),
         description=models.TextField(blank=True),
     )
-    objects = TranslatableManager()
+    objects = TranslatableManager.from_queryset(CategoryQuerySet)()
 
     class Meta:
         verbose_name = _("Category")
@@ -43,6 +57,8 @@ PRICING_MODEL_CHOICES = [
     ("custom", _("Contact sales / custom pricing")),
     ("other", _("Other / mixed model")),
 ]
+#: Pricing models that say by themselves that a tool can be used for free.
+FREE_PRICING_MODELS = ("free", "freemium")
 
 
 class ToolQuerySet(TranslatableQuerySet):
@@ -75,6 +91,9 @@ class ToolQuerySet(TranslatableQuerySet):
     def public(self, at=None):
         return self.filter(published_at__lte=at or timezone.now())
 
+    def free_to_use(self):
+        return self.filter(models.Q(free_tier=True) | models.Q(pricing_model__in=FREE_PRICING_MODELS))
+
 
 ToolManager = TranslatableManager.from_queryset(ToolQuerySet)
 
@@ -84,6 +103,7 @@ class Tool(TranslatableModel):
     vendor = models.CharField(max_length=150, blank=True)
     website = models.URLField(blank=True)
     logo = models.ImageField(upload_to="logos/", blank=True, null=True)
+    #: Codes, see catalog.languages. Empty means not known, never "none".
     language_support = models.JSONField(default=list)
     pricing_model = models.CharField(
         max_length=32,
@@ -91,12 +111,16 @@ class Tool(TranslatableModel):
         blank=True,
     )
     free_tier = models.BooleanField(default=False)
+    #: No longer shown or edited: nobody could say how it came about. Kept with
+    #: the version history until it is decided what becomes of the old values.
     rating = models.DecimalField(max_digits=3, decimal_places=1, null=True, blank=True)
+    #: On the homepage, which shows the six that changed last.
     is_featured = models.BooleanField(default=False)
     published_at = models.DateTimeField(default=timezone.now)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     categories = models.ManyToManyField(Category, related_name="tools", blank=True)
+    #: Neither shown nor searched; categories do that. Existing ones are kept.
     tags = TaggableManager(blank=True)
     #: The tag assignments as rows, so that version history can follow them.
     tagged_items = GenericRelation("taggit.TaggedItem")
@@ -120,6 +144,10 @@ class Tool(TranslatableModel):
         lang = language or get_language()
         with override(lang):
             return reverse("catalog:detail", kwargs={"slug": self.slug})
+
+    @property
+    def language_names(self) -> list[str]:
+        return languages.names(self.language_support)
 
 
 class PricingTier(TranslatableModel):

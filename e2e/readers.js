@@ -81,9 +81,8 @@ const flows = [
     ['a tool is found with category and search, and the filter can be undone', async ({reader}) => {
         await reader.goto(`${BASE}/de/catalog/`);
         const all = await reader.locator('.tool-card').count();
-        await follow(reader, reader.locator('.filter-chip').nth(1));
-        assert.equal(await reader.locator('.filter-chip[aria-current=true]').count(), 1);
-        const name = (await reader.locator('.filter-chip[aria-current=true]').textContent()).trim();
+        const name = (await reader.locator('#catalog-category option').nth(1).textContent()).replace(/ \(\d+\)$/, '');
+        await Promise.all([reader.waitForNavigation(), reader.selectOption('#catalog-category', {index: 1})]);
         assert((await reader.textContent('.catalog-results-summary')).includes(name));
         assert(await reader.locator('.tool-card').count() < all);
         await reader.goto(`${BASE}/de/catalog/?q=ChatGPT`);
