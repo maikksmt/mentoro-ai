@@ -28,8 +28,8 @@ class Command(BaseCommand):
         audit = Audit(host=host if validate_host(host, settings.ALLOWED_HOSTS) else "localhost")
         results = [audit.check(path) for path in paths or sitemap_paths()]
         audit.compare(results)
-        if links and not audit.check_links(results):
-            self.stdout.write("Not all links were followed; check fewer pages at once.")
+        if links:
+            audit.check_links(results, limit=None)
         counts = {"error": 0, "warn": 0, "info": 0}
         for result in results:
             for issue in result.issues:
@@ -37,6 +37,8 @@ class Command(BaseCommand):
                 if issue.level != "info" or notes:
                     self.stdout.write(f"{issue.level:5} {result.path}  {issue.field}: {issue.msg}")
         summary = f"{len(results)} pages, {counts['error']} errors, {counts['warn']} warnings, {counts['info']} notes"
+        if counts["info"] and not notes:
+            summary += " (--notes shows them)"
         if counts["error"]:
             raise CommandError(summary)
         self.stdout.write(self.style.SUCCESS(summary))
