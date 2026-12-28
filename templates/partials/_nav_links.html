@@ -6,5 +6,5 @@
 {% include "partials/_nav_link.html" with section="usecases" url_name="usecases:list" kind="usecase" label=_("Use cases") %}
 {% include "partials/_nav_link.html" with section="glossary" url_name="glossary:list" kind="glossary" label=_("Glossary") %}
 {% if studio_nav.has_access %}
-    <li class="nav-studio"><a href="{% url 'studio:dashboard' %}" class="btn {% if mobile %}btn-block{% else %}btn-sm xl:btn-md{% endif %} btn-primary">{% heroicon_outline "pencil-square" size=20 aria_hidden="true" %}<span><span{% if not mobile %} class="max-xl:sr-only"{% endif %}>MentoroAI </span>Studio</span></a></li>
+    <li class="nav-studio"><a href="{% url 'studio:dashboard' %}" class="btn {% if mobile %}btn-block{% else %}btn-sm xl:btn-md{% endif %} btn-primary">{% heroicon_outline "pencil-square" size=20 aria_hidden="true" %}{% trans "Studio" %}</a></li>
 {% endif %}

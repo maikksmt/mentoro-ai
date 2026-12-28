@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:32+0100\n"
+"POT-Creation-Date: 2026-12-28 21:00+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6833,6 +6833,10 @@ msgstr "Tschechisch"
 msgid "More"
 msgstr "Weitere"
 
+#: templates/partials/_nav_links.html:9 templates/studio/base.html:44
+msgid "Studio"
+msgstr "Studio"
+
 #: templates/partials/_prompt_studio_nav.html:16
 msgctxt "prompt"
 msgid "Create"
@@ -7394,10 +7398,6 @@ msgstr "Inhalt erstellen"
 #: templates/studio/base.html:36
 msgid "Close menu"
 msgstr "Menü schließen"
-
-#: templates/studio/base.html:44
-msgid "Studio"
-msgstr "Studio"
 
 #: templates/studio/base.html:52
 msgid "Content"
@@ -9038,7 +9038,6 @@ msgid ""
 msgstr ""
 "Praktische KI-Anwendungsfälle mit klaren Beispielen, Vorteilen und "
 "Anleitungen für geschäftliche Aufgaben, Forschung und kreative Arbeit."
-
 
 #~ msgid ""
 #~ "Guide: “Save time with AI in everyday office tasks – reports, emails & "

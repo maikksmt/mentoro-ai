@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:32+0100\n"
+"POT-Creation-Date: 2026-12-28 21:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6031,6 +6031,10 @@ msgstr ""
 msgid "More"
 msgstr ""
 
+#: templates/partials/_nav_links.html:9 templates/studio/base.html:44
+msgid "Studio"
+msgstr ""
+
 #: templates/partials/_prompt_studio_nav.html:16
 msgctxt "prompt"
 msgid "Create"
@@ -6541,10 +6545,6 @@ msgstr ""
 
 #: templates/studio/base.html:36
 msgid "Close menu"
-msgstr ""
-
-#: templates/studio/base.html:44
-msgid "Studio"
 msgstr ""
 
 #: templates/studio/base.html:52
