@@ -6,7 +6,7 @@
         <h3>{{ entry.chapter.number }}. {{ entry.chapter.title }}</h3>
         <ol>
             {% for source in entry.sources %}
-                <li id="source-{{ source.id }}" value="{{ source.id|source_number }}">{{ source.authors }}: <a href="{{ source.url }}" rel="noopener">{{ source.title }}</a>. {{ source.published }}{% if source.when %}, {{ source.when }}{% endif %}{% if source.kind != "original" %} ({{ source.kind_label }}){% endif %}</li>
+                <li id="source-{{ source.id }}" value="{{ source.id|source_number }}">{{ source.authors }}: <a href="{{ source.url }}" target="_blank" rel="noopener">{{ source.title }}</a>. {{ source.published }}{% if source.when %}, {{ source.when }}{% endif %}{% if source.kind != "original" %} ({{ source.kind_label }}){% endif %}</li>
             {% endfor %}
         </ol>
     {% endfor %}

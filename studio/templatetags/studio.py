@@ -5,7 +5,7 @@ from django.utils.translation import gettext as _
 
 from core.richtext.blueprints import blueprint_html as render_blueprint
 from core.richtext.blueprints import placeholder_texts as all_placeholder_texts
-from core.richtext.render import render_content
+from core.richtext.links import render_page_content
 from studio.forms.fields import SplitChoices
 from studio.state import STATUS_LABELS, STATUS_TONES, language_name
 
@@ -34,8 +34,8 @@ def language_labels(codes) -> str:
 
 @register.filter
 def public_html(value):
-    """Stored rich text through the public page's own sanitizer."""
-    return render_content(value)
+    """Stored rich text through the public page's own renderer."""
+    return render_page_content(value)
 
 
 @register.filter
