@@ -10,6 +10,7 @@ from django.views.generic import RedirectView, TemplateView
 from django.views.i18n import JavaScriptCatalog
 
 from accounts.views import AccountDashboardView
+from content.views.about import AboutView
 from content.views.seo_check import seo_check_view
 from content.views.what_to_find import WhatToFindView
 from core.sitemaps import (
@@ -78,6 +79,7 @@ urlpatterns += i18n_patterns(
     path("compare/", include("compare.urls")),
     path("search/", include("search.urls", namespace="search")),
     path("what-to-find/", WhatToFindView.as_view(), name="what-to-find"),
+    path("about/", AboutView.as_view(), name="about"),
     path("newsletter/", include("newsletter.urls")),
     path("studio/", include("studio.urls", namespace="studio")),
     # Bookmarks and old links from before the Studio

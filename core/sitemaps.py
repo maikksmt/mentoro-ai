@@ -113,7 +113,7 @@ class OverviewSitemap(Sitemap):
     priority = 0.8
 
     def items(self):
-        return ["content:home", "guides:list", "catalog:list", "usecases:list", "prompts:list", "what-to-find"]
+        return ["content:home", "guides:list", "catalog:list", "usecases:list", "prompts:list", "what-to-find", "about"]
 
     def location(self, item):
         with override(get_language() or DEFAULT_LANG):
