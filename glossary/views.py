@@ -191,9 +191,8 @@ class GlossaryDetailView(SeoMixin, DetailView):
                 "name": term.term,
                 "description": definition,
                 "url": canonical,
-                "inLanguage": term.language,
                 "mainEntityOfPage": canonical,
-                "inDefinedTermSet": GlossaryListView.term_set(absolute_url(list_url)),
+                "inDefinedTermSet": {**GlossaryListView.term_set(absolute_url(list_url)), "inLanguage": term.language},
                 "termCode": term.slug,
             },
         )
