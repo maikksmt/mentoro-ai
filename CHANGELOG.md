@@ -88,6 +88,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Google Tag Manager and Analytics load only after consent to statistics; before,
   they loaded at once and sent a request without cookies. Cookie policy and privacy
   policy (version 1.2) say so in both languages
+- htmx and Klaro come from our own server instead of jsDelivr and KIProtect; before
+  consent to statistics, a page contacts no other host
 - `/sitemap.xml` is an index of both languages; the sitemaps also list overviews and
   the home page, and tools only in languages they are translated into
 - the preview picture for social networks is a JPEG of 45 KB instead of 1.6 MB

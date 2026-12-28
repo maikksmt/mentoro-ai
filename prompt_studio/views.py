@@ -21,14 +21,13 @@ from prompts.public import resolve_by_slug
 from .plain_text import prompt_text
 
 #: What this page may load and where it may send something. Scripts are our own
-#: files, two pinned ones from elsewhere and the inline ones of this response.
+#: files and the inline ones of this response.
 #: ``connect-src`` keeps them from sending what a visitor writes. The policy
 #: covers this page only; what lies in the browser's storage can be read by every
 #: page of the site and is therefore encrypted (static/js/prompt-studio/storage.js).
 CONTENT_SECURITY_POLICY = (
     "default-src 'self'; "
-    "script-src 'self' 'nonce-{nonce}' https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js "
-    "https://cdn.kiprotect.com/klaro/v0.7.22/klaro.js; "
+    "script-src 'self' 'nonce-{nonce}'; "
     "style-src 'self' 'unsafe-inline'; "
     "img-src 'self' data:; "
     "font-src 'self'; "

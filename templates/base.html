@@ -40,9 +40,7 @@
     {% block title %}<title>{% if seo and seo.title %}{{ seo.title }}{% else %}{{ SITE_NAME|default:"MentoroAI" }}{% endif %}</title>{% endblock %}
     {% block seo_meta %}{% include "partials/_seo_meta.html" %}{% endblock %}
     {% block javascript_catalog %}<script src="{% url 'javascript-catalog' %}" async></script>{% endblock %}
-    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"
-            integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz"
-            crossorigin="anonymous" defer></script>
+    <script src="{% static 'js/htmx.min.js' %}" defer></script>
     {% block extra_head %}{% endblock %}
     {% if not debug and not is_preview %}
 
@@ -68,9 +66,7 @@
         {# --- Klaro Config & Script --- #}
         <script defer type="application/javascript" src="{% static 'js/klaro/config.js' %}"></script>
         <script defer data-config="klaroConfig" type="application/javascript"
-                src="https://cdn.kiprotect.com/klaro/v0.7.22/klaro.js"
-                integrity="sha384-rVRC46lTERibmjDTC2gTrwxUkuDGs4MgOkxWDvRT57/guCeQkwzwItLmcXHSs7jv"
-                crossorigin="anonymous"></script>
+                src="{% static 'js/klaro/klaro.js' %}"></script>
         <script defer{% if csp_nonce %} nonce="{{ csp_nonce }}"{% endif %}>
             if (window.klaro && typeof klaro.initialize === 'function') {
                 klaro.initialize();
