@@ -10,6 +10,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- glossary: filter by topic, related terms, links to guides and other pages that are
+  about a term, and the full text editor for explanations in the Studio
+  (`docs/GLOSSARY.md`)
 - one design for all e-mails to users, in German and English, as HTML and plain text,
   light and dark; `preview_emails` writes them to files without sending anything
   (`docs/EMAIL_SYSTEM.md`)
@@ -70,6 +73,10 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- glossary: one compact alphabetical list, one search with the same rules and order
+  everywhere, filters that keep each other and are part of the address; terms from
+  before the editor are shown and compared with proper paragraphs, their stored
+  texts are unchanged
 - subjects of account e-mails have no prefix any more; the sender is called
   "MentoroAI" unless `DJANGO_DEFAULT_FROM_EMAIL` brings a name
 - "Prompt Studio" takes the place of "Prompts" and "Comparisons" in the menu; the
@@ -104,6 +111,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- glossary: "Überwachtes Lernen" stood behind "Z" and was missing under "U"; HTML
+  tags were searched; two lists of results at once; the language switch did not
+  find an unlinked term with the same address
 - the open language list in the header is opaque and marks the current language
 - browser titles and descriptions of legal pages follow the language of the page;
   a missing page says so in its title
@@ -115,6 +125,7 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Removed
 
+- `/glossary/autocomplete/` and an unused glossary API view; the list answers both
 - comparisons as public and editable content. Their addresses answer 410; texts,
   versions and images stay stored (`docs/COMPARISONS_RETIREMENT.md`)
 - editorial admin forms, admin bulk actions and the previous image upload
