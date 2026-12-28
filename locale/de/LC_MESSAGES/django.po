@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 15:56+0100\n"
+"POT-Creation-Date: 2026-12-28 18:13+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4547,8 +4547,8 @@ msgid "Tips, case studies, and common mistakes"
 msgstr "Tipps, Fallstudien und häufige Fehler"
 
 #: templates/content/what-to-find.html:74
-msgid "Hands-on tone, often including screenshots or example prompts"
-msgstr "Praktischer Ton, oft mit Screenshots oder Beispiel-Prompts"
+msgid "Hands-on tone, often including example prompts"
+msgstr "Praktischer Ton, oft mit Beispiel-Prompts"
 
 #: templates/content/what-to-find.html:78
 msgid "How to use AI effectively, safely, and confidently."
@@ -4582,11 +4582,10 @@ msgstr ""
 
 #: templates/content/what-to-find.html:93
 msgid ""
-"Guide: “Save time with AI in everyday office tasks – reports, emails & "
-"meetings.”"
+"Guide: “AI in Everyday Office Work: Emails, Meetings and Reports Made Easier”"
 msgstr ""
-"Leitfaden: „Spare Zeit mit KI bei alltäglichen Büroaufgaben – Berichte, E-"
-"Mails und Meetings.“"
+"Leitfaden: „KI im Büroalltag: E-Mails, Meetings und Berichte leichter "
+"erledigen“"
 
 #: templates/content/what-to-find.html:97
 msgid "Explore Guides"
@@ -4686,13 +4685,11 @@ msgstr ""
 "es selbst macht."
 
 #: templates/content/what-to-find.html:162
-#, python-format
 msgid ""
-"Use Case: \"Summarizing insurance reports with AI – saving 60 %% of "
-"processing time.\""
+"Use case: “Weekly Reports with AI – How Sandra Turns Numbers into Clear Text”"
 msgstr ""
-"Anwendungsfall: „Versicherungsberichte mit KI zusammenfassen – 60 %% der "
-"Bearbeitungszeit sparen.“"
+"Anwendungsfall: „Wochenberichte mit KI – wie Sandra aus Zahlen verständlichen "
+"Text macht“"
 
 #: templates/content/what-to-find.html:166
 msgid "Explore Use Cases"
@@ -4711,8 +4708,8 @@ msgid "Short description, main functions, and typical use cases"
 msgstr "Kurzbeschreibung, Hauptfunktionen und typische Anwendungsfälle"
 
 #: templates/content/what-to-find.html:181
-msgid "Screenshots or sample workflows"
-msgstr "Screenshots oder Beispiel-Workflows"
+msgid "Pricing and supported languages"
+msgstr "Preise und unterstützte Sprachen"
 
 #: templates/content/what-to-find.html:182
 msgid "Links to the official website or app"
@@ -4961,7 +4958,7 @@ msgid ""
 "Forgery attacks)"
 msgstr ""
 "Sicherheits-Cookie für Formulareinreichungen (Schutz vor Cross-Site-Request-"
-"Falgery-Angriffen)"
+"Forgery-Angriffen)"
 
 #: templates/legal/cookie_policy.html:38
 msgid ""
@@ -5522,7 +5519,7 @@ msgid ""
 "            "
 msgstr ""
 "\n"
-"Wenn du uns per E-Mail kontaktierst, speichern wir deine Angaben zur "
+"Wenn Sie uns per E-Mail kontaktieren, speichern wir Ihre Angaben zur "
 "Bearbeitung der Anfrage und für mögliche Anschlussfragen."
 
 #: templates/legal/privacy_policy.html:132
@@ -5997,7 +5994,7 @@ msgstr "Ihre Rechte"
 
 #: templates/legal/privacy_policy.html:362
 msgid "Access to your stored data"
-msgstr "Auskunft über deine gespeicherten Daten"
+msgstr "Auskunft über Ihre gespeicherten Daten"
 
 #: templates/legal/privacy_policy.html:363
 msgid "Rectification of inaccurate data"
@@ -6095,7 +6092,7 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:403
 msgid "Do Not Track signals"
-msgstr "Signale nicht verfolgen"
+msgstr "„Do Not Track“-Signale"
 
 #: templates/legal/privacy_policy.html:405
 msgid ""
@@ -8902,6 +8899,24 @@ msgid ""
 msgstr ""
 "Praktische KI-Anwendungsfälle mit klaren Beispielen, Vorteilen und "
 "Anleitungen für geschäftliche Aufgaben, Forschung und kreative Arbeit."
+
+#~ msgid ""
+#~ "Guide: “Save time with AI in everyday office tasks – reports, emails & "
+#~ "meetings.”"
+#~ msgstr ""
+#~ "Leitfaden: „Spare Zeit mit KI bei alltäglichen Büroaufgaben – Berichte, E-"
+#~ "Mails und Meetings.“"
+
+#, python-format
+#~ msgid ""
+#~ "Use Case: \"Summarizing insurance reports with AI – saving 60 %% of "
+#~ "processing time.\""
+#~ msgstr ""
+#~ "Anwendungsfall: „Versicherungsberichte mit KI zusammenfassen – 60 %% der "
+#~ "Bearbeitungszeit sparen.“"
+
+#~ msgid "Screenshots or sample workflows"
+#~ msgstr "Screenshots oder Beispiel-Workflows"
 
 #~ msgid ""
 #~ "\n"
