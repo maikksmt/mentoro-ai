@@ -49,6 +49,8 @@
             <div class="studio-callout is-warning"><p class="font-semibold">{% blocktrans with name=obj.reviewed_by|person %}Feedback from {{ name }}{% endblocktrans %}</p><p class="whitespace-pre-line mt-1">{{ obj.review_note }}</p></div>
         {% elif obj.status == "review" %}
             <div class="studio-callout"><p>{% trans "This version is waiting for review. If you change it, it becomes a draft again and has to be submitted once more." %}</p></div>
+        {% elif obj.status == "approved" and obj.publish_at and not obj.planned_date_missed and not obj.planned_publication_overdue %}
+            <div class="studio-callout"><p>{% blocktrans with date=obj.publish_at|date:"SHORT_DATETIME_FORMAT" %}This version is approved and goes online by itself on {{ date }}. If you change it, it needs a new review first.{% endblocktrans %}</p></div>
         {% elif obj.status == "approved" %}
             <div class="studio-callout"><p>{% trans "This version is approved and ready to publish. If you change it, it needs a new review." %}</p></div>
         {% elif obj.status == "published" %}
@@ -92,6 +94,7 @@
                 <h2 id="next-heading" class="studio-h3">{% trans "Next step" %}</h2>
                 {% include "studio/content/next_step.html" %}
             </section>
+            {% if can_plan %}{% include "studio/content/planned_date.html" %}{% endif %}
             {% if editor.settings.fields %}
                 <section class="studio-panel space-y-5" aria-labelledby="settings-heading">
                     <div><h2 id="settings-heading" class="studio-h3">{% trans "Settings" %}</h2><p class="studio-help">{% trans "Apply to all language versions." %}</p></div>
@@ -119,6 +122,7 @@
     <input type="hidden" name="form-complete" value="1">
 </form>
 {% if row %}<form id="workflow-form" method="post">{% csrf_token %}<input type="hidden" name="token" value="{{ workflow_token }}"><input type="hidden" name="content_language" value="{{ language }}"></form>
+{% if can_plan %}<form id="plan-form" method="post" action="{% url 'studio:content_action' spec.key obj.pk 'plan' %}">{% csrf_token %}<input type="hidden" name="token" value="{{ workflow_token }}"><input type="hidden" name="content_language" value="{{ language }}"></form>{% endif %}
 <form id="translation-form" method="post">{% csrf_token %}<input type="hidden" name="token" value="{{ token }}"></form>{% endif %}
 
 {% if editor.has_sections %}

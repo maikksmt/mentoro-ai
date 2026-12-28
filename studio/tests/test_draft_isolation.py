@@ -21,9 +21,7 @@ from core.editorial_workflow import Refusal, WorkflowRefused
 from core.projections import public_content_url
 from core.services import (
     get_public_inventory,
-    related_guides,
-    related_prompts,
-    related_usecases,
+    page_suggestions,
     resolve_public_starter_guide,
 )
 from guides.models import Guide, GuideItem, GuideSection
@@ -44,8 +42,6 @@ from studio.tests.helpers import (
     text_of,
 )
 
-RELATED = {"guides": related_guides, "prompts": related_prompts,
-           "usecases": related_usecases}
 LISTS = {"guides": "guides", "prompts": "prompts", "usecases": "usecases"}
 
 
@@ -105,6 +101,7 @@ class DraftIsolationTestCase(TestCase):
             draft.tools.set([self.other])
             if hasattr(draft, "categories"):
                 draft.categories.set([self.other_category])
+            if hasattr(draft, "sections"):
                 draft.is_starter = starter
                 draft.sections.first().delete()
                 section = GuideSection.objects.create(guide=draft, order=9)
@@ -170,37 +167,37 @@ class EveryPublicPageTests(DraftIsolationTestCase):
 
 class RelatedContentTests(DraftIsolationTestCase):
     def ranking(self, key, obj):
-        return [found.pk for found in RELATED[key](fresh(obj), language_code="en")]
+        titles = {found["title"] for found in page_suggestions(fresh(obj), "en")["similar"]}
+        return {name for name in ("Match", "Newer", "Draftword") if any(title.startswith(name) for title in titles)}
 
     def test_neither_side_can_change_a_recommendation_with_a_draft(self):
         for key in MODELS:
             with self.subTest(type=key):
+                self.shared, self.other = make_tool(), make_tool()
                 wanted = {"tool": self.shared, "tag": "Shared", "category": self.category}
                 source = self.publish(key, title="Source", **wanted)
                 match = self.publish(key, title="Match", **wanted)
-                newer = self.publish(key, title="Newer")
-                if key == "usecases":
-                    # Same persona everywhere, so the tools decide.
-                    self.assertEqual(source.live_i18n["en"]["persona"], newer.live_i18n["en"]["persona"])
-                self.assertEqual(self.ranking(key, source), [match.pk, newer.pk])
+                # On the tool all rewritten drafts change to.
+                self.publish(key, title="Newer")
+                self.assertEqual(self.ranking(key, source), {"Match"})
                 self.rewrite_draft(match)
-                self.assertEqual(self.ranking(key, source), [match.pk, newer.pk], "candidate side")
+                self.assertEqual(self.ranking(key, source), {"Match"}, "candidate side")
                 self.rewrite_draft(source)
-                self.assertEqual(self.ranking(key, source), [match.pk, newer.pk], "source side")
+                self.assertEqual(self.ranking(key, source), {"Match"}, "source side")
                 self.republish(source)
-                self.assertEqual(self.ranking(key, source), [newer.pk, match.pk], "after publication")
+                self.assertEqual(self.ranking(key, source), {"Newer"}, "after publication")
 
     def test_content_published_before_the_snapshot_keeps_its_relations(self):
         """No ``live_structure`` yet: the current rows still are the published ones."""
         for key in ("guides", "prompts", "usecases"):
             with self.subTest(type=key):
+                self.shared, self.other = make_tool(), make_tool()
                 wanted = {"tool": self.shared, "tag": "Shared", "category": self.category}
-                source, match, newer = (
-                    self.publish(key, title="Source", **wanted), self.publish(key, title="Match", **wanted),
-                    self.publish(key, title="Newer"),
-                )
+                source = self.publish(key, title="Source", **wanted)
+                self.publish(key, title="Match", **wanted)
+                self.publish(key, title="Newer")
                 MODELS[key].objects.update(live_structure=None)
-                self.assertEqual(self.ranking(key, source), [match.pk, newer.pk])
+                self.assertEqual(self.ranking(key, source), {"Match"})
 
 
 class StarterGuideTests(DraftIsolationTestCase):

@@ -98,7 +98,7 @@ class GuideBilingualSeoTests(TestCase):
     def test_language_switch_leads_to_http_200(self):
         make_guide(slug="seo-bilingual-3", languages=("en", "de"))
         resp = self.client.get("/en/guides/seo-bilingual-3-en/")
-        self.assertIn('data-next="/de/guides/seo-bilingual-3-de/"', resp.content.decode())
+        self.assertIn('name="next" value="/de/guides/seo-bilingual-3-de/"', resp.content.decode())
         follow = self.client.get("/de/guides/seo-bilingual-3-de/")
         self.assertEqual(follow.status_code, 200)
 

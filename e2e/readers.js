@@ -1,7 +1,7 @@
 // What readers do on the website: find, read, copy, switch, on a computer and
 // on a phone, with and without JavaScript.
 const assert = require('assert');
-const {BASE, contrast, launch, openPage, play, refuseCookies, signIn} = require('./browser');
+const {BASE, contrast, launch, openPage, play, refuseCookies, signIn, switchLanguage} = require('./browser');
 
 const GUIDE = 'KI verstehen und nutzen: der Einstieg';
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
@@ -81,9 +81,8 @@ const flows = [
     ['a tool is found with category and search, and the filter can be undone', async ({reader}) => {
         await reader.goto(`${BASE}/de/catalog/`);
         const all = await reader.locator('.tool-card').count();
-        await follow(reader, reader.locator('.filter-chip').nth(1));
-        assert.equal(await reader.locator('.filter-chip[aria-current=true]').count(), 1);
-        const name = (await reader.locator('.filter-chip[aria-current=true]').textContent()).trim();
+        const name = (await reader.locator('#catalog-category option').nth(1).textContent()).replace(/ \(\d+\)$/, '');
+        await Promise.all([reader.waitForNavigation(), reader.selectOption('#catalog-category', {index: 1})]);
         assert((await reader.textContent('.catalog-results-summary')).includes(name));
         assert(await reader.locator('.tool-card').count() < all);
         await reader.goto(`${BASE}/de/catalog/?q=ChatGPT`);
@@ -148,10 +147,10 @@ const flows = [
     ['language and colours are switched and stay', async ({reader}) => {
         await reader.goto(`${BASE}/de/guides/ki-verstehen-und-nutzen-der-einstieg-de/`);
         const before = await reader.getAttribute('html', 'data-theme');
-        await reader.click('header .theme-swap');
+        await reader.click('header .swap');
         const after = await reader.getAttribute('html', 'data-theme');
         assert.notEqual(after, before);
-        await Promise.all([reader.waitForNavigation(), reader.selectOption('header select[name=language]', 'en')]);
+        await Promise.all([reader.waitForNavigation(), switchLanguage(reader, 'en')]);
         assert.match(path(reader), /^\/en\/guides\/.+/);
         assert.equal(await heading(reader), 'Understand and use AI: start here');
         assert.equal(await reader.getAttribute('html', 'data-theme'), after);
@@ -188,50 +187,72 @@ const flows = [
         assert.equal(await started(), 0);
         await page.context().close();
     }],
-    ['the open language list covers what is behind it', async ({browser}) => {
-        for (const [theme, viewport] of [['dark', {width: 1280, height: 800}], ['light', {width: 1280, height: 800}], ['dark', {width: 390, height: 800}]]) {
-            // An editor has a second row of links right below the list.
-            const page = await signIn(browser, 'editor', {viewport, hasTouch: viewport.width < 500});
+    ['the menus of language and account open below their buttons, inside the screen', async ({browser}) => {
+        for (const [theme, width] of [['dark', 1280], ['light', 1280], ['dark', 390], ['light', 320]]) {
+            const page = await signIn(browser, 'editor', {viewport: {width, height: 800}, hasTouch: width < 500});
+            await refuseCookies(page);
             await page.evaluate(value => localStorage.setItem('mentoroai-theme', `mentoroai-${value}`), theme);
             await page.goto(`${BASE}/de/`);
-            const list = page.locator('header select[name=language]');
-            const colours = await list.evaluate(select => {
-                const canvas = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
-                const alpha = style => {
-                    canvas.clearRect(0, 0, 1, 1);
-                    canvas.fillStyle = style.backgroundColor;
-                    canvas.fillRect(0, 0, 1, 1);
-                    return canvas.getImageData(0, 0, 1, 1).data[3];
-                };
-                return {
-                    options: [...select.options].map(option => alpha(getComputedStyle(option))),
-                    list: CSS.supports('appearance: base-select') ? alpha(getComputedStyle(select, '::picker(select)')) : 255,
-                };
-            });
-            assert.deepEqual(colours, {options: [255, 255], list: 255}, theme);
-            for (const option of ['option:checked', 'option:not(:checked)']) {
-                assert(await contrast(page, `header select[name=language] ${option}`) >= 4.5, `${theme} ${option}`);
+            for (const menu of ['language-menu', 'user-menu']) {
+                await page.click(`[popovertarget=${menu}]`);
+                const [button, list] = await Promise.all([`[popovertarget=${menu}]`, `#${menu}`].map(part => page.locator(part).boundingBox()));
+                const where = `${menu} at ${width}`;
+                assert(list.y >= button.y + button.height, where);
+                assert(list.x >= 0 && list.x + list.width <= width, where);
+                assert(await contrast(page, `#${menu} .header-menu-item`) >= 4.5, `${where}, ${theme}`);
             }
+            // Opening the second one has closed the first.
+            assert.equal(await page.isVisible('#language-menu'), false);
             await page.context().close();
         }
     }],
     ['the language is chosen with the keyboard and by touch', async ({reader, phone}) => {
-        // Only where the page draws the list: Playwright cannot reach into the system's own.
-        if (!await reader.evaluate(() => CSS.supports('appearance: base-select'))) return;
         await reader.goto(`${BASE}/de/prompts/`);
-        await reader.focus('header select[name=language]');
-        await reader.keyboard.press('Space');
-        await reader.waitForSelector('header select[name=language]:open');
+        await reader.focus('#language-trigger');
+        await reader.keyboard.press('Enter');
+        await reader.waitForSelector('#language-menu', {state: 'visible'});
         await reader.keyboard.press('Escape');
-        await reader.waitForSelector('header select[name=language]:not(:open)');
-        await reader.keyboard.press('Space');
-        await reader.keyboard.press('ArrowDown');
+        await reader.waitForSelector('#language-menu', {state: 'hidden'});
+        assert.equal(await reader.evaluate(() => document.activeElement.id), 'language-trigger');
+        await reader.keyboard.press('Enter');
+        await reader.focus('#language-menu [value=en]');
         await Promise.all([reader.waitForNavigation(), reader.keyboard.press('Enter')]);
         assert.equal(path(reader), '/en/prompts/');
         await phone.goto(`${BASE}/en/prompts/`);
-        await phone.tap('header select[name=language]');
-        await Promise.all([phone.waitForNavigation(), phone.tap('header select[name=language] option[value=de]')]);
+        await phone.tap('#language-trigger');
+        await Promise.all([phone.waitForNavigation(), phone.tap('#language-menu [value=de]')]);
         assert.equal(path(phone), '/de/prompts/');
+    }],
+    ['language and account menu work without JavaScript', async ({browser}) => {
+        const context = await browser.newContext({javaScriptEnabled: false, locale: 'de-DE'});
+        const page = await context.newPage();
+        await page.goto(`${BASE}/de/prompts/`);
+        await switchLanguage(page, 'en');
+        await page.waitForURL('**/en/prompts/');
+        await context.close();
+    }],
+    ['the account menu holds what the role may do and signs out', async ({browser}) => {
+        const entries = {
+            normal: ['Mein Konto', 'Abmelden'],
+            neu: ['Mein Konto', 'Meine Inhalte', 'Abmelden'],
+            editor: ['Mein Konto', 'Meine Inhalte', 'Redaktionelle Prüfungen', 'Abmelden'],
+        };
+        for (const [name, expected] of Object.entries(entries)) {
+            const page = await signIn(browser, name);
+            await refuseCookies(page);
+            await page.goto(`${BASE}/de/guides/`);
+            assert.equal(await page.locator('header nav .nav-studio:visible').count(), name === 'normal' ? 0 : 1, name);
+            await page.click('#user-menu-trigger');
+            assert.deepEqual((await page.locator('#user-menu .header-menu-item > .grow').allInnerTexts()), expected);
+            // Tabbing on closes the menu instead of leaving it over the page.
+            await page.locator('#user-menu .header-menu-item').last().focus();
+            await page.focus('main a');
+            await page.waitForSelector('#user-menu', {state: 'hidden'});
+            await page.click('#user-menu-trigger');
+            await Promise.all([page.waitForNavigation(), page.click('#user-menu form button')]);
+            assert.equal(await page.locator('header a[href*="/login/"]:visible').count(), 1);
+            await page.context().close();
+        }
     }],
     ['the menu on a phone works with the keyboard', async ({phone}) => {
         await phone.goto(`${BASE}/de/`);

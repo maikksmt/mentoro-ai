@@ -1,0 +1,48 @@
+{# Everything about the signed-in person. Visitors get the way to sign in instead. #}
+{% load i18n studio %}
+{% if request.user.is_authenticated %}
+    <button type="button" id="user-menu-trigger" class="btn btn-ghost btn-circle global-nav-item indicator"
+            popovertarget="user-menu">
+        {% heroicon_outline "user-circle" size=26 aria_hidden="true" %}
+        <span class="sr-only">{% trans "Your account" %}</span>
+        {% if studio_nav.unread_count or studio_nav.review_count %}
+            <span class="header-dot" aria-hidden="true"></span>
+            <span class="sr-only">({% if studio_nav.unread_count %}{{ studio_nav.unread_count }} {% trans "new review results" %}{% endif %}{% if studio_nav.unread_count and studio_nav.review_count %}, {% endif %}{% if studio_nav.review_count %}{{ studio_nav.review_count }} {% trans "open reviews" %}{% endif %})</span>
+        {% endif %}
+    </button>
+    <div id="user-menu" class="header-menu" popover>
+        <div class="header-menu-person">
+            <p class="font-semibold">{{ request.user|person }}</p>
+            {% if request.user.email %}<p class="text-sm">{{ request.user.email }}</p>{% endif %}
+        </div>
+        <nav aria-label="{% trans "Your account" %}">
+            <ul>
+                {% url 'account_dashboard' as account_url %}
+                <li><a href="{{ account_url }}" class="header-menu-item"{% if request.path == account_url %} aria-current="page"{% endif %}>
+                    {% heroicon_outline "user" size=20 aria_hidden="true" %}<span class="grow">{% trans "My account" %}</span></a></li>
+                {% if studio_nav.has_role %}
+                    <li><a href="{% url 'studio:content' %}" class="header-menu-item">
+                        {% heroicon_outline "document-text" size=20 aria_hidden="true" %}<span class="grow">{% trans "My content" %}</span>
+                        {% include "partials/_count_badge.html" with count=studio_nav.unread_count label=_("new review results") %}</a></li>
+                {% endif %}
+                {% if studio_nav.is_editor %}
+                    <li><a href="{% url 'studio:reviews' %}" class="header-menu-item">
+                        {% heroicon_outline "clipboard-document-check" size=20 aria_hidden="true" %}<span class="grow">{% trans "Reviews" %}</span>
+                        {% include "partials/_count_badge.html" with count=studio_nav.review_count label=_("open reviews") %}</a></li>
+                {% endif %}
+                {% if studio_nav.has_admin_access %}
+                    <li><a href="{% url 'admin:index' %}" class="header-menu-item">
+                        {% heroicon_outline "cog-6-tooth" size=20 aria_hidden="true" %}<span class="grow">{% trans "Technical administration" %}</span></a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        <form action="{% url 'account_logout' %}" method="post" class="header-menu-end">
+            {% csrf_token %}
+            <button class="header-menu-item">
+                {% heroicon_outline "arrow-left-on-rectangle" size=20 aria_hidden="true" %}<span class="grow">{% trans "Logout" %}</span></button>
+        </form>
+    </div>
+{% else %}
+    <a href="{% url 'account_login' %}" class="btn btn-ghost global-nav-item header-control">
+        {% heroicon_outline "user-circle" size=24 aria_hidden="true" %}<span class="max-sm:sr-only">{% trans "Login" %}</span></a>
+{% endif %}

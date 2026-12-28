@@ -4,10 +4,11 @@
 
 {% block content %}
     {% include "partials/breadcrumbs.html" %}
-    {% trans "Usecases" as page_title %}
-    {% trans "Practical AI application examples for your everyday life and job." as page_lead %}
+    {% trans "Practical Examples" as page_title %}
+    {% trans "What AI can do for a specific task: with input, result and limits, ready to try yourself." as page_lead %}
     {% include "partials/_page_head.html" with kind="usecase" title=page_title lead=page_lead %}
-    <h2 class="sr-only">{% trans "All entries" %}</h2>
+    {% include "partials/_topics.html" %}
+    <h2 class="sr-only">{% if topic %}{{ topic.name }}{% else %}{% trans "All entries" %}{% endif %}</h2>
     <div class="card-grid">
         {% for obj in object_list %}
             {% comment %}
@@ -18,7 +19,8 @@
             {% include "partials/_editorial_card.html" with url=obj.get_absolute_url title=obj.display_title kind="usecase" persona=obj.display_persona date=obj.public_updated_at author=obj.author intro=obj.display_intro|default:obj.display_body %}
         {% empty %}
             <div class="empty-state">
-                <span>{% trans "No published use cases found." %}</span>
+                <span>{% trans "No published practical examples found." %}</span>
+                {% if category %}<a href="." class="btn btn-outline">{% trans "Show all topics" %}</a>{% endif %}
             </div>
         {% endfor %}
     </div>

@@ -2,7 +2,7 @@
 
 <html lang="{{ LANGUAGE_CODE|default:'en' }}">
 <head>
-    {% load static i18n i18n_next %}
+    {% load static i18n %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <script{% if csp_nonce %} nonce="{{ csp_nonce }}"{% endif %}>
@@ -107,12 +107,11 @@
             <ul id="mobile-nav-menu" tabindex="-1"
                 class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 p-2 shadow-lg">
                 {% include "partials/_nav_links.html" with mobile=True %}
-                <li class="sm:hidden mt-2 border-t border-base-300 pt-2">
-                    {% if request.user.is_authenticated %}
-                        <a href="{% url 'account_logout' %}" class="btn btn-ghost btn-block global-nav-item">{% heroicon_outline "arrow-left-on-rectangle" size=20 %}{% trans "Logout" %}</a>
-                    {% else %}
-                        <a href="{% url 'account_login' %}" class="btn btn-ghost btn-block global-nav-item">{% heroicon_outline "arrow-right-on-rectangle" size=20 %}{% trans "Login" %}</a>
-                    {% endif %}
+                {# The narrowest phones have no room for the switch in the bar. #}
+                <li class="min-[22rem]:hidden mt-2 border-t border-base-300 pt-2">
+                    <label class="theme-swap btn btn-ghost btn-block global-nav-item">
+                        <input type="checkbox" class="toggle toggle-sm">{% trans "Light colours" %}
+                    </label>
                 </li>
             </ul>
         </div>
@@ -143,7 +142,7 @@
             </svg>
         </a>
         <!-- Theme Swap -->
-        <label class="swap swap-rotate theme-swap btn btn-ghost btn-circle">
+        <label class="swap swap-rotate theme-swap btn btn-ghost btn-circle max-[22rem]:hidden">
             <input type="checkbox" aria-label="{% trans 'Toggle theme' %}"/>
             <!-- sun icon (light) -->
             <svg class="swap-on h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
@@ -157,57 +156,16 @@
             </svg>
         </label>
 
-        {% if request.user.is_authenticated %}
-            <a href="{% url 'account_logout' %}" class="btn btn-sm btn-ghost touch-target max-sm:hidden"
-               aria-label="{% trans "Logout" %}">{% trans 'Logout' %}</a>
-        {% else %}
-            <a href="{% url 'account_login' %}" class="btn btn-sm btn-ghost touch-target max-sm:hidden"
-               aria-label="{% trans "Login" %}">{% trans 'Login' %}</a>
-        {% endif %}
-
-        <!-- Language Select -->
-        <form action="{% url 'set_language' %}" method="post" class="inline">
-            {% csrf_token %}
-            <input name="next" type="hidden" value="{{ request.get_full_path }}"/>
-            <select name="language" aria-label="{% trans 'Language select' %}"
-                    class="field-sizing-fixed w-16 select select-ghost"
-                    data-language-select>
-                {% get_current_language as LANGUAGE_CODE %}
-                <option value="de"
-                        data-next="{% i18n_next 'de' %}"
-                        {% if LANGUAGE_CODE == 'de' %}selected{% endif %}>DE
-                </option>
-                <option value="en"
-                        data-next="{% i18n_next 'en' %}"
-                        {% if LANGUAGE_CODE == 'en' %}selected{% endif %}>EN
-                </option>
-            </select>
-        </form>
+        {% include "partials/_language_menu.html" %}
+        {% include "partials/_user_menu.html" %}
     </div>
 </header>
 <div id="mobile-nav-scrim" class="fixed inset-0 bg-black/40 lg:hidden" aria-hidden="true"></div>
-<!-- Account and Studio links -->
 {% if is_preview %}
     <div class="sticky top-0 z-[60] flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-warning text-warning-content px-4 py-2 text-sm" role="status">
         <span class="font-semibold">{% trans "Preview of the saved draft. Visitors cannot see this page." %}</span>
         {% if preview_edit_url %}<a href="{{ preview_edit_url }}" class="link">{% trans "Back to the editor" %}</a>{% endif %}
     </div>
-{% elif request.user.is_authenticated %}
-    <nav class="w-full max-w-7xl mx-auto flex flex-wrap justify-end items-center gap-1 px-4 pt-2 text-sm" aria-label="{% trans "Your account" %}">
-        <a href="{% url 'account_dashboard' %}"
-           class="btn btn-sm btn-ghost">{% trans "Dashboard" %}</a>
-        {% if studio_nav.has_access %}
-            <a href="{% url 'studio:dashboard' %}" class="btn btn-sm btn-primary">{% trans "Studio" %}</a>
-        {% endif %}
-        {% if studio_nav.has_role %}
-            <a href="{% url 'studio:content' %}" class="btn btn-sm btn-ghost">{% trans "My content" %}{% if studio_nav.unread_count %}
-                <span class="badge badge-primary badge-xs"><span aria-hidden="true">{% if studio_nav.unread_count > 99 %}99+{% else %}{{ studio_nav.unread_count }}{% endif %}</span><span class="sr-only">{{ studio_nav.unread_count }} {% trans "new review results" %}</span></span>{% endif %}</a>
-        {% endif %}
-        {% if studio_nav.is_editor %}
-            <a href="{% url 'studio:reviews' %}" class="btn btn-sm btn-ghost">{% trans "Reviews" %}{% if studio_nav.review_count %}
-                <span class="badge badge-primary badge-xs"><span aria-hidden="true">{% if studio_nav.review_count > 99 %}99+{% else %}{{ studio_nav.review_count }}{% endif %}</span><span class="sr-only">{{ studio_nav.review_count }} {% trans "open reviews" %}</span></span>{% endif %}</a>
-        {% endif %}
-    </nav>
 {% endif %}
 
 <!-- Page container -->
@@ -227,7 +185,7 @@
                     <li><a href="{% url 'guides:list' %}" class="site-footer-link">{% trans "Guides" %}</a></li>
                     <li><a href="{% url 'prompt_studio:workspace' %}" class="site-footer-link">{% trans "Prompt Studio" %}</a></li>
                     <li><a href="{% url 'catalog:list' %}" class="site-footer-link">{% trans "Tools" %}</a></li>
-                    <li><a href="{% url 'usecases:list' %}" class="site-footer-link">{% trans "Use cases" %}</a></li>
+                    <li><a href="{% url 'usecases:list' %}" class="site-footer-link">{% trans "Practical Examples" %}</a></li>
                     <li><a href="{% url 'glossary:list' %}" class="site-footer-link">{% trans "Glossary" %}</a></li>
                     <li><a href="{% url 'content:ai-history' %}" class="site-footer-link">{% trans "History of AI" %}</a></li>
                 </ul>

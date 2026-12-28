@@ -17,7 +17,7 @@ class WhatToFindView(SeoMixin, TemplateView):
         canonical = absolute_url(self.request.path)
         title = _("What can I find on MentoroAI?")
         description = _(
-            "Glossary, guides, Prompt Studio, use cases and tools: what each area of MentoroAI is for and which one answers your question."
+            "Glossary, guides, Prompt Studio, practical examples and tools: what each area of MentoroAI is for and which one answers your question."
         )
         ctx["seo"] = self.build_seo(
             self.request,

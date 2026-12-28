@@ -277,7 +277,7 @@ def _tools():
         tool = Tool.objects.create(
             slug=name.lower().replace(" ", "-"), vendor=name.split()[0], website="https://example.com",
             language_support=["de", "en", "fr", "es", "it"][:number % 5 + 1], free_tier=number % 2 == 0,
-            pricing_model=("subscription", "freemium", "free")[number % 3], rating=f"{3.5 + number % 3 / 2:.1f}",
+            pricing_model=("subscription", "freemium", "free")[number % 3],
         )
         tool.categories.set({categories[number % 3], categories[(number + 1) % 3]})
         _texts(tool, de={"name": name, "short_description": f"<p>{name} hilft bei einer klar umrissenen Aufgabe und lässt sich "

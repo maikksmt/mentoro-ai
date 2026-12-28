@@ -53,6 +53,7 @@ class Refusal(StrEnum):
     PLACEHOLDERS = "placeholders"
     IMAGE_DESCRIPTION = "image_description"
     RETIRED = "retired"
+    DATE_NOT_AHEAD = "date_not_ahead"
 
 
 class WorkflowRefused(Exception):
@@ -216,16 +217,11 @@ _REQUIRED_TEXT = ("title", "slug")
 def incomplete_languages(obj) -> list[str]:
     """Existing language versions that lack a required field - publishing
     always publishes every stored language."""
-    required = [
-        name
-        for name in (*_REQUIRED_TEXT, "persona")
-        if name in obj._parler_meta.get_translated_fields()
-    ]
-    rows = obj.translations.order_by("language_code").values("language_code", *required)
+    rows = obj.translations.order_by("language_code").values("language_code", *_REQUIRED_TEXT)
     if not rows:
         return [""]
     return [
-        row["language_code"] for row in rows if any(not (row[name] or "").strip() for name in required)
+        row["language_code"] for row in rows if any(not (row[name] or "").strip() for name in _REQUIRED_TEXT)
     ]
 
 

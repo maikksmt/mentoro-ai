@@ -94,7 +94,7 @@ Review checklist:
 
 All editorial work happens in **MentoroAI Studio** (`/en/studio/`,
 `/de/studio/`), for every role including admins and superusers: guides, prompts
-and use cases with their translations, reviews, publishing and
+and practical examples with their translations, reviews, publishing and
 version history, plus tools, pricing, affiliate data, categories, tags, glossary
 and images.
 
@@ -112,7 +112,8 @@ If you are contributing code:
 
 Architecture, role matrix and rollout are described in
 [`docs/STUDIO.md`](docs/STUDIO.md). New public pages and texts follow
-[`docs/SEO_GEO.md`](docs/SEO_GEO.md).
+[`docs/SEO_GEO.md`](docs/SEO_GEO.md); how content is classified and
+connected is in [`docs/INFORMATION_ARCHITECTURE.md`](docs/INFORMATION_ARCHITECTURE.md).
 
 ---
 

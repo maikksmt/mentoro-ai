@@ -87,8 +87,6 @@ def language_states(obj, *, is_public: bool) -> list[LanguageState]:
 def _is_complete(row, obj) -> bool:
     if not (row.title.strip() and row.slug):
         return False
-    if hasattr(row, "persona") and not row.persona.strip():
-        return False
     if any(visible_text(getattr(row, name, "") or "") for name in ("body", "intro")):
         return True
     # A guide may consist of sections alone.

@@ -4,10 +4,12 @@
 
     const texts = document.currentScript.dataset;
 
-    document.querySelector('[data-language-select]')?.addEventListener('change', ({target}) => {
-        const {next} = target.selectedOptions[0].dataset;
-        if (next) target.form.elements.next.value = next;
-        target.form.submit();
+    // The menus in the header are popovers: the browser opens and closes them. Only
+    // tabbing past the last entry would leave one open over the page.
+    document.querySelectorAll('.header-menu').forEach((menu) => {
+        menu.addEventListener('focusout', ({relatedTarget}) => {
+            if (relatedTarget && !menu.contains(relatedTarget) && relatedTarget.getAttribute('popovertarget') !== menu.id) menu.hidePopover();
+        });
     });
     document.querySelector('[data-cookie-settings]')?.addEventListener('click', (event) => {
         event.preventDefault();
@@ -61,6 +63,17 @@
         const observer = new ResizeObserver((entries) => entries.forEach((entry) => makeScrollable(entry.target)));
         frames.forEach((frame) => observer.observe(frame));
     }
+
+    // Filters apply as soon as they are changed. Whoever steps through a list
+    // with the keyboard decides with the button when it is the right entry.
+    document.querySelectorAll('form[data-submit-on-change]').forEach((form) => {
+        let withKeys = false;
+        form.addEventListener('keydown', () => { withKeys = true; });
+        form.addEventListener('pointerdown', () => { withKeys = false; });
+        form.addEventListener('change', (event) => {
+            if (event.target.matches('select, [type=checkbox]') && !withKeys) form.requestSubmit();
+        });
+    });
 
     // Outline: folded above the text on small screens, always open beside it on
     // wide ones. The entry of the section being read is marked.

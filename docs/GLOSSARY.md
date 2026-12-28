@@ -87,7 +87,8 @@ Every suggestion has a reason a reader can check:
 - a term whose name the explanation uses; words used in more than a tenth of all
   explanations ("Modell") do not count
 - a term whose explanation uses this one, the same topic first
-- a published guide, prompt or use case with the term in its title
+- a published guide, prompt or practical example with the term in its title, then one whose text
+  links to the term (`core/connections.py`)
 - a chapter of the history of AI that names the term
 
 Without a reason nothing is shown; the same topic alone is none.

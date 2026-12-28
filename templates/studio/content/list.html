@@ -32,6 +32,7 @@
                     <option value="yes"{% if filters.online == "yes" %} selected{% endif %}>{% trans "Online" %}</option>
                     <option value="changes"{% if filters.online == "changes" %} selected{% endif %}>{% trans "Online, with unpublished changes" %}</option>
                     <option value="no"{% if filters.online == "no" %} selected{% endif %}>{% trans "Not online" %}</option>
+                    <option value="planned"{% if filters.online == "planned" %} selected{% endif %}>{% trans "Publication planned" %}</option>
                 </select></div>
             <div><label class="studio-filter-label" for="f-language">{% trans "Translation" %}</label>
                 <select id="f-language" name="language" class="select w-full"><option value="">{% trans "All" %}</option>{% for code in languages %}{% with value="no-"|add:code %}<option value="{{ value }}"{% if filters.language == value %} selected{% endif %}>{% blocktrans with language=code|language_label %}{{ language }} is missing{% endblocktrans %}</option>{% endwith %}{% endfor %}</select></div>

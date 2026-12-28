@@ -41,7 +41,7 @@ its steps fail.
 
 ## The flows
 
-103 for each browser: 21 readers, 12 glossary, 9 history of AI, 27 Prompt Studio, 15 editorial cycle, 10
+107 for each browser: 24 readers, 12 glossary, 9 history of AI, 27 Prompt Studio, 16 editorial cycle, 10
 blueprints, 9 long texts. The lists below sum them up.
 
 Readers (`readers.js`):
@@ -50,8 +50,9 @@ Readers (`readers.js`):
 2. A newcomer reaches the starter guide; its outline leads through it
 3. Guide and tool found by search and category; nothing found leads on
 4. A prompt and an example in a guide are copied
-5. Language and colours are switched and stay; the open language list hides
-   nothing and works with keyboard and touch
+5. Language and colours are switched and stay; the menus of language and
+   account stay inside the screen, work with keyboard and touch and without JavaScript,
+   and offer each role its own entries
 6. The menu on a phone with the keyboard; a message blocks nothing
 7. 18 pages at 320 to 1920 pixels; reading without JavaScript
 
@@ -109,11 +110,12 @@ The editorial cycle (`flows.js`):
 6. Leaving with unsaved changes asks first
 7. The preview shows the draft with its image
 8. Submit, feedback, second attempt, approval
-9. Publishing puts it on the site
-10. The next draft stays invisible on the page, in lists, on the homepage and in search
-11. An earlier version comes back as a draft
-12. Two tabs do not overwrite each other
-13. Readers, other editors and visitors stay outside; editors do not reach the Django Admin
+9. A date for the publication is set, kept and removed
+10. Publishing puts it on the site
+11. The next draft stays invisible on the page, in lists, on the homepage and in search
+12. An earlier version comes back as a draft
+13. Two tabs do not overwrite each other
+14. Readers, other editors and visitors stay outside; editors do not reach the Django Admin
 
 Blueprints (`blueprints.js`):
 

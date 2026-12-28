@@ -123,7 +123,7 @@ class HeadingStructureTests(SearchTemplateTestCase):
 class BadgeAndCountTests(SearchTemplateTestCase):
     def test_every_badge_carries_visible_text(self):
         html = self.html()
-        for label in ("Tool", "Guide", "Prompt", "Use case"):
+        for label in ("Tool", "Guide", "Prompt", "Practical Example"):
             with self.subTest(label=label):
                 self.assertRegex(html, rf'<span class="badge badge-\w+">\s*{label}\s*</span>')
 

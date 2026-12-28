@@ -1,7 +1,7 @@
 from urllib.parse import urlencode
 
 from django.conf import settings
-from django.db.models import Q
+from django.db.models import Case, Q, When
 from django.http import Http404
 from django.urls import reverse
 from django.utils.translation import get_language, override
@@ -16,12 +16,16 @@ from core.seo.utils import (
     localized_alternates,
     seo_description,
 )
-from core.services import pages_with_tool, to_teaser_item
+from core.services import pages_in_category, pages_with_tool, to_teaser_item
 from core.text import visible_text
 from core.views import SeoMixin
 from prompts.public import prompts_for_tool
+from search.adapters.tools import ToolSearchAdapter
+from search.query import normalize_search_query
+from search.services import search_site
 
 from .models import Category, Tool
+from .related import similar_tools
 
 
 def category_alternates(category: Category) -> list[AltHref]:
@@ -35,6 +39,30 @@ def category_alternates(category: Category) -> list[AltHref]:
     return [*alternates, AltHref(lang="x-default", url=default)]
 
 
+#: Said in a catalogue of AI tools, these words tell nothing apart.
+GENERIC_WORDS = {"ai", "ki", "tool", "tools"}
+
+
+def tools_matching(raw_query: str, language_code: str) -> list[int]:
+    """
+    Public tools for a query, the best first: what the search of the website
+    finds. The catalogue also lists tools without a translation, so names and
+    providers count in every language.
+    """
+    query = normalize_search_query(raw_query)
+    name = query.value
+    telling = [word for word in query.words if word.lower() not in GENERIC_WORDS]
+    response = search_site(
+        raw_query=" ".join(telling) if telling and not query.has_operators else name, language_code=language_code,
+        adapters=(ToolSearchAdapter(),), glossary=lambda **_query: (),
+    )
+    found = [result.object_id for result in response.results]
+    if name:
+        named = Tool.objects.public().filter(Q(translations__name__icontains=name) | Q(vendor__icontains=name))
+        found += named.exclude(pk__in=found).order_by("pk").distinct().values_list("pk", flat=True)
+    return found
+
+
 class ToolListView(SeoMixin, ListView):
     model = Tool
     template_name = "catalog/tool_list.html"
@@ -44,38 +72,21 @@ class ToolListView(SeoMixin, ListView):
     def get_queryset(self):
         lang = get_language()
         q = self.request.GET.get("q") or ""
-        free = self.request.GET.get("free") or ""
         category_slug = self.request.GET.get("category") or ""
 
-        # Beta 8.14a: same rule as before, now via the central
-        # ToolQuerySet.public() instead of an inline copy of the time filter.
         qs = (
             Tool.objects.public().language(lang)
             .prefetch_related("categories", "translations", "categories__translations")
+            .order_by("-updated_at", "-pk")
         )
-
-        if q:
-            qs = qs.filter(
-                Q(translations__name__icontains=q)
-                | Q(translations__short_description__icontains=q)
-                | Q(translations__long_description__icontains=q)
-            )
-
-        if free == "1" and hasattr(Tool, "free_tier"):
-            qs = qs.filter(free_tier=True)
-
+        if self.request.GET.get("free") == "1":
+            qs = qs.free_to_use()
         if category_slug:
-            qs = qs.filter(categories__translations__slug=category_slug)
-
-        qs = qs.distinct()
-
-        if hasattr(Tool, "updated_at"):
-            qs = qs.order_by("-updated_at")
-        elif hasattr(Tool, "created_at"):
-            qs = qs.order_by("-created_at")
-        else:
-            qs = qs.order_by("pk")
-
+            qs = qs.filter(categories__translations__slug=category_slug).distinct()
+        if q:
+            found = tools_matching(q, lang)
+            best_first = Case(*[When(pk=pk, then=place) for place, pk in enumerate(found)], default=len(found))
+            qs = qs.filter(pk__in=found).annotate(place=best_first).order_by("place")
         return qs
 
     def get_context_data(self, **kwargs):
@@ -89,12 +100,8 @@ class ToolListView(SeoMixin, ListView):
             "Discover AI tools for productivity, marketing, coding, creatives and more to find the best match for your needs."
         )
 
-        categories = (
-            Category.objects
-            .translated(lang)
-            .order_by("translations__name")
-        )
-        active_cat = categories.filter(Q(translations__slug=category_slug)).first()
+        categories = Category.objects.with_public_tools(lang).prefetch_related("translations")
+        active_cat = categories.filter(translations__slug=category_slug).first() if category_slug else None
 
         canonical = absolute_url(self.request.path)
         alts = localized_alternates(self.request, "catalog:list")
@@ -130,6 +137,7 @@ class ToolListView(SeoMixin, ListView):
                 "category": category_slug,
                 "active_cat": active_cat,
                 "categories": categories,
+                "category_pages": pages_in_category(active_cat) if active_cat and not q else [],
                 "crumbs": crumbs,
             }
         )
@@ -144,12 +152,6 @@ class ToolDetailView(SeoMixin, DetailView):
     slug_url_kwarg = "slug"
     MAX_PROMPTS = 6
 
-    def _related_tools(self, obj: Tool):
-        lang = get_language()
-        qs = Tool.objects.public().language(lang).exclude(pk=obj.pk)
-        qs = qs.filter(categories__in=obj.categories.all())
-        return qs.distinct()[:3]
-
     def _prompts(self, obj: Tool) -> dict:
         """The newest published prompts for this tool, and whether there are more."""
         found = list(prompts_for_tool(obj, get_language())[: self.MAX_PROMPTS + 1])
@@ -162,7 +164,7 @@ class ToolDetailView(SeoMixin, DetailView):
         slug = self.kwargs["slug"]
         lang = get_language()
         # Beta 8.14a: .public() - this resolver previously had NO temporal
-        # filter at all (unlike ToolListView/_related_tools/the inventory
+        # filter at all (unlike ToolListView/the inventory
         # count), so a tool scheduled for a future published_at was already
         # reachable under its public detail URL and returned HTTP 200.
         # Confirmed by reproduction before the fix. The language handling
@@ -241,9 +243,9 @@ class ToolDetailView(SeoMixin, DetailView):
 
         ctx.update(
             {
-                "related_tools": self._related_tools(obj),
+                "related_tools": similar_tools(obj, lang),
                 **self._prompts(obj),
-                "tool_pages": [{**to_teaser_item(page, kind), "kind": kind} for page, kind in pages_with_tool(obj)],
+                "tool_pages": pages_with_tool(obj),
                 "crumbs": crumbs,
             }
         )

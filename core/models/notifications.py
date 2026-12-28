@@ -17,9 +17,12 @@ class EditorialWorkflowNotification(models.Model):
 
     REVIEW_APPROVED = "review_approved"
     REWORK_REQUESTED = "rework_requested"
+    #: ``note`` holds the reason as a ``core.editorial_workflow.Refusal`` value.
+    PLANNED_PUBLICATION_FAILED = "planned_publication_failed"
     EVENT_TYPES = (
         (REVIEW_APPROVED, _("Review approved")),
         (REWORK_REQUESTED, _("Rework requested")),
+        (PLANNED_PUBLICATION_FAILED, _("Not published as planned")),
     )
 
     recipient = models.ForeignKey(

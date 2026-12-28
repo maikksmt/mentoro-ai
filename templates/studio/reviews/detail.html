@@ -15,7 +15,7 @@
     <aside aria-labelledby="decision-heading"><form method="post" class="studio-panel lg:sticky lg:top-4" id="decision">
         {% csrf_token %}<input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="content_language" value="{{ language }}">
         <h2 id="decision-heading" class="studio-h3">{% trans "Your decision" %}</h2>
-        <p class="studio-help mt-1">{% if row.languages|length > 1 %}{% trans "Applies to all language versions." %} {% endif %}{% trans "After approval, the author publishes." %}</p>
+        <p class="studio-help mt-1">{% if row.languages|length > 1 %}{% trans "Applies to all language versions." %} {% endif %}{% if obj.publish_at and not obj.planned_date_missed %}{% blocktrans with date=obj.publish_at|date:"SHORT_DATETIME_FORMAT" %}After approval, it goes online by itself on {{ date }}.{% endblocktrans %}{% else %}{% trans "After approval, the author publishes." %}{% endif %}</p>
         {% if obj.review_note %}<details class="studio-details mt-3"><summary>{% trans "Previous feedback" %}</summary><p class="studio-details-body whitespace-pre-line">{{ obj.review_note }}</p></details>{% endif %}
         <div class="studio-field mt-4">
             <label class="studio-label" for="note">{% trans "Feedback for the author" %}</label>

@@ -31,16 +31,10 @@ class HomePageView(SeoMixin, TemplateView):
         ctx = super().get_context_data(**kwargs)
         canonical = absolute_url(self.request.path)
         alts = localized_alternates(self.request, "content:home")
-        title = _("AI tools, guides & usecases for beginners and professionals")
+        title = _("AI tools, guides & practical examples for beginners and professionals")
         description = _(
-            "MentoroAI offers AI guides, a free Prompt Studio, prompt templates, AI tools, use cases and a glossary to help you navigate the modern AI world."
+            "MentoroAI offers AI guides, a free Prompt Studio, prompt templates, AI tools, practical examples and a glossary to help you navigate the modern AI world."
         )
-        # anchor = Guide.published.order_by("-published_at").first()
-        # recommended_items = (
-        #     [to_teaser_item(g, "guide") for g in related_guides(anchor, limit=3)]
-        #     if anchor
-        #     else []
-        # )
         json_ld = {
             "@context": "https://schema.org",
             "@type": "WebPage",

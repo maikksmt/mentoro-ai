@@ -18,7 +18,7 @@
             <a href="#glossary" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-glossary">{% include "partials/_kind_icon.html" with kind="glossary" size=18 %}</span>{% trans "Glossary" %}</a>
             <a href="#guides" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-guide">{% include "partials/_kind_icon.html" with kind="guide" size=18 %}</span>{% trans "Guides" %}</a>
             <a href="#prompt-studio" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-prompt">{% include "partials/_kind_icon.html" with kind="prompt" size=18 %}</span>{% trans "Prompt Studio" %}</a>
-            <a href="#usecases" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-usecase">{% include "partials/_kind_icon.html" with kind="usecase" size=18 %}</span>{% trans "Use Cases" %}</a>
+            <a href="#usecases" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-usecase">{% include "partials/_kind_icon.html" with kind="usecase" size=18 %}</span>{% trans "Practical Examples" %}</a>
             <a href="#tools" class="tag-link !min-h-10 gap-2"><span class="kind-label kind-tool">{% include "partials/_kind_icon.html" with kind="tool" size=18 %}</span>{% trans "Tools" %}</a>
         </nav>
 
@@ -120,7 +120,7 @@
                 <p>
                     {% blocktrans %}
                         Prompts are tools (text building blocks), guides are explanations,
-                        and use cases are real-life examples.
+                        and practical examples show how AI helps with a specific task.
                     {% endblocktrans %}
                 </p>
 
@@ -136,34 +136,34 @@
         </article>
         <article id="usecases" class="area-overview">
             <div class="prose max-w-none">
-                <h2 class="flex items-center gap-3"><span class="kind-icon kind-usecase">{% include "partials/_kind_icon.html" with kind="usecase" size=22 %}</span>{% trans "Use Cases – Real-world examples" %}</h2>
+                <h2 class="flex items-center gap-3"><span class="kind-icon kind-usecase">{% include "partials/_kind_icon.html" with kind="usecase" size=22 %}</span>{% trans "Practical Examples – AI at work on a specific task" %}</h2>
 
                 <h3>{% trans "Purpose:" %}</h3>
-                <p>{% trans "Illustrate where and how AI is used in real-life situations." %}</p>
+                <p>{% trans "Show how AI helps with one specific task, from the starting point to the checked result." %}</p>
 
                 <h3>{% trans "Content:" %}</h3>
                 <ul>
-                    <li>{% trans "Description of a specific application or industry" %}</li>
-                    <li>{% trans "Problem → AI solution → Result" %}</li>
-                    <li>{% trans "Benefits, limitations, and success factors" %}</li>
-                    <li>{% trans "Optionally: links to related tools or prompts" %}</li>
+                    <li>{% trans "The starting point, the goal and what you need" %}</li>
+                    <li>{% trans "The input for the AI and an example result" %}</li>
+                    <li>{% trans "How to check the result and where AI reaches its limits" %}</li>
+                    <li>{% trans "Links to suitable templates, guides and tools" %}</li>
                 </ul>
 
                 <h3>{% trans "Focus:" %}</h3>
-                <p>{% trans "How does AI create value in my field or daily life?" %}</p>
+                <p>{% trans "How can I use AI for this task myself?" %}</p>
 
                 <h3>{% trans "Distinction:" %}</h3>
                 <p>
-                    {% trans "A use case shows what’s possible – a guide explains how to do it yourself." %}
+                    {% trans "A practical example shows AI at work on one task – a guide teaches the general approach." %}
                 </p>
 
                 <h3>{% trans "Example:" %}</h3>
                 <blockquote>
-                    {% trans "Use case: “Weekly Reports with AI – How Sandra Turns Numbers into Clear Text”" %}
+                    {% trans "Practical example: “Turn key figures into a weekly report with AI”" %}
                 </blockquote>
 
                 <div class="mt-4">
-                    <a href="{% url 'usecases:list' %}" class="btn btn-outline">{% trans "Explore Use Cases" %}</a>
+                    <a href="{% url 'usecases:list' %}" class="btn btn-outline">{% trans "Explore the practical examples" %}</a>
                 </div>
             </div>
         </article>

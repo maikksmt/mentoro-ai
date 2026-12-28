@@ -1,11 +1,12 @@
 """Lists, the editor, preview and everything else around one's own content."""
 from __future__ import annotations
 
+from django import forms
 from django.contrib import messages
 from django.http import Http404, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
-from django.utils import translation
+from django.utils import timezone, translation
 from django.utils.translation import get_language, ngettext
 from django.utils.translation import gettext as _
 
@@ -21,6 +22,7 @@ from core.editorial_content import (
 from core.editorial_payload import build_editorial_payload, payload_from_live
 from core.editorial_preview import apply_editorial_preview_headers
 from core.editorial_revisions import history
+from core.editorial_schedule import PLANNABLE, plan_publication
 from core.editorial_workflow import (
     Refusal,
     WorkflowRefused,
@@ -47,7 +49,7 @@ from studio.forms.content import (
     link_title,
     public_link_targets,
 )
-from studio.messages import DONE, REFUSED
+from studio.messages import DONE, REFUSED, done_message, planned_date
 from studio.queries import STATUSES, ContentFilter, build_row, content_page
 from studio.state import CONTENT_LANGUAGES, language_name, preferred_language
 from studio.views.dashboard import authors
@@ -126,6 +128,8 @@ class EditorMixin:
                 "token": token or (content_token(obj) if saved else ""),
                 "workflow_token": workflow_token(obj) if saved else "",
                 "actions": actions,
+                "can_plan": saved and obj.status in PLANNABLE and self.request.user.has_perm("content.publish", obj),
+                "now": timezone.now(),
                 "main_action": self.main_action(obj, actions) if saved else "",
                 "needs_new_review": saved and needs_new_review(obj),
                 "incomplete": [language_name(code) for code in incomplete_languages(obj) if code] if saved else [],
@@ -272,19 +276,48 @@ class ContentActionView(ContentObjectView):
                 if withdrawn:
                     messages.success(request, _("Taken back. You can continue editing."))
             return redirect(self.back(request))
+        if action in ("plan", "unplan"):
+            self.plan(request, remove=action == "unplan")
+            return redirect(self.back(request))
         if action not in self.allowed:
             raise Http404
         action = EditorialAction(action)
         try:
-            perform(
+            obj = perform(
                 self.obj, action, actor=request.user,
                 token=request.POST.get("token", ""), note=request.POST.get("note", ""),
             )
         except WorkflowRefused as refused:
             messages.error(request, REFUSED[refused.reason])
         else:
-            messages.success(request, DONE[action])
+            messages.success(request, done_message(action, obj))
         return redirect(self.back(request))
+
+    def plan(self, request, *, remove: bool):
+        date = None
+        if not remove:
+            # The browser sends local time without a zone; the field reads it
+            # in the site's time zone and refuses hours the clock skips.
+            try:
+                date = forms.DateTimeField().clean(request.POST.get("publish_at", ""))
+            except forms.ValidationError:
+                messages.error(request, _("Please enter a valid date and time."))
+                return
+        try:
+            obj = plan_publication(self.obj, date, actor=request.user, token=request.POST.get("token", ""))
+        except WorkflowRefused as refused:
+            messages.error(request, REFUSED[refused.reason])
+            return
+        if remove:
+            messages.success(request, _("The planned date is removed."))
+        elif obj.status == "approved":
+            messages.success(request, _("Planned. It goes online by itself on %(date)s.") % {"date": planned_date(obj)})
+        else:
+            messages.success(
+                request,
+                _("Planned for %(date)s. It only goes online then if it has been approved by that time.")
+                % {"date": planned_date(obj)},
+            )
 
     def back(self, request):
         language = request.POST.get("content_language", "")
@@ -431,7 +464,7 @@ class LinkLookupView(EditorialView):
         query = request.GET.get("q", "").replace("\x00", "").strip()[:100]
         language = edited_language(request, get_language())
         labels = {
-            "guide": _("Guide"), "prompt": _("Prompt"), "usecase": _("Use case"),
+            "guide": _("Guide"), "prompt": _("Prompt"), "usecase": _("Practical Example"),
             "tool": _("AI tool"),
         }
         kinds = [request.GET["kind"]] if request.GET.get("kind") in labels else list(labels)

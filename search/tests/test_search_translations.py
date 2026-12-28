@@ -33,7 +33,7 @@ class EnglishCopyTests(TranslationTestCase):
         )
         self.assertIn("Search Mentoro AI", html)
         self.assertIn(
-            "Find AI tools, guides, prompts, use cases, and explained terms.",
+            "Find AI tools, guides, prompts, practical examples, and explained terms.",
             html,
         )
         self.assertIn("What are you looking for?", html)
@@ -64,7 +64,7 @@ class EnglishCopyTests(TranslationTestCase):
 
     def test_type_labels(self):
         html = self.html("/en/search/?q=ai", make_response(results=mixed_results()))
-        for label in ("Tools", "Guides", "Prompts", "Use cases"):
+        for label in ("Tools", "Guides", "Prompts", "Practical Examples"):
             with self.subTest(label=label):
                 self.assertIn(label, html)
 
@@ -74,7 +74,7 @@ class GermanCopyTests(TranslationTestCase):
         html = self.html("/de/search/", empty_query_response(SearchQueryIssue.EMPTY))
         self.assertIn("MentoroAI durchsuchen", html)
         self.assertIn(
-            "Finde KI-Tools, Leitfäden, Prompts, Anwendungsfälle und erklärte Begriffe.",
+            "Finde KI-Tools, Leitfäden, Prompts, Praxisbeispiele und erklärte Begriffe.",
             html,
         )
         self.assertIn("Was suchst du?", html)
@@ -119,10 +119,10 @@ class GermanCopyTests(TranslationTestCase):
 
     def test_type_labels(self):
         html = self.html("/de/search/?q=KI", make_response(results=mixed_results()))
-        for label in ("Tools", "Leitfäden", "Prompts", "Anwendungsfälle"):
+        for label in ("Tools", "Leitfäden", "Prompts", "Praxisbeispiele"):
             with self.subTest(label=label):
                 self.assertIn(label, html)
-        for label in ("Leitfaden", "Anwendungsfall"):
+        for label in ("Leitfaden", "Praxisbeispiel"):
             with self.subTest(badge=label):
                 self.assertIn(label, html)
 

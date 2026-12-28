@@ -12,10 +12,11 @@ from django.core.cache import cache
 from django.test import TestCase
 from django.utils import translation
 
+from catalog.models import Tool
 from core.services import (
     get_latest_items,
     get_public_inventory,
-    related_usecases,
+    page_suggestions,
     to_teaser_item,
 )
 from usecases.models import UseCase
@@ -91,8 +92,10 @@ class PublicSurfacesDuringReviewTests(TestCase):
         other = make_usecase(slug="surface-other", title="Other Live", author=self.author)
         publish(other, self.author)
 
-        related = related_usecases(UseCase.objects.get(pk=other.pk), limit=6, language_code="en")
-        items = [to_teaser_item(u, "usecase", language_code="en") for u in related]
+        tool = Tool.objects.create(slug="shared-by-both")
+        for usecase in (other, self.usecase):
+            UseCase.objects.filter(pk=usecase.pk).update(live_structure={"tools": [tool.pk]})
+        items = page_suggestions(UseCase.objects.get(pk=other.pk), "en")["similar"]
         titles = [i["title"] for i in items]
         self.assertIn(LIVE_TITLE, titles)
         self.assertNotIn(DRAFT_TITLE, titles)
@@ -143,10 +146,11 @@ class NeverPublishedDraftIsInvisibleEverywhereTests(TestCase):
         self.assertNotIn(self.DRAFT_ONLY_TITLE, titles)
 
     def test_absent_from_related_content(self):
-        related = related_usecases(
-            UseCase.objects.get(pk=self.published.pk), limit=6, language_code="en"
-        )
-        self.assertNotIn(self.draft.pk, [u.pk for u in related])
+        tool = Tool.objects.create(slug="shared-by-both")
+        self.published.tools.add(tool)
+        self.draft.tools.add(tool)
+        related = page_suggestions(UseCase.objects.get(pk=self.published.pk), "en")["similar"]
+        self.assertNotIn(self.DRAFT_ONLY_TITLE, [item["title"] for item in related])
 
     def test_absent_from_the_sitemap(self):
         xml = self.client.get("/en/sitemap.xml").content.decode()

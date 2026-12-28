@@ -15,7 +15,7 @@ from core.seo.utils import (
     localized_alternates,
     seo_description,
 )
-from core.services import related_prompts, to_teaser_item
+from core.services import page_suggestions
 from core.views import SeoMixin
 
 from .live_author import resolve_prompt_live_author_display_name
@@ -176,8 +176,7 @@ class PromptDetailView(SeoMixin, DetailView):
         # Membership is the published one, see core.live_structure.
         ctx["tools"] = public_tools(obj)
 
-        rel_qs = related_prompts(obj, limit=3, language_code=lang)
-        ctx["more"] = [to_teaser_item(p, "prompt") for p in rel_qs]
+        ctx.update(page_suggestions(obj, lang))
 
         # The published slug; the preview of a draft has no private copy.
         slug = self.kwargs["slug"]

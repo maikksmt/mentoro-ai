@@ -41,15 +41,13 @@
             </section>
         {% endif %}
 
-        {% if similar %}
-            <section class="detail-section">
-                <h2 class="section-title">{% trans "Similar use cases" %}</h2>
-                <div class="card-grid">
-                    {% for item in similar %}
-                        {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.badge|lower date=item.date intro=item.teaser tools=None %}
-                    {% endfor %}
-                </div>
-            </section>
+        {% if categories %}
+            <p class="flex flex-wrap gap-2 pt-4">{% for category in categories %}<a href="{% url 'catalog:list' %}?category={{ category.slug|urlencode }}" class="tag-link">{% blocktrans with name=category.name %}All tools: {{ name }}{% endblocktrans %}</a>{% endfor %}</p>
         {% endif %}
+
+        {% trans "Goes well with this" as connected_heading %}
+        {% include "partials/_page_cards.html" with items=connected heading=connected_heading %}
+        {% trans "Similar practical examples" as similar_heading %}
+        {% include "partials/_page_cards.html" with items=similar heading=similar_heading %}
     </div>
 {% endblock %}

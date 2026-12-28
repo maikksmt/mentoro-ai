@@ -82,7 +82,7 @@ class ContentFilter:
             status=pick("status", STATUSES),
             q=data.get("q", "").replace("\x00", "").strip()[:100],
             language=pick("language", [f"no-{code}" for code in CONTENT_LANGUAGES]),
-            online=pick("online", ("yes", "changes", "no")),
+            online=pick("online", ("yes", "changes", "no", "planned")),
             sort=pick("sort", SORTS, "updated"),
             # Only admins have anything but their own content to look at.
             scope=pick("scope", ("mine", "all"), "mine") if actor.is_admin else "mine",
@@ -137,7 +137,9 @@ def _filtered(actor: EditorialActor, spec: ContentType, filters: ContentFilter):
         queryset = queryset.exclude(Exists(translations.filter(language_code=code)))
     if filters.online:
         online = model._default_manager.visible_on_site().order_by().values("pk")
-        if filters.online == "no":
+        if filters.online == "planned":
+            queryset = queryset.filter(publish_at__isnull=False)
+        elif filters.online == "no":
             queryset = queryset.exclude(pk__in=online)
         else:
             queryset = queryset.filter(pk__in=online)

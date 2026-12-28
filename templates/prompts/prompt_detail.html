@@ -54,15 +54,9 @@
             </section>
         {% endif %}
 
-        {% if more %}
-            <section class="detail-section">
-                <h2 class="section-title">{% trans "More Prompts" %}</h2>
-                <div class="card-grid">
-                    {% for item in more %}
-                        {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.badge|lower date=item.date intro=item.teaser tools=None %}
-                    {% endfor %}
-                </div>
-            </section>
-        {% endif %}
+        {% trans "Goes well with this" as connected_heading %}
+        {% include "partials/_page_cards.html" with items=connected heading=connected_heading %}
+        {% trans "Similar prompts" as similar_heading %}
+        {% include "partials/_page_cards.html" with items=similar heading=similar_heading %}
     </div>
 {% endblock %}
