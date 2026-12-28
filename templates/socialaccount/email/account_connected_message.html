@@ -1,0 +1,8 @@
+{% extends "account/email/base_notification.html" %}
+{% load i18n %}
+
+{% block heading %}{% trans "A sign-in service was connected" %}{% endblock %}
+
+{% block notification_message %}{% blocktrans with service=provider.name trimmed asvar text %}
+    {{ service }} is now connected to your MentoroAI account. You can use it to sign in.
+{% endblocktrans %}{% include "emails/components/text.html" %}{% endblock %}

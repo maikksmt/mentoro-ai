@@ -181,6 +181,11 @@ loading.
 Motion is limited to 150 to 300 ms for things that open, move or leave, and
 switched off with `prefers-reduced-motion`.
 
+## E-mails
+
+Same colours and tone, but their own templates, because mail clients support little
+CSS: `docs/EMAIL_SYSTEM.md`.
+
 ## Do's and Don'ts
 
 ### Do:

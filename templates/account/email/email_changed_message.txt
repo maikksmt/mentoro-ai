@@ -1,0 +1,8 @@
+{% extends "account/email/base_notification.txt" %}
+{% load i18n %}
+
+{% block heading %}{% trans "Your email address was changed" %}{% endblock %}
+
+{% block notification_message %}{% blocktrans trimmed %}
+    The email address of your MentoroAI account was changed from {{ from_email }} to {{ to_email }}.
+{% endblocktrans %}{% endblock %}

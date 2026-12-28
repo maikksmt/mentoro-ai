@@ -1,0 +1,17 @@
+{% extends "emails/base.txt" %}
+{% load i18n emails %}
+
+{% block heading %}{% trans "Confirm your email address" %}{% endblock %}
+
+{% block content %}{% block introduction %}{% blocktrans trimmed %}
+    Please confirm that {{ email }} is your email address. Then you can use it with your MentoroAI account.
+{% endblocktrans %}{% endblock %}
+
+{% trans "Confirm email address" %}:
+{{ activate_url }}
+
+{% link_lifetime "email_confirmation" as lifetime %}{% blocktrans trimmed %}
+    The link is valid for {{ lifetime }}.
+{% endblocktrans %}
+
+{% trans "If you did not request this, you can ignore this email. Without your confirmation the address will not be used." %}{% endblock %}

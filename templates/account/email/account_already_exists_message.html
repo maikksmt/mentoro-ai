@@ -1,0 +1,15 @@
+{% extends "emails/base.html" %}
+{% load i18n %}
+
+{% block preheader %}{% trans "You can sign in with your existing account." %}{% endblock %}
+
+{% block heading %}{% trans "You already have an account" %}{% endblock %}
+
+{% block content %}
+{% blocktrans trimmed asvar text %}
+    Someone tried to sign up at MentoroAI with {{ email }}. You already have an account with this email address.
+{% endblocktrans %}{% include "emails/components/text.html" %}
+{% trans "If you no longer know your password, you can choose a new one." as text %}{% include "emails/components/text.html" %}
+{% trans "Reset password" as label %}{% include "emails/components/action.html" with url=password_reset_url %}
+{% trans "If this was not you, you can ignore this email. Nothing has changed in your account." as text %}{% include "emails/components/note.html" %}
+{% endblock %}

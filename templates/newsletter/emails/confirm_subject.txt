@@ -1,1 +1,1 @@
-{% load i18n %}{% blocktrans %}Confirm your MentoroAI newsletter subscription{% endblocktrans %}
+{% load i18n %}{% autoescape off %}{% trans "Confirm your newsletter subscription" %}{% endautoescape %}

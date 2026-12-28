@@ -1,0 +1,80 @@
+{% load i18n emails %}{% get_current_language as LANGUAGE_CODE %}{% comment %}
+Frame of every HTML e-mail to users. Colours are those of assets/css/input.css
+as hex values, because mail clients know neither variables nor oklch().
+Everything essential is inline; <style> only adds dark mode and small screens.
+Blocks: preheader, heading, content, closing, footer_note. See docs/EMAIL_SYSTEM.md.
+{% endcomment %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="ltr" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="supported-color-schemes" content="light dark">
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+    <title>MentoroAI</title>
+    <!--[if mso]><style>body, table, td, h1, p, a { font-family: Arial, sans-serif !important; }</style><![endif]-->
+    <style>
+        :root { color-scheme: light dark; supported-color-schemes: light dark; }
+        @media (max-width: 480px) {
+            .m-page { padding: 16px 8px !important; }
+            .m-card { padding: 24px 20px !important; }
+            .m-side { padding-left: 20px !important; padding-right: 20px !important; }
+            .m-heading { font-size: 22px !important; }
+            .m-row td { display: block !important; width: auto !important; }
+            .m-row td + td { padding-top: 0 !important; }
+        }
+        @media (prefers-color-scheme: dark) {
+            .m-bg { background-color: #17191f !important; }
+            .m-card { background-color: #21242b !important; border-color: #3c4048 !important; }
+            .m-text { color: #dcdee2 !important; }
+            .m-muted { color: #b4b8c0 !important; }
+            .m-link { color: #5bb4f3 !important; }
+            .m-box { background-color: #17191f !important; border-color: #3c4048 !important; }
+            .m-button { background-color: #5bb4f3 !important; }
+            .m-button a { color: #000f20 !important; }
+        }
+        /* Outlook apps mark their dark mode with this attribute. */
+        [data-ogsc] .m-text { color: #dcdee2 !important; }
+        [data-ogsc] .m-muted { color: #b4b8c0 !important; }
+        [data-ogsc] .m-link { color: #5bb4f3 !important; }
+        [data-ogsb] .m-button { background-color: #5bb4f3 !important; }
+        [data-ogsc] .m-button a { color: #000f20 !important; }
+    </style>
+</head>
+<body class="m-bg" style="margin:0;padding:0;background-color:#f3f4f7;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">{% block preheader %}{% endblock %}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f4f7" class="m-bg" style="background-color:#f3f4f7;">
+    <tr>
+        <td align="center" class="m-page" style="padding:32px 16px;">
+            <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
+                <tr>
+                    <td class="m-side" align="left" style="padding:0 32px 16px;">
+                        <a href="{% site_link "content:home" %}" class="m-text" style="color:#181a2a;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:22px;line-height:32px;font-weight:700;letter-spacing:-0.02em;text-decoration:none;">MentoroAI</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="m-card" align="left" bgcolor="#ffffff" style="padding:32px;background-color:#ffffff;border:1px solid #d7dbe1;border-radius:12px;">
+                        <h1 class="m-text m-heading" style="margin:0 0 20px;color:#181a2a;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:24px;line-height:1.3;font-weight:700;">{% block heading %}{% endblock %}</h1>
+                        {% trans "Hello," as text %}{% include "emails/components/text.html" %}
+                        {% block content %}{% endblock %}
+                        {% block closing %}<p class="m-text" style="margin:24px 0 0;color:#181a2a;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;">{% trans "Kind regards" %}<br>MentoroAI</p>{% endblock %}
+                    </td>
+                </tr>
+                <tr>
+                    <td class="m-side m-muted" align="left" style="padding:20px 32px 0;color:#4b5160;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.6;">
+                        {% block footer_note %}{% trans "This email was sent automatically by MentoroAI." %}{% endblock %}
+                        <br>
+                        {% trans "Website" as label %}{% site_link "content:home" as url %}{% include "emails/components/footer_link.html" %}
+                        &nbsp;{% trans "Legal Notice" as label %}{% site_link "legal:legal-notice" as url %}{% include "emails/components/footer_link.html" %}
+                        &nbsp;{% trans "Privacy Policy" as label %}{% site_link "legal:privacy" as url %}{% include "emails/components/footer_link.html" %}
+                        &nbsp;{% trans "Contact" as label %}{% contact_email as address %}{% include "emails/components/footer_link.html" with url="mailto:"|add:address %}
+                    </td>
+                </tr>
+            </table>
+            <!--[if mso]></td></tr></table><![endif]-->
+        </td>
+    </tr>
+</table>
+</body>
+</html>

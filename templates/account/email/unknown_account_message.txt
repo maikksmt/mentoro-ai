@@ -1,0 +1,15 @@
+{% extends "emails/base.txt" %}
+{% load i18n %}
+
+{% block heading %}{% trans "No account found" %}{% endblock %}
+
+{% block content %}{% blocktrans trimmed %}
+    Someone tried to use {{ email }} to access a MentoroAI account. There is no account with this email address.
+{% endblocktrans %}
+
+{% trans "If this was you, you may have signed up with a different address. Try that one instead." %}{% if ACCOUNT_SIGNUP_ENABLED %}
+
+{% trans "You can also create a new account:" %}
+{{ signup_url }}{% endif %}
+
+{% trans "If this was not you, you can ignore this email." %}{% endblock %}
