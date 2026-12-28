@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:59+0100\n"
+"POT-Creation-Date: 2026-12-28 19:10+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -296,6 +296,18 @@ msgstr "Quelle %(number)s: %(authors)s"
 #: content/templatetags/ai_history.py:101
 msgid "Turning point:"
 msgstr "Wendepunkt:"
+
+#: content/views/about.py:21
+msgid "About MentoroAI: how our content is made"
+msgstr "Über MentoroAI: So entstehen unsere Inhalte"
+
+#: content/views/about.py:23
+msgid ""
+"How texts on MentoroAI are written and checked, what AI does in the process, "
+"how tools are selected and who pays for entries: nobody."
+msgstr ""
+"Wie Texte auf MentoroAI entstehen und geprüft werden, wobei KI hilft, wie "
+"wir Tools auswählen und warum kein Anbieter für einen Eintrag bezahlt."
 
 #: content/views/ai_history.py:63
 msgid "The History of Artificial Intelligence – From Its Foundations to 2026"
@@ -740,7 +752,7 @@ msgstr ""
 "Prompt-Vorlagen, Tool-Übersichten und ein verständliches Glossar, damit du "
 "produktiv mit modernen KI-Technologien arbeitest."
 
-#: core/seo/schema.py:63 templates/partials/breadcrumbs.html:4
+#: core/seo/schema.py:64 templates/partials/breadcrumbs.html:4
 msgid "Start"
 msgstr "Start"
 
@@ -888,7 +900,7 @@ msgstr "Ungültige Anfrage."
 msgid "Reason (optional)"
 msgstr "Grund (optional)"
 
-#: newsletter/views.py:25 templates/base.html:280
+#: newsletter/views.py:25 templates/base.html:281
 msgid "Newsletter"
 msgstr "Newsletter"
 
@@ -3130,36 +3142,40 @@ msgstr "Kategorien durchsuchen"
 msgid "Start here"
 msgstr "Hier starten"
 
-#: templates/base.html:266
+#: templates/base.html:261 templates/content/about.html:7
+msgid "About MentoroAI"
+msgstr "Über MentoroAI"
+
+#: templates/base.html:267
 msgid "Legal"
 msgstr "Rechtliches"
 
-#: templates/base.html:268
+#: templates/base.html:269
 msgid "Legal notice"
 msgstr "Impressum"
 
-#: templates/base.html:269 templates/base.html:293
+#: templates/base.html:270 templates/base.html:294
 #: templates/prompt_studio/workspace.html:111
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 
-#: templates/base.html:271
+#: templates/base.html:272
 msgid "Cookie-Settings"
 msgstr "Cookie-Einstellungen"
 
-#: templates/base.html:272 templates/legal/terms_of_use.html:6
+#: templates/base.html:273 templates/legal/terms_of_use.html:6
 msgid "Terms of Use"
 msgstr "Nutzungsbedingungen"
 
-#: templates/base.html:273 templates/partials/_seo_meta.html:25
+#: templates/base.html:274 templates/partials/_seo_meta.html:25
 msgid "Copyright"
 msgstr "Urheberrecht"
 
-#: templates/base.html:283
+#: templates/base.html:284
 msgid "MentoroAI on GitHub"
 msgstr "MentoroAI auf GitHub"
 
-#: templates/base.html:289
+#: templates/base.html:290
 msgid ""
 "\n"
 "                    We only use your data to run MentoroAI and improve our "
@@ -3170,12 +3186,12 @@ msgstr ""
 "Wir verwenden deine Daten nur, um MentoroAI auszuführen und unsere Inhalte "
 "zu verbessern. Ausführliche Informationen findest du in unserer"
 
-#: templates/base.html:299
+#: templates/base.html:300
 #, python-format
 msgid "Made with %(heart)s for coding"
 msgstr "Mit %(heart)s fürs Coden gemacht"
 
-#: templates/base.html:318 templates/partials/features_open.html:91
+#: templates/base.html:319 templates/partials/features_open.html:91
 #: templates/partials/features_open.html:96
 #: templates/studio/partials/dialogs.html:11
 #: templates/studio/partials/dialogs.html:18
@@ -3310,6 +3326,111 @@ msgstr ""
 #: templates/compare/gone.html:16 templates/content/what-to-find.html:133
 msgid "Open the Prompt Studio"
 msgstr "Prompt Studio öffnen"
+
+#: templates/content/about.html:8
+msgid ""
+"MentoroAI explains artificial intelligence in plain language, for people "
+"without technical knowledge too. All content is free and available in "
+"English and German."
+msgstr ""
+"MentoroAI erklärt künstliche Intelligenz verständlich, auch für Menschen "
+"ohne technisches Vorwissen. Alle Inhalte sind kostenlos und auf Deutsch und "
+"Englisch verfügbar."
+
+#: templates/content/about.html:12
+msgid "How our texts are made"
+msgstr "Wie unsere Texte entstehen"
+
+#: templates/content/about.html:13
+msgid ""
+"Our authors write the texts on MentoroAI. Editors review and approve them, "
+"and they write texts themselves too."
+msgstr ""
+"Die Texte auf MentoroAI schreiben unsere Autoren. Editoren prüfen sie und "
+"geben sie frei, und sie schreiben auch selbst Texte."
+
+#: templates/content/about.html:15
+msgid "AI helps with research, writing and translation."
+msgstr "KI hilft beim Recherchieren, Schreiben und Übersetzen."
+
+#: templates/content/about.html:16
+msgid "A person checks every guide and approves it before it is published."
+msgstr ""
+"Ein Mensch prüft jeden Leitfaden und gibt ihn vor der Veröffentlichung frei."
+
+#: templates/content/about.html:17
+msgid "We back up figures and disputed statements with sources."
+msgstr "Zahlen und strittige Aussagen belegen wir mit Quellen."
+
+#: templates/content/about.html:20
+msgid "How we select and assess tools"
+msgstr "Wie wir Tools auswählen und bewerten"
+
+#: templates/content/about.html:21
+msgid ""
+"We include tools that are useful in everyday life or at work, whether for "
+"beginners, advanced users or professionals. That includes tools for special "
+"purposes and use cases."
+msgstr ""
+"Wir nehmen Tools auf, die im Alltag oder Beruf nützlich sind, ob für "
+"Einsteiger, Fortgeschrittene oder Profis. Dazu gehören auch Tools für "
+"spezielle Einsatzzwecke und Anwendungsfälle."
+
+#: templates/content/about.html:23
+msgid "We look at ease of use, price, data protection and available languages."
+msgstr "Wir achten auf Bedienung, Preis, Datenschutz und verfügbare Sprachen."
+
+#: templates/content/about.html:24
+msgid ""
+"The descriptions are based on information from the providers and on research."
+msgstr "Die Beschreibungen beruhen auf Herstellerangaben und Recherche."
+
+#: templates/content/about.html:25
+msgid "We regularly check whether the entries are up to date."
+msgstr "Wir prüfen die Einträge regelmäßig auf Aktualität."
+
+#: templates/content/about.html:27 templates/content/what-to-find.html:198
+msgid "Explore Tools"
+msgstr "Tools erkunden"
+
+#: templates/content/about.html:29
+msgid "Independence"
+msgstr "Unabhängigkeit"
+
+#: templates/content/about.html:30
+msgid ""
+"No provider pays for an entry or an assessment. There are currently no "
+"affiliate links on MentoroAI. If that changes, we will mark them."
+msgstr ""
+"Kein Anbieter bezahlt für einen Eintrag oder eine Bewertung. Aktuell gibt es "
+"auf MentoroAI keine Affiliate-Links. Sollte sich das ändern, kennzeichnen "
+"wir sie."
+
+#: templates/content/about.html:32
+msgid "Found a mistake?"
+msgstr "Fehler gefunden?"
+
+#: templates/content/about.html:33
+#, python-format
+msgid ""
+"We correct mistakes. Please write to <a href=\"mailto:%(email)s\">%(email)s</"
+"a> and tell us which page it is about."
+msgstr ""
+"Fehler korrigieren wir. Schreib uns gern an <a href=\"mailto:"
+"%(email)s\">%(email)s</a> und nenne die Seite, um die es geht."
+
+#: templates/content/about.html:35
+msgid "Who is behind MentoroAI"
+msgstr "Wer hinter MentoroAI steht"
+
+#: templates/content/about.html:36
+#, python-format
+msgid ""
+"The <a href=\"%(legal_notice_url)s\">legal notice</a> names who runs "
+"MentoroAI and is responsible for its content."
+msgstr ""
+"Wer MentoroAI betreibt und für die Inhalte verantwortlich ist, steht im <a "
+"href=\"%(legal_notice_url)s\">Impressum</a>."
 
 #: templates/content/ai_history/_credit.html:1
 msgid "Image:"
@@ -4734,10 +4855,6 @@ msgstr ""
 "\n"
 "ChatGPT – ein Sprachmodell von OpenAI für die Textgenerierung, ideal für die "
 "Erstellung von Ideen, Entwürfen und Analysen."
-
-#: templates/content/what-to-find.html:198
-msgid "Explore Tools"
-msgstr "Tools erkunden"
 
 #: templates/emails/base.html:59 templates/emails/base.txt:5
 msgid "Hello,"
@@ -8973,9 +9090,6 @@ msgstr ""
 
 #~ msgid "Login for MentoroAI."
 #~ msgstr "Anmeldung bei MentoroAI."
-
-#~ msgid "Logout for MentoroAI."
-#~ msgstr "Abmeldung von MentoroAI."
 
 #~ msgid "Reset your password."
 #~ msgstr "Setze dein Passwort zurück."

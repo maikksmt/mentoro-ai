@@ -10,6 +10,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- "About MentoroAI" at `/de/about/` and `/en/about/`: how texts are made and what AI
+  does, how tools are selected, independence and where to report mistakes
 - rules for search engines and AI search, a table of crawlers and a catalogue of
   questions for checking visibility (`docs/SEO_GEO.md`)
 - `seo_check`, a command that checks every address of the sitemaps, and the same

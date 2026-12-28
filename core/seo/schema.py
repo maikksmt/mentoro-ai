@@ -48,6 +48,7 @@ def site_graph(crumbs: Iterable[tuple[str, str]] | None = None) -> dict[str, Any
                 "height": 180,
             },
             "email": settings.SITE_CONTACT_EMAIL,
+            "publishingPrinciples": absolute_url(reverse("about")),
             "sameAs": [settings.SITE_REPOSITORY_URL],
         },
         {
@@ -123,4 +124,19 @@ def collection(
         "inLanguage": language,
         "isPartOf": website(),
         **({"mainEntity": {"@type": "ItemList", "itemListElement": listed}} if listed else {}),
+    }
+
+
+def about(*, title: str, description: str, url: str, language: str) -> dict[str, Any]:
+    """The page about the publisher itself."""
+    return {
+        "@context": CONTEXT,
+        "@type": "AboutPage",
+        "@id": f"{url}#webpage",
+        "name": title,
+        "description": description,
+        "url": url,
+        "inLanguage": language,
+        "isPartOf": website(),
+        "mainEntity": publisher(),
     }

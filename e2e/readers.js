@@ -8,7 +8,7 @@ const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
 const PAGES = [
     '/de/', '/en/', '/de/guides/', '/de/prompts/', '/de/catalog/', '/de/catalog/chatgpt/', '/de/usecases/', '/de/prompt-studio/',
     '/de/prompts/?tool=chatgpt', '/de/prompts/besprechung-vorbereiten-de/', '/de/guides/ki-verstehen-und-nutzen-der-einstieg-de/',
-    '/de/guides/alle-gestaltungsblocke-im-einsatz-de/', '/de/glossary/', '/de/search/?q=KI', '/de/what-to-find/',
+    '/de/guides/alle-gestaltungsblocke-im-einsatz-de/', '/de/glossary/', '/de/search/?q=KI', '/de/what-to-find/', '/de/about/',
     '/de/newsletter/', '/accounts/login/', '/de/legal/privacy/',
 ];
 

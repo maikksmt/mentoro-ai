@@ -26,7 +26,7 @@ from prompts.models import Prompt
 from usecases.models import UseCase
 
 SITE = settings.SITE_URL.rstrip("/")
-OVERVIEWS = ("", "guides/", "glossary/", "catalog/", "usecases/", "prompts/", "prompt-studio/", "ai-history/", "what-to-find/")
+OVERVIEWS = ("", "guides/", "glossary/", "catalog/", "usecases/", "prompts/", "prompt-studio/", "ai-history/", "what-to-find/", "about/")
 
 
 class Page:

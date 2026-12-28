@@ -65,6 +65,7 @@ identifiers (`/#organization`, `/#website`) to which everything else refers.
 | Guides, use cases, AI history | `Article` | documented |
 | Tools | `WebPage` about a `SoftwareApplication` | none: a rich result needs price and rating |
 | Glossary, terms | `DefinedTermSet`, `DefinedTerm` | none, semantic only |
+| About MentoroAI | `AboutPage` about the `Organization` | none, semantic only |
 | Overviews | `CollectionPage` with `ItemList` | none, semantic only |
 
 - Only what the page shows. No ratings, reviews, qualifications or authors we do not have.
@@ -150,9 +151,11 @@ guides and use cases that use the tool, so assigning tools in the Studio creates
 ### Trust
 
 E-E-A-T describes quality; it is not a score. Shown today: author, dates, sources of the AI
-history, legal notice, contact, open source. Missing, because only the owner can supply the
-facts: a page about the people behind MentoroAI, editorial rules including the use of AI, a way
-to report mistakes, and the criteria behind tool ratings.
+history, legal notice, contact, open source, and the page "About MentoroAI" (`/de/about/`,
+`/en/about/`): how texts are made and what AI does, how tools are selected, independence and
+where to report mistakes. Every sentence there is a public promise. Maik confirmed them on
+28 December 2026. Change one only with the owner's word, and change it as soon as it stops being
+true, for example before the first affiliate link goes online.
 
 ## 4. Speed
 

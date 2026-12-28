@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+    <article class="max-w-3xl mx-auto">
+        <header class="mb-6 mt-2">
+            <h1 class="page-title">{% trans "About MentoroAI" %}</h1>
+            <p class="page-lead mt-3 text-base-content/85">{% trans "MentoroAI explains artificial intelligence in plain language, for people without technical knowledge too. All content is free and available in English and German." %}</p>
+        </header>
+
+        <div class="prose max-w-none">
+            <h2 id="content-rules">{% trans "How our texts are made" %}</h2>
+            <p>{% trans "Our authors write the texts on MentoroAI. Editors review and approve them, and they write texts themselves too." %}</p>
+            <ul>
+                <li>{% trans "AI helps with research, writing and translation." %}</li>
+                <li>{% trans "A person checks every guide and approves it before it is published." %}</li>
+                <li>{% trans "We back up figures and disputed statements with sources." %}</li>
+            </ul>
+
+            <h2 id="tool-rules">{% trans "How we select and assess tools" %}</h2>
+            <p>{% trans "We include tools that are useful in everyday life or at work, whether for beginners, advanced users or professionals. That includes tools for special purposes and use cases." %}</p>
+            <ul>
+                <li>{% trans "We look at ease of use, price, data protection and available languages." %}</li>
+                <li>{% trans "The descriptions are based on information from the providers and on research." %}</li>
+                <li>{% trans "We regularly check whether the entries are up to date." %}</li>
+            </ul>
+            <p><a href="{% url 'catalog:list' %}">{% trans "Explore Tools" %}</a></p>
+
+            <h2 id="independence">{% trans "Independence" %}</h2>
+            <p>{% trans "No provider pays for an entry or an assessment. There are currently no affiliate links on MentoroAI. If that changes, we will mark them." %}</p>
+
+            <h2 id="corrections">{% trans "Found a mistake?" %}</h2>
+            <p>{% blocktrans trimmed with email=contact_email %}We correct mistakes. Please write to <a href="mailto:{{ email }}">{{ email }}</a> and tell us which page it is about.{% endblocktrans %}</p>
+
+            <h2 id="publisher">{% trans "Who is behind MentoroAI" %}</h2>
+            <p>{% url 'legal:legal-notice' as legal_notice_url %}{% blocktrans trimmed %}The <a href="{{ legal_notice_url }}">legal notice</a> names who runs MentoroAI and is responsible for its content.{% endblocktrans %}</p>
+        </div>
+    </article>
+{% endblock %}
