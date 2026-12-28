@@ -18,6 +18,12 @@ django-admin compilemessages
 
 ---
 
+## E-Mails
+
+- `python manage.py preview_emails` – Schreibt alle E-Mails an Nutzer nach `email-previews/`, ohne etwas zu senden, siehe `docs/EMAIL_SYSTEM.md`.
+
+---
+
 ## Django Checks
 
 - `make check` – Allgemeine Projekt-Checks.

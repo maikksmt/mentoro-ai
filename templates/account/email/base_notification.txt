@@ -1,0 +1,15 @@
+{% extends "emails/base.txt" %}
+{% load i18n emails %}
+
+{% block content %}{% block notification_message %}{% endblock %}
+
+{% trans "Time" %}: {% moment timestamp %}
+{% trans "IP address" %}: {{ ip }}
+{% trans "Browser" %}: {{ user_agent }}
+
+{% contact_email as address %}{% blocktrans trimmed %}
+    If this was you, there is nothing to do. If not, reset your password right away and write to us at {{ address }}.
+{% endblocktrans %}
+
+{% trans "Reset password" %}:
+{% site_link "account_reset_password" %}{% endblock %}

@@ -1,0 +1,51 @@
+{# Local page written by "manage.py preview_emails". No view uses it. #}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MentoroAI: e-mail previews</title>
+    <style>
+        body { margin: 0; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; color: #181a2a; background: #fff; }
+        form { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: end; }
+        label { display: grid; font-size: .875rem; }
+        select { font: inherit; padding: .4rem; }
+        iframe { border: 1px solid #d7dbe1; height: 900px; max-width: 100%; }
+        pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 45rem; padding: 1rem; border: 1px solid #d7dbe1; }
+    </style>
+</head>
+<body>
+<h1>E-mail previews</h1>
+<p>Made-up data, nothing was sent. Dark mode follows the setting of the browser or system.</p>
+<form>
+    <label>E-mail
+        <select id="mail">{% for preview in previews %}
+            <option value="{{ forloop.counter0 }}">{{ preview.language }}: {{ preview.name }}</option>{% endfor %}
+        </select>
+    </label>
+    <label>Width
+        <select id="width">
+            <option>320</option><option>375</option><option>768</option><option selected>1100</option>
+        </select>
+    </label>
+</form>
+<h2 id="subject"></h2>
+<iframe id="html" title="HTML version"></iframe>
+<h2>Plain text</h2>
+<pre id="text"></pre>
+{{ previews|json_script:"previews" }}
+<script>
+    const previews = JSON.parse(document.getElementById("previews").textContent);
+    const [mail, width, frame] = ["mail", "width", "html"].map((id) => document.getElementById(id));
+    function show() {
+        const preview = previews[mail.value];
+        document.getElementById("subject").textContent = "Subject: " + preview.subject;
+        document.getElementById("text").textContent = preview.text;
+        frame.srcdoc = preview.html;
+    }
+    mail.addEventListener("change", show);
+    width.addEventListener("change", () => { frame.style.width = width.value + "px"; });
+    frame.style.width = width.value + "px";
+    show();
+</script>
+</body>
+</html>

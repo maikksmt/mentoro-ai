@@ -1,0 +1,24 @@
+{% load i18n ai_history %}
+<section class="history-timeline-section" aria-labelledby="timeline">
+    <h2 id="timeline" class="section-title">{% trans "Timeline" %}</h2>
+    <p>{% trans "Every milestone leads to the passage that tells more about it. Highlighted years mark turning points." %}</p>
+    <fieldset class="history-filter">
+        <legend>{% trans "Show" %}</legend>
+        <label><input type="radio" class="radio radio-sm" name="history-line" value="all" checked> {% trans "Everything" %}</label>
+        {% for line, label in lines.items %}
+            <label><input type="radio" class="radio radio-sm" name="history-line" value="{{ line }}"> {{ label }}</label>
+        {% endfor %}
+    </fieldset>
+    <ol class="history-timeline">
+        {% for milestone in milestones %}
+            <li data-line="{{ milestone.line }}"{% if milestone.turning_point %} class="is-turning"{% endif %}>
+                <span class="history-year">{{ milestone.year }}{% if milestone.turning_point %}<span class="sr-only"> ({% trans "turning point" %})</span>{% endif %}</span>
+                <div>
+                    <p class="history-milestone-title"><a href="#{{ milestone.anchor }}">{{ milestone.title }}</a></p>
+                    <p>{{ milestone.text }}{% cite milestone.sources %}</p>
+                    <p class="history-line">{{ milestone.line_label }}</p>
+                </div>
+            </li>
+        {% endfor %}
+    </ol>
+</section>

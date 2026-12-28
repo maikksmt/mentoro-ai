@@ -307,6 +307,9 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 ACCOUNT_SIGNUP_ENABLED = False
 ACCOUNT_ADAPTER = "accounts.adapters.ToggleSignupAccountAdapter"
+# Users recognise the sender by its name (core/emails.py). Without this line
+# allauth puts the name of the Site entry in the database before every subject.
+ACCOUNT_EMAIL_SUBJECT_PREFIX = ""
 
 # Editorial
 AUTHOR_GROUP_NAMES = ["Author"]

@@ -1,11 +1,16 @@
+{% extends "emails/base.txt" %}
 {% load i18n %}
-{% blocktrans with email=subscriber.email %}Hi {{ email }},{% endblocktrans %}
 
-{% blocktrans %}Please confirm your subscription to the MentoroAI newsletter by clicking the link below:{% endblocktrans %}
+{% block heading %}{% trans "Confirm your newsletter subscription" %}{% endblock %}
+
+{% block content %}{% blocktrans trimmed with email=subscriber.email %}
+    You signed up for the MentoroAI newsletter with {{ email }}. We will only send it to you once you have confirmed this.
+{% endblocktrans %}
+
+{% trans "Confirm sign-up" %}:
 {{ confirmation_url }}
 
-{% blocktrans %}If you did not request this email you can safely ignore it.{% endblocktrans %}
+{% trans "If you did not sign up, there is nothing to do. Without your confirmation you will not receive a newsletter." %}
 
-{% blocktrans %}To unsubscribe at any time, visit:{% endblocktrans %}
-{{ unsubscribe_url }}
-
+{% trans "After confirming, you can unsubscribe at any time on our website or, for the next 30 days, with this link:" %}
+{{ unsubscribe_url }}{% endblock %}

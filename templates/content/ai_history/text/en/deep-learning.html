@@ -1,0 +1,33 @@
+{% load ai_history %}
+<p>At the end of September 2012 the results of a competition became known that hardly anyone outside the field was following. Programs had to recognise what could be seen in photos. A team from Toronto was so far ahead that afterwards hardly anyone went on working as before. Over the next four years almost everything changed that computer science thought it knew about seeing, hearing and playing.</p>
+
+<h3 id="deep-learning-imagenet">A collection of images as a wager</h3>
+<p>The story behind it begins with an unpopular idea. While most people were working on better algorithms, Fei-Fei Li was convinced that data was what was missing. Children learn to see because they see countless things. So with her team she built ImageNet, a collection of images ordered by concepts. In 2009 it held 3.2 million images,{% cite "deng2009" %} later more than 14 million.{% cite "russakovsky2015" %}</p>
+{% people "li" %}
+<p>They were labelled by thousands of people through the platform Amazon Mechanical Turk, in many small individual tasks.{% cite "russakovsky2015" %} This work is easily overlooked in the success story of deep learning. Without it the breakthrough would not have happened.</p>
+
+<h3 id="deep-learning-alexnet">AlexNet</h3>
+<p>From 2010 research teams competed every year on a selection of 1,000 image categories. In 2012 Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton entered a deep convolutional network. The correct answer was missing from its five best suggestions for only 15.3 per cent of the images. The second-best team reached 26.2 per cent.{% cite "krizhevsky2012" %}</p>
+{% turning "Old idea, new ingredients" %}
+<p>At its core AlexNet was a descendant of the networks with which LeCun had read postcodes in 1989. What was new was the scale: 60 million weights, a good million training images and two graphics cards of the kind found in gaming computers. Just under a week of training was enough.{% cite "krizhevsky2012" %} It was not a single flash of inspiration that tipped the balance but the meeting of data, hardware and method.</p>
+{% endturning %}
+<p>Toronto was not entirely alone. In Switzerland the group around Dan Cireşan and Jürgen Schmidhuber had already won competitions with deep networks on graphics processors, for example in recognising traffic signs.{% cite "ciresan2012" %} But ImageNet was large and well known enough to change the mind of an entire field.</p>
+
+<h3 id="deep-learning-why">Why it suddenly worked</h3>
+<p><strong>Deep learning</strong> means learning with many layers. With images the first ones respond to edges and colours, the middle ones to shapes and patterns, the last ones to whole objects. Nobody specifies these features; they emerge in training.{% cite "lecun2015" %}</p>
+{% people "hinton" "lecun" "bengio" %}
+<p>A graphics card carries out thousands of simple operations at the same time. That is exactly what a neural network needs. In addition there were tricks that made deep networks more stable. With “dropout”, neurons are switched off at random during training so that the network does not rely on individual features.{% cite "srivastava2014" %} In 2015 a group at Microsoft in Beijing built in shortcuts that let signals skip layers. In this way networks with 152 layers could be trained.{% cite "he2015" %}</p>
+
+<h3 id="deep-learning-language">Hearing, translating, inventing</h3>
+<p>The upheaval did not stop at images. As early as 2012 four competing groups from Toronto, Microsoft, Google and IBM jointly reported that deep networks recognise speech considerably better than previous methods.{% cite "hinton2012" %} In 2013 Tomáš Mikolov and colleagues at Google showed how words become series of numbers whose distances reflect meanings: “king” lies closer to “queen” than to “pumpkin”.{% cite "mikolov2013" %}</p>
+<p>In 2014 a team in Montréal removed a bottleneck in machine translation. Until then a network had to squeeze the whole sentence into a fixed series of numbers. Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio instead let it decide anew for every word which parts of the original to attend to.{% cite "bahdanau2014" %} This <strong>attention</strong> was meant as an addition. Three years later it became the leading actor. From 2016 Google moved its translation service to neural networks.{% cite "wu2016" %}</p>
+<p>In that same year, 2014, networks also learned to produce something new. Ian Goodfellow and his team had two networks compete: one forges images, the other tries to spot forgeries. Both improve in the process.{% cite "goodfellow2014" %} These “generative adversarial networks” shaped image generation in the following years and also supplied the technology for early deepfakes.</p>
+
+<h3 id="deep-learning-alphago">Move 37</h3>
+<p>Go was considered a bastion of human play. There are too many possible moves to calculate them through as in chess. A team at DeepMind in London combined deep networks, reinforcement learning and targeted search. In October 2015 AlphaGo beat the European champion Fan Hui five to nil.{% cite "silver2016" %} In March 2016 in Seoul it defeated Lee Sedol, one of the strongest players in the world, four to one.{% cite "silver2017" %} The 37th move of the second game at first looked like a mistake to experts and turned out to be brilliant.</p>
+<p>AlphaGo was not a pure learning system. It combined the two traditions you know from chapter 2: learned networks suggested promising moves, and a classical search examined them. In 2017 its successor AlphaGo Zero managed without human games and learned only by playing against itself.{% cite "silver2017" %}</p>
+
+<h3 id="deep-learning-limits">The other side</h3>
+<p>With the successes, weaknesses became visible too. In 2013 researchers already showed that tiny changes to an image, invisible to people, are enough to make a network recognise something completely wrong.{% cite "szegedy2013" %} Networks evidently see differently from us. It is also hard to trace why they arrive at a result. What expert systems could at least do, namely show their rules, had been lost.</p>
+<p>And the balance of power shifted. Large data sets and many graphics cards were mainly in the hands of technology corporations. Leading minds moved from the universities to their laboratories. A move in a game, a translation service, a photo search: basic research had become a business.</p>
+{% graphic "two-lines" %}

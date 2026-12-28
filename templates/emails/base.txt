@@ -1,0 +1,17 @@
+{% load i18n emails %}{% autoescape off %}MentoroAI
+
+{% block heading %}{% endblock %}
+
+{% trans "Hello," %}
+
+{% block content %}{% endblock %}
+
+{% block closing %}{% trans "Kind regards" %}
+MentoroAI{% endblock %}
+
+---
+{% block footer_note %}{% trans "This email was sent automatically by MentoroAI." %}{% endblock %}
+{% trans "Website" %}: {% site_link "content:home" %}
+{% trans "Legal Notice" %}: {% site_link "legal:legal-notice" %}
+{% trans "Privacy Policy" %}: {% site_link "legal:privacy" %}
+{% trans "Contact" %}: {% contact_email %}{% endautoescape %}

@@ -1,0 +1,28 @@
+{% load ai_history %}
+<p>In the 1960s the young field of AI received money, computers and attention. Above all the US research agency ARPA, later DARPA, funded large laboratories and gave them a great deal of freedom. Programs appeared that held conversations, stacked toy blocks and drove through rooms. And it became clear how long the road from the toy block to the world was.</p>
+
+<h3 id="hopes-and-limits-eliza">ELIZA listens</h3>
+<p>At MIT Joseph Weizenbaum wrote a program that held conversations in English. ELIZA looked for keywords in every input, rearranged the sentence according to fixed patterns and returned it as a question. In its best-known role it imitated a psychotherapist. The trick was well chosen, because in such a conversation a question in reply seems clever even when the machine knows nothing.{% cite "weizenbaum1966" %}</p>
+{% graphic "eliza" %}
+{% people "weizenbaum" %}
+<p>Weizenbaum wanted to show how superficial such a conversation can be. Many who wrote with ELIZA inferred understanding all the same. In his paper of 1966 he already warned how easily the impression of understanding can be created and maintained. The developer later became one of the best-known critics of his field. The tendency to ascribe human understanding to machines is now called the <strong>ELIZA effect</strong>.</p>
+
+<h3 id="hopes-and-limits-language">Language is more than words</h3>
+<p>Expectations were especially high for machine translation, which was meant to open up Russian technical texts in the middle of the Cold War. In 1966 a committee of the US National Academy of Sciences took stock in the ALPAC report: machine translation was slower, less accurate and more expensive than human work.{% cite "alpac1966" %} Funding in the United States largely collapsed.</p>
+{% people "spaerck-jones" %}
+<p>Karen Spärck Jones in Cambridge took another, quieter path. She did not ask what a word means but how rare it is. In 1972 she showed that rare words reveal more than frequent ones when searching for documents.{% cite "spaerckjones1972" %} Her measure, “inverse document frequency”, became a basic building block of search engines. Statistics instead of understanding: this idea was later to change all of language processing.</p>
+
+<h3 id="hopes-and-limits-robots">Blocks, rooms, plans</h3>
+<p>Terry Winograd's program SHRDLU understood instructions such as “Pick up a big red block”, carried them out and answered follow-up questions.{% cite "winograd1972" %} It understood them, however, only because its world consisted of a few blocks on a simulated table. Every object and every relation had been described in advance.</p>
+<p>From 1966 to 1972 the robot Shakey at the Stanford Research Institute ventured into a real environment. It perceived rooms with a camera, planned routes and pushed boxes.{% cite "sri-shakey" %} Its rooms had been carefully prepared, and it needed a long time for simple tasks. What has lasted are above all its methods. The planner STRIPS breaks a goal down into steps with preconditions and effects.{% cite "fikes1971" %} The search method A* finds shortest paths and is still used when navigation systems or computer games work out routes.{% cite "hart1968" %}</p>
+
+<h3 id="hopes-and-limits-perceptrons">The limits of the perceptron</h3>
+<p>In 1969 Marvin Minsky and Seymour Papert published the book “Perceptrons”. They proved that a network with only one learning layer cannot, as a matter of principle, capture certain simple patterns.{% cite "minsky1969" %} A well-known example is “either or”: the output should be true exactly when one of two inputs is true, but not both.</p>
+<p>Several layers solve the problem, but at the time no convincing way of training them was known. The book was often read as a death sentence for neural networks. Historians of science take a more differentiated view: the retreat also had to do with the fact that symbolic AI shaped funding and institutes.{% cite "olazaran1996" %} Research on networks never stopped entirely.</p>
+
+<h3 id="hopes-and-limits-winter">The first AI winter</h3>
+<p>In 1973 a report by the mathematician James Lighthill appeared in Britain. He charged the field with failing to keep its promises and named a central reason: the <strong>combinatorial explosion</strong>. What works in a world of ten blocks fails in the real world, because the number of possibilities leaps upwards with every additional object.{% cite "lighthill1973" %} British funding was then cut heavily. In the United States, too, money became scarcer and more closely tied to specific purposes.{% cite "toosi2021" %}</p>
+{% turning "Why it turned cold" %}
+<p>The “AI winter” did not have one cause but several that reinforced each other. Computers were too slow and their memories tiny. Everyday knowledge that every child has could not simply be written down. And the promises had been so great that real progress looked like failure.{% cite "toosi2021" %}</p>
+{% endturning %}
+<p>The disappointment led to a new strategy. If general intelligence could not be built, then perhaps the skill of individual experts could. That is where the next chapter begins.</p>

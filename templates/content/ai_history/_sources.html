@@ -1,0 +1,23 @@
+{% load i18n ai_history %}
+<section class="history-sources" aria-labelledby="sources">
+    <h2 id="sources" class="section-title">{% trans "Sources" %}</h2>
+    <p>{% trans "Original works come first. Where a company reports on itself, or where the assessment comes from a third party, this is noted." %} {% trans "All links retrieved on" %} <time datetime="{{ research_date|date:"Y-m-d" }}">{{ research_date|date:"DATE_FORMAT" }}</time>.</p>
+    {% for entry in chapters %}
+        <h3>{{ entry.chapter.number }}. {{ entry.chapter.title }}</h3>
+        <ol>
+            {% for source in entry.sources %}
+                <li id="source-{{ source.id }}" value="{{ source.id|source_number }}">{{ source.authors }}: <a href="{{ source.url }}" rel="noopener">{{ source.title }}</a>. {{ source.published }}{% if source.when %}, {{ source.when }}{% endif %}{% if source.kind != "original" %} ({{ source.kind_label }}){% endif %}</li>
+            {% endfor %}
+        </ol>
+    {% endfor %}
+</section>
+
+<section class="history-sources" aria-labelledby="image-credits">
+    <h2 id="image-credits" class="section-title">{% trans "Image credits" %}</h2>
+    <p>{% trans "The diagrams are our own work. All photos and documents come from archives and free collections:" %}</p>
+    <ul>
+        {% for image in images %}
+            <li>{{ image.title }}. {% credit image %}. {% trans "Edits:" %} {{ image.edits }}.</li>
+        {% endfor %}
+    </ul>
+</section>

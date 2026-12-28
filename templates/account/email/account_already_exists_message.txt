@@ -1,0 +1,15 @@
+{% extends "emails/base.txt" %}
+{% load i18n %}
+
+{% block heading %}{% trans "You already have an account" %}{% endblock %}
+
+{% block content %}{% blocktrans trimmed %}
+    Someone tried to sign up at MentoroAI with {{ email }}. You already have an account with this email address.
+{% endblocktrans %}
+
+{% trans "If you no longer know your password, you can choose a new one." %}
+
+{% trans "Reset password" %}:
+{{ password_reset_url }}
+
+{% trans "If this was not you, you can ignore this email. Nothing has changed in your account." %}{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load i18n ai_history %}
+{% comment %}
+    One layout for both languages. The chapter texts lie in text/<language>/,
+    everything short in content/ai_history/. Nothing here needs JavaScript:
+    the timeline is filtered by CSS, site.js only marks the current chapter.
+{% endcomment %}
+
+{% block content %}
+    <article class="history">
+        <header class="history-hero">
+            <div>
+                {% include "partials/breadcrumbs.html" %}
+                <h1 class="page-title">{% trans "The History of Artificial Intelligence" %} <span>{% trans "From Its Foundations to 2026" %}</span></h1>
+                <p class="page-lead">{% trans "Ninety years of ideas, breakthroughs and setbacks: how a question of mathematics became a technology that talks to you." %}</p>
+                <p class="history-stand">{% trans "Research completed on" %} <time datetime="{{ research_date|date:"Y-m-d" }}">{{ research_date|date:"DATE_FORMAT" }}</time></p>
+                <p><a href="#timeline" class="home-path-link">{% trans "Go to the timeline" %}{% heroicon_mini "arrow-down" size=18 %}</a></p>
+            </div>
+            {% figure "computer-room" eager=True %}
+        </header>
+
+        <div class="detail-with-toc history-layout">
+            {% include "partials/_outline.html" with entries=outline %}
+            <div class="detail-body">
+                <section class="history-text prose" aria-labelledby="introduction">
+                    <h2 id="introduction">{% trans "What this is about" %}</h2>
+                    {% include text_directory|add:"/intro.html" %}
+                </section>
+
+                {% include "content/ai_history/_timeline.html" %}
+
+                {% for entry in chapters %}
+                    {% with chapter=entry.chapter %}
+                        <section class="history-chapter" aria-labelledby="{{ chapter.id }}">
+                            <header>
+                                <h2 id="{{ chapter.id }}"><span class="history-number" aria-hidden="true">{{ chapter.number }}</span><span class="sr-only">{% trans "Chapter" %} {{ chapter.number }}: </span>{{ chapter.title }}</h2>
+                                <p class="history-period">{{ chapter.period }}</p>
+                                <p class="page-lead">{{ chapter.lead }}</p>
+                            </header>
+                            <div class="history-text prose">
+                                {% include chapter.text_template %}
+                            </div>
+                            <footer>
+                                {% if entry.glossary %}
+                                    <p><strong>{% trans "In the glossary:" %}</strong> {% for item in entry.glossary %}<a href="{{ item.url }}">{{ item.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+                                {% endif %}
+                                {% if entry.guides %}
+                                    <p><strong>{% trans "Matching guides:" %}</strong> {% for item in entry.guides %}<a href="{{ item.url }}">{{ item.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+                                {% endif %}
+                                <p class="history-next">
+                                    {% if entry.next %}
+                                        <a href="#{{ entry.next.id }}">{% trans "Next chapter:" %} {{ entry.next.title }}</a>
+                                    {% else %}
+                                        <a href="#conclusion">{% trans "What remains, what is open" %}</a>
+                                    {% endif %}
+                                    <a href="#timeline">{% trans "Back to the timeline" %}</a>
+                                </p>
+                            </footer>
+                        </section>
+                    {% endwith %}
+                {% endfor %}
+
+                <section class="history-chapter" aria-labelledby="conclusion">
+                    <header><h2 id="conclusion">{% trans "What remains, what is open" %}</h2></header>
+                    <div class="history-text prose">
+                        {% include text_directory|add:"/conclusion.html" %}
+                    </div>
+                    <footer>
+                        <p><strong>{% trans "Continue on MentoroAI:" %}</strong> <a href="{% url 'guides:list' %}">{% trans "Guides" %}</a>, <a href="{% url 'glossary:list' %}">{% trans "Glossary" %}</a>, <a href="{% url 'prompt_studio:workspace' %}">{% trans "Prompt Studio" %}</a></p>
+                    </footer>
+                </section>
+
+                {% include "content/ai_history/_sources.html" %}
+            </div>
+        </div>
+    </article>
+{% endblock %}
