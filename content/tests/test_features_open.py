@@ -1,5 +1,5 @@
 """
-Beta 11.15D: the "What's coming to MentoroAI" roadmap modal
+Beta 11.15D, revised December 2026: the roadmap modal
 (templates/partials/features_open.html, rendered once on the homepage) must
 never claim a feature is still upcoming once it has actually shipped, and
 must never leak internal audit terminology (finding codes, attack paths,
@@ -69,6 +69,47 @@ class ImplementedFeaturesNoLongerListedAsOpenTests(TestCase):
     def test_search_is_not_claimed_to_not_exist_yet(self):
         html = _modal_html("en")
         self.assertNotIn("Unified search across Tools, Guides, Prompts, Use-Cases with filters and tags.", html)
+
+
+class RoadmapSectionsTests(TestCase):
+    """What arrived and what is planned stay apart."""
+
+    def _section(self, name, lang="en"):
+        html = _modal_html(lang)
+        start = html.index(f'aria-labelledby="roadmap-{name}"')
+        return html[start:html.index("</section>", start)]
+
+    def test_shipped_features_are_listed_as_new_and_linked(self):
+        for lang in ("en", "de"):
+            with self.subTest(lang=lang):
+                new = self._section("new", lang)
+                self.assertIn(f'href="/{lang}/prompt-studio/"', new)
+                self.assertIn(f'href="/{lang}/ai-history/"', new)
+                self.assertIn(f'href="/{lang}/glossary/"', new)
+
+    def test_shipped_features_are_not_announced(self):
+        ahead = self._section("planned")
+        for topic in ("Prompt Studio", "history of AI", "MentoroAI Studio", "AI glossary", "comparison", "keyboard"):
+            with self.subTest(topic=topic):
+                self.assertNotIn(topic, ahead)
+
+    def test_german_modal_is_translated(self):
+        for name, heading in (("new", "Neu auf MentoroAI"), ("planned", "Geplant")):
+            with self.subTest(section=name):
+                self.assertIn(heading, self._section(name, "de"))
+
+    def test_close_button_stays_outside_the_scrolling_part(self):
+        """The focused button would otherwise open the dialog at its end."""
+        html = _modal_html("en")
+        start = html.index("overflow-y-auto")
+        depth, end = 1, start
+        for tag in re.finditer(r"<(/?)div\b", html[start:]):
+            depth += -1 if tag.group(1) else 1
+            if depth == 0:
+                end = start + tag.start()
+                break
+        self.assertGreater(end, start)
+        self.assertGreater(html.index("autofocus"), end)
 
 
 class NoInternalAuditLeakageTests(TestCase):

@@ -13,7 +13,7 @@ Design rules are in [`../DESIGN.md`](../DESIGN.md), users and purpose in
 | Frame | header, mobile menu, account row, footer, messages, preview banner | `base.html`, `partials/_nav_links.html` |
 | Entrance | home, "What can I find on MentoroAI?" | `content/` |
 | Topic page | the history of AI: timeline, eight chapters, diagrams, sources ([AI_HISTORY.md](AI_HISTORY.md)) | `content/ai_history/` |
-| Lists | guides, prompts, tools (search, free tier, categories), use cases, glossary (search, letters), search results | `*/…_list.html`, `search/results.html` |
+| Lists | guides, prompts, tools (search, free tier, categories), use cases, glossary (search, letters, topics), search results | `*/…_list.html`, `search/results.html` |
 | Prompt Studio | create, improve, templates | `prompt_studio/`, `prompts/`, `partials/_prompt_studio_nav.html`, `static/js/prompt-studio/` |
 | Details | guide with sections, prompt, tool, use case, glossary term | `*/…_detail.html` |
 | Account | sign in, sign up (open and closed), overview, e-mail, passwords, connections, confirmations | `account/`, `socialaccount/` |
@@ -78,6 +78,7 @@ Relevance: **A** blocks or misleads, **B** costs time or trust, **C** polish.
 | 24 | Pages wider than the screen at 320 px with text twice as large | low vision | A | fixed, tested on website and Studio |
 | 25 | An outline could lead to another element with the same id | readers | B | anchors avoid every id of the page |
 | 26 | Copied code lost blank lines and spaces | readers | A | copied unchanged |
+| 27 | The glossary showed two lists while searching, with different rules | readers | A | one search and one list ([`GLOSSARY.md`](GLOSSARY.md)) |
 
 Suggestions that change what the product does, and were therefore left alone:
 search and filters on the lists of guides, prompts and use cases; a level (beginner, advanced) for guides; an explanation of the tool
@@ -105,11 +106,13 @@ from public titles, tool names and terms only (`search/spelling.py`).
 | Title, description, canonical, hreflang, structured data | `*/tests/test_seo*`, `core/tests/test_seo_alternates.py` |
 | Rich text is sanitized once and nowhere bypassed | `core/tests/test_richtext_contract.py`, `core/tests/test_outline.py` |
 | The search finds published text only, in one language | `search/tests/` |
+| Glossary: search, letters and topics keep each other; older explanations stay unchanged | `glossary/tests/`, `studio/tests/test_reference.py`, `e2e/glossary.js` |
 | Consent before statistics; previews load neither | `content/tests/test_klaro_config.py`, `e2e/readers.js` |
 | Roles, ownership, address guessing | `studio/tests/test_access.py`, `core/tests/test_idor_probes.py` |
 | Review, approval, publication, withdrawal | `studio/tests/test_workflow.py`, `e2e/flows.js` |
 | Conflicts are reported, nothing is overwritten | `studio/tests/test_editing.py`, `e2e/flows.js` |
 | Version history and restore | `studio/tests/test_revisions.py`, `e2e/flows.js` |
+| Links to other websites open in a new tab | `core/tests/test_external_links.py` |
 | 17 blueprints with their rules | `studio/tests/test_blueprints.py`, `e2e/blueprints.js` |
 | Folding, reference view, stable layout | `studio/tests/test_long_texts.py`, `e2e/editing.js` |
 | Reference data in the Studio only | `studio/tests/test_reference.py`, `studio/tests/test_audit_admin_access.py` |

@@ -72,6 +72,14 @@ def _detail_url_for(obj, target_lang: str) -> str | None:
                    .filter(translation_group=obj.translation_group, language=target_lang)
                    .only("slug")
                    .first())
+            if alt is None:
+                # Not linked, but the same address: the same term, as the
+                # language switch in set_language_smart assumes, too.
+                same = Model.objects.filter(slug=obj.slug, language=target_lang).first()
+                if same and not Model.objects.filter(
+                    translation_group=same.translation_group, language=obj.language
+                ).exists():
+                    alt = same
             with lang_override(target_lang):
                 return reverse("glossary:detail", kwargs={"slug": alt.slug}) if alt else reverse("glossary:list")
         except Exception:  # noqa: BLE001 - a broken URL lookup must degrade to "no link", not crash the template

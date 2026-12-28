@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 03:56+0100\n"
+"POT-Creation-Date: 2026-12-28 05:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -42,7 +42,7 @@ msgid "Category"
 msgstr ""
 
 #: catalog/models.py:23 studio/documents.py:151 studio/forms/content.py:150
-#: studio/forms/reference.py:53 studio/views/reference.py:436
+#: studio/forms/reference.py:55 studio/views/reference.py:436
 #: templates/catalog/tool_detail.html:52 templates/catalog/tool_list.html:48
 #: templates/studio/base.html:65
 msgid "Categories"
@@ -291,6 +291,7 @@ msgid "History of artificial intelligence"
 msgstr ""
 
 #: content/views/ai_history.py:103 templates/base.html:248
+#: templates/glossary/glossary_detail.html:43
 msgid "History of AI"
 msgstr ""
 
@@ -604,11 +605,11 @@ msgid_plural "%(count)d hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: glossary/models.py:10 studio/forms/reference.py:306
+#: glossary/models.py:10 studio/forms/reference.py:308
 msgid "Term"
 msgstr ""
 
-#: glossary/models.py:13 studio/forms/reference.py:309
+#: glossary/models.py:13 studio/forms/reference.py:311
 msgid "Short definition"
 msgstr ""
 
@@ -628,11 +629,11 @@ msgstr ""
 msgid "Glossary terms"
 msgstr ""
 
-#: glossary/views.py:47
+#: glossary/views.py:88 glossary/views.py:179
 msgid "AI glossary"
 msgstr ""
 
-#: glossary/views.py:49
+#: glossary/views.py:90
 msgid ""
 "Understand key terms in AI, machine learning and data science with clear, "
 "beginner-friendly definitions."
@@ -647,7 +648,8 @@ msgid "Shown first in the guide list and used as the homepage starter CTA."
 msgstr ""
 
 #: guides/models.py:99 search/presentation.py:31 studio/content_types.py:39
-#: studio/views/content.py:434 templates/partials/_editorial_card.html:7
+#: studio/views/content.py:434 templates/glossary/glossary_detail.html:41
+#: templates/partials/_editorial_card.html:7
 msgid "Guide"
 msgstr ""
 
@@ -778,6 +780,7 @@ msgstr ""
 
 #: prompts/models.py:81 prompts/views.py:173 search/presentation.py:32
 #: studio/content_types.py:50 studio/views/content.py:434
+#: templates/glossary/glossary_detail.html:41
 #: templates/partials/_editorial_card.html:9
 #: templates/prompt_studio/workspace.html:91
 #: templates/prompts/prompt_detail.html:25
@@ -812,8 +815,8 @@ msgid "Tool"
 msgstr ""
 
 #: search/presentation.py:34 studio/content_types.py:61
-#: studio/views/content.py:434 templates/partials/_editorial_card.html:11
-#: usecases/views.py:222
+#: studio/views/content.py:434 templates/glossary/glossary_detail.html:41
+#: templates/partials/_editorial_card.html:11 usecases/views.py:222
 msgid "Use case"
 msgstr ""
 
@@ -849,7 +852,7 @@ msgstr ""
 #: search/templates/search/results.html:23 templates/404.html:25
 #: templates/base.html:154 templates/catalog/tool_list.html:14
 #: templates/catalog/tool_list.html:36 templates/content/home.html:22
-#: templates/glossary/glossary_list.html:16
+#: templates/glossary/glossary_list.html:29
 #: templates/studio/content/list.html:14 templates/studio/media/library.html:9
 #: templates/studio/media/picker.html:3 templates/studio/reference/list.html:6
 msgid "Search"
@@ -871,11 +874,11 @@ msgstr ""
 msgid "Enter a search term."
 msgstr ""
 
-#: search/templates/search/results.html:44
+#: search/templates/search/results.html:44 templates/glossary/_status.html:3
 msgid "Enter at least 2 characters."
 msgstr ""
 
-#: search/templates/search/results.html:47
+#: search/templates/search/results.html:47 templates/glossary/_status.html:4
 msgid "Use no more than 100 characters."
 msgstr ""
 
@@ -884,7 +887,7 @@ msgstr ""
 msgid "No results for “%(query)s”"
 msgstr ""
 
-#: search/templates/search/results.html:55
+#: search/templates/search/results.html:55 templates/glossary/_results.html:33
 msgid "Try another search term or use fewer words."
 msgstr ""
 
@@ -897,6 +900,7 @@ msgstr ""
 #: templates/content/what-to-find.html:22
 #: templates/legal/privacy_policy.html:283
 #: templates/partials/_entry_cards.html:24 templates/partials/_nav_links.html:4
+#: templates/partials/features_open.html:23
 msgid "Prompt Studio"
 msgstr ""
 
@@ -908,11 +912,11 @@ msgstr ""
 msgid "Glossary"
 msgstr ""
 
-#: search/templates/search/results.html:69
+#: search/templates/search/results.html:69 templates/glossary/_results.html:24
 msgid "Search results"
 msgstr ""
 
-#: search/templates/search/results.html:74
+#: search/templates/search/results.html:74 templates/glossary/_status.html:5
 #, python-format
 msgid "No results for “%(query)s”."
 msgstr ""
@@ -951,8 +955,7 @@ msgstr ""
 msgid "Results by type"
 msgstr ""
 
-#: search/templates/search/results.html:98
-#: templates/glossary/glossary_list.html:22
+#: search/templates/search/results.html:98 templates/glossary/_results.html:5
 #: templates/studio/blueprints/picker.html:3
 #: templates/studio/content/list.html:20 templates/studio/content/list.html:28
 #: templates/studio/content/list.html:31 templates/studio/content/list.html:37
@@ -990,8 +993,8 @@ msgid "Show how a specific audience solves a real task with AI tools."
 msgstr ""
 
 #: studio/documents.py:79 studio/forms/content.py:45
-#: studio/forms/reference.py:49 studio/forms/reference.py:261
-#: studio/forms/reference.py:307 studio/forms/reference.py:381
+#: studio/forms/reference.py:51 studio/forms/reference.py:263
+#: studio/forms/reference.py:309 studio/forms/reference.py:415
 #: templates/studio/content/editor.html:102
 msgid "Web address"
 msgstr ""
@@ -1072,12 +1075,12 @@ msgid "AI tools"
 msgstr ""
 
 #: studio/documents.py:153 studio/forms/content.py:151
-#: studio/forms/reference.py:54 studio/views/reference.py:473
+#: studio/forms/reference.py:56 studio/views/reference.py:473
 #: templates/studio/base.html:66
 msgid "Tags"
 msgstr ""
 
-#: studio/documents.py:155 studio/reference_documents.py:34
+#: studio/documents.py:155 studio/reference_documents.py:35
 msgid "yes"
 msgstr ""
 
@@ -1089,7 +1092,7 @@ msgstr ""
 msgid "not recorded in this version"
 msgstr ""
 
-#: studio/documents.py:174 studio/reference_documents.py:45
+#: studio/documents.py:174 studio/reference_documents.py:46
 msgid "not translated yet"
 msgstr ""
 
@@ -1135,7 +1138,7 @@ msgstr ""
 msgid "Optional: how to adapt the prompt, or what to watch out for."
 msgstr ""
 
-#: studio/forms/content.py:110 studio/forms/reference.py:350
+#: studio/forms/content.py:110 studio/forms/reference.py:384
 msgid "This address is already in use. Please choose another one."
 msgstr ""
 
@@ -1157,7 +1160,7 @@ msgstr ""
 msgid "AI tools this prompt was written for."
 msgstr ""
 
-#: studio/forms/content.py:195 studio/forms/reference.py:63
+#: studio/forms/content.py:195 studio/forms/reference.py:65
 msgid "Keywords, separated by commas."
 msgstr ""
 
@@ -1243,143 +1246,154 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: studio/forms/reference.py:26
+#: studio/forms/reference.py:28
 msgid ""
 "Last part of the page's address. Leave empty to derive it from the name."
 msgstr ""
 
-#: studio/forms/reference.py:37 studio/reference_documents.py:62
+#: studio/forms/reference.py:39 studio/reference_documents.py:63
 msgid "Supported languages"
 msgstr ""
 
-#: studio/forms/reference.py:39
+#: studio/forms/reference.py:41
 msgid ""
 "Comma-separated: two-letter codes such as en, de, fr, full names for others, "
 "“+” for more."
 msgstr ""
 
-#: studio/forms/reference.py:50
+#: studio/forms/reference.py:52
 msgid "Provider"
 msgstr ""
 
-#: studio/forms/reference.py:51 templates/emails/base.html:68
+#: studio/forms/reference.py:53 templates/emails/base.html:68
 #: templates/emails/base.txt:14 templates/partials/_tool_card.html:33
 msgid "Website"
 msgstr ""
 
-#: studio/forms/reference.py:52
+#: studio/forms/reference.py:54
 msgid "Logo"
 msgstr ""
 
-#: studio/forms/reference.py:55
+#: studio/forms/reference.py:57
 msgid "Pricing model"
 msgstr ""
 
-#: studio/forms/reference.py:56
+#: studio/forms/reference.py:58
 msgid "Can be used for free"
 msgstr ""
 
-#: studio/forms/reference.py:57
+#: studio/forms/reference.py:59
 msgid "Rating (0 to 5)"
 msgstr ""
 
-#: studio/forms/reference.py:58
+#: studio/forms/reference.py:60
 msgid "Highlight in the catalogue"
 msgstr ""
 
-#: studio/forms/reference.py:59
+#: studio/forms/reference.py:61
 msgid "Visible from"
 msgstr ""
 
-#: studio/forms/reference.py:64
+#: studio/forms/reference.py:66
 msgid "A date in the future keeps the tool hidden until then."
 msgstr ""
 
-#: studio/forms/reference.py:83
+#: studio/forms/reference.py:85
 msgid "Please enter a value between 0 and 5."
 msgstr ""
 
-#: studio/forms/reference.py:96 studio/forms/reference.py:261
-#: studio/forms/reference.py:381 studio/reference_documents.py:45
+#: studio/forms/reference.py:98 studio/forms/reference.py:263
+#: studio/forms/reference.py:415 studio/reference_documents.py:46
 #: studio/views/media.py:188
 msgid "Name"
 msgstr ""
 
-#: studio/forms/reference.py:97
+#: studio/forms/reference.py:99
 msgid "Short description"
 msgstr ""
 
-#: studio/forms/reference.py:98
+#: studio/forms/reference.py:100
 msgid "Full description"
 msgstr ""
 
-#: studio/forms/reference.py:114 studio/reference_documents.py:48
+#: studio/forms/reference.py:116 studio/reference_documents.py:49
 msgid "Features"
 msgstr ""
 
-#: studio/forms/reference.py:114
+#: studio/forms/reference.py:116
 msgid "One feature per line."
 msgstr ""
 
-#: studio/forms/reference.py:122 templates/studio/reference/tier.html:3
+#: studio/forms/reference.py:124 templates/studio/reference/tier.html:3
 msgid "Plan"
 msgstr ""
 
-#: studio/forms/reference.py:123 studio/reference_documents.py:46
+#: studio/forms/reference.py:125 studio/reference_documents.py:47
 msgid "Price per month"
 msgstr ""
 
-#: studio/forms/reference.py:124 studio/reference_documents.py:47
+#: studio/forms/reference.py:126 studio/reference_documents.py:48
 msgid "Price per year"
 msgstr ""
 
-#: studio/forms/reference.py:144
+#: studio/forms/reference.py:146
 #: templates/content/ai_history/graphics/data-hardware-training.html:12
 msgid "Network"
 msgstr ""
 
-#: studio/forms/reference.py:145
+#: studio/forms/reference.py:147
 msgid "Address of the programme"
 msgstr ""
 
-#: studio/forms/reference.py:146
+#: studio/forms/reference.py:148
 msgid "Commission type"
 msgstr ""
 
-#: studio/forms/reference.py:147
+#: studio/forms/reference.py:149
 msgid "Commission"
 msgstr ""
 
-#: studio/forms/reference.py:148
+#: studio/forms/reference.py:150
 msgid "Cookie duration in days"
 msgstr ""
 
-#: studio/forms/reference.py:149
+#: studio/forms/reference.py:151
 msgid "Internal note"
 msgstr ""
 
-#: studio/forms/reference.py:261 templates/ops/seo_check.html:42
+#: studio/forms/reference.py:263 templates/ops/seo_check.html:42
 msgid "Description"
 msgstr ""
 
-#: studio/forms/reference.py:297
+#: studio/forms/reference.py:299
 msgid "Same term in another language"
 msgstr ""
 
-#: studio/forms/reference.py:298
+#: studio/forms/reference.py:300
 msgid "Readers can switch between linked terms."
 msgstr ""
 
-#: studio/forms/reference.py:299
+#: studio/forms/reference.py:301
 msgid "not linked"
 msgstr ""
 
-#: studio/forms/reference.py:308
+#: studio/forms/reference.py:310 templates/glossary/glossary_detail.html:14
+#: templates/glossary/glossary_list.html:23
 msgid "Topic"
 msgstr ""
 
-#: studio/forms/reference.py:310
+#: studio/forms/reference.py:312
 msgid "Detailed explanation"
+msgstr ""
+
+#: studio/forms/reference.py:316
+msgid "Readers can filter by it. Choose an existing topic if one fits."
+msgstr ""
+
+#: studio/forms/reference.py:317
+msgid ""
+"One sentence without formatting. It appears in the list, in search results "
+"and at the top of the page."
 msgstr ""
 
 #: studio/messages.py:10
@@ -1470,21 +1484,21 @@ msgid ""
 "decorative if it adds no information. “Next step” shows where it is."
 msgstr ""
 
-#: studio/reference_documents.py:34
+#: studio/reference_documents.py:35
 msgid "no"
 msgstr ""
 
-#: studio/reference_documents.py:44
+#: studio/reference_documents.py:45
 #, python-format
 msgid "Plan %(number)s"
 msgstr ""
 
-#: studio/reference_documents.py:51
+#: studio/reference_documents.py:52
 #, python-format
 msgid "Affiliate programme %(number)s"
 msgstr ""
 
-#: studio/reference_documents.py:66
+#: studio/reference_documents.py:67
 msgid "deleted category"
 msgstr ""
 
@@ -1759,7 +1773,7 @@ msgstr ""
 msgid "New glossary term"
 msgstr ""
 
-#: studio/views/reference.py:577
+#: studio/views/reference.py:578
 msgid "Only this language version is deleted."
 msgstr ""
 
@@ -2846,8 +2860,8 @@ msgstr ""
 msgid "Made with %(heart)s for coding"
 msgstr ""
 
-#: templates/base.html:333 templates/partials/features_open.html:56
-#: templates/partials/features_open.html:61
+#: templates/base.html:333 templates/partials/features_open.html:91
+#: templates/partials/features_open.html:96
 #: templates/studio/partials/dialogs.html:11
 #: templates/studio/partials/dialogs.html:18
 msgid "Close"
@@ -4284,8 +4298,72 @@ msgstr ""
 msgid "If the button does not work, open this link in your browser:"
 msgstr ""
 
-#: templates/glossary/glossary_detail.html:7
+#: templates/glossary/_results.html:3
+msgid "Terms by letter"
+msgstr ""
+
+#: templates/glossary/_results.html:5 templates/glossary/_results.html:36
+msgid "All letters"
+msgstr ""
+
+#: templates/glossary/_results.html:8
+msgid "Show terms with letter "
+msgstr ""
+
+#: templates/glossary/_results.html:33
+#, python-format
+msgid "No hits for “%(query)s”."
+msgstr ""
+
+#: templates/glossary/_results.html:33
+msgid "No hits."
+msgstr ""
+
+#: templates/glossary/_results.html:35
+msgid "Search all topics"
+msgstr ""
+
+#: templates/glossary/_results.html:37
+msgid "Search all of MentoroAI"
+msgstr ""
+
+#: templates/glossary/_status.html:6
+msgid "No term contains all of your words. These contain at least one of them."
+msgstr ""
+
+#: templates/glossary/_status.html:7
+#, python-format
+msgid "%(counter)s term for “%(query)s”"
+msgid_plural "%(counter)s terms for “%(query)s”"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/glossary/_status.html:8
+#, python-format
+msgid "%(counter)s term"
+msgid_plural "%(counter)s terms"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/glossary/_status.html:8
+#, python-format
+msgid "Letter %(letter)s"
+msgstr ""
+
+#: templates/glossary/_status.html:9
+msgid "Show all terms"
+msgstr ""
+
+#: templates/glossary/glossary_detail.html:10
 msgid "Back to Glossary"
+msgstr ""
+
+#: templates/glossary/glossary_detail.html:29
+msgid "Related terms"
+msgstr ""
+
+#: templates/glossary/glossary_detail.html:39
+msgid "More about this on MentoroAI"
 msgstr ""
 
 #: templates/glossary/glossary_list.html:5
@@ -4296,26 +4374,13 @@ msgstr ""
 msgid "Explanations of terms from the broad field of AI"
 msgstr ""
 
-#: templates/glossary/glossary_list.html:11
-#: templates/glossary/glossary_list.html:13
+#: templates/glossary/glossary_list.html:19
+#: templates/glossary/glossary_list.html:21
 msgid "Search term..."
 msgstr ""
 
-#: templates/glossary/glossary_list.html:20
-msgid "Terms by letter"
-msgstr ""
-
-#: templates/glossary/glossary_list.html:22
-#: templates/glossary/glossary_results.html:18
-msgid "Show all terms"
-msgstr ""
-
 #: templates/glossary/glossary_list.html:25
-msgid "Show terms with letter "
-msgstr ""
-
-#: templates/glossary/glossary_results.html:18
-msgid "No hits."
+msgid "All topics"
 msgstr ""
 
 #: templates/guides/guide_detail.html:47
@@ -5851,82 +5916,139 @@ msgstr ""
 msgid "Start"
 msgstr ""
 
-#: templates/partials/features_open.html:5
+#: templates/partials/features_open.html:11
+msgid "Roadmap: what’s new and what’s next"
+msgstr ""
+
+#: templates/partials/features_open.html:13
 msgid ""
-"MentoroAI is a continuous development\n"
-"            process"
-msgstr ""
-
-#: templates/partials/features_open.html:9
-msgid "Some features may change or be incomplete."
-msgstr ""
-
-#: templates/partials/features_open.html:10
-msgid "Please provide feedback, suggestions or ideas on Github Discussions"
+"MentoroAI keeps growing. Here you can see what has arrived and what is "
+"planned."
 msgstr ""
 
 #: templates/partials/features_open.html:15
-msgid "Go to Github"
+msgid "As of December 2026"
 msgstr ""
 
-#: templates/partials/features_open.html:20
-msgid "What’s coming to MentoroAI"
+#: templates/partials/features_open.html:19
+msgid "New on MentoroAI"
 msgstr ""
 
-#: templates/partials/features_open.html:23
-msgid "A quick preview of features we’re building next."
+#: templates/partials/features_open.html:24
+msgid "Write, check and improve your own prompts, free and without an account."
 msgstr ""
 
 #: templates/partials/features_open.html:27
-msgid "Discovery & navigation"
+msgid "The history of AI"
 msgstr ""
 
-#: templates/partials/features_open.html:29
+#: templates/partials/features_open.html:28
 msgid ""
-"Filters and tags on top of unified search across Tools, Guides, Prompts and "
-"Use-Cases."
+"Eight chapters with a timeline, pictures and sources, from the 1930s to "
+"today."
 msgstr ""
 
-#: templates/partials/features_open.html:30
-msgid "RSS/Atom feeds for new and updated content."
+#: templates/partials/features_open.html:31
+msgid "A better AI glossary"
 msgstr ""
 
-#: templates/partials/features_open.html:34
-msgid "Quality & accessibility"
+#: templates/partials/features_open.html:32
+msgid ""
+"Search terms, browse by letter or topic and find related terms and further "
+"reading."
+msgstr ""
+
+#: templates/partials/features_open.html:35
+msgid "A search that understands more"
 msgstr ""
 
 #: templates/partials/features_open.html:36
 msgid ""
-"A11y passes (focus states, landmarks, color contrast) and keyboard-first UX."
+"It copes with typing errors and parts of words, explains terms and narrows "
+"results by type."
 msgstr ""
 
-#: templates/partials/features_open.html:37
-msgid "Reading modes: compact vs. comfortable layout."
+#: templates/partials/features_open.html:39
+msgid "A clearer design"
 msgstr ""
 
-#: templates/partials/features_open.html:38
-msgid "Glossary hover cards for terms used in content."
+#: templates/partials/features_open.html:40
+msgid ""
+"Easier to read on phone and computer, in light and dark, and easier to use "
+"with the keyboard."
 msgstr ""
 
-#: templates/partials/features_open.html:42
-msgid "Performance & reliability"
+#: templates/partials/features_open.html:43
+msgid "MentoroAI Studio for authors"
 msgstr ""
 
 #: templates/partials/features_open.html:44
-msgid "Image optimization and smart caching."
+msgid "Write, translate and submit content for review, all in one place."
 msgstr ""
 
-#: templates/partials/features_open.html:45
-msgid "Offline-friendly error pages and graceful fallbacks."
+#: templates/partials/features_open.html:51
+msgid "Planned"
 msgstr ""
 
-#: templates/partials/features_open.html:50
+#: templates/partials/features_open.html:55
+msgid "Search results by topic"
+msgstr ""
+
+#: templates/partials/features_open.html:56
+msgid "Narrow results by tags as well, not only by type."
+msgstr ""
+
+#: templates/partials/features_open.html:59
+msgid "Terms explained in the text"
+msgstr ""
+
+#: templates/partials/features_open.html:60
+msgid "Look up a glossary term without leaving the page you are reading."
+msgstr ""
+
+#: templates/partials/features_open.html:63
+msgid "Subscribe to new content"
+msgstr ""
+
+#: templates/partials/features_open.html:64
+msgid "RSS and Atom feeds for new and updated content."
+msgstr ""
+
+#: templates/partials/features_open.html:67
+msgid "Your reading view"
+msgstr ""
+
+#: templates/partials/features_open.html:68
+msgid "Choose between a compact and a more spacious layout."
+msgstr ""
+
+#: templates/partials/features_open.html:71
+msgid "Shorter loading times"
+msgstr ""
+
+#: templates/partials/features_open.html:72
+msgid "Images in the right size for your screen and better caching."
+msgstr ""
+
+#: templates/partials/features_open.html:75
+msgid "Help when you are offline"
+msgstr ""
+
+#: templates/partials/features_open.html:76
+msgid "A useful page instead of an error when the connection is gone."
+msgstr ""
+
+#: templates/partials/features_open.html:80
 msgid ""
-"Heads-up: Priorities may shift based on user feedback. If a feature is "
-"critical for you, please tell us!"
+"The order is open and plans can change. Your feedback helps us decide what "
+"comes first."
 msgstr ""
 
-#: templates/partials/features_open.html:61
+#: templates/partials/features_open.html:87
+msgid "Suggest an idea"
+msgstr ""
+
+#: templates/partials/features_open.html:96
 msgid "Close modal"
 msgstr ""
 
@@ -6433,6 +6555,8 @@ msgid "Next step"
 msgstr ""
 
 #: templates/studio/content/editor.html:97
+#: templates/studio/reference/glossary_form.html:12
+#: templates/studio/reference/glossary_form.html:13
 #: templates/studio/reference/tool_form.html:14
 msgid "Settings"
 msgstr ""
@@ -7497,6 +7621,16 @@ msgid ""
 "be lost."
 msgstr ""
 
+#: templates/studio/reference/glossary_form.html:13
+#: templates/studio/reference/tool_form.html:14
+msgid "Changes are visible on the website immediately."
+msgstr ""
+
+#: templates/studio/reference/glossary_form.html:17
+#, python-format
+msgid "“%(term)s” (%(language)s) has the same address and is not linked yet."
+msgstr ""
+
 #: templates/studio/reference/list.html:7
 msgid "Clear search"
 msgstr ""
@@ -7524,10 +7658,6 @@ msgstr ""
 
 #: templates/studio/reference/tool_form.html:12
 msgid "Add affiliate programme"
-msgstr ""
-
-#: templates/studio/reference/tool_form.html:14
-msgid "Changes are visible on the website immediately."
 msgstr ""
 
 #: templates/studio/reference/version.html:3
