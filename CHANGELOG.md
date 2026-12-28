@@ -138,6 +138,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - further pages of lists were kept out of search engines, and with them most ways
   to tools and terms; searches and filters still are
 - login, account and newsletter pages asked to be indexed
+- the former address of the starter guide, which search engines still show, leads to
+  its new one instead of a missing page
 - `seo_check --links` stopped after 300 links; it now follows all of them
 - `og:type`, picture description, author and dates were missing in the metadata;
   use cases used a type that does not exist at schema.org

@@ -1,5 +1,5 @@
 from django.db.models import Prefetch, Q
-from django.http import Http404
+from django.http import Http404, HttpResponsePermanentRedirect
 from django.urls import reverse
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
@@ -13,7 +13,7 @@ from core.seo.utils import (
     localized_alternates,
     seo_description,
 )
-from core.services import related_guides, to_teaser_item
+from core.services import related_guides, resolve_public_starter_guide, to_teaser_item
 from core.views import SeoMixin
 
 from .models import Guide, GuideItem, GuideSection
@@ -127,6 +127,22 @@ class GuideDetailView(SeoMixin, DetailView):
     context_object_name = "object"
     slug_field = "slug"
     slug_url_kwarg = "slug"
+
+    #: A former address of the starter guide. Search engines and other
+    #: sites still know it, so it leads to the starter guide of today.
+    FORMER_STARTER_SLUG = "start-guide-{language}"
+
+    def get(self, request, *args, **kwargs):
+        try:
+            return super().get(request, *args, **kwargs)
+        except Http404:
+            language = get_language()
+            if kwargs["slug"] != self.FORMER_STARTER_SLUG.format(language=language):
+                raise
+            starter = resolve_public_starter_guide(language)
+            if starter is None:
+                raise
+            return HttpResponsePermanentRedirect(starter["url"])
 
     def get_object(self, queryset=None):
         # Beta 8.10: resolve through self.get_queryset() (visible_in_language(),

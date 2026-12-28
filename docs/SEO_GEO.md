@@ -37,7 +37,9 @@ description, canonical, robots, hreflang, Open Graph and JSON-LD, which
 is not seen either. Private content is protected by login and permission.
 
 A published address stays. There are no automatic redirects for changed slugs: changing one
-means a 404 for everyone who linked or indexed the old address.
+means a 404 for everyone who linked or indexed the old address. The only exception is the
+former address of the starter guide (`guides/views.py`). Check the Search Console before
+changing one.
 
 ### Languages
 

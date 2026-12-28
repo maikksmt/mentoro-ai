@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:17+0100\n"
+"POT-Creation-Date: 2026-12-28 18:59+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -825,7 +825,7 @@ msgid "Guide"
 msgstr "Leitfaden"
 
 #: guides/models.py:100 guides/presentation.py:270 guides/views.py:106
-#: guides/views.py:178 search/presentation.py:31
+#: guides/views.py:194 search/presentation.py:31
 #: search/templates/search/results.html:59 studio/content_types.py:40
 #: templates/base.html:228 templates/content/ai_history/page.html:69
 #: templates/content/what-to-find.html:19 templates/guides/guide_list.html:6
