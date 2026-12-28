@@ -1,7 +1,7 @@
 {% load i18n %}
 {% comment %}
-    The roadmap: what arrived, what is being built, what is planned. Move an entry
-    up when it ships and update the date below the title; plans only list what the
+    The roadmap: what arrived and what is planned. Move an entry up when it
+    ships and update the date below the title; plans only list what the
     project owner decided. The middle part scrolls on its own, so that the focused
     Close button does not open the dialog at its end.
 {% endcomment %}
@@ -10,7 +10,7 @@
         <div class="min-h-0 overflow-y-auto p-6" tabindex="0" role="region" aria-labelledby="features-dialog-title">
             <h2 id="features-dialog-title" class="section-title">{% trans "Roadmap: what’s new and what’s next" %}</h2>
             <p class="mt-2 text-base-content/85">
-                {% trans "MentoroAI keeps growing. Here you can see what has arrived, what we are working on and what is planned." %}
+                {% trans "MentoroAI keeps growing. Here you can see what has arrived and what is planned." %}
             </p>
             <p class="mt-1 text-sm text-base-content/75">{% trans "As of December 2026" %}</p>
 
@@ -28,6 +28,10 @@
                         <p class="text-base-content/85">{% trans "Eight chapters with a timeline, pictures and sources, from the 1930s to today." %}</p>
                     </li>
                     <li>
+                        <h4 class="font-semibold"><a href="{% url 'glossary:list' %}" class="link text-primary">{% trans "A better AI glossary" %}</a></h4>
+                        <p class="text-base-content/85">{% trans "Search terms, browse by letter or topic and find related terms and further reading." %}</p>
+                    </li>
+                    <li>
                         <h4 class="font-semibold">{% trans "A search that understands more" %}</h4>
                         <p class="text-base-content/85">{% trans "It copes with typing errors and parts of words, explains terms and narrows results by type." %}</p>
                     </li>
@@ -40,14 +44,6 @@
                         <p class="text-base-content/85">{% trans "Write, translate and submit content for review, all in one place." %}</p>
                     </li>
                 </ul>
-            </section>
-
-            <section class="mt-6 border-t border-base-300 pt-6" aria-labelledby="roadmap-current">
-                <h3 id="roadmap-current" class="flex items-center gap-2 text-lg font-semibold">
-                    {% heroicon_outline "wrench-screwdriver" size=22 class="text-info" %}{% trans "In progress" %}
-                </h3>
-                <h4 class="mt-3 font-semibold">{% trans "A better AI glossary" %}</h4>
-                <p class="text-base-content/85">{% trans "Find terms faster, browse them by topic and read explanations that are easier to follow." %}</p>
             </section>
 
             <section class="mt-6 border-t border-base-300 pt-6" aria-labelledby="roadmap-planned">

@@ -72,7 +72,7 @@ class ImplementedFeaturesNoLongerListedAsOpenTests(TestCase):
 
 
 class RoadmapSectionsTests(TestCase):
-    """What arrived, what is being built and what is planned stay apart."""
+    """What arrived and what is planned stay apart."""
 
     def _section(self, name, lang="en"):
         html = _modal_html(lang)
@@ -85,15 +85,16 @@ class RoadmapSectionsTests(TestCase):
                 new = self._section("new", lang)
                 self.assertIn(f'href="/{lang}/prompt-studio/"', new)
                 self.assertIn(f'href="/{lang}/ai-history/"', new)
+                self.assertIn(f'href="/{lang}/glossary/"', new)
 
     def test_shipped_features_are_not_announced(self):
-        ahead = self._section("current") + self._section("planned")
-        for topic in ("Prompt Studio", "history of AI", "MentoroAI Studio", "comparison", "keyboard"):
+        ahead = self._section("planned")
+        for topic in ("Prompt Studio", "history of AI", "MentoroAI Studio", "AI glossary", "comparison", "keyboard"):
             with self.subTest(topic=topic):
                 self.assertNotIn(topic, ahead)
 
     def test_german_modal_is_translated(self):
-        for name, heading in (("new", "Neu auf MentoroAI"), ("current", "In Arbeit"), ("planned", "Geplant")):
+        for name, heading in (("new", "Neu auf MentoroAI"), ("planned", "Geplant")):
             with self.subTest(section=name):
                 self.assertIn(heading, self._section(name, "de"))
 

@@ -70,7 +70,7 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- the roadmap on the home page shows what is new, in progress and planned; it
+- the roadmap on the home page shows what is new and what is planned; it
   opens at its beginning, and its buttons stay in view
 - subjects of account e-mails have no prefix any more; the sender is called
   "MentoroAI" unless `DJANGO_DEFAULT_FROM_EMAIL` brings a name
