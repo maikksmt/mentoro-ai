@@ -3,7 +3,7 @@ Beta 10.7: the global search service against all five real adapters.
 
 Complements the database-free service tests: those pin the service's own
 contract with fakes, these prove the five real adapters actually cooperate -
-same language, same visibility rules, one query each, and results that are
+same language, same visibility rules, two queries each, and results that are
 comparable enough to sort together.
 
 Requires PostgreSQL.
@@ -19,7 +19,11 @@ from django.utils import timezone, translation
 
 from catalog.models import Tool
 from core.models.editorial import EditorialWorkflowMixin
-from search.query import SearchQueryIssue
+from search.adapters.guides import GUIDE_SEARCH_FIELDS
+from search.adapters.prompts import PROMPT_SEARCH_FIELDS
+from search.adapters.tools import TOOL_SEARCH_FIELDS
+from search.adapters.usecases import USE_CASE_SEARCH_FIELDS
+from search.query import SearchQueryIssue, normalize_search_query
 from search.registry import SEARCH_ADAPTERS
 from search.result_types import SearchResult, SearchResultKind
 from search.services import search_site
@@ -232,7 +236,7 @@ class VisibilityTests(ServiceIntegrationTestCase):
 
 @postgresql_only
 class QueryCountTests(ServiceIntegrationTestCase):
-    def test_one_query_per_adapter_and_one_for_the_glossary(self):
+    def test_two_queries_per_adapter_with_a_match_and_one_for_the_glossary(self):
         for name in ("guide", "prompt", "usecase"):
             self.make_editorial(name, f"count-{name}-en", title="Counttoken heading")
         make_tool("count-tool", translations={"en": {"name": "Counttoken heading"}})
@@ -242,9 +246,34 @@ class QueryCountTests(ServiceIntegrationTestCase):
         self.assertEqual(response.total_count, 4)
         self.assertEqual(
             len(captured.captured_queries),
-            len(SEARCH_ADAPTERS) + 1,
-            "expected exactly one query per adapter, one for the glossary and none for counts",
+            2 * len(SEARCH_ADAPTERS) + 1,
+            "expected two queries per adapter (which rows match, what they say), "
+            "one for the glossary without a match and none for counts",
         )
+
+    def test_without_a_match_one_query_per_adapter_is_enough(self):
+        for adapter in SEARCH_ADAPTERS:
+            with self.subTest(adapter=adapter.kind), self.assertNumQueries(1):
+                adapter.search(query=normalize_search_query("Nowheretoken"), language_code="en")
+
+    def test_every_field_is_broken_into_words_once(self):
+        """
+        That is what a search spends its time on. The vectors were once put
+        into the filter and into every rank, five times the work for each text.
+        """
+        fields = {
+            SearchResultKind.TOOL: TOOL_SEARCH_FIELDS,
+            SearchResultKind.GUIDE: GUIDE_SEARCH_FIELDS,
+            SearchResultKind.PROMPT: PROMPT_SEARCH_FIELDS,
+            SearchResultKind.USE_CASE: USE_CASE_SEARCH_FIELDS,
+        }
+        for adapter in SEARCH_ADAPTERS:
+            with self.subTest(adapter=adapter.kind), CaptureQueriesContext(connection) as captured:
+                adapter.search(query=normalize_search_query("chat text"), language_code="en")
+            self.assertEqual(
+                sum(query["sql"].count("to_tsvector(") for query in captured.captured_queries),
+                len(fields[adapter.kind]),
+            )
 
     def test_legacy_records_add_no_extra_content_query(self):
         """
@@ -254,7 +283,7 @@ class QueryCountTests(ServiceIntegrationTestCase):
         each of those cache reads is itself a SQL statement - two per legacy
         object, against the cache table rather than against content.
 
-        The number of content queries stays at one per adapter; only cache
+        The number of content queries stays at two per adapter; only cache
         lookups are added, and a different cache backend would remove them
         entirely. Pinning both halves separately keeps a genuine content-level
         N+1 detectable.
@@ -283,8 +312,9 @@ class QueryCountTests(ServiceIntegrationTestCase):
         content_queries = len(captured.captured_queries) - len(cache_reads)
         self.assertEqual(
             content_queries,
-            len(SEARCH_ADAPTERS) + 1,
-            "content queries must stay at one per adapter and one for the glossary",
+            # The tools have no match and need only one.
+            2 * len(SEARCH_ADAPTERS),
+            "content queries must stay at two per adapter with a match and one for the glossary",
         )
         self.assertEqual(len(cache_reads), 2 * legacy_count)
 
