@@ -9,30 +9,13 @@
 // switched it on for that project. Everything lies under one entry, so "delete
 // all" really deletes all. docs/PROMPT_STUDIO.md explains the choice.
 
-import { ImportError, fromFile, toFile } from './transfer.js';
+import { createSeal, isBox, isDamage, ITERATIONS, ITERATIONS_ALLOWED, newSalt } from './seal.js';
+import { fromFile, toFile } from './transfer.js';
 
 export const STORAGE_KEY = 'mentoroai-prompt-studio';
 export const PASSWORD_LENGTH = 12;
 const VERSION = 2;
 const MAX_PROJECTS = 50;
-// PBKDF2-SHA-256. The number is stored, so that it can grow later.
-const ITERATIONS = 600_000;
-const ITERATIONS_ALLOWED = [100_000, 10_000_000];
-
-const encoder = new TextEncoder();
-const decoder = new TextDecoder();
-
-function toBase64(bytes) {
-    let binary = '';
-    for (let start = 0; start < bytes.length; start += 0x8000) binary += String.fromCharCode(...bytes.subarray(start, start + 0x8000));
-    return btoa(binary);
-}
-
-const fromBase64 = (text) => Uint8Array.from(atob(text), (character) => character.charCodeAt(0));
-
-const through = async (bytes, stream) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
-
-const isBox = (box) => typeof box?.iv === 'string' && typeof box.data === 'string';
 
 /** The stored data, `null` if there is none, or `false` if it is not ours or damaged. */
 function parse(raw) {
@@ -54,6 +37,7 @@ const failure = (error) => ({ ok: false, reason: error?.name === 'QuotaExceededE
 export function createStorage(backend = () => globalThis.localStorage, {
     now = () => new Date().toISOString(), iterations = ITERATIONS, subtle = globalThis.crypto?.subtle, locks = globalThis.navigator?.locks,
 } = {}) {
+    const { seal, open, deriveKey } = createSeal(subtle);
     // `{ key, salt, iterations, check }` while the password is known.
     let session = null;
     // Revision of each project as this tab last saw it. Deleted ones stay in
@@ -80,32 +64,7 @@ export function createStorage(backend = () => globalThis.localStorage, {
         else backend().removeItem(STORAGE_KEY);
     }
 
-    // `place` binds a box to where it lies, so that nobody can exchange two of them.
-    async function seal(key, value, place) {
-        const iv = globalThis.crypto.getRandomValues(new Uint8Array(12));
-        const packed = typeof CompressionStream === 'function';
-        const plain = encoder.encode(JSON.stringify(value));
-        const bytes = packed ? await through(plain, new CompressionStream('gzip')) : plain;
-        const additionalData = encoder.encode(`${place}|${packed}`);
-        const data = await subtle.encrypt({ name: 'AES-GCM', iv, additionalData }, key, bytes);
-        return { iv: toBase64(iv), data: toBase64(new Uint8Array(data)), packed };
-    }
-
-    async function open(key, box, place) {
-        const packed = box.packed === true;
-        const plain = new Uint8Array(await subtle.decrypt(
-            { name: 'AES-GCM', iv: fromBase64(box.iv), additionalData: encoder.encode(`${place}|${packed}`) }, key, fromBase64(box.data),
-        ));
-        return JSON.parse(decoder.decode(packed ? await through(plain, new DecompressionStream('gzip')) : plain));
-    }
-
     const placeOf = (part, { id, revision }) => `${part}|${id}|${revision}`;
-
-    async function deriveKey(password, salt, rounds) {
-        const material = await subtle.importKey('raw', encoder.encode(password.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
-        return subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: fromBase64(salt), iterations: rounds }, material,
-            { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-    }
 
     async function look() {
         let vault;
@@ -166,7 +125,7 @@ export function createStorage(backend = () => globalThis.localStorage, {
             return exclusive(async () => {
                 const vault = read();
                 if (vault === false) return { ok: false, reason: 'damaged' };
-                const salt = vault ? vault.salt : toBase64(globalThis.crypto.getRandomValues(new Uint8Array(16)));
+                const salt = vault ? vault.salt : newSalt();
                 const rounds = vault ? vault.iterations : iterations;
                 const key = await deriveKey(password, salt, rounds);
                 let check = vault?.check;
@@ -192,8 +151,7 @@ export function createStorage(backend = () => globalThis.localStorage, {
                 try {
                     project = { ...fromFile(await open(session.key, entry.body, placeOf('body', entry))), id };
                 } catch (error) {
-                    if (error instanceof ImportError || error instanceof TypeError || error instanceof SyntaxError || error?.name === 'OperationError'
-                        || error?.name === 'InvalidCharacterError') return { ok: false, reason: 'damaged' };
+                    if (isDamage(error)) return { ok: false, reason: 'damaged' };
                     throw error;
                 }
                 seen.set(id, entry.revision);

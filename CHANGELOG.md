@@ -10,6 +10,10 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Prompt Studio: signed-in users can store projects in their account, if they allow it.
+  Signing in is enough; an extra password is possible, and then the server cannot read
+  them. Off until the server has a key (`DJANGO_PROMPT_STORAGE_KEYS`,
+  `docs/PROMPT_STUDIO.md`). Privacy and cookie policy describe it
 - planned publication: guides, prompts and practical examples get a date in the Studio and go
   online by themselves once approved; needs `publish_scheduled` to run every minute on
   the server (`docs/STUDIO.md`)

@@ -16,15 +16,18 @@ hidden and unpublished names give a message and an empty editor.
 
 ## What happens to a visitor's text
 
-It stays in the browser. The page works in memory; closing it ends everything.
+It stays in the browser, unless a signed-in user stores a project in the account
+(see below). The page works in memory; closing it ends everything.
 Only after ticking "Store this project on this device" and choosing a password
 does it go to `localStorage` (key `mentoroai-prompt-studio`), encrypted. It can
 be deleted there one by one or all at once, also without the password.
 
 What enforces this:
 
-- the page has no form and no request that could carry a visitor's text
-- a `Content-Security-Policy` for this page: `connect-src 'none'`, `form-action
+- the page has no form that could carry a visitor's text, and one module that may
+  send, `account.js`; a test refuses `fetch` in any other
+- a `Content-Security-Policy` for this page: `connect-src 'none'` (for users who switched on
+  the storage in their account: only the address of that storage), `form-action
   'self'`, and scripts only from this site, the two exact addresses below, or with
   the nonce of this response
 - `Cross-Origin-Opener-Policy: same-origin-allow-popups`. All other pages send
@@ -71,6 +74,49 @@ for the password; the CSP of one page cannot prevent what happens on another.
 Weak passwords can be guessed by whoever has a copy. Only an origin of its own
 would close the first two; they are accepted. A project file that a visitor downloads is plain text.
 
+### Projects in the account
+
+Voluntary, and off until a user allows it on the account page. Then each project is
+stored nowhere, in the account or on the device. Everybody else gets the page as it
+was. In the account signing in is enough; there is no second password. Decided by
+the owner on 29 December 2026, together with the optional extra password.
+
+| | Signing in only | With an extra password |
+|---|---|---|
+| Who can open a project | the user; technically also whoever controls the server | only who knows the password |
+| A copy of the database alone | reveals no name and no text | the same |
+| Password of the account forgotten | reset it, nothing is lost | the same |
+| Extra password forgotten | - | the projects are lost, "Delete everything in the account" starts anew |
+
+- **On the server** (`encryption.py`): AES-256-GCM, bound to account and project. The
+  keys are in the environment, not in the database. The models are not in the Django
+  Admin.
+- **Extra password** (`account.js`, `seal.js`): the browser seals the project as it
+  does for the device, before sending it. The server gets a sealed test value, never
+  the password, and from then on refuses readable text. Existing projects are sealed one after the
+  other; if that is interrupted, the page says how many are left and continues.
+- **Limits**: 100 projects, 2 MB each, 20 MB per account (`account.py`).
+- **Several devices**: a save names the revision it is based on. If another device was
+  quicker, nothing is overwritten, and the state here can be stored as a copy.
+- **No connection**: the page keeps trying and asks before leaving.
+- **Deleting**: one, all, by switching off, or with the user. All of it is final.
+
+What it does not cover: a hostile script on another page of the site runs with the
+session of the user and could fetch projects that have no extra password. That is the
+reason why projects on the device are encrypted, and it is a further reason to
+offer the password here.
+
+**Setting it up.** Without a key the function does not exist for anybody.
+
+1. `python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"`
+2. Put the result into `.env` as `DJANGO_PROMPT_STORAGE_KEYS=...` and restart the
+   application. `manage.py check` reports a key that cannot be used.
+3. **Keep a copy of the key outside the server, separate from the backups of the
+   database.** Without it nobody can open the projects again, not even from a backup.
+
+To change the key, put the new one in front, separated by a comma. New saves use the
+first; keep the old one as long as projects exist that were stored with it.
+
 ### Storing, deleting and several tabs
 
 - Every operation answers `{ok}` or `{ok: false, reason}`; nothing throws. The page
@@ -104,7 +150,8 @@ would close the first two; they are accepted. A project file that a visitor down
 
 ## How it is built
 
-`prompt_studio/` has one view and no model. The rest is in
+`prompt_studio/` has the page and, for projects in accounts, two models and a small
+JSON interface (`account.py`). The rest is in
 `static/js/prompt-studio/`, as plain ES modules with an import map
 (`templatetags/prompt_studio.py`), no framework and no build step.
 
@@ -117,7 +164,8 @@ would close the first two; they are accepted. A project file that a visitor down
 | `rules.js`, `structure.js`, `diff.js` | the check, headings in a pasted prompt, comparing |
 | `meta-prompt.js` | the order for another AI |
 | `history.js`, `versions.js` | undo and redo; versions and test notes |
-| `transfer.js`, `storage.js` | project files; storage on the device |
+| `transfer.js` | project files |
+| `storage.js`, `account.js`, `seal.js` | storage on the device, in the account, and the encryption both use |
 | `main.js`, `ui/` | the page |
 
 `npm test` runs the unit tests of everything except `ui/`.

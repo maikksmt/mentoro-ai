@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 01:09+0100\n"
+"POT-Creation-Date: 2026-12-29 02:26+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,17 +19,17 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Translated-Using: django-rosetta 0.10.2\n"
 
-#: accounts/views.py:20 templates/partials/_user_menu.html:22
+#: accounts/views.py:22 templates/partials/_user_menu.html:22
 msgid "My account"
 msgstr "Mein Konto"
 
-#: accounts/views.py:22
+#: accounts/views.py:24
 msgid "Manage your MentoroAI profile, settings and editorial access."
 msgstr ""
 "Verwalte dein MentoroAI-Profil, deine Einstellungen und deinen "
 "redaktionellen Zugang."
 
-#: accounts/views.py:41
+#: accounts/views.py:45
 msgid "Your profile has been updated."
 msgstr "Dein Profil wurde aktualisiert."
 
@@ -1042,11 +1042,29 @@ msgstr "Diese E-Mail ist bereits abgemeldet."
 msgid "You have been unsubscribed."
 msgstr "Du wurdest abgemeldet."
 
-#: prompt_studio/views.py:93
+#: prompt_studio/account.py:237
+msgid "You can now store projects of the Prompt Studio in your account."
+msgstr ""
+"Du kannst jetzt Projekte aus dem Prompt Studio in deinem Konto speichern."
+
+#: prompt_studio/account.py:240
+msgid ""
+"The storage is switched off, and all projects in your account are deleted."
+msgstr ""
+"Die Speicherung ist ausgeschaltet, und alle Projekte in deinem Konto sind "
+"gelöscht."
+
+#: prompt_studio/account.py:242
+msgid "Nothing was changed. Please confirm that the projects may be deleted."
+msgstr ""
+"Es wurde nichts geändert. Bitte bestätige, dass die Projekte gelöscht werden "
+"dürfen."
+
+#: prompt_studio/views.py:112
 msgid "Prompt Studio: create and improve prompts · MentoroAI"
 msgstr "Prompt Studio: Prompts erstellen und verbessern · MentoroAI"
 
-#: prompt_studio/views.py:95
+#: prompt_studio/views.py:114
 msgid ""
 "Write, check and improve your own AI prompts for free. No account, and your "
 "text stays in your browser."
@@ -1066,7 +1084,7 @@ msgstr "Wähle das KI-Tool aus, für das dieser Prompt optimiert wurde."
 #: studio/content_types.py:50 studio/views/content.py:467
 #: templates/glossary/glossary_detail.html:41
 #: templates/partials/_editorial_card.html:9
-#: templates/prompt_studio/workspace.html:91
+#: templates/prompt_studio/workspace.html:96
 #: templates/prompts/prompt_detail.html:25
 msgid "Prompt"
 msgstr "Prompt"
@@ -2581,29 +2599,97 @@ msgstr "Benutzername"
 msgid "Member since"
 msgstr "Mitglied seit"
 
-#: templates/account/dashboard.html:48
+#: templates/account/dashboard.html:49
+msgid "Prompts in your account"
+msgstr "Prompts in deinem Konto"
+
+#: templates/account/dashboard.html:52
+#, python-format
+msgid ""
+"Storage in your account is switched on. %(count)s project of the Prompt "
+"Studio is stored."
+msgid_plural ""
+"Storage in your account is switched on. %(count)s projects of the Prompt "
+"Studio are stored."
+msgstr[0] ""
+"Die Speicherung in deinem Konto ist eingeschaltet. %(count)s Projekt aus dem "
+"Prompt Studio ist gespeichert."
+msgstr[1] ""
+"Die Speicherung in deinem Konto ist eingeschaltet. %(count)s Projekte aus "
+"dem Prompt Studio sind gespeichert."
+
+#: templates/account/dashboard.html:54 templates/compare/gone.html:16
+#: templates/content/what-to-find.html:133
+msgid "Open the Prompt Studio"
+msgstr "Prompt Studio öffnen"
+
+#: templates/account/dashboard.html:58
+msgid "Delete all projects in my account. This cannot be undone."
+msgstr ""
+"Alle Projekte in meinem Konto löschen. Das lässt sich nicht rückgängig "
+"machen."
+
+#: templates/account/dashboard.html:59
+msgid "Switch off and delete"
+msgstr "Ausschalten und löschen"
+
+#: templates/account/dashboard.html:62
+msgid ""
+"If you like, you can store your projects from the Prompt Studio in your "
+"account instead of only in one browser. You then find them on every device "
+"after signing in and need no extra password."
+msgstr ""
+"Wenn du möchtest, kannst du deine Projekte aus dem Prompt Studio in deinem "
+"Konto speichern statt nur in einem Browser. Du findest sie dann nach der "
+"Anmeldung auf jedem Gerät und brauchst kein zusätzliches Passwort."
+
+#: templates/account/dashboard.html:63
+msgid ""
+"This is voluntary, and you choose for each project where it is stored. The "
+"projects are sent to MentoroAI and stored encrypted. MentoroAI holds the key "
+"and could technically read them, unless you add an extra password in the "
+"Prompt Studio. You can switch the storage off at any time; all projects in "
+"the account are then deleted."
+msgstr ""
+"Das ist freiwillig, und du entscheidest bei jedem Projekt, wo es gespeichert "
+"wird. Die Projekte werden an MentoroAI übertragen und verschlüsselt "
+"gespeichert. Den Schlüssel hat MentoroAI und könnte sie technisch lesen, "
+"außer du setzt im Prompt Studio ein zusätzliches Passwort. Du kannst die "
+"Speicherung jederzeit ausschalten; dann werden alle Projekte im Konto "
+"gelöscht."
+
+#: templates/account/dashboard.html:63 templates/base.html:228
+#: templates/base.html:252 templates/prompt_studio/workspace.html:116
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
+
+#: templates/account/dashboard.html:67
+msgid "Allow storage in my account"
+msgstr "Speicherung in meinem Konto erlauben"
+
+#: templates/account/dashboard.html:74
 msgid "Security"
 msgstr "Sicherheit"
 
-#: templates/account/dashboard.html:52
+#: templates/account/dashboard.html:78
 msgid "Change your current password."
 msgstr "Ändere dein aktuelles Passwort."
 
-#: templates/account/dashboard.html:53 templates/account/password_change.html:9
+#: templates/account/dashboard.html:79 templates/account/password_change.html:9
 msgid "Change password"
 msgstr "Passwort ändern"
 
-#: templates/account/dashboard.html:55
+#: templates/account/dashboard.html:81
 msgid "Set a password in addition to social login."
 msgstr ""
 "Lege zusätzlich zur Anmeldung über einen Drittanbieter ein Passwort fest."
 
-#: templates/account/dashboard.html:56 templates/account/password_set.html:5
+#: templates/account/dashboard.html:82 templates/account/password_set.html:5
 #: templates/account/password_set.html:39
 msgid "Set password"
 msgstr "Passwort festlegen"
 
-#: templates/account/dashboard.html:60
+#: templates/account/dashboard.html:86
 #: templates/socialaccount/connections.html:15
 msgid ""
 "Manage which external services (e.g. Google, GitHub) are linked to your "
@@ -2612,11 +2698,11 @@ msgstr ""
 "Verwalte, welche externen Dienste (z. B. Google, GitHub) mit deinem "
 "MentoroAI-Konto verknüpft sind."
 
-#: templates/account/dashboard.html:61
+#: templates/account/dashboard.html:87
 msgid "Manage connections"
 msgstr "Verbindungen verwalten"
 
-#: templates/account/dashboard.html:64
+#: templates/account/dashboard.html:90
 msgid ""
 "If you no longer want to use MentoroAI, you can log out or contact us to "
 "remove your account data."
@@ -2624,7 +2710,7 @@ msgstr ""
 "Wenn du MentoroAI nicht mehr nutzen möchtest, kannst du dich abmelden oder "
 "uns kontaktieren, um deine Kontodaten zu entfernen."
 
-#: templates/account/dashboard.html:65
+#: templates/account/dashboard.html:91
 msgid "Log out"
 msgstr "Abmelden"
 
@@ -3366,11 +3452,6 @@ msgstr "Rechtliches"
 msgid "Legal notice"
 msgstr "Impressum"
 
-#: templates/base.html:228 templates/base.html:252
-#: templates/prompt_studio/workspace.html:111
-msgid "Privacy policy"
-msgstr "Datenschutzerklärung"
-
 #: templates/base.html:230
 msgid "Cookie-Settings"
 msgstr "Cookie-Einstellungen"
@@ -3541,10 +3622,6 @@ msgid ""
 msgstr ""
 "MentoroAI bietet keine Tool-Vergleiche mehr an. Diese Seite kommt nicht "
 "zurück."
-
-#: templates/compare/gone.html:16 templates/content/what-to-find.html:133
-msgid "Open the Prompt Studio"
-msgstr "Prompt Studio öffnen"
 
 #: templates/content/about.html:8
 msgid ""
@@ -5450,7 +5527,9 @@ msgid ""
 "after you choose to save a project on your\n"
 "                device. It is encrypted with a password you choose, is not "
 "sent to MentoroAI and stays until you delete it there or remove the\n"
-"                website data in your browser settings.\n"
+"                website data in your browser settings. If you store a "
+"project in your user account instead, nothing of it\n"
+"                stays in your browser; the privacy policy describes this.\n"
 "            "
 msgstr ""
 "\n"
@@ -5458,10 +5537,11 @@ msgstr ""
 "entscheiden, ein Projekt auf Ihrem Gerät zu speichern. Der Wert ist mit "
 "einem von Ihnen gewählten Passwort verschlüsselt, wird nicht an MentoroAI "
 "gesendet und bleibt bestehen, bis Sie ihn dort löschen oder die Websitedaten "
-"in Ihren Browsereinstellungen entfernen.\n"
-"            "
+"in Ihren Browsereinstellungen entfernen. Wenn Sie ein Projekt stattdessen in "
+"Ihrem Benutzerkonto speichern, bleibt davon nichts in Ihrem Browser; die "
+"Datenschutzerklärung beschreibt das."
 
-#: templates/legal/cookie_policy.html:83
+#: templates/legal/cookie_policy.html:84
 msgid ""
 "localStorage entry with the encrypted prompt projects you saved, only if you "
 "use this function"
@@ -5469,11 +5549,11 @@ msgstr ""
 "localStorage-Eintrag mit den von Ihnen gespeicherten, verschlüsselten Prompt-"
 "Projekten, nur wenn Sie diese Funktion nutzen"
 
-#: templates/legal/cookie_policy.html:88
+#: templates/legal/cookie_policy.html:89
 msgid "Statistics cookies (Google Analytics 4)"
 msgstr "Statistik-Cookies (Google Analytics 4)"
 
-#: templates/legal/cookie_policy.html:90
+#: templates/legal/cookie_policy.html:91
 msgid ""
 "\n"
 "                We use Google Analytics 4 to analyze how our website is used "
@@ -5503,7 +5583,7 @@ msgstr ""
 "Seite nicht mehr geladen.\n"
 "Weitere Informationen finden Sie in unserer Datenschutzerklärung."
 
-#: templates/legal/cookie_policy.html:103
+#: templates/legal/cookie_policy.html:104
 msgid ""
 "used to distinguish users and generate anonymous statistics (typically "
 "expires after 2 years)"
@@ -5511,7 +5591,7 @@ msgstr ""
 "Dient zur Unterscheidung von Benutzern und zur Erstellung anonymer "
 "Statistiken (läuft in der Regel nach 2 Jahren ab)"
 
-#: templates/legal/cookie_policy.html:107
+#: templates/legal/cookie_policy.html:108
 msgid ""
 "used to maintain session state for Google Analytics 4 (typically expires "
 "after 1 year)"
@@ -5519,11 +5599,11 @@ msgstr ""
 "Wird verwendet, um den Sitzungsstatus für Google Analytics 4 "
 "aufrechtzuerhalten (läuft in der Regel nach einem Jahr ab)."
 
-#: templates/legal/cookie_policy.html:111
+#: templates/legal/cookie_policy.html:112
 msgid "Cookie control"
 msgstr "Cookie-Steuerung"
 
-#: templates/legal/cookie_policy.html:113
+#: templates/legal/cookie_policy.html:114
 msgid ""
 "\n"
 "                You can change or withdraw your consent at any time using "
@@ -5541,7 +5621,7 @@ msgstr ""
 "Darüber hinaus können Cookies über Ihre Browsereinstellungen blockiert oder "
 "gelöscht werden."
 
-#: templates/legal/cookie_policy.html:120
+#: templates/legal/cookie_policy.html:121
 msgid ""
 "\n"
 "                Klaro also controls the execution of tracking technologies "
@@ -6035,8 +6115,8 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:165
 #: templates/legal/privacy_policy.html:219
-#: templates/legal/privacy_policy.html:320
-#: templates/legal/privacy_policy.html:341
+#: templates/legal/privacy_policy.html:347
+#: templates/legal/privacy_policy.html:368
 msgid "Legal basis"
 msgstr "Rechtsgrundlage"
 
@@ -6078,8 +6158,8 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:179
 #: templates/legal/privacy_policy.html:232
-#: templates/legal/privacy_policy.html:325
-#: templates/legal/privacy_policy.html:344
+#: templates/legal/privacy_policy.html:352
+#: templates/legal/privacy_policy.html:371
 msgid "Data transfer"
 msgstr "Datenübermittlung"
 
@@ -6094,7 +6174,7 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:185
 #: templates/legal/privacy_policy.html:238
-#: templates/legal/privacy_policy.html:350
+#: templates/legal/privacy_policy.html:377
 msgid ""
 "\n"
 "                Where data is transferred to countries outside the European "
@@ -6252,18 +6332,20 @@ msgid ""
 "\n"
 "                What you write, paste or import in the Prompt Studio is "
 "processed only in your browser. It is not\n"
-"                sent to MentoroAI or to an AI provider. By default nothing "
-"is kept: when you close or reload the\n"
+"                sent to an AI provider, and to MentoroAI only if you store a "
+"project in your account. By default nothing is kept: when you close or "
+"reload the\n"
 "                page, your text is gone. We do not load Google Tag Manager "
 "or Google Analytics on this page.\n"
 "            "
 msgstr ""
 "\n"
 "Was Sie im Prompt Studio schreiben, einfügen oder importieren, wird "
-"ausschließlich in Ihrem Browser verarbeitet. Es wird weder an MentoroAI noch "
-"an einen KI-Anbieter übermittelt. Standardmäßig wird nichts aufbewahrt: Wenn "
-"Sie die Seite schließen oder neu laden, ist Ihr Text weg. Google Tag Manager "
-"und Google Analytics laden wir auf dieser Seite nicht."
+"ausschließlich in Ihrem Browser verarbeitet. An einen KI-Anbieter wird es "
+"nicht übermittelt, an MentoroAI nur, wenn Sie ein Projekt in Ihrem Konto "
+"speichern. Standardmäßig wird nichts aufbewahrt: Wenn Sie die Seite "
+"schließen oder neu laden, ist Ihr Text weg. Google Tag Manager und Google "
+"Analytics laden wir auf dieser Seite nicht."
 
 #: templates/legal/privacy_policy.html:288
 msgid ""
@@ -6296,10 +6378,83 @@ msgstr ""
 "            "
 
 #: templates/legal/privacy_policy.html:298
+msgid ""
+"\n"
+"                If you have a user account, you can also allow projects to "
+"be stored in it. This is voluntary, is\n"
+"                switched off by default, and you choose for each project "
+"whether it goes there. We then store on our\n"
+"                server the content of the project with its name, versions "
+"and test notes, the time of the last change,\n"
+"                its size and when you allowed the storage. We use this only "
+"to make your projects available to you on your devices.\n"
+"                The legal basis is Art. 6(1)(b) GDPR.\n"
+"            "
+msgstr ""
+"\n"
+"Wenn Sie ein Benutzerkonto haben, können Sie außerdem erlauben, dass "
+"Projekte darin gespeichert werden. Das ist freiwillig und zunächst "
+"ausgeschaltet, und Sie entscheiden bei jedem Projekt, ob es dort gespeichert "
+"wird. Wir speichern dann auf unserem Server den Inhalt des Projekts mit "
+"Name, Versionen und Testnotizen, den Zeitpunkt der letzten Änderung, die "
+"Größe und den Zeitpunkt, zu dem Sie die Speicherung erlaubt haben. Wir "
+"verwenden diese Daten nur, um Ihnen Ihre Projekte auf Ihren Geräten "
+"bereitzustellen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO."
+
+#: templates/legal/privacy_policy.html:307
+msgid ""
+"\n"
+"                Projects in the account are transmitted over an encrypted "
+"connection and stored encrypted in the\n"
+"                database. Other users cannot open them, and our "
+"administration pages do not show them. The key is on our\n"
+"                server, so it is technically possible for MentoroAI to "
+"decrypt them. You can exclude this with an extra\n"
+"                password: your browser then encrypts the projects before "
+"sending them. We do not receive this password and\n"
+"                cannot restore it, so the projects are lost if you forget "
+"it. Please do not store confidential data or\n"
+"                personal data of other people without this protection.\n"
+"            "
+msgstr ""
+"\n"
+"Projekte im Konto werden über eine verschlüsselte Verbindung übertragen und "
+"verschlüsselt in der Datenbank gespeichert. Andere Nutzer können sie nicht "
+"öffnen, und unsere Verwaltungsseiten zeigen sie nicht an. Der Schlüssel "
+"liegt auf unserem Server. Technisch ist es MentoroAI daher möglich, die "
+"Projekte zu entschlüsseln. Mit einem zusätzlichen Passwort können Sie das "
+"ausschließen: Ihr Browser verschlüsselt die Projekte dann, bevor er sie "
+"überträgt. Dieses Passwort erhalten wir nicht und können es nicht "
+"wiederherstellen. Wenn Sie es vergessen, sind die Projekte verloren. Bitte "
+"speichern Sie ohne diesen Schutz keine vertraulichen Daten und keine "
+"personenbezogenen Daten anderer Menschen."
+
+#: templates/legal/privacy_policy.html:317
+msgid ""
+"\n"
+"                The projects stay in your account until you delete them. You "
+"can delete individual projects or all of them\n"
+"                in the Prompt Studio, or switch the storage off in your "
+"account, which deletes all of them. They are also\n"
+"                deleted together with your user account. Backups can still "
+"contain them in encrypted form until the\n"
+"                backups are deleted. You can download every project as a "
+"file in the Prompt Studio.\n"
+"            "
+msgstr ""
+"\n"
+"Die Projekte bleiben in Ihrem Konto, bis Sie sie löschen. Sie können "
+"einzelne oder alle Projekte im Prompt Studio löschen oder die Speicherung in "
+"Ihrem Konto ausschalten; dabei werden alle Projekte gelöscht. Sie werden "
+"auch zusammen mit Ihrem Benutzerkonto gelöscht. In Sicherungskopien können "
+"sie verschlüsselt enthalten sein, bis diese gelöscht werden. Jedes Projekt "
+"können Sie im Prompt Studio als Datei herunterladen."
+
+#: templates/legal/privacy_policy.html:325
 msgid "Consent management (Klaro)"
 msgstr "Einwilligungsmanagement (Klaro)"
 
-#: templates/legal/privacy_policy.html:300
+#: templates/legal/privacy_policy.html:327
 msgid ""
 "\n"
 "                We use the consent management platform Klaro by KIProtect to "
@@ -6321,11 +6476,11 @@ msgstr ""
 "Berücksichtigung Ihrer datenschutzbezogenen Entscheidungen auf Grundlage von "
 "Art. 6 Abs. 1 lit. c DSGVO beziehungsweise Art. 6 Abs. 1 lit. f DSGVO."
 
-#: templates/legal/privacy_policy.html:307
+#: templates/legal/privacy_policy.html:334
 msgid "Google Tag Manager"
 msgstr "Google Tag Manager"
 
-#: templates/legal/privacy_policy.html:309
+#: templates/legal/privacy_policy.html:336
 msgid ""
 "\n"
 "                We use Google Tag Manager to manage and deploy website tags "
@@ -6356,8 +6511,8 @@ msgstr ""
 "Widerrufen Sie Ihre Einwilligung, wird er ab der nächsten aufgerufenen Seite "
 "nicht mehr geladen."
 
-#: templates/legal/privacy_policy.html:321
-#: templates/legal/privacy_policy.html:341
+#: templates/legal/privacy_policy.html:348
+#: templates/legal/privacy_policy.html:368
 msgid ""
 "Your consent under § 25(1) TDDDG for access to your device and under Art. "
 "6(1)(a) GDPR for the processing of personal data."
@@ -6366,8 +6521,8 @@ msgstr ""
 "und nach Art. 6 Abs. 1 lit. a DSGVO für die Verarbeitung personenbezogener "
 "Daten."
 
-#: templates/legal/privacy_policy.html:326
-#: templates/legal/privacy_policy.html:345
+#: templates/legal/privacy_policy.html:353
+#: templates/legal/privacy_policy.html:372
 msgid ""
 "\n"
 "                Data may be transferred to Google LLC in the United States. "
@@ -6378,11 +6533,11 @@ msgstr ""
 "Daten können an Google LLC in den Vereinigten Staaten übertragen werden. "
 "Google beteiligt sich am EU-US-Datenschutzrahmen."
 
-#: templates/legal/privacy_policy.html:331
+#: templates/legal/privacy_policy.html:358
 msgid "Google Analytics 4"
 msgstr "Google Analytics 4"
 
-#: templates/legal/privacy_policy.html:333
+#: templates/legal/privacy_policy.html:360
 msgid ""
 "\n"
 "                If you give your consent to the “Statistics” category, we "
@@ -6403,39 +6558,39 @@ msgstr ""
 "Vor Ihrer Einwilligung wird Google Analytics nicht geladen, setzt keine "
 "Cookies und erhält keine Daten."
 
-#: templates/legal/privacy_policy.html:360
+#: templates/legal/privacy_policy.html:387
 msgid "Your rights"
 msgstr "Ihre Rechte"
 
-#: templates/legal/privacy_policy.html:362
+#: templates/legal/privacy_policy.html:389
 msgid "Access to your stored data"
 msgstr "Auskunft über Ihre gespeicherten Daten"
 
-#: templates/legal/privacy_policy.html:363
+#: templates/legal/privacy_policy.html:390
 msgid "Rectification of inaccurate data"
 msgstr "Berichtigung unrichtiger Daten"
 
-#: templates/legal/privacy_policy.html:364
+#: templates/legal/privacy_policy.html:391
 msgid "Erasure ('right to be forgotten')"
 msgstr "Löschung ('Recht, vergessen zu werden')"
 
-#: templates/legal/privacy_policy.html:365
+#: templates/legal/privacy_policy.html:392
 msgid "Restriction of processing"
 msgstr "Einschränkung der Verarbeitung"
 
-#: templates/legal/privacy_policy.html:366
+#: templates/legal/privacy_policy.html:393
 msgid "Data portability"
 msgstr "Datenübertragbarkeit"
 
-#: templates/legal/privacy_policy.html:367
+#: templates/legal/privacy_policy.html:394
 msgid "Objection to processing"
 msgstr "Widerspruch gegen die Verarbeitung"
 
-#: templates/legal/privacy_policy.html:370
+#: templates/legal/privacy_policy.html:397
 msgid "Withdrawal of consent and objection"
 msgstr "Widerruf der Einwilligung und Widerspruch"
 
-#: templates/legal/privacy_policy.html:372
+#: templates/legal/privacy_policy.html:399
 msgid ""
 "\n"
 "                You may withdraw your consent at any time with effect for "
@@ -6454,11 +6609,11 @@ msgstr ""
 "Die Rechtmäßigkeit der vor dem Widerruf erfolgten Verarbeitung bleibt davon "
 "unberührt."
 
-#: templates/legal/privacy_policy.html:379
+#: templates/legal/privacy_policy.html:406
 msgid "Right to lodge a complaint"
 msgstr "Recht auf Beschwerde"
 
-#: templates/legal/privacy_policy.html:381
+#: templates/legal/privacy_policy.html:408
 msgid ""
 "\n"
 "                You have the right to lodge a complaint with a supervisory "
@@ -6473,11 +6628,11 @@ msgstr ""
 "insbesondere in dem EU-Mitgliedstaat Ihres gewöhnlichen Aufenthalts,\n"
 "Ihres Arbeitsplatzes oder des Ortes der mutmaßlichen Rechtsverletzung."
 
-#: templates/legal/privacy_policy.html:389
+#: templates/legal/privacy_policy.html:416
 msgid "Data security"
 msgstr "Datensicherheit"
 
-#: templates/legal/privacy_policy.html:391
+#: templates/legal/privacy_policy.html:418
 msgid ""
 "\n"
 "                We use technical and organizational measures to protect your "
@@ -6492,7 +6647,7 @@ msgstr ""
 "Diese Maßnahmen werden fortlaufend an die technologischen Entwicklungen "
 "angepasst."
 
-#: templates/legal/privacy_policy.html:397
+#: templates/legal/privacy_policy.html:424
 msgid ""
 "\n"
 "                Our servers are hosted within the European Union and are "
@@ -6505,11 +6660,11 @@ msgstr ""
 "durch moderne Sicherheitsmaßnahmen geschützt wie Verschlüsselung, Firewalls "
 "und Zugriffskontrollen."
 
-#: templates/legal/privacy_policy.html:403
+#: templates/legal/privacy_policy.html:430
 msgid "Do Not Track signals"
 msgstr "„Do Not Track“-Signale"
 
-#: templates/legal/privacy_policy.html:405
+#: templates/legal/privacy_policy.html:432
 msgid ""
 "\n"
 "                Our website does not currently respond to \"Do Not Track\" "
@@ -6523,11 +6678,11 @@ msgstr ""
 "Tracking-Technologien werden ausschließlich mit ausdrücklicher Zustimmung "
 "des Nutzers gesteuert."
 
-#: templates/legal/privacy_policy.html:411
+#: templates/legal/privacy_policy.html:438
 msgid "Automated decision-making"
 msgstr "Automatisierte Entscheidungsfindung"
 
-#: templates/legal/privacy_policy.html:413
+#: templates/legal/privacy_policy.html:440
 msgid ""
 "\n"
 "                We do not use automated decision-making or profiling within "
@@ -6538,11 +6693,11 @@ msgstr ""
 "Wir verwenden keine automatisierte Entscheidungsfindung oder Profiling im "
 "Sinne von Art. 22 DSGVO."
 
-#: templates/legal/privacy_policy.html:418
+#: templates/legal/privacy_policy.html:445
 msgid "Children"
 msgstr "Minderjährige"
 
-#: templates/legal/privacy_policy.html:420
+#: templates/legal/privacy_policy.html:447
 msgid ""
 "\n"
 "                This website is intended for a general audience.\n"
@@ -6560,11 +6715,11 @@ msgstr ""
 "Wenn Sie glauben, dass ein Kind uns personenbezogene Daten zur Verfügung "
 "gestellt hat, kontaktieren Sie uns bitte."
 
-#: templates/legal/privacy_policy.html:428
+#: templates/legal/privacy_policy.html:455
 msgid "Changes to this Privacy Policy"
 msgstr "Änderungen an dieser Datenschutzrichtlinie"
 
-#: templates/legal/privacy_policy.html:430
+#: templates/legal/privacy_policy.html:457
 msgid ""
 "\n"
 "                We may update this Privacy Policy from time to time.\n"
@@ -6584,11 +6739,11 @@ msgstr ""
 "Die aktuelle Version ist immer auf dieser Seite verfügbar; das „Datum des "
 "Inkrafttretens” gibt an, wann die Erklärung zuletzt geändert wurde."
 
-#: templates/legal/privacy_policy.html:440
+#: templates/legal/privacy_policy.html:467
 msgid "Effective date"
 msgstr "Datum des Inkrafttretens"
 
-#: templates/legal/privacy_policy.html:441
+#: templates/legal/privacy_policy.html:468
 msgid "This Privacy Policy was last substantively revised in December 2026."
 msgstr ""
 "Diese Datenschutzerklärung wurde zuletzt im Dezember 2026 inhaltlich "
@@ -7399,11 +7554,19 @@ msgstr "Seite"
 msgid "Next Page"
 msgstr "Nächste Seite"
 
-#: templates/prompt_studio/workspace.html:18
+#: templates/prompt_studio/workspace.html:20
+msgid ""
+"Write and improve prompts. Your text stays in your browser unless you store "
+"it in your account."
+msgstr ""
+"Prompts schreiben und verbessern. Dein Text bleibt in deinem Browser, "
+"solange du ihn nicht in deinem Konto speicherst."
+
+#: templates/prompt_studio/workspace.html:22
 msgid "Write and improve prompts. Your text stays in your browser."
 msgstr "Prompts schreiben und verbessern. Dein Text bleibt in deinem Browser."
 
-#: templates/prompt_studio/workspace.html:23
+#: templates/prompt_studio/workspace.html:28
 msgid ""
 "Creating and improving prompts needs JavaScript, because your text is "
 "processed only in your browser."
@@ -7411,88 +7574,88 @@ msgstr ""
 "Zum Erstellen und Verbessern von Prompts brauchst du JavaScript, weil dein "
 "Text nur in deinem Browser verarbeitet wird."
 
-#: templates/prompt_studio/workspace.html:24
+#: templates/prompt_studio/workspace.html:29
 msgid "The templates also work without JavaScript."
 msgstr "Die Vorlagen funktionieren auch ohne JavaScript."
 
-#: templates/prompt_studio/workspace.html:27
+#: templates/prompt_studio/workspace.html:32
 msgid ""
 "The editor is loading. If it does not appear, your browser is too old for it."
 msgstr ""
 "Der Editor wird geladen. Wenn er nicht erscheint, ist dein Browser dafür zu "
 "alt."
 
-#: templates/prompt_studio/workspace.html:49
+#: templates/prompt_studio/workspace.html:54
 msgid "Show projects"
 msgstr "Projekte anzeigen"
 
-#: templates/prompt_studio/workspace.html:54
+#: templates/prompt_studio/workspace.html:59
 msgid "Extent of the editor"
 msgstr "Umfang des Editors"
 
-#: templates/prompt_studio/workspace.html:55
+#: templates/prompt_studio/workspace.html:60
 msgid "Basic"
 msgstr "Einfach"
 
-#: templates/prompt_studio/workspace.html:56
+#: templates/prompt_studio/workspace.html:61
 msgid "Advanced"
 msgstr "Fortgeschritten"
 
-#: templates/prompt_studio/workspace.html:59
+#: templates/prompt_studio/workspace.html:64
 #: templates/studio/partials/editor_assets.html:19
 msgid "Undo"
 msgstr "Rückgängig"
 
-#: templates/prompt_studio/workspace.html:60
+#: templates/prompt_studio/workspace.html:65
 msgid "Redo"
 msgstr "Wiederholen"
 
-#: templates/prompt_studio/workspace.html:61
+#: templates/prompt_studio/workspace.html:66
 msgid "Start again"
 msgstr "Neu beginnen"
 
-#: templates/prompt_studio/workspace.html:67
+#: templates/prompt_studio/workspace.html:72
 msgid "Your information"
 msgstr "Deine Angaben"
 
-#: templates/prompt_studio/workspace.html:73
+#: templates/prompt_studio/workspace.html:78
 msgid "Finished prompt"
 msgstr "Fertiger Prompt"
 
-#: templates/prompt_studio/workspace.html:74
-#: templates/prompt_studio/workspace.html:93
+#: templates/prompt_studio/workspace.html:79
+#: templates/prompt_studio/workspace.html:98
 #: templates/prompts/prompt_detail.html:26
 msgid "Copy prompt"
 msgstr "Prompt kopieren"
 
-#: templates/prompt_studio/workspace.html:80
-#: templates/prompt_studio/workspace.html:90
+#: templates/prompt_studio/workspace.html:85
+#: templates/prompt_studio/workspace.html:95
 msgctxt "prompt"
 msgid "Check"
 msgstr "Prüfung"
 
-#: templates/prompt_studio/workspace.html:88
+#: templates/prompt_studio/workspace.html:93
 msgid "View"
 msgstr "Ansicht"
 
-#: templates/prompt_studio/workspace.html:89
+#: templates/prompt_studio/workspace.html:94
 msgctxt "prompt"
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: templates/prompt_studio/workspace.html:98
+#: templates/prompt_studio/workspace.html:103
 msgid "Versions and test notes"
 msgstr "Versionen und Testnotizen"
 
-#: templates/prompt_studio/workspace.html:102
+#: templates/prompt_studio/workspace.html:107
 msgid "Improve with another AI"
 msgstr "Mit einer anderen KI verbessern"
 
-#: templates/prompt_studio/workspace.html:106
+#: templates/prompt_studio/workspace.html:111
 msgid "Store, download, import"
 msgstr "Speichern, herunterladen, importieren"
 
-#: templates/prompt_studio/workspace.html:110
+#: templates/prompt_studio/workspace.html:115
 msgid ""
 "Do not enter passwords, access keys or confidential data if you want to use "
 "the prompt with an external AI service."

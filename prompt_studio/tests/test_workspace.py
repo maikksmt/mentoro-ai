@@ -224,10 +224,13 @@ class CodeTests(TestCase):
     def test_nothing_is_evaluated_or_sent(self):
         directory = Path(settings.BASE_DIR) / "static" / MODULE_FOLDER
         forbidden = re.compile(
-            r"(?:inner|outer)HTML\s*=[^=]|insertAdjacentHTML|document\.write|\beval\(|new Function|\bfetch\(|XMLHttpRequest|"
+            r"(?:inner|outer)HTML\s*=[^=]|insertAdjacentHTML|document\.write|\beval\(|new Function|XMLHttpRequest|"
             r"sendBeacon|WebSocket|EventSource|dataLayer|gtag\(|document\.cookie|sessionStorage|"
             r"pushState|console\."
         )
         for path in directory.rglob("*.js"):
             with self.subTest(path=path.name):
-                self.assertIsNone(forbidden.search(path.read_text("utf-8")))
+                code = path.read_text("utf-8")
+                self.assertIsNone(forbidden.search(code))
+                # One module may send: the storage in the account, which users switch on.
+                self.assertEqual(bool(re.search(r"\bfetch\(", code)), path.name == "account.js")

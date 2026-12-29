@@ -7,6 +7,8 @@ from django.views.generic import TemplateView
 
 from core.seo.utils import absolute_url, get_og_image
 from core.views import SeoMixin
+from prompt_studio.account import storage_of
+from prompt_studio.encryption import is_available
 
 from .forms import UserAccountForm
 
@@ -32,6 +34,8 @@ class AccountDashboardView(LoginRequiredMixin, SeoMixin, TemplateView):
         )
 
         context["user_account_form"] = UserAccountForm(instance=self.request.user)
+        context["prompt_storage_available"] = is_available()
+        context["prompt_storage"] = storage_of(self.request.user)
         return context
 
     def post(self, request, *args, **kwargs):

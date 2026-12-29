@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import secrets
 from typing import Any
+from urllib.parse import urlencode
 
 from django.core.validators import slug_re
 from django.http import HttpRequest, HttpResponse
+from django.middleware.csrf import get_token
 from django.urls import reverse
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
@@ -18,11 +20,15 @@ from core.views import SeoMixin
 from prompts.models import Prompt
 from prompts.public import resolve_by_slug
 
+from .account import storage_of
+from .encryption import is_available
 from .plain_text import prompt_text
 
 #: What this page may load and where it may send something. Scripts are our own
 #: files and the inline ones of this response.
-#: ``connect-src`` keeps them from sending what a visitor writes. The policy
+#: ``connect-src`` keeps them from sending what a visitor writes. Only for users
+#: who switched on the storage in their account does it name one address, the one
+#: that takes their projects (account.py). The policy
 #: covers this page only; what lies in the browser's storage can be read by every
 #: page of the site and is therefore encrypted (static/js/prompt-studio/storage.js).
 CONTENT_SECURITY_POLICY = (
@@ -31,7 +37,7 @@ CONTENT_SECURITY_POLICY = (
     "style-src 'self' 'unsafe-inline'; "
     "img-src 'self' data:; "
     "font-src 'self'; "
-    "connect-src 'none'; "
+    "connect-src {connect}; "
     "frame-src 'none'; "
     "worker-src 'none'; "
     "object-src 'none'; "
@@ -47,6 +53,7 @@ class PromptStudioView(SeoMixin, TemplateView):
 
     It accepts no input beyond two names of public things: ``?template=`` a
     published prompt and ``?tool=`` a public tool. Both only fill the editor.
+    Storing in the account has addresses of its own (account.py).
     """
 
     template_name = "prompt_studio/workspace.html"
@@ -54,8 +61,10 @@ class PromptStudioView(SeoMixin, TemplateView):
 
     def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         nonce = secrets.token_urlsafe(16)
-        response = super().get(request, *args, csp_nonce=nonce, **kwargs)
-        response["Content-Security-Policy"] = CONTENT_SECURITY_POLICY.format(nonce=nonce)
+        stores_in_account = storage_of(request.user) is not None
+        response = super().get(request, *args, csp_nonce=nonce, stores_in_account=stores_in_account, **kwargs)
+        connect = request.build_absolute_uri(reverse("prompt_studio:account")) if stores_in_account else "'none'"
+        response["Content-Security-Policy"] = CONTENT_SECURITY_POLICY.format(nonce=nonce, connect=connect)
         # Differs from the value of all other pages. A page that opened this one
         # therefore loses its hold on it and cannot read the open prompt.
         response["Cross-Origin-Opener-Policy"] = "same-origin-allow-popups"
@@ -77,6 +86,16 @@ class PromptStudioView(SeoMixin, TemplateView):
             # One recommended tool is a sensible default, several are a choice.
             "tool": tools[0].name if len(tools) == 1 else "",
         }
+
+    def _account(self, stores_in_account: bool) -> dict[str, Any] | None:
+        """What the editor has to know about storing in the account."""
+        if stores_in_account:
+            return {"url": reverse("prompt_studio:account"), "token": get_token(self.request)}
+        if not is_available():
+            return None
+        if self.request.user.is_authenticated:
+            return {"settings": reverse("account_dashboard") + "#prompt-storage"}
+        return {"login": f"{reverse('account_login')}?{urlencode({'next': self.request.path})}"}
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         ctx = super().get_context_data(**kwargs)
@@ -128,5 +147,6 @@ class PromptStudioView(SeoMixin, TemplateView):
             "tool": next((tool["name"] for tool in tools if tool["slug"] == tool_slug), ""),
             "toolMissing": bool(tool_slug) and all(tool["slug"] != tool_slug for tool in tools),
             "library": reverse("prompts:list"),
+            "account": self._account(kwargs["stores_in_account"]),
         }
         return ctx
