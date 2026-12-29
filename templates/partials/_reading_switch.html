@@ -1,6 +1,6 @@
 {# How much air the text of `[data-reading-view]` has. Shown and kept in the browser by base.html and static/js/site.js. #}
 {% load i18n %}
-<div class="reading-switch not-prose" role="radiogroup" aria-labelledby="reading-switch-label">
+<div class="reading-switch" role="radiogroup" aria-labelledby="reading-switch-label">
     <span id="reading-switch-label">{% trans "Reading view" %}</span>
     <div>
         <label><input type="radio" name="reading-view" value="compact" class="sr-only" autocomplete="off">{% trans "Compact" context "reading view" %}</label>
