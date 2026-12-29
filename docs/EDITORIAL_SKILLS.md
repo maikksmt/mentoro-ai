@@ -147,13 +147,15 @@ comparison of three texts each.
 
 ## First transfer
 
-Done on 29 December 2026 on the real site with one practical example: Maik ran it with Claude Code
-and Claude in Chrome and reported that it worked. Whether it was also submitted there is not
-confirmed. On another computer, or after a change of the import, once before the first batch:
+Not done yet, because it writes to the real site. In a first try on 29 December 2026 the session had
+no browser tools; the skill said so and saved nothing. Once, before the first batch:
 
 1. Install [Claude Code](https://code.claude.com/docs/en/quickstart) and the extension
    [Claude in Chrome](https://code.claude.com/docs/en/chrome), both signed in to the same Claude account.
 2. Sign in to the Studio in Chrome as "Mentoro AI" and start `claude --chrome` in this repository.
+   `/chrome` shows whether the browser is connected. If the tools are missing: restart Chrome, choose
+   "Reconnect extension" in `/chrome`, then write "weiter". If that is not enough, leave Claude Code
+   and continue with `claude --chrome --resume`.
 3. `/mentoro-studio .editorial/<folder> nur speichern` with one reviewed piece.
 4. It should name the account "Mentoro AI", report both languages without differences and the status
    "Entwurf". Look at the preview in both languages.

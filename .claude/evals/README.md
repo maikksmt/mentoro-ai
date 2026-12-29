@@ -172,8 +172,8 @@ Signed-in Claude Code sessions in this repository, 29 December 2026, requests in
 
 ### Not tested
 
-- Submitting in the real Studio is not confirmed. Maik transferred one example there on 29 December
-  2026 and reported that it worked: [`docs/EDITORIAL_SKILLS.md`](../../docs/EDITORIAL_SKILLS.md), "First transfer".
+- Transfer through Claude in Chrome into the real Studio. Nothing was saved there. How to try it:
+  [`docs/EDITORIAL_SKILLS.md`](../../docs/EDITORIAL_SKILLS.md), "First transfer".
 - `quick_validate.py` of the Skill Creator accepts research and editorial. For review and Studio
   it names `context`, `background`, `argument-hint`, `disable-model-invocation` and `hooks`, which
   only Claude Code knows.
