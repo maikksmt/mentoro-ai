@@ -3,7 +3,7 @@
 import { compose } from './compose.js';
 import { fill, gettext, ngettext } from './i18n.js';
 import { createHistory } from './history.js';
-import { createProject, isEmpty, setField, startImproving } from './model.js';
+import { changeTool, createProject, isEmpty, setField, startImproving } from './model.js';
 import { check } from './rules.js';
 import { createStorage, STORAGE_KEY } from './storage.js';
 import { addVersion, canKeep, isFull, isSaved, keepCurrent } from './versions.js';
@@ -441,12 +441,11 @@ async function start() {
     if (data.template) {
         const { title, text, tool } = data.template;
         const project = startImproving({ ...fresh('improve'), name: title }, text);
-        slots.improve = newSlot(tool ? { ...project, target: { ...project.target, product: tool } } : project);
+        slots.improve = newSlot(tool ? changeTool(project, tool) : project);
         next = 'improve';
     } else if (data.tool) {
         AREAS.forEach((mode) => {
-            const project = fresh(mode);
-            slots[mode] = newSlot({ ...project, target: { ...project.target, product: data.tool } });
+            slots[mode] = newSlot(changeTool(fresh(mode), data.tool));
         });
     }
     if (data.template || data.tool || data.templateMissing || data.toolMissing) {

@@ -4,12 +4,14 @@ import { test } from 'node:test';
 import { FIELD_BY_KEY, FIELDS, GROUPS } from '../../../static/js/prompt-studio/fields.js';
 import { BLOCKS } from '../../../static/js/prompt-studio/blocks.js';
 import {
-    addSection, appendToField, changeProfile, changeTarget, createProject, fieldToSection, fieldValue, isEmpty, LIMITS,
+    addSection, appendToField, changeProfile, changeTarget, changeTool, createProject, fieldToSection, fieldValue, isEmpty, LIMITS,
     moveSection, sectionOrder, setField, startImproving, toggleSection, unusedFields,
 } from '../../../static/js/prompt-studio/model.js';
 import { fieldsOf, PROFILES } from '../../../static/js/prompt-studio/profiles.js';
 import { compose } from '../../../static/js/prompt-studio/compose.js';
-import { ENVIRONMENTS, FAMILIES, hintsFor, MODE_BY_KEY, targetName } from '../../../static/js/prompt-studio/targets.js';
+import {
+    asksForModel, ENVIRONMENT_BY_KEY, ENVIRONMENTS, environmentOf, FAMILIES, FAMILY_BY_KEY, familyOf, hintsFor, MODE_BY_KEY, PRODUCTS, targetName,
+} from '../../../static/js/prompt-studio/targets.js';
 import { splitIntoFields } from '../../../static/js/prompt-studio/structure.js';
 import { project } from './helpers.mjs';
 
@@ -86,6 +88,49 @@ test('changing the area of use keeps everything and names what is no longer offe
     assert.deepEqual(back.fields, writing.fields);
     // A mode the visitor chose is not overruled.
     assert.equal(changeProfile(changeTarget(writing, { mode: 'api' }), 'general').target.mode, 'api');
+});
+
+test('a tool sets what follows from it, and only the rest is asked', () => {
+    const start = project({ task: 'Fix it' }, { profile: 'code' });
+    const claude = changeTool(start, 'claude  Code');
+    assert.equal(claude.target.mode, 'agent');
+    assert.equal(environmentOf(claude.target).key, 'claude-code');
+    assert.equal(familyOf(claude.target).key, 'claude');
+    assert.equal(asksForModel(claude.target), false);
+    assert.equal(targetName(changeTool(start, 'Claude Code').target), 'Claude Code');
+    // A model that does not belong to the tool has no effect.
+    assert.equal(familyOf(changeTarget(claude, { family: 'gpt' }).target).key, 'claude');
+    // Taking the tool away takes back what it set.
+    assert.deepEqual(changeTool(claude, '').target, start.target);
+    const cursor = changeTarget(changeTool(start, 'Cursor'), { family: 'gpt' });
+    assert.ok(asksForModel(cursor.target));
+    assert.equal(targetName(cursor.target), 'Cursor · GPT');
+    assert.equal(changeTool(cursor, 'Claude Code').target.family, '');
+    // The same tool has another model for pictures.
+    assert.equal(familyOf(changeTarget(changeTool(start, 'ChatGPT'), { mode: 'image' }).target).key, 'gpt-image');
+    const unknown = changeTool(start, 'House assistant');
+    assert.equal(asksForModel(unknown.target), false);
+    assert.equal(unknown.target.mode, 'chat');
+});
+
+test('every known tool refers to things that exist, and each name to one tool', () => {
+    const names = PRODUCTS.flatMap((entry) => entry.names);
+    assert.equal(new Set(names).size, names.length);
+    PRODUCTS.forEach((entry) => {
+        entry.names.forEach((name) => assert.equal(name, name.toLowerCase()));
+        assert.ok(!entry.mode || MODE_BY_KEY[entry.mode], entry.key);
+        assert.ok(!entry.environment || ENVIRONMENT_BY_KEY[entry.environment], entry.key);
+        (entry.families || []).forEach((family) => assert.ok(FAMILY_BY_KEY[family], entry.key));
+        assert.ok(!(entry.families && entry.choice), entry.key);
+    });
+});
+
+test('an order for an agent stays only where it fits', () => {
+    const code = changeTarget(project({ task: 'x' }, { profile: 'code' }), { mode: 'agent' });
+    assert.equal(changeProfile(code, 'writing').target.mode, 'chat');
+    assert.equal(changeProfile(changeProfile(code, 'agent'), 'code').target.mode, 'agent');
+    // The tool is an agent, whatever the area of use.
+    assert.equal(changeProfile(changeTool(code, 'Claude Code'), 'writing').target.mode, 'agent');
 });
 
 test('an unused field can become a section of its own without loss', () => {

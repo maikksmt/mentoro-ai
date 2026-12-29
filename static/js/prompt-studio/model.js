@@ -5,7 +5,8 @@
 
 import { EXAMPLES_KEY, FIELD_BY_KEY, FIELDS, SECTION_KEYS } from './fields.js';
 import { PROFILE_BY_KEY } from './profiles.js';
-import { FAMILY_BY_KEY, MODE_BY_KEY } from './targets.js';
+import { FAMILY_BY_KEY, MODE_BY_KEY, productOf } from './targets.js';
+import { inspectVariables } from './variables.js';
 
 export const PROMPT_LANGUAGES = ['en', 'de'];
 
@@ -85,6 +86,14 @@ export function isEmpty(project) {
         && project.free === null;
 }
 
+/** The mode for an area of use: what area or tool demand, otherwise the present one if it fits there. */
+function modeFor(profile, target) {
+    if (profile.mode) return profile.mode;
+    const { mode } = productOf(target) || {};
+    if (mode) return mode;
+    return target.mode === 'api' || (target.mode === 'agent' && profile.agents) ? target.mode : 'chat';
+}
+
 /**
  * Change the area of use. Nothing is deleted; `unused` names the filled fields
  * the new profile does not offer, so the interface can say so.
@@ -92,12 +101,7 @@ export function isEmpty(project) {
 export function changeProfile(project, key) {
     const profile = PROFILE_BY_KEY[key];
     if (!profile) throw new Error(`Unknown profile: ${key}`);
-    const target = { ...project.target };
-    const special = Object.values(PROFILE_BY_KEY).find((other) => other.key === project.profile)?.mode;
-    // Follow the profile only where the mode still is the one a profile set.
-    if (profile.mode) target.mode = profile.mode;
-    else if (special && target.mode === special) target.mode = 'chat';
-    return { ...project, profile: key, target };
+    return { ...project, profile: key, target: { ...project.target, mode: modeFor(profile, project.target) } };
 }
 
 export function unusedFields(project) {
@@ -121,6 +125,24 @@ export function changeTarget(project, patch) {
     if (!MODE_BY_KEY[target.mode]) throw new Error(`Unknown mode: ${target.mode}`);
     if (target.family && !FAMILY_BY_KEY[target.family] && target.family !== 'other') target.family = '';
     return { ...project, target };
+}
+
+/** Choose the AI tool by name. What follows from it is set, and taken back with it. */
+export function changeTool(project, product) {
+    const before = productOf(project.target);
+    const target = { ...project.target, product };
+    const now = productOf(target);
+    if (now === before) return { ...project, target };
+    if (now?.mode) target.mode = now.mode;
+    else if (before?.mode) target.mode = modeFor(PROFILE_BY_KEY[project.profile], { ...target, mode: 'chat' });
+    return { ...project, target: { ...target, family: '', model: '' } };
+}
+
+/** Add names to the list of variables, as far as there is room. */
+export function declareVariables(project, names) {
+    const added = names.slice(0, Math.max(0, LIMITS.variables - project.variables.length))
+        .map((name) => ({ name, meaning: '', example: '', value: '', required: true }));
+    return added.length ? { ...project, variables: [...project.variables, ...added] } : project;
 }
 
 export function addSection(project, { title = '', text = '' } = {}) {
@@ -184,7 +206,11 @@ export function toggleSection(project, key) {
     return { ...project, off };
 }
 
-/** Start improving an existing prompt. `text` stays untouched in `original`. */
+/**
+ * Start improving an existing prompt. `text` stays untouched in `original`; its
+ * placeholders become variables, so that there is an input for each at once.
+ */
 export function startImproving(project, text) {
-    return setField({ ...project, mode: 'improve', original: text }, 'base', text);
+    const { undeclared } = inspectVariables(project.variables, [text]);
+    return declareVariables(setField({ ...project, mode: 'improve', original: text }, 'base', text), undeclared);
 }

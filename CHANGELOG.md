@@ -101,6 +101,11 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Prompt Studio: one field for the AI tool instead of tool, agent and model. The tool
+  sets what follows from it; the model is asked only where a tool offers a choice
+- Prompt Studio: a template shows an input for each of its placeholders at once
+- Prompt Studio: an order for an agent no longer stays when the area of use changes to
+  one it does not fit, and the check counts nothing before something was written
 - use cases are now called **Practical Examples** ("Praxisbeispiele") everywhere:
   website, search, Studio and structured data. Addresses stay as they are
 - the audience of a practical example is optional; it no longer has to name a person

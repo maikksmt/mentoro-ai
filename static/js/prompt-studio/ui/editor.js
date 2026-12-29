@@ -5,12 +5,12 @@ import { sectionsOf } from '../compose.js';
 import { FIELD_BY_KEY, GROUPS } from '../fields.js';
 import { fill, gettext, ngettext } from '../i18n.js';
 import {
-    addSection, appendToField, changeProfile, changeTarget, fieldToSection, fieldValue, LIMITS, moveSection, removeAt, replaceAt,
+    addSection, appendToField, changeProfile, changeTarget, changeTool, fieldToSection, fieldValue, LIMITS, moveSection, removeAt, replaceAt,
     setField, toggleSection, unusedFields,
 } from '../model.js';
 import { exampleFor, labelFor, PROFILES, profileOf } from '../profiles.js';
 import { detectSections, splitIntoFields } from '../structure.js';
-import { ENVIRONMENTS, familiesFor, MODES, OTHER, targetName } from '../targets.js';
+import { asksForModel, familiesFor, familyOf, MODES, OTHER, productOf, targetName } from '../targets.js';
 import { isValidName } from '../variables.js';
 import { button, foldable, h, iconButton, replaceContent, select } from './dom.js';
 
@@ -108,41 +108,49 @@ export function createEditor(app, container) {
 
     // -- target ---------------------------------------------------------
 
+    /** What the tool decides, in words instead of inputs. Empty if it decides nothing. */
+    function setByTool(target, mode) {
+        const product = productOf(target);
+        if (!product) return '';
+        const vendor = product.families ? familyOf(target)?.vendor : '';
+        if (product.mode === target.mode) {
+            return vendor ? fill(gettext('Set to match the tool: {mode}, models from {vendor}.'), { mode: mode.label(), vendor })
+                : fill(gettext('Set to match the tool: {mode}.'), { mode: mode.label() });
+        }
+        return vendor ? fill(gettext('Set to match the tool: models from {vendor}.'), { vendor }) : '';
+    }
+
     function targetPanel() {
         const { target } = app.project;
         const change = (patch) => app.update((project) => changeTarget(project, patch));
         const mode = MODES.find(({ key }) => key === target.mode);
-        const parts = [
-            h('p', { class: 'field-help ps-first' }, gettext('Optional. Without a choice the prompt works with every AI tool.')),
-            h('div', { class: 'ps-fields' },
-                select('ps-target-mode', gettext('Use as'), MODES.map(({ key, label }) => [key, label()]), target.mode, (value) => change({ mode: value })),
-                textInput('ps-target-product', gettext('AI tool'), (project) => project.target.product,
-                    (project, value) => changeTarget(project, { product: value }), { example: 'ChatGPT' }),
-                h('p', { class: 'field-help is-wide ps-first' }, mode.help()),
-            ),
-        ];
-        parts[1].querySelector('#ps-target-product').setAttribute('list', 'ps-tools');
-        const more = [];
-        if (target.mode === 'agent') {
-            more.push(select('ps-target-environment', gettext('Agent'), [
-                ['', gettext('Any agent')], ...ENVIRONMENTS.map(({ key, name }) => [key, name]), [OTHER, gettext('Other, enter name')],
-            ], target.environment, (value) => change({ environment: value, environmentName: '' })));
-            if (target.environment === OTHER) {
-                more.push(textInput('ps-target-environment-name', gettext('Name of the agent'), (project) => project.target.environmentName,
-                    (project, value) => changeTarget(project, { environmentName: value })));
+        const automatic = setByTool(target, mode);
+        const tool = textInput('ps-target-product', gettext('AI tool'), (project) => project.target.product, changeTool,
+            { example: 'ChatGPT', help: automatic });
+        tool.querySelector('#ps-target-product').setAttribute('list', 'ps-tools');
+        const inputs = [tool];
+        if (productOf(target)?.mode !== target.mode) {
+            inputs.push(select('ps-target-mode', gettext('Use as'), MODES.map(({ key, label }) => [key, label()]), target.mode,
+                (value) => change({ mode: value })));
+        }
+        inputs.push(h('p', { class: 'field-help is-wide ps-first' }, mode.help()));
+        if (asksForModel(target)) {
+            const families = familiesFor(target.mode);
+            const family = target.family === OTHER || families.some(({ key }) => key === target.family) ? target.family : '';
+            inputs.push(select('ps-target-family', gettext('AI model'), [
+                ['', gettext('Any model')], ...families.map(({ key, name, vendor }) => [key, `${name} (${vendor})`]),
+                [OTHER, gettext('Other, enter name')],
+            ], family, (value) => change({ family: value, model: '' })));
+            if (family === OTHER || target.model) {
+                inputs.push(textInput('ps-target-model', gettext('Name of the model'), (project) => project.target.model,
+                    (project, value) => changeTarget(project, { model: value })));
             }
         }
-        const families = familiesFor(target.mode);
-        const family = target.family === OTHER || families.some(({ key }) => key === target.family) ? target.family : '';
-        more.push(select('ps-target-family', gettext('AI model'), [
-            ['', gettext('Any model')], ...families.map(({ key, name, vendor }) => [key, `${name} (${vendor})`]), [OTHER, gettext('Other, enter name')],
-        ], family, (value) => change({ family: value, model: '' })));
-        if (family) {
-            more.push(textInput('ps-target-model', family === OTHER ? gettext('Name of the model') : gettext('Exact model (optional)'),
-                (project) => project.target.model, (project, value) => changeTarget(project, { model: value })));
-        }
-        parts.push(h('div', { class: 'ps-fields' }, more));
-        return panel('ps-target', gettext('Where will you use the prompt?'), () => targetName(app.project.target) || mode.label(), parts);
+        return panel('ps-target', gettext('Where will you use the prompt?'), () => targetName(app.project.target) || mode.label(), [
+            h('p', { class: 'field-help ps-first' },
+                gettext('Optional. The tool decides which tips you see. The prompt itself only changes for an API and for images.')),
+            h('div', { class: 'ps-fields' }, inputs),
+        ]);
     }
 
     // -- lists ----------------------------------------------------------
@@ -245,6 +253,18 @@ export function createEditor(app, container) {
                 h('div', { class: 'ps-inline' }, nameInput, button(gettext('Add'), add, { style: 'btn-outline', iconName: 'plus' })),
                 h('p', { id: 'ps-variable-new-help', class: 'field-help' }, gettext('Letters, digits, "-" and "_".'))) : null,
         ]);
+    }
+
+    /** The values alone, for whoever only wants to fill in a template. */
+    function valuesPanel() {
+        return foldable('ps-variables', gettext('Fill in the placeholders'), '', [
+            h('p', { class: 'field-help ps-first' }, gettext('Your entries replace the places in double curly braces in the prompt.')),
+            h('div', { class: 'ps-fields' }, app.project.variables.map(({ name, meaning, example }, index) => textInput(
+                `ps-variable-${index}-value`, name, (project) => project.variables[index]?.value ?? '',
+                (project, value) => ({ ...project, variables: replaceAt(project.variables, index, { value }) }),
+                { rows: 1, example, help: meaning, className: 'is-wide' },
+            ))),
+        ], { open: true });
     }
 
     function blocksPanel(keys) {
@@ -376,6 +396,11 @@ export function createEditor(app, container) {
                 h('p', {}, gettext('You are editing the finished text freely. Changes in these fields have no effect until you return to the form.')),
                 button(gettext('Return to the form'), () => app.leaveFreeText(), { style: 'btn-outline btn-sm', id: 'ps-free-leave' })));
         }
+        const variables = [];
+        if (advanced.length) variables.push(variablesPanel());
+        else if (project.variables.length) variables.push(valuesPanel());
+        // A template is there to be filled in, so that comes first.
+        if (improving && project.variables.length) parts.push(...variables.splice(0));
         if (improving) {
             parts.push(...originalPanel(), panel('ps-add', gettext('Add information'), () => filledNote(countFilled(basic)), fieldGrid(basic),
                 { open: countFilled(basic) > 0 }));
@@ -388,7 +413,7 @@ export function createEditor(app, container) {
             });
             parts.push(examplesPanel(), sectionsPanel(), blocksPanel([...basic, ...advanced]), livePart('div', {}, orderPanel));
         }
-        if (advanced.length || project.variables.length) parts.push(variablesPanel());
+        parts.push(...variables);
         if (!advanced.length && (project.examples.length || project.sections.length || countFilled(profile.advanced))) {
             parts.push(h('p', { class: 'field-help' },
                 gettext('This prompt also contains entries from the advanced editor. They are kept and stay part of the text.')));
@@ -400,7 +425,7 @@ export function createEditor(app, container) {
     function shapeOf(project) {
         return JSON.stringify([
             project.id, project.mode, project.level, project.profile, project.promptLanguage, Boolean(project.original), project.free !== null,
-            project.target.mode, project.target.environment, project.target.family, project.examples.length,
+            project.target.mode, productOf(project.target)?.key, project.target.family, project.examples.length,
             project.sections.map(({ id }) => id), project.variables.map(({ name, required }) => [name, required]), unusedFields(project),
         ]);
     }
@@ -441,7 +466,8 @@ export function createEditor(app, container) {
         },
         /** Open what hides a field and go there. */
         reveal(key) {
-            const special = { variables: 'ps-variable-new', examples: 'ps-example-add', target: 'ps-target-mode' };
+            const empty = [...container.querySelectorAll('[id^="ps-variable-"][id$="-value"]')].find((input) => !input.value);
+            const special = { variables: empty?.id || 'ps-variable-new', examples: 'ps-example-add', target: 'ps-target-mode' };
             const find = () => document.getElementById(special[key] || fieldId(key));
             if (!find()) {
                 app.update((project) => ({ ...project, level: 'advanced' }));

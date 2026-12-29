@@ -52,6 +52,16 @@ test('unknown properties are ignored and prototypes stay clean', () => {
     assert.equal({}.y, undefined);
 });
 
+test('the agent of an older project becomes its tool', () => {
+    const read = (target) => importProject(JSON.stringify(file({ target }))).target;
+    const agent = { mode: 'agent', product: 'Claude', family: 'gpt', model: '', environment: 'claude-code', environmentName: '' };
+    assert.deepEqual(read(agent), { ...agent, product: 'Claude Code', environment: '' });
+    assert.equal(read({ ...agent, environment: 'other', environmentName: 'Robo' }).product, 'Robo (Claude)');
+    assert.equal(read({ ...agent, product: '', environment: 'other', environmentName: 'Robo' }).product, 'Robo');
+    assert.equal(read({ ...agent, environment: '' }).product, 'Claude');
+    assert.equal(read({ ...agent, mode: 'chat' }).product, 'Claude');
+});
+
 test('markup and code stay plain text', () => {
     const attack = '<img src=x onerror=alert(1)>${alert(1)}{{constructor.constructor("alert(1)")()}}';
     const current = importProject(JSON.stringify(file({ name: attack, fields: { task: attack } })));

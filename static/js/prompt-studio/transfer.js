@@ -8,7 +8,7 @@ import { compose } from './compose.js';
 import { EXAMPLES_KEY, FIELD_BY_KEY } from './fields.js';
 import { createProject, LIMITS, newId, oneLine, PROMPT_LANGUAGES } from './model.js';
 import { PROFILE_BY_KEY } from './profiles.js';
-import { ENVIRONMENT_BY_KEY, FAMILY_BY_KEY, MODE_BY_KEY, OTHER } from './targets.js';
+import { ENVIRONMENT_BY_KEY, FAMILY_BY_KEY, joinAgent, MODE_BY_KEY, OTHER } from './targets.js';
 import { isValidName } from './variables.js';
 import { RATING_VALUES, RATINGS } from './versions.js';
 
@@ -67,14 +67,14 @@ const known = (value, path, table, fallback = '') => {
 
 function readTarget(value, path) {
     const raw = object(value, path);
-    return {
+    return joinAgent({
         mode: known(raw.mode, `${path}.mode`, MODE_BY_KEY, 'chat'),
         product: line(raw.product, `${path}.product`),
         family: known(raw.family, `${path}.family`, { ...FAMILY_BY_KEY, [OTHER]: true }),
         model: line(raw.model, `${path}.model`),
         environment: known(raw.environment, `${path}.environment`, { ...ENVIRONMENT_BY_KEY, [OTHER]: true }),
         environmentName: line(raw.environmentName, `${path}.environmentName`),
-    };
+    });
 }
 
 function readFields(value, path) {
