@@ -115,7 +115,7 @@ const flows = [
         const page = await context.newPage();
         await page.goto(URLS.de);
         for (const id of CHAPTERS) assert(await page.locator(`#${id}`).isVisible());
-        assert.equal(await page.locator('.history-graphic:visible').count(), 9);
+        assert.equal(await page.locator('.history-graphic:visible').count(), 10);
         const all = await page.locator('.history-timeline > li:visible').count();
         await page.locator('[name=history-line][value=machines]').check();
         assert(await page.locator('.history-timeline > li:visible').count() < all);

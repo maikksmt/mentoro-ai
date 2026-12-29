@@ -44,7 +44,7 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   (`docs/EMAIL_SYSTEM.md`)
 - "The History of Artificial Intelligence" at `/de/ai-history/` and
   `/en/ai-history/` (#128): eight chapters from the 1930s to the end of 2026,
-  a timeline that can be filtered, profiles, historical pictures, nine
+  a timeline that can be filtered, profiles, historical pictures, ten
   diagrams with a version in words, and a list of sources. The page works
   without JavaScript and is kept in the code, not in the Studio
   (`docs/AI_HISTORY.md`)
