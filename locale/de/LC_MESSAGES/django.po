@@ -2732,8 +2732,8 @@ msgid ""
 "Your projects cannot be opened at the moment. They are kept, and you can "
 "still delete them here."
 msgstr ""
-"Deine Projekte lassen sich gerade nicht öffnen. Sie bleiben erhalten, und du "
-"kannst sie hier weiterhin löschen."
+"Deine Projekte lassen sich gerade nicht öffnen. Es geht nichts verloren, und "
+"du kannst sie hier weiterhin löschen."
 
 #: templates/account/dashboard.html:80
 msgid "Delete all projects in my account. This cannot be undone."
