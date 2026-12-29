@@ -45,6 +45,8 @@ class Image:
     #: portrait: small, in a profile; margin: beside the text; text: in the
     #: text column; wide: across text and margin
     layout: str = "text"
+    #: Day on which the original was retrieved
+    retrieved: str = "2026-12-28"
 
     @property
     def licence_url(self) -> str:
@@ -73,6 +75,16 @@ IMAGES: tuple[Image, ...] = (
         T("Rechenzentrum der US-Luftfahrtbehörde NACA in Langley, Dezember 1957. Auf einem Rechner desselben Typs, dem IBM 704, lernte 1958 das Perzeptron.",
           "Computing centre of the US aeronautics agency NACA in Langley, December 1957. In 1958 the perceptron learned on a computer of the same type, the IBM 704."),
         _CROPPED, "hero",
+    ),
+    Image(
+        "lovelace-table", 1920, 1303, (640, 1280, 1920),
+        T("Vergilbte gedruckte Falttafel: 25 nummerierte Rechenschritte stehen untereinander, daneben in vielen Spalten die Werte der einzelnen Speicherplätze.",
+          "Yellowed printed fold-out table: 25 numbered steps of a calculation one below the other, beside them many columns with the values of the individual storage places."),
+        "Ada Lovelace, Scientific Memoirs 3; Scan: Natural History Museum Library, London", PUBLIC_DOMAIN,
+        "https://archive.org/details/scientificmemoir03memo",
+        T("Ada Lovelaces Tabelle von 1843. In 25 Schritten legt sie fest, wie die Analytical Engine Bernoulli-Zahlen berechnen sollte. Oft wird sie das erste Computerprogramm genannt. Ob zu Recht, ist umstritten.",
+          "Ada Lovelace's table of 1843. In 25 steps it sets out how the Analytical Engine was to calculate Bernoulli numbers. It is often called the first computer program. Whether rightly so is disputed."),
+        _CROPPED, retrieved="2026-12-29",
     ),
     Image(
         "differential-analyzer", 1440, 1080, (480, 960, 1440),
@@ -141,6 +153,16 @@ IMAGES: tuple[Image, ...] = (
         T("Beispiele aus MNIST. Für dich ist jede Ziffer sofort klar. Eine Regel, die alle Varianten abdeckt, ist kaum zu formulieren.",
           "Examples from MNIST. Each digit is obvious to you at once. A rule that covers every variant is hard to put into words."),
         T("Dateiformat geändert", "file format changed"),
+    ),
+    Image(
+        "data-center", 1200, 750, (480, 960, 1200),
+        T("Farbfoto einer dunklen Halle: Eine lange Reihe schwarzer Rechnerschränke mit Gittertüren zieht sich nach hinten, dahinter schimmert blaues Licht.",
+          "Colour photo of a dark hall: a long row of black computer cabinets with mesh doors stretches into the distance, with blue light glowing behind it."),
+        "NASA Ames Research Center", PUBLIC_DOMAIN,
+        "https://images.nasa.gov/details/ACD15-0062-004",
+        T("Der Supercomputer Pleiades der NASA, 2015. Er rechnete für Forschung und Raumfahrt, nicht für Chatbots. Auch KI-Modelle entstehen aber in Hallen voller Rechnerschränke, die Strom zum Rechnen und zum Kühlen brauchen.",
+          "NASA's supercomputer Pleiades, 2015. It calculated for research and space flight, not for chatbots. But AI models, too, are made in halls full of computer cabinets that need electricity for computing and for cooling."),
+        _CROPPED, retrieved="2026-12-29",
     ),
     Image("wiener", 192, 192, (96, 192), T("Norbert Wiener", "Norbert Wiener"),
           "Konrad Jacobs, Mathematisches Forschungsinstitut Oberwolfach", "CC BY-SA 2.0 DE",

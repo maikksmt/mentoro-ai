@@ -34,6 +34,8 @@ CROPS = {
 
 #: The part of a scan or photo that is used: left, top, right, bottom.
 BOXES = {
+    "lovelace-table": (50, 66, 2130, 1478),
+    "data-center": (720, 150, 1920, 900),
     "dartmouth-hall": (40, 22, 984, 698),
     "vax": (6, 182, 1274, 1740),
     "mission-control": (0, 560, 1920, 1840),

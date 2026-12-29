@@ -71,7 +71,7 @@ adopted in 2024 and applies in stages.
 ASSETS_HEAD = f"""{NOTICE}
 # History of AI: pictures and their rights
 
-All originals were retrieved on **{RESEARCH_DATE}**. The files in
+The table names the day on which each original was retrieved. The files in
 `static/img/ai-history/` are scaled copies, delivered by MentoroAI itself; the
 page loads nothing from other servers. `scripts/build_ai_history_images.py`
 makes them from the originals.
@@ -89,10 +89,10 @@ the profile, and once more in the list "Image credits".
 - Not used because of unclear rights: the portrait of Alan Turing from 1951
   (Elliott & Fry), a screenshot of ELIZA, a photo of the car Stanley without a
   named creator.
-- Good candidates for later, all free on Wikimedia Commons but not to be had on
-  the retrieval date because the server limited downloads: two programmers at
-  the ENIAC (`Two women operating ENIAC (full resolution).jpg`), Ada Lovelace's
-  table of 1843 (`Diagram for the computation of Bernoulli numbers.jpg`), Shakey
+- Good candidates for later, all under a free licence on Wikimedia Commons or
+  Flickr. Both refuse downloads by scripts, so a person has to fetch them in a
+  browser: two programmers at the ENIAC
+  (`Two women operating ENIAC (full resolution).jpg`), Shakey
   (`SRI Shakey with callouts.jpg`), portraits of Hinton, LeCun, Bengio and
   Gebru.
 
@@ -113,6 +113,7 @@ Made for this page; the rights are with MentoroAI.
 | `graphics/data-hardware-training.html` | data, hardware and training; growth of the weights |
 | `graphics/two-lines.html` | lines of symbolic and neural AI |
 | `graphics/transformer.html` | how a transformer works |
+| `graphics/protein.html` | chain and folded shape of a protein, own drawing from the measured coordinates of PDB entry [6Y4F](https://www.rcsb.org/structure/6Y4F) (data under CC0), retrieved 2026-12-29 |
 | `graphics/multimodal.html` | media in a shared space, image from noise |
 | `graphics/jagged.html` | success rates from the AI Index 2026, own drawing |
 | `noise-1.webp` to `noise-4.webp` | own drawing of a lighthouse with noise added by calculation, not the output of an AI model |
@@ -175,12 +176,12 @@ def sources_document() -> str:
 
 
 def assets_document() -> str:
-    lines = [ASSETS_HEAD, "| Picture | Shows | Creator | Licence | Source | Edits |", "|---|---|---|---|---|---|"]
+    lines = [ASSETS_HEAD, "| Picture | Shows | Creator | Licence | Source | Retrieved | Edits |", "|---|---|---|---|---|---|---|"]
     for image in IMAGES:
         licence = f"[{image.licence}]({image.licence_url})" if image.licence_url else image.licence
         lines.append(
             f"| `{image.id}` | {cell(image.caption.en if image.caption else image.alt.en)} | {cell(image.creator)} | "
-            f"{licence} | [original]({image.source_url}) | {cell(image.edits.en)} |"
+            f"{licence} | [original]({image.source_url}) | {image.retrieved} | {cell(image.edits.en)} |"
         )
     return "\n".join(lines) + "\n" + ASSETS_FOOT
 
