@@ -22,6 +22,6 @@ Readers copy the block `body` as it is, or open it in the Prompt Studio, which t
 
 **Title:** says what happens, as an imperative ("Fasse einen langen Text mit Fundstellen zusammen").
 
-**Tools:** assign a tool only if the research shows that it takes free instructions and can handle the inputs and outputs of this template, or if the template was tested with it. A tool without instructions gets no template, not even one "to prepare a text for it"; that would belong to the chat assistant that writes the text. If the template works in any chat assistant, assign none and say in the introduction what is needed. "Works with" is a claim: unless it was tested, do not write "getestet".
+**Tools:** the page of a tool in the catalogue says whether it takes prompts; the Studio refuses one with "Nein". Assign a tool only if the research shows that it takes free instructions and can handle the inputs and outputs of this template, or if the template was tested with it. A tool without instructions gets no template, not even one "to prepare a text for it"; that would belong to the chat assistant that writes the text. If the template works in any chat assistant, assign none and say in the introduction what is needed. "Works with" is a claim: unless it was tested, do not write "getestet".
 
 **Tags:** two or three, words in use already. They describe the situation ("E-Mail", "Lernen"), not the tool. No categories.

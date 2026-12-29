@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 11:54+0100\n"
+"POT-Creation-Date: 2026-12-29 12:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -114,7 +114,7 @@ msgstr ""
 msgid "More"
 msgstr ""
 
-#: catalog/models.py:33 catalog/models.py:102 compare/models.py:144
+#: catalog/models.py:33 catalog/models.py:116 compare/models.py:144
 #: glossary/models.py:11 guides/models.py:85 prompts/models.py:69
 #: usecases/models.py:103
 msgid "Slug"
@@ -127,9 +127,9 @@ msgid "Category"
 msgstr ""
 
 #: catalog/models.py:40 search/templates/search/_topic_filter.html:10
-#: studio/documents.py:151 studio/forms/content.py:165
-#: studio/forms/reference.py:74 studio/views/reference.py:439
-#: templates/catalog/tool_detail.html:51 templates/studio/base.html:65
+#: studio/documents.py:151 studio/forms/content.py:183
+#: studio/forms/reference.py:75 studio/views/reference.py:462
+#: templates/catalog/tool_detail.html:57 templates/studio/base.html:65
 msgid "Categories"
 msgstr ""
 
@@ -165,32 +165,44 @@ msgstr ""
 msgid "Other / mixed model"
 msgstr ""
 
-#: catalog/models.py:164
+#: catalog/models.py:68
+msgid "Yes"
+msgstr ""
+
+#: catalog/models.py:69
+msgid "Only in some functions"
+msgstr ""
+
+#: catalog/models.py:70
+msgid "No"
+msgstr ""
+
+#: catalog/models.py:183
 msgid "Pricing tier"
 msgstr ""
 
-#: catalog/models.py:165
+#: catalog/models.py:184
 msgid "Pricing tiers"
 msgstr ""
 
-#: catalog/models.py:173
+#: catalog/models.py:192
 msgid "Flat"
 msgstr ""
 
-#: catalog/models.py:175
+#: catalog/models.py:194
 #, no-python-format
 msgid "% of sales"
 msgstr ""
 
-#: catalog/models.py:176
+#: catalog/models.py:195
 msgid "Recurring"
 msgstr ""
 
-#: catalog/models.py:191
+#: catalog/models.py:210
 msgid "Affiliate-Program"
 msgstr ""
 
-#: catalog/models.py:192
+#: catalog/models.py:211
 msgid "Affiliate-Programs"
 msgstr ""
 
@@ -851,11 +863,11 @@ msgstr[1] ""
 msgid "%(title)s – page %(number)d"
 msgstr ""
 
-#: glossary/models.py:10 studio/forms/reference.py:361
+#: glossary/models.py:10 studio/forms/reference.py:365
 msgid "Term"
 msgstr ""
 
-#: glossary/models.py:13 studio/forms/reference.py:364
+#: glossary/models.py:13 studio/forms/reference.py:368
 msgid "Short definition"
 msgstr ""
 
@@ -894,7 +906,7 @@ msgstr ""
 msgid "%(term)s – AI glossary · MentoroAI"
 msgstr ""
 
-#: guides/models.py:91 studio/documents.py:155 studio/forms/content.py:167
+#: guides/models.py:91 studio/documents.py:155 studio/forms/content.py:185
 msgid "Starter guide"
 msgstr ""
 
@@ -1022,11 +1034,11 @@ msgstr ""
 msgid "Nothing was changed. Please confirm that the projects may be deleted."
 msgstr ""
 
-#: prompt_studio/views.py:112
+#: prompt_studio/views.py:115
 msgid "Prompt Studio: create and improve prompts · MentoroAI"
 msgstr ""
 
-#: prompt_studio/views.py:114
+#: prompt_studio/views.py:117
 msgid ""
 "Write, check and improve your own AI prompts for free. No account, and your "
 "text stays in your browser."
@@ -1040,7 +1052,7 @@ msgstr ""
 msgid "Select the AI tool for which this prompt has been optimized."
 msgstr ""
 
-#: prompts/models.py:81 prompts/views.py:145 search/presentation.py:32
+#: prompts/models.py:81 prompts/views.py:149 search/presentation.py:32
 #: studio/content_types.py:50 studio/views/content.py:467
 #: templates/glossary/glossary_detail.html:44
 #: templates/partials/_editorial_card.html:9
@@ -1054,21 +1066,21 @@ msgstr ""
 msgid "Prompts"
 msgstr ""
 
-#: prompts/views.py:59
+#: prompts/views.py:63
 msgid "AI prompts · MentoroAI"
 msgstr ""
 
-#: prompts/views.py:60
+#: prompts/views.py:64
 msgid ""
 "Browse ready-made AI prompts for writing, coding, learning, marketing and "
 "more."
 msgstr ""
 
-#: prompts/views.py:63
+#: prompts/views.py:67
 msgid "Templates"
 msgstr ""
 
-#: prompts/views.py:144 templates/prompts/prompt_list.html:5
+#: prompts/views.py:148 templates/prompts/prompt_list.html:5
 msgid "Prompt templates"
 msgstr ""
 
@@ -1098,7 +1110,7 @@ msgid "Explained in the glossary"
 msgstr ""
 
 #: search/templates/search/_glossary_matches.html:10
-#: search/templates/search/_topic_filter.html:7 studio/forms/reference.py:363
+#: search/templates/search/_topic_filter.html:7 studio/forms/reference.py:367
 #: templates/glossary/glossary_detail.html:15
 #: templates/glossary/glossary_list.html:23
 msgid "Topic"
@@ -1196,7 +1208,7 @@ msgstr ""
 msgid "Prompt Studio"
 msgstr ""
 
-#: search/templates/search/results.html:63 studio/views/reference.py:516
+#: search/templates/search/results.html:63 studio/views/reference.py:539
 #: templates/base.html:204 templates/content/ai_history/page.html:71
 #: templates/content/what-to-find.html:18
 #: templates/partials/_entry_cards.html:57 templates/partials/_nav_links.html:7
@@ -1298,8 +1310,8 @@ msgid "Show AI at work on one specific task, with input, result and limits."
 msgstr ""
 
 #: studio/documents.py:79 studio/forms/content.py:48
-#: studio/forms/reference.py:70 studio/forms/reference.py:308
-#: studio/forms/reference.py:362 studio/forms/reference.py:472
+#: studio/forms/reference.py:71 studio/forms/reference.py:312
+#: studio/forms/reference.py:366 studio/forms/reference.py:476
 #: templates/studio/content/editor.html:105
 msgid "Web address"
 msgstr ""
@@ -1344,7 +1356,7 @@ msgstr ""
 msgid "Order of sections"
 msgstr ""
 
-#: studio/documents.py:126
+#: studio/documents.py:126 studio/entry_format.py:58
 #, python-format
 msgid "Section %(number)s"
 msgstr ""
@@ -1354,7 +1366,8 @@ msgstr ""
 msgid "%(section)s, link %(number)s"
 msgstr ""
 
-#: studio/documents.py:132
+#: studio/documents.py:132 studio/entry_import.py:259
+#: studio/entry_import.py:645
 msgid "Target"
 msgstr ""
 
@@ -1374,13 +1387,13 @@ msgstr ""
 msgid "deleted tool"
 msgstr ""
 
-#: studio/documents.py:149 studio/forms/content.py:164
-#: studio/views/reference.py:387 templates/studio/base.html:64
+#: studio/documents.py:149 studio/forms/content.py:182
+#: studio/views/reference.py:394 templates/studio/base.html:64
 msgid "AI tools"
 msgstr ""
 
-#: studio/documents.py:153 studio/forms/content.py:166
-#: studio/forms/reference.py:75 studio/views/reference.py:484
+#: studio/documents.py:153 studio/forms/content.py:184
+#: studio/forms/reference.py:76 studio/views/reference.py:507
 #: templates/studio/base.html:66
 msgid "Tags"
 msgstr ""
@@ -1407,6 +1420,208 @@ msgstr ""
 
 #: studio/documents.py:191
 msgid "no longer available"
+msgstr ""
+
+#: studio/entry_format.py:60
+#, python-format
+msgid "Link %(number)s"
+msgstr ""
+
+#: studio/entry_format.py:91
+#, python-format
+msgid "“%(name)s” appears twice in the same place."
+msgstr ""
+
+#: studio/entry_format.py:92
+#, python-format
+msgid "This is not a valid JSON file: %(detail)s"
+msgstr ""
+
+#: studio/entry_format.py:120
+#, python-format
+msgid "line %(line)s, column %(column)s"
+msgstr ""
+
+#: studio/entry_format.py:121
+msgid "it cannot be read"
+msgstr ""
+
+#: studio/entry_format.py:130
+#, python-format
+msgid "Possible here: %(values)s."
+msgstr ""
+
+#: studio/entry_format.py:134
+#, python-format
+msgid "Expected here: %(types)s."
+msgstr ""
+
+#: studio/entry_format.py:139 studio/entry_import.py:305
+msgid "This is missing."
+msgstr ""
+
+#: studio/entry_format.py:144
+msgid "There is no such field here."
+msgstr ""
+
+#: studio/entry_format.py:147
+#, python-format
+msgid "At most %(number)s are possible."
+msgstr ""
+
+#: studio/entry_format.py:153
+#, python-format
+msgid "At most %(number)s characters are possible."
+msgstr ""
+
+#: studio/entry_format.py:155
+msgid "The text contains a character that cannot be stored."
+msgstr ""
+
+#: studio/entry_format.py:157
+msgid "This number is not possible."
+msgstr ""
+
+#: studio/entry_import.py:144
+#, python-format
+msgid ""
+"The file is meant for the account “%(expected)s”, but “%(actual)s” is signed "
+"in."
+msgstr ""
+
+#: studio/entry_import.py:196
+#, python-format
+msgid "There is no entry with the number %(number)s that you may change."
+msgstr ""
+
+#: studio/entry_import.py:200
+msgid "This entry is archived. Bring it back as a draft first."
+msgstr ""
+
+#: studio/entry_import.py:212
+msgid ""
+"Somebody has changed this entry since the file was made. Nothing was "
+"overwritten. Please export the current version and apply your changes to it."
+msgstr ""
+
+#: studio/entry_import.py:222
+msgid ""
+"This version is waiting for review. Changing it takes that back, so this "
+"needs your explicit consent."
+msgstr ""
+
+#: studio/entry_import.py:224
+msgid ""
+"This version is approved. Changing it takes that back, so this needs your "
+"explicit consent."
+msgstr ""
+
+#: studio/entry_import.py:227
+#, python-format
+msgid ""
+"It is planned for %(date)s and would not go online then without a new "
+"approval."
+msgstr ""
+
+#: studio/entry_import.py:246
+msgid "An example from a blueprint is still in the text."
+msgstr ""
+
+#: studio/entry_import.py:247
+msgid "An image has no description."
+msgstr ""
+
+#: studio/entry_import.py:259 templates/studio/content/editor.html:84
+msgid "Sections"
+msgstr ""
+
+#: studio/entry_import.py:268 studio/entry_import.py:274
+msgid "This kind of content has no such field."
+msgstr ""
+
+#: studio/entry_import.py:272
+msgid "Only guides have sections."
+msgstr ""
+
+#: studio/entry_import.py:276
+msgid ""
+"A change needs the state it is based on. Export the entry and use its token."
+msgstr ""
+
+#: studio/entry_import.py:279
+msgid "The number of the entry is missing."
+msgstr ""
+
+#: studio/entry_import.py:281
+msgid "A new entry has no stored parts yet."
+msgstr ""
+
+#: studio/entry_import.py:302
+msgid "This language is missing. A new entry needs both."
+msgstr ""
+
+#: studio/entry_import.py:318
+msgid "This language is missing."
+msgstr ""
+
+#: studio/entry_import.py:376
+msgid "An entry of somebody else that is not online"
+msgstr ""
+
+#: studio/entry_import.py:379
+msgid ""
+"There is already an entry with this title or web address. Nothing was saved."
+msgstr ""
+
+#: studio/entry_import.py:541
+#, python-format
+msgid "“%(tool)s” takes no prompts and cannot be assigned to a template."
+msgstr ""
+
+#: studio/entry_import.py:550
+msgid "A tag cannot be empty or contain quotation marks."
+msgstr ""
+
+#: studio/entry_import.py:568
+#, python-format
+msgid "“%(name)s” exists more than once. Use the number instead: %(numbers)s."
+msgstr ""
+
+#: studio/entry_import.py:571
+#, python-format
+msgid "“%(name)s” is not in the Studio."
+msgstr ""
+
+#: studio/entry_import.py:574
+#, python-format
+msgid "Similar: %(names)s."
+msgstr ""
+
+#: studio/entry_import.py:594
+msgid "section"
+msgstr ""
+
+#: studio/entry_import.py:598
+msgid "link"
+msgstr ""
+
+#: studio/entry_import.py:609
+#, python-format
+msgid "There is no %(noun)s with the number %(number)s in this entry."
+msgstr ""
+
+#: studio/entry_import.py:622
+#, python-format
+msgid ""
+"There is no %(noun)s with the number %(number)s in this entry, or it is "
+"named twice."
+msgstr ""
+
+#: studio/entry_import.py:625
+#, python-format
+msgid ""
+"The stored %(noun)s %(number)s (“%(title)s”) is not in the file. List it, or "
+"name it as one to remove."
 msgstr ""
 
 #: studio/forms/content.py:56
@@ -1445,107 +1660,118 @@ msgstr ""
 msgid "Optional: how to adapt the prompt, or what to watch out for."
 msgstr ""
 
-#: studio/forms/content.py:113 studio/forms/reference.py:441
+#: studio/forms/content.py:113 studio/forms/reference.py:445
 msgid "This address is already in use. Please choose another one."
 msgstr ""
 
-#: studio/forms/content.py:150
+#: studio/forms/content.py:152
 #, python-format
 msgid "Already in use: %(tags)s."
 msgstr ""
 
-#: studio/forms/content.py:196
+#: studio/forms/content.py:164
+msgid ""
+"One of the chosen AI tools does not exist any more or takes no prompts. "
+"Please check the selection."
+msgstr ""
+
+#: studio/forms/content.py:169
+#, python-format
+msgid "Takes no prompts, please remove: %(tools)s."
+msgstr ""
+
+#: studio/forms/content.py:214
 msgid ""
 "What the guide is about: one or two. It then also appears with the AI tools "
 "of the category."
 msgstr ""
 
-#: studio/forms/content.py:197
+#: studio/forms/content.py:215
 msgid ""
 "Only tools the guide really explains. It then also appears on their pages."
 msgstr ""
 
-#: studio/forms/content.py:198
+#: studio/forms/content.py:216
 msgid ""
 "Shown first in the guide list and linked on the homepage. Only one published "
 "guide can be the starter guide."
 msgstr ""
 
-#: studio/forms/content.py:209
+#: studio/forms/content.py:227
 msgid ""
 "Only if the prompt was written or tested for them. Leave empty if it works "
 "anywhere."
 msgstr ""
 
-#: studio/forms/content.py:210
+#: studio/forms/content.py:228
 msgid ""
 "Two or three keywords, separated by commas. They help the search and connect "
 "similar prompts."
 msgstr ""
 
-#: studio/forms/content.py:221
+#: studio/forms/content.py:239
 msgid ""
 "What the task is about: one or two. Readers can choose the examples by it, "
 "and similar ones are found by it."
 msgstr ""
 
-#: studio/forms/content.py:222
+#: studio/forms/content.py:240
 msgid "AI tools used in the example. It then also appears on their pages."
 msgstr ""
 
-#: studio/forms/content.py:231
+#: studio/forms/content.py:249
 msgid "Headline of this section."
 msgstr ""
 
-#: studio/forms/content.py:232
+#: studio/forms/content.py:250
 #: templates/content/ai_history/graphics/multimodal.html:6
 #: templates/content/ai_history/graphics/multimodal.html:8
 #: templates/studio/partials/editor_assets.html:33
 msgid "Text"
 msgstr ""
 
-#: studio/forms/content.py:236
+#: studio/forms/content.py:254
 msgid "Link text"
 msgstr ""
 
-#: studio/forms/content.py:237
+#: studio/forms/content.py:255
 msgid "Taken from the linked page if you leave it empty."
 msgstr ""
 
-#: studio/forms/content.py:275
+#: studio/forms/content.py:293
 msgid "Address of another website"
 msgstr ""
 
-#: studio/forms/content.py:278
+#: studio/forms/content.py:296
 msgid "Show on the page"
 msgstr ""
 
-#: studio/forms/content.py:305
+#: studio/forms/content.py:323
 msgid "Page that is not online"
 msgstr ""
 
-#: studio/forms/content.py:307
+#: studio/forms/content.py:325
 #, python-format
 msgid "%(title)s (no longer offered, visitors do not see this link)"
 msgstr ""
 
-#: studio/forms/content.py:323
+#: studio/forms/content.py:341
 msgid "Please choose the linked page again."
 msgstr ""
 
-#: studio/forms/content.py:326
+#: studio/forms/content.py:344
 msgid "Only pages that are online can be linked."
 msgstr ""
 
-#: studio/forms/content.py:338
+#: studio/forms/content.py:356
 msgid "Choose either a page on MentoroAI or an address, not both."
 msgstr ""
 
-#: studio/forms/content.py:340
+#: studio/forms/content.py:358
 msgid "Choose a page on MentoroAI or enter an address."
 msgstr ""
 
-#: studio/forms/content.py:345
+#: studio/forms/content.py:363
 msgid "Please enter a link text."
 msgstr ""
 
@@ -1571,187 +1797,203 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: studio/forms/reference.py:35
+#: studio/forms/reference.py:36
 msgid ""
 "Last part of the page's address. Leave empty to derive it from the name."
 msgstr ""
 
-#: studio/forms/reference.py:49
+#: studio/forms/reference.py:50
 msgid ""
 "An entry with this name already exists. Please use that one or choose "
 "another name."
 msgstr ""
 
-#: studio/forms/reference.py:55 studio/reference_documents.py:63
+#: studio/forms/reference.py:56 studio/reference_documents.py:65
 msgid "Supported languages"
 msgstr ""
 
-#: studio/forms/reference.py:57
+#: studio/forms/reference.py:58
 msgid ""
 "Languages of the user interface according to the provider. Two-letter codes "
 "separated by commas, such as de, en, fr; “+” for more. Leave empty if "
 "unknown."
 msgstr ""
 
-#: studio/forms/reference.py:71
+#: studio/forms/reference.py:72
 msgid "Provider"
 msgstr ""
 
-#: studio/forms/reference.py:72 templates/emails/base.html:68
+#: studio/forms/reference.py:73 templates/emails/base.html:68
 #: templates/emails/base.txt:14 templates/partials/_tool_card.html:31
 msgid "Website"
 msgstr ""
 
-#: studio/forms/reference.py:73
+#: studio/forms/reference.py:74
 msgid "Logo"
 msgstr ""
 
-#: studio/forms/reference.py:76
+#: studio/forms/reference.py:77
 msgid "Pricing model"
 msgstr ""
 
-#: studio/forms/reference.py:77 templates/catalog/tool_list.html:40
+#: studio/forms/reference.py:78 templates/catalog/tool_list.html:40
 msgid "Can be used for free"
 msgstr ""
 
-#: studio/forms/reference.py:78
-msgid "Rating (0 to 5)"
-msgstr ""
-
-#: studio/forms/reference.py:79
-msgid "Show on the homepage"
+#: studio/forms/reference.py:79 templates/catalog/tool_detail.html:45
+msgid "Takes prompts"
 msgstr ""
 
 #: studio/forms/reference.py:80
+msgid "Rating (0 to 5)"
+msgstr ""
+
+#: studio/forms/reference.py:81
+msgid "Show on the homepage"
+msgstr ""
+
+#: studio/forms/reference.py:82
 msgid "Visible from"
 msgstr ""
 
-#: studio/forms/reference.py:84
+#: studio/forms/reference.py:86
 msgid "Without it the page has no button to the provider."
 msgstr ""
 
-#: studio/forms/reference.py:85
+#: studio/forms/reference.py:87
 msgid ""
 "What people mainly use the tool for: one to three. Similar tools are found "
 "by them."
 msgstr ""
 
-#: studio/forms/reference.py:86
+#: studio/forms/reference.py:88
 msgid ""
 "A free plan or a free basic version, not just a trial period. Implied by "
 "“Completely free”."
 msgstr ""
 
-#: studio/forms/reference.py:87
+#: studio/forms/reference.py:89
+msgid ""
+"Can people tell it in their own words what to do? Choose “No” if it only has "
+"buttons and settings, or only processes a text: translating, correcting, "
+"reading aloud. Then it is not suggested for prompts. Name the functions in "
+"the description if it is only some."
+msgstr ""
+
+#: studio/forms/reference.py:90
 msgid "The homepage shows the six chosen tools that changed last."
 msgstr ""
 
-#: studio/forms/reference.py:88
+#: studio/forms/reference.py:91
 msgid "A date in the future keeps the tool hidden until then."
 msgstr ""
 
-#: studio/forms/reference.py:123
+#: studio/forms/reference.py:103
+msgid "Not classified yet"
+msgstr ""
+
+#: studio/forms/reference.py:127
 #, python-format
 msgid ""
 "“%(code)s” is not a known language code. Please enter the full name of the "
 "language."
 msgstr ""
 
-#: studio/forms/reference.py:143 studio/forms/reference.py:308
-#: studio/forms/reference.py:472 studio/reference_documents.py:46
+#: studio/forms/reference.py:147 studio/forms/reference.py:312
+#: studio/forms/reference.py:476 studio/reference_documents.py:46
 #: studio/views/media.py:191
 msgid "Name"
 msgstr ""
 
-#: studio/forms/reference.py:144
+#: studio/forms/reference.py:148
 msgid "Short description"
 msgstr ""
 
-#: studio/forms/reference.py:145
+#: studio/forms/reference.py:149
 msgid "Full description"
 msgstr ""
 
-#: studio/forms/reference.py:161 studio/reference_documents.py:49
+#: studio/forms/reference.py:165 studio/reference_documents.py:49
 msgid "Features"
 msgstr ""
 
-#: studio/forms/reference.py:161
+#: studio/forms/reference.py:165
 msgid "One feature per line."
 msgstr ""
 
-#: studio/forms/reference.py:169 templates/studio/reference/tier.html:3
+#: studio/forms/reference.py:173 templates/studio/reference/tier.html:3
 msgid "Plan"
 msgstr ""
 
-#: studio/forms/reference.py:170 studio/reference_documents.py:47
+#: studio/forms/reference.py:174 studio/reference_documents.py:47
 msgid "Price per month"
 msgstr ""
 
-#: studio/forms/reference.py:171 studio/reference_documents.py:48
+#: studio/forms/reference.py:175 studio/reference_documents.py:48
 msgid "Price per year"
 msgstr ""
 
-#: studio/forms/reference.py:191
+#: studio/forms/reference.py:195
 #: templates/content/ai_history/graphics/data-hardware-training.html:12
 msgid "Network"
 msgstr ""
 
-#: studio/forms/reference.py:192
+#: studio/forms/reference.py:196
 msgid "Address of the programme"
 msgstr ""
 
-#: studio/forms/reference.py:193
+#: studio/forms/reference.py:197
 msgid "Commission type"
 msgstr ""
 
-#: studio/forms/reference.py:194
+#: studio/forms/reference.py:198
 msgid "Commission"
 msgstr ""
 
-#: studio/forms/reference.py:195
+#: studio/forms/reference.py:199
 msgid "Cookie duration in days"
 msgstr ""
 
-#: studio/forms/reference.py:196
+#: studio/forms/reference.py:200
 msgid "Internal note"
 msgstr ""
 
-#: studio/forms/reference.py:308 templates/ops/seo_check.html:37
+#: studio/forms/reference.py:312 templates/ops/seo_check.html:37
 msgid "Description"
 msgstr ""
 
-#: studio/forms/reference.py:310
+#: studio/forms/reference.py:314
 msgid ""
 "What people want to do, not a product or a vendor. A new category is worth "
 "it from three tools."
 msgstr ""
 
-#: studio/forms/reference.py:312
+#: studio/forms/reference.py:316
 msgid ""
 "One or two sentences. Search engines show them with the page of the category."
 msgstr ""
 
-#: studio/forms/reference.py:352
+#: studio/forms/reference.py:356
 msgid "Same term in another language"
 msgstr ""
 
-#: studio/forms/reference.py:353
+#: studio/forms/reference.py:357
 msgid "Readers can switch between linked terms."
 msgstr ""
 
-#: studio/forms/reference.py:354
+#: studio/forms/reference.py:358
 msgid "not linked"
 msgstr ""
 
-#: studio/forms/reference.py:365
+#: studio/forms/reference.py:369
 msgid "Detailed explanation"
 msgstr ""
 
-#: studio/forms/reference.py:369
+#: studio/forms/reference.py:373
 msgid "Readers can filter by it. Choose an existing topic if one fits."
 msgstr ""
 
-#: studio/forms/reference.py:370
+#: studio/forms/reference.py:374
 msgid ""
 "One sentence without formatting. It appears in the list, in search results "
 "and at the top of the page."
@@ -1791,7 +2033,7 @@ msgid "You cannot do this with this content."
 msgstr ""
 
 #: studio/messages.py:33 studio/views/content.py:435
-#: studio/views/reference.py:327 studio/views/revisions.py:123
+#: studio/views/reference.py:334 studio/views/revisions.py:124
 msgid ""
 "Something changed since you opened this page. Please check the current state "
 "and try again."
@@ -1868,7 +2110,7 @@ msgstr ""
 msgid "Affiliate programme %(number)s"
 msgstr ""
 
-#: studio/reference_documents.py:67
+#: studio/reference_documents.py:69
 msgid "deleted category"
 msgstr ""
 
@@ -1969,11 +2211,11 @@ msgid ""
 msgstr ""
 
 #: studio/views/content.py:237 studio/views/media.py:233
-#: studio/views/reference.py:198
+#: studio/views/reference.py:203
 msgid "Saved."
 msgstr ""
 
-#: studio/views/content.py:239
+#: studio/views/content.py:239 studio/views/entry_import.py:77
 msgid "Nothing changed, everything is already saved."
 msgstr ""
 
@@ -2026,6 +2268,28 @@ msgstr ""
 msgid "Feedback marked as read."
 msgstr ""
 
+#: studio/views/entry_import.py:50
+msgid "The file is too large. At most 1 MB is possible."
+msgstr ""
+
+#: studio/views/entry_import.py:62
+msgid "Please choose a file or paste its content."
+msgstr ""
+
+#: studio/views/entry_import.py:68
+msgid "This is not a text file in UTF-8."
+msgstr ""
+
+#: studio/views/entry_import.py:73
+msgid ""
+"This entry exists already, with exactly this content. Nothing was saved "
+"again."
+msgstr ""
+
+#: studio/views/entry_import.py:78
+msgid "Both languages are saved as a draft."
+msgstr ""
+
 #: studio/views/media.py:87
 #, python-format
 msgid "The image is too large. The limit is %(size)s MB."
@@ -2069,104 +2333,112 @@ msgid ""
 "there."
 msgstr ""
 
-#: studio/views/media.py:251 studio/views/reference.py:376
+#: studio/views/media.py:251 studio/views/reference.py:383
 msgid "Deleted."
 msgstr ""
 
-#: studio/views/reference.py:195
+#: studio/views/reference.py:200
 msgid ""
 "Somebody else saved a matching entry at the same moment. Please check your "
 "input and save again."
 msgstr ""
 
-#: studio/views/reference.py:219
+#: studio/views/reference.py:224
 msgid ""
 "Somebody else changed this entry in the meantime. Your input is still here; "
 "save again to overwrite the other change."
 msgstr ""
 
-#: studio/views/reference.py:223
+#: studio/views/reference.py:228
 msgid "Nothing was saved yet. Please check the marked fields."
 msgstr ""
 
-#: studio/views/reference.py:279
+#: studio/views/reference.py:284
 msgid ""
 "Every saved version. Open one to read it, compare it with the current state "
 "or restore it."
 msgstr ""
 
-#: studio/views/reference.py:330
+#: studio/views/reference.py:337
 msgid "The earlier version is current again."
 msgstr ""
 
-#: studio/views/reference.py:332
+#: studio/views/reference.py:339
 msgid "This version is identical to the current state."
 msgstr ""
 
-#: studio/views/reference.py:368
+#: studio/views/reference.py:375
 msgid "This entry is still in use and was not deleted."
 msgstr ""
 
-#: studio/views/reference.py:388
+#: studio/views/reference.py:395
 msgid "New AI tool"
 msgstr ""
 
-#: studio/views/reference.py:402
+#: studio/views/reference.py:415
+msgid "Only tools without a decision on prompts"
+msgstr ""
+
+#: studio/views/reference.py:423
+msgid "takes no prompts"
+msgstr ""
+
+#: studio/views/reference.py:425
 msgid "on the homepage"
 msgstr ""
 
-#: studio/views/reference.py:408
+#: studio/views/reference.py:431
 #, python-format
 msgid "hidden until %(date)s"
 msgstr ""
 
-#: studio/views/reference.py:429
+#: studio/views/reference.py:452
 msgid ""
 "Its pricing plans and affiliate programmes are deleted as well. Content that "
 "mentions the tool stays, without the link."
 msgstr ""
 
-#: studio/views/reference.py:440
+#: studio/views/reference.py:463
 msgid "New category"
 msgstr ""
 
-#: studio/views/reference.py:452
+#: studio/views/reference.py:475
 #, python-format
 msgid "%(count)s tools"
 msgstr ""
 
-#: studio/views/reference.py:454
+#: studio/views/reference.py:477
 #, python-format
 msgid "%(count)s guides"
 msgstr ""
 
-#: studio/views/reference.py:456
+#: studio/views/reference.py:479
 #, python-format
 msgid "%(count)s practical examples"
 msgstr ""
 
-#: studio/views/reference.py:474
+#: studio/views/reference.py:497
 msgid "Tools and guides stay, they are just no longer in this category."
 msgstr ""
 
-#: studio/views/reference.py:485
+#: studio/views/reference.py:508
 msgid "New tag"
 msgstr ""
 
-#: studio/views/reference.py:497
+#: studio/views/reference.py:520
 #, python-format
 msgid "%(count)s prompts"
 msgstr ""
 
-#: studio/views/reference.py:506
+#: studio/views/reference.py:529
 msgid "Prompts and tools stay, they just lose this tag."
 msgstr ""
 
-#: studio/views/reference.py:517
+#: studio/views/reference.py:540
 msgid "New glossary term"
 msgstr ""
 
-#: studio/views/reference.py:606
+#: studio/views/reference.py:629
 msgid "Only this language version is deleted."
 msgstr ""
 
@@ -2226,32 +2498,36 @@ msgstr ""
 msgid "Created"
 msgstr ""
 
-#: studio/views/revisions.py:59
+#: studio/views/revisions.py:52
+msgid "Imported"
+msgstr ""
+
+#: studio/views/revisions.py:60
 msgid "Edited"
 msgstr ""
 
-#: studio/views/revisions.py:74
+#: studio/views/revisions.py:75
 msgid ""
 "Every saved version. Open one to read it, compare it with the current draft "
 "or restore it."
 msgstr ""
 
-#: studio/views/revisions.py:126
+#: studio/views/revisions.py:127
 msgid "The earlier version is your current draft now."
 msgstr ""
 
-#: studio/views/revisions.py:128
+#: studio/views/revisions.py:129
 msgid "This version is identical to the current draft."
 msgstr ""
 
-#: studio/views/revisions.py:149 templates/studio/content/editor.html:3
+#: studio/views/revisions.py:150 templates/studio/content/editor.html:3
 #: templates/studio/content/editor.html:17
 #: templates/studio/partials/content_row.html:4
 #: templates/studio/partials/review_row.html:4
 msgid "Untitled"
 msgstr ""
 
-#: studio/views/revisions.py:162
+#: studio/views/revisions.py:163
 msgid "Recovered as a draft."
 msgstr ""
 
@@ -3353,28 +3629,28 @@ msgstr ""
 msgid "Free Tier"
 msgstr ""
 
-#: templates/catalog/tool_detail.html:45 templates/partials/_tool_card.html:23
+#: templates/catalog/tool_detail.html:51 templates/partials/_tool_card.html:23
 #: templates/studio/help.html:15
 msgid "Languages"
 msgstr ""
 
-#: templates/catalog/tool_detail.html:60
+#: templates/catalog/tool_detail.html:66
 msgid "What this tool can do"
 msgstr ""
 
-#: templates/catalog/tool_detail.html:67
+#: templates/catalog/tool_detail.html:73
 msgid "Suitable prompts"
 msgstr ""
 
-#: templates/catalog/tool_detail.html:74
+#: templates/catalog/tool_detail.html:80
 msgid "Show all suitable prompts"
 msgstr ""
 
-#: templates/catalog/tool_detail.html:81
+#: templates/catalog/tool_detail.html:87
 msgid "Guides and practical examples with this tool"
 msgstr ""
 
-#: templates/catalog/tool_detail.html:92
+#: templates/catalog/tool_detail.html:98
 msgid "Similar tools"
 msgstr ""
 
@@ -6369,7 +6645,7 @@ msgid ""
 "code> takes the whole sitemap."
 msgstr ""
 
-#: templates/ops/seo_check.html:22
+#: templates/ops/seo_check.html:22 templates/studio/content/import.html:57
 msgid "Check"
 msgstr ""
 
@@ -6887,7 +7163,7 @@ msgstr ""
 
 #: templates/studio/base.html:26 templates/studio/base.html:41
 #: templates/studio/content/choose_type.html:3
-#: templates/studio/content/list.html:73
+#: templates/studio/content/import.html:6 templates/studio/content/list.html:73
 msgid "Create content"
 msgstr ""
 
@@ -6941,6 +7217,10 @@ msgstr ""
 
 #: templates/studio/content/choose_type.html:5
 msgid "What do you want to write?"
+msgstr ""
+
+#: templates/studio/content/choose_type.html:7
+msgid "Import a prepared entry"
 msgstr ""
 
 #: templates/studio/content/delete.html:3
@@ -7119,10 +7399,6 @@ msgid "There is no %(language)s version yet. It is created when you save."
 msgstr ""
 
 #: templates/studio/content/editor.html:84
-msgid "Sections"
-msgstr ""
-
-#: templates/studio/content/editor.html:84
 msgid "Open all"
 msgstr ""
 
@@ -7185,6 +7461,10 @@ msgstr ""
 msgid "Version history"
 msgstr ""
 
+#: templates/studio/content/editor.html:117
+msgid "Export as a file"
+msgstr ""
+
 #: templates/studio/content/history.html:9
 msgid "latest"
 msgstr ""
@@ -7193,6 +7473,99 @@ msgstr ""
 msgid ""
 "No versions have been recorded yet. The next time you save, the first one "
 "appears here."
+msgstr ""
+
+#: templates/studio/content/import.html:3
+#: templates/studio/content/import.html:6
+msgid "Import an entry"
+msgstr ""
+
+#: templates/studio/content/import.html:6
+msgid ""
+"Take over a prepared guide, prompt or practical example in German and "
+"English in one step. It is saved as a draft and goes through the review like "
+"everything else."
+msgstr ""
+
+#: templates/studio/content/import.html:12
+msgid "Nothing was saved. Please correct this first:"
+msgstr ""
+
+#: templates/studio/content/import.html:14
+msgid "Number"
+msgstr ""
+
+#: templates/studio/content/import.html:23
+msgid "Ready to save as a new entry"
+msgstr ""
+
+#: templates/studio/content/import.html:23
+msgid "Ready to save as a change"
+msgstr ""
+
+#: templates/studio/content/import.html:23
+msgid "This entry exists already"
+msgstr ""
+
+#: templates/studio/content/import.html:23
+msgid "Nothing to change"
+msgstr ""
+
+#: templates/studio/content/import.html:25
+#, python-format
+msgid "Author: %(name)s"
+msgstr ""
+
+#: templates/studio/content/import.html:26
+msgid "Its content is exactly the same. Importing it again would save nothing."
+msgstr ""
+
+#: templates/studio/content/import.html:27
+#, python-format
+msgid "New tags that do not exist yet: %(tags)s"
+msgstr ""
+
+#: templates/studio/content/import.html:28
+msgid "It can be saved, but not submitted yet."
+msgstr ""
+
+#: templates/studio/content/import.html:31
+msgid "Save as a draft"
+msgstr ""
+
+#: templates/studio/content/import.html:32
+msgid "Save and submit for review"
+msgstr ""
+
+#: templates/studio/content/import.html:38
+#, python-format
+msgid "Changes in %(language)s"
+msgstr ""
+
+#: templates/studio/content/import.html:45
+msgid "Take back the submission or approval"
+msgstr ""
+
+#: templates/studio/content/import.html:48
+msgid "File"
+msgstr ""
+
+#: templates/studio/content/import.html:50
+msgid ""
+"A JSON file with one entry, at most 1 MB. You get one from an existing entry "
+"under “Versions”."
+msgstr ""
+
+#: templates/studio/content/import.html:53
+msgid "Or paste the content"
+msgstr ""
+
+#: templates/studio/content/import.html:57
+msgid "Check again"
+msgstr ""
+
+#: templates/studio/content/import.html:58
+msgid "Checking saves nothing. You see the result first and then decide."
 msgstr ""
 
 #: templates/studio/content/item.html:11

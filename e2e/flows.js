@@ -215,6 +215,32 @@ const flows = [
         await inEditor(author);
         assert.equal(await author.inputValue(TITLE), 'Tab eins');
     }],
+    ['a prepared entry is checked first and then saved with both languages', async ({author}) => {
+        const entry = {
+            format: 'mentoroai-studio-entry', version: 1, type: 'prompt', tags: ['Importprobe'],
+            de: {title: 'E2E Import', slug: 'e2e-import-de', intro: '<p>Kurz.</p>', body: '<p>Frage</p>'},
+            en: {title: 'E2E import', slug: 'e2e import', intro: '<p>Short.</p>', body: '<p>Question</p>'},
+        };
+        const check = async () => {
+            await author.setInputFiles('[name=file]', {name: 'entry.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(entry))});
+            await author.focus('button[value=check]');
+            await Promise.all([author.waitForNavigation(), author.keyboard.press('Enter')]);
+        };
+        await author.goto(`${BASE}/de/studio/content/new/`);
+        await Promise.all([author.waitForNavigation(), author.click('a[href$="/content/import/"]')]);
+        await check();
+        assert((await author.textContent('[role=alert]')).includes('Englisch · Webadresse'));
+        // The browser reports the refused page itself as a problem.
+        author.problems.splice(0);
+        entry.en.slug = 'e2e-import-en';
+        await check();
+        assert.equal(await author.locator('[data-import-result=created]').count(), 1);
+        await Promise.all([author.waitForNavigation(), author.click('button[value=draft]')]);
+        assert.equal(await author.inputValue(TITLE), 'E2E Import');
+        assert((await mainText(author)).includes('Beide Sprachen sind als Entwurf gespeichert.'));
+        const file = await (await author.request.get(`${author.url().split('?')[0]}export/`)).json();
+        assert.deepEqual([file.en.title, file.tags], ['E2E import', ['Importprobe']]);
+    }],
     ['others stay outside', async ({browser, editor, visitor}) => {
         const reader = await signIn(browser, 'normal');
         assert.equal((await reader.goto(editorUrl)).status(), 403);

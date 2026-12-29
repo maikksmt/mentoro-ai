@@ -38,7 +38,7 @@ If the order covers the whole way from topic to submission, use the other three 
 
 ## 3. The way in
 
-The browser tab that is signed in to the Studio (Claude in Chrome, or what the order names). Open `/de/studio/`, run [scripts/studio.js](scripts/studio.js) there with the JavaScript tool, then call its functions. It uses the forms of the Studio with their checks and has no function for approving or publishing. It stays available until the page is left. Details, errors and what to do when there is no browser: [studio-access.md](references/studio-access.md).
+The browser tab that is signed in to the Studio (Claude in Chrome, or what the order names). Open `/de/studio/`, run [scripts/studio.js](scripts/studio.js) there with the JavaScript tool, then call its functions. It uses the import of the Studio, which stores both languages together or not at all, and has no function for approving or publishing. It stays available until the page is left. Details, errors and what to do when there is no browser: [studio-access.md](references/studio-access.md).
 
 `await MentoroStudio.account()` has to name "Mentoro AI". The helper saves nothing with another account; ask Maik to switch it. New entries belong to this account, existing ones keep their author.
 
@@ -46,7 +46,7 @@ The browser tab that is signed in to the Studio (Claude in Chrome, or what the o
 
 1. `draft.py js draft.md review.md` prints one call per language. Run both in the tab. Check titles and the number of characters. For a prompt, compare the tags with those in use (`options("prompt")` lists them): a new word creates a new public tag, so name it in the report.
 2. New: `await MentoroStudio.find(type, "word", "Wort")` with two or three words of the subject. Read what looks similar. Same question: do not save, report it.
-3. `await MentoroStudio.save()`. It refuses duplicates, writes German, then English into the same entry, and compares what is stored.
+3. `await MentoroStudio.save()`. It refuses duplicates, stores both languages in one step, and compares what is stored. `result: "exists"` means that exactly this text is there already: nothing was written, go on with its number.
 4. `complete: true`, both languages without differences, the author "Mentoro AI" for a new entry and unchanged for an existing one? Then look at the preview of both languages once per batch and kind of content, for the formatting.
 5. If submitting was ordered: `await MentoroStudio.submit(type, id)`. The status has to be `review`.
 6. Write the line for `studio.md` **now**, not at the end.
@@ -55,8 +55,8 @@ Terms and tools: `await MentoroStudio.savePublic({order: "<the sentence of the o
 
 ## 5. When something goes wrong
 
-- `ok: false` means: not done. Read `reason` and `problems`; the Studio says which field.
-- **Interrupted:** never simply repeat. `find()` first. If the German text is there and English is missing, it is your half: `save({id: …})` completes the same entry.
+- `ok: false` means: not done. Read `reason`, `problems` and `matches`; the Studio says which language, section and field. With `unknown_result` the connection broke, see below.
+- **Interrupted:** nothing is ever stored by half. For a new entry call the same `save()` once more: it either saves or answers `exists`. An entry with German only is from the form or from earlier; if it is yours, `save({id: …})` completes it. Terms and tools: `find()` first.
 - **403, 404, not signed in:** stop and say what is missing. Do not look for another way.
 - **Conflict:** somebody else saved. Read the current version, report it, do not overwrite.
 - **In review or approved:** changing takes that back, and a planned date passes without publication. Only if the order says so: `save({id, reopen: true})`; name it in the report.

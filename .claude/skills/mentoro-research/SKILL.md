@@ -48,6 +48,8 @@ For each tool that might be assigned, find out from the provider what a user can
 | buttons, settings or a text to be processed, but no instructions | **not suitable**. Do not suggest a prompt "to go with it" |
 | not documented | open, leave out for now |
 
+The page of a tool in the catalogue may already say so ("Nimmt Prompts an": ja, nur in bestimmten Funktionen, nein). "Nein" rules an assignment out. "Nur in bestimmten Funktionen" still needs the check of the function this template uses, and no entry means nobody has decided yet. If the provider says something else than the catalogue, report it.
+
 Judge the whole product, not its best-known function: many tools have added a chat or an assistant that does take instructions. Name it, and say whether it could carry out this template.
 
 A text field is not a prompt field: what is typed into a text-to-speech tool is read aloud. A tool being listed in a backlog is no evidence.

@@ -37,11 +37,13 @@ from glossary.models import GlossaryTerm
 FIELDS = {
     Tool: (
         "slug", "vendor", "website", "logo", "language_support", "pricing_model",
-        "free_tier", "rating", "is_featured",
+        "free_tier", "prompt_input", "rating", "is_featured",
     ),
     Category: (),
     GlossaryTerm: ("term", "slug", "category", "short_definition", "long_definition"),
 }
+#: Added later: versions from before do not say anything about them.
+LATER_FIELDS = {"prompt_input": ""}
 AFFILIATE_FIELDS = (
     "network", "program_url", "commission_type", "commission_value", "cookie_days", "tracking_note",
 )
@@ -77,7 +79,10 @@ def stored_payload(version) -> dict:
     model = version.content_type.model_class()
     root, rows = version.field_dict, rows_by_model(version.revision)
     pk = root[model._meta.pk.attname]
-    payload = {name: root[name] for name in FIELDS[model]}
+    recorded = _recorded_fields(version)
+    payload = {
+        name: root[name] for name in FIELDS[model] if name not in LATER_FIELDS or name in recorded
+    }
     if "logo" in payload:
         payload["logo"] = str(payload["logo"] or "")
     if hasattr(model, "_parler_meta"):
@@ -101,6 +106,12 @@ def stored_payload(version) -> dict:
     return payload
 
 
+def _recorded_fields(version) -> set[str]:
+    """``field_dict`` fills in the default of a column that did not exist yet,
+    which would look like a decision somebody made."""
+    return set(json.loads(version.serialized_data)[0]["fields"])
+
+
 def content_token(obj) -> str:
     """Changes whenever anything a person can edit changes."""
     data = json.dumps(current_payload(obj), cls=DjangoJSONEncoder, sort_keys=True)
@@ -112,8 +123,11 @@ def keep_in_history(obj, *, actor, comment: str) -> None:
     the Studio, or changed by a script. Otherwise the first edit would be the
     moment the previous text is lost."""
     newest = Version.objects.get_for_object(obj).first()
-    if newest is not None and _same(stored_payload(newest), current_payload(obj)):
-        return
+    if newest is not None:
+        current = current_payload(obj)
+        unset = {name: value for name, value in LATER_FIELDS.items() if name in current}
+        if _same({**unset, **stored_payload(newest)}, current):
+            return
     with reversion.create_revision(atomic=False):
         reversion.set_user(actor)
         reversion.set_comment(comment)
@@ -133,7 +147,10 @@ def restore(obj, version, *, actor, expected_token: str) -> bool:
         locked = model.objects.order_by().select_for_update().get(pk=obj.pk)
         if content_token(locked) != expected_token:
             raise ContentConflict
-        if _same(payload, current_payload(locked)):
+        current = current_payload(locked)
+        # What the version does not know stays as it is.
+        payload = {**{name: current[name] for name in LATER_FIELDS if name in current}, **payload}
+        if _same(payload, current):
             return False
         keep_in_history(locked, actor=actor, comment="saved before restoring")
         with reversion.create_revision(atomic=False):

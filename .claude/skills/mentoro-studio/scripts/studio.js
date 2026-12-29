@@ -1,7 +1,8 @@
 /*
  * Helper for the MentoroAI Studio. Runs in a browser tab that is signed in to the
- * Studio and uses the Studio's own forms, with their permissions, conflict checks and
- * version history. It can look things up, save drafts and submit them for review.
+ * Studio. Guides, templates and examples go through its import, which stores both languages
+ * together or not at all; terms and tools through its forms. Permissions, conflict checks and
+ * version history are those of the Studio. It can look things up, save drafts and submit them.
  *
  * It has deliberately no function that approves, publishes, plans, archives, deletes or
  * changes roles. Those decisions belong to a person.
@@ -36,7 +37,7 @@ var MentoroStudio = (() => {
 
     // --- pages ----------------------------------------------------------------
 
-    async function page(path, options) {
+    async function request(path, options, answers = false) {
         let response;
         try {
             response = await fetch(path, {credentials: 'same-origin', ...options});
@@ -46,12 +47,53 @@ var MentoroStudio = (() => {
                 ? 'The connection failed while saving. Whether it was saved is unknown: look with find() before trying again.'
                 : `The connection failed: ${error.message}`, {unknown_result: Boolean(writing)});
         }
-        const documentOf = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const body = await response.text();
         if (response.url.includes('/accounts/login/')) throw new Stop('Not signed in to the Studio. A person has to sign in.');
+        // A refusal of the import explains itself, whatever its status.
+        if (answers && (response.headers.get('Content-Type') || '').startsWith('application/json')) return {response, body};
         if (response.status === 403) throw new Stop('This account may not do that (403).', {status_code: 403});
         if (response.status === 404) throw new Stop('Not found, or it belongs to somebody else (404).', {status_code: 404});
         if (response.status >= 500) throw new Stop(`The Studio reported an error (${response.status}).`, {status_code: response.status});
-        return {response, document: documentOf};
+        return {response, body};
+    }
+
+    async function page(path, options) {
+        const {response, body} = await request(path, options);
+        return {response, document: new DOMParser().parseFromString(body, 'text/html')};
+    }
+
+    // --- the import and export of the Studio (docs/STUDIO.md, studio/entry.schema.json) ------
+
+    const HEAD = {format: 'mentoroai-studio-entry', version: 1};
+    const objectPath = (type, id) => `/de/studio/content/${TYPES[type]}/${id}/`;
+
+    /** The stored entry with its token, and what the format leaves out: status, author, date. */
+    async function exported(type, id) {
+        const {body} = await request(`${objectPath(type, id)}export/?details`);
+        return JSON.parse(body);
+    }
+
+    /** Store or submit one entry. The answer of the server, or a Stop with its reasons. */
+    async function transfer(entry, action) {
+        const path = '/de/studio/content/import/';
+        const token = (await page(path)).document.querySelector('input[name=csrfmiddlewaretoken]').value;
+        const {response, body} = await request(`${path}?do=${action}`, {
+            method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRFToken': token},
+            body: JSON.stringify({...HEAD, account: ACCOUNT, ...entry}),
+        }, true);
+        let result;
+        try { result = JSON.parse(body); } catch (error) { throw new Stop('The answer of the Studio is not readable. Look with find() before trying again.', {status_code: response.status, unknown_result: true}); }
+        if (result.ok) return result;
+        const {ok, reason, code, problems: list, ...facts} = result;
+        const known = {
+            account: `Signed in as "${facts.account}", not as "${ACCOUNT}". Nothing was saved. A person has to change the account.`,
+            duplicate: 'There is already an entry with this title or address. Nothing was saved.',
+            conflict: 'Somebody else changed this entry in the meantime. Nothing was overwritten.',
+            reopen: `Entry ${facts.id} is "${facts.status_now}". Changing it takes that back. Only with an order for it: save({id: ${facts.id}, reopen: true}).`,
+        };
+        throw new Stop(known[code] || `Nothing was saved. ${reason}`.trim(), {
+            code, status_code: response.status, problems: list.map(problem => [problem.place, problem.message].filter(Boolean).join(': ')), ...facts,
+        });
     }
 
     const editorPath = (type, id, code) => `/de/studio/${TYPES[type] === undefined ? '' : (PUBLIC[type] ? 'content/' : '') + TYPES[type]}/${id || 'new'}/?content=${code}`;
@@ -63,8 +105,6 @@ var MentoroStudio = (() => {
         if (!form) throw new Stop('The editor did not open.', {path});
         return {path, form, document: loaded.document};
     }
-
-    const messages = doc => [...doc.querySelectorAll('[data-messages] [role]')].map(node => clean(node.textContent));
 
     function problems(doc) {
         const found = [...doc.querySelectorAll('[data-form-error], [data-field-error]')].map(node => {
@@ -94,13 +134,6 @@ var MentoroStudio = (() => {
         if (name !== ACCOUNT) throw new Stop(`Signed in as "${name || 'unknown'}", not as "${ACCOUNT}". Nothing was saved. A person has to change the account.`, {account: name});
     }
 
-    /** Who is shown as the author of an entry. */
-    async function authorOf(type, id) {
-        const preview = await page(`/de/studio/content/${TYPES[type]}/${id}/preview/de/`);
-        const author = preview.document.querySelector('.detail-meta > span');
-        return author ? clean(author.textContent).replace(/^(Autor(:in)?|Author):?\s*/, '') : '';
-    }
-
     // --- reading ----------------------------------------------------------------
 
     function choices(form, name) {
@@ -108,16 +141,6 @@ var MentoroStudio = (() => {
             id: input.value, label: clean(input.closest('label').textContent), chosen: input.checked,
         }));
     }
-
-    function state(doc) {
-        const badge = doc.querySelector('.studio-editor-bar .badge');
-        return badge ? STATUS[clean(badge.textContent)] || clean(badge.textContent) : 'new';
-    }
-
-    const planned = doc => {
-        const badge = [...doc.querySelectorAll('.studio-editor-bar .badge-info.badge-outline')][0];
-        return badge ? clean(badge.textContent) : '';
-    };
 
     async function rows(type, words) {
         const base = PUBLIC[type] ? `/de/studio/content/${TYPES[type]}/?scope=all&q=` : `/de/studio/${TYPES[type]}/?q=`;
@@ -156,28 +179,28 @@ var MentoroStudio = (() => {
                 title: value('text-name'), intro: value('text-short_description'), body: value('text-long_description'),
                 slug: value('settings-slug'), vendor: value('settings-vendor'), website: value('settings-website'),
                 pricing_model: value('settings-pricing_model'), free_tier: form.elements['settings-free_tier'].checked ? 'yes' : 'no',
+                prompt_input: value('settings-prompt_input'),
                 languages: value('settings-languages'), categories: choices(form, 'categories').filter(c => c.chosen).map(c => c.label),
             };
         }
-        const result = {};
-        for (const name of ['title', 'slug', 'persona', 'intro', 'body', 'outro']) {
-            if (value(`text-${name}`) !== undefined) result[name] = value(`text-${name}`);
-        }
-        for (const name of ['categories', 'tools']) result[name] = choices(form, name).filter(c => c.chosen).map(c => c.label);
-        if (type === 'prompt') result.tags = (value('settings-tags') || '').split(',').map(clean).filter(Boolean);
-        if (type === 'guide') {
-            result.starter = form.elements['settings-is_starter'].checked;
-            result.sections = sectionKeys(form).map(key => ({title: value(`section-${key}-title`), body: value(`section-${key}-body`)}));
-        }
+    }
+
+    /** One language of an exported entry, in the shape of a loaded draft. */
+    function inLanguage(entry, code) {
+        const {categories, tools, tags, starter, sections} = entry;
+        const result = {...entry[code], categories, tools, tags, starter};
+        if (sections) result.sections = sections.map(section => ({title: '', body: '', ...section[code]}));
         return result;
     }
 
-    const sectionKeys = form => [...form.querySelectorAll('input[name=section]')].map(input => input.value);
-
     /** One language of an entry as the Studio has it now. */
     async function read(type, id, code) {
-        const {form, document: doc} = await editor(type, id, code);
-        return {id, status: PUBLIC[type] ? state(doc) : 'public', planned: planned(doc), text: stored(form, type)};
+        if (PUBLIC[type]) {
+            const {entry, status, planned, author} = await exported(type, id);
+            return {id, status, planned, author, text: inLanguage(entry, code)};
+        }
+        const {form} = await editor(type, id, code);
+        return {id, status: 'public', planned: '', text: stored(form, type)};
     }
 
     // Stored HTML may be written differently (entities, attribute order). What counts is
@@ -208,7 +231,7 @@ var MentoroStudio = (() => {
             const [a, b] = [wanted.sections, found.sections || []].map(items => items.map(item => clean(item.title) + shape(item.body)));
             if (a.length !== b.length) list.push(`sections: wanted ${a.length}, stored ${b.length}`);
             else a.forEach((text, index) => { if (text !== b[index]) list.push(`section ${index + 1}`); });
-            if (Boolean(wanted.starter) !== Boolean(found.starter)) list.push('starter');
+            if (wanted.starter !== undefined && wanted.starter !== found.starter) list.push('starter');
         }
         return list;
     }
@@ -243,111 +266,71 @@ var MentoroStudio = (() => {
         if (unknown.length) throw new Stop(`Not in the Studio: ${name}: ${unknown.join(', ')}. Nothing was saved.`, {available: available.map(choice => choice.label)});
     }
 
-    function fill(form, part) {
-        const data = new FormData(form);
-        const set = (name, value) => { if (form.elements[name] && value !== undefined) data.set(name, value); };
-        for (const name of ['title', 'slug', 'persona', 'intro', 'body', 'outro']) set(`text-${name}`, part[name]);
-        if (part.type !== 'prompt') choose(form, data, 'categories', part.categories);
-        choose(form, data, 'tools', part.tools);
-        if (part.type === 'prompt') set('settings-tags', part.tags.join(', '));
-        if (part.type === 'guide') {
-            data.delete('settings-is_starter');
-            if (part.starter) data.set('settings-is_starter', 'on');
-            const existing = sectionKeys(form);
-            data.delete('section');
-            part.sections.forEach((section, index) => {
-                const key = existing[index] || `new-${index + 1}`;
-                data.append('section', key);
-                data.set(`section-${key}-title`, section.title);
-                data.set(`section-${key}-body`, section.body);
-            });
-            for (const key of existing.slice(part.sections.length)) {
-                for (const name of [...data.keys()]) if (name.startsWith(`section-${key}-`)) data.delete(name);
-            }
+    /** Both loaded languages as one entry of the import; ``stored`` is the entry to change. */
+    function entryOf({type, de, en}, stored) {
+        const entry = {type, tools: de.tools};
+        if (type === 'prompt') entry.tags = de.tags; else entry.categories = de.categories;
+        for (const part of [de, en]) {
+            entry[part.language] = {};
+            for (const name of ['title', 'slug', 'persona', 'intro', 'body', 'outro']) if (part[name] !== undefined) entry[part.language][name] = part[name];
         }
-        return data;
-    }
-
-    async function taken(type, part) {
-        const response = await fetch(`/${part.language}/${PUBLIC[type]}/${part.slug}/`, {credentials: 'omit'});
-        return response.ok;
+        if (type === 'guide') {
+            if (de.starter !== undefined) entry.starter = de.starter;
+            // A draft does not know the numbers of stored sections: the first stays the first.
+            const before = stored ? stored.sections : [];
+            entry.sections = de.sections.map((section, index) => ({...(before[index] && {id: before[index].id}), de: section, en: en.sections[index]}));
+            if (stored) entry.remove_sections = before.slice(de.sections.length).map(section => section.id);
+        }
+        return stored ? {...entry, id: stored.id, token: stored.token} : entry;
     }
 
     const where = (type, id) => LANGUAGES.map(code => `${location.origin}${editorPath(type, id, code)}`);
 
     /**
-     * Save both languages as one draft.
-     *   save()                       new entry; stops if there is one with the same title or address
-     *   save({id: 12})               change entry 12, or continue an interrupted transfer
+     * Save both languages as one draft, together or not at all.
+     *   save()                       new entry; the same one once more only reports it ("exists")
+     *   save({id: 12})               change entry 12
      *   save({id: 12, reopen: true}) also if that takes back a submission or an approval
      */
     async function save({id = null, reopen = false} = {}) {
-        const {type, de, en} = ready(Object.keys(PUBLIC));
-        await rightAccount();
+        const loaded = ready(Object.keys(PUBLIC));
+        const {type, de} = loaded;
         const target = id || (de.record !== 'new' ? Number(de.record) : null);
-        let before = 'new';
-        let author = ACCOUNT;
-        if (target) {
-            const opened = await editor(type, target, 'de');
-            before = state(opened.document);
-            if (['review', 'approved'].includes(before) && !reopen) {
-                throw new Stop(`Entry ${target} is "${before}". Changing it takes that back. Only with an order for it: save({id: ${target}, reopen: true}).`, {status: before, planned: planned(opened.document)});
-            }
-            if (before === 'archived') throw new Stop(`Entry ${target} is archived.`, {status: before});
-            author = await authorOf(type, target);
-        } else {
-            const matches = (await find(type, de.title, en.title)).filter(row => same(row.title, de.title) || same(row.title, en.title));
-            const online = [];
-            for (const part of [de, en]) if (await taken(type, part)) online.push(`/${part.language}/${PUBLIC[type]}/${part.slug}/`);
-            if (matches.length || online.length) {
-                throw new Stop('There is already an entry with this title or address. Nothing was saved. If it is your own interrupted transfer, continue with save({id: …}).', {matches, online});
-            }
-        }
-        let saved = target;
-        const done = [];
-        for (const part of [de, en]) {
-            try {
-                const {path, form} = await editor(type, saved, part.language);
-                const sent = await send(path, fill(form, part));
-                saved = saved || Number((sent.response.url.match(/\/(\d+)\//) || [])[1]);
-                if (!saved) throw new Stop('Saved, but the number of the entry is unknown. Look with find().', {unknown_result: true});
-                done.push(part.language);
-            } catch (error) {
-                error.details = {...error.details, id: saved, saved_languages: done, failed_language: part.language};
-                throw error;
-            }
-        }
-        const result = await verify(type, saved);
+        const before = target ? await exported(type, target) : null;
+        const sent = await transfer({...entryOf(loaded, before && before.entry), reopen}, 'draft');
+        const result = {result: sent.result, status_before: before ? before.status : 'new', new_tags: sent.new_tags, ...await verify(type, sent.id)};
+        const author = before ? before.author : ACCOUNT;
         if (result.author !== author) throw new Stop(`Saved, but the author is "${result.author}" and should be "${author}". Do not submit; report it.`, result);
-        return {...result, status_before: before};
+        return result;
     }
 
     /** Compare what is stored with what was loaded, and who is shown as the author. */
     async function verify(type, id) {
-        const result = {id, languages: {}, addresses: where(type, id)};
+        if (!PUBLIC[type]) throw new Stop('Only for guides, examples and prompts. savePublic() compares terms and tools itself.');
+        return compared(type, id, await exported(type, id));
+    }
+
+    function compared(type, id, {entry, status, author, planned}) {
+        const result = {id, status, author, languages: {}, addresses: where(type, id)};
+        if (planned) result.planned = planned;
         for (const code of LANGUAGES) {
-            const now = await read(type, id, code);
-            result.status = now.status;
-            if (now.planned) result.planned = now.planned;
-            result.languages[code] = parts[code] ? differences(parts[code], now.text, type) : ['nothing loaded to compare with'];
-            if (!now.text.title) result.languages[code] = ['missing'];
+            if (!entry[code] || !entry[code].title) result.languages[code] = ['missing'];
+            else result.languages[code] = parts[code] ? differences(parts[code], inLanguage(entry, code), type) : ['nothing loaded to compare with'];
         }
-        if (PUBLIC[type]) result.author = await authorOf(type, id);
         result.complete = Object.values(result.languages).every(list => !list.length);
         return result;
     }
 
     /** Submit for review. Only a draft that is stored exactly as loaded. */
     async function submit(type, id) {
-        await rightAccount();
-        const checked = await verify(type, id);
+        const stored = await exported(type, id);
+        const checked = compared(type, id, stored);
         if (!checked.complete) throw new Stop('Not submitted: the stored text is not the reviewed one.', checked);
         if (!['draft', 'rework'].includes(checked.status)) throw new Stop(`Not submitted: the status is "${checked.status}".`, checked);
-        const {document: doc} = await editor(type, id, 'de');
-        const sent = await send(`/de/studio/content/${TYPES[type]}/${id}/action/submit_for_review/`, new FormData(doc.querySelector('#workflow-form')));
-        const now = await read(type, id, 'de');
-        if (now.status !== 'review') throw new Stop('The Studio did not accept the submission.', {id, status: now.status, messages: messages(sent.document)});
-        return {id, status: now.status, author: checked.author, addresses: checked.addresses};
+        // Names no text, only the state just compared: whatever is saved in between is not submitted.
+        const {status} = await transfer({type, id, token: stored.entry.token}, 'submit');
+        if (status !== 'review') throw new Stop('The Studio did not accept the submission.', {id, status});
+        return {id, status, author: checked.author, addresses: checked.addresses};
     }
 
     /**
@@ -377,7 +360,7 @@ var MentoroStudio = (() => {
                 if (index === 1) set('settings-translation_of', String(ids[0]));
             } else {
                 set('text-name', part.title); set('text-short_description', part.intro); set('text-long_description', part.body);
-                for (const name of ['slug', 'vendor', 'website', 'pricing_model', 'languages']) set(`settings-${name}`, part[name]);
+                for (const name of ['slug', 'vendor', 'website', 'pricing_model', 'prompt_input', 'languages']) set(`settings-${name}`, part[name]);
                 if (part.free_tier !== undefined) { data.delete('settings-free_tier'); if (part.free_tier === 'yes') data.set('settings-free_tier', 'on'); }
                 choose(form, data, 'categories', part.categories);
             }

@@ -262,6 +262,52 @@ ordinary content afterwards: no marker, no special element, no reference back.
 To add one: write the template with translated texts, add it to `BLUEPRINTS`,
 `make makemessages`, translate, `npm run build`. The tests check the rest.
 
+### AI tools and prompts
+
+"Takes prompts" at a tool decides whether it is suggested for prompts, see
+[`INFORMATION_ARCHITECTURE.md`](INFORMATION_ARCHITECTURE.md). The list of tools can be
+narrowed to those without a decision. Versions from before the field say nothing about it;
+restoring one keeps the current value.
+
+### Import and export of an entry
+
+"Create content" leads to **Import an entry** (`content/import/`), the panel "Versions" of an entry to
+its **export**. Both use one JSON format for a guide, prompt or practical example with both
+languages, defined in [`studio/entry.schema.json`](../studio/entry.schema.json).
+
+| Part | Where |
+|---|---|
+| Reading a file strictly: unknown fields, repeated names, types, size (1 MB) | `studio/entry_format.py` |
+| Rules, storing, submitting, export | `studio/entry_import.py` |
+| Page and JSON answers | `studio/views/entry_import.py` |
+
+It is a second way to fill in the editor's forms, not a second way to store. The same forms validate,
+`core.editorial_content` saves and `core.editorial_workflow` submits, so roles, conflict check,
+versions and the published page behave as in the editor.
+
+- **All or nothing.** Both languages, sections, links and the submission are one transaction and one
+  version. "Check" does the same and takes it back.
+- **New:** both languages with title and address. If an entry has one of the addresses or titles,
+  nothing is created and that entry is named. A draft the account may not see is mentioned only if its address
+  is taken, without its title.
+- **Once more:** the identical import reports the entry (`exists`, for a change `unchanged`) and
+  writes nothing, also after a lost connection or if two arrive at the same moment.
+- **Change:** needs `id` and `token` from an export. If somebody saved since, it is refused.
+  What the file does not name stays. A stored section or link has to be listed by its number or named in
+  `remove_sections` or `remove_links`.
+- **In review or approved:** needs `reopen` or the tick on the page, because the change takes it back.
+- **Names** of categories and tools in German or English, or their number. They have to exist. New
+  tags are possible and are named by the check.
+- **Not possible:** approving, publishing, planning, archiving, deleting, changing status or author,
+  uploading images, several entries in one file.
+
+For programs: `POST content/import/?do=check|draft|submit` with `Content-Type: application/json`, the
+session of a signed-in account and its CSRF token. There is no key and no other way to sign in. The
+answer has `ok`, and either `result`, `id`, `status`, `author`, `token`, `new_tags` or `code`, `reason`,
+`problems` (language, section, link, field) and `matches`. `export/?details` adds status, author and planned date.
+
+A new field in an editor form has to be added to the schema; a test compares them.
+
 ## 5. Addresses
 
 All routes are in `studio/urls.py`. The former `/editorial/me/content/`,
@@ -355,6 +401,7 @@ and should happen first. See the acceptance report and the pull request.
 |---|---|
 | `studio/tests/test_access.py` | every role against every kind of page, direct addresses, former admin addresses, privacy of the pages |
 | `studio/tests/test_editing.py` | saving, languages, nested rows, manipulated input, conflicts, lists |
+| `studio/tests/test_entry_import.py` | import and export: every kind, repeated and simultaneous imports, conflicts, roles, broken files, the page without scripts |
 | `studio/tests/test_workflow.py` | all actions for all types, review page, notifications, concurrency |
 | `studio/tests/test_planned_publication.py` | dates: setting, review, going online, refusals, errors, a job that does not run |
 | `studio/tests/test_revisions.py` | history, restore, recovery, language versions |

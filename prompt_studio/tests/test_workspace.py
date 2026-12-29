@@ -202,6 +202,14 @@ class StartingPointTests(WorkspaceTestCase):
         self.assertTrue(studio_data(response)["toolMissing"])
         self.assertEqual(self.data(f"?tool={shown.slug}")["tool"], "Shown")
 
+    def test_a_tool_that_takes_no_prompts_is_not_offered_and_named_as_such(self):
+        tool = make_tool("Buttons only")
+        Tool.objects.filter(pk=tool.pk).update(prompt_input="no")
+        response = self.client.get(f"{URL}?tool={tool.slug}")
+        self.assertNotContains(response, "Buttons only")
+        self.assertTrue(studio_data(response)["toolWithoutPrompts"])
+        self.assertFalse(self.data("?tool=nothing")["toolWithoutPrompts"])
+
     def test_a_hostile_text_cannot_leave_the_data_block(self):
         prompt = self.published()
         body = "<p>&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;</p>"

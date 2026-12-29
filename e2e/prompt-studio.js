@@ -84,9 +84,16 @@ async function accountUser(browser, {enable = false} = {}) {
     const button = text => user.locator('#prompt-storage button', {hasText: text});
     if (await button('Ausschalten und löschen').count()) {
         await user.check('#prompt-storage [name=confirm]');
-        await follow(user, button('Ausschalten und löschen'));
+        await button('Ausschalten und löschen').click();
     }
-    if (enable) await follow(user, button('Speicherung in meinem Konto erlauben'));
+    // The page comes back at the same address with a fragment, and WebKit once reported no
+    // navigation for that. What the page offers now says that the answer has arrived.
+    await button('Speicherung in meinem Konto erlauben').waitFor();
+    if (enable) {
+        await button('Speicherung in meinem Konto erlauben').click();
+        await button('Ausschalten und löschen').waitFor();
+    }
+    await user.waitForLoadState();
     return user;
 }
 

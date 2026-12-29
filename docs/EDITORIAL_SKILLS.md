@@ -44,7 +44,8 @@ corrected if necessary, reviewed again and submitted.
    fingerprint of the draft.
 4. `NEEDS_REVISION`: correct, review again. `BLOCKED`: a person decides.
 5. **Studio** transfers only what `draft.py gate` accepts: `PASS`, and exactly the
-   text that was reviewed. Guides, templates and examples are submitted.
+   text that was reviewed. Guides, templates and examples go through the import of the Studio
+   ([STUDIO.md](STUDIO.md), "Import and export of an entry"): both languages at once or nothing.
 6. **Maik** approves and publishes.
 
 All files of a piece are in one folder, `.editorial/<slug>/`, which Git ignores. The
@@ -89,8 +90,8 @@ gefunden", never "plagiatfrei".
 Skills are instructions, not permissions. What protects the site, from strong to weak:
 
 1. The roles in the Studio (`core/authz.py`), checked by the server.
-2. `studio.js` uses the forms of the Studio and has no function for approving,
-   publishing, planning or deleting.
+2. The import of the Studio, which `studio.js` uses, can only save a draft and submit it. `studio.js` has no
+   function for approving, publishing, planning or deleting.
 3. `mentoro-studio` can only be started by a person (`disable-model-invocation`).
 4. A hook (`guard.py`) stops calls to such addresses while the skill is active. It
    recognises addresses, not a click on a button.
@@ -118,7 +119,7 @@ last changed in `b0cbd3df1533` (6 March 2026); nine files differ from it.
 
 25 cases with 166 criteria are in `.claude/skills/*/evals/`. How to run them, all
 results and what was only checked by reading are in
-[`.claude/evals/README.md`](../.claude/evals/README.md). 65 checks without a model run for every
+[`.claude/evals/README.md`](../.claude/evals/README.md). 73 checks without a model run for every
 pull request to `dev`. In short:
 
 | 19 cases that all three set-ups ran | Criteria met | Quality (1–10, blind) |
@@ -134,8 +135,8 @@ comparison of three texts each.
 
 - A rule for content changes: change the document it belongs to. A skill only changes
   if the way of working does.
-- A field, category rule or page of the Studio changes: adapt `draft.py`, `handover.md`
-  and `studio.js`, then run `.claude/evals/checks.js`.
+- A field, category rule or page of the Studio changes: adapt `draft.py`, `handover.md`,
+  `studio/entry.schema.json` and `studio.js`, then run `.claude/evals/checks.js`.
 - A mistake gets through a review: add it as a case before changing the skill.
 - After changing a description, go through `.claude/evals/triggers.json`.
 - After changing the head of a skill (hook, start), run `.claude/evals/session.js` and start a new
@@ -156,12 +157,3 @@ Not tested yet, because it would write to the real site. Once, before the first 
 4. `/mentoro-studio .editorial/<folder> einreichen`. The status is now "In Prüfung", the public
    address is not found, and there is no publication date.
 5. If something differs, stop and report it with the text of the answer. A draft can be deleted by a person.
-
-## Proposals
-
-Not part of this change, each needs a decision:
-
-1. **Show whether a tool takes prompts.** Tool pages offer "write a prompt for this
-   tool" for every tool, also for LanguageTool.
-2. **An import for drafts in the Studio**, one entry with both languages per request.
-   It would replace `studio.js` and make half-saved entries impossible.

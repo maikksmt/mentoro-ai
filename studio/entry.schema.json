@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MentoroAI Studio entry",
+  "description": "One guide, prompt template or practical example with both languages, for the import and export of the Studio (docs/STUDIO.md). studio/entry_import.py checks every import against this file and adds the rules that depend on the kind of content and on what is stored. Status, author and dates are not part of it on purpose.",
+  "type": "object",
+  "required": ["format", "version", "type"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"enum": ["mentoroai-studio-entry"]},
+    "version": {"enum": [1]},
+    "type": {"enum": ["guide", "prompt", "example"]},
+    "id": {"type": "integer", "minimum": 1, "maximum": 2147483647, "description": "Number of the entry to change. Leave it out for a new one."},
+    "token": {"type": "string", "maxLength": 64, "description": "State of the entry the change is based on, from its export. Required together with id."},
+    "account": {"type": "string", "maxLength": 200, "description": "Name of the account that has to be signed in."},
+    "reopen": {"type": "boolean", "description": "Agrees that the change takes back a submission or an approval."},
+    "categories": {"$ref": "#/$defs/names"},
+    "tools": {"$ref": "#/$defs/names"},
+    "tags": {"type": "array", "maxItems": 20, "items": {"type": "string", "maxLength": 100}},
+    "starter": {"type": "boolean"},
+    "de": {"$ref": "#/$defs/text"},
+    "en": {"$ref": "#/$defs/text"},
+    "sections": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/section"}},
+    "remove_sections": {"$ref": "#/$defs/numbers"}
+  },
+  "$defs": {
+    "names": {
+      "description": "German or English names as in the Studio. A number stands for the entry with this number.",
+      "type": "array", "maxItems": 50, "items": {"type": ["string", "integer"], "maxLength": 200}
+    },
+    "numbers": {"type": "array", "maxItems": 100, "items": {"type": "integer", "minimum": 1, "maximum": 2147483647}},
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string"},
+        "slug": {"type": "string"},
+        "persona": {"type": "string"},
+        "intro": {"type": "string"},
+        "body": {"type": "string"},
+        "outro": {"type": "string"}
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "integer", "minimum": 1, "maximum": 2147483647, "description": "Number of the stored section. Leave it out for a new one."},
+        "de": {"$ref": "#/$defs/section_text"},
+        "en": {"$ref": "#/$defs/section_text"},
+        "links": {"type": "array", "maxItems": 50, "items": {"$ref": "#/$defs/link"}},
+        "remove_links": {"$ref": "#/$defs/numbers"}
+      }
+    },
+    "section_text": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"title": {"type": "string"}, "body": {"type": "string"}}
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+        "to": {"type": "string", "maxLength": 200, "description": "A page of ours as kind and number, such as guide:12, or the address of another website."},
+        "shown": {"type": "boolean"},
+        "de": {"$ref": "#/$defs/link_text"},
+        "en": {"$ref": "#/$defs/link_text"}
+      }
+    },
+    "link_text": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"title": {"type": "string"}, "teaser": {"type": "string"}}
+    }
+  }
+}
