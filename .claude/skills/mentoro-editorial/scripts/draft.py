@@ -6,6 +6,7 @@ Reads, checks and hands over drafts of the editorial skills. Standard library on
     draft.py stamp  draft.md                      fingerprint for the review report
     draft.py gate   draft.md review.md            may this exact text go into the Studio?
     draft.py js     draft.md review.md [de|en]    the text as a call of the Studio helper
+    draft.py json   draft.md review.md            a new guide, prompt or example as a file for the Studio's import
 
 The format is described in references/handover.md.
 """
@@ -378,14 +379,31 @@ def payload(draft: dict, code: str) -> dict:
     }
     if meta["type"] == "guide":
         data["sections"] = [{"title": title, "body": render(body)} for title, body in text["sections"]]
-        data["starter"] = meta.get("starter") == "yes"
+        if "starter" in meta:
+            data["starter"] = meta["starter"] == "yes"
     if meta["type"] == "tool":
         data |= {name: meta[name] for name in ("slug", "vendor", "website", "pricing_model", "free_tier", "prompt_input", "languages") if name in meta}
     return data
 
 
+def entry(draft: dict) -> dict:
+    """Both languages as one file for "Import an entry" in the Studio (studio/entry.schema.json)."""
+    kind = draft["meta"]["type"]
+    if kind not in WORKFLOW or draft["meta"]["record"] != "new":
+        raise DraftError("Only for new guides, prompts and examples. A change needs the number and the state from the export of the Studio.")
+    german, english = (payload(draft, code) for code in LANGUAGES)
+    texts = ("title", "slug", "persona", "intro", "body", "outro")
+    data = {"format": "mentoroai-studio-entry", "version": 1, "type": kind, "account": "Mentoro AI", "tools": german["tools"]}
+    data |= {"tags": german["tags"]} if kind == "prompt" else {"categories": german["categories"]}
+    data |= {text["language"]: {name: text[name] for name in texts if name in text} for text in (german, english)}
+    if kind == "guide":
+        data |= {"starter": german["starter"]} if "starter" in german else {}
+        data["sections"] = [{"de": one, "en": two} for one, two in zip(german["sections"], english["sections"])]
+    return data
+
+
 def main(arguments: list[str]) -> int:
-    if len(arguments) < 2 or arguments[0] not in ("check", "stamp", "gate", "js"):
+    if len(arguments) < 2 or arguments[0] not in ("check", "stamp", "gate", "js", "json"):
         print(__doc__)
         return 2
     command, path = arguments[0], Path(arguments[1])
@@ -410,6 +428,9 @@ def main(arguments: list[str]) -> int:
             return 1
         if command == "gate":
             print(f"OK {stamp(path)}")
+            return 0
+        if command == "json":
+            print(json.dumps(entry(draft), ensure_ascii=False, indent=2))
             return 0
         for code in arguments[3:] or LANGUAGES:
             data = json.dumps(payload(draft, code), ensure_ascii=False)

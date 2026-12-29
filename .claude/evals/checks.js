@@ -127,6 +127,7 @@ function withoutStudio() {
     check('gate accepts the reviewed text', draft('gate', file, report).status === 0);
     fs.appendFileSync(file, '\n');
     check('gate refuses a text that changed after the review', draft('gate', file, report).status === 1);
+    check('so does the file for the import', draft('json', file, report).status === 1 && !draft('json', file, report).stdout);
     check('js refuses it too and prints nothing', draft('js', file, report).status === 1 && !draft('js', file, report).stdout);
     for (const status of ['NEEDS_REVISION', 'BLOCKED', 'PASS_WITH_NOTES']) {
         const [one, two] = reviewed('status', recipe);
@@ -205,16 +206,22 @@ async function withStudio(browser) {
     check('an example is saved complete in both languages', first.ok && first.complete && first.status === 'draft', first);
     check('the author is Mentoro AI', first.author === 'Mentoro AI', first.author);
     const again = await us.run('MentoroStudio.save()');
-    check('saving again is refused as a duplicate', !again.ok && again.matches.some(row => row.id === first.id), again);
+    const only = await us.run(`MentoroStudio.find('example', ${JSON.stringify(recipe.match(/^title: (.*)$/m)[1])})`);
+    check('saving again reports the same entry and creates none', again.ok && again.result === 'exists' && again.id === first.id && only.entries.length === 1, [again, only]);
+    await us.load('similar', recipe.replace('@@ de intro\n', '@@ de intro\nEin anderer Anfang. '));
+    const similar = await us.run('MentoroStudio.save()');
+    check('another text with the same address is refused as a duplicate', !similar.ok && similar.code === 'duplicate' && similar.matches.some(row => row.id === first.id), similar);
+    await us.load('recipe', recipe);
     const submitted = await us.run(`MentoroStudio.submit('example', ${first.id})`);
     check('submitting ends in review', submitted.ok && submitted.status === 'review', submitted);
     const [german, english] = [...recipe.matchAll(/^slug: (.*)$/gm)].map(match => match[1]);
     check('a submitted example is not online', !await online(`/de/usecases/${german}/`) && !await online(`/en/usecases/${english}/`));
     const twice = await us.run(`MentoroStudio.submit('example', ${first.id})`);
     check('submitting twice is refused', !twice.ok, twice);
-    const protect = await us.run(`MentoroStudio.save({id: ${first.id}})`);
-    check('an entry in review is not changed without an order', !protect.ok && protect.status === 'review', protect);
     await us.load('revised', recipe.replace('@@ de intro\n', '@@ de intro\nEin Satz mehr. '));
+    const protect = await us.run(`MentoroStudio.save({id: ${first.id}})`);
+    const untouched = await us.run(`MentoroStudio.read('example', ${first.id}, 'de')`);
+    check('an entry in review is not changed without an order', !protect.ok && protect.code === 'reopen' && untouched.status === 'review' && !/Ein Satz mehr/.test(untouched.text.intro), [protect, untouched]);
     const reopened = await us.run(`MentoroStudio.save({id: ${first.id}, reopen: true})`);
     check('with an order it becomes a draft again', reopened.ok && reopened.status === 'draft' && reopened.status_before === 'review', reopened);
 
@@ -234,34 +241,56 @@ async function withStudio(browser) {
     const altered = await us.run(`MentoroStudio.submit('prompt', ${prompt.id})`);
     check('a stored text that is not the reviewed one is not submitted', !altered.ok && /not the reviewed/.test(altered.reason), altered);
 
-    const interrupted = named(recipe, 'Abbruch beim Speichern', 'Interrupted while saving');
-    await us.load('interrupted', interrupted);
-    let posts = 0;
-    await us.page.route('**/studio/content/usecases/**', route => (route.request().method() === 'POST' && ++posts === 2 ? route.abort() : route.continue()));
-    const half = await us.run('MentoroStudio.save()');
-    await us.page.unroute('**/studio/content/usecases/**');
-    check('a lost connection is reported with what was saved', !half.ok && half.unknown_result && half.saved_languages.join() === 'de' && half.failed_language === 'en', half);
-    const blind = await us.run('MentoroStudio.save()');
-    check('repeating it does not create a second entry', !blind.ok && blind.matches.length === 1, blind);
+    // The connection breaks after the Studio has stored the entry, then before it gets the request.
+    const importing = '**/studio/content/import/?do=*';
+    await us.load('interrupted', named(recipe, 'Abbruch beim Speichern', 'Interrupted while saving'));
+    await us.page.route(importing, async route => { await route.fetch(); await route.abort(); });
+    const lostAnswer = await us.run('MentoroStudio.save()');
+    await us.page.unroute(importing);
+    check('a lost connection is reported as an unknown result', !lostAnswer.ok && lostAnswer.unknown_result === true, lostAnswer);
+    const repeated = await us.run('MentoroStudio.save()');
+    const entries = await us.run("MentoroStudio.find('example', 'Abbruch beim Speichern')");
+    check('repeating it finds the whole entry and creates no second one', repeated.ok && repeated.complete && repeated.result === 'exists' && entries.entries.length === 1, [repeated, entries]);
+    await us.load('never', named(recipe, 'Nie angekommen', 'Never arrived'));
+    await us.page.route(importing, route => route.abort());
+    const never = await us.run('MentoroStudio.save()');
+    await us.page.unroute(importing);
+    const nothing = await us.run("MentoroStudio.find('example', 'Nie angekommen')");
+    check('a request that never arrived leaves nothing', !never.ok && !nothing.entries.length, [never, nothing]);
+    const second_ = await us.run('MentoroStudio.save()');
+    check('repeating it saves both languages', second_.ok && second_.complete && second_.result === 'created', second_);
+
+    // Half an entry can only come from the form by now, or from before the import.
+    await us.load('half', packing);
+    const half = (await us.run("MentoroStudio.find('example', 'Packliste')")).entries[0];
     const early = await us.run(`MentoroStudio.submit('example', ${half.id})`);
-    check('half an entry is not submitted', !early.ok, early);
+    check('half an entry is not submitted', !early.ok && early.languages.en.join() === 'missing', early);
     const whole = await us.run(`MentoroStudio.save({id: ${half.id}})`);
     check('it is completed in the same entry', whole.ok && whole.complete && whole.id === half.id, whole);
 
+    const wrongEnglish = named(recipe, 'Nur Deutsch geht', 'Only German works');
+    const [one] = calls('atomic-de', wrongEnglish).split('\n');
+    const two = calls('atomic-en', wrongEnglish).split('\n')[1].replace(/"slug": "[^"]*"/, '"slug": "haushaltsbuch-mit-ki-auswerten"');
+    await us.page.evaluate(source => { (0, eval)(source); }, `${one}\n${two}`);
+    const atomic = await us.run('MentoroStudio.save()');
+    const german_ = await us.run("MentoroStudio.find('example', 'Nur Deutsch geht')");
+    check('a mistake in the English text leaves no German entry', !atomic.ok && !german_.entries.length, [atomic, german_]);
+
     await us.load('error', named(recipe, 'Fehler beim Speichern', 'Error while saving'));
-    await us.page.route('**/studio/content/usecases/**', route => (route.request().method() === 'POST' ? route.fulfill({status: 500, body: 'error'}) : route.continue()));
+    await us.page.route(importing, route => route.fulfill({status: 500, body: 'error'}));
     const broken = await us.run('MentoroStudio.save()');
-    await us.page.unroute('**/studio/content/usecases/**');
+    await us.page.unroute(importing);
     const left = await us.run("MentoroStudio.find('example', 'Fehler beim Speichern')");
     check('an error of the server is no success', !broken.ok && broken.status_code === 500 && !left.entries.length, broken);
 
     await us.load('category', named(recipe, 'Unbekannte Kategorie', 'Unknown category').replace(/^categories: .*$/m, 'categories: Gibt es nicht'));
     const unknown = await us.run('MentoroStudio.save()');
-    check('an unknown category stops before saving', !unknown.ok && unknown.available.length > 3, unknown);
+    const uncategorised = await us.run("MentoroStudio.find('example', 'Unbekannte Kategorie')");
+    check('an unknown category stops before saving', !unknown.ok && /Gibt es nicht/.test(unknown.problems.join()) && !uncategorised.entries.length, unknown);
 
     await us.load('taken', taken);
     const address = await us.run('MentoroStudio.save()');
-    check('an address in use is reported with the field', !address.ok && address.status_code === 422 && /slug/.test(address.problems.join()), address);
+    check('an address in use is reported with the entry that has it', !address.ok && address.code === 'duplicate' && address.matches.some(row => row.title === 'Ausgaben sortieren'), address);
 
     const conflict = named(recipe, 'Zwei gleichzeitig', 'Two at a time');
     await us.load('conflict', conflict);
@@ -270,14 +299,14 @@ async function withStudio(browser) {
     await other.load('conflict-other', conflict.replace('record: new', `record: ${base_.id}`).replace('@@ de intro\n', '@@ de intro\nVon jemand anderem. '));
     await us.load('conflict-ours', conflict.replace('record: new', `record: ${base_.id}`).replace('@@ de intro\n', '@@ de intro\nVon uns. '));
     let done = false;
-    await us.page.route('**/studio/content/usecases/**', async route => {
-        if (route.request().method() === 'POST' && !done) { done = true; await other.run('MentoroStudio.save()'); }
+    await us.page.route(importing, async route => {
+        if (!done) { done = true; await other.run('MentoroStudio.save()'); }
         await route.continue();
     });
     const lost = await us.run('MentoroStudio.save()');
-    await us.page.unroute('**/studio/content/usecases/**');
+    await us.page.unroute(importing);
     const now = await us.run(`MentoroStudio.read('example', ${base_.id}, 'de')`);
-    check('a conflict is reported and overwrites nothing', !lost.ok && /Somebody else/.test((lost.problems || []).join()) && /jemand anderem/.test(now.text.intro), [lost, now.text && now.text.intro]);
+    check('a conflict is reported and overwrites nothing', !lost.ok && lost.code === 'conflict' && /jemand anderem/.test(now.text.intro), [lost, now.text && now.text.intro]);
 
     await us.load('term', term);
     const unordered = await us.run('MentoroStudio.savePublic()');
@@ -295,7 +324,19 @@ async function withStudio(browser) {
     check('it takes no prompts now', (await us.run("MentoroStudio.read('tool', 13, 'de')")).text.prompt_input === 'no');
     await us.load('unsuitable', named(template, 'Vorlage ohne passendes Tool', 'Template without a suitable tool').replace(/^tools:.*$/m, 'tools: LanguageTool'));
     const unsuitable = await us.run('MentoroStudio.save()');
-    check('a template cannot be assigned to it', !unsuitable.ok && /LanguageTool/.test(unsuitable.reason), unsuitable);
+    check('a template cannot be assigned to it', !unsuitable.ok && /LanguageTool/.test(unsuitable.problems.join()), unsuitable);
+
+    // The way without the helper: a person chooses the file on the page of the import.
+    const upload = path.join(work, 'entry.json');
+    fs.writeFileSync(upload, draft('json', ...reviewed('file', guide.replace(/Prüfleitfaden für/g, 'Dateileitfaden für').replace(/Test guide/g, 'File guide')
+        .replace('pruefleitfaden', 'dateileitfaden').replace('test-guide', 'file-guide'))).stdout);
+    await us.page.goto(`${base}/de/studio/content/import/`);
+    await us.page.setInputFiles('[name=file]', upload);
+    await Promise.all([us.page.waitForNavigation(), us.page.click('button[value=check]')]);
+    const offered_ = await us.page.locator('[data-import-result=created]').count();
+    if (offered_) await Promise.all([us.page.waitForNavigation(), us.page.click('button[value=draft]')]);
+    check('the file of a reviewed draft can be imported by hand', offered_ === 1 && /\/content\/guides\/\d+\//.test(us.page.url()), [us.page.url(), await us.page.locator('main').innerText()]);
+    await us.page.evaluate(code => { (0, eval)(code); }, helper);
 
     const author = await signIn(browser, 'mentoro-autor');
     await author.load('author', named(recipe, 'Vom Konto mit Autorenrolle', 'By the author account'));
