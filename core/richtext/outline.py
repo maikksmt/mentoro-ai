@@ -143,7 +143,7 @@ def build_outline(body, sections=(), *, before=None, after=None) -> dict:
     text is then rendered without extra ids.
     """
     html = render_page_content(body)
-    section_bodies = [render_page_content(section.body) for section in sections or ()]
+    section_bodies = [render_page_content(section.body, below_fold=True) for section in sections or ()]
 
     first = _Scan(render_page_content(before)).ids
     scan = _Scan(html, seen=first)

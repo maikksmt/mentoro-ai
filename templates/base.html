@@ -52,7 +52,8 @@
         <link rel="alternate" type="application/atom+xml" title="{% trans "MentoroAI – new and updated content" %} (Atom)" href="{% url 'feed-atom' %}">
     {% endif %}
     {% block seo_meta %}{% include "partials/_seo_meta.html" %}{% endblock %}
-    {% block javascript_catalog %}<script src="{% url 'javascript-catalog' %}" async></script>{% endblock %}
+    {# Only pages whose scripts have texts of their own load a catalogue. #}
+    {% block javascript_catalog %}{% endblock %}
     <script src="{% static 'js/htmx.min.js' %}" defer></script>
     {% block extra_head %}{% endblock %}
     {% if not debug and not is_preview %}

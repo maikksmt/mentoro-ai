@@ -13,6 +13,10 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - search results can be narrowed to a category of tools, guides and practical examples or
   to a tag of prompt templates, together with the type; explained terms lead to their topic
   in the glossary (#255)
+- images uploaded for texts are delivered in a suitable size: two smaller WebP copies made at the
+  upload, `srcset`, reserved space and lazy loading below the first image. Older
+  uploads get theirs with `manage.py build_image_variants --apply` (#259)
+- public pages no longer load a catalogue of script texts that nothing on them used (#259)
 - glossary terms explained in the text: pressing a link to the glossary shows the current short
   definition beside it, with a way to the full entry. Nothing is requested for it, and
   without JavaScript the links work as before (#256)
