@@ -305,12 +305,24 @@ ACCOUNT_LOGIN_METHODS = {"email"}
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
 
-SOCIALACCOUNT_PROVIDERS = {
-    "google": {"VERIFIED_EMAIL": True},
-    "github": {"VERIFIED_EMAIL": True, "EMAIL_REQUIRED": True},
-}
-ACCOUNT_SIGNUP_ENABLED = False
+# Google and GitHub say themselves which addresses are confirmed. Never set
+# VERIFIED_EMAIL: it would also trust the addresses they report as unconfirmed.
+
+# Registration: docs/REGISTRATION.md
+ACCOUNT_SIGNUP_ENABLED = env_bool("DJANGO_ACCOUNT_SIGNUP_ENABLED", False)
 ACCOUNT_ADAPTER = "accounts.adapters.ToggleSignupAccountAdapter"
+SOCIALACCOUNT_ADAPTER = "accounts.adapters.LimitedSocialAccountAdapter"
+# Hidden from people; whoever fills it in gets no account and is not told.
+ACCOUNT_SIGNUP_FORM_HONEYPOT_FIELD = "website"
+# The defaults allow 20 a minute, which is 28,800 a day. Everything here sends
+# e-mails to addresses that somebody only typed in.
+ACCOUNT_RATE_LIMITS = {
+    "signup": "10/h/ip",
+    # All new accounts together, whatever address they come from (accounts/adapters.py)
+    "signup_total": "50/d/key",
+    "reset_password": "10/h/ip,3/h/key",
+    "manage_email": "20/h/user",
+}
 # Users recognise the sender by its name (core/emails.py). Without this line
 # allauth puts the name of the Site entry in the database before every subject.
 ACCOUNT_EMAIL_SUBJECT_PREFIX = ""
@@ -368,6 +380,9 @@ CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.db.DatabaseCache",
         "LOCATION": "mentoroai_cache_table",
+        # Beyond this number entries are thrown away, and rate limits with them.
+        # The default is 300, which a few hundred addresses would reach.
+        "OPTIONS": {"MAX_ENTRIES": 20000},
     }
 }
 

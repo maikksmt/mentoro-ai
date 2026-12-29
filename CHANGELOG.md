@@ -172,6 +172,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `content_structure_report` no longer stops with "cannot execute DELETE in a read-only
+  transaction" when the cache table on the server is full
 - further pages of lists were kept out of search engines, and with them most ways
   to tools and terms; searches and filters still are
 - login, account and newsletter pages asked to be indexed
@@ -225,6 +227,15 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   a client could make one up
 - `make security` and a GitHub workflow check Python and npm packages, dependency
   conflicts, the delivered TinyMCE and our own code (`docs/SECURITY_CHECKS.md`)
+- registration can be opened and closed with `DJANGO_ACCOUNT_SIGNUP_ENABLED`, still
+  closed by default, and is prepared for bots: a hidden field, 10 attempts an hour per
+  client address, now also through Google and GitHub, and 50 new accounts a day in
+  total (`docs/REGISTRATION.md`)
+- an address that GitHub reports as unconfirmed has to be confirmed here; before, it
+  counted as confirmed, so an account could carry somebody else's address
+- password reset and further addresses of an account send fewer e-mails per hour, so
+  nobody can flood strangers through our server; a page of our own says "Too many attempts"
+- rate limits no longer get lost when many addresses are counted at once
 
 ---
 

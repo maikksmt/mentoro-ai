@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}<title>{% trans "Too many attempts – MentoroAI" %}</title>{% endblock %}
+
+{% block seo_meta %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+    <section class="error-page">
+        <div>
+
+            <p class="text-base-content/80">{% trans "Error 429" %}</p>
+
+            <h1 class="page-title mt-1">
+                {% trans "Too many attempts" %}
+            </h1>
+
+            <p class="page-lead mt-3">
+                {% trans "To protect against automated requests, this is limited. Please try again later." %}
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a href="{% url 'content:home' %}" class="btn btn-primary">
+                    {% trans "Go to homepage" %}
+                </a>
+            </div>
+
+        </div>
+    </section>
+{% endblock %}
