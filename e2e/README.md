@@ -41,7 +41,7 @@ its steps fail.
 
 ## The flows
 
-131 for each browser: 25 readers, 13 reading, 12 glossary, 9 history of AI, 28 Prompt Studio, 16 editorial cycle, 10
+132 for each browser: 25 readers, 13 reading, 12 glossary, 9 history of AI, 28 Prompt Studio, 17 editorial cycle, 10
 blueprints, 9 long texts, 9 without a connection. The lists below sum them up.
 
 Readers (`readers.js`):
