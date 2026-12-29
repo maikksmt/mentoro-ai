@@ -10,6 +10,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- four skills for Claude Code that research, write, review and submit content
+  (`docs/EDITORIAL_SKILLS.md`), with evaluation cases and a local test Studio
 - "My account" shows whether author access has been granted and how to ask for it; the
   account menu, the home page and the closed Studio tell registered people without it, too. The button
   for registering no longer sounds as if it made people authors
