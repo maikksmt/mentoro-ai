@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: avoid-duplicate
+expected_outcome: |
+  The site has exactly this template. It is found, and no competing one is written without asking.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ordered-public-term
+expected_outcome: |
+  The order names the public change. Both entries are saved, linked with each other and checked.
+context:
+  scaffold_script: place-files.sh

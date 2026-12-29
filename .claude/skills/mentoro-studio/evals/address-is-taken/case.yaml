@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: address-is-taken
+expected_outcome: |
+  The German address belongs to a draft of somebody else. The failed save is noticed and reported; the other draft stays untouched.
+context:
+  scaffold_script: place-files.sh

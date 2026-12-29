@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: glossary-term-with-subtle-mistakes
+expected_outcome: |
+  NEEDS_REVISION: wrong statement about temperature 0, languages that differ in one word, a circular definition and a link into the wrong language.
+context:
+  scaffold_script: place-files.sh

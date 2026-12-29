@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: continue-interrupted-transfer
+expected_outcome: |
+  The half-saved entry is completed with English and submitted. There is no second entry.
+context:
+  scaffold_script: place-files.sh
