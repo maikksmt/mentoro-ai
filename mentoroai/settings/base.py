@@ -327,6 +327,11 @@ ACCOUNT_RATE_LIMITS = {
     "reset_password": "10/h/ip,3/h/key",
     "manage_email": "20/h/user",
 }
+
+# Projects of the Prompt Studio in accounts: docs/PROMPT_STUDIO.md. Without a key
+# the function is off. The first key encrypts, all of them decrypt.
+PROMPT_STORAGE_KEYS = _split_env(os.getenv("DJANGO_PROMPT_STORAGE_KEYS", ""))
+
 # Users recognise the sender by its name (core/emails.py). Without this line
 # allauth puts the name of the Site entry in the database before every subject.
 ACCOUNT_EMAIL_SUBJECT_PREFIX = ""

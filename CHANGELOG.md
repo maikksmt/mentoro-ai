@@ -10,6 +10,12 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Prompt Studio: signed-in users can store projects in their account, if they allow it.
+  Signing in is enough; an extra password is possible, and then the server cannot read
+  them. Off until the server has a key (`DJANGO_PROMPT_STORAGE_KEYS`,
+  `docs/PROMPT_STUDIO.md`). Privacy and cookie policy describe it
+- `reencrypt_prompt_projects`, a command that checks whether the configured keys open every
+  project in accounts and, with `--apply`, encrypts them with the newest key
 - four skills for Claude Code that research, write, review and submit content
   (`docs/EDITORIAL_SKILLS.md`), with evaluation cases, a local test Studio and checks for every pull request
 - search results can be narrowed to a category of tools, guides and practical examples or

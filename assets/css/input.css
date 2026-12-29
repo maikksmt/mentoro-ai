@@ -3447,6 +3447,18 @@ dl mark {
     flex: 1 1 14rem;
 }
 
+/* Where a project is stored: one choice with its explanation under the other. */
+.ps-places {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.ps-places .field-help,
+.account-page .ps-check + .field-help {
+    padding-inline-start: 1.875rem;
+}
+
 .ps-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

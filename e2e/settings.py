@@ -12,3 +12,5 @@ DATABASES = {"default": dj_database_url.parse(checked(os.environ["E2E_DATABASE_U
 MEDIA_ROOT = os.environ.get("E2E_MEDIA_ROOT") or tempfile.mkdtemp(prefix="mentoroai-e2e-")
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+# Turns on the storage in accounts. Any 32 bytes do; the data is thrown away.
+PROMPT_STORAGE_KEYS = ["ZTJlLXRlc3RzLW9ubHktbm90LWEtcmVhbC1rZXktISE="]

@@ -2,7 +2,7 @@
 // finished one, and proof that nothing of it leaves the browser.
 const assert = require('assert');
 const fs = require('fs');
-const {BASE, contrast, launch, openPage, play, refuseCookies, switchLanguage} = require('./browser');
+const {BASE, contrast, launch, openPage, play, refuseCookies, signIn, switchLanguage} = require('./browser');
 
 const WIDTHS = [320, 390, 768, 1024, 1440];
 const STORAGE_KEY = 'mentoroai-prompt-studio';
@@ -64,6 +64,42 @@ async function storing(page, action) {
     const before = await stored(page);
     await action();
     await page.waitForFunction(([key, value]) => localStorage.getItem(key) !== value, [STORAGE_KEY, before]);
+}
+
+// Every page whose state is reported when a flow fails.
+const watched = [];
+
+async function device(browser) {
+    const page = await signIn(browser, 'normal');
+    watched.push(page);
+    await refuseCookies(page);
+    page.on('dialog', dialog => dialog.accept());
+    return page;
+}
+
+// A signed-in user who starts with the storage in the account switched off, or on and empty.
+async function accountUser(browser, {enable = false} = {}) {
+    const user = await device(browser);
+    await user.goto(`${BASE}/de/account/dashboard/`);
+    const button = text => user.locator('#prompt-storage button', {hasText: text});
+    if (await button('Ausschalten und löschen').count()) {
+        await user.check('#prompt-storage [name=confirm]');
+        await follow(user, button('Ausschalten und löschen'));
+    }
+    if (enable) await follow(user, button('Speicherung in meinem Konto erlauben'));
+    return user;
+}
+
+// The connection of the page to the account: 'cut', 'answers lost' or 'fine'. Inside the page,
+// because the service worker of the site keeps WebKit from passing requests to page.route().
+function connection(page, state) {
+    return page.evaluate(wanted => {
+        window.realFetch ??= window.fetch;
+        window.fetch = wanted === 'fine' ? window.realFetch : async (...args) => {
+            if (wanted === 'answers lost') await window.realFetch(...args);
+            throw new TypeError('network');
+        };
+    }, state);
 }
 
 async function openFold(page, id) {
@@ -861,6 +897,136 @@ const flows = [
         assert((await page.locator('main').innerText()).includes('Ersetze die Angaben'));
         await context.close();
     }],
+    ['the account stores nothing before it is switched on, then everything a user wants', async ({browser, page}) => {
+        // A visitor learns about it, nothing else changes.
+        await studio(page);
+        await openFold(page, 'ps-files');
+        assert((await page.getAttribute('#ps-account-link', 'href')).startsWith('/accounts/login/'));
+        const user = await accountUser(browser);
+        const requests = [];
+        user.on('request', request => { if (/\/prompt-studio\/account\//.test(request.url())) requests.push(`${request.method()} ${request.postData() ?? ''}`); });
+        await studio(user);
+        await fill(user, {task: SECRET});
+        await openFold(user, 'ps-files');
+        assert.equal(await user.locator('#ps-place-account').count(), 0);
+        await store(user, {password: true});
+        assert.deepEqual(requests, []);
+
+        await Promise.all([user.waitForURL('**/de/account/dashboard/**'), user.click('#ps-account-link')]);
+        await follow(user, user.locator('#prompt-storage button', {hasText: 'Speicherung in meinem Konto erlauben'}));
+        assert((await user.locator('main, [role=alert]').allInnerTexts()).join().includes('0 Projekte'));
+        await follow(user, user.locator('#prompt-storage a', {hasText: 'Prompt Studio öffnen'}));
+        await user.waitForSelector('#ps-resume:not([hidden])');
+
+        // What lies on this device moves, without a password for the account.
+        await openFold(user, 'ps-files');
+        await user.click('#ps-move');
+        await enterPassword(user, false);
+        await says(user, 'In dein Konto verschoben: 1.');
+        assert.equal(await stored(user), null);
+        await user.locator('.ps-stored button', {hasText: 'Öffnen'}).click();
+        await says(user, 'Projekt geöffnet');
+        assert.equal(await user.inputValue('#ps-field-task'), SECRET);
+        assert.equal(await user.isChecked('#ps-place-account'), true);
+        await Promise.all([user.waitForResponse(response => response.request().method() === 'PUT' && response.ok()), fill(user, {task: `${SECRET} neu`})]);
+
+        // Another device: signing in is enough.
+        const other = await device(browser);
+        await studio(other);
+        await other.click('#ps-resume-open');
+        await other.locator('.ps-stored button', {hasText: 'Öffnen'}).click();
+        await says(other, 'Projekt geöffnet');
+        assert.equal(await other.inputValue('#ps-field-task'), `${SECRET} neu`);
+
+        // Without a connection nothing is lost, and leaving asks.
+        await connection(user, 'cut');
+        await fill(user, {task: `${SECRET} ohne Netz`});
+        await says(user, 'nicht erreichbar');
+        await user.locator('header .brand').click();
+        await answer(user, 'Hier bleiben');
+        await connection(user, 'fine');
+        await user.evaluate(() => window.dispatchEvent(new Event('online')));
+        await says(user, 'wieder erreichbar');
+
+        // An answer that got lost is no conflict with itself.
+        await connection(user, 'answers lost');
+        await fill(user, {task: `${SECRET} angekommen`});
+        await says(user, 'nicht erreichbar');
+        await connection(user, 'fine');
+        await user.evaluate(() => window.dispatchEvent(new Event('online')));
+        await says(user, 'wieder erreichbar');
+        assert.equal(await user.isChecked('#ps-place-account'), true);
+
+        // The other device shows the new state once somebody looks at it again.
+        await other.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+        await says(other, 'den neuesten Stand');
+        assert.equal(await other.inputValue('#ps-field-task'), `${SECRET} angekommen`);
+
+        // With an older state it neither deletes nor overwrites a newer one.
+        const saved = page => page.waitForResponse(response => response.request().method() === 'PUT' && response.ok());
+        await Promise.all([saved(user), fill(user, {task: `${SECRET} neuer`})]);
+        await other.click('#ps-place-none');
+        await says(other, 'nicht gelöscht');
+        assert.equal(await other.isChecked('#ps-place-none'), true);
+        await other.locator('.ps-stored button', {hasText: 'Öffnen'}).click();
+        await answer(other, 'Ersetzen');
+        await says(other, 'Projekt geöffnet');
+        assert.equal(await other.inputValue('#ps-field-task'), `${SECRET} neuer`);
+        await Promise.all([saved(user), fill(user, {task: `${SECRET} am neuesten`})]);
+        await fill(other, {task: 'veraltet'});
+        await says(other, 'auf einem anderen Gerät');
+        assert.equal(await other.isChecked('#ps-place-none'), true);
+        // Browsers report the refusal themselves.
+        [user, other].forEach(device => { device.problems = device.problems.filter(text => !/409/.test(text)); });
+
+        // Back to this device, and out of the account.
+        // (This page still knows the password of the device.)
+        await user.click('#ps-place-device');
+        await user.waitForFunction(() => document.querySelector('#ps-place-device').checked);
+        assert((await user.locator('#ps-files-body').innerText()).includes('In deinem Konto ist noch nichts gespeichert'));
+        assert.deepEqual(user.problems, []);
+        await user.context().close();
+        await other.context().close();
+    }],
+    ['an extra password keeps the account from reading', async ({browser}) => {
+        const user = await accountUser(browser, {enable: true});
+        const bodies = [];
+        await studio(user);
+        await fill(user, {task: SECRET});
+        await openFold(user, 'ps-files');
+        await user.click('#ps-place-account');
+        await says(user, 'In deinem Konto gespeichert');
+        await user.click('#ps-protect');
+        await enterPassword(user);
+        await says(user, 'geschützt');
+        user.on('request', request => { if (request.method() === 'PUT') bodies.push(request.postData()); });
+        await Promise.all([user.waitForResponse(response => response.request().method() === 'PUT' && response.ok()), fill(user, {task: `${SECRET} neu`})]);
+        assert(bodies.length && !bodies.join().includes(SECRET));
+
+        const other = await device(browser);
+        await studio(other);
+        await other.click('#ps-resume-open');
+        await other.waitForSelector('#ps-password');
+        assert((await other.locator('#ps-dialog').innerText()).includes('nicht das deines Kontos'));
+        await enterPassword(other, false);
+        await other.locator('.ps-stored button', {hasText: 'Öffnen'}).click();
+        await says(other, 'Projekt geöffnet');
+        assert.equal(await other.inputValue('#ps-field-task'), `${SECRET} neu`);
+        await other.click('#ps-unprotect');
+        await answer(other, 'Passwort entfernen');
+        await says(other, 'Das zusätzliche Passwort ist entfernt');
+        await other.locator('.ps-stored button[aria-label*="löschen"]').click();
+        await answer(other, 'Löschen');
+        await says(other, 'Aus deinem Konto gelöscht');
+        assert.equal(await other.isChecked('#ps-place-none'), true);
+
+        // The page fits on a phone, also with everything open.
+        await user.setViewportSize({width: 320, height: 800});
+        assert(await excess(user) <= 0);
+        assert.deepEqual([...user.problems, ...other.problems], []);
+        await user.context().close();
+        await other.context().close();
+    }],
     ['templates are filtered by tool, and tool pages lead to them', async ({page}) => {
         await page.goto(`${BASE}/de/prompts/?tool=chatgpt`);
         const titles = await page.locator('main .card-link').allInnerTexts();
@@ -910,7 +1076,8 @@ const flows = [
     const phone = await quiet({viewport: {width: 390, height: 844}, hasTouch: true});
     const wanted = process.argv[2];
     const chosen = wanted ? flows.filter(([name]) => name.includes(wanted)) : flows;
-    const failed = await play(chosen, {browser, page, phone}, [page, phone]);
+    watched.push(page, phone);
+    const failed = await play(chosen, {browser, page, phone}, watched);
     await browser.close();
     process.exit(failed);
 })();

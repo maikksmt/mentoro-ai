@@ -277,11 +277,11 @@
             <a href="{% url 'legal:cookies' %}">{% trans "Cookie Policy" %}</a>
         </p>
 
-        <h3>{% trans "Prompt Studio" %}</h3>
+        <h3 id="prompt-studio">{% trans "Prompt Studio" %}</h3>
         <p>
             {% blocktrans %}
                 What you write, paste or import in the Prompt Studio is processed only in your browser. It is not
-                sent to MentoroAI or to an AI provider. By default nothing is kept: when you close or reload the
+                sent to an AI provider, and to MentoroAI only if you store a project in your account. By default nothing is kept: when you close or reload the
                 page, your text is gone. We do not load Google Tag Manager or Google Analytics on this page.
             {% endblocktrans %}
         </p>
@@ -293,6 +293,36 @@
                 Google Tag Manager can be active, share this storage. Without the password they see only that
                 encrypted projects exist, how many and how large. It stays there until you delete individual projects
                 or all of them in the Prompt Studio, or remove the website data in your browser settings.
+            {% endblocktrans %}
+        </p>
+        <p>
+            {% blocktrans %}
+                If you have a user account, you can also allow projects to be stored in it. This is voluntary, is
+                switched off by default, and you choose for each project whether it goes there. We then store on our
+                server the content of the project with its name, versions and test notes, the time of the last change,
+                its size and when you allowed the storage. We use this only to make your projects available to you on your devices.
+                The legal basis is Art. 6(1)(b) GDPR.
+            {% endblocktrans %}
+        </p>
+        <p>
+            {% blocktrans %}
+                Projects in the account are transmitted over an encrypted connection and stored encrypted in the
+                database. Other users cannot open them, and our administration pages do not show them. The key is on our
+                server, so it is technically possible for MentoroAI to decrypt them. With an extra password, your browser
+                encrypts the projects before sending them, and we cannot read what is stored. We still see how many projects
+                there are, their size and the time of the last change, and we store technical data that lets your browser
+                check the password. We do not receive the password itself and cannot restore it, so the projects are lost if
+                you forget it. The encryption runs in your browser with program code from our website. It therefore does not
+                protect against a manipulated website or a compromised device. Please do not store confidential data or
+                personal data of other people without this protection.
+            {% endblocktrans %}
+        </p>
+        <p>
+            {% blocktrans %}
+                The projects stay in your account until you delete them. You can delete individual projects or all of them
+                in the Prompt Studio, or switch the storage off in your account, which deletes all of them. They are also
+                deleted together with your user account. Backups can still contain them in encrypted form until the
+                backups are deleted. You can download every project as a file in the Prompt Studio.
             {% endblocktrans %}
         </p>
 

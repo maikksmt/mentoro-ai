@@ -2,8 +2,9 @@
 {% load i18n static prompt_studio %}
 {% comment %}
     The frame of the editor. Its content is built by static/js/prompt-studio/.
-    Nothing on this page is sent: there is no form with a visitor's text and the
-    page loads no tag manager (`no_tracking`, see PromptStudioView).
+    There is no form with a visitor's text and the page loads no tag manager
+    (`no_tracking`, see PromptStudioView). Nothing is sent, unless a user
+    switched on the storage in the account and chooses it for a project.
 {% endcomment %}
 
 {% block javascript_catalog %}<script src="{% url "project-javascript-catalog" %}" defer></script>{% endblock %}
@@ -15,7 +16,11 @@
 
 {% block content %}
     {% include "partials/breadcrumbs.html" %}
-    {% trans "Write and improve prompts. Your text stays in your browser." as page_lead %}
+    {% if studio_data.account.url %}
+        {% trans "Write and improve prompts. Your text stays in your browser unless you store it in your account." as page_lead %}
+    {% else %}
+        {% trans "Write and improve prompts. Your text stays in your browser." as page_lead %}
+    {% endif %}
     {% include "partials/_prompt_studio_nav.html" with area="create" lead=page_lead %}
 
     <noscript>
