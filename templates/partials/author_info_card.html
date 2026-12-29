@@ -35,10 +35,8 @@
             {% endif %}
             <a href="{% url 'account_login' %}" class="btn btn-outline">{% trans 'Login' %}</a>
         {% endif %}
-        <button type="button" class="btn btn-ghost" onclick="featuresmodal.showModal()"
-                aria-haspopup="dialog" aria-controls="featuresmodal"
-                aria-label="{% trans "View roadmap" %}">
-            {% heroicon_outline "map" size=20 %}{% trans "View roadmap" %}
-        </button>
+        <a href="https://github.com/maikksmt/mentoro-ai/discussions" class="btn btn-ghost" target="_blank" rel="noopener">
+            {% trans "Suggest an idea" %}{% heroicon_mini "arrow-top-right-on-square" size=16 %}
+        </a>
     </div>
 </div>

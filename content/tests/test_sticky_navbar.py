@@ -1,8 +1,7 @@
 """
 Beta 8.9: the desktop navbar must stay visible while scrolling via
 position: sticky (not fixed), CSS-only, with no scroll JS. Mobile
-navigation, the skip-link, and the search/roadmap dialogs must be
-unaffected.
+navigation, the skip-link and the search control must be unaffected.
 """
 from django.test import TestCase
 from django.urls import reverse
@@ -127,11 +126,8 @@ class SkipLinkRegressionTests(TestCase):
             self.assertLessEqual(int(match.group(1)), 0, "positive tabindex found")
 
 
-class DialogRegressionTests(TestCase):
-    """The roadmap ("features") dialog must keep its ID and structure - a
-    native <dialog> always renders above a position: sticky navbar regardless
-    of its z-index, but the ID/JS hookup itself must be untouched by this
-    slice. The search control stopped being a dialog in Beta 10.9 and is
+class SearchControlTests(TestCase):
+    """The search control stopped being a dialog in Beta 10.9 and is
     covered by content/tests/test_global_search_entry.py."""
 
     def setUp(self):
@@ -141,9 +137,6 @@ class DialogRegressionTests(TestCase):
     def test_search_control_is_a_link_above_the_sticky_navbar(self):
         self.assertIn('id="global-search-link"', self.html)
         self.assertNotIn("searchmodal", self.html)
-
-    def test_roadmap_features_dialog_present_with_unchanged_id(self):
-        self.assertIn('id="featuresmodal"', self.html)
 
     def test_no_dialog_related_inline_scroll_js(self):
         self.assertNotIn("scrollIntoView", self.html)

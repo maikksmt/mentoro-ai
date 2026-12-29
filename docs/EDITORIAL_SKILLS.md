@@ -147,7 +147,8 @@ comparison of three texts each.
 
 ## First transfer
 
-Not tested yet, because it would write to the real site. Once, before the first batch:
+Not tested yet, because it would write to the real site. It needs the release with the import of the
+Studio (#280) on the site, because the skill uses that page. Once, before the first batch:
 
 1. Sign in to the Studio in Chrome as "Mentoro AI" and start a new Claude Code session with
    Claude in Chrome in this repository.

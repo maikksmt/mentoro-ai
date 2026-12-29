@@ -28,7 +28,7 @@ Design rules are in [`../DESIGN.md`](../DESIGN.md), users and purpose in
 
 Shared parts: `_page_head`, `_kind_icon`, `_editorial_card`, `_tool_card`,
 `_detail_meta`, `_outline`, `pagination`, `breadcrumbs`, `copy_block`,
-`author_info_card`, `features_open`.
+`author_info_card`.
 
 ## 2. Journeys
 

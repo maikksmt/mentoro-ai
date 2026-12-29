@@ -110,10 +110,3 @@ class LogoStaysNeutralTests(NavigationTestCase):
 
     def test_logo_is_not_current_on_the_search_page(self):
         self.assertNotIn('aria-current="page"', logo_anchor(self.page("/en/search/")))
-
-
-class RoadmapDialogUntouchedTests(NavigationTestCase):
-    def test_features_roadmap_dialog_still_present(self):
-        # Removing the search dialog's JS must not have taken the roadmap
-        # dialog's focus-restore block with it.
-        self.assertIn('id="featuresmodal"', self.page("/en/"))

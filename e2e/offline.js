@@ -49,6 +49,8 @@ const kept = page => page.evaluate(async () => {
     for (const name of await caches.keys()) found[name] = (await (await caches.open(name)).keys()).map(({url}) => new URL(url).pathname).sort();
     return found;
 });
+// For waiting until something is gone. open() would create a cache again that is deleted at that moment.
+const names = page => page.evaluate(() => caches.keys());
 const heading = page => page.locator('h1').first().innerText();
 const until = async (check, what) => {
     for (let left = 60; left; left--) {
@@ -137,7 +139,7 @@ const flows = [
         await page.evaluate(() => caches.open('somebody-else'));
         line.worker = script => script.replace(/"version": "[0-9a-f]+"/, '"version": "000000000000"');
         await page.evaluate(() => navigator.serviceWorker.ready.then(registration => registration.update()));
-        await until(async () => !(before in await kept(page)), 'the old version is still there');
+        await until(async () => !(await names(page)).includes(before), 'the old version is still there');
         assert.deepEqual(await kept(page), {'mentoroai-offline-000000000000': ['/de/offline/', '/en/offline/'], 'somebody-else': []});
         cut();
         await page.goto(`${SITE}/en/about/`);
@@ -183,7 +185,7 @@ const flows = [
         // The visit alone may have been enough: then there is nothing left to update, which Firefox reports as an error.
         // Whether everything is gone is checked below.
         await page.evaluate(() => navigator.serviceWorker.getRegistration().then(registration => registration?.update()).catch(() => {}));
-        await until(async () => !Object.keys(await kept(page)).length, 'something is still kept');
+        await until(async () => !(await names(page)).length, 'something is still kept');
         await until(() => page.evaluate(async () => !(await navigator.serviceWorker.getRegistrations()).length), 'the worker is still there');
         line.worker = null;
     }],

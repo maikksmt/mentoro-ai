@@ -504,23 +504,6 @@
             }, 1400);
         });
     })();
-
-    // --- Roadmap dialog: focus restore (Beta 9.9). The trigger button
-    // (templates/content/home.html) already opens it via a plain
-    // `onclick="featuresmodal.showModal()"` and is only ever present on the
-    // homepage, so restoring focus on close is all that is left to do here;
-    // the native `close` event already fires for Escape, backdrop click and
-    // the in-dialog Close button alike. No-ops on any page without the
-    // dialog. ---
-    (function () {
-        const dialog = document.getElementById('featuresmodal');
-        if (!dialog) return;
-
-        dialog.addEventListener('close', () => {
-            const trigger = document.querySelector('[aria-controls="featuresmodal"]');
-            if (trigger) trigger.focus();
-        });
-    })();
 </script>
 </body>
 </html>
