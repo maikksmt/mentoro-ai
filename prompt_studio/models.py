@@ -3,7 +3,7 @@ from __future__ import annotations
 from django.conf import settings
 from django.db import models
 
-from .encryption import decrypt, encrypt
+from .encryption import decrypt, decrypt_with, encrypt
 
 # Neither model is registered in the Django Admin, on purpose: only the user sees
 # the projects, on the page of the Prompt Studio. prompt_studio/tests/test_account.py
@@ -56,6 +56,15 @@ class StoredProject(models.Model):
     def write(self, *, summary: str, content: str) -> None:
         self.summary = encrypt(summary, self._place("summary"))
         self.content = encrypt(content, self._place("content"))
+
+    def renew(self) -> bool:
+        """Encrypt with the newest key what an older one opened. Says whether anything changed; does not save."""
+        summary, summary_key = decrypt_with(self.summary, self._place("summary"))
+        content, content_key = decrypt_with(self.content, self._place("content"))
+        if not summary_key and not content_key:
+            return False
+        self.write(summary=summary, content=content)
+        return True
 
     def read_summary(self) -> str:
         return decrypt(self.summary, self._place("summary"))

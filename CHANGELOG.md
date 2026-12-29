@@ -14,6 +14,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Signing in is enough; an extra password is possible, and then the server cannot read
   them. Off until the server has a key (`DJANGO_PROMPT_STORAGE_KEYS`,
   `docs/PROMPT_STUDIO.md`). Privacy and cookie policy describe it
+- `reencrypt_prompt_projects`, a command that checks whether the configured keys open every
+  project in accounts and, with `--apply`, encrypts them with the newest key
 - search results can be narrowed to a category of tools, guides and practical examples or
   to a tag of prompt templates, together with the type; explained terms lead to their topic
   in the glossary (#255)

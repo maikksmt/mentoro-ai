@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 10:02+0100\n"
+"POT-Creation-Date: 2026-12-29 10:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,7 +26,7 @@ msgstr ""
 msgid "Manage your MentoroAI profile, settings and editorial access."
 msgstr ""
 
-#: accounts/views.py:45
+#: accounts/views.py:46
 msgid "Your profile has been updated."
 msgstr ""
 
@@ -1009,16 +1009,16 @@ msgstr ""
 msgid "You have been unsubscribed."
 msgstr ""
 
-#: prompt_studio/account.py:237
+#: prompt_studio/account.py:250
 msgid "You can now store projects of the Prompt Studio in your account."
 msgstr ""
 
-#: prompt_studio/account.py:240
+#: prompt_studio/account.py:254
 msgid ""
 "The storage is switched off, and all projects in your account are deleted."
 msgstr ""
 
-#: prompt_studio/account.py:242
+#: prompt_studio/account.py:256
 msgid "Nothing was changed. Please confirm that the projects may be deleted."
 msgstr ""
 
@@ -2526,83 +2526,90 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/account/dashboard.html:72 templates/compare/gone.html:16
+#: templates/account/dashboard.html:73 templates/compare/gone.html:16
 #: templates/content/what-to-find.html:133
 msgid "Open the Prompt Studio"
 msgstr ""
 
-#: templates/account/dashboard.html:76
-msgid "Delete all projects in my account. This cannot be undone."
-msgstr ""
-
-#: templates/account/dashboard.html:77
-msgid "Switch off and delete"
+#: templates/account/dashboard.html:75
+msgid ""
+"Your projects cannot be opened at the moment. They are kept, and you can "
+"still delete them here."
 msgstr ""
 
 #: templates/account/dashboard.html:80
+msgid "Delete all projects in my account. This cannot be undone."
+msgstr ""
+
+#: templates/account/dashboard.html:81
+msgid "Switch off and delete"
+msgstr ""
+
+#: templates/account/dashboard.html:84
 msgid ""
 "If you like, you can store your projects from the Prompt Studio in your "
 "account instead of only in one browser. You then find them on every device "
 "after signing in and need no extra password."
 msgstr ""
 
-#: templates/account/dashboard.html:81
+#: templates/account/dashboard.html:85
 msgid ""
 "This is voluntary, and you choose for each project where it is stored. The "
 "projects are sent to MentoroAI and stored encrypted. MentoroAI holds the key "
-"and could technically read them, unless you add an extra password in the "
-"Prompt Studio. You can switch the storage off at any time; all projects in "
-"the account are then deleted."
+"and could technically read them. With an extra password in the Prompt "
+"Studio, what is stored is not readable for MentoroAI either. You can switch "
+"the storage off at any time; all projects in the account are then deleted."
 msgstr ""
 
-#: templates/account/dashboard.html:81 templates/base.html:242
+#: templates/account/dashboard.html:85 templates/base.html:242
 #: templates/base.html:268 templates/prompt_studio/workspace.html:116
 msgid "Privacy policy"
 msgstr ""
 
-#: templates/account/dashboard.html:85
+#: templates/account/dashboard.html:89
 msgid "Allow storage in my account"
 msgstr ""
 
-#: templates/account/dashboard.html:92
+#: templates/account/dashboard.html:96
 msgid "Security"
 msgstr ""
 
-#: templates/account/dashboard.html:96
+#: templates/account/dashboard.html:100
 msgid "Change your current password."
 msgstr ""
 
-#: templates/account/dashboard.html:97 templates/account/password_change.html:9
+#: templates/account/dashboard.html:101
+#: templates/account/password_change.html:9
 msgid "Change password"
 msgstr ""
 
-#: templates/account/dashboard.html:99
+#: templates/account/dashboard.html:103
 msgid "Set a password in addition to social login."
 msgstr ""
 
-#: templates/account/dashboard.html:100 templates/account/password_set.html:5
+#: templates/account/dashboard.html:104 templates/account/password_set.html:5
 #: templates/account/password_set.html:39
 msgid "Set password"
 msgstr ""
 
-#: templates/account/dashboard.html:104
+#: templates/account/dashboard.html:108
 #: templates/socialaccount/connections.html:15
 msgid ""
 "Manage which external services (e.g. Google, GitHub) are linked to your "
 "MentoroAI account."
 msgstr ""
 
-#: templates/account/dashboard.html:105
+#: templates/account/dashboard.html:109
 msgid "Manage connections"
 msgstr ""
 
-#: templates/account/dashboard.html:108
+#: templates/account/dashboard.html:112
 msgid ""
 "If you no longer want to use MentoroAI, you can log out or contact us to "
 "remove your account data."
 msgstr ""
 
-#: templates/account/dashboard.html:109
+#: templates/account/dashboard.html:113
 msgid "Log out"
 msgstr ""
 
@@ -5599,8 +5606,8 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:165
 #: templates/legal/privacy_policy.html:219
-#: templates/legal/privacy_policy.html:348
-#: templates/legal/privacy_policy.html:369
+#: templates/legal/privacy_policy.html:351
+#: templates/legal/privacy_policy.html:372
 msgid "Legal basis"
 msgstr ""
 
@@ -5632,8 +5639,8 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:179
 #: templates/legal/privacy_policy.html:232
-#: templates/legal/privacy_policy.html:353
-#: templates/legal/privacy_policy.html:372
+#: templates/legal/privacy_policy.html:356
+#: templates/legal/privacy_policy.html:375
 msgid "Data transfer"
 msgstr ""
 
@@ -5646,7 +5653,7 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:185
 #: templates/legal/privacy_policy.html:238
-#: templates/legal/privacy_policy.html:378
+#: templates/legal/privacy_policy.html:381
 msgid ""
 "\n"
 "                Where data is transferred to countries outside the European "
@@ -5811,16 +5818,22 @@ msgid ""
 "                database. Other users cannot open them, and our "
 "administration pages do not show them. The key is on our\n"
 "                server, so it is technically possible for MentoroAI to "
-"decrypt them. You can exclude this with an extra\n"
-"                password: your browser then encrypts the projects before "
-"sending them. We do not receive this password and\n"
-"                cannot restore it, so the projects are lost if you forget "
-"it. Please do not store confidential data or\n"
+"decrypt them. With an extra password, your browser\n"
+"                encrypts the projects before sending them, and we cannot "
+"read what is stored. We still see how many projects\n"
+"                there are, their size and the time of the last change, and "
+"we store technical data that lets your browser\n"
+"                check the password. We do not receive the password itself "
+"and cannot restore it, so the projects are lost if\n"
+"                you forget it. The encryption runs in your browser with "
+"program code from our website. It therefore does not\n"
+"                protect against a manipulated website or a compromised "
+"device. Please do not store confidential data or\n"
 "                personal data of other people without this protection.\n"
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:318
+#: templates/legal/privacy_policy.html:321
 msgid ""
 "\n"
 "                The projects stay in your account until you delete them. You "
@@ -5834,11 +5847,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:326
+#: templates/legal/privacy_policy.html:329
 msgid "Consent management (Klaro)"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:328
+#: templates/legal/privacy_policy.html:331
 msgid ""
 "\n"
 "                We use the consent management platform Klaro by KIProtect to "
@@ -5851,11 +5864,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:335
+#: templates/legal/privacy_policy.html:338
 msgid "Google Tag Manager"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:337
+#: templates/legal/privacy_policy.html:340
 msgid ""
 "\n"
 "                We use Google Tag Manager to manage and deploy website tags "
@@ -5873,15 +5886,15 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:349
-#: templates/legal/privacy_policy.html:369
+#: templates/legal/privacy_policy.html:352
+#: templates/legal/privacy_policy.html:372
 msgid ""
 "Your consent under § 25(1) TDDDG for access to your device and under Art. "
 "6(1)(a) GDPR for the processing of personal data."
 msgstr ""
 
-#: templates/legal/privacy_policy.html:354
-#: templates/legal/privacy_policy.html:373
+#: templates/legal/privacy_policy.html:357
+#: templates/legal/privacy_policy.html:376
 msgid ""
 "\n"
 "                Data may be transferred to Google LLC in the United States. "
@@ -5889,11 +5902,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:359
+#: templates/legal/privacy_policy.html:362
 msgid "Google Analytics 4"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:361
+#: templates/legal/privacy_policy.html:364
 msgid ""
 "\n"
 "                If you give your consent to the “Statistics” category, we "
@@ -5906,39 +5919,39 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:388
+#: templates/legal/privacy_policy.html:391
 msgid "Your rights"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:390
+#: templates/legal/privacy_policy.html:393
 msgid "Access to your stored data"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:391
+#: templates/legal/privacy_policy.html:394
 msgid "Rectification of inaccurate data"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:392
+#: templates/legal/privacy_policy.html:395
 msgid "Erasure ('right to be forgotten')"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:393
+#: templates/legal/privacy_policy.html:396
 msgid "Restriction of processing"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:394
+#: templates/legal/privacy_policy.html:397
 msgid "Data portability"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:395
+#: templates/legal/privacy_policy.html:398
 msgid "Objection to processing"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:398
+#: templates/legal/privacy_policy.html:401
 msgid "Withdrawal of consent and objection"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:400
+#: templates/legal/privacy_policy.html:403
 msgid ""
 "\n"
 "                You may withdraw your consent at any time with effect for "
@@ -5950,11 +5963,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:407
+#: templates/legal/privacy_policy.html:410
 msgid "Right to lodge a complaint"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:409
+#: templates/legal/privacy_policy.html:412
 msgid ""
 "\n"
 "                You have the right to lodge a complaint with a supervisory "
@@ -5965,11 +5978,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:417
+#: templates/legal/privacy_policy.html:420
 msgid "Data security"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:419
+#: templates/legal/privacy_policy.html:422
 msgid ""
 "\n"
 "                We use technical and organizational measures to protect your "
@@ -5979,7 +5992,7 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:425
+#: templates/legal/privacy_policy.html:428
 msgid ""
 "\n"
 "                Our servers are hosted within the European Union and are "
@@ -5988,11 +6001,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:431
+#: templates/legal/privacy_policy.html:434
 msgid "Do Not Track signals"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:433
+#: templates/legal/privacy_policy.html:436
 msgid ""
 "\n"
 "                Our website does not currently respond to \"Do Not Track\" "
@@ -6002,11 +6015,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:439
+#: templates/legal/privacy_policy.html:442
 msgid "Automated decision-making"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:441
+#: templates/legal/privacy_policy.html:444
 msgid ""
 "\n"
 "                We do not use automated decision-making or profiling within "
@@ -6014,11 +6027,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:446
+#: templates/legal/privacy_policy.html:449
 msgid "Children"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:448
+#: templates/legal/privacy_policy.html:451
 msgid ""
 "\n"
 "                This website is intended for a general audience.\n"
@@ -6030,11 +6043,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:456
+#: templates/legal/privacy_policy.html:459
 msgid "Changes to this Privacy Policy"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:458
+#: templates/legal/privacy_policy.html:461
 msgid ""
 "\n"
 "                We may update this Privacy Policy from time to time.\n"
@@ -6047,11 +6060,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:468
+#: templates/legal/privacy_policy.html:471
 msgid "Effective date"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:469
+#: templates/legal/privacy_policy.html:472
 msgid "This Privacy Policy was last substantively revised in December 2026."
 msgstr ""
 

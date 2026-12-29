@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 10:02+0100\n"
+"POT-Creation-Date: 2026-12-29 10:18+0100\n"
 "PO-Revision-Date: 2025-12-18 14:24+0100\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -767,19 +767,19 @@ msgstr ""
 "Der überarbeitete Prompt ist die Arbeitsfassung. Der bisherige Stand bleibt "
 "als Version erhalten."
 
-#: static/js/prompt-studio/main.js:239
+#: static/js/prompt-studio/main.js:241
 msgid "Moved to your account: {count}."
 msgstr "In dein Konto verschoben: {count}."
 
-#: static/js/prompt-studio/main.js:240
+#: static/js/prompt-studio/main.js:242
 msgid "The rest is still on this device."
 msgstr "Der Rest liegt noch auf diesem Gerät."
 
-#: static/js/prompt-studio/main.js:272
+#: static/js/prompt-studio/main.js:274
 msgid "Remove the extra password?"
 msgstr "Zusätzliches Passwort entfernen?"
 
-#: static/js/prompt-studio/main.js:273
+#: static/js/prompt-studio/main.js:275
 msgid ""
 "Signing in is then enough to open the projects in your account. They are "
 "still stored encrypted, but MentoroAI holds the key."
@@ -787,29 +787,29 @@ msgstr ""
 "Zum Öffnen der Projekte in deinem Konto genügt dann die Anmeldung. "
 "Verschlüsselt gespeichert bleiben sie, aber den Schlüssel hat MentoroAI."
 
-#: static/js/prompt-studio/main.js:274
+#: static/js/prompt-studio/main.js:276
 msgid "Remove password"
 msgstr "Passwort entfernen"
 
-#: static/js/prompt-studio/main.js:276
+#: static/js/prompt-studio/main.js:278
 msgid "The extra password is removed."
 msgstr "Das zusätzliche Passwort ist entfernt."
 
-#: static/js/prompt-studio/main.js:277
+#: static/js/prompt-studio/main.js:279
 msgid "The extra password could not be removed completely. Try again."
 msgstr ""
 "Das zusätzliche Passwort konnte nicht vollständig entfernt werden. Versuch "
 "es noch einmal."
 
-#: static/js/prompt-studio/main.js:293
+#: static/js/prompt-studio/main.js:295
 msgid "The stored project is damaged and cannot be opened."
 msgstr "Das gespeicherte Projekt ist beschädigt und lässt sich nicht öffnen."
 
-#: static/js/prompt-studio/main.js:298
+#: static/js/prompt-studio/main.js:300
 msgid "Project opened."
 msgstr "Projekt geöffnet."
 
-#: static/js/prompt-studio/main.js:305
+#: static/js/prompt-studio/main.js:307
 msgid ""
 "The extra password is set, but some projects are not protected with it yet. "
 "Try again under \"Stored in your account\"."
@@ -817,12 +817,12 @@ msgstr ""
 "Das zusätzliche Passwort ist gesetzt, aber einige Projekte sind noch nicht "
 "damit geschützt. Versuch es unter „In deinem Konto gespeichert“ noch einmal."
 
-#: static/js/prompt-studio/main.js:306
+#: static/js/prompt-studio/main.js:308
 msgid "The projects in your account are protected with your extra password."
 msgstr ""
 "Die Projekte in deinem Konto sind mit deinem zusätzlichen Passwort geschützt."
 
-#: static/js/prompt-studio/main.js:312
+#: static/js/prompt-studio/main.js:314
 msgid ""
 "Texts you have not added yet are not part of the project: a pasted prompt, "
 "feedback, the answer of an AI or a test note. They are lost."
@@ -831,28 +831,28 @@ msgstr ""
 "gehen verloren: ein eingefügter Prompt, Rückmeldungen, die Antwort einer KI "
 "oder eine Testnotiz."
 
-#: static/js/prompt-studio/main.js:321
+#: static/js/prompt-studio/main.js:323
 msgid "Replace the current prompt?"
 msgstr "Aktuellen Prompt ersetzen?"
 
-#: static/js/prompt-studio/main.js:322
+#: static/js/prompt-studio/main.js:324
 msgid "The prompt in \"Improve\" is not stored and would be lost."
 msgstr ""
 "Der Prompt unter „Verbessern“ ist nicht gespeichert und ginge verloren."
 
-#: static/js/prompt-studio/main.js:323
+#: static/js/prompt-studio/main.js:325
 msgid "The prompt in \"Create\" is not stored and would be lost."
 msgstr "Der Prompt unter „Erstellen“ ist nicht gespeichert und ginge verloren."
 
-#: static/js/prompt-studio/main.js:324
+#: static/js/prompt-studio/main.js:326
 msgid "Replace"
 msgstr "Ersetzen"
 
-#: static/js/prompt-studio/main.js:340
+#: static/js/prompt-studio/main.js:342
 msgid "Your account can be reached again. Everything is stored."
 msgstr "Dein Konto ist wieder erreichbar. Alles ist gespeichert."
 
-#: static/js/prompt-studio/main.js:346
+#: static/js/prompt-studio/main.js:348
 msgid ""
 "Your account cannot be reached. The latest changes are not stored yet; the "
 "page keeps trying."
@@ -860,53 +860,61 @@ msgstr ""
 "Dein Konto ist nicht erreichbar. Die letzten Änderungen sind noch nicht "
 "gespeichert; die Seite versucht es weiter."
 
-#: static/js/prompt-studio/main.js:463
+#: static/js/prompt-studio/main.js:424
+msgid ""
+"This project was changed on another device. You now see the latest state; "
+"\"Undo\" brings the previous one back."
+msgstr ""
+"Dieses Projekt wurde auf einem anderen Gerät geändert. Du siehst jetzt den "
+"neuesten Stand; „Rückgängig“ holt den vorherigen zurück."
+
+#: static/js/prompt-studio/main.js:492
 msgid "Start again?"
 msgstr "Neu beginnen?"
 
-#: static/js/prompt-studio/main.js:464
+#: static/js/prompt-studio/main.js:493
 msgid ""
 "This project with all its versions and notes is not stored and would be lost."
 msgstr ""
 "Dieses Projekt mit allen Versionen und Notizen ist nicht gespeichert und "
 "ginge verloren."
 
-#: static/js/prompt-studio/main.js:465
+#: static/js/prompt-studio/main.js:494
 msgid "Start again"
 msgstr "Neu beginnen"
 
-#: static/js/prompt-studio/main.js:495
+#: static/js/prompt-studio/main.js:524
 msgid "Leave the Prompt Studio?"
 msgstr "Prompt Studio verlassen?"
 
-#: static/js/prompt-studio/main.js:495
+#: static/js/prompt-studio/main.js:524
 msgid "Your work is not stored and is lost when you leave this page."
 msgstr ""
 "Deine Arbeit ist nicht gespeichert und geht verloren, wenn du diese Seite "
 "verlässt."
 
-#: static/js/prompt-studio/main.js:498
+#: static/js/prompt-studio/main.js:527
 msgid "Leave without storing"
 msgstr "Ohne Speichern verlassen"
 
-#: static/js/prompt-studio/main.js:499
+#: static/js/prompt-studio/main.js:528
 msgid "Stay here"
 msgstr "Hier bleiben"
 
-#: static/js/prompt-studio/main.js:576
+#: static/js/prompt-studio/main.js:605
 msgid "This template is not available. You can start with an empty prompt."
 msgstr ""
 "Diese Vorlage ist nicht verfügbar. Du kannst mit einem leeren Prompt "
 "beginnen."
 
-#: static/js/prompt-studio/main.js:577
+#: static/js/prompt-studio/main.js:606
 msgid ""
 "This tool is not in the catalogue. The prompt stays independent of a tool."
 msgstr ""
 "Dieses Tool ist nicht im Katalog. Der Prompt bleibt unabhängig von einem "
 "Tool."
 
-#: static/js/prompt-studio/main.js:578
+#: static/js/prompt-studio/main.js:607
 msgid "Copy of \"{title}\". The published template stays unchanged."
 msgstr "Kopie von „{title}“. Die veröffentlichte Vorlage bleibt unverändert."
 
@@ -2253,8 +2261,8 @@ msgstr "Alle in mein Konto verschieben"
 
 #: static/js/prompt-studio/ui/files-panel.js:109
 #: static/js/prompt-studio/ui/files-panel.js:121
-#: static/js/prompt-studio/ui/places.js:70
-#: static/js/prompt-studio/ui/places.js:80
+#: static/js/prompt-studio/ui/places.js:74
+#: static/js/prompt-studio/ui/places.js:84
 msgid "Unlock"
 msgstr "Entsperren"
 
@@ -2272,10 +2280,11 @@ msgstr[1] ""
 
 #: static/js/prompt-studio/ui/files-panel.js:133
 msgid ""
-"Protected with your extra password. MentoroAI cannot read these projects."
+"Protected with your extra password. MentoroAI stores only what your browser "
+"has encrypted."
 msgstr ""
-"Mit deinem zusätzlichen Passwort geschützt. MentoroAI kann diese Projekte "
-"nicht lesen."
+"Mit deinem zusätzlichen Passwort geschützt. MentoroAI speichert nur, was "
+"dein Browser verschlüsselt hat."
 
 #: static/js/prompt-studio/ui/files-panel.js:135
 msgid "Protect the rest"
@@ -2288,11 +2297,12 @@ msgstr "Zusätzliches Passwort entfernen"
 #: static/js/prompt-studio/ui/files-panel.js:138
 msgid ""
 "Only you see these projects after signing in. They are stored encrypted, but "
-"MentoroAI holds the key. With an extra password only you can open them."
+"MentoroAI holds the key. With an extra password, your browser encrypts them "
+"before they are sent."
 msgstr ""
 "Diese Projekte siehst nur du nach der Anmeldung. Gespeichert sind sie "
 "verschlüsselt, den Schlüssel hat aber MentoroAI. Mit einem zusätzlichen "
-"Passwort kannst nur du sie öffnen."
+"Passwort verschlüsselt sie schon dein Browser, bevor sie übertragen werden."
 
 #: static/js/prompt-studio/ui/files-panel.js:139
 msgid "Add an extra password"
@@ -2619,29 +2629,48 @@ msgstr ""
 msgid "Your account cannot be reached at the moment. Try again later."
 msgstr "Dein Konto ist gerade nicht erreichbar. Versuch es später noch einmal."
 
-#: static/js/prompt-studio/ui/places.js:35
+#: static/js/prompt-studio/ui/places.js:28
+msgid ""
+"The extra password was removed or replaced on another device. Your state "
+"here is not stored. Choose again where to store it."
+msgstr ""
+"Das zusätzliche Passwort wurde auf einem anderen Gerät entfernt oder "
+"ersetzt. Dein Stand hier ist nicht gespeichert. Wähle noch einmal, wo er "
+"gespeichert werden soll."
+
+#: static/js/prompt-studio/ui/places.js:29
+msgid ""
+"The connection broke, so it is not certain whether the password is set. Try "
+"again with the same password. If you are asked for the extra password later, "
+"it is this one."
+msgstr ""
+"Die Verbindung ist abgebrochen. Deshalb ist nicht sicher, ob das Passwort "
+"gesetzt ist. Versuch es noch einmal mit demselben Passwort. Wirst du später "
+"nach dem zusätzlichen Passwort gefragt, ist es dieses."
+
+#: static/js/prompt-studio/ui/places.js:37
 msgid "Stored on this device"
 msgstr "Auf diesem Gerät gespeichert"
 
-#: static/js/prompt-studio/ui/places.js:36
+#: static/js/prompt-studio/ui/places.js:38
 msgid "stored on this device"
 msgstr "auf diesem Gerät gespeichert"
 
-#: static/js/prompt-studio/ui/places.js:37
+#: static/js/prompt-studio/ui/places.js:39
 msgid "Stored on this device, encrypted. Changes are stored as well."
 msgstr ""
 "Auf diesem Gerät gespeichert, verschlüsselt. Änderungen werden ebenfalls "
 "gespeichert."
 
-#: static/js/prompt-studio/ui/places.js:38
+#: static/js/prompt-studio/ui/places.js:40
 msgid "Removed from this device. The project stays open here."
 msgstr "Von diesem Gerät entfernt. Das Projekt bleibt hier geöffnet."
 
-#: static/js/prompt-studio/ui/places.js:39
+#: static/js/prompt-studio/ui/places.js:41
 msgid "Deleted from this device."
 msgstr "Von diesem Gerät gelöscht."
 
-#: static/js/prompt-studio/ui/places.js:40
+#: static/js/prompt-studio/ui/places.js:42
 msgid ""
 "It could not be deleted and is still on this device. Try again, or delete "
 "the website data in the settings of your browser."
@@ -2650,25 +2679,33 @@ msgstr ""
 "Versuch es noch einmal oder lösche die Websitedaten in den Einstellungen "
 "deines Browsers."
 
-#: static/js/prompt-studio/ui/places.js:41
+#: static/js/prompt-studio/ui/places.js:43
+msgid ""
+"A newer state from another tab was not deleted. It is in the list under "
+"\"Stored on this device\"."
+msgstr ""
+"Ein neuerer Stand aus einem anderen Tab wurde nicht gelöscht. Du findest ihn "
+"in der Liste unter „Auf diesem Gerät gespeichert“."
+
+#: static/js/prompt-studio/ui/places.js:44
 msgid "Store on this device and leave"
 msgstr "Auf diesem Gerät speichern und verlassen"
 
-#: static/js/prompt-studio/ui/places.js:42
+#: static/js/prompt-studio/ui/places.js:45
 msgid "{count} project is stored on this device."
 msgid_plural "{count} projects are stored on this device."
 msgstr[0] "{count} Projekt ist auf diesem Gerät gespeichert."
 msgstr[1] "{count} Projekte sind auf diesem Gerät gespeichert."
 
-#: static/js/prompt-studio/ui/places.js:43
+#: static/js/prompt-studio/ui/places.js:46
 msgid "Delete everything stored"
 msgstr "Alles Gespeicherte löschen"
 
-#: static/js/prompt-studio/ui/places.js:44
+#: static/js/prompt-studio/ui/places.js:47
 msgid "All projects of the Prompt Studio are removed from this device."
 msgstr "Alle Projekte des Prompt Studios werden von diesem Gerät entfernt."
 
-#: static/js/prompt-studio/ui/places.js:45
+#: static/js/prompt-studio/ui/places.js:48
 msgid ""
 "It is removed from this device. An open project stays open until you leave "
 "the page."
@@ -2676,47 +2713,58 @@ msgstr ""
 "Das Projekt wird von diesem Gerät entfernt. Ein geöffnetes Projekt bleibt "
 "offen, bis du die Seite verlässt."
 
-#: static/js/prompt-studio/ui/places.js:48
+#: static/js/prompt-studio/ui/places.js:51
 msgid "Stored in your account"
 msgstr "In deinem Konto gespeichert"
 
-#: static/js/prompt-studio/ui/places.js:49
+#: static/js/prompt-studio/ui/places.js:52
 msgid "stored in your account"
 msgstr "in deinem Konto gespeichert"
 
-#: static/js/prompt-studio/ui/places.js:50
+#: static/js/prompt-studio/ui/places.js:53
 msgid "Stored in your account. Changes are stored as well."
 msgstr "In deinem Konto gespeichert. Änderungen werden ebenfalls gespeichert."
 
-#: static/js/prompt-studio/ui/places.js:51
+#: static/js/prompt-studio/ui/places.js:54
 msgid "Removed from your account. The project stays open here."
 msgstr "Aus deinem Konto entfernt. Das Projekt bleibt hier geöffnet."
 
-#: static/js/prompt-studio/ui/places.js:52
+#: static/js/prompt-studio/ui/places.js:55
 msgid "Deleted from your account."
 msgstr "Aus deinem Konto gelöscht."
 
-#: static/js/prompt-studio/ui/places.js:53
-msgid "It could not be deleted and is still in your account. Try again later."
+#: static/js/prompt-studio/ui/places.js:56
+msgid ""
+"Your account did not confirm the deletion, so the project may still be "
+"there. Try again later."
 msgstr ""
-"Es konnte nicht gelöscht werden und liegt weiterhin in deinem Konto. Versuch "
-"es später noch einmal."
+"Dein Konto hat das Löschen nicht bestätigt. Das Projekt ist also vielleicht "
+"noch dort. Versuch es später noch einmal."
 
-#: static/js/prompt-studio/ui/places.js:54
+#: static/js/prompt-studio/ui/places.js:57
+msgid ""
+"A newer state from another device or tab was not deleted. It is in the list "
+"under \"Stored in your account\"."
+msgstr ""
+"Ein neuerer Stand von einem anderen Gerät oder aus einem anderen Tab wurde "
+"nicht gelöscht. Du findest ihn in der Liste unter „In deinem Konto "
+"gespeichert“."
+
+#: static/js/prompt-studio/ui/places.js:58
 msgid "Store in my account and leave"
 msgstr "In meinem Konto speichern und verlassen"
 
-#: static/js/prompt-studio/ui/places.js:55
+#: static/js/prompt-studio/ui/places.js:59
 msgid "{count} project is stored in your account."
 msgid_plural "{count} projects are stored in your account."
 msgstr[0] "{count} Projekt ist in deinem Konto gespeichert."
 msgstr[1] "{count} Projekte sind in deinem Konto gespeichert."
 
-#: static/js/prompt-studio/ui/places.js:56
+#: static/js/prompt-studio/ui/places.js:60
 msgid "Delete everything in the account"
 msgstr "Alles im Konto löschen"
 
-#: static/js/prompt-studio/ui/places.js:57
+#: static/js/prompt-studio/ui/places.js:61
 msgid ""
 "All projects of the Prompt Studio are removed from your account, on all "
 "devices. An extra password is removed, too."
@@ -2724,7 +2772,7 @@ msgstr ""
 "Alle Projekte des Prompt Studios werden aus deinem Konto entfernt, auf allen "
 "Geräten. Auch ein zusätzliches Passwort wird entfernt."
 
-#: static/js/prompt-studio/ui/places.js:58
+#: static/js/prompt-studio/ui/places.js:62
 msgid ""
 "It is removed from your account, on all devices. An open project stays open "
 "until you leave the page."
@@ -2732,15 +2780,15 @@ msgstr ""
 "Das Projekt wird aus deinem Konto entfernt, auf allen Geräten. Ein "
 "geöffnetes Projekt bleibt offen, bis du die Seite verlässt."
 
-#: static/js/prompt-studio/ui/places.js:66
+#: static/js/prompt-studio/ui/places.js:70
 msgid "Choose a password for your projects"
 msgstr "Wähle ein Passwort für deine Projekte"
 
-#: static/js/prompt-studio/ui/places.js:66
+#: static/js/prompt-studio/ui/places.js:70
 msgid "Set password and store"
 msgstr "Passwort festlegen und speichern"
 
-#: static/js/prompt-studio/ui/places.js:67
+#: static/js/prompt-studio/ui/places.js:71
 msgid ""
 "Your projects are encrypted with it before they are stored in this browser. "
 "It is not saved anywhere: without it nobody can open them again, and we "
@@ -2750,11 +2798,11 @@ msgstr ""
 "gespeichert werden. Es wird nirgends aufbewahrt: Ohne das Passwort kann "
 "niemand die Projekte wieder öffnen, und wir können es nicht zurücksetzen."
 
-#: static/js/prompt-studio/ui/places.js:70
+#: static/js/prompt-studio/ui/places.js:74
 msgid "Unlock your stored projects"
 msgstr "Gespeicherte Projekte entsperren"
 
-#: static/js/prompt-studio/ui/places.js:71
+#: static/js/prompt-studio/ui/places.js:75
 msgid ""
 "Enter the password you chose for this browser. If you have forgotten it, you "
 "can only delete the stored projects."
@@ -2762,30 +2810,31 @@ msgstr ""
 "Gib das Passwort ein, das du für diesen Browser gewählt hast. Wenn du es "
 "vergessen hast, kannst du die gespeicherten Projekte nur noch löschen."
 
-#: static/js/prompt-studio/ui/places.js:76
+#: static/js/prompt-studio/ui/places.js:80
 msgid "Protect your account projects with an extra password"
 msgstr "Projekte im Konto mit einem zusätzlichen Passwort schützen"
 
-#: static/js/prompt-studio/ui/places.js:76
+#: static/js/prompt-studio/ui/places.js:80
 msgid "Set password"
 msgstr "Passwort festlegen"
 
-#: static/js/prompt-studio/ui/places.js:77
+#: static/js/prompt-studio/ui/places.js:81
 msgid ""
 "Your browser then encrypts the projects before sending them, so that "
-"MentoroAI cannot read them either. Do not use the password of your account. "
-"If you forget the extra password, the projects are lost: we cannot reset it."
+"MentoroAI cannot read what is stored. Do not use the password of your "
+"account. If you forget the extra password, the projects are lost: we cannot "
+"reset it."
 msgstr ""
 "Dein Browser verschlüsselt die Projekte dann vor dem Senden, sodass auch "
-"MentoroAI sie nicht lesen kann. Nimm nicht das Passwort deines Kontos. Wenn "
-"du das zusätzliche Passwort vergisst, sind die Projekte verloren: Wir können "
-"es nicht zurücksetzen."
+"MentoroAI das Gespeicherte nicht lesen kann. Nimm nicht das Passwort deines "
+"Kontos. Wenn du das zusätzliche Passwort vergisst, sind die Projekte "
+"verloren: Wir können es nicht zurücksetzen."
 
-#: static/js/prompt-studio/ui/places.js:80
+#: static/js/prompt-studio/ui/places.js:84
 msgid "Unlock the projects in your account"
 msgstr "Projekte in deinem Konto entsperren"
 
-#: static/js/prompt-studio/ui/places.js:81
+#: static/js/prompt-studio/ui/places.js:85
 msgid ""
 "Enter the extra password you chose for your projects, not the one of your "
 "account. If you have forgotten it, you can only delete the projects."
@@ -3064,6 +3113,12 @@ msgid "{count} version"
 msgid_plural "{count} versions"
 msgstr[0] "{count} Version"
 msgstr[1] "{count} Versionen"
+
+#~ msgid ""
+#~ "It could not be deleted and is still in your account. Try again later."
+#~ msgstr ""
+#~ "Es konnte nicht gelöscht werden und liegt weiterhin in deinem Konto. "
+#~ "Versuch es später noch einmal."
 
 #~ msgid "Optional. Without a choice the prompt works with every AI tool."
 #~ msgstr "Optional. Ohne Auswahl passt der Prompt zu jedem KI-Tool."

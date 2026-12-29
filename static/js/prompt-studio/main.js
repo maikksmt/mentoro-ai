@@ -168,7 +168,7 @@ const app = {
     // -- projects -------------------------------------------------------
 
     storedIn: () => slot().stored,
-    isOpen: (id) => AREAS.some((mode) => slots[mode].history.current.id === id),
+    isOpen: (id, place) => AREAS.some((mode) => slots[mode].stored === place && slots[mode].history.current.id === id),
     markSafe() { slot().safe = app.project; },
 
     /** Make a place ready: ask for its password if there is one and it is not known yet. */
@@ -197,14 +197,15 @@ const app = {
             if (await erase(id, before)) say(PLACES[before].removed());
         } else if (await app.unlock(place) && await store(entry, { again: true, place })) {
             // Storing again after a deletion is a decision, not a late save.
-            const left = !before || (await places[before].remove(id)).ok;
-            say(left ? PLACES[place].stored() : `${PLACES[place].stored()} ${PLACES[before].stuck()}`, { problem: !left });
+            const { ok: left, reason } = before ? await places[before].remove(id) : { ok: true };
+            say(left ? PLACES[place].stored() : `${PLACES[place].stored()} ${reason === 'conflict' ? PLACES[before].newer() : PLACES[before].stuck()}`, { problem: !left });
         }
         renderResults();
     },
 
-    async forgetStored(id, place) {
-        const done = await erase(id, place);
+    /** `revision`: the state the list showed when the visitor decided. */
+    async forgetStored(id, place, revision) {
+        const done = await erase(id, place, revision);
         if (!Object.values(places).some(({ view }) => view.count)) byId('ps-resume').hidden = true;
         if (done) say(PLACES[place].deleted());
         renderResults();
@@ -232,8 +233,9 @@ const app = {
             }
             AREAS.map((mode) => slots[mode]).filter((entry) => entry.stored === 'device' && entry.history.current.id === id)
                 .forEach((entry) => { entry.stored = 'account'; });
-            if ((await storage.remove(id)).ok) moved += 1;
-            else problem = PLACES.device.stuck();
+            const { ok, reason } = await storage.remove(id);
+            if (ok) moved += 1;
+            else problem = reason === 'conflict' ? PLACES.device.newer() : PLACES.device.stuck();
         }
         renderResults();
         const text = fill(gettext('Moved to your account: {count}.'), { count: moved });
@@ -252,7 +254,7 @@ const app = {
         const done = await askPassword(true, PASSWORD_TEXTS.account.create(), async (password) => {
             const result = await account.protect(password);
             // The password counts as soon as the account knows it. The rest can be finished later.
-            return result.ok || account.view.locked ? null : problemOf(result.reason, 'account');
+            return result.ok || (account.view.locked && account.view.state === 'open') ? null : problemOf(result.reason, 'account');
         });
         if (done) sayProtected();
         renderResults();
@@ -351,15 +353,21 @@ async function store(entry, { again = false, place = entry.stored } = {}) {
     say(problemOf(reason, place), { problem: true });
     // Moving failed, so the project stays where it is.
     if (entry.stored && entry.stored !== place && reason !== 'conflict') return false;
-    entry.stored = false;
-    entry.safe = null;
-    // The same work under a new id can be stored beside the other state.
-    if (reason === 'conflict') {
-        const id = crypto.randomUUID();
-        entry.history.rewrite((project) => ({ ...project, id }));
+    if (reason === 'conflict') separate(entry);
+    else {
+        entry.stored = false;
+        entry.safe = null;
     }
     renderResults();
     return false;
+}
+
+/** A newer state is stored. The same work under a new id can be stored beside it. */
+function separate(entry) {
+    const id = crypto.randomUUID();
+    entry.history.rewrite((project) => ({ ...project, id }));
+    entry.stored = false;
+    entry.safe = null;
 }
 
 function storeAll() {
@@ -368,11 +376,17 @@ function storeAll() {
 }
 
 /** Delete one project from a place, or all. An open one is only "not stored" once it is really gone. */
-async function erase(id, place) {
+async function erase(id, place, revision) {
     const affected = AREAS.map((mode) => slots[mode]).filter((entry) => entry.stored === place && (!id || entry.history.current.id === id));
     // First, so that no save that is still waiting brings it back.
     affected.forEach((entry) => { entry.stored = false; });
-    const { ok, reason } = id ? await places[place].remove(id) : await places[place].clear();
+    // An open project counts as this page knows it, any other one as the list showed it.
+    const { ok, reason } = id ? await places[place].remove(id, affected.length ? undefined : revision) : await places[place].clear();
+    if (reason === 'conflict') {
+        affected.forEach(separate);
+        say(PLACES[place].newer(), { problem: true });
+        return false;
+    }
     affected.forEach((entry) => {
         entry.stored = ok ? false : place;
         // From now on only this page has it, so leaving asks again.
@@ -394,6 +408,21 @@ async function follow(place) {
     });
     if (gone.length) say(problemOf('deleted', place), { problem: true });
     renderResults();
+    if (place === 'account' && state === 'open') await Promise.all(AREAS.map((mode) => catchUp(mode)));
+}
+
+/** Show the newer state from another device, unless something was written here since. Then the next save says so. */
+async function catchUp(mode) {
+    const entry = slots[mode];
+    const before = entry.history.current;
+    if (entry.stored !== 'account' || isUnsaved(entry) || !account.isOutdated(before.id)) return;
+    const { ok, project, accept } = await account.peek(before.id);
+    if (!ok || project.mode !== mode || slots[mode] !== entry || entry.stored !== 'account' || entry.history.current !== before || isUnsaved(entry)) return;
+    accept();
+    entry.history.push(project);
+    entry.safe = project;
+    say(gettext('This project was changed on another device. You now see the latest state; "Undo" brings the previous one back.'));
+    renderAll();
 }
 
 const editor = createEditor(app, byId('ps-editor-body'));

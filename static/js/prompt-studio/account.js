@@ -38,6 +38,8 @@ export function createAccountStorage({ url, token }, {
     let lock = null;
     // Revision of each project as this page last saw it. Deleted ones stay in it.
     const seen = new Map();
+    // Revisions of saves without an answer. One of them may have arrived.
+    const unsure = new Map();
     let entries = new Map();
     let view = { state: 'offline', count: 0, projects: [], locked: false, unprotected: 0 };
     let queue = Promise.resolve();
@@ -109,18 +111,36 @@ export function createAccountStorage({ url, token }, {
         };
     }
 
-    async function send(project, { again = false, key = session, unprotected = false } = {}) {
+    /** `revision`: what the stored state is called from now on. */
+    async function send(project, { again = false, key = session, unprotected = false, revision = globalThis.crypto.randomUUID() } = {}) {
         const file = toFile(project);
         const content = key ? {
             sealed: await seal(key.key, file, placeOf('content', project.id, key.id)),
             summary: await seal(key.key, { name: project.name, mode: project.mode }, placeOf('summary', project.id, key.id)),
             lock: key.id,
         } : file;
-        const { revision } = await call('PUT', `${project.id}/`, { previous: seen.get(project.id) ?? null, again, unprotected, content });
+        const put = () => call('PUT', `${project.id}/`, { previous: seen.get(project.id) ?? null, revision, again, unprotected, content });
+        const tried = unsure.get(project.id) ?? [];
+        try {
+            await put().catch(async (error) => {
+                if (error.reason !== 'conflict' || !tried.length) throw error;
+                // Perhaps the newer state is our own, and only the answer was lost.
+                const { projects } = await call('GET');
+                const current = projects.find(({ id }) => id === project.id)?.revision;
+                if (!tried.includes(current)) throw error;
+                seen.set(project.id, current);
+                await put();
+            });
+        } catch (error) {
+            if (error.reason === 'offline') unsure.set(project.id, [...tried, revision]);
+            throw error;
+        }
+        unsure.delete(project.id);
         seen.set(project.id, revision);
     }
 
-    async function fetchProject(id) {
+    /** The stored state, without taking it over: that is `accept`. */
+    async function fetchState(id) {
         const { revision, content } = await call('GET', `${id}/`);
         let file = content;
         if (content.sealed) {
@@ -128,26 +148,34 @@ export function createAccountStorage({ url, token }, {
             file = await open(session.key, content.sealed, placeOf('content', id, session.id));
         }
         // Checked like an imported file.
-        const project = { ...fromFile(file), id };
-        seen.set(id, revision);
-        return project;
+        return { project: { ...fromFile(file), id }, revision, accept: () => { seen.set(id, revision); } };
     }
 
-    /** Store every project that is not yet in the wanted form again. Stops at the first problem. */
+    /**
+     * Store every project that is not yet in the wanted form again. Stops at the first problem.
+     * The content stays the same and so does the revision: pages that have it open are not outdated.
+     */
     async function convert(wanted) {
         await look();
         for (const [id, entry] of entries) {
             if (entry?.damaged || entry?.sealed === wanted) continue;
             const known = seen.get(id);
-            const project = await fetchProject(id);
-            const current = seen.get(id) === known;
-            await send(project, wanted ? {} : { key: null, unprotected: true });
-            // This page may have an older state open. Its next save must still meet the conflict.
-            if (!current) {
+            const { project, revision, accept } = await fetchState(id);
+            accept();
+            try {
+                await send(project, { revision, ...(wanted ? {} : { key: null, unprotected: true }) });
+            } finally {
+                // This page may have an older state open. Its next save must still meet the conflict.
                 if (known) seen.set(id, known);
                 else seen.delete(id);
             }
         }
+    }
+
+    /** The key for the lock in the account, or null if the password does not fit. */
+    async function keyOf(password) {
+        const key = await deriveKey(password, lock.salt, lock.iterations);
+        return await open(key, lock.check, placeOf('check', '', lock.id)).catch(() => null) === CHECK ? { key, id: lock.id } : null;
     }
 
     return {
@@ -165,6 +193,9 @@ export function createAccountStorage({ url, token }, {
 
         has: (id) => entries.has(id),
 
+        /** Whether the account has another state than this page, as of the last look. */
+        isOutdated: (id) => Boolean(entries.get(id)) && entries.get(id).revision !== seen.get(id),
+
         /** With the extra password. `reason`: password · damaged · offline … */
         unlock(password) {
             return exclusive(async () => {
@@ -172,22 +203,41 @@ export function createAccountStorage({ url, token }, {
                 if (view.state === 'open') return { ok: true };
                 if (view.state !== 'locked') return { ok: false, reason: view.state };
                 if (!isLock(lock)) return { ok: false, reason: 'damaged' };
-                const key = await deriveKey(password, lock.salt, lock.iterations);
-                if (await open(key, lock.check, placeOf('check', '', lock.id)).catch(() => null) !== CHECK) return { ok: false, reason: 'password' };
-                session = { key, id: lock.id };
+                const found = await keyOf(password);
+                if (!found) return { ok: false, reason: 'password' };
+                session = found;
                 await look();
                 return { ok: true };
             });
         },
 
-        /** Choose the extra password and seal what is already there. */
+        /**
+         * Choose the extra password and seal what is already there. `unsure`:
+         * the connection broke, and the password may or may not count now.
+         */
         protect(password) {
             return exclusive(async () => {
-                const id = globalThis.crypto.randomUUID();
-                const salt = newSalt();
-                const key = await deriveKey(password, salt, iterations);
-                await call('PUT', 'lock/', { id, salt, iterations, check: await seal(key, CHECK, placeOf('check', '', id)) });
-                session = { key, id };
+                await look();
+                if (!['open', 'locked'].includes(view.state)) return { ok: false, reason: view.state };
+                if (lock) {
+                    // Perhaps from an attempt before this one whose answer was lost.
+                    const found = isLock(lock) ? await keyOf(password) : null;
+                    if (!found) return { ok: false, reason: 'locked' };
+                    session = found;
+                } else {
+                    const id = globalThis.crypto.randomUUID();
+                    const salt = newSalt();
+                    const key = await deriveKey(password, salt, iterations);
+                    try {
+                        await call('PUT', 'lock/', { id, salt, iterations, check: await seal(key, CHECK, placeOf('check', '', id)) });
+                    } catch (error) {
+                        if (error.reason !== 'offline') throw error;
+                        await look();
+                        if (view.state === 'offline') return { ok: false, reason: 'unsure' };
+                        if (lock?.id !== id) throw error;
+                    }
+                    session = { key, id };
+                }
                 try {
                     await convert(true);
                 } finally {
@@ -217,33 +267,63 @@ export function createAccountStorage({ url, token }, {
                 try {
                     await convert(false);
                     await call('DELETE', 'lock/');
-                } finally {
+                } catch (error) {
                     await look();
+                    // Only the answer was lost.
+                    if (view.state === 'open' && !lock) return { ok: true };
+                    throw error;
                 }
-                return { ok: true };
-            });
-        },
-
-        load(id) {
-            return exclusive(async () => ({ ok: true, project: await fetchProject(id) }));
-        },
-
-        /**
-         * `{ ok }`, or a `reason`: locked · conflict · deleted · limit · full ·
-         * toolarge · signedout · off · offline. A conflict overwrites nothing.
-         */
-        save(project, { again = false } = {}) {
-            return exclusive(async () => {
-                if (view.state === 'locked') return { ok: false, reason: 'locked' };
-                await send(project, { again });
                 await look();
                 return { ok: true };
             });
         },
 
-        remove(id) {
+        load(id) {
             return exclusive(async () => {
-                await call('DELETE', `${id}/`);
+                const { project, accept } = await fetchState(id);
+                accept();
+                return { ok: true, project };
+            });
+        },
+
+        /** Like `load`, but saves of this page meet a conflict until `accept` is called. */
+        peek(id) {
+            return exclusive(async () => ({ ok: true, ...await fetchState(id) }));
+        },
+
+        /**
+         * `{ ok }`, or a `reason`: locked · conflict · deleted · limit · full ·
+         * toolarge · signedout · off · offline · relocked (the extra password
+         * was removed or replaced elsewhere). A conflict overwrites nothing.
+         */
+        save(project, { again = false } = {}) {
+            return exclusive(async () => {
+                if (view.state === 'locked') return { ok: false, reason: 'locked' };
+                try {
+                    await send(project, { again });
+                } catch (error) {
+                    if (error.reason !== 'locked') throw error;
+                    await look();
+                    return { ok: false, reason: view.state === 'open' ? 'relocked' : 'locked' };
+                }
+                await look();
+                return { ok: true };
+            });
+        },
+
+        /**
+         * Delete the state this page has open, or the `revision` its list shows.
+         * A newer one stays: `conflict`, and the list is read again.
+         */
+        remove(id, revision = undefined) {
+            return exclusive(async () => {
+                const known = revision ?? seen.get(id) ?? entries.get(id)?.revision;
+                try {
+                    if (known) await call('DELETE', `${id}/?revision=${known}`);
+                } catch (error) {
+                    if (error.reason === 'conflict') await look();
+                    throw error;
+                }
                 await look();
                 return { ok: true };
             });

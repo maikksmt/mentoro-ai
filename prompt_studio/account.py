@@ -165,7 +165,9 @@ class ProjectView(AccountView):
 
     def put(self, request: HttpRequest, project_id: uuid.UUID) -> HttpResponse:
         """
-        Store a project. ``previous`` is the revision the browser knows, or null.
+        Store a project. ``previous`` is the revision the browser knows, or null,
+        ``revision`` what it calls this state. It is chosen there, so that a browser
+        that got no answer can tell its own state from one of another device.
 
         ``again`` says that the user asked for it; only then does a project
         return that was deleted elsewhere. ``unprotected`` says that the user is
@@ -178,6 +180,7 @@ class ProjectView(AccountView):
             data = json.loads(request.body)
             content = data["content"]
             previous = uuid.UUID(data["previous"]) if data["previous"] is not None else None
+            revision = uuid.UUID(data["revision"])
             again, unprotected = data["again"] is True, data.get("unprotected") is True
             summary, lock = read_project(content)
             text = json.dumps(content, ensure_ascii=False)
@@ -210,16 +213,26 @@ class ProjectView(AccountView):
             others = storage.projects.exclude(project_id=project_id).aggregate(total=Sum("size"))["total"] or 0
             if others + size > MAX_ACCOUNT_BYTES:
                 return refusal("full", 409)
-            project.revision = uuid.uuid4()
+            # The same revision means the same content, now with or without the extra password.
+            if project.revision != revision:
+                project.updated_at = timezone.now()
+            project.revision = revision
             project.size = size
-            project.updated_at = timezone.now()
             project.sealed = lock is not None
             project.write(summary=json.dumps(summary), content=text)
             project.save()
         return JsonResponse({"revision": str(project.revision), "updated": project.updated_at.isoformat()})
 
     def delete(self, request: HttpRequest, project_id: uuid.UUID) -> HttpResponse:
-        self.storage.projects.filter(project_id=project_id).delete()
+        """Only the ``revision`` the user decided about. Gone already is fine, too."""
+        try:
+            revision = uuid.UUID(request.GET.get("revision", ""))
+        except ValueError:
+            return refusal("invalid", 400)
+        projects = self.storage.projects.filter(project_id=project_id)
+        deleted, _models = projects.filter(revision=revision).delete()
+        if not deleted and projects.exists():
+            return refusal("conflict", 409)
         return HttpResponse(status=204)
 
 
@@ -229,12 +242,13 @@ class SettingsView(LoginRequiredMixin, View):
     http_method_names = ("post",)
 
     def post(self, request: HttpRequest) -> HttpResponse:
-        if not is_available():
-            raise Http404
         action = request.POST.get("action")
         if action == "enable":
+            if not is_available():
+                raise Http404
             AccountStorage.objects.get_or_create(user=request.user)
             messages.success(request, _("You can now store projects of the Prompt Studio in your account."))
+        # Possible without a key on the server, too: what is stored belongs to the user.
         elif action == "disable" and request.POST.get("confirm"):
             AccountStorage.objects.filter(user=request.user).delete()
             messages.success(request, _("The storage is switched off, and all projects in your account are deleted."))

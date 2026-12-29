@@ -90,6 +90,18 @@ async function accountUser(browser, {enable = false} = {}) {
     return user;
 }
 
+// The connection of the page to the account: 'cut', 'answers lost' or 'fine'. Inside the page,
+// because the service worker of the site keeps WebKit from passing requests to page.route().
+function connection(page, state) {
+    return page.evaluate(wanted => {
+        window.realFetch ??= window.fetch;
+        window.fetch = wanted === 'fine' ? window.realFetch : async (...args) => {
+            if (wanted === 'answers lost') await window.realFetch(...args);
+            throw new TypeError('network');
+        };
+    }, state);
+}
+
 async function openFold(page, id) {
     if (!await page.locator(`#${id}`).evaluate(element => element.open)) await page.click(`#${id} > summary`);
 }
@@ -927,22 +939,45 @@ const flows = [
         assert.equal(await other.inputValue('#ps-field-task'), `${SECRET} neu`);
 
         // Without a connection nothing is lost, and leaving asks.
-        await user.route('**/prompt-studio/account/**', route => route.abort());
+        await connection(user, 'cut');
         await fill(user, {task: `${SECRET} ohne Netz`});
         await says(user, 'nicht erreichbar');
         await user.locator('header .brand').click();
         await answer(user, 'Hier bleiben');
-        await user.unroute('**/prompt-studio/account/**');
+        await connection(user, 'fine');
         await user.evaluate(() => window.dispatchEvent(new Event('online')));
         await says(user, 'wieder erreichbar');
-        user.problems = user.problems.filter(text => !/Failed to load|NetworkError|access control|Cross-Origin|connection/i.test(text));
 
-        // The other device has an older state and does not overwrite it.
+        // An answer that got lost is no conflict with itself.
+        await connection(user, 'answers lost');
+        await fill(user, {task: `${SECRET} angekommen`});
+        await says(user, 'nicht erreichbar');
+        await connection(user, 'fine');
+        await user.evaluate(() => window.dispatchEvent(new Event('online')));
+        await says(user, 'wieder erreichbar');
+        assert.equal(await user.isChecked('#ps-place-account'), true);
+
+        // The other device shows the new state once somebody looks at it again.
+        await other.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+        await says(other, 'den neuesten Stand');
+        assert.equal(await other.inputValue('#ps-field-task'), `${SECRET} angekommen`);
+
+        // With an older state it neither deletes nor overwrites a newer one.
+        const saved = page => page.waitForResponse(response => response.request().method() === 'PUT' && response.ok());
+        await Promise.all([saved(user), fill(user, {task: `${SECRET} neuer`})]);
+        await other.click('#ps-place-none');
+        await says(other, 'nicht gelöscht');
+        assert.equal(await other.isChecked('#ps-place-none'), true);
+        await other.locator('.ps-stored button', {hasText: 'Öffnen'}).click();
+        await answer(other, 'Ersetzen');
+        await says(other, 'Projekt geöffnet');
+        assert.equal(await other.inputValue('#ps-field-task'), `${SECRET} neuer`);
+        await Promise.all([saved(user), fill(user, {task: `${SECRET} am neuesten`})]);
         await fill(other, {task: 'veraltet'});
         await says(other, 'auf einem anderen Gerät');
         assert.equal(await other.isChecked('#ps-place-none'), true);
         // Browsers report the refusal themselves.
-        other.problems = other.problems.filter(text => !/409/.test(text));
+        [user, other].forEach(device => { device.problems = device.problems.filter(text => !/409/.test(text)); });
 
         // Back to this device, and out of the account.
         // (This page still knows the password of the device.)

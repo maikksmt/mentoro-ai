@@ -308,9 +308,12 @@
             {% blocktrans %}
                 Projects in the account are transmitted over an encrypted connection and stored encrypted in the
                 database. Other users cannot open them, and our administration pages do not show them. The key is on our
-                server, so it is technically possible for MentoroAI to decrypt them. You can exclude this with an extra
-                password: your browser then encrypts the projects before sending them. We do not receive this password and
-                cannot restore it, so the projects are lost if you forget it. Please do not store confidential data or
+                server, so it is technically possible for MentoroAI to decrypt them. With an extra password, your browser
+                encrypts the projects before sending them, and we cannot read what is stored. We still see how many projects
+                there are, their size and the time of the last change, and we store technical data that lets your browser
+                check the password. We do not receive the password itself and cannot restore it, so the projects are lost if
+                you forget it. The encryption runs in your browser with program code from our website. It therefore does not
+                protect against a manipulated website or a compromised device. Please do not store confidential data or
                 personal data of other people without this protection.
             {% endblocktrans %}
         </p>

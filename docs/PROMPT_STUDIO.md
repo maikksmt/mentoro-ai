@@ -83,7 +83,7 @@ the owner on 29 December 2026, together with the optional extra password.
 
 | | Signing in only | With an extra password |
 |---|---|---|
-| Who can open a project | the user; technically also whoever controls the server | only who knows the password |
+| Who can read what is stored | the user; technically also whoever controls the server | only who knows the password |
 | A copy of the database alone | reveals no name and no text | the same |
 | Password of the account forgotten | reset it, nothing is lost | the same |
 | Extra password forgotten | - | the projects are lost, "Delete everything in the account" starts anew |
@@ -96,26 +96,91 @@ the owner on 29 December 2026, together with the optional extra password.
   the password, and from then on refuses readable text. Existing projects are sealed one after the
   other; if that is interrupted, the page says how many are left and continues.
 - **Limits**: 100 projects, 2 MB each, 20 MB per account (`account.py`).
-- **Several devices**: a save names the revision it is based on. If another device was
-  quicker, nothing is overwritten, and the state here can be stored as a copy.
-- **No connection**: the page keeps trying and asks before leaving.
+- **Several devices**: saving and deleting name the revision they are based on. If
+  another device was quicker, nothing is overwritten or deleted, and the state here can
+  be stored as a copy. A page without changes of its own takes over the newer state when
+  somebody returns to it. "Delete everything" and switching off mean everything, whatever
+  its revision.
+- **No connection**: the page keeps trying and asks before leaving. The browser chooses
+  the name of each revision. If a save arrived but its answer was lost, the page therefore
+  recognises its own state.
+- **Setting or removing the extra password** goes project by project and keeps the
+  revisions, so it can be interrupted and continued, and other open pages stay current.
 - **Deleting**: one, all, by switching off, or with the user. All of it is final.
 
-What it does not cover: a hostile script on another page of the site runs with the
-session of the user and could fetch projects that have no extra password. That is the
-reason why projects on the device are encrypted, and it is a further reason to
-offer the password here.
+What it does not cover:
 
-**Setting it up.** Without a key the function does not exist for anybody.
+- A hostile script on another page of the site runs with the session of the user and
+  could fetch projects that have no extra password. That is the reason why projects on
+  the device are encrypted, and it is a further reason to offer the password here.
+- The encryption with the extra password runs in code that this server delivers. It
+  protects what is stored, also against somebody who copies database and keys. It does not
+  protect against a server that delivers changed code, nor against a compromised device.
+  Do not promise more than that in texts.
+- Number, size and time of the projects are visible in the database.
 
-1. `python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"`
-2. Put the result into `.env` as `DJANGO_PROMPT_STORAGE_KEYS=...` and restart the
-   application. `manage.py check` reports a key that cannot be used.
-3. **Keep a copy of the key outside the server, separate from the backups of the
-   database.** Without it nobody can open the projects again, not even from a backup.
+### Operating the storage in the account
 
-To change the key, put the new one in front, separated by a comma. New saves use the
-first; keep the old one as long as projects exist that were stored with it.
+Everything here is done by the owner on the server. Without a key the function does not
+exist for anybody, so the release itself needs no preparation.
+
+**Setting it up**
+
+1. Create a key, best on your own computer:
+   `python3 -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"`
+2. **Keep it outside the server first**, for example in a password manager, separate from
+   the backups of the database. Whoever has both can read projects without an extra
+   password. Whoever has only the backup can never read any of them, and neither can you.
+3. Put it into `.env` as `DJANGO_PROMPT_STORAGE_KEYS=...`. The file must be readable only
+   for the user of the application (`chmod 600`). The key belongs in no repository, chat or
+   ticket.
+4. `python manage.py check` reports a key that cannot be used, without showing it.
+5. Restart the application. The account page now offers "Prompts in your account".
+6. The web server must accept requests of 2 MB for `/<language>/prompt-studio/account/`
+   (nginx: `client_max_body_size`). A lower limit does no damage; the page then says that
+   the project is too large.
+
+**Changing the key**: once a year, when somebody with access leaves, or at once if the key
+may be known to others.
+
+1. Make a backup of the database and create a new key as above.
+2. Put the new key in front, separated by a comma: `DJANGO_PROMPT_STORAGE_KEYS=new,old`.
+   Check and restart. New saves use the first key; every listed key can open.
+3. `python manage.py reencrypt_prompt_projects` only counts and writes nothing.
+4. `python manage.py reencrypt_prompt_projects --apply` encrypts older projects with the
+   first key. It can run while the site is in use and be repeated after an interruption.
+   Texts, revisions and dates stay. Projects with an extra password stay sealed; only the
+   outer encryption is renewed.
+5. Run it once more without `--apply`. Only if it says that older keys are no longer needed,
+   remove the old key from `.env` and restart.
+6. Keep the old key outside the server as long as backups from before exist. Note which
+   key belongs to which period.
+
+A new key does not help against somebody who already has a copy of the database and the
+old key.
+
+**Restoring a backup of the database**
+
+1. Before opening the site, put into `.env` all keys that were in use up to the time of the
+   backup, the current one in front.
+2. After restoring, run `reencrypt_prompt_projects` without `--apply`. "Not readable with
+   any configured key: 0" means that every project can be opened. Otherwise a key is missing.
+3. Projects that users deleted after the backup are back. Pages that are still open meet a
+   conflict instead of overwriting; their state can be stored as a copy.
+
+**If something is wrong with the keys**
+
+| Situation | What happens | What to do |
+|---|---|---|
+| No key | The function is hidden. Projects stay in the database; their users see that on the account page and can delete them. | enter the key, restart |
+| A key has the wrong form | The same, for all keys in the list. The log and `check` say so. Everything else works. | correct it, restart |
+| A valid key is missing | Projects encrypted with it appear as damaged. Nothing is overwritten. | add it to the list, restart |
+| The key is lost | These projects cannot be opened by anybody. | inform the users; they can delete them |
+
+**Switching the function off for everybody**: make sure the key is stored outside the
+server, remove `DJANGO_PROMPT_STORAGE_KEYS` from `.env` and restart. Nothing is deleted;
+with the same key everything is back. Do not delete rows, and do not reverse the migration
+`0001_account_storage`: it removes every project.
 
 ### Storing, deleting and several tabs
 
@@ -126,6 +191,8 @@ first; keep the old one as long as projects exist that were stored with it.
   open. That tab keeps the text on the screen and says that it is no longer stored.
 - If two tabs changed the same project, the second one stores its state as a copy
   instead of overwriting the first.
+- Deleting concerns the state a tab has open or its list shows. A newer one from
+  another tab stays, and a message says so.
 - Data that cannot be read is neither used nor overwritten; it can be deleted.
 - Without storage or Web Crypto, everything except storing works.
 

@@ -18,7 +18,8 @@ function server() {
         if (state.broken) return state.broken({ url, method });
         assert.equal(headers['X-CSRFToken'], 'token');
         assert.ok(url.startsWith('/account/'));
-        const path = url.slice('/account/'.length);
+        const { pathname, searchParams } = new URL(url, 'http://localhost');
+        const path = pathname.slice('/account/'.length);
         const data = body && JSON.parse(body);
         state.sent.push(`${method} ${path} ${body ?? ''}`);
         if (path === 'lock/') {
@@ -45,23 +46,36 @@ function server() {
         const id = path.slice(0, -1);
         const known = state.projects.get(id);
         if (method === 'DELETE') {
+            if (known && known.revision !== searchParams.get('revision')) return refuse(409, 'conflict');
             state.projects.delete(id);
             return answer(204);
         }
         if (method === 'GET') return known ? answer(200, known) : refuse(404, 'deleted');
-        const { previous, again, unprotected, content } = data;
+        const { previous, revision, again, unprotected, content } = data;
         const lock = content.lock ?? null;
         if (lock !== (state.lock?.id ?? null) && !(lock === null && unprotected)) return refuse(409, 'locked');
         if (!known && previous && !again) return refuse(409, 'deleted');
         if (known && known.revision !== previous) return refuse(409, 'conflict');
-        const revision = crypto.randomUUID();
         state.projects.set(id, { revision, content });
         return answer(200, { revision });
     };
     return state;
 }
 
-const page = (state) => createAccountStorage({ url: '/account/', token: 'token' }, { request: state.request, iterations: 100_000 });
+/** The next request that fits reaches the server, but its answer is lost. */
+function loseAnswer(state, method, path = '', { also = () => false } = {}) {
+    const { request } = state;
+    let lost = false;
+    state.request = async (url, options) => {
+        if (lost && also()) throw new TypeError('network');
+        const answer = await request(url, options);
+        if (lost || options.method !== method || !url.includes(path)) return answer;
+        lost = true;
+        throw new TypeError('network');
+    };
+}
+
+const page = (state) => createAccountStorage({ url: '/account/', token: 'token' }, { request: (...args) => state.request(...args), iterations: 100_000 });
 async function opened(state) {
     const storage = page(state);
     await storage.refresh();
@@ -189,4 +203,98 @@ test('a weak or broken lock is refused', async () => {
     await (await opened(state)).protect(PASSWORD);
     state.lock.iterations = 1;
     assert.deepEqual(await (await opened(state)).unlock(PASSWORD), refusal('damaged'));
+});
+
+test('an old state does not delete a newer one', async () => {
+    const state = server();
+    const [first, second] = [await opened(state), await opened(state)];
+    const current = createProject({ name: 'A' });
+    await first.save(current);
+    await second.load(current.id);
+    await second.save({ ...current, name: 'newer' });
+    assert.deepEqual(await first.remove(current.id), refusal('conflict'));
+    assert.equal(state.projects.get(current.id).content.project.name, 'newer');
+    // The list has been read again. Who deletes the state it shows now gets what they asked for.
+    assert.equal(first.view.projects[0].name, 'newer');
+    assert.ok((await first.remove(current.id, first.view.projects[0].revision)).ok);
+    assert.equal(state.projects.size, 0);
+    assert.ok((await second.remove(current.id)).ok, 'gone is gone, whoever did it');
+});
+
+test('a save whose answer was lost is no conflict with itself', async () => {
+    const state = server();
+    const storage = await opened(state);
+    const current = createProject({ name: 'A' });
+    for (const name of ['new', 'changed']) {
+        loseAnswer(state, 'PUT');
+        assert.deepEqual(await storage.save({ ...current, name }), refusal('offline'));
+        assert.deepEqual(await storage.save({ ...current, name: `${name}, more` }), { ok: true });
+        assert.equal(state.projects.get(current.id).content.project.name, `${name}, more`);
+    }
+    // What another device stored after the lost answer still counts.
+    loseAnswer(state, 'PUT');
+    await storage.save({ ...current, name: 'lost' });
+    const other = await opened(state);
+    await other.load(current.id);
+    await other.save({ ...current, name: 'other device' });
+    assert.deepEqual(await storage.save({ ...current, name: 'late' }), refusal('conflict'));
+    assert.equal(state.projects.get(current.id).content.project.name, 'other device');
+});
+
+test('setting or removing the password does not make other open pages outdated', async () => {
+    const state = server();
+    const [first, second] = [await opened(state), await opened(state)];
+    const current = createProject({ name: 'A' });
+    await first.save(current);
+    await second.load(current.id);
+    await first.protect(PASSWORD);
+    assert.deepEqual(await second.save({ ...current, name: 'B' }), refusal('locked'));
+    await second.unlock(PASSWORD);
+    assert.deepEqual(await second.save({ ...current, name: 'B' }), { ok: true });
+    await first.load(current.id);
+    await second.unprotect();
+    // The page is told, instead of storing readable text without a word.
+    assert.deepEqual(await first.save({ ...current, name: 'C' }), refusal('relocked'));
+    assert.deepEqual(await first.save({ ...current, name: 'C' }, { again: true }), { ok: true });
+});
+
+test('a password whose answer was lost is found again', async () => {
+    const state = server();
+    await (await opened(state)).save(createProject({ name: SECRET }));
+    const storage = await opened(state);
+    loseAnswer(state, 'PUT', 'lock/');
+    assert.deepEqual(await storage.protect(PASSWORD), { ok: true });
+    assert.deepEqual([storage.view.state, storage.view.locked, storage.view.unprotected], ['open', true, 0]);
+
+    const second = server();
+    await (await opened(second)).save(createProject({ name: SECRET }));
+    const cut = await opened(second);
+    let down = true;
+    loseAnswer(second, 'PUT', 'lock/', { also: () => down });
+    assert.deepEqual(await cut.protect(PASSWORD), refusal('unsure'));
+    down = false;
+    assert.deepEqual(await cut.protect(`${PASSWORD}!`), refusal('locked'), 'another password must not look as if it counted');
+    assert.deepEqual(await cut.protect(PASSWORD), { ok: true });
+    assert.ok(![...second.projects.values()].some(({ content }) => JSON.stringify(content).includes(SECRET)));
+
+    loseAnswer(second, 'DELETE', 'lock/');
+    assert.deepEqual(await cut.unprotect(), { ok: true });
+    assert.equal(second.lock, null);
+});
+
+test('a newer state can be looked at without taking it over', async () => {
+    const state = server();
+    const [first, second] = [await opened(state), await opened(state)];
+    const current = createProject({ name: 'A' });
+    await first.save(current);
+    assert.equal(first.isOutdated(current.id), false);
+    await second.load(current.id);
+    await second.save({ ...current, name: 'newer' });
+    await first.refresh();
+    assert.equal(first.isOutdated(current.id), true);
+    const { project: newer, accept } = await first.peek(current.id);
+    assert.equal(newer.name, 'newer');
+    assert.deepEqual(await first.save({ ...current, name: 'B' }), refusal('conflict'));
+    accept();
+    assert.ok((await first.save({ ...newer, name: 'B' })).ok);
 });

@@ -90,9 +90,9 @@ export function createStorage(backend = () => globalThis.localStorage, {
             next.set(entry.id, { revision: entry.revision, head });
         }
         heads = next;
-        const projects = [...next].map(([id, { head }]) => (head
-            ? { id, name: String(head.name ?? ''), mode: head.mode === 'improve' ? 'improve' : 'create', updated: String(head.updated ?? '') }
-            : { id, name: '', mode: 'create', updated: '', damaged: true }));
+        const projects = [...next].map(([id, { head, revision }]) => (head
+            ? { id, revision, name: String(head.name ?? ''), mode: head.mode === 'improve' ? 'improve' : 'create', updated: String(head.updated ?? '') }
+            : { id, revision, name: '', mode: 'create', updated: '', damaged: true }));
         view = { state: 'open', count: projects.length, projects: projects.sort((one, other) => other.updated.localeCompare(one.updated)) };
     }
 
@@ -195,11 +195,20 @@ export function createStorage(backend = () => globalThis.localStorage, {
             });
         },
 
-        /** `{ ok }` only when the project is really gone. */
-        remove(id) {
+        /**
+         * `{ ok }` only when the project is really gone. Deletes the state this
+         * tab has open, or the `revision` its list shows; a newer one stays (conflict).
+         */
+        remove(id, revision = undefined) {
             return exclusive(async () => {
                 const vault = read();
                 if (vault === false) return { ok: false, reason: 'damaged' };
+                const known = revision ?? seen.get(id);
+                const entry = vault && vault.projects.find((candidate) => candidate.id === id);
+                if (entry && known && entry.revision !== known) {
+                    await look();
+                    return { ok: false, reason: 'conflict' };
+                }
                 if (vault) write(vault, vault.projects.filter((entry) => entry.id !== id));
                 const gone = !(read() || { projects: [] }).projects.some((entry) => entry.id === id);
                 await look();

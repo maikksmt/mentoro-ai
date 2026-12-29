@@ -73,12 +73,12 @@ export function createFilesPanel(app, container) {
 
     function projectList(place, projects) {
         const format = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' });
-        return h('ul', { class: 'ps-stored' }, projects.map(({ id, name, updated, mode, damaged }) => {
+        return h('ul', { class: 'ps-stored' }, projects.map(({ id, revision, name, updated, mode, damaged }) => {
             const title = damaged ? gettext('Damaged project') : name || gettext('Without a name');
             const date = Number.isNaN(Date.parse(updated)) ? '' : format.format(new Date(updated));
             const area = mode === 'improve' ? gettext('Improve') : gettext('Create');
             let open = null;
-            if (app.isOpen(id)) open = h('span', { class: 'field-help' }, gettext('open'));
+            if (app.isOpen(id, place)) open = h('span', { class: 'field-help' }, gettext('open'));
             else if (!damaged) {
                 open = button(gettext('Open'), () => app.openStored(id, place),
                     { style: 'btn-outline btn-sm', 'aria-label': fill(gettext('Open "{name}"'), { name: title }) });
@@ -90,7 +90,7 @@ export function createFilesPanel(app, container) {
                     iconButton(fill(gettext('Delete "{name}"'), { name: title }), 'trash', async () => {
                         const answer = await app.ask(fill(gettext('Delete "{name}"?'), { name: title }), PLACES[place].deleteAsk(),
                             [{ key: 'delete', label: gettext('Delete'), style: 'btn-error' }]);
-                        if (answer) await app.forgetStored(id, place);
+                        if (answer) await app.forgetStored(id, place, revision);
                     })));
         }));
     }
@@ -130,12 +130,12 @@ export function createFilesPanel(app, container) {
         const protection = locked ? [
             h('p', { class: 'field-help' }, unprotected
                 ? fill(ngettext('{count} project is not protected with your extra password yet.', '{count} projects are not protected with your extra password yet.', unprotected), { count: unprotected })
-                : gettext('Protected with your extra password. MentoroAI cannot read these projects.')),
+                : gettext('Protected with your extra password. MentoroAI stores only what your browser has encrypted.')),
             h('div', { class: 'ps-inline' },
                 unprotected ? button(gettext('Protect the rest'), () => app.protectRest(), { style: 'btn-outline btn-sm', id: 'ps-protect-rest' }) : null,
                 button(gettext('Remove extra password'), () => app.unprotectAccount(), { style: 'btn-ghost btn-sm', id: 'ps-unprotect' })),
         ] : [
-            h('p', { class: 'field-help' }, gettext('Only you see these projects after signing in. They are stored encrypted, but MentoroAI holds the key. With an extra password only you can open them.')),
+            h('p', { class: 'field-help' }, gettext('Only you see these projects after signing in. They are stored encrypted, but MentoroAI holds the key. With an extra password, your browser encrypts them before they are sent.')),
             h('div', { class: 'ps-inline' }, button(gettext('Add an extra password'), () => app.protectAccount(), { style: 'btn-outline btn-sm', id: 'ps-protect' })),
         ];
         return h('div', {}, heading,

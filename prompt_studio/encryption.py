@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import base64
 import binascii
+import logging
 import os
 import zlib
 
@@ -21,6 +22,8 @@ from django.core.exceptions import ImproperlyConfigured
 
 KEY_BYTES = 32
 NONCE_BYTES = 12
+
+logger = logging.getLogger("django.prompt_studio")
 
 
 class Undecipherable(Exception):
@@ -43,7 +46,12 @@ def storage_keys() -> tuple[bytes, ...]:
 
 
 def is_available() -> bool:
-    return bool(storage_keys())
+    """An unusable key switches the function off. The rest of the page does not depend on it."""
+    try:
+        return bool(storage_keys())
+    except ImproperlyConfigured as error:
+        logger.error("%s Projects in accounts are switched off until this is corrected.", error)
+        return False
 
 
 def encrypt(text: str, place: str) -> bytes:
@@ -52,12 +60,17 @@ def encrypt(text: str, place: str) -> bytes:
     return nonce + AESGCM(storage_keys()[0]).encrypt(nonce, zlib.compress(text.encode()), place.encode())
 
 
-def decrypt(data: bytes, place: str) -> str:
+def decrypt_with(data: bytes, place: str) -> tuple[str, int]:
+    """The text and the position of the key that opened it. 0 is the key in use."""
     data = bytes(data)
-    for key in storage_keys():
+    for position, key in enumerate(storage_keys()):
         try:
             packed = AESGCM(key).decrypt(data[:NONCE_BYTES], data[NONCE_BYTES:], place.encode())
         except (InvalidTag, ValueError):
             continue
-        return zlib.decompress(packed).decode()
+        return zlib.decompress(packed).decode(), position
     raise Undecipherable
+
+
+def decrypt(data: bytes, place: str) -> str:
+    return decrypt_with(data, place)[0]

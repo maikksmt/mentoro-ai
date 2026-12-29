@@ -25,6 +25,8 @@ const ACCOUNT_PROBLEMS = {
     signedout: () => gettext('You are no longer signed in here. Your state is not stored in your account. Store it on this device or download it, then sign in and reload the page.'),
     off: () => gettext('Storage in your account is switched off. Your state here is not stored in it.'),
     offline: () => gettext('Your account cannot be reached at the moment. Try again later.'),
+    relocked: () => gettext('The extra password was removed or replaced on another device. Your state here is not stored. Choose again where to store it.'),
+    unsure: () => gettext('The connection broke, so it is not certain whether the password is set. Try again with the same password. If you are asked for the extra password later, it is this one.'),
 };
 
 export const problemOf = (reason, place) => (place === 'account'
@@ -38,6 +40,7 @@ export const PLACES = {
         removed: () => gettext('Removed from this device. The project stays open here.'),
         deleted: () => gettext('Deleted from this device.'),
         stuck: () => gettext('It could not be deleted and is still on this device. Try again, or delete the website data in the settings of your browser.'),
+        newer: () => gettext('A newer state from another tab was not deleted. It is in the list under "Stored on this device".'),
         leave: () => gettext('Store on this device and leave'),
         count: (count) => fill(ngettext('{count} project is stored on this device.', '{count} projects are stored on this device.', count), { count }),
         clear: () => gettext('Delete everything stored'),
@@ -50,7 +53,8 @@ export const PLACES = {
         stored: () => gettext('Stored in your account. Changes are stored as well.'),
         removed: () => gettext('Removed from your account. The project stays open here.'),
         deleted: () => gettext('Deleted from your account.'),
-        stuck: () => gettext('It could not be deleted and is still in your account. Try again later.'),
+        stuck: () => gettext('Your account did not confirm the deletion, so the project may still be there. Try again later.'),
+        newer: () => gettext('A newer state from another device or tab was not deleted. It is in the list under "Stored in your account".'),
         leave: () => gettext('Store in my account and leave'),
         count: (count) => fill(ngettext('{count} project is stored in your account.', '{count} projects are stored in your account.', count), { count }),
         clear: () => gettext('Delete everything in the account'),
@@ -74,7 +78,7 @@ export const PASSWORD_TEXTS = {
     account: {
         create: () => ({
             title: gettext('Protect your account projects with an extra password'), ok: gettext('Set password'),
-            text: gettext('Your browser then encrypts the projects before sending them, so that MentoroAI cannot read them either. Do not use the password of your account. If you forget the extra password, the projects are lost: we cannot reset it.'),
+            text: gettext('Your browser then encrypts the projects before sending them, so that MentoroAI cannot read what is stored. Do not use the password of your account. If you forget the extra password, the projects are lost: we cannot reset it.'),
         }),
         unlock: () => ({
             title: gettext('Unlock the projects in your account'), ok: gettext('Unlock'),

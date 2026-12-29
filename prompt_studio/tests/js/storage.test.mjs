@@ -99,6 +99,20 @@ test('two tabs do not overwrite each other', async () => {
     assert.equal((await first.refresh()).projects[0].name, 'B');
 });
 
+test('an old state does not delete a newer one', async () => {
+    const backend = memoryStorage();
+    const [first, second] = [await opened(backend), tab(backend)];
+    const current = createProject({ name: 'A' });
+    await first.save(current);
+    await second.unlock(PASSWORD);
+    await second.load(current.id);
+    await second.save({ ...current, name: 'newer' });
+    assert.deepEqual(await first.remove(current.id), refusal('conflict'));
+    assert.deepEqual(first.view.projects.map(({ name }) => name), ['newer']);
+    assert.ok((await first.remove(current.id, first.view.projects[0].revision)).ok);
+    assert.equal(backend.data.size, 0);
+});
+
 test('what was deleted does not come back by itself', async () => {
     const backend = memoryStorage();
     const [first, second] = [await opened(backend), tab(backend)];

@@ -62,14 +62,18 @@
             </dl>
         </section>
 
-        {% if prompt_storage_available %}
+        {% if prompt_storage_available or prompt_storage %}
             <section id="prompt-storage" aria-labelledby="account-prompts-heading">
                 <h2 id="account-prompts-heading" class="account-heading">{% trans "Prompts in your account" %}</h2>
                 {% if prompt_storage %}
                     {% with count=prompt_storage.projects.count %}
                         <p class="form-page-text">{% blocktrans count count=count %}Storage in your account is switched on. {{ count }} project of the Prompt Studio is stored.{% plural %}Storage in your account is switched on. {{ count }} projects of the Prompt Studio are stored.{% endblocktrans %}</p>
                     {% endwith %}
-                    <p class="mt-4"><a href="{% url "prompt_studio:workspace" %}" class="btn btn-outline">{% trans "Open the Prompt Studio" %}</a></p>
+                    {% if prompt_storage_available %}
+                        <p class="mt-4"><a href="{% url "prompt_studio:workspace" %}" class="btn btn-outline">{% trans "Open the Prompt Studio" %}</a></p>
+                    {% else %}
+                        <p class="form-page-text">{% trans "Your projects cannot be opened at the moment. They are kept, and you can still delete them here." %}</p>
+                    {% endif %}
                     <form method="post" action="{% url "prompt_studio:account_settings" %}" class="mt-6 space-y-3">
                         {% csrf_token %}
                         <input type="hidden" name="action" value="disable">
@@ -78,7 +82,7 @@
                     </form>
                 {% else %}
                     <p class="form-page-text">{% trans "If you like, you can store your projects from the Prompt Studio in your account instead of only in one browser. You then find them on every device after signing in and need no extra password." %}</p>
-                    <p class="form-page-text">{% trans "This is voluntary, and you choose for each project where it is stored. The projects are sent to MentoroAI and stored encrypted. MentoroAI holds the key and could technically read them, unless you add an extra password in the Prompt Studio. You can switch the storage off at any time; all projects in the account are then deleted." %} <a href="{% url "legal:privacy" %}#prompt-studio" class="link">{% trans "Privacy policy" %}</a></p>
+                    <p class="form-page-text">{% trans "This is voluntary, and you choose for each project where it is stored. The projects are sent to MentoroAI and stored encrypted. MentoroAI holds the key and could technically read them. With an extra password in the Prompt Studio, what is stored is not readable for MentoroAI either. You can switch the storage off at any time; all projects in the account are then deleted." %} <a href="{% url "legal:privacy" %}#prompt-studio" class="link">{% trans "Privacy policy" %}</a></p>
                     <form method="post" action="{% url "prompt_studio:account_settings" %}" class="mt-4">
                         {% csrf_token %}
                         <input type="hidden" name="action" value="enable">
