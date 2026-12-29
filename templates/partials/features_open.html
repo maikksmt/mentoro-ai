@@ -20,6 +20,30 @@
                 </h3>
                 <ul class="mt-3 grid gap-4 sm:grid-cols-2">
                     <li>
+                        <h4 class="font-semibold">{% trans "Search results by topic" %}</h4>
+                        <p class="text-base-content/85">{% trans "Narrow results by category or tag as well, not only by type." %}</p>
+                    </li>
+                    <li>
+                        <h4 class="font-semibold">{% trans "Terms explained in the text" %}</h4>
+                        <p class="text-base-content/85">{% trans "Look up a glossary term without leaving the page you are reading." %}</p>
+                    </li>
+                    <li>
+                        <h4 class="font-semibold"><a href="{% url 'newsletter:subscribe' %}" class="link text-primary">{% trans "Subscribe to new content" %}</a></h4>
+                        <p class="text-base-content/85">{% trans "RSS and Atom feeds for new and updated guides, practical examples and prompts." %}</p>
+                    </li>
+                    <li>
+                        <h4 class="font-semibold">{% trans "Your reading view" %}</h4>
+                        <p class="text-base-content/85">{% trans "Read long texts compact or with more space between lines and paragraphs." %}</p>
+                    </li>
+                    <li>
+                        <h4 class="font-semibold">{% trans "Shorter loading times" %}</h4>
+                        <p class="text-base-content/85">{% trans "Images in texts come in the right size for your screen." %}</p>
+                    </li>
+                    <li>
+                        <h4 class="font-semibold">{% trans "Help when you are offline" %}</h4>
+                        <p class="text-base-content/85">{% trans "A helpful page instead of an error message when the connection is gone." %}</p>
+                    </li>
+                    <li>
                         <h4 class="font-semibold"><a href="{% url 'prompt_studio:workspace' %}" class="link text-primary">{% trans "Prompt Studio" %}</a></h4>
                         <p class="text-base-content/85">{% trans "Write, check and improve your own prompts, free and without an account." %}</p>
                     </li>
@@ -50,34 +74,8 @@
                 <h3 id="roadmap-planned" class="flex items-center gap-2 text-lg font-semibold">
                     {% heroicon_outline "map" size=22 class="text-primary" %}{% trans "Planned" %}
                 </h3>
-                <ul class="mt-3 grid gap-4 sm:grid-cols-2">
-                    <li>
-                        <h4 class="font-semibold">{% trans "Search results by topic" %}</h4>
-                        <p class="text-base-content/85">{% trans "Narrow results by category or tag as well, not only by type." %}</p>
-                    </li>
-                    <li>
-                        <h4 class="font-semibold">{% trans "Terms explained in the text" %}</h4>
-                        <p class="text-base-content/85">{% trans "Look up a glossary term without leaving the page you are reading." %}</p>
-                    </li>
-                    <li>
-                        <h4 class="font-semibold">{% trans "Subscribe to new content" %}</h4>
-                        <p class="text-base-content/85">{% trans "RSS and Atom feeds for new and updated guides, practical examples and prompts." %}</p>
-                    </li>
-                    <li>
-                        <h4 class="font-semibold">{% trans "Your reading view" %}</h4>
-                        <p class="text-base-content/85">{% trans "Read long texts compact or with more space between lines and paragraphs." %}</p>
-                    </li>
-                    <li>
-                        <h4 class="font-semibold">{% trans "Shorter loading times" %}</h4>
-                        <p class="text-base-content/85">{% trans "Images in texts come in the right size for your screen." %}</p>
-                    </li>
-                    <li>
-                        <h4 class="font-semibold">{% trans "Help when you are offline" %}</h4>
-                        <p class="text-base-content/85">{% trans "A helpful page instead of an error message when the connection is gone." %}</p>
-                    </li>
-                </ul>
                 <p class="mt-4 text-sm text-base-content/80">
-                    {% trans "The order is open and plans can change. Your feedback helps us decide what comes first." %}
+                    {% trans "We are deciding what comes next. Your feedback helps us with it." %}
                 </p>
             </section>
         </div>
