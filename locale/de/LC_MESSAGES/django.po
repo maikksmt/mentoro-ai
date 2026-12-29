@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 03:20+0100\n"
+"POT-Creation-Date: 2026-12-29 03:23+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5559,13 +5559,13 @@ msgstr ""
 
 #: templates/legal/cookie_policy.html:75
 msgid ""
-"So that you see a helpful page when your connection fails, your browser also"
-" keeps two help pages of MentoroAI (German and English) in its cache storage"
-" (\"mentoroai-offline-…\"). They are the same for everyone. Pages you visit,"
-" entries and personal data are not stored there."
+"So that you see a helpful page when your connection fails, your browser also "
+"keeps two help pages of MentoroAI (German and English) in its cache storage "
+"(\"mentoroai-offline-…\"). They are the same for everyone. Pages you visit, "
+"entries and personal data are not stored there."
 msgstr ""
-"Damit Sie bei einem Verbindungsausfall eine hilfreiche Seite sehen, hält Ihr"
-" Browser außerdem zwei Hilfeseiten von MentoroAI (Deutsch und Englisch) in "
+"Damit Sie bei einem Verbindungsausfall eine hilfreiche Seite sehen, hält Ihr "
+"Browser außerdem zwei Hilfeseiten von MentoroAI (Deutsch und Englisch) in "
 "seinem Cache-Speicher bereit („mentoroai-offline-…“). Sie sind für alle "
 "gleich. Besuchte Seiten, Eingaben und personenbezogene Daten werden dort "
 "nicht gespeichert."
@@ -7492,9 +7492,10 @@ msgid "Search results by topic"
 msgstr "Suchergebnisse nach Thema"
 
 #: templates/partials/features_open.html:56
-msgid "Narrow results by tags as well, not only by type."
+msgid "Narrow results by category or tag as well, not only by type."
 msgstr ""
-"Treffer auch nach Schlagwörtern eingrenzen, nicht nur nach Art des Inhalts."
+"Grenze Ergebnisse auch nach Kategorie oder Schlagwort ein, nicht nur nach "
+"Typ."
 
 #: templates/partials/features_open.html:59
 msgid "Terms explained in the text"
@@ -7511,35 +7512,40 @@ msgid "Subscribe to new content"
 msgstr "Neue Inhalte abonnieren"
 
 #: templates/partials/features_open.html:64
-msgid "RSS and Atom feeds for new and updated content."
-msgstr "RSS- und Atom-Feeds für neue und aktualisierte Inhalte."
+msgid ""
+"RSS and Atom feeds for new and updated guides, practical examples and "
+"prompts."
+msgstr ""
+"RSS- und Atom-Feeds für neue und aktualisierte Leitfäden, Praxisbeispiele "
+"und Prompts."
 
 #: templates/partials/features_open.html:67
 msgid "Your reading view"
 msgstr "Deine Leseansicht"
 
 #: templates/partials/features_open.html:68
-msgid "Choose between a compact and a more spacious layout."
-msgstr "Wähle zwischen einer kompakten und einer luftigeren Darstellung."
+msgid ""
+"Read long texts compact or with more space between lines and paragraphs."
+msgstr ""
+"Lies lange Texte kompakt oder mit mehr Platz zwischen Zeilen und Absätzen."
 
 #: templates/partials/features_open.html:71
 msgid "Shorter loading times"
 msgstr "Kürzere Ladezeiten"
 
 #: templates/partials/features_open.html:72
-msgid "Images in the right size for your screen and better caching."
-msgstr ""
-"Bilder in der passenden Größe für deinen Bildschirm und besseres "
-"Zwischenspeichern."
+msgid "Images in texts come in the right size for your screen."
+msgstr "Bilder in Texten kommen in der passenden Größe für deinen Bildschirm."
 
 #: templates/partials/features_open.html:75
 msgid "Help when you are offline"
 msgstr "Hilfe, wenn du offline bist"
 
 #: templates/partials/features_open.html:76
-msgid "A useful page instead of an error when the connection is gone."
+msgid ""
+"A helpful page instead of an error message when the connection is gone."
 msgstr ""
-"Eine nützliche Seite statt einer Fehlermeldung, wenn die Verbindung weg ist."
+"Eine hilfreiche Seite statt einer Fehlermeldung, wenn die Verbindung fehlt."
 
 #: templates/partials/features_open.html:80
 msgid ""
@@ -9562,6 +9568,9 @@ msgid ""
 msgstr ""
 "Praxisbeispiele für den Einsatz von KI: konkrete Aufgaben mit Eingabe, "
 "Ergebnis, Prüfung und Grenzen, für Alltag, Lernen und Beruf."
+
+#~ msgid "Choose between a compact and a more spacious layout."
+#~ msgstr "Wähle zwischen einer kompakten und einer luftigeren Darstellung."
 
 #~ msgid "Approved. Publish it whenever you like."
 #~ msgstr "Freigegeben. Veröffentliche, wann du möchtest."

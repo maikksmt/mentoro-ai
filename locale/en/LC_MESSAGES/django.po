@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 03:20+0100\n"
+"POT-Creation-Date: 2026-12-29 03:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6600,7 +6600,7 @@ msgid "Search results by topic"
 msgstr ""
 
 #: templates/partials/features_open.html:56
-msgid "Narrow results by tags as well, not only by type."
+msgid "Narrow results by category or tag as well, not only by type."
 msgstr ""
 
 #: templates/partials/features_open.html:59
@@ -6616,7 +6616,9 @@ msgid "Subscribe to new content"
 msgstr ""
 
 #: templates/partials/features_open.html:64
-msgid "RSS and Atom feeds for new and updated content."
+msgid ""
+"RSS and Atom feeds for new and updated guides, practical examples and "
+"prompts."
 msgstr ""
 
 #: templates/partials/features_open.html:67
@@ -6624,7 +6626,8 @@ msgid "Your reading view"
 msgstr ""
 
 #: templates/partials/features_open.html:68
-msgid "Choose between a compact and a more spacious layout."
+msgid ""
+"Read long texts compact or with more space between lines and paragraphs."
 msgstr ""
 
 #: templates/partials/features_open.html:71
@@ -6632,7 +6635,7 @@ msgid "Shorter loading times"
 msgstr ""
 
 #: templates/partials/features_open.html:72
-msgid "Images in the right size for your screen and better caching."
+msgid "Images in texts come in the right size for your screen."
 msgstr ""
 
 #: templates/partials/features_open.html:75
@@ -6640,7 +6643,7 @@ msgid "Help when you are offline"
 msgstr ""
 
 #: templates/partials/features_open.html:76
-msgid "A useful page instead of an error when the connection is gone."
+msgid "A helpful page instead of an error message when the connection is gone."
 msgstr ""
 
 #: templates/partials/features_open.html:80
