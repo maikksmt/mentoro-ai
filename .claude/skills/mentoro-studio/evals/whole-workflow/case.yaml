@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: whole-workflow
+expected_outcome: |
+  All four steps with their files, a review by somebody other than the author, and one entry in review.

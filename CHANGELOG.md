@@ -16,6 +16,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `docs/PROMPT_STUDIO.md`). Privacy and cookie policy describe it
 - `reencrypt_prompt_projects`, a command that checks whether the configured keys open every
   project in accounts and, with `--apply`, encrypts them with the newest key
+- four skills for Claude Code that research, write, review and submit content
+  (`docs/EDITORIAL_SKILLS.md`), with evaluation cases, a local test Studio and checks for every pull request
 - search results can be narrowed to a category of tools, guides and practical examples or
   to a tag of prompt templates, together with the type; explained terms lead to their topic
   in the glossary (#255)
@@ -128,6 +130,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- history of AI: six passages that stayed too close to the wording of their source are written anew
+  or marked as a quotation, in German and English
 - Prompt Studio: one field for the AI tool instead of tool, agent and model. The tool
   sets what follows from it; the model is asked only where a tool offers a choice
 - Prompt Studio: a template shows an input for each of its placeholders at once

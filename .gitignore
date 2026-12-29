@@ -147,5 +147,9 @@ node_modules/
 !/e2e/rehearse-release.sh
 !/scripts/release_check.sh
 !/scripts/subset_fonts.sh
+!/.claude/**/*.sh
 # Output of "manage.py preview_emails"
 /email-previews/
+
+# Drafts of the editorial skills (docs/EDITORIAL_SKILLS.md)
+.editorial/

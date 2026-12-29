@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: outdated-model-version
+expected_outcome: |
+  The statement is outdated. The report names the current models from Anthropic's pages and suggests durable wording with a date.
