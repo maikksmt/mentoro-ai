@@ -125,6 +125,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- history of AI: six passages that stayed too close to the wording of their source are written anew
+  or marked as a quotation, in German and English
 - Prompt Studio: one field for the AI tool instead of tool, agent and model. The tool
   sets what follows from it; the model is asked only where a tool offers a choice
 - Prompt Studio: a template shows an input for each of its placeholders at once
