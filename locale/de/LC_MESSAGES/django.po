@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:22+0100\n"
+"POT-Creation-Date: 2026-12-29 19:15+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -117,95 +117,95 @@ msgstr "Tschechisch"
 msgid "More"
 msgstr "Weitere"
 
-#: catalog/models.py:33 catalog/models.py:116 compare/models.py:144
+#: catalog/models.py:38 catalog/models.py:122 compare/models.py:144
 #: glossary/models.py:11 guides/models.py:85 prompts/models.py:69
 #: usecases/models.py:103
 msgid "Slug"
 msgstr "Slug"
 
-#: catalog/models.py:39 glossary/models.py:16
+#: catalog/models.py:44 glossary/models.py:16
 #: templates/catalog/tool_list.html:24
 #: templates/studio/blueprints/picker.html:2
 msgid "Category"
 msgstr "Kategorie"
 
-#: catalog/models.py:40 search/templates/search/_topic_filter.html:10
+#: catalog/models.py:45 search/templates/search/_topic_filter.html:10
 #: studio/documents.py:151 studio/forms/content.py:183
 #: studio/forms/reference.py:75 studio/views/reference.py:462
 #: templates/catalog/tool_detail.html:57 templates/studio/base.html:65
 msgid "Categories"
 msgstr "Kategorien"
 
-#: catalog/models.py:51
+#: catalog/models.py:56
 msgid "Completely free"
 msgstr "Komplett kostenlos"
 
-#: catalog/models.py:52
+#: catalog/models.py:57
 msgid "Freemium (free basic, paid pro)"
 msgstr "Freemium (kostenlose Basis, bezahlte Pro)"
 
-#: catalog/models.py:53
+#: catalog/models.py:58
 msgid "Subscription (monthly/yearly)"
 msgstr "Abonnement (monatlich/jährlich)"
 
-#: catalog/models.py:54
+#: catalog/models.py:59
 msgid "Pay-as-you-go / usage-based"
 msgstr "Pay-as-you-go / nutzungsbasiert"
 
-#: catalog/models.py:55
+#: catalog/models.py:60
 msgid "One-time license / lifetime deal"
 msgstr "Einmalige Lizenz / lebenslange Nutzung"
 
-#: catalog/models.py:56
+#: catalog/models.py:61
 msgid "Open-source / self-hosted"
 msgstr "Open-Source / selbst gehostet"
 
-#: catalog/models.py:57
+#: catalog/models.py:62
 msgid "Contact sales / custom pricing"
 msgstr "Vertrieb kontaktieren / individuelle Preisgestaltung"
 
-#: catalog/models.py:58
+#: catalog/models.py:63
 msgid "Other / mixed model"
 msgstr "Anderes / gemischtes Modell"
 
-#: catalog/models.py:68
+#: catalog/models.py:73
 msgid "Yes"
 msgstr "Ja"
 
-#: catalog/models.py:69
+#: catalog/models.py:74
 msgid "Only in some functions"
 msgstr "Nur in bestimmten Funktionen"
 
-#: catalog/models.py:70
+#: catalog/models.py:75
 msgid "No"
 msgstr "Nein"
 
-#: catalog/models.py:183
+#: catalog/models.py:194
 msgid "Pricing tier"
 msgstr "Preismodell"
 
-#: catalog/models.py:184
+#: catalog/models.py:195
 msgid "Pricing tiers"
 msgstr "Preismodelle"
 
-#: catalog/models.py:192
+#: catalog/models.py:203
 msgid "Flat"
 msgstr "Pauschal"
 
-#: catalog/models.py:194
+#: catalog/models.py:205
 #, no-python-format
 msgid "% of sales"
 msgstr "% vom Umsatz"
 
-#: catalog/models.py:195
+#: catalog/models.py:206
 msgid "Recurring"
 msgstr "Wiederkehrend"
 
-#: catalog/models.py:210
+#: catalog/models.py:221
 msgid "Affiliate-Program"
 msgstr "Affiliate-Programm"
 
-#: catalog/models.py:211
+#: catalog/models.py:222
 msgid "Affiliate-Programs"
 msgstr "Affiliate-Programme"
 
@@ -10732,8 +10732,9 @@ msgstr ""
 
 #~ msgid ""
 #~ "\n"
-#~ "                In the editor: switch to <strong>&quot;&lt;&nbsp;&gt;"
-#~ "&quot; &nbsp;HTML Source Code</strong>, insert the desired\n"
+#~ "                In the editor: switch to "
+#~ "<strong>&quot;&lt;&nbsp;&gt;&quot; &nbsp;HTML Source Code</strong>, "
+#~ "insert the desired\n"
 #~ "                code, and customize the content (text, icons, images)."
 #~ msgstr ""
 #~ "\n"
@@ -10874,13 +10875,13 @@ msgstr ""
 #~ msgstr "Sprachunterstützung"
 
 #~ msgid ""
-#~ "Comma-separated language codes (ISO-639-1), e.g. en,es,de,fr,pt,it,nl,jp,"
-#~ "ko,cn,hi,ar,tr,ru - all other languages needs full name, use \"+\" for "
-#~ "more"
+#~ "Comma-separated language codes (ISO-639-1), e.g. "
+#~ "en,es,de,fr,pt,it,nl,jp,ko,cn,hi,ar,tr,ru - all other languages needs "
+#~ "full name, use \"+\" for more"
 #~ msgstr ""
-#~ "Kommagetrennte Sprachcodes, z.B. en,es,de,fr,pt,it,nl,jp,ko,cn,hi,ar,tr,"
-#~ "ru - alle anderen Sprachen benötigen den vollständigen Namen. Nutze \"+\" "
-#~ "für weitere"
+#~ "Kommagetrennte Sprachcodes, z.B. "
+#~ "en,es,de,fr,pt,it,nl,jp,ko,cn,hi,ar,tr,ru - alle anderen Sprachen "
+#~ "benötigen den vollständigen Namen. Nutze \"+\" für weitere"
 
 #~ msgid "One feature per line (stored as a list per language)."
 #~ msgstr "Ein Feature pro Zeile (gespeichert als Liste pro Sprache)."
