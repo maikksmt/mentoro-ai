@@ -16,6 +16,35 @@
         window.klaro?.show(window.klaroConfig, true);
     });
 
+    // How much air a text has. The choice stays in this browser; where nothing may be
+    // stored it holds for the page. The head of base.html applies it on the next one.
+    const readingViews = document.querySelectorAll('.reading-switch input');
+    if (readingViews.length) {
+        const KEY = 'mentoroai-reading';
+        const root = document.documentElement;
+        const show = (view) => {
+            root.dataset.reading = view;
+            readingViews.forEach((input) => { input.checked = input.value === view; });
+        };
+        const showStored = () => {
+            try {
+                const stored = window.localStorage.getItem(KEY);
+                show([...readingViews].some((input) => input.value === stored) ? stored : 'standard');
+            } catch { /* not allowed: keep what is shown */ }
+        };
+        show(root.dataset.reading);
+        readingViews.forEach((input) => input.addEventListener('change', () => {
+            show(input.value);
+            try {
+                if (input.value === 'standard') window.localStorage.removeItem(KEY);
+                else window.localStorage.setItem(KEY, input.value);
+            } catch { /* not allowed: it holds for this page */ }
+        }));
+        // Changed in another tab, or on a page before going back to this one.
+        window.addEventListener('storage', ({key}) => { if (key === KEY || key === null) showStored(); });
+        window.addEventListener('pageshow', ({persisted}) => { if (persisted) showStored(); });
+    }
+
     // A table or code block wider than the text scrolls in its own frame, which
     // the keyboard has to be able to reach.
     const makeScrollable = (element) => {

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 03:00+0100\n"
+"POT-Creation-Date: 2026-12-29 03:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -205,7 +205,7 @@ msgid ""
 msgstr ""
 
 #: catalog/views.py:108 catalog/views.py:227 search/presentation.py:30
-#: search/templates/search/results.html:61 templates/base.html:192
+#: search/templates/search/results.html:61 templates/base.html:201
 #: templates/content/what-to-find.html:22
 #: templates/partials/_editorial_card.html:45
 #: templates/partials/_entry_cards.html:35 templates/partials/_nav_links.html:5
@@ -392,8 +392,8 @@ msgid ""
 "and AI agents, with a timeline, historical pictures, diagrams and sources."
 msgstr ""
 
-#: content/views/ai_history.py:70 templates/base.html:195
-#: templates/glossary/glossary_detail.html:43
+#: content/views/ai_history.py:70 templates/base.html:204
+#: templates/glossary/glossary_detail.html:44
 msgid "History of AI"
 msgstr ""
 
@@ -401,7 +401,7 @@ msgstr ""
 msgid "History of artificial intelligence"
 msgstr ""
 
-#: content/views/ai_history.py:120 templates/content/ai_history/page.html:26
+#: content/views/ai_history.py:120 templates/content/ai_history/page.html:27
 msgid "What this is about"
 msgstr ""
 
@@ -410,8 +410,8 @@ msgstr ""
 msgid "Timeline"
 msgstr ""
 
-#: content/views/ai_history.py:123 templates/content/ai_history/page.html:54
-#: templates/content/ai_history/page.html:64
+#: content/views/ai_history.py:123 templates/content/ai_history/page.html:55
+#: templates/content/ai_history/page.html:65
 msgid "What remains, what is open"
 msgstr ""
 
@@ -485,7 +485,7 @@ msgid ""
 "trademarks for MentoroAI."
 msgstr ""
 
-#: content/views/what_to_find.py:18 templates/base.html:222
+#: content/views/what_to_find.py:18 templates/base.html:231
 #: templates/partials/_entry_cards.html:8
 msgid "What can I find on MentoroAI?"
 msgstr ""
@@ -498,7 +498,7 @@ msgstr ""
 
 #: core/feeds.py:57 guides/models.py:99 search/presentation.py:31
 #: studio/content_types.py:39 studio/views/content.py:467
-#: templates/glossary/glossary_detail.html:41
+#: templates/glossary/glossary_detail.html:42
 #: templates/partials/_editorial_card.html:7
 msgid "Guide"
 msgstr ""
@@ -511,7 +511,7 @@ msgstr ""
 msgid "Prompt template"
 msgstr ""
 
-#: core/feeds.py:103 templates/base.html:42 templates/base.html:43
+#: core/feeds.py:103 templates/base.html:51 templates/base.html:52
 msgid "MentoroAI – new and updated content"
 msgstr ""
 
@@ -905,7 +905,7 @@ msgstr ""
 #: guides/models.py:100 guides/presentation.py:268 guides/views.py:109
 #: guides/views.py:197 search/presentation.py:31
 #: search/templates/search/results.html:59 studio/content_types.py:40
-#: templates/base.html:190 templates/content/ai_history/page.html:69
+#: templates/base.html:199 templates/content/ai_history/page.html:70
 #: templates/content/what-to-find.html:19 templates/guides/guide_list.html:6
 #: templates/partials/_entry_cards.html:13 templates/partials/_nav_links.html:3
 #: templates/studio/base.html:55
@@ -962,7 +962,7 @@ msgstr ""
 msgid "Reason (optional)"
 msgstr ""
 
-#: newsletter/views.py:25 templates/base.html:243
+#: newsletter/views.py:25 templates/base.html:252
 msgid "Newsletter"
 msgstr ""
 
@@ -1029,10 +1029,10 @@ msgstr ""
 
 #: prompts/models.py:81 prompts/views.py:145 search/presentation.py:32
 #: studio/content_types.py:50 studio/views/content.py:467
-#: templates/glossary/glossary_detail.html:41
+#: templates/glossary/glossary_detail.html:42
 #: templates/partials/_editorial_card.html:9
 #: templates/prompt_studio/workspace.html:91
-#: templates/prompts/prompt_detail.html:25
+#: templates/prompts/prompt_detail.html:26
 msgid "Prompt"
 msgstr ""
 
@@ -1064,14 +1064,14 @@ msgid "Tool"
 msgstr ""
 
 #: search/presentation.py:34 studio/content_types.py:61
-#: studio/views/content.py:467 templates/glossary/glossary_detail.html:41
+#: studio/views/content.py:467 templates/glossary/glossary_detail.html:42
 #: templates/partials/_editorial_card.html:11 usecases/models.py:115
 #: usecases/views.py:200
 msgid "Practical Example"
 msgstr ""
 
 #: search/presentation.py:34 search/templates/search/results.html:62
-#: studio/content_types.py:62 templates/base.html:193
+#: studio/content_types.py:62 templates/base.html:202
 #: templates/content/what-to-find.html:21
 #: templates/partials/_entry_cards.html:46 templates/partials/_nav_links.html:6
 #: templates/studio/base.html:57 templates/usecases/list.html:7
@@ -1130,7 +1130,7 @@ msgid "What are you looking for?"
 msgstr ""
 
 #: search/templates/search/results.html:23 templates/404.html:27
-#: templates/base.html:142 templates/catalog/tool_list.html:11
+#: templates/base.html:151 templates/catalog/tool_list.html:11
 #: templates/catalog/tool_list.html:44 templates/content/home.html:22
 #: templates/glossary/glossary_list.html:29
 #: templates/studio/content/list.html:14 templates/studio/media/library.html:9
@@ -1175,17 +1175,17 @@ msgstr ""
 msgid "Or browse a section"
 msgstr ""
 
-#: search/templates/search/results.html:60 templates/base.html:191
-#: templates/content/ai_history/page.html:69
+#: search/templates/search/results.html:60 templates/base.html:200
+#: templates/content/ai_history/page.html:70
 #: templates/content/what-to-find.html:20
-#: templates/legal/privacy_policy.html:279
+#: templates/legal/privacy_policy.html:280
 #: templates/partials/_entry_cards.html:24 templates/partials/_nav_links.html:4
 #: templates/partials/features_open.html:23
 msgid "Prompt Studio"
 msgstr ""
 
 #: search/templates/search/results.html:63 studio/views/reference.py:516
-#: templates/base.html:194 templates/content/ai_history/page.html:69
+#: templates/base.html:203 templates/content/ai_history/page.html:70
 #: templates/content/what-to-find.html:18
 #: templates/partials/_entry_cards.html:57 templates/partials/_nav_links.html:7
 #: templates/studio/base.html:67
@@ -3149,104 +3149,104 @@ msgstr ""
 msgid "Manage e-mail addresses"
 msgstr ""
 
-#: templates/base.html:37 templates/partials/copy_block.html:3
+#: templates/base.html:46 templates/partials/copy_block.html:3
 msgid "Copy"
 msgstr ""
 
-#: templates/base.html:37 templates/partials/copy_block.html:4
+#: templates/base.html:46 templates/partials/copy_block.html:4
 msgid "Copied"
 msgstr ""
 
-#: templates/base.html:37 templates/partials/copy_block.html:5
+#: templates/base.html:46 templates/partials/copy_block.html:5
 msgid "Error"
 msgstr ""
 
-#: templates/base.html:38
+#: templates/base.html:47
 msgid "Scrollable content"
 msgstr ""
 
-#: templates/base.html:99 templates/studio/base.html:18
+#: templates/base.html:108 templates/studio/base.html:18
 msgid "Skip to main content"
 msgstr ""
 
-#: templates/base.html:108
+#: templates/base.html:117
 msgid "Mobile menu"
 msgstr ""
 
-#: templates/base.html:117
+#: templates/base.html:126
 msgid "Light colours"
 msgstr ""
 
-#: templates/base.html:126
+#: templates/base.html:135
 msgid "Main navigation"
 msgstr ""
 
-#: templates/base.html:151
+#: templates/base.html:160
 msgid "Toggle theme"
 msgstr ""
 
-#: templates/base.html:171
+#: templates/base.html:180
 msgid "Preview of the saved draft. Visitors cannot see this page."
 msgstr ""
 
-#: templates/base.html:172
+#: templates/base.html:181
 msgid "Back to the editor"
 msgstr ""
 
-#: templates/base.html:188
+#: templates/base.html:197
 msgid "Explore"
 msgstr ""
 
-#: templates/base.html:202
+#: templates/base.html:211
 msgid "Browse categories"
 msgstr ""
 
-#: templates/base.html:213 templates/partials/_editorial_card.html:18
+#: templates/base.html:222 templates/partials/_editorial_card.html:18
 msgid "Start here"
 msgstr ""
 
-#: templates/base.html:223 templates/content/about.html:7
+#: templates/base.html:232 templates/content/about.html:7
 msgid "About MentoroAI"
 msgstr ""
 
-#: templates/base.html:229
+#: templates/base.html:238
 msgid "Legal"
 msgstr ""
 
-#: templates/base.html:231
+#: templates/base.html:240
 msgid "Legal notice"
 msgstr ""
 
-#: templates/base.html:232 templates/base.html:258
+#: templates/base.html:241 templates/base.html:267
 #: templates/prompt_studio/workspace.html:111
 msgid "Privacy policy"
 msgstr ""
 
-#: templates/base.html:234
+#: templates/base.html:243
 msgid "Cookie-Settings"
 msgstr ""
 
-#: templates/base.html:235 templates/legal/terms_of_use.html:6
+#: templates/base.html:244 templates/legal/terms_of_use.html:6
 msgid "Terms of Use"
 msgstr ""
 
-#: templates/base.html:236 templates/partials/_seo_meta.html:25
+#: templates/base.html:245 templates/partials/_seo_meta.html:25
 msgid "Copyright"
 msgstr ""
 
-#: templates/base.html:244
+#: templates/base.html:253
 msgid "RSS feed"
 msgstr ""
 
-#: templates/base.html:245
+#: templates/base.html:254
 msgid "Atom feed"
 msgstr ""
 
-#: templates/base.html:248
+#: templates/base.html:257
 msgid "MentoroAI on GitHub"
 msgstr ""
 
-#: templates/base.html:254
+#: templates/base.html:263
 msgid ""
 "\n"
 "                    We only use your data to run MentoroAI and improve our "
@@ -3254,12 +3254,12 @@ msgid ""
 "                "
 msgstr ""
 
-#: templates/base.html:264
+#: templates/base.html:273
 #, python-format
 msgid "Made with %(heart)s for coding"
 msgstr ""
 
-#: templates/base.html:283 templates/partials/features_open.html:91
+#: templates/base.html:292 templates/partials/features_open.html:91
 #: templates/partials/features_open.html:96
 #: templates/studio/partials/dialogs.html:11
 #: templates/studio/partials/dialogs.html:18
@@ -4281,27 +4281,27 @@ msgstr ""
 msgid "Go to the timeline"
 msgstr ""
 
-#: templates/content/ai_history/page.html:36
+#: templates/content/ai_history/page.html:37
 msgid "Chapter"
 msgstr ""
 
-#: templates/content/ai_history/page.html:45
+#: templates/content/ai_history/page.html:46
 msgid "In the glossary:"
 msgstr ""
 
-#: templates/content/ai_history/page.html:48
+#: templates/content/ai_history/page.html:49
 msgid "Matching guides:"
 msgstr ""
 
-#: templates/content/ai_history/page.html:52
+#: templates/content/ai_history/page.html:53
 msgid "Next chapter:"
 msgstr ""
 
-#: templates/content/ai_history/page.html:56
+#: templates/content/ai_history/page.html:57
 msgid "Back to the timeline"
 msgstr ""
 
-#: templates/content/ai_history/page.html:69
+#: templates/content/ai_history/page.html:70
 msgid "Continue on MentoroAI:"
 msgstr ""
 
@@ -4898,11 +4898,11 @@ msgstr ""
 msgid "Back to Glossary"
 msgstr ""
 
-#: templates/glossary/glossary_detail.html:29
+#: templates/glossary/glossary_detail.html:30
 msgid "Related terms"
 msgstr ""
 
-#: templates/glossary/glossary_detail.html:39
+#: templates/glossary/glossary_detail.html:40
 msgid "More about this on MentoroAI"
 msgstr ""
 
@@ -4919,21 +4919,21 @@ msgstr ""
 msgid "Search term..."
 msgstr ""
 
-#: templates/guides/guide_detail.html:48
+#: templates/guides/guide_detail.html:49
 msgid "Suitable AI tools"
 msgstr ""
 
-#: templates/guides/guide_detail.html:51 templates/usecases/detail.html:46
+#: templates/guides/guide_detail.html:52 templates/usecases/detail.html:47
 #, python-format
 msgid "All tools: %(name)s"
 msgstr ""
 
-#: templates/guides/guide_detail.html:55
-#: templates/prompts/prompt_detail.html:58 templates/usecases/detail.html:49
+#: templates/guides/guide_detail.html:56
+#: templates/prompts/prompt_detail.html:59 templates/usecases/detail.html:50
 msgid "Goes well with this"
 msgstr ""
 
-#: templates/guides/guide_detail.html:57
+#: templates/guides/guide_detail.html:58
 msgid "Related Guides"
 msgstr ""
 
@@ -4954,7 +4954,7 @@ msgstr ""
 msgid "Show all topics"
 msgstr ""
 
-#: templates/legal/cookie_policy.html:6 templates/legal/privacy_policy.html:276
+#: templates/legal/cookie_policy.html:6 templates/legal/privacy_policy.html:277
 msgid "Cookie Policy"
 msgstr ""
 
@@ -5063,11 +5063,17 @@ msgid ""
 "mentoroai-dark)"
 msgstr ""
 
-#: templates/legal/cookie_policy.html:72
+#: templates/legal/cookie_policy.html:71
+msgid ""
+"localStorage entry that remembers a compact or spacious reading view, only "
+"if you choose one; “Standard” removes it"
+msgstr ""
+
+#: templates/legal/cookie_policy.html:76
 msgid "Saved prompt projects"
 msgstr ""
 
-#: templates/legal/cookie_policy.html:74
+#: templates/legal/cookie_policy.html:78
 msgid ""
 "\n"
 "                The Prompt Studio stores something in your browser only "
@@ -5078,17 +5084,17 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/cookie_policy.html:83
+#: templates/legal/cookie_policy.html:87
 msgid ""
 "localStorage entry with the encrypted prompt projects you saved, only if you "
 "use this function"
 msgstr ""
 
-#: templates/legal/cookie_policy.html:88
+#: templates/legal/cookie_policy.html:92
 msgid "Statistics cookies (Google Analytics 4)"
 msgstr ""
 
-#: templates/legal/cookie_policy.html:90
+#: templates/legal/cookie_policy.html:94
 msgid ""
 "\n"
 "                We use Google Analytics 4 to analyze how our website is used "
@@ -5106,23 +5112,23 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/cookie_policy.html:103
+#: templates/legal/cookie_policy.html:107
 msgid ""
 "used to distinguish users and generate anonymous statistics (typically "
 "expires after 2 years)"
 msgstr ""
 
-#: templates/legal/cookie_policy.html:107
+#: templates/legal/cookie_policy.html:111
 msgid ""
 "used to maintain session state for Google Analytics 4 (typically expires "
 "after 1 year)"
 msgstr ""
 
-#: templates/legal/cookie_policy.html:111
+#: templates/legal/cookie_policy.html:115
 msgid "Cookie control"
 msgstr ""
 
-#: templates/legal/cookie_policy.html:113
+#: templates/legal/cookie_policy.html:117
 msgid ""
 "\n"
 "                You can change or withdraw your consent at any time using "
@@ -5134,7 +5140,7 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/cookie_policy.html:120
+#: templates/legal/cookie_policy.html:124
 msgid ""
 "\n"
 "                Klaro also controls the execution of tracking technologies "
@@ -5520,8 +5526,8 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:165
 #: templates/legal/privacy_policy.html:219
-#: templates/legal/privacy_policy.html:320
-#: templates/legal/privacy_policy.html:341
+#: templates/legal/privacy_policy.html:321
+#: templates/legal/privacy_policy.html:342
 msgid "Legal basis"
 msgstr ""
 
@@ -5553,8 +5559,8 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:179
 #: templates/legal/privacy_policy.html:232
-#: templates/legal/privacy_policy.html:325
-#: templates/legal/privacy_policy.html:344
+#: templates/legal/privacy_policy.html:326
+#: templates/legal/privacy_policy.html:345
 msgid "Data transfer"
 msgstr ""
 
@@ -5567,7 +5573,7 @@ msgstr ""
 
 #: templates/legal/privacy_policy.html:185
 #: templates/legal/privacy_policy.html:238
-#: templates/legal/privacy_policy.html:350
+#: templates/legal/privacy_policy.html:351
 msgid ""
 "\n"
 "                Where data is transferred to countries outside the European "
@@ -5672,7 +5678,13 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:281
+#: templates/legal/privacy_policy.html:274
+msgid ""
+"The same applies to a compact or spacious reading view, if you choose one "
+"(key \"mentoroai-reading\")."
+msgstr ""
+
+#: templates/legal/privacy_policy.html:282
 msgid ""
 "\n"
 "                What you write, paste or import in the Prompt Studio is "
@@ -5684,7 +5696,7 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:288
+#: templates/legal/privacy_policy.html:289
 msgid ""
 "\n"
 "                Only if you decide to save a project on your device do we "
@@ -5702,11 +5714,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:298
+#: templates/legal/privacy_policy.html:299
 msgid "Consent management (Klaro)"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:300
+#: templates/legal/privacy_policy.html:301
 msgid ""
 "\n"
 "                We use the consent management platform Klaro by KIProtect to "
@@ -5719,11 +5731,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:307
+#: templates/legal/privacy_policy.html:308
 msgid "Google Tag Manager"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:309
+#: templates/legal/privacy_policy.html:310
 msgid ""
 "\n"
 "                We use Google Tag Manager to manage and deploy website tags "
@@ -5741,15 +5753,15 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:321
-#: templates/legal/privacy_policy.html:341
+#: templates/legal/privacy_policy.html:322
+#: templates/legal/privacy_policy.html:342
 msgid ""
 "Your consent under § 25(1) TDDDG for access to your device and under Art. "
 "6(1)(a) GDPR for the processing of personal data."
 msgstr ""
 
-#: templates/legal/privacy_policy.html:326
-#: templates/legal/privacy_policy.html:345
+#: templates/legal/privacy_policy.html:327
+#: templates/legal/privacy_policy.html:346
 msgid ""
 "\n"
 "                Data may be transferred to Google LLC in the United States. "
@@ -5757,11 +5769,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:331
+#: templates/legal/privacy_policy.html:332
 msgid "Google Analytics 4"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:333
+#: templates/legal/privacy_policy.html:334
 msgid ""
 "\n"
 "                If you give your consent to the “Statistics” category, we "
@@ -5774,39 +5786,39 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:360
+#: templates/legal/privacy_policy.html:361
 msgid "Your rights"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:362
+#: templates/legal/privacy_policy.html:363
 msgid "Access to your stored data"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:363
+#: templates/legal/privacy_policy.html:364
 msgid "Rectification of inaccurate data"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:364
+#: templates/legal/privacy_policy.html:365
 msgid "Erasure ('right to be forgotten')"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:365
+#: templates/legal/privacy_policy.html:366
 msgid "Restriction of processing"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:366
+#: templates/legal/privacy_policy.html:367
 msgid "Data portability"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:367
+#: templates/legal/privacy_policy.html:368
 msgid "Objection to processing"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:370
+#: templates/legal/privacy_policy.html:371
 msgid "Withdrawal of consent and objection"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:372
+#: templates/legal/privacy_policy.html:373
 msgid ""
 "\n"
 "                You may withdraw your consent at any time with effect for "
@@ -5818,11 +5830,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:379
+#: templates/legal/privacy_policy.html:380
 msgid "Right to lodge a complaint"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:381
+#: templates/legal/privacy_policy.html:382
 msgid ""
 "\n"
 "                You have the right to lodge a complaint with a supervisory "
@@ -5833,11 +5845,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:389
+#: templates/legal/privacy_policy.html:390
 msgid "Data security"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:391
+#: templates/legal/privacy_policy.html:392
 msgid ""
 "\n"
 "                We use technical and organizational measures to protect your "
@@ -5847,7 +5859,7 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:397
+#: templates/legal/privacy_policy.html:398
 msgid ""
 "\n"
 "                Our servers are hosted within the European Union and are "
@@ -5856,11 +5868,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:403
+#: templates/legal/privacy_policy.html:404
 msgid "Do Not Track signals"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:405
+#: templates/legal/privacy_policy.html:406
 msgid ""
 "\n"
 "                Our website does not currently respond to \"Do Not Track\" "
@@ -5870,11 +5882,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:411
+#: templates/legal/privacy_policy.html:412
 msgid "Automated decision-making"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:413
+#: templates/legal/privacy_policy.html:414
 msgid ""
 "\n"
 "                We do not use automated decision-making or profiling within "
@@ -5882,11 +5894,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:418
+#: templates/legal/privacy_policy.html:419
 msgid "Children"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:420
+#: templates/legal/privacy_policy.html:421
 msgid ""
 "\n"
 "                This website is intended for a general audience.\n"
@@ -5898,11 +5910,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:428
+#: templates/legal/privacy_policy.html:429
 msgid "Changes to this Privacy Policy"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:430
+#: templates/legal/privacy_policy.html:431
 msgid ""
 "\n"
 "                We may update this Privacy Policy from time to time.\n"
@@ -5915,11 +5927,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: templates/legal/privacy_policy.html:440
+#: templates/legal/privacy_policy.html:441
 msgid "Effective date"
 msgstr ""
 
-#: templates/legal/privacy_policy.html:441
+#: templates/legal/privacy_policy.html:442
 msgid "This Privacy Policy was last substantively revised in December 2026."
 msgstr ""
 
@@ -6361,6 +6373,25 @@ msgctxt "prompt"
 msgid "Templates"
 msgstr ""
 
+#: templates/partials/_reading_switch.html:4
+msgid "Reading view"
+msgstr ""
+
+#: templates/partials/_reading_switch.html:6
+msgctxt "reading view"
+msgid "Compact"
+msgstr ""
+
+#: templates/partials/_reading_switch.html:7
+msgctxt "reading view"
+msgid "Standard"
+msgstr ""
+
+#: templates/partials/_reading_switch.html:8
+msgctxt "reading view"
+msgid "Spacious"
+msgstr ""
+
 #: templates/partials/_topics.html:4
 msgid "Topics"
 msgstr ""
@@ -6653,7 +6684,7 @@ msgstr ""
 
 #: templates/prompt_studio/workspace.html:74
 #: templates/prompt_studio/workspace.html:93
-#: templates/prompts/prompt_detail.html:26
+#: templates/prompts/prompt_detail.html:27
 msgid "Copy prompt"
 msgstr ""
 
@@ -6690,19 +6721,19 @@ msgid ""
 "the prompt with an external AI service."
 msgstr ""
 
-#: templates/prompts/prompt_detail.html:30
+#: templates/prompts/prompt_detail.html:31
 msgid "Adapt in the Prompt Studio"
 msgstr ""
 
-#: templates/prompts/prompt_detail.html:31
+#: templates/prompts/prompt_detail.html:32
 msgid "Opens a private copy. This template stays unchanged."
 msgstr ""
 
-#: templates/prompts/prompt_detail.html:49
+#: templates/prompts/prompt_detail.html:50
 msgid "Suitable tools"
 msgstr ""
 
-#: templates/prompts/prompt_detail.html:60
+#: templates/prompts/prompt_detail.html:61
 msgid "Similar prompts"
 msgstr ""
 
@@ -8377,11 +8408,11 @@ msgstr ""
 msgid "There is nothing to choose from yet."
 msgstr ""
 
-#: templates/usecases/detail.html:36
+#: templates/usecases/detail.html:37
 msgid "Tools used"
 msgstr ""
 
-#: templates/usecases/detail.html:51
+#: templates/usecases/detail.html:52
 msgid "Similar practical examples"
 msgstr ""
 

@@ -3,7 +3,7 @@
 
 {% block content %}
     {% outline explanation as text %}
-    <article class="max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}">
+    <article class="reading-view max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}">
         <div class="detail-head">
             <div class="prose reading-column">
                 <a href="{{ back_url }}" class="not-prose link link-hover inline-flex min-h-10 items-center gap-1 text-sm">
@@ -12,6 +12,7 @@
                 <header>
                     <h1 class="page-title term-title">{{ term.term }}</h1>
                     {% if topic %}<p class="detail-meta"><span>{% trans "Topic" %}: {% if topic_key %}<a href="{% url 'glossary:list' %}?category={{ topic_key }}" class="link">{{ topic }}</a>{% else %}{{ topic }}{% endif %}</span></p>{% endif %}
+                    {% if text.body %}{% include "partials/_reading_switch.html" %}{% endif %}
                 </header>
                 <p class="page-lead term-definition">{{ term.short_definition|summarize:1000 }}</p>
             </div>

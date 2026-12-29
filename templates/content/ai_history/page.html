@@ -7,7 +7,7 @@
 {% endcomment %}
 
 {% block content %}
-    <article class="history">
+    <article class="history reading-view">
         <header class="history-hero">
             <div>
                 {% include "partials/breadcrumbs.html" %}
@@ -15,6 +15,7 @@
                 <p class="page-lead">{% trans "Ninety years of ideas, breakthroughs and setbacks: how a question of mathematics became a technology that talks to you." %}</p>
                 <p class="history-stand">{% trans "Research completed on" %} <time datetime="{{ research_date|date:"Y-m-d" }}">{{ research_date|date:"DATE_FORMAT" }}</time></p>
                 <p><a href="#timeline" class="home-path-link">{% trans "Go to the timeline" %}{% heroicon_mini "arrow-down" size=18 %}</a></p>
+                {% include "partials/_reading_switch.html" %}
             </div>
             {% figure "computer-room" eager=True %}
         </header>

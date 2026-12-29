@@ -5,7 +5,7 @@
             {% include "partials/breadcrumbs.html" %}
             {% include "partials/_prompt_studio_nav.html" with area="templates" heading="p" %}
         </div>
-        <article class="prose reading-column">
+        <article class="{% if not is_preview %}reading-view {% endif %}prose reading-column">
             <header class="mb-6">
                 <h1 class="page-title">{{ display_title }}</h1>
                 {% if is_preview %}
@@ -15,6 +15,7 @@
                 {% else %}
                     {% include "partials/_detail_meta.html" %}
                 {% endif %}
+                {% if display_outro and not is_preview %}{% include "partials/_reading_switch.html" %}{% endif %}
             </header>
             {% if display_intro %}
                 <section class="page-lead my-6">

@@ -161,6 +161,9 @@ card; inside a panel, lines divide.
 - **Tool card** `partials/_tool_card.html`: logo, name, vendor, what it does,
   whether it can be used for free, rating, price model, languages.
 - **Chips** `.filter-chip`: links; the current one has `aria-current` and is filled.
+- **Reading view** `.reading-switch`: three choices in one frame, the current one
+  tinted. It changes spacing and line height inside `.reading-view` and never type
+  sizes or widths. Elements with classes of their own keep their spacing.
 - **Tags** `.tag-link`: quiet links to related things.
 - **Fields**: visible label `.field-label`, help `.field-help`, error
   `.errorlist` right below the field. Search fields may show their label as

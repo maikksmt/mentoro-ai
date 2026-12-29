@@ -3,7 +3,7 @@
 
 {% block content %}
     {% outline display_body display_sections before=display_intro as text %}
-    <article class="max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}">
+    <article class="{% if not is_preview %}reading-view {% endif %}max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}">
         <div class="detail-head">
             <div class="detail-reading-header">
                 {% include "partials/breadcrumbs.html" %}
@@ -12,6 +12,7 @@
                 <header class="mb-6">
                     <h1 class="page-title">{{ display_title }}</h1>
                     {% include "partials/_detail_meta.html" with author=object.author %}
+                    {% if not is_preview %}{% include "partials/_reading_switch.html" %}{% endif %}
                 </header>
                 {% if display_intro %}<div class="page-lead">{{ display_intro|richtext|safe }}</div>{% endif %}
             </div>

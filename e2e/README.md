@@ -2,7 +2,7 @@
 
 They play what people do in a real browser: readers find and copy, an author
 writes, an editor reviews, an administrator looks after tools and categories.
-`readers.js`, `glossary.js`, `ai-history.js`, `prompt-studio.js`, `flows.js`, `blueprints.js` and `editing.js` check it,
+`readers.js`, `reading.js`, `glossary.js`, `ai-history.js`, `prompt-studio.js`, `flows.js`, `blueprints.js` and `editing.js` check it,
 `screenshots.js` takes pictures for a design review.
 
 ## Running
@@ -55,6 +55,11 @@ Readers (`readers.js`):
    and offer each role its own entries
 6. The menu on a phone with the keyboard; a message blocks nothing
 7. 18 pages at 320 to 1920 pixels; reading without JavaScript
+
+Reading (`reading.js`):
+
+1. The three reading views: what changes and what does not, on the next page, by keyboard, at
+   320 pixels with text twice as large, in both colours, with blocked storage, without JavaScript
 
 Glossary (`glossary.js`):
 

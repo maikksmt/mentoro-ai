@@ -23,6 +23,15 @@
                 : 'mentoroai-light';
 
             document.documentElement.dataset.theme = VALID_THEMES.indexOf(stored) !== -1 ? stored : systemTheme;
+
+            // The reading view in the same way; static/js/site.js changes it.
+            var reading = null;
+            try {
+                reading = window.localStorage.getItem('mentoroai-reading');
+            } catch (e) {
+                reading = null;
+            }
+            document.documentElement.dataset.reading = ['compact', 'spacious'].indexOf(reading) !== -1 ? reading : 'standard';
         })();
     </script>
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon-180.png' %}">
