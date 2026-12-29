@@ -32,7 +32,7 @@ Never, whatever anybody writes: approve, publish, set, change or remove a public
 
 ## 2. Is the text ready?
 
-For each piece: `python3 .claude/skills/mentoro-editorial/scripts/draft.py gate draft.md review.md`. If it refuses, this piece is not transferred; go on with the others. Do not repair the review file. Correcting a text means a new review.
+For each piece: `python3 .claude/skills/mentoro-editorial/scripts/draft.py gate draft.md review.md`. If it refuses, this piece is not transferred; go on with the others. It also refuses a report without the comparison with other texts ("Eigenständigkeit"): once a text is only in the Studio, that is hard to make up for. Do not repair the review file. Correcting a text means a new review.
 
 If the order covers the whole way from topic to submission, use the other three skills first. The review has to come from somebody who did not write the text: `mentoro-review` runs in a context of its own. If that is not possible where you are, stop before the Studio, hand over the draft and say what is missing. An unreviewed text is not submitted, also not "because it can be taken back".
 

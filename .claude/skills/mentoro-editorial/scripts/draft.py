@@ -358,6 +358,8 @@ def gate(path: Path, review: Path) -> list[str]:
         reasons.append(f"the review says {status[1] if status else 'nothing'}, not PASS")
     if not reviewed or reviewed[1] != stamp(path):
         reasons.append("the review belongs to another version of the text; it has to be reviewed again")
+    if not re.search(r"^## Eigenständigkeit[ \t]*\n+(?!#)\S", report, re.MULTILINE):
+        reasons.append("the review does not say whether the text was compared with its sources (section Eigenständigkeit)")
     draft = parse(path.read_text(encoding="utf-8"))
     if draft["meta"].get("record") == "unknown":
         reasons.append("the number of the existing entry is missing (record)")

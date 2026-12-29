@@ -34,7 +34,7 @@ function reviewed(name, text) {
     const file = path.join(work, `${name}.md`);
     const report = path.join(work, `${name}.review.md`);
     fs.writeFileSync(file, text);
-    fs.writeFileSync(report, `status: PASS\ndraft: ${draft('stamp', file).stdout.trim()}\nreviewed: 2026-12-29\n`);
+    fs.writeFileSync(report, `status: PASS\ndraft: ${draft('stamp', file).stdout.trim()}\nreviewed: 2026-12-29\n\n## Eigenständigkeit\nkeine Übereinstimmung gefunden\n`);
     return [file, report];
 }
 
@@ -131,11 +131,33 @@ function withoutStudio() {
         fs.writeFileSync(two, fs.readFileSync(two, 'utf8').replace('PASS', status));
         check(`gate refuses ${status}`, draft('gate', one, two).status === 1);
     }
+    const [silent, without] = reviewed('silent', recipe);
+    fs.writeFileSync(without, fs.readFileSync(without, 'utf8').replace(/## Eigenständigkeit[\s\S]*/, '## Eigenständigkeit\n## Offene Unsicherheiten\n'));
+    check('gate refuses a report without the comparison with other texts', draft('gate', silent, without).status === 1);
     check('gate refuses an existing entry without its number', draft('gate', ...reviewed('unknown', recipe.replace('record: new', 'record: unknown'))).status === 1);
     const german = reviewed('german', recipe.slice(0, recipe.indexOf('@@ en')));
     check('a missing language is an error', /missing/.test(draft('check', german[0]).stdout));
     const other = reviewed('link', recipe.replace('/en/catalog/', '/de/catalog/'));
     check('a link into the other language is an error', /other language/.test(draft('check', other[0]).stdout));
+
+    // Invented source; its sentences turn up in the draft in different ways.
+    const source = path.join(work, 'source.html');
+    fs.writeFileSync(source, `<script>var hidden = 'eins zwei drei vier fünf sechs sieben acht';</script><p>Der Pegel des Mühlbachs steigt nach
+        langem Regen zuerst am oberen Wehr und erreicht die alte Brücke erst rund sechs Stunden später.</p><p>Wer im Tal wohnt, sollte deshalb
+        den Messwert vom oberen Wehr beobachten und nicht den an der Brücke.</p><p>${'Weitere Sätze über Wiesen, Wege und Vögel am Bach. '.repeat(8)}</p>`);
+    const shares = text => {
+        const file_ = path.join(work, 'shares.md');
+        fs.writeFileSync(file_, `---\ntype: term\n---\n@@ de\ntitle: Pegel\n@@ de body\n${text}\n`);
+        return spawnSync(python, [path.join(skills, 'mentoro-review/scripts/originality.py'), file_, source], {encoding: 'utf8'}).stdout;
+    };
+    check('a copied sentence is found', /CLOSE: 2\d equal words/.test(shares('Der Pegel des Mühlbachs steigt nach langem Regen zuerst am **oberen Wehr** und erreicht die alte Brücke erst rund sechs Stunden später.')));
+    check('a slightly changed one as well', /look: (alike|\d)/.test(shares('Nach langem Regen steigt der Mühlbach zuerst am oberen Wehr, die alte Brücke erreicht der Pegel sechs Stunden danach.')));
+    const quote = shares('Die Gemeinde schreibt: „Wer im Tal wohnt, sollte deshalb den Messwert vom oberen Wehr beobachten und nicht den an der Brücke.“');
+    check('a marked quote is named as one', /inside quotation marks/.test(quote) && !/CLOSE/.test(quote), quote);
+    const own = shares('Schau bei Hochwassergefahr auf die Messstelle flussaufwärts: Dort siehst du früher, was auf dich zukommt.');
+    check('a sentence of our own is not reported, and no proof is claimed', /No shared wording found/.test(own) && /no proof/.test(own), own);
+    const nowhere = spawnSync(python, [path.join(skills, 'mentoro-review/scripts/originality.py'), path.join(work, 'shares.md'), 'http://localhost:1/x', 'http://169.254.1.1/'], {encoding: 'utf8'}).stdout;
+    check('a source that was not compared is named, local addresses are not opened', (nowhere.match(/not a public web address/g) || []).length === 2 && /^0 sources/m.test(nowhere), nowhere);
 
     const address = '/de/studio/content/guides/3/action';
     for (const action of ['approve', 'publish', 'archive', 'plan', 'unplan', 'request_rework', 'restore_to_draft']) {

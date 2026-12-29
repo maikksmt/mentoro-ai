@@ -41,6 +41,15 @@ Readers act on these texts, and MentoroAI promises them that it does not invent 
 - Where two sources of the provider disagree (company name, limit, plan), do not pick one silently. Write what is true either way and mention it in your reply.
 - Calculate every example yourself and check it in both languages.
 
+## In our own words
+
+Nothing on MentoroAI may be a copy, also not of Wikipedia or a provider, and also not when the source is linked. The usual way it happens: the fact is right, the source is named, and its sentence came along.
+
+- Note the fact, close the source, write the sentence. Do not write with the source open beside you and do not swap words in its sentence. The same goes for the order of its points, its examples and its comparisons.
+- A sentence translated closely from an English source is a copy too.
+- Where the exact wording matters, quote it: short, in quotation marks, with the name and the link. A link alone does not replace the quotation marks.
+- Names, titles, commands, menu items and lists of facts may be the same.
+
 ## Assignments
 
 Use names exactly as the site has them. Categories, tags and topics: existing ones only; a missing one is a suggestion in your reply, not in the draft. Tools: only those the text really uses. Link inside the text where the other page helps at that point, in the language of the text. Only link pages that are online: open each address once. The site is `https://www.mentoro-ai.com`, unless the order names another address. The rules are in [INFORMATION_ARCHITECTURE.md](../../../docs/INFORMATION_ARCHITECTURE.md).
@@ -51,6 +60,7 @@ Search results take their title from the title and their description from the be
 
 1. Read the draft once as the reader, once German beside English for the meaning, and once **only the English**, as described in english.md. The last pass is where translated sentences show; it is not done until you changed or deliberately kept each sentence that sounded odd.
 2. Run `python3 .claude/skills/mentoro-editorial/scripts/draft.py check <draft.md>`. Correct errors. Look at each hint and decide; hints can be wrong.
-3. Reply in German, short, in the words of an editor instead of file formats and script names: what was written and where it is, titles, assignments, what is illustrative, what is open, and each decision as a question with your suggestion. Say that the independent review comes next. Do not call your own draft reviewed.
+3. Run `python3 .claude/skills/mentoro-review/scripts/originality.py <draft.md>`. It compares both languages with the sources you linked. Read each passage it shows; from about eight equal words in a row or the same sentence structure, write it again or mark it as a quote.
+4. Reply in German, short, in the words of an editor instead of file formats and script names: what was written and where it is, titles, assignments, what is illustrative, what is open, and each decision as a question with your suggestion. Say that the independent review comes next. Do not call your own draft reviewed.
 
 When a review comes back with `NEEDS_REVISION`, correct what it names, look for the same mistake elsewhere, and leave the rest alone. Where you disagree, say why instead of changing it silently. Every change needs a new review.
