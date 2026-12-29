@@ -44,7 +44,7 @@
     <link href="{% static 'css/output.css' %}" rel="stylesheet" type="text/css">
     <script src="{% static 'js/site.js' %}" defer
         data-copy="{% trans "Copy" %}" data-copied="{% trans "Copied" %}" data-copy-error="{% trans "Error" %}"
-        data-scroll-label="{% trans "Scrollable content" %}"></script>
+        data-service-worker="{% url 'service-worker' %}" data-scroll-label="{% trans "Scrollable content" %}"></script>
 
     {% block title %}<title>{% if seo and seo.title %}{{ seo.title }}{% else %}{{ SITE_NAME|default:"MentoroAI" }}{% endif %}</title>{% endblock %}
     {% if not is_preview %}

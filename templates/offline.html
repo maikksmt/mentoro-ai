@@ -1,0 +1,89 @@
+{% load i18n %}<!DOCTYPE html>
+{% comment %}
+    Shown by the service worker while there is no connection, so everything is in this one file: no
+    stylesheet, font or picture can be loaded. The colours are those of assets/css/input.css
+    (content/tests/test_offline.py compares them).
+{% endcomment %}<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex">
+    <title>{% trans "No connection – MentoroAI" %}</title>
+    <link rel="icon" href="data:,">
+    <style>
+        :root {
+            color-scheme: light;
+            --base-100: oklch(100% 0 0);
+            --base-300: oklch(89% 0.009 260);
+            --base-content: oklch(22.389% 0.031 278.072);
+            --primary: oklch(48% 0.17 241.966);
+            --primary-content: oklch(100% 0 0);
+        }
+        :root[data-theme="mentoroai-dark"] {
+            color-scheme: dark;
+            --base-100: oklch(21.5% 0.012 265);
+            --base-300: oklch(37% 0.016 265);
+            --base-content: oklch(90% 0.006 265);
+            --primary: oklch(74% 0.125 241.966);
+            --primary-content: oklch(16% 0.05 241.966);
+        }
+        *, ::before, ::after { box-sizing: border-box; margin: 0; }
+        body {
+            min-height: 100vh;
+            background: var(--base-100);
+            color: var(--base-content);
+            font: 1rem/1.6 Inter, system-ui, sans-serif;
+            overflow-wrap: break-word;
+        }
+        header { padding: 1rem; border-bottom: 1px solid var(--base-300); font-size: 1.25rem; font-weight: 700; }
+        main { max-width: 42rem; margin-inline: auto; padding: 2rem 1rem 4rem; }
+        h1 { font-size: clamp(1.5rem, 1rem + 3.4vw, 2.375rem); line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+        p { margin-top: 0.75rem; }
+        ul { margin-top: 0.5rem; padding-left: 1.25rem; }
+        .lead { font-size: 1.0625rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block: 1.5rem; }
+        a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.5rem;
+            padding: 0.25rem 1rem;
+            border: 1px solid var(--primary);
+            border-radius: 0.5rem;
+            color: var(--primary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        a.main { background: var(--primary); color: var(--primary-content); }
+        a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    </style>
+    <script>
+        (function () {
+            var stored = null;
+            try { stored = localStorage.getItem('mentoroai-theme'); } catch (e) { stored = null; }
+            var dark = stored ? stored === 'mentoroai-dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+            if (dark) document.documentElement.dataset.theme = 'mentoroai-dark';
+            // Back online: load what was asked for.
+            addEventListener('online', function () { location.reload(); });
+        })();
+    </script>
+</head>
+<body>
+<header>MentoroAI</header>
+<main>
+    <h1>{% trans "You seem to be offline" %}</h1>
+    <p class="lead">{% trans "This page could not be loaded because there was no connection to MentoroAI. Our content is only available online." %}</p>
+    <p class="actions">
+        {# An empty address is the one that was asked for. #}
+        <a class="main" href="">{% trans "Try again" %}</a>
+        <a href="{% url 'content:home' %}">{% trans "Go to homepage" %}</a>
+    </p>
+    <p>{% trans "What can help:" %}</p>
+    <ul>
+        <li>{% trans "Check your Wi-Fi or mobile data." %}</li>
+        <li>{% trans "Switch off flight mode." %}</li>
+        <li>{% trans "Go back: pages that are still open can often be read on." %}</li>
+    </ul>
+</main>
+</body>
+</html>

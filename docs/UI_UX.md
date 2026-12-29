@@ -113,6 +113,7 @@ results, from an old link for example, is ignored and the page says so.
 | Glossary: search, letters and topics keep each other; older explanations stay unchanged | `glossary/tests/`, `studio/tests/test_reference.py`, `e2e/glossary.js` |
 | Reading view: air changes, type size, width and content do not; no effect outside `[data-reading-view]` | `content/tests/test_reading_view.py`, `e2e/reading.js` |
 | Glossary links in texts show the definition in the page's language, without JavaScript they stay links | `glossary/tests/test_explained_terms.py`, `e2e/reading.js` |
+| Without a connection public pages show help; private areas are not touched, nothing personal is kept | `content/tests/test_offline.py`, `e2e/offline.js` |
 | Consent before statistics; previews load neither | `content/tests/test_klaro_config.py`, `e2e/readers.js` |
 | Roles, ownership, address guessing | `studio/tests/test_access.py`, `core/tests/test_idor_probes.py` |
 | Review, approval, publication, withdrawal | `studio/tests/test_workflow.py`, `e2e/flows.js` |

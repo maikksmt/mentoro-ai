@@ -2,7 +2,7 @@
 
 They play what people do in a real browser: readers find and copy, an author
 writes, an editor reviews, an administrator looks after tools and categories.
-`readers.js`, `reading.js`, `glossary.js`, `ai-history.js`, `prompt-studio.js`, `flows.js`, `blueprints.js` and `editing.js` check it,
+`readers.js`, `reading.js`, `glossary.js`, `ai-history.js`, `prompt-studio.js`, `flows.js`, `blueprints.js`, `editing.js` and `offline.js` check it,
 `screenshots.js` takes pictures for a design review.
 
 ## Running
@@ -139,5 +139,14 @@ Blueprints (`blueprints.js`):
 
 Requests to Google are answered by the tests themselves, so that they never show
 up in the statistics of the site.
+
+Without a connection (`offline.js`; the browser talks to a proxy on port 8019 that the test cuts):
+
+1. A public page shows help in its language; trying again and the return of the connection load it
+2. 404, 410 and 500 stay what they are; accounts, newsletter, Studio, Prompt Studio and requests of scripts
+   get no help page
+3. Only the two help pages are ever kept, for visitors and signed-in people; a new version
+   replaces the old one
+4. Switched off, the worker removes itself; 320 pixels with large text, both colours; without service workers
 
 Every flow also fails when the author's browser console reports an error.

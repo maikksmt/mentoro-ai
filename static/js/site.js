@@ -4,6 +4,14 @@
 
     const texts = document.currentScript.dataset;
 
+    // A help page for the moments without a connection, and nothing else (docs/OFFLINE.md).
+    // After everything the page itself needs. Where it is not possible the site works as ever.
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register(texts.serviceWorker, {scope: '/', updateViaCache: 'none'}).catch(() => {});
+        });
+    }
+
     // The menus in the header are popovers: the browser opens and closes them. Only
     // tabbing past the last entry would leave one open over the page.
     document.querySelectorAll('.header-menu').forEach((menu) => {

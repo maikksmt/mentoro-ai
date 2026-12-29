@@ -31,6 +31,7 @@ description, canonical, robots, hreflang, Open Graph and JSON-LD, which
 | `?q=`, `?letter=`, `?free=`, Prompt Studio with parameters | not crawled | | `robots.txt` |
 | Tool without a translation in the language of the page | no | itself | `noindex,follow` |
 | Accounts, newsletter, Studio, `/ops/`, admin | no | | `NOT_FOR_SEARCH` in `core/seo/context.py` |
+| `/de/offline/`, `/en/offline/` | no | | `noindex`; linked nowhere (`docs/OFFLINE.md`) |
 | Drafts, scheduled content | 404 or login | | editorial workflow |
 
 `robots.txt` protects nothing. A page listed there cannot be read, so a `noindex` on it
