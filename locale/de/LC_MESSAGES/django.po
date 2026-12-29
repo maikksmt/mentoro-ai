@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 01:53+0100\n"
+"POT-Creation-Date: 2026-12-29 02:04+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2404,7 +2404,7 @@ msgstr ""
 "Möglicherweise verfügst du nicht über die erforderlichen Berechtigungen oder "
 "bist nicht angemeldet."
 
-#: templates/403.html:28 templates/partials/author_info_card.html:33
+#: templates/403.html:28 templates/partials/author_info_card.html:27
 msgid "View my status"
 msgstr "Meinen Status ansehen"
 
@@ -2565,7 +2565,7 @@ msgstr ""
 "Erteilt. Du kannst im Studio eigene Inhalte schreiben und veröffentlichen."
 
 #: templates/account/dashboard.html:16
-#: templates/partials/author_info_card.html:31
+#: templates/partials/author_info_card.html:25
 msgid "Open MentoroAI Studio"
 msgstr "MentoroAI Studio öffnen"
 
@@ -3048,7 +3048,7 @@ msgstr "E-Mail-Adressen verwalten"
 #: templates/account/login.html:4 templates/account/login.html:87
 #: templates/account/password_reset_from_key_done.html:15
 #: templates/partials/_user_menu.html:48
-#: templates/partials/author_info_card.html:42
+#: templates/partials/author_info_card.html:36
 msgid "Login"
 msgstr "Anmelden"
 
@@ -3090,9 +3090,9 @@ msgstr "Passwort vergessen?"
 msgid "New to MentoroAI?"
 msgstr "Neu bei MentoroAI?"
 
-#: templates/account/login.html:97
+#: templates/account/login.html:97 templates/partials/author_info_card.html:31
 msgid "Create a free account"
-msgstr "Erstelle ein kostenloses Konto"
+msgstr "Kostenloses Konto erstellen"
 
 #: templates/account/login.html:100 templates/account/signup_closed.html:13
 msgid "New registrations are currently closed"
@@ -3220,10 +3220,9 @@ msgstr "Erstelle dein MentoroAI-Konto"
 
 #: templates/account/signup.html:11
 msgid ""
-"Create an account to create content for guides, prompts and practical "
+"With an account you can apply to write guides, prompts and practical "
 "examples."
-msgstr ""
-"Erstelle ein Konto, um Leitfäden, Prompts und Praxisbeispiele zu schreiben."
+msgstr "Mit einem Konto kannst du dich als Autor für Leitfäden, Prompts und Praxisbeispiele bewerben."
 
 #: templates/account/signup.html:41
 msgid "Sign up with Google"
@@ -7207,28 +7206,11 @@ msgstr "Greife auf deine Inhalte zu und erstelle neue Artikel."
 
 #: templates/partials/author_info_card.html:12
 msgid ""
-"\n"
-"                    Want to publish guides, prompts or practical examples?\n"
-"                    Create a free account and start contributing your own "
-"content.\n"
-"                    Your ideas can help thousands of users learn AI faster.\n"
-"                "
-msgstr ""
-"\n"
-"Möchtest du Leitfäden, Prompts oder Praxisbeispiele veröffentlichen?\n"
-"Erstelle ein kostenloses Konto und beginne, deine eigenen Inhalte "
-"beizusteuern.\n"
-"Deine Ideen können Tausenden von Nutzern helfen, KI schneller zu erlernen."
+"Want to write guides, prompts or practical examples? Create a free account "
+"first. After that, an administrator decides about author access."
+msgstr "Möchtest du Leitfäden, Prompts oder Praxisbeispiele schreiben? Erstelle zuerst ein kostenloses Konto. Danach entscheidet ein Administrator über deine Autorenfreigabe."
 
-#: templates/partials/author_info_card.html:17
-msgid ""
-"After creating your account, an administrator will review and activate your\n"
-"                            author access."
-msgstr ""
-"Nach der Erstellung deines Kontos wird ein Administrator deinen\n"
-"Autorenzugang überprüfen und aktivieren."
-
-#: templates/partials/author_info_card.html:20
+#: templates/partials/author_info_card.html:14
 msgid ""
 "\n"
 "                    Author accounts are currently limited.\n"
@@ -7243,18 +7225,14 @@ msgstr ""
 "Wenn du daran interessiert bist, frühzeitig beizutreten, kontaktiere uns "
 "bitte über GitHub."
 
-#: templates/partials/author_info_card.html:37
-msgid "Join as an author for free"
-msgstr "Kostenlos als Autor beitreten"
-
-#: templates/partials/author_info_card.html:39
+#: templates/partials/author_info_card.html:33
 msgid ""
 "Go to\n"
 "                        Github"
 msgstr "Zu GitHub"
 
-#: templates/partials/author_info_card.html:46
-#: templates/partials/author_info_card.html:47
+#: templates/partials/author_info_card.html:40
+#: templates/partials/author_info_card.html:41
 msgid "View roadmap"
 msgstr "Roadmap anzeigen"
 

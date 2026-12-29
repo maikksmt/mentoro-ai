@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 01:53+0100\n"
+"POT-Creation-Date: 2026-12-29 02:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2242,7 +2242,7 @@ msgid ""
 "You may not have the required permissions or you might not be logged in."
 msgstr ""
 
-#: templates/403.html:28 templates/partials/author_info_card.html:33
+#: templates/403.html:28 templates/partials/author_info_card.html:27
 msgid "View my status"
 msgstr ""
 
@@ -2387,7 +2387,7 @@ msgid "Granted. You can write and publish your own content in the Studio."
 msgstr ""
 
 #: templates/account/dashboard.html:16
-#: templates/partials/author_info_card.html:31
+#: templates/partials/author_info_card.html:25
 msgid "Open MentoroAI Studio"
 msgstr ""
 
@@ -2825,7 +2825,7 @@ msgstr ""
 #: templates/account/login.html:4 templates/account/login.html:87
 #: templates/account/password_reset_from_key_done.html:15
 #: templates/partials/_user_menu.html:48
-#: templates/partials/author_info_card.html:42
+#: templates/partials/author_info_card.html:36
 msgid "Login"
 msgstr ""
 
@@ -2865,7 +2865,7 @@ msgstr ""
 msgid "New to MentoroAI?"
 msgstr ""
 
-#: templates/account/login.html:97
+#: templates/account/login.html:97 templates/partials/author_info_card.html:31
 msgid "Create a free account"
 msgstr ""
 
@@ -2987,7 +2987,7 @@ msgstr ""
 
 #: templates/account/signup.html:11
 msgid ""
-"Create an account to create content for guides, prompts and practical "
+"With an account you can apply to write guides, prompts and practical "
 "examples."
 msgstr ""
 
@@ -6353,21 +6353,11 @@ msgstr ""
 
 #: templates/partials/author_info_card.html:12
 msgid ""
-"\n"
-"                    Want to publish guides, prompts or practical examples?\n"
-"                    Create a free account and start contributing your own "
-"content.\n"
-"                    Your ideas can help thousands of users learn AI faster.\n"
-"                "
+"Want to write guides, prompts or practical examples? Create a free account "
+"first. After that, an administrator decides about author access."
 msgstr ""
 
-#: templates/partials/author_info_card.html:17
-msgid ""
-"After creating your account, an administrator will review and activate your\n"
-"                            author access."
-msgstr ""
-
-#: templates/partials/author_info_card.html:20
+#: templates/partials/author_info_card.html:14
 msgid ""
 "\n"
 "                    Author accounts are currently limited.\n"
@@ -6377,18 +6367,14 @@ msgid ""
 "                "
 msgstr ""
 
-#: templates/partials/author_info_card.html:37
-msgid "Join as an author for free"
-msgstr ""
-
-#: templates/partials/author_info_card.html:39
+#: templates/partials/author_info_card.html:33
 msgid ""
 "Go to\n"
 "                        Github"
 msgstr ""
 
-#: templates/partials/author_info_card.html:46
-#: templates/partials/author_info_card.html:47
+#: templates/partials/author_info_card.html:40
+#: templates/partials/author_info_card.html:41
 msgid "View roadmap"
 msgstr ""
 

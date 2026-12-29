@@ -3,7 +3,7 @@ from urllib.parse import parse_qs, urlparse
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.contrib.messages import get_messages
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from accounts.forms import UserAccountForm
@@ -168,3 +168,10 @@ class AuthorAccessStatusTests(TestCase):
     def test_visitors_see_no_status(self):
         self.client.logout()
         self.assertNotContains(self.client.get(reverse("content:home")), "Author access")
+
+    @override_settings(ACCOUNT_SIGNUP_ENABLED=True)
+    def test_registration_does_not_promise_author_access(self):
+        self.client.logout()
+        home = self.client.get(reverse("content:home"))
+        self.assertContains(home, f'<a href="{reverse("account_signup")}" class="btn btn-primary">Create a free account</a>')
+        self.assertContains(home, "an administrator decides about author access")

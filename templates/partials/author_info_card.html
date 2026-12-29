@@ -9,13 +9,7 @@
             {% elif request.user.is_authenticated %}
                 {% trans "You are registered. Author access has not been granted yet; an administrator does this by hand." %}
             {% elif ACCOUNT_SIGNUP_ENABLED %}
-                {% blocktrans %}
-                    Want to publish guides, prompts or practical examples?
-                    Create a free account and start contributing your own content.
-                    Your ideas can help thousands of users learn AI faster.
-                {% endblocktrans %}
-                {% blocktrans %}After creating your account, an administrator will review and activate your
-                            author access.{% endblocktrans %}
+                {% trans "Want to write guides, prompts or practical examples? Create a free account first. After that, an administrator decides about author access." %}
             {% else %}
                 {% blocktrans %}
                     Author accounts are currently limited.
@@ -34,7 +28,7 @@
             {% endif %}
         {% else %}
             {% if ACCOUNT_SIGNUP_ENABLED %}
-                <a href="{% url 'account_signup' %}" class="btn btn-primary">{% trans "Join as an author for free" %}</a>
+                <a href="{% url 'account_signup' %}" class="btn btn-primary">{% trans "Create a free account" %}</a>
             {% else %}
                 <a href="https://github.com/maikksmt/mentoro-ai/discussions/" target="_blank" rel="noopener" class="btn btn-primary">{% blocktrans %}Go to
                         Github{% endblocktrans %}</a>
