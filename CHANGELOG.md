@@ -11,7 +11,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - four skills for Claude Code that research, write, review and submit content
-  (`docs/EDITORIAL_SKILLS.md`), with evaluation cases, a local test Studio and checks for every pull request
+  (`docs/EDITORIAL_SKILLS.md`), with evaluation cases, a local test Studio and
+  checks for every pull request. Every text is compared with its sources before it may be submitted
 - search results can be narrowed to a category of tools, guides and practical examples or
   to a tag of prompt templates, together with the type; explained terms lead to their topic
   in the glossary (#255)

@@ -78,6 +78,6 @@ Stand: <JJJJ-MM-TT>
 
 The table holds what the piece needs, not everything you read. Use the names the provider's help uses in that language. Under "Interne Links", open each address once in both languages.
 
-A fact in the table is something the linked page says. What you conclude from it belongs under "Annahmen und redaktionelle Empfehlungen".
+Write facts in your own words, as short notes. A sentence you take over word for word stands in quotation marks, so that nobody downstream mistakes it for ours. A fact in the table is something the linked page says. What you conclude from it belongs under "Annahmen und redaktionelle Empfehlungen".
 
 Finish with the answer to what was asked, in plain words: the recommendation, finished replacement wording if a sentence was in question, each decision somebody has to make as a question with your suggestion, and the path of the report.

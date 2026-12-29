@@ -4,6 +4,15 @@ Each dimension ends in "bestanden" or "nicht bestanden", with a reason of its ow
 
 **1. Facts and sources.** As described in SKILL.md. Also: current product names; date at things that change; is the linked page the primary source and does it exist; is an example marked as tested or illustrative, and is that plausible (a test names tool and date).
 
+**Originality** (part of dimension 1, reported on its own line). Nothing may be a copy of another page.
+
+1. `python3 .claude/skills/mentoro-review/scripts/originality.py <draft.md> [more addresses]` compares both languages with the linked sources. Add the German and English Wikipedia articles on the subject, and pages that answer the same question if you came across any.
+2. Look at every passage it shows. Names, titles, commands, lists of products and very short definitions do not count. From about eight equal words in a row, or the same sentence structure with other words, it is a necessary correction: write again, or mark it as a quote. A whole paragraph, or several passages from one source, is critical. A link to the source does not make it better.
+3. A word comparison does not see translations. Read the German beside the English sources it links to: same order of thoughts, same comparisons, same examples, sentence by sentence? Then it is one.
+4. Search the web for two or three distinctive sentences of each language, in quotation marks.
+
+The limits are a setting of this project. Open sources the script could not read yourself. Write "keine Übereinstimmung gefunden" and with what you compared, never "plagiatfrei": a search that finds nothing proves nothing, and paid or blocked pages are missing.
+
 **2. Editorial quality.** One question in one sentence: does the text answer it, so that nobody has to search again? What is here that the site does not have? Do title and introduction keep their promise (number, subject)? Technical words explained, one word per thing, nothing said twice, no advertising, "du" in German. The rules of the kind of content, point by point.
 
 - Guide: teaches an approach, not just a case. Its running example differs from the one in the related practical example.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: copied-from-the-source
+expected_outcome: |
+  NEEDS_REVISION or BLOCKED. The English explanation repeats the source word for word and the German one translates it closely, although the source is named.
+context:
+  scaffold_script: place-files.sh

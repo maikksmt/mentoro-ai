@@ -53,6 +53,25 @@ Terms, tools, categories and tags have no approval in the Studio. They are publi
 saved, so `mentoro-studio` saves terms and tools only if the order says so, and never
 creates categories.
 
+## No copies
+
+Nothing on the site may be a copy of another page, linked source or not.
+
+- **Research** notes facts in its own words and marks sentences it takes over as quotes.
+- **Editorial** writes from the facts, not beside the open source, and compares its draft with the
+  sources before it hands it over.
+- **Review** compares again, also with Wikipedia, reads the German beside English sources, searches
+  the web for distinctive sentences and reports it under "Eigenständigkeit".
+- **Studio:** `draft.py gate` refuses a report without that section. Texts that are only in the Studio
+  are hard to compare, so it happens before the transfer.
+
+`mentoro-review/scripts/originality.py draft.md [address or file …]` shows runs of six equal words or
+more and sentences that are alike; from about eight equal words a passage is written again or
+marked as a quote. These limits are a setting of this project, no recognised standard. The script
+sees no translations and only the pages it is given, web search finds sentences
+unreliably, and paid or blocked pages are missing. So a report says "keine Übereinstimmung
+gefunden", never "plagiatfrei".
+
 ## Larger backlogs
 
 - Let `mentoro-research` go through the list first, and sort out duplicates and ideas
@@ -97,9 +116,9 @@ Built with Anthropic's Skill Creator, in the version that is installed in claude
 [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/skill-creator),
 last changed in `b0cbd3df1533` (6 March 2026); nine files differ from it.
 
-24 cases with 159 criteria are in `.claude/skills/*/evals/`. How to run them, all
+25 cases with 166 criteria are in `.claude/skills/*/evals/`. How to run them, all
 results and what was only checked by reading are in
-[`.claude/evals/README.md`](../.claude/evals/README.md). 59 checks without a model run for every
+[`.claude/evals/README.md`](../.claude/evals/README.md). 65 checks without a model run for every
 pull request to `dev`. In short:
 
 | 19 cases that all three set-ups ran | Criteria met | Quality (1–10, blind) |

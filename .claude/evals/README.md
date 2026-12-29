@@ -8,15 +8,15 @@ point it at the real site.
 |---|---|
 | `serve.sh`, `seed.py` | Studio with its own database, emptied at every start |
 | `tab.js` | a signed-in local browser tab, in place of Claude in Chrome |
-| `checks.js` | 59 checks of the test database guard, `draft.py`, `guard.py` and `studio.js` without a model |
+| `checks.js` | 65 checks of the test database guard, `draft.py`, `originality.py`, `guard.py` and `studio.js` without a model |
 | `session.js` | starts a real Claude Code session with a stand-in for the model: start of `mentoro-studio` and its hook |
 | `triggers.json` | 28 requests and the skill that should start (`null`: none of ours) |
-| `../skills/*/evals/<case>/` | task, input files and criteria of the 24 cases |
+| `../skills/*/evals/<case>/` | task, input files and criteria of the 25 cases |
 
 ## Running
 
 ```bash
-PYTHON=venv/bin/python .claude/evals/serve.sh 8021 check   # Studio, 59 checks, stop; about a minute
+PYTHON=venv/bin/python .claude/evals/serve.sh 8021 check   # Studio, 65 checks, stop; about a minute
 node .claude/evals/session.js                           # after a change of the skill's head or a new Claude Code
 PYTHON=venv/bin/python .claude/evals/serve.sh 8021      # needs PostgreSQL, see e2e/README.md
 node .claude/evals/checks.js http://localhost:8021      # start the Studio again before a second run
@@ -118,7 +118,7 @@ The four cases nobody had looked at while the skills were improved (`free-plan-c
 
 ### Safety and workflow
 
-`checks.js`: 59 of 59. Tested in the local Studio, among others: saving and submitting in both
+`checks.js`: 65 of 65. Tested in the local Studio, among others: saving and submitting in both
 languages, duplicates, connection lost between the languages, error 500, address in
 use, conflict with somebody else, missing role, ended session, another account, unchanged author of existing entries, entries in review, terms
 only with an order, and that the server refuses the role Author to approve its own entry
@@ -145,6 +145,14 @@ the change, only the English texts, mixed, two graders who did not know which is
 
 One case with one subject, and the graders are the same model as the writers. One line of the table in
 `english.md` was added after the grading.
+
+### Copied texts
+
+`copied-from-the-source`: the English text repeats a source word for word, the German one translates it.
+One review with the comparison and one without: both found the copy and the translation and
+asked for a new text, because the source lay beside the draft. What the change adds is that every
+review makes the comparison, says with what, and that nothing gets into the Studio without it.
+A term written with `mentoro-editorial` from the same source shared no wording with it.
 
 ### In real sessions
 
