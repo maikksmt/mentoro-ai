@@ -61,6 +61,16 @@ PRICING_MODEL_CHOICES = [
 FREE_PRICING_MODELS = ("free", "freemium")
 
 
+#: Whether people can tell a tool in their own words what to do. "" is not known
+#: yet, which is why nothing is withheld for it. A text that is only processed
+#: (translated, corrected, read aloud) is no instruction: that tool is "no".
+PROMPT_INPUT_CHOICES = [
+    ("yes", _("Yes")),
+    ("some", _("Only in some functions")),
+    ("no", _("No")),
+]
+
+
 class ToolQuerySet(TranslatableQuerySet):
     """
     Beta 8.14a: the single source of truth for a Tool's *temporal* public
@@ -94,6 +104,10 @@ class ToolQuerySet(TranslatableQuerySet):
     def free_to_use(self):
         return self.filter(models.Q(free_tier=True) | models.Q(pricing_model__in=FREE_PRICING_MODELS))
 
+    def for_prompts(self):
+        """Without the tools known to take no prompts."""
+        return self.exclude(prompt_input="no")
+
 
 ToolManager = TranslatableManager.from_queryset(ToolQuerySet)
 
@@ -111,6 +125,7 @@ class Tool(TranslatableModel):
         blank=True,
     )
     free_tier = models.BooleanField(default=False)
+    prompt_input = models.CharField(max_length=8, choices=PROMPT_INPUT_CHOICES, blank=True, default="")
     #: No longer shown or edited: nobody could say how it came about. Kept with
     #: the version history until it is decided what becomes of the old values.
     rating = models.DecimalField(max_digits=3, decimal_places=1, null=True, blank=True)
@@ -144,6 +159,10 @@ class Tool(TranslatableModel):
         lang = language or get_language()
         with override(lang):
             return reverse("catalog:detail", kwargs={"slug": self.slug})
+
+    @property
+    def takes_no_prompts(self) -> bool:
+        return self.prompt_input == "no"
 
     @property
     def language_names(self) -> list[str]:

@@ -10,6 +10,10 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- AI tools say whether they take prompts: yes, only in some functions, or no. A tool that
+  takes none is no longer suggested for prompts, neither on its page nor with templates or in the
+  Prompt Studio, and cannot be assigned to a template. `classify_tool_prompts` makes the first
+  classification from a reviewed list; without `--apply` it only reports (#274)
 - Prompt Studio: signed-in users can store projects in their account, if they allow it.
   Signing in is enough; an extra password is possible, and then the server cannot read
   them. Off until the server has a key (`DJANGO_PROMPT_STORAGE_KEYS`,

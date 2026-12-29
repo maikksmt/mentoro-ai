@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 10:49+0100\n"
+"POT-Creation-Date: 2026-12-29 11:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -842,11 +842,15 @@ msgid "This template is not available. You can start with an empty prompt."
 msgstr ""
 
 #: static/js/prompt-studio/main.js:606
+msgid "This tool takes no prompts. You can write a prompt for another tool."
+msgstr ""
+
+#: static/js/prompt-studio/main.js:607
 msgid ""
 "This tool is not in the catalogue. The prompt stays independent of a tool."
 msgstr ""
 
-#: static/js/prompt-studio/main.js:607
+#: static/js/prompt-studio/main.js:608
 msgid "Copy of \"{title}\". The published template stays unchanged."
 msgstr ""
 

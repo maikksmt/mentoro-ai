@@ -159,9 +159,7 @@ Not tested yet, because it would write to the real site. Once, before the first 
 
 ## Proposals
 
-Not part of this change, each needs a decision:
+Not part of this change, needs a decision:
 
-1. **Show whether a tool takes prompts.** Tool pages offer "write a prompt for this
-   tool" for every tool, also for LanguageTool.
-2. **An import for drafts in the Studio**, one entry with both languages per request.
+1. **An import for drafts in the Studio**, one entry with both languages per request.
    It would replace `studio.js` and make half-saved entries impossible.

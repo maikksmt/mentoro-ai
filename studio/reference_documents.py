@@ -58,6 +58,8 @@ def _tool(payload, language):
         yield from _block(name, labels[name], payload[name])
     pricing = dict(Tool._meta.get_field("pricing_model").choices)
     yield from _block("pricing_model", labels["pricing_model"], pricing.get(payload["pricing_model"], payload["pricing_model"]))
+    states = dict(Tool._meta.get_field("prompt_input").choices)
+    yield from _block("prompt_input", labels["prompt_input"], states.get(payload.get("prompt_input"), ""))
     for name in ("free_tier", "is_featured"):
         yield from _block(name, labels[name], _yes(payload[name]))
     yield from _block("languages", _("Supported languages"), payload["language_support"], kind="list")

@@ -144,12 +144,30 @@ class SettingsForm(forms.ModelForm):
                 self.fields[name].queryset = (
                     model.objects.order_by("pk").prefetch_related("translations").distinct()
                 )
+        if self._meta.model is Prompt:
+            self._only_tools_for_prompts()
         if "tags" in self.fields and (used := most_used_tags()):
             help_text = self.fields["tags"].help_text
             self.fields["tags"].help_text = format_lazy(
                 "{} {}", help_text, _("Already in use: %(tags)s.") % {"tags": ", ".join(used)}
             )
         style_fields(self)
+
+
+    def _only_tools_for_prompts(self) -> None:
+        """A template can only be assigned to tools that take prompts. What is
+        assigned already stays until somebody removes it, and is named."""
+        field = self.fields["tools"]
+        assigned = self.instance.tools.values("pk") if self.instance.pk else []
+        field.queryset = field.queryset.filter(~Q(prompt_input="no") | Q(pk__in=assigned))
+        field.error_messages["invalid_choice"] = _(
+            "One of the chosen AI tools does not exist any more or takes no prompts. Please check the selection."
+        )
+        if self.instance.pk and (wrong := self.instance.tools.filter(prompt_input="no")):
+            field.help_text = format_lazy(
+                "{} {}", field.help_text,
+                _("Takes no prompts, please remove: %(tools)s.") % {"tools": ", ".join(str(tool) for tool in wrong)},
+            )
 
 
 def most_used_tags(limit: int = 15) -> list[str]:

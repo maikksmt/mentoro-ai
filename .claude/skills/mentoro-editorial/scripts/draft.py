@@ -29,7 +29,7 @@ TYPES = {
 }
 WORKFLOW = {"guide", "example", "prompt"}
 META = {"type", "record", "categories", "tools", "tags", "sources_checked", "starter",
-        "vendor", "website", "pricing_model", "free_tier", "languages", "slug"}
+        "vendor", "website", "pricing_model", "free_tier", "prompt_input", "languages", "slug"}
 BOXES = {
     "note": ("not-prose alert my-6 bg-base-200 border border-base-300", "ℹ️"),
     "tip": ("not-prose alert alert-soft alert-info text-base-content my-6", "💡"),
@@ -308,6 +308,8 @@ def _check_assignments(kind, meta, errors, hints):
         errors.append(f"{kind} has no tags")
     if kind in ("term", "tool") and meta.get("tools"):
         errors.append(f"{kind} has no assigned tools")
+    if "prompt_input" in meta and (kind != "tool" or meta["prompt_input"] not in ("yes", "some", "no")):
+        errors.append("prompt_input is for tools: yes, some or no; leave it out if it is not proven")
     if kind == "example" and not meta.get("tools"):
         hints.append("example without an assigned tool")
 
@@ -378,7 +380,7 @@ def payload(draft: dict, code: str) -> dict:
         data["sections"] = [{"title": title, "body": render(body)} for title, body in text["sections"]]
         data["starter"] = meta.get("starter") == "yes"
     if meta["type"] == "tool":
-        data |= {name: meta[name] for name in ("slug", "vendor", "website", "pricing_model", "free_tier", "languages") if name in meta}
+        data |= {name: meta[name] for name in ("slug", "vendor", "website", "pricing_model", "free_tier", "prompt_input", "languages") if name in meta}
     return data
 
 

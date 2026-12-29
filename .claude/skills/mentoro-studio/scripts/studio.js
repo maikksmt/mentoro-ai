@@ -156,6 +156,7 @@ var MentoroStudio = (() => {
                 title: value('text-name'), intro: value('text-short_description'), body: value('text-long_description'),
                 slug: value('settings-slug'), vendor: value('settings-vendor'), website: value('settings-website'),
                 pricing_model: value('settings-pricing_model'), free_tier: form.elements['settings-free_tier'].checked ? 'yes' : 'no',
+                prompt_input: value('settings-prompt_input'),
                 languages: value('settings-languages'), categories: choices(form, 'categories').filter(c => c.chosen).map(c => c.label),
             };
         }
@@ -377,7 +378,7 @@ var MentoroStudio = (() => {
                 if (index === 1) set('settings-translation_of', String(ids[0]));
             } else {
                 set('text-name', part.title); set('text-short_description', part.intro); set('text-long_description', part.body);
-                for (const name of ['slug', 'vendor', 'website', 'pricing_model', 'languages']) set(`settings-${name}`, part[name]);
+                for (const name of ['slug', 'vendor', 'website', 'pricing_model', 'prompt_input', 'languages']) set(`settings-${name}`, part[name]);
                 if (part.free_tier !== undefined) { data.delete('settings-free_tier'); if (part.free_tier === 'yes') data.set('settings-free_tier', 'on'); }
                 choose(form, data, 'categories', part.categories);
             }

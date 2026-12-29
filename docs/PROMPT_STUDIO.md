@@ -248,7 +248,8 @@ Visitors name one thing, the tool. `PRODUCTS` in `targets.js` says what follows:
 Claude Code is an agent with models from Anthropic, so mode and model are set and
 not asked. The model is asked only where a tool offers several providers (Cursor,
 GitHub Copilot, Google Antigravity, Aider, OpenCode) and for an API without a
-known tool. A tool that is not listed gets no tips and no claims. The tool decides
+known tool. A tool that is not listed gets no tips and no claims. Tools the catalogue marks
+as taking no prompts are not offered, and `?tool=` with one of them says so. The tool decides
 which tips appear; only the modes for an API and for images change the prompt.
 
 An order for an agent stays when the area of use changes only if the area or the

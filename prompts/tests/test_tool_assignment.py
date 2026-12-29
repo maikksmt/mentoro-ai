@@ -2,16 +2,22 @@
 prompts on a tool's page (#23). Both read the published assignment only."""
 from __future__ import annotations
 
+import csv
 import re
 from datetime import timedelta
+from io import StringIO
+from unittest import mock
 
 from django.core.cache import cache
+from django.core.management import call_command
 from django.db import connection
 from django.test import TestCase
 from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 from lxml import html
+from reversion.models import Version
 
+from catalog.management.commands import classify_tool_prompts
 from catalog.models import Tool
 from core.editorial_content import editing
 from prompts.models import Prompt
@@ -21,11 +27,14 @@ from studio.tests.helpers import (
     PUBLISH,
     SUBMIT,
     act,
+    edit,
+    form_data,
     make_content,
     make_people,
     make_published,
     make_tool,
     public_url,
+    url_for,
 )
 
 
@@ -207,3 +216,108 @@ class AdaptTests(AssignmentTestCase):
                 (nav,) = page.xpath("//nav[@aria-label='Prompt Studio']")
                 self.assertEqual([" ".join(link.text_content().split()) for link in nav.xpath(".//a")],
                                  ["Create", "Improve", "Templates"])
+
+
+class ToolsWithoutPromptsTests(AssignmentTestCase):
+    """``Tool.prompt_input``: what "no" takes away, and what stays."""
+
+    def classify(self, value):
+        Tool.objects.filter(pk=self.tool.pk).update(prompt_input=value)
+        cache.clear()
+
+    def test_only_no_takes_the_offers_away(self):
+        prompt = self.published(tools=[self.tool, self.other])
+        page, own = self.tool.get_absolute_url(language="en"), "?tool=" + self.tool.slug
+        for value, fact in (("", None), ("yes", "Yes"), ("some", "Only in some functions")):
+            self.classify(value)
+            with self.subTest(value=value):
+                response = self.client.get(page)
+                self.assertContains(response, "/prompt-studio/" + own, count=1)
+                self.assertContains(response, "Suitable prompts")
+                self.assertEqual(self.client.get("/en/prompts/" + own).context["active_tool"], self.tool)
+                self.assertIn(self.tool, self.client.get(public_url(prompt)).context["tools"])
+                if fact:
+                    self.assertContains(response, fact)
+                else:
+                    self.assertNotContains(response, "Takes prompts")
+        self.classify("no")
+        response = self.client.get(page)
+        self.assertContains(response, "Takes prompts")
+        self.assertNotContains(response, "/prompt-studio/" + own)
+        self.assertNotContains(response, "Suitable prompts")
+        library = self.client.get("/en/prompts/")
+        self.assertEqual([tool.pk for tool in library.context["tools"]], [self.other.pk])
+        self.assertEqual(self.titles("/en/prompts/" + own), [])
+        self.assertEqual(self.client.get(public_url(prompt)).context["tools"], [self.other])
+
+    def test_the_button_also_goes_without_a_website_of_the_provider(self):
+        for website in ("", "https://example.com/"):
+            Tool.objects.filter(pk=self.tool.pk).update(website=website)
+            for value, shown in (("yes", 1), ("no", 0)):
+                self.classify(value)
+                with self.subTest(website=website, value=value):
+                    page = self.client.get(self.tool.get_absolute_url(language="en")).content.decode()
+                    self.assertEqual(page.count("/prompt-studio/?tool="), shown)
+
+    def test_the_studio_refuses_a_new_assignment_and_keeps_an_old_one(self):
+        self.classify("no")
+        self.client.force_login(self.author)
+        fresh_prompt, assigned = make_content("prompts", self.author), make_content("prompts", self.author, title="Old", tools=[self.tool])
+
+        url = f"{url_for('content_edit', fresh_prompt)}?content=en"
+        page = self.client.get(url)
+        self.assertNotContains(page, "Alpha Tool")
+        refused = self.client.post(url, {**form_data(page), "settings-tools": [self.tool.pk]})
+        self.assertContains(refused, "takes no prompts", status_code=422)
+        self.assertFalse(fresh_prompt.tools.exists())
+
+        self.assertContains(self.client.get(f"{url_for('content_edit', assigned)}?content=en"), "please remove: Alpha Tool.")
+        self.assertEqual(edit(self.client, assigned, title="Changed").status_code, 302)
+        self.assertEqual(list(assigned.tools.all()), [self.tool])
+
+    def test_guides_and_practical_examples_can_use_every_tool(self):
+        self.classify("no")
+        self.client.force_login(self.author)
+        for key in ("guides", "usecases"):
+            with self.subTest(key=key):
+                self.assertContains(self.client.get(url_for("content_edit", make_content(key, self.author))), "Alpha Tool")
+
+
+class ClassifyCommandTests(AssignmentTestCase):
+    def run_command(self, *args) -> str:
+        out = StringIO()
+        entries = [(self.tool.slug, "no"), (self.other.slug, "yes"), ("gone", "some")]
+        with mock.patch.object(classify_tool_prompts, "read_list", return_value=entries):
+            call_command("classify_tool_prompts", *args, stdout=out)
+        return out.getvalue()
+
+    def test_without_apply_nothing_is_written(self):
+        make_content("prompts", self.author, tools=[self.tool])
+        out = self.run_command()
+        self.assertIn("2 tools to be classified (nothing written", out)
+        self.assertIn(f"check: {self.tool.slug} takes no prompts, but is assigned", out)
+        self.assertFalse(Tool.objects.exclude(prompt_input="").exists())
+        self.assertFalse(Version.objects.get_for_model(Tool).exists())
+
+    def test_apply_keeps_decisions_dates_and_a_history_and_can_be_repeated(self):
+        Tool.objects.filter(pk=self.other.pk).update(prompt_input="some")
+        before = Tool.objects.get(pk=self.tool.pk).updated_at
+        out = self.run_command("--apply")
+        self.assertIn(f"{self.other.slug}: the Studio says some, the list yes", out)
+        tool = Tool.objects.get(pk=self.tool.pk)
+        self.assertEqual((tool.prompt_input, tool.updated_at), ("no", before))
+        self.assertEqual(Tool.objects.get(pk=self.other.pk).prompt_input, "some")
+        self.assertEqual(Version.objects.get_for_object(tool).count(), 2)
+        self.assertIn("0 tools classified, 1 as intended, 2 left out", self.run_command("--apply"))
+        self.assertEqual(Version.objects.get_for_object(tool).count(), 2)
+
+    def test_the_list_itself_is_well_formed(self):
+        with classify_tool_prompts.LIST.open(encoding="utf-8", newline="") as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual(len({row["tool"] for row in rows}), len(rows))
+        for row in rows:
+            with self.subTest(tool=row["tool"]):
+                self.assertIn(row["prompt_input"], {"yes", "some", "no"})
+                self.assertRegex(row["basis"], r"\A(templates|https://\S+)\Z")
+                # A missing proof is no proof: "no" needs a page of the provider.
+                self.assertFalse(row["prompt_input"] == "no" and row["basis"] == "templates")
