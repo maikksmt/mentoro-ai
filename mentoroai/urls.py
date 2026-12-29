@@ -11,8 +11,10 @@ from django.views.i18n import JavaScriptCatalog
 
 from accounts.views import AccountDashboardView
 from content.views.about import AboutView
+from content.views.offline import offline_view, service_worker_view
 from content.views.seo_check import seo_check_view
 from content.views.what_to_find import WhatToFindView
+from core.feeds import LatestContentAtom, LatestContentRss
 from core.sitemaps import (
     AiHistorySitemap,
     GlossaryIndexSitemap,
@@ -54,6 +56,7 @@ urlpatterns = [
          name="robots", ),
     path("sitemap.xml", TemplateView.as_view(template_name="sitemap_index.xml", content_type="application/xml"),
          name="sitemap-index"),
+    path("service-worker.js", service_worker_view, name="service-worker"),
     # Some crawlers ask for it here, whatever the pages say.
     path("favicon.ico", lambda request: HttpResponseRedirect(static_url("img/favicon.ico")), name="favicon"),
 ]
@@ -91,6 +94,9 @@ urlpatterns += i18n_patterns(
     # path("api/", include("api.urls")),
     path("legal/", include("content.urls_legal")),
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="sitemap", ),
+    path("offline/", offline_view, name="offline"),
+    path("feed/rss.xml", LatestContentRss(), name="feed-rss"),
+    path("feed/atom.xml", LatestContentAtom(), name="feed-atom"),
 )
 
 if "rosetta" in settings.INSTALLED_APPS:

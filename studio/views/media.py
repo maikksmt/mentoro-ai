@@ -31,6 +31,7 @@ from filer.models import Image as FilerImage
 from PIL import Image
 
 from core.authz import admin_group_names
+from core.image_variants import build_quietly
 from studio.access import EditorialView
 from studio.forms.fields import style_fields
 from studio.image_usage import usages, usages_in_history
@@ -91,10 +92,12 @@ def store_image(file, *, owner, alt: str = "") -> FilerImage:
     file.seek(0)
     original = PurePath(file.name).stem[:120] or _("Image")
     content = SimpleUploadedFile(f"{uuid.uuid4().hex}.{extension}", io.BytesIO(file.read()).getvalue())
-    return FilerImage.objects.create(
+    image = FilerImage.objects.create(
         owner=owner, file=content, name=original, original_filename=f"{original}.{extension}",
         default_alt_text=alt[:255], is_public=True,
     )
+    build_quietly(image.file.name)
+    return image
 
 
 def thumbnail_url(image) -> str:

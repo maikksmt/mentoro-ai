@@ -13,9 +13,14 @@ from search.adapters.editorial import (
     EditorialSearchField,
     search_editorial,
 )
-from search.adapters.published import linked_tools
+from search.adapters.published import category_topics, linked_tools
 from search.query import NormalizedSearchQuery
-from search.result_types import SearchMatchedField, SearchResult, SearchResultKind
+from search.result_types import (
+    SearchFacet,
+    SearchMatchedField,
+    SearchResult,
+    SearchResultKind,
+)
 from usecases.models import UseCase, UseCaseTranslation
 
 USE_CASE_SEARCH_FIELDS: tuple[EditorialSearchField, ...] = (
@@ -53,4 +58,6 @@ class UseCaseSearchAdapter:
             fields=USE_CASE_SEARCH_FIELDS,
             query=query,
             language_code=language_code,
+            facet=SearchFacet.CATEGORY,
+            topics=category_topics(UseCase),
         )

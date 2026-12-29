@@ -288,6 +288,10 @@ SITE_CONTACT_EMAIL = "contact@mentoro-ai.com"
 SITE_REPOSITORY_URL = "https://github.com/maikksmt/mentoro-ai"
 # Key for IndexNow (docs/SEO_GEO.md). Without it nothing is ever submitted.
 INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "")
+
+# The help page while offline (docs/OFFLINE.md). "0" makes browsers that have the
+# service worker remove it on their next visit.
+OFFLINE_HELP = os.getenv("DJANGO_OFFLINE_HELP", "1") != "0"
 SITE_ID = int(os.getenv("SITE_ID", "1"))
 
 AUTHENTICATION_BACKENDS = [

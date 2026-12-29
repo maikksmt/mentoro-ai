@@ -45,8 +45,8 @@ of every arrow is derived.
 
 | Question | Mechanism | Used by | Read by |
 |---|---|---|---|
-| What do people use it for? | **Category**, one translated list for tools, guides and practical examples | tools, guides, practical examples | catalogue filter and its indexed pages, topics above the lists of guides and examples, search, similar tools, guides and examples on a category page, similar pages |
-| What else is it about? | **Tag**, free words | prompt templates | search, similar templates |
+| What do people use it for? | **Category**, one translated list for tools, guides and practical examples | tools, guides, practical examples | catalogue filter and its indexed pages, topics above the lists of guides and examples, search, similar tools, guides and examples on a category page, similar pages, topic filter of the search |
+| What else is it about? | **Tag**, free words | prompt templates | search and its topic filter, similar templates |
 | Which part of the subject AI? | **Topic**, a text per language | glossary | topic filter, order of related terms |
 | Which tool does it take? | **Tool assignment** | guides, practical examples, templates | tool page, template filter "Tool", search, similar pages |
 
@@ -60,6 +60,11 @@ again when the list has more than 30 entries**, that is two full pages; then add
 The lists of guides and practical examples offer their categories as topics
 (`catalog/filtering.py`), but only if at least two are in use. Filtered lists are
 `noindex`; the page for search engines is the one of the category in the catalogue.
+
+The search offers both in one selection, "Topic": the categories and tags of the results it
+found, never a list of its own (`search/facets.py`). The topics of the glossary stay with its
+terms and lead to the glossary, filtered by search and topic. The address carries the
+choice (`?q=…&type=guide&topic=category-…`), all of it `noindex`.
 
 ### Categories
 
@@ -83,7 +88,8 @@ The lists of guides and practical examples offer their categories as topics
   tool and not the word "prompt".
 - Use a word that is in use already; the form lists them. "E-Mail" and "e-mail"
   are one tag (`TAGGIT_CASE_INSENSITIVE`).
-- Tags are not translated and not shown. A German template with English
+- Tags are not translated. Readers see them in one place, the topic filter of the search,
+  and only those of published templates. A German template with English
   sister gets the words readers of both would type.
 
 ### Glossary topics

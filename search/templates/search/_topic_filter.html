@@ -1,0 +1,20 @@
+{# Categories and tags of the results found; narrowed (search.facets.NarrowedSearch) #}
+{% load i18n %}
+{% if narrowed.categories or narrowed.tags %}
+    <form method="get" class="search-topic-filter" data-submit-on-change>
+        <input type="hidden" name="q" value="{{ narrowed.query }}">
+        {% if narrowed.kind %}<input type="hidden" name="type" value="{{ narrowed.kind }}">{% endif %}
+        <label for="search-topic" class="catalog-filter-label">{% trans "Topic" %}</label>
+        <select id="search-topic" name="topic" class="select">
+            <option value="">{% trans "All topics" %}</option>
+            {% if narrowed.categories %}<optgroup label="{% trans "Categories" %}">
+                {% for option in narrowed.categories %}<option value="{{ option.topic.value }}"{% if option.topic == narrowed.topic %} selected{% endif %}>{{ option.topic.name }} ({{ option.count }})</option>{% endfor %}
+            </optgroup>{% endif %}
+            {% if narrowed.tags %}<optgroup label="{% trans "Tags of the prompts" %}">
+                {% for option in narrowed.tags %}<option value="{{ option.topic.value }}"{% if option.topic == narrowed.topic %} selected{% endif %}>{{ option.topic.name }} ({{ option.count }})</option>{% endfor %}
+            </optgroup>{% endif %}
+        </select>
+        <button class="btn btn-outline">{% trans "Apply" %}</button>
+        {% if narrowed.is_narrowed %}<a href="{{ narrowed.url_without_filters }}" class="btn btn-ghost" data-reset-filters>{% trans "Reset filters" %}</a>{% endif %}
+    </form>
+{% endif %}

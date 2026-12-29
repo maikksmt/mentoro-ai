@@ -78,6 +78,38 @@ const flows = [
         await follow(reader, reader.locator('#search-glossary-heading ~ dl a').first());
         assert.equal(await heading(reader), 'Token');
     }],
+    ['results are narrowed to a topic, which stays with type, language and "back"', async ({reader, phone}) => {
+        const shown = page => page.locator('ol .editorial-card').count();
+        for (const page of [reader, phone]) {
+            await page.goto(`${BASE}/de/search/?q=chat`);
+            const all = await shown(page);
+            const option = page.locator('#search-topic option', {hasText: 'Text und Schreiben'});
+            const count = Number((await option.textContent()).match(/\((\d+)\)$/)[1]);
+            assert(count > 0 && count < all);
+            await Promise.all([page.waitForNavigation(), page.selectOption('#search-topic', await option.getAttribute('value'))]);
+            assert.equal(await shown(page), count);
+            await follow(page, page.locator('main a[href*="type=tool"]'));
+            assert(await shown(page) > 0 && await shown(page) <= count);
+            assert.equal(await page.locator('#search-topic option:checked').getAttribute('value'), 'category-kategorie-0');
+            assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), page.viewportSize().width);
+            await page.goBack();
+            assert.equal(await shown(page), count);
+            await page.goForward();
+            await follow(page, page.locator('[data-reset-filters]'));
+            assert.equal(await shown(page), all);
+        }
+        await reader.goto(`${BASE}/de/search/?q=chat&topic=category-kategorie-0`);
+        await Promise.all([reader.waitForNavigation(), switchLanguage(reader, 'en')]);
+        assert.match(await reader.locator('#search-topic option:checked').textContent(), /^Writing \(/);
+        // With the keyboard the button decides, not every step through the list.
+        await reader.focus('#search-topic');
+        await reader.keyboard.press('Shift');
+        await reader.selectOption('#search-topic', '');
+        await reader.keyboard.press('Tab');
+        await Promise.all([reader.waitForNavigation(), reader.keyboard.press('Enter')]);
+        assert.equal(new URL(reader.url()).searchParams.get('topic'), '');
+        await Promise.all([reader.waitForNavigation(), switchLanguage(reader, 'de')]);
+    }],
     ['a tool is found with category and search, and the filter can be undone', async ({reader}) => {
         await reader.goto(`${BASE}/de/catalog/`);
         const all = await reader.locator('.tool-card').count();
