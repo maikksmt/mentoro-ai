@@ -147,14 +147,16 @@ comparison of three texts each.
 
 ## First transfer
 
-Not tested yet, because it would write to the real site. It needs the release with the import of the
-Studio (#280) on the site, because the skill uses that page. Once, before the first batch:
+Done on 29 December 2026 on the real site with one practical example: Maik ran it with Claude Code
+and Claude in Chrome and reported that it worked. Whether it was also submitted there is not
+confirmed. On another computer, or after a change of the import, once before the first batch:
 
-1. Sign in to the Studio in Chrome as "Mentoro AI" and start a new Claude Code session with
-   Claude in Chrome in this repository.
-2. `/mentoro-studio .editorial/<folder> nur speichern` with one reviewed piece.
-3. It should name the account "Mentoro AI", report both languages without differences and the status
+1. Install [Claude Code](https://code.claude.com/docs/en/quickstart) and the extension
+   [Claude in Chrome](https://code.claude.com/docs/en/chrome), both signed in to the same Claude account.
+2. Sign in to the Studio in Chrome as "Mentoro AI" and start `claude --chrome` in this repository.
+3. `/mentoro-studio .editorial/<folder> nur speichern` with one reviewed piece.
+4. It should name the account "Mentoro AI", report both languages without differences and the status
    "Entwurf". Look at the preview in both languages.
-4. `/mentoro-studio .editorial/<folder> einreichen`. The status is now "In Prüfung", the public
+5. `/mentoro-studio .editorial/<folder> einreichen`. The status is now "In Prüfung", the public
    address is not found, and there is no publication date.
-5. If something differs, stop and report it with the text of the answer. A draft can be deleted by a person.
+6. If something differs, stop and report it with the text of the answer. A draft can be deleted by a person.
