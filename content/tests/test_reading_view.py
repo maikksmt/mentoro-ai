@@ -25,8 +25,9 @@ class ReadingViewTests(TestCase):
         return html.fromstring(response.content.decode())
 
     def assertOffered(self, page):
-        (view,) = page.xpath("//*[contains(concat(' ', @class, ' '), ' reading-view ')]")
-        (group,) = view.xpath(".//*[@role='radiogroup']")
+        (view,) = page.xpath("//*[@data-reading-view]")
+        self.assertTrue(view.xpath("descendant-or-self::*[contains(@class, 'prose')]"))
+        (group,) = page.xpath("//*[@role='radiogroup']")
         self.assertEqual(group.xpath(".//input[@type='radio']/@value"), ["compact", "standard", "spacious"])
         self.assertEqual(group.xpath(".//input[@checked]/@value"), ["standard"])
         self.assertEqual(len(page.xpath(f"//*[@id='{group.get('aria-labelledby')}']")), 1)
@@ -62,7 +63,7 @@ class ReadingViewTests(TestCase):
         for path in paths:
             with self.subTest(path=path):
                 page = self.page(path, author)
-                self.assertFalse(page.xpath("//*[contains(@class, 'reading-view') or contains(@class, 'reading-switch')]"))
+                self.assertFalse(page.xpath("//*[@data-reading-view or contains(@class, 'reading-switch')]"))
 
     def test_the_legal_pages_name_what_is_stored(self):
         for name in ("legal:privacy", "legal:cookies"):

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 03:03+0100\n"
+"POT-Creation-Date: 2026-12-29 03:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -393,7 +393,7 @@ msgid ""
 msgstr ""
 
 #: content/views/ai_history.py:70 templates/base.html:204
-#: templates/glossary/glossary_detail.html:44
+#: templates/glossary/glossary_detail.html:46
 msgid "History of AI"
 msgstr ""
 
@@ -401,7 +401,7 @@ msgstr ""
 msgid "History of artificial intelligence"
 msgstr ""
 
-#: content/views/ai_history.py:120 templates/content/ai_history/page.html:27
+#: content/views/ai_history.py:120 templates/content/ai_history/page.html:28
 msgid "What this is about"
 msgstr ""
 
@@ -410,8 +410,8 @@ msgstr ""
 msgid "Timeline"
 msgstr ""
 
-#: content/views/ai_history.py:123 templates/content/ai_history/page.html:55
-#: templates/content/ai_history/page.html:65
+#: content/views/ai_history.py:123 templates/content/ai_history/page.html:56
+#: templates/content/ai_history/page.html:66
 msgid "What remains, what is open"
 msgstr ""
 
@@ -498,7 +498,7 @@ msgstr ""
 
 #: core/feeds.py:57 guides/models.py:99 search/presentation.py:31
 #: studio/content_types.py:39 studio/views/content.py:467
-#: templates/glossary/glossary_detail.html:42
+#: templates/glossary/glossary_detail.html:44
 #: templates/partials/_editorial_card.html:7
 msgid "Guide"
 msgstr ""
@@ -905,7 +905,7 @@ msgstr ""
 #: guides/models.py:100 guides/presentation.py:268 guides/views.py:109
 #: guides/views.py:197 search/presentation.py:31
 #: search/templates/search/results.html:59 studio/content_types.py:40
-#: templates/base.html:199 templates/content/ai_history/page.html:70
+#: templates/base.html:199 templates/content/ai_history/page.html:71
 #: templates/content/what-to-find.html:19 templates/guides/guide_list.html:6
 #: templates/partials/_entry_cards.html:13 templates/partials/_nav_links.html:3
 #: templates/studio/base.html:55
@@ -1029,10 +1029,10 @@ msgstr ""
 
 #: prompts/models.py:81 prompts/views.py:145 search/presentation.py:32
 #: studio/content_types.py:50 studio/views/content.py:467
-#: templates/glossary/glossary_detail.html:42
+#: templates/glossary/glossary_detail.html:44
 #: templates/partials/_editorial_card.html:9
 #: templates/prompt_studio/workspace.html:91
-#: templates/prompts/prompt_detail.html:26
+#: templates/prompts/prompt_detail.html:27
 msgid "Prompt"
 msgstr ""
 
@@ -1064,7 +1064,7 @@ msgid "Tool"
 msgstr ""
 
 #: search/presentation.py:34 studio/content_types.py:61
-#: studio/views/content.py:467 templates/glossary/glossary_detail.html:42
+#: studio/views/content.py:467 templates/glossary/glossary_detail.html:44
 #: templates/partials/_editorial_card.html:11 usecases/models.py:115
 #: usecases/views.py:200
 msgid "Practical Example"
@@ -1086,7 +1086,7 @@ msgstr ""
 
 #: search/templates/search/_glossary_matches.html:10
 #: search/templates/search/_topic_filter.html:7 studio/forms/reference.py:363
-#: templates/glossary/glossary_detail.html:14
+#: templates/glossary/glossary_detail.html:15
 #: templates/glossary/glossary_list.html:23
 msgid "Topic"
 msgstr ""
@@ -1176,7 +1176,7 @@ msgid "Or browse a section"
 msgstr ""
 
 #: search/templates/search/results.html:60 templates/base.html:200
-#: templates/content/ai_history/page.html:70
+#: templates/content/ai_history/page.html:71
 #: templates/content/what-to-find.html:20
 #: templates/legal/privacy_policy.html:280
 #: templates/partials/_entry_cards.html:24 templates/partials/_nav_links.html:4
@@ -1185,7 +1185,7 @@ msgid "Prompt Studio"
 msgstr ""
 
 #: search/templates/search/results.html:63 studio/views/reference.py:516
-#: templates/base.html:203 templates/content/ai_history/page.html:70
+#: templates/base.html:203 templates/content/ai_history/page.html:71
 #: templates/content/what-to-find.html:18
 #: templates/partials/_entry_cards.html:57 templates/partials/_nav_links.html:7
 #: templates/studio/base.html:67
@@ -3259,7 +3259,8 @@ msgstr ""
 msgid "Made with %(heart)s for coding"
 msgstr ""
 
-#: templates/base.html:292 templates/partials/features_open.html:91
+#: templates/base.html:292 templates/glossary/_explained_terms.html:8
+#: templates/partials/features_open.html:91
 #: templates/partials/features_open.html:96
 #: templates/studio/partials/dialogs.html:11
 #: templates/studio/partials/dialogs.html:18
@@ -4259,49 +4260,49 @@ msgid ""
 "2026 both lines run together."
 msgstr ""
 
-#: templates/content/ai_history/page.html:14
+#: templates/content/ai_history/page.html:15
 msgid "The History of Artificial Intelligence"
 msgstr ""
 
-#: templates/content/ai_history/page.html:14
+#: templates/content/ai_history/page.html:15
 msgid "From Its Foundations to 2026"
 msgstr ""
 
-#: templates/content/ai_history/page.html:15
+#: templates/content/ai_history/page.html:16
 msgid ""
 "Ninety years of ideas, breakthroughs and setbacks: how a question of "
 "mathematics became a technology that talks to you."
 msgstr ""
 
-#: templates/content/ai_history/page.html:16
+#: templates/content/ai_history/page.html:17
 msgid "Research completed on"
 msgstr ""
 
-#: templates/content/ai_history/page.html:17
+#: templates/content/ai_history/page.html:18
 msgid "Go to the timeline"
 msgstr ""
 
-#: templates/content/ai_history/page.html:37
+#: templates/content/ai_history/page.html:38
 msgid "Chapter"
 msgstr ""
 
-#: templates/content/ai_history/page.html:46
+#: templates/content/ai_history/page.html:47
 msgid "In the glossary:"
 msgstr ""
 
-#: templates/content/ai_history/page.html:49
+#: templates/content/ai_history/page.html:50
 msgid "Matching guides:"
 msgstr ""
 
-#: templates/content/ai_history/page.html:53
+#: templates/content/ai_history/page.html:54
 msgid "Next chapter:"
 msgstr ""
 
-#: templates/content/ai_history/page.html:57
+#: templates/content/ai_history/page.html:58
 msgid "Back to the timeline"
 msgstr ""
 
-#: templates/content/ai_history/page.html:70
+#: templates/content/ai_history/page.html:71
 msgid "Continue on MentoroAI:"
 msgstr ""
 
@@ -4838,6 +4839,10 @@ msgstr ""
 msgid "If the button does not work, open this link in your browser:"
 msgstr ""
 
+#: templates/glossary/_explained_terms.html:11
+msgid "Open in the glossary"
+msgstr ""
+
 #: templates/glossary/_results.html:3
 msgid "Terms by letter"
 msgstr ""
@@ -4894,15 +4899,15 @@ msgstr ""
 msgid "Show all terms"
 msgstr ""
 
-#: templates/glossary/glossary_detail.html:10
+#: templates/glossary/glossary_detail.html:11
 msgid "Back to Glossary"
 msgstr ""
 
-#: templates/glossary/glossary_detail.html:30
+#: templates/glossary/glossary_detail.html:32
 msgid "Related terms"
 msgstr ""
 
-#: templates/glossary/glossary_detail.html:40
+#: templates/glossary/glossary_detail.html:42
 msgid "More about this on MentoroAI"
 msgstr ""
 
@@ -4919,21 +4924,21 @@ msgstr ""
 msgid "Search term..."
 msgstr ""
 
-#: templates/guides/guide_detail.html:49
+#: templates/guides/guide_detail.html:51
 msgid "Suitable AI tools"
 msgstr ""
 
-#: templates/guides/guide_detail.html:52 templates/usecases/detail.html:47
+#: templates/guides/guide_detail.html:54 templates/usecases/detail.html:49
 #, python-format
 msgid "All tools: %(name)s"
 msgstr ""
 
-#: templates/guides/guide_detail.html:56
-#: templates/prompts/prompt_detail.html:59 templates/usecases/detail.html:50
+#: templates/guides/guide_detail.html:58
+#: templates/prompts/prompt_detail.html:61 templates/usecases/detail.html:52
 msgid "Goes well with this"
 msgstr ""
 
-#: templates/guides/guide_detail.html:58
+#: templates/guides/guide_detail.html:60
 msgid "Related Guides"
 msgstr ""
 
@@ -6684,7 +6689,7 @@ msgstr ""
 
 #: templates/prompt_studio/workspace.html:74
 #: templates/prompt_studio/workspace.html:93
-#: templates/prompts/prompt_detail.html:27
+#: templates/prompts/prompt_detail.html:28
 msgid "Copy prompt"
 msgstr ""
 
@@ -6721,19 +6726,19 @@ msgid ""
 "the prompt with an external AI service."
 msgstr ""
 
-#: templates/prompts/prompt_detail.html:31
+#: templates/prompts/prompt_detail.html:32
 msgid "Adapt in the Prompt Studio"
 msgstr ""
 
-#: templates/prompts/prompt_detail.html:32
+#: templates/prompts/prompt_detail.html:33
 msgid "Opens a private copy. This template stays unchanged."
 msgstr ""
 
-#: templates/prompts/prompt_detail.html:50
+#: templates/prompts/prompt_detail.html:52
 msgid "Suitable tools"
 msgstr ""
 
-#: templates/prompts/prompt_detail.html:61
+#: templates/prompts/prompt_detail.html:63
 msgid "Similar prompts"
 msgstr ""
 
@@ -8408,11 +8413,11 @@ msgstr ""
 msgid "There is nothing to choose from yet."
 msgstr ""
 
-#: templates/usecases/detail.html:37
+#: templates/usecases/detail.html:39
 msgid "Tools used"
 msgstr ""
 
-#: templates/usecases/detail.html:52
+#: templates/usecases/detail.html:54
 msgid "Similar practical examples"
 msgstr ""
 

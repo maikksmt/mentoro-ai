@@ -1,4 +1,4 @@
-// Reading a long text: how much air it has.
+// Reading a long text: how much air it has, and what its terms mean.
 const assert = require('assert');
 const {BASE, contrast, launch, openPage, play, refuseCookies} = require('./browser');
 
@@ -7,8 +7,10 @@ const LONG = [
     GUIDE, '/de/guides/alle-gestaltungsblocke-im-einsatz-de/', '/de/guides/sprungmarken-und-codebeispiele-de/',
     '/en/guides/all-layout-blocks-in-use-en/', '/de/ai-history/', '/de/usecases/protokolle-in-einer-kanzlei-schreiben-de/',
 ];
+const TERMS = '/de/usecases/bewerbungen-sichten-ohne-menschen-zu-ubersehen-de/';
 const VIEWS = ['compact', 'standard', 'spacious'];
 
+const path = page => new URL(page.url()).pathname;
 const choose = (page, view) => page.click(`.reading-switch label:has([value=${view}])`);
 const chosen = page => page.evaluate(() => [document.documentElement.dataset.reading, document.querySelector('.reading-switch :checked')?.value]);
 const stored = page => page.evaluate(() => localStorage.getItem('mentoroai-reading'));
@@ -17,7 +19,7 @@ const measure = page => page.evaluate(() => {
     const text = [...document.querySelectorAll('.detail-body p:not([class])')].find(p => p.textContent.length > 100 && !p.closest('[class*=history-], .not-prose, .alert'));
     const style = getComputedStyle(text);
     return {
-        height: document.querySelector('.reading-view').offsetHeight, line: parseFloat(style.lineHeight) / parseFloat(style.fontSize),
+        height: document.querySelector('[data-reading-view]').offsetHeight, line: parseFloat(style.lineHeight) / parseFloat(style.fontSize),
         size: style.fontSize, width: text.offsetWidth, words: document.querySelector('main').textContent.replace(/\s+/g, ' ').length,
     };
 });
@@ -124,6 +126,119 @@ const flows = [
         assert.equal(await page.isVisible('.reading-switch'), false);
         assert(await page.isVisible('.detail-body p'));
         await context.close();
+    }],
+    ['a linked term is explained beside its link, and the page stays where it is', async ({reader, phone}) => {
+        for (const page of [reader, phone]) {
+            await page.goto(BASE + TERMS);
+            const requests = [];
+            page.on('request', request => requests.push(request.url()));
+            const link = page.locator('.term-link', {hasText: 'Token'});
+            await link.scrollIntoViewIfNeeded();
+            const before = await page.evaluate(() => scrollY);
+            await (page === phone ? link.tap() : link.click());
+            await page.waitForSelector('#term-note', {state: 'visible'});
+            assert.equal(await page.textContent('#term-note-title'), 'Token');
+            assert.equal(await page.textContent('#term-note-text'), 'Kleinster Textbaustein, mit dem ein Modell rechnet.');
+            assert.equal(await link.getAttribute('aria-expanded'), 'true');
+            const [box, at] = [await page.locator('#term-note').boundingBox(), await link.boundingBox()];
+            const {width, height} = page.viewportSize();
+            assert(box.x >= 0 && box.x + box.width <= width && box.y >= 0 && box.y + box.height <= height, JSON.stringify(box));
+            assert(box.y >= at.y + at.height || box.y + box.height <= at.y, 'the note covers its link');
+            assert.equal(await page.evaluate(() => scrollY), before);
+            // The link closes it again, and so does a click beside it.
+            await (page === phone ? link.tap() : link.click());
+            await page.waitForSelector('#term-note', {state: 'hidden'});
+            await page.waitForTimeout(450);
+            await link.click();
+            await page.waitForSelector('#term-note', {state: 'visible'});
+            await page.click('h1');
+            await page.waitForSelector('#term-note', {state: 'hidden'});
+            assert.equal(await link.getAttribute('aria-expanded'), 'false');
+            assert.equal(path(page), TERMS);
+            assert.deepEqual(requests, []);
+            await page.waitForTimeout(450);
+            await link.click();
+            await Promise.all([page.waitForNavigation(), page.click('#term-note a')]);
+            assert.equal(path(page), '/de/glossary/token/');
+        }
+    }],
+    ['terms are explained with the keyboard, and the focus comes back to the link', async ({reader}) => {
+        await reader.goto(BASE + TERMS);
+        const focused = () => reader.evaluate(() => document.activeElement.textContent.trim() || document.activeElement.getAttribute('aria-label'));
+        await reader.focus('.term-link:has-text("Halluzination")');
+        await reader.keyboard.press('Enter');
+        await reader.waitForSelector('#term-note', {state: 'visible'});
+        assert.equal(await reader.evaluate(() => document.activeElement.id), 'term-note');
+        assert.equal(await reader.getAttribute('#term-note', 'aria-labelledby'), 'term-note-title');
+        await reader.keyboard.press('Escape');
+        await reader.waitForSelector('#term-note', {state: 'hidden'});
+        assert.equal(await focused(), 'Halluzination');
+        await reader.waitForTimeout(450);
+        await reader.keyboard.press('Enter');
+        await reader.focus('#term-note a');
+        await reader.keyboard.press('Tab');
+        await reader.waitForSelector('#term-note', {state: 'hidden'});
+        assert.equal(await focused(), 'Halluzination');
+        await reader.waitForTimeout(450);
+        await reader.keyboard.press('Enter');
+        await reader.focus('#term-note button');
+        await reader.keyboard.press('Enter');
+        await reader.waitForSelector('#term-note', {state: 'hidden'});
+        assert.equal(await focused(), 'Halluzination');
+    }],
+    ['only links in the running text are explained, in the language of the page', async ({reader}) => {
+        await reader.goto(BASE + TERMS);
+        assert.deepEqual(await reader.locator('.term-link').allTextContents(), ['Token', 'Kontextfenster', 'Halluzination']);
+        // Linked in English, explained in German.
+        await reader.click('.term-link:has-text("Kontextfenster")');
+        assert((await reader.textContent('#term-note-text')).startsWith('Menge an Text'));
+        assert.equal(await reader.getAttribute('#term-note a', 'href'), '/de/glossary/kontextfenster/');
+        await reader.keyboard.press('Escape');
+        // Everything else leads where it always did.
+        for (const [text, target] of [['Agent', '/de/glossary/agent/'], ['alter Begriff', '/de/glossary/weg/']]) {
+            await reader.goto(BASE + TERMS);
+            await Promise.all([reader.waitForNavigation(), reader.click(`.detail-body a:has-text("${text}")`)]);
+            assert.equal(path(reader), target);
+        }
+    }],
+    ['a term opens in a new tab as asked, and without JavaScript on its page', async ({browser, reader}) => {
+        await reader.goto(BASE + TERMS);
+        const [tab] = await Promise.all([
+            reader.context().waitForEvent('page'),
+            reader.click('.term-link:has-text("Token")', {modifiers: ['ControlOrMeta']}),
+        ]);
+        await tab.waitForURL('**/de/glossary/token/');
+        await tab.close();
+        assert.equal(await reader.isVisible('#term-note'), false);
+        const context = await browser.newContext({javaScriptEnabled: false});
+        const page = await context.newPage();
+        await page.goto(BASE + TERMS);
+        assert.equal(await page.locator('#term-note').count(), 0);
+        await Promise.all([page.waitForNavigation(), page.click('.detail-body a:has-text("Token")')]);
+        assert.equal(path(page), '/de/glossary/token/');
+        await context.close();
+    }],
+    ['a note fits the narrowest screen with large text, in every view and both colours', async ({browser}) => {
+        const page = await openPage(browser, {viewport: {width: 320, height: 560}, hasTouch: true});
+        await refuseCookies(page);
+        for (const [theme, view, size] of [['light', 'compact', 100], ['dark', 'spacious', 200]]) {
+            await page.evaluate(([colours, air]) => {
+                localStorage.setItem('mentoroai-theme', `mentoroai-${colours}`);
+                localStorage.setItem('mentoroai-reading', air);
+            }, [theme, view]);
+            await page.goto(BASE + TERMS);
+            await page.evaluate(value => { document.documentElement.style.fontSize = `${value}%`; }, size);
+            // A definition as long as they get.
+            await page.locator('.term-link').first().tap();
+            await page.evaluate(() => { document.getElementById('term-note-text').textContent = 'Ein ziemlich langer Satz über ein Modell. '.repeat(12); });
+            const box = await page.locator('#term-note').boundingBox();
+            assert(box.x >= 0 && box.x + box.width <= 320 && box.height <= 560, `${theme}: ${JSON.stringify(box)}`);
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            await page.locator('#term-note a').scrollIntoViewIfNeeded();
+            for (const part of ['#term-note-text', '#term-note a']) assert(await contrast(page, part) >= 4.5, `${theme} ${part}`);
+        }
+        assert.deepEqual(page.problems, []);
+        await page.context().close();
     }],
 ];
 

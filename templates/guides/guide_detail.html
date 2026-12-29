@@ -1,9 +1,10 @@
 {% extends "base.html" %}
-{% load i18n richtext outline %}
+{% load i18n richtext outline glossary_terms %}
 
 {% block content %}
     {% outline display_body display_sections before=display_intro as text %}
-    <article class="{% if not is_preview %}reading-view {% endif %}max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}">
+    {% explain_terms %}
+    <article class="max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}"{% if not is_preview %} data-reading-view{% endif %}>
         <div class="detail-head">
             <div class="detail-reading-header">
                 {% include "partials/breadcrumbs.html" %}
@@ -42,6 +43,7 @@
             </div>
         </div>
     </article>
+    {% endexplain_terms %}
 
     <div class="max-w-5xl mx-auto">
         {% if tools or categories %}

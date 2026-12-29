@@ -60,6 +60,8 @@ Reading (`reading.js`):
 
 1. The three reading views: what changes and what does not, on the next page, by keyboard, at
    320 pixels with text twice as large, in both colours, with blocked storage, without JavaScript
+2. A linked term explained beside its link: mouse, touch, keyboard and focus, in the language of
+   the page, not in headings and prompts, new tab, without JavaScript, 320 pixels with large text
 
 Glossary (`glossary.js`):
 

@@ -1,11 +1,12 @@
-{% extends "base.html" %} {% load i18n richtext %}
+{% extends "base.html" %} {% load i18n richtext glossary_terms %}
 {% block content %}
     <div class="max-w-5xl mx-auto">
         <div class="detail-reading-header">
             {% include "partials/breadcrumbs.html" %}
             {% include "partials/_prompt_studio_nav.html" with area="templates" heading="p" %}
         </div>
-        <article class="{% if not is_preview %}reading-view {% endif %}prose reading-column">
+        {% explain_terms %}
+        <article class="prose reading-column"{% if not is_preview %} data-reading-view{% endif %}>
             <header class="mb-6">
                 <h1 class="page-title">{{ display_title }}</h1>
                 {% if is_preview %}
@@ -39,6 +40,7 @@
                 </section>
             {% endif %}
         </article>
+        {% endexplain_terms %}
 
         {% comment %}
             `tools` is the public list built by the view or the preview - never

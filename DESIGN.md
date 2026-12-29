@@ -162,8 +162,11 @@ card; inside a panel, lines divide.
   whether it can be used for free, rating, price model, languages.
 - **Chips** `.filter-chip`: links; the current one has `aria-current` and is filled.
 - **Reading view** `.reading-switch`: three choices in one frame, the current one
-  tinted. It changes spacing and line height inside `.reading-view` and never type
+  tinted. It changes spacing and line height inside `[data-reading-view]` and never type
   sizes or widths. Elements with classes of their own keep their spacing.
+- **Explained term** `.term-link`, `.term-note`: a glossary link in running text has a dotted
+  line. Pressing it shows the short definition beside it, with a link to the entry;
+  Escape, the button or a press elsewhere closes it. Never by hovering alone.
 - **Tags** `.tag-link`: quiet links to related things.
 - **Fields**: visible label `.field-label`, help `.field-help`, error
   `.errorlist` right below the field. Search fields may show their label as

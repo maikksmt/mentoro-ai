@@ -29,6 +29,7 @@ MIN_ENTRIES = 3
 #: list with a rendered page.
 RESERVED_IDS = frozenset(
     {
+        "explained-terms",
         "features-dialog-title",
         "featuresmodal",
         "footer-categories-heading",
@@ -46,7 +47,12 @@ RESERVED_IDS = frozenset(
         "mobile-nav-scrim",
         "mobile-nav-trigger",
         "more-about-term",
+        "reading-switch-label",
         "related-terms",
+        "term-note",
+        "term-note-template",
+        "term-note-text",
+        "term-note-title",
         "toast-container",
         "user-menu",
         "user-menu-trigger",

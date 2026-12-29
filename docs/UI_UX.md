@@ -111,7 +111,8 @@ results, from an old link for example, is ignored and the page says so.
 | Rich text is sanitized once and nowhere bypassed | `core/tests/test_richtext_contract.py`, `core/tests/test_outline.py` |
 | The search finds published text only, in one language | `search/tests/` |
 | Glossary: search, letters and topics keep each other; older explanations stay unchanged | `glossary/tests/`, `studio/tests/test_reference.py`, `e2e/glossary.js` |
-| Reading view: air changes, type size, width and content do not; no effect outside `.reading-view` | `content/tests/test_reading_view.py`, `e2e/reading.js` |
+| Reading view: air changes, type size, width and content do not; no effect outside `[data-reading-view]` | `content/tests/test_reading_view.py`, `e2e/reading.js` |
+| Glossary links in texts show the definition in the page's language, without JavaScript they stay links | `glossary/tests/test_explained_terms.py`, `e2e/reading.js` |
 | Consent before statistics; previews load neither | `content/tests/test_klaro_config.py`, `e2e/readers.js` |
 | Roles, ownership, address guessing | `studio/tests/test_access.py`, `core/tests/test_idor_probes.py` |
 | Review, approval, publication, withdrawal | `studio/tests/test_workflow.py`, `e2e/flows.js` |

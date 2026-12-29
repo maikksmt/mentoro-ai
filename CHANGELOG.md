@@ -13,6 +13,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - search results can be narrowed to a category of tools, guides and practical examples or
   to a tag of prompt templates, together with the type; explained terms lead to their topic
   in the glossary (#255)
+- glossary terms explained in the text: pressing a link to the glossary shows the current short
+  definition beside it, with a way to the full entry. Nothing is requested for it, and
+  without JavaScript the links work as before (#256)
 - reading view: guides, practical examples, prompt templates, glossary terms and the history
   of AI can be read compact or spacious. The choice stays in the browser (`localStorage`,
   key `mentoroai-reading`); "Standard" looks as before and removes it (#258)

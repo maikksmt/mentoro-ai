@@ -1,0 +1,13 @@
+{# Short definitions of the terms a text links to, and the frame static/js/site.js shows them in. #}
+{% load i18n %}
+{{ terms|json_script:"explained-terms" }}
+<template id="term-note-template">
+    <div id="term-note" class="term-note" popover role="dialog" aria-labelledby="term-note-title" aria-describedby="term-note-text" tabindex="-1">
+        <div class="term-note-head">
+            <p id="term-note-title"></p>
+            <button type="button" class="btn btn-ghost btn-sm btn-circle touch-target" aria-label="{% trans "Close" %}">{% heroicon_mini "x-mark" size=18 aria_hidden="true" %}</button>
+        </div>
+        <p id="term-note-text"></p>
+        <a class="link">{% trans "Open in the glossary" %}</a>
+    </div>
+</template>

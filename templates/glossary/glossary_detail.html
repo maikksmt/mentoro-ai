@@ -1,9 +1,10 @@
 {% extends "base.html" %}
-{% load i18n outline text_extras %}
+{% load i18n outline text_extras glossary_terms %}
 
 {% block content %}
     {% outline explanation as text %}
-    <article class="reading-view max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}">
+    {% explain_terms %}
+    <article class="max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}" data-reading-view>
         <div class="detail-head">
             <div class="prose reading-column">
                 <a href="{{ back_url }}" class="not-prose link link-hover inline-flex min-h-10 items-center gap-1 text-sm">
@@ -24,6 +25,7 @@
             </div>
         {% endif %}
     </article>
+    {% endexplain_terms %}
 
     {% if related_terms %}
         <section class="term-section" aria-labelledby="related-terms">
