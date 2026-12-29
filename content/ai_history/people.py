@@ -120,19 +120,19 @@ PROFILES: tuple[Profile, ...] = (
         "hinton", "Geoffrey Hinton", T("Informatiker und Psychologe, Toronto", "Computer scientist and psychologist, Toronto"),
         T("Hielt über Jahrzehnte an neuronalen Netzen fest. Turing-Preis für 2018 mit LeCun und Bengio, Nobelpreis für Physik 2024 mit John Hopfield.",
           "Held on to neural networks for decades. Turing Award for 2018 with LeCun and Bengio, Nobel Prize in Physics in 2024 with John Hopfield."),
-        ("turingaward2018", "nobel2024physics"),
+        ("turingaward2018", "nobel2024physics"), "", "hinton",
     ),
     Profile(
         "lecun", "Yann LeCun", T("Informatiker, Bell Labs und New York University", "Computer scientist, Bell Labs and New York University"),
         T("Entwickelte mit seinem Team faltende Netze, die Handschrift lesen, Jahrzehnte bevor die Bauform berühmt wurde.",
           "With his team he developed convolutional networks that read handwriting, decades before the design became famous."),
-        ("lecun1989", "turingaward2018"),
+        ("lecun1989", "turingaward2018"), "", "lecun",
     ),
     Profile(
         "bengio", "Yoshua Bengio", T("Informatiker, Université de Montréal", "Computer scientist, Université de Montréal"),
         T("Seine Gruppe brachte die Attention in die Übersetzung. Er leitet heute den Internationalen KI-Sicherheitsbericht.",
           "His group brought attention into translation. Today he chairs the International AI Safety Report."),
-        ("bahdanau2014", "turingaward2018", "safety2026"),
+        ("bahdanau2014", "turingaward2018", "safety2026"), "", "bengio",
     ),
     Profile(
         "transformer-team", "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan Gomez, Łukasz Kaiser, Illia Polosukhin",
@@ -151,7 +151,7 @@ PROFILES: tuple[Profile, ...] = (
         "buolamwini-gebru", "Joy Buolamwini, Timnit Gebru", T("MIT Media Lab und Microsoft Research", "MIT Media Lab and Microsoft Research"),
         T("Bauten für ihre Prüfung einen eigenen, ausgewogenen Satz Porträts auf, weil die üblichen Sammlungen überwiegend hellhäutige Menschen zeigten.",
           "For their test they built a balanced set of portraits of their own, because the usual collections mostly showed lighter-skinned people."),
-        ("buolamwini2018",),
+        ("buolamwini2018",), "", "gebru",
     ),
     Profile(
         "rombach-team", "Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, Björn Ommer",

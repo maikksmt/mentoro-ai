@@ -155,8 +155,9 @@ come near the screen. For all other pages the stylesheet grows by 2.5 KB
 compressed. No new script, no new package, and no database query for the
 content; only the links to glossary and guides are looked up.
 
-Measured on 28 December 2026. Added since then: two pictures that load only
-when needed (at most 124 KB as AVIF) and the drawing of a protein (4 KB compressed).
+Measured on 28 December 2026. Added since then: four pictures and four
+portraits that load only when needed, and the drawing of a protein (4 KB
+compressed).
 
 ## Tools used
 

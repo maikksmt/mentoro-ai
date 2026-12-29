@@ -34,6 +34,10 @@ CROPS = {
 
 #: The part of a scan or photo that is used: left, top, right, bottom.
 BOXES = {
+    "hinton": (195, 26, 819, 650),
+    "lecun": (938, 356, 1923, 1341),
+    "bengio": (127, 13, 449, 335),
+    "gebru": (155, 10, 2223, 2078),
     "lovelace-table": (50, 66, 2130, 1478),
     "data-center": (720, 150, 1920, 900),
     "dartmouth-hall": (40, 22, 984, 698),

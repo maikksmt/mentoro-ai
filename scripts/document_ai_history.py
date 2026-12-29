@@ -89,12 +89,8 @@ the profile, and once more in the list "Image credits".
 - Not used because of unclear rights: the portrait of Alan Turing from 1951
   (Elliott & Fry), a screenshot of ELIZA, a photo of the car Stanley without a
   named creator.
-- Good candidates for later, all under a free licence on Wikimedia Commons or
-  Flickr. Both refuse downloads by scripts, so a person has to fetch them in a
-  browser: two programmers at the ENIAC
-  (`Two women operating ENIAC (full resolution).jpg`), Shakey
-  (`SRI Shakey with callouts.jpg`), portraits of Hinton, LeCun, Bengio and
-  Gebru.
+- Wikimedia Commons and Flickr refuse downloads by scripts: fetch originals from
+  there in a browser.
 
 ## Historical pictures and portraits
 """
