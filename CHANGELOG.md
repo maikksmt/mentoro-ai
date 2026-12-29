@@ -221,6 +221,10 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- a tool or category with a German name only made the English catalogue, the Prompt Studio, the
+  prompt list, practical examples with the tool and its own page fail with an error, and left
+  cards of similar tools without a name to click on. The English pages now show the German text, as the German ones always did
+  with English texts
 - `content_structure_report` no longer stops with "cannot execute DELETE in a read-only
   transaction" when the cache table on the server is full
 - further pages of lists were kept out of search engines, and with them most ways
