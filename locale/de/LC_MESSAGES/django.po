@@ -4220,6 +4220,68 @@ msgstr ""
 "1,5. Weil 2 größer ist, gibt es eine 1 weiter. Fehlte das Regensignal, wäre "
 "die Summe −1 und das Neuron bliebe still."
 
+#: templates/content/ai_history/graphics/protein.html:3
+msgid "From the chain to the shape"
+msgstr "Von der Kette zur Form"
+
+#: templates/content/ai_history/graphics/protein.html:6
+msgid "Given: the chain"
+msgstr "Gegeben: die Kette"
+
+#: templates/content/ai_history/graphics/protein.html:6
+msgid "Every letter stands for one of 20 kinds of amino acid."
+msgstr "Jeder Buchstabe steht für eine von 20 Arten von Aminosäuren."
+
+#: templates/content/ai_history/graphics/protein.html:8
+msgid "Wanted: the shape"
+msgstr "Gesucht: die Form"
+
+#: templates/content/ai_history/graphics/protein.html:8
+msgid "The same chain, folded. The coloured section winds into a helix."
+msgstr ""
+"Dieselbe Kette, gefaltet. Der farbige Abschnitt windet sich zu einer Helix."
+
+#: templates/content/ai_history/graphics/protein.html:9
+msgid ""
+"A band that runs through space in many bends and loops and forms a compact "
+"shape. A short coloured section is wound like a corkscrew."
+msgstr ""
+"Ein Band, das in vielen Bögen und Schleifen durch den Raum läuft und eine "
+"kompakte Form bildet. Ein kurzer farbiger Abschnitt ist gewunden wie ein "
+"Korkenzieher."
+
+#: templates/content/ai_history/graphics/protein.html:12
+msgid ""
+"The tip of a protein with which the bacterium Proteus mirabilis attaches "
+"itself, drawn from the structure measured with X-rays."
+msgstr ""
+"Die Spitze eines Proteins, mit dem sich das Bakterium Proteus mirabilis "
+"festhält, gezeichnet nach der mit Röntgenstrahlen gemessenen Struktur."
+
+#: templates/content/ai_history/graphics/protein.html:12
+msgid ""
+"It was one of the tasks in the CASP14 prediction contest of 2020. "
+"AlphaFold's answer matched the measurement closely."
+msgstr ""
+"Es war 2020 eine der Aufgaben im Vorhersagewettbewerb CASP14. Die Antwort "
+"von AlphaFold stimmte eng mit der Messung überein."
+
+#: templates/content/ai_history/graphics/protein.html:13
+msgid ""
+"Above stands a sequence of 134 letters, the building plan of this part of "
+"the protein. Below, the same 134 building blocks are drawn as a band at the "
+"places where they were measured; lighter sections lie further back. Building "
+"blocks 71 to 83 are coloured in both. Many sections that lie far apart in "
+"the chain run side by side in the folded shape. That is what makes the "
+"prediction so hard."
+msgstr ""
+"Oben steht eine Folge aus 134 Buchstaben, der Bauplan dieses Teils des "
+"Proteins. Unten sind dieselben 134 Bausteine als Band an den Stellen "
+"gezeichnet, an denen man sie gemessen hat; hellere Abschnitte liegen weiter "
+"hinten. Die Bausteine 71 bis 83 sind in beiden Darstellungen farbig. Viele "
+"Abschnitte, die in der Kette weit auseinanderliegen, verlaufen in der "
+"gefalteten Form nebeneinander. Das macht die Vorhersage so schwierig."
+
 #: templates/content/ai_history/graphics/rules-vs-learning.html:3
 msgid "Two ways to a spam filter"
 msgstr "Zwei Wege zum Spamfilter"

@@ -3878,6 +3878,54 @@ msgid ""
 "silent."
 msgstr ""
 
+#: templates/content/ai_history/graphics/protein.html:3
+msgid "From the chain to the shape"
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:6
+msgid "Given: the chain"
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:6
+msgid "Every letter stands for one of 20 kinds of amino acid."
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:8
+msgid "Wanted: the shape"
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:8
+msgid "The same chain, folded. The coloured section winds into a helix."
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:9
+msgid ""
+"A band that runs through space in many bends and loops and forms a compact "
+"shape. A short coloured section is wound like a corkscrew."
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:12
+msgid ""
+"The tip of a protein with which the bacterium Proteus mirabilis attaches "
+"itself, drawn from the structure measured with X-rays."
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:12
+msgid ""
+"It was one of the tasks in the CASP14 prediction contest of 2020. "
+"AlphaFold's answer matched the measurement closely."
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:13
+msgid ""
+"Above stands a sequence of 134 letters, the building plan of this part of "
+"the protein. Below, the same 134 building blocks are drawn as a band at the "
+"places where they were measured; lighter sections lie further back. Building "
+"blocks 71 to 83 are coloured in both. Many sections that lie far apart in "
+"the chain run side by side in the folded shape. That is what makes the "
+"prediction so hard."
+msgstr ""
+
 #: templates/content/ai_history/graphics/rules-vs-learning.html:3
 msgid "Two ways to a spam filter"
 msgstr ""
