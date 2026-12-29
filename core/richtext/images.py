@@ -15,7 +15,7 @@ from urllib.parse import quote, unquote, urlsplit
 from django.conf import settings
 from django.core.files.storage import default_storage
 
-from core.image_variants import picture
+from core.image_variants import WIDTHS, picture
 
 #: A little more than the reading column (`.reading-column` in input.css).
 COLUMN = "41rem"
@@ -38,25 +38,24 @@ def image_attributes(attributes: dict[str, str], *, at_once: bool) -> dict[str, 
     """``attributes`` as the sanitizer wrote them, with what is missing. What the
     author has set stays."""
     name = _stored_name(unescape(attributes.get("src", "")))
-    if name is None:
+    found = picture(name) if name else None
+    if found is None:
         return attributes
     added = {"decoding": "async"}
     if not at_once:
         added["loading"] = "lazy"
-    found = picture(name)
-    if found:
-        # A class that limits the height keeps the proportions only without a fixed width.
-        if not {"width", "height"} & set(attributes) and "max-h-" not in attributes.get("class", ""):
-            added |= {"width": str(found.width), "height": str(found.height)}
-        if found.copies:
-            shown = attributes.get("width", "")
-            widest = min(found.width, int(shown)) if shown.isdecimal() and int(shown) else found.width
-            choices = [f"{escape(default_storage.url(copy))} {width}w" for width, copy in found.copies]
-            if found.copies[-1][0] < min(found.width, 1280):
-                # The largest copy was not worth it, so the original serves large screens.
-                choices.append(f"{escape(quote(unquote(unescape(attributes['src'])), safe='/:'))} {found.width}w")
-            added |= {
-                "srcset": ", ".join(choices),
-                "sizes": f"(min-width: 48rem) min({COLUMN}, {widest}px), min(100vw, {widest}px)",
-            }
+    # A class that limits the height keeps the proportions only without a fixed width.
+    if not {"width", "height"} & set(attributes) and "max-h-" not in attributes.get("class", ""):
+        added |= {"width": str(found.width), "height": str(found.height)}
+    if found.copies:
+        shown = attributes.get("width", "")
+        widest = min(found.width, int(shown)) if shown.isdecimal() and int(shown) else found.width
+        choices = [f"{escape(default_storage.url(copy))} {width}w" for width, copy in found.copies]
+        if found.copies[-1][0] < min(found.width, WIDTHS[-1]):
+            # The largest copy was not worth it, so the original serves large screens.
+            choices.append(f"{escape(quote(unquote(unescape(attributes['src'])), safe='/:'))} {found.width}w")
+        added |= {
+            "srcset": ", ".join(choices),
+            "sizes": f"(min-width: 48rem) min({COLUMN}, {widest}px), min(100vw, {widest}px)",
+        }
     return {**added, **attributes}

@@ -17,7 +17,7 @@ npm install --no-save playwright && npx playwright install chromium
 global installation works too: `export NODE_PATH=$(npm root -g)`.)
 
 ```bash
-e2e/run.sh                              # all flows, about four minutes
+e2e/run.sh                              # all flows, about five minutes
 e2e/run.sh flows "readers editing"      # only some parts
 E2E_BROWSER=firefox e2e/run.sh          # another engine: firefox or webkit
 e2e/run.sh screenshots /tmp/pictures    # the pictures; add names to take only some
@@ -41,8 +41,8 @@ its steps fail.
 
 ## The flows
 
-108 for each browser: 24 readers, 12 glossary, 9 history of AI, 28 Prompt Studio, 16 editorial cycle, 10
-blueprints, 9 long texts. The lists below sum them up.
+131 for each browser: 25 readers, 13 reading, 12 glossary, 9 history of AI, 28 Prompt Studio, 16 editorial cycle, 10
+blueprints, 9 long texts, 9 without a connection. The lists below sum them up.
 
 Readers (`readers.js`):
 
