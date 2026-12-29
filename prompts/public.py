@@ -11,7 +11,7 @@ from __future__ import annotations
 from django.db.models import Q, QuerySet
 
 from catalog.models import Tool
-from core.live_structure import live_relation_sets
+from core.live_structure import live_relation_sets, public_tools
 from core.models.editorial import EditorialWorkflowMixin
 
 from .models import Prompt
@@ -64,6 +64,12 @@ def resolve_by_slug(qs: QuerySet[Prompt], slug: str, language_code: str) -> Prom
     )
 
 
+def recommended_tools(prompt: Prompt) -> list[Tool]:
+    """The tools a visitor sees as suitable. Whether a tool takes prompts is a
+    fact about the tool and counts at once, also for a template published before."""
+    return [tool for tool in public_tools(prompt) if not tool.takes_no_prompts]
+
+
 #: Newest first, with a unique last criterion: two prompts published in the
 #: same moment keep their order on every page and with every request.
 PUBLIC_ORDER = ("-published_at", "-updated_at", "-pk")
@@ -72,6 +78,8 @@ PUBLIC_ORDER = ("-published_at", "-updated_at", "-pk")
 def prompts_for_tool(tool: Tool, language_code: str) -> QuerySet[Prompt]:
     """Published prompts in ``language_code`` recommended for ``tool``, each once."""
     visible = Prompt.objects.visible_in_language(language_code)
+    if tool.takes_no_prompts:
+        return visible.none()
     matching = [pk for pk, tool_ids in live_relation_sets(visible, "tools").items() if tool.pk in tool_ids]
     return visible.filter(pk__in=matching).order_by(*PUBLIC_ORDER)
 
@@ -80,5 +88,5 @@ def tools_with_prompts(language_code: str) -> list[Tool]:
     """Public tools with at least one published prompt in ``language_code``, by name."""
     visible = Prompt.objects.visible_in_language(language_code)
     used = set().union(*live_relation_sets(visible, "tools").values())
-    tools = Tool.objects.public().language(language_code).filter(pk__in=used).prefetch_related("translations")
+    tools = Tool.objects.public().for_prompts().language(language_code).filter(pk__in=used).prefetch_related("translations")
     return sorted(tools, key=lambda tool: (tool.name.casefold(), tool.pk))

@@ -66,7 +66,14 @@
                 <strong>mentoroai-theme</strong> —
                 {% trans "localStorage entry that remembers your selected theme (mentoroai-light or mentoroai-dark)" %}
             </li>
+            <li>
+                <strong>mentoroai-reading</strong> —
+                {% trans "localStorage entry that remembers a compact or spacious reading view, only if you choose one; “Standard” removes it" %}
+            </li>
         </ul>
+        <p>
+            {% blocktrans %}So that you see a helpful page when your connection fails, your browser also keeps two help pages of MentoroAI (German and English) in its cache storage ("mentoroai-offline-…"). They are the same for everyone. Pages you visit, entries and personal data are not stored there.{% endblocktrans %}
+        </p>
 
         <!-- 3. Saved prompt projects (not a cookie) -->
         <h3>3. {% trans "Saved prompt projects" %}</h3>
@@ -74,7 +81,8 @@
             {% blocktrans %}
                 The Prompt Studio stores something in your browser only after you choose to save a project on your
                 device. It is encrypted with a password you choose, is not sent to MentoroAI and stays until you delete it there or remove the
-                website data in your browser settings.
+                website data in your browser settings. If you store a project in your user account instead, nothing of it
+                stays in your browser; the privacy policy describes this.
             {% endblocktrans %}
         </p>
         <ul>

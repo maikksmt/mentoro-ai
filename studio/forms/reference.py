@@ -15,6 +15,7 @@ from taggit.models import Tag
 from catalog import languages
 from catalog.models import (
     FREE_PRICING_MODELS,
+    PROMPT_INPUT_CHOICES,
     AffiliateProgram,
     Category,
     PricingTier,
@@ -63,7 +64,7 @@ class ToolForm(StyledModelForm):
         model = Tool
         fields = (
             "vendor", "website", "logo", "categories", "pricing_model",
-            "free_tier", "published_at", "is_featured", "slug",
+            "free_tier", "prompt_input", "published_at", "is_featured", "slug",
         )
         # The version history also names what is no longer edited.
         labels = {  # noqa: RUF012
@@ -75,6 +76,7 @@ class ToolForm(StyledModelForm):
             "tags": _("Tags"),
             "pricing_model": _("Pricing model"),
             "free_tier": _("Can be used for free"),
+            "prompt_input": _("Takes prompts"),
             "rating": _("Rating (0 to 5)"),
             "is_featured": _("Show on the homepage"),
             "published_at": _("Visible from"),
@@ -84,6 +86,7 @@ class ToolForm(StyledModelForm):
             "website": _("Without it the page has no button to the provider."),
             "categories": _("What people mainly use the tool for: one to three. Similar tools are found by them."),
             "free_tier": _("A free plan or a free basic version, not just a trial period. Implied by “Completely free”."),
+            "prompt_input": _("Can people tell it in their own words what to do? Choose “No” if it only has buttons and settings, or only processes a text: translating, correcting, reading aloud. Then it is not suggested for prompts. Name the functions in the description if it is only some."),
             "is_featured": _("The homepage shows the six chosen tools that changed last."),
             "published_at": _("A date in the future keeps the tool hidden until then."),
         }
@@ -97,6 +100,7 @@ class ToolForm(StyledModelForm):
         self.fields["slug"].required = False
         self.fields["categories"].queryset = Category.objects.order_by("pk").prefetch_related("translations")
         self.fields["languages"].initial = ", ".join(self.instance.language_support or [])
+        self.fields["prompt_input"].choices = [("", _("Not classified yet")), *PROMPT_INPUT_CHOICES]
         # "Freemium" says the same as a paid model plus "can be used for free".
         self.fields["pricing_model"].choices = [
             choice for choice in self.fields["pricing_model"].choices

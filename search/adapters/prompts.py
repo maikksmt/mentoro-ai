@@ -17,7 +17,12 @@ from search.adapters.editorial import (
 )
 from search.adapters.published import linked_tools, prompt_tags
 from search.query import NormalizedSearchQuery
-from search.result_types import SearchMatchedField, SearchResult, SearchResultKind
+from search.result_types import (
+    SearchFacet,
+    SearchMatchedField,
+    SearchResult,
+    SearchResultKind,
+)
 
 PROMPT_SEARCH_FIELDS: tuple[EditorialSearchField, ...] = (
     EditorialSearchField("title", "A", SearchMatchedField.TITLE, snippet_priority=999),
@@ -51,4 +56,6 @@ class PromptSearchAdapter:
             fields=PROMPT_SEARCH_FIELDS,
             query=query,
             language_code=language_code,
+            facet=SearchFacet.TAG,
+            topics=prompt_tags,
         )

@@ -1,4 +1,5 @@
 """Catalogue, glossary, categories and tags."""
+import json
 from datetime import timedelta
 
 from django.contrib.auth.models import Permission
@@ -124,6 +125,25 @@ class ToolTests(ReferenceTestCase):
         self.assertNotContains(self.client.get(self.edit_url(tool)), option)
         Tool.objects.filter(pk=tool.pk).update(pricing_model="freemium")
         self.assertContains(self.client.get(self.edit_url(tool)), option)
+
+    def test_who_edits_tools_says_whether_they_take_prompts(self):
+        tool, decided = make_tool("Open tool"), make_tool("Decided tool")
+        self.save(self.edit_url(decided), **{"settings-prompt_input": "no"})
+        self.assertTrue(Tool.objects.get(pk=decided.pk).takes_no_prompts)
+        self.assertContains(self.client.get(self.edit_url(tool)), "Not classified yet")
+        everything = self.client.get(reverse("studio:tools"))
+        self.assertContains(everything, "takes no prompts")
+        self.assertContains(everything, "Open tool")
+        still_open = self.client.get(reverse("studio:tools") + "?prompts=open")
+        self.assertContains(still_open, "Open tool")
+        self.assertNotContains(still_open, "Decided tool")
+        self.assertEqual(self.save(self.edit_url(tool), **{"settings-prompt_input": "maybe"}).status_code, 422)
+
+    def test_the_narrowed_list_keeps_its_choice_when_paging(self):
+        for _number in range(26):
+            make_tool()
+        first_page = self.client.get(reverse("studio:tools") + "?prompts=open&q=Tool")
+        self.assertContains(first_page, "?q=Tool&amp;prompts=open&amp;page=2")
 
     def test_a_free_pricing_model_sets_the_free_mark(self):
         tool = make_tool()
@@ -512,6 +532,29 @@ class ReferenceHistoryTests(ReferenceTestCase):
         self.assertEqual(after, before)
         self.assertEqual(Tool.objects.get(pk=tool.pk).published_at, published_at)
         self.assertContains(self.client_class().get(tool.get_absolute_url()), "Old name")
+
+    def test_a_version_from_before_the_field_does_not_undo_the_classification(self):
+        tool = self.make_full_tool()
+        self.save(self.edit_url("tools", tool), **{"text-name": "New name"})
+        for version in Version.objects.get_for_object(tool):
+            data = json.loads(version.serialized_data)
+            del data[0]["fields"]["prompt_input"]
+            Version.objects.filter(pk=version.pk).update(serialized_data=json.dumps(data))
+        # The missing value alone is no reason for another version.
+        self.save(self.edit_url("tools", tool), **{"settings-prompt_input": "some"})
+        self.assertEqual(Version.objects.get_for_object(tool).count(), 3)
+        url = self.version_url("tools", tool, 2)
+        self.assertNotContains(self.client.get(url), "Only in some functions")
+        self.assertEqual(self.restore(url).status_code, 302)
+        restored = Tool.objects.get(pk=tool.pk)
+        self.assertEqual((str(restored), restored.prompt_input), ("Old name", "some"))
+
+    def test_a_recorded_classification_comes_back(self):
+        tool = self.make_full_tool()
+        self.save(self.edit_url("tools", tool), **{"settings-prompt_input": "no"})
+        self.save(self.edit_url("tools", tool), **{"settings-prompt_input": "yes"})
+        self.restore(self.version_url("tools", tool, 1))
+        self.assertEqual(Tool.objects.get(pk=tool.pk).prompt_input, "no")
 
     def test_category_and_glossary_term_return(self):
         category = Category.objects.create()

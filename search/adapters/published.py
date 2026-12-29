@@ -26,6 +26,7 @@ from django.utils import timezone
 
 from guides.models import Guide
 from prompts.models import Prompt
+from search.result_types import SearchFacet, SearchTopic
 from usecases.models import UseCase
 
 _GUIDE_SECTIONS = """
@@ -59,17 +60,25 @@ _PROMPT_TAGS = """
     ) END
 """
 
-_GUIDE_CATEGORIES = """(
-    SELECT jsonb_agg(name.name ORDER BY name.name)
+_CATEGORIES = """(
+    SELECT jsonb_agg({value} ORDER BY name.name)
     FROM catalog_category_translation AS name
     WHERE name.language_code = %s AND CASE
-        WHEN guides_guide.live_structure ? 'categories'
-        THEN guides_guide.live_structure -> 'categories' @> to_jsonb(name.master_id)
+        WHEN {table}.live_structure ? 'categories'
+        THEN {table}.live_structure -> 'categories' @> to_jsonb(name.master_id)
         ELSE EXISTS (
-            SELECT 1 FROM guides_guide_categories AS link
-            WHERE link.guide_id = guides_guide.id AND link.category_id = name.master_id
+            SELECT 1 FROM {table}_categories AS link
+            WHERE link.{own}_id = {table}.id AND link.category_id = name.master_id
         ) END
 )"""
+
+_GUIDE_CATEGORIES = _CATEGORIES.format(value="name.name", table="guides_guide", own="guide")
+
+_CATEGORY_TOPIC = "jsonb_build_object('key', name.slug, 'name', name.name)"
+_CATEGORY_TOPICS_BY_MODEL: dict[type[Model], str] = {
+    Guide: _CATEGORIES.format(value=_CATEGORY_TOPIC, table="guides_guide", own="guide"),
+    UseCase: _CATEGORIES.format(value=_CATEGORY_TOPIC, table="usecases_usecase", own="usecase"),
+}
 
 # The same statement for the three types that link tools directly.
 _LINKED_TOOLS = """(
@@ -105,6 +114,15 @@ def guide_categories(language_code: str) -> RawSQL:
     return _texts(_GUIDE_CATEGORIES, language_code)
 
 
+def category_topics(model: type[Model]):
+    """Address and name of each published category, for the filter by topic."""
+
+    def source(language_code: str) -> RawSQL:
+        return _texts(_CATEGORY_TOPICS_BY_MODEL[model], language_code)
+
+    return source
+
+
 def prompt_tags(language_code: str) -> RawSQL:
     """Tags have no translation: one list for all languages."""
     return _texts(_PROMPT_TAGS)
@@ -117,6 +135,12 @@ def linked_tools(model: type[Model]):
         return _texts(_LINKED_TOOLS_BY_MODEL[model], language_code, timezone.now())
 
     return source
+
+
+def topics_in(value, facet: SearchFacet) -> tuple[SearchTopic, ...]:
+    """The topics in the value of :func:`category_topics` or :func:`prompt_tags`."""
+    pairs = ((item["key"], item["name"]) if isinstance(item, dict) else (item.casefold(), item) for item in value or ())
+    return tuple(dict.fromkeys(SearchTopic(facet, key, name) for key, name in pairs))
 
 
 def texts_in(value) -> str:

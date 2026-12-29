@@ -45,8 +45,8 @@ of every arrow is derived.
 
 | Question | Mechanism | Used by | Read by |
 |---|---|---|---|
-| What do people use it for? | **Category**, one translated list for tools, guides and practical examples | tools, guides, practical examples | catalogue filter and its indexed pages, topics above the lists of guides and examples, search, similar tools, guides and examples on a category page, similar pages |
-| What else is it about? | **Tag**, free words | prompt templates | search, similar templates |
+| What do people use it for? | **Category**, one translated list for tools, guides and practical examples | tools, guides, practical examples | catalogue filter and its indexed pages, topics above the lists of guides and examples, search, similar tools, guides and examples on a category page, similar pages, topic filter of the search |
+| What else is it about? | **Tag**, free words | prompt templates | search and its topic filter, similar templates |
 | Which part of the subject AI? | **Topic**, a text per language | glossary | topic filter, order of related terms |
 | Which tool does it take? | **Tool assignment** | guides, practical examples, templates | tool page, template filter "Tool", search, similar pages |
 
@@ -60,6 +60,11 @@ again when the list has more than 30 entries**, that is two full pages; then add
 The lists of guides and practical examples offer their categories as topics
 (`catalog/filtering.py`), but only if at least two are in use. Filtered lists are
 `noindex`; the page for search engines is the one of the category in the catalogue.
+
+The search offers both in one selection, "Topic": the categories and tags of the results it
+found, never a list of its own (`search/facets.py`). The topics of the glossary stay with its
+terms and lead to the glossary, filtered by search and topic. The address carries the
+choice (`?q=…&type=guide&topic=category-…`), all of it `noindex`.
 
 ### Categories
 
@@ -83,7 +88,8 @@ The lists of guides and practical examples offer their categories as topics
   tool and not the word "prompt".
 - Use a word that is in use already; the form lists them. "E-Mail" and "e-mail"
   are one tag (`TAGGIT_CASE_INSENSITIVE`).
-- Tags are not translated and not shown. A German template with English
+- Tags are not translated. Readers see them in one place, the topic filter of the search,
+  and only those of published templates. A German template with English
   sister gets the words readers of both would type.
 
 ### Glossary topics
@@ -103,6 +109,7 @@ The lists of guides and practical examples offer their categories as topics
 | Categories | see above | filter, page, search, similar tools |
 | Pricing model | how the paid version is charged; "Completely free" if there is none | card, page |
 | Can be used for free | free plan or basic version, no mere trial. Implied by "Completely free" | card, page, filter |
+| Takes prompts (`prompt_input`) | can people tell the tool in their own words what to do: yes, only in some functions, no. **Empty means not classified yet** and changes nothing for readers. See below | page |
 | Supported languages | languages of the user interface according to the provider. **Empty means unknown**, not "none" | card (three, the reader's own first), page |
 | Visible from (`published_at`) | a future date hides the tool everywhere until then | not shown |
 | Show on the homepage (`is_featured`) | the homepage shows the six chosen ones that changed last | homepage |
@@ -111,6 +118,22 @@ The lists of guides and practical examples offer their categories as topics
 
 "Freemium" can no longer be chosen: "Subscription" plus "Can be used for free" says
 the same. Tools that still have it keep it.
+
+**Takes prompts** cannot be derived. A tool without a template may only wait for one,
+an assignment can be wrong, and a category says what a tool is for, not how it is used.
+So somebody decides, with a page of the provider as proof:
+
+- *Yes:* free instructions are how the tool is used, also special ones for images, music or code.
+- *Only in some functions:* a chat, an assistant or one function takes them. The description names it.
+- *No:* buttons and settings, or a text that is only processed: translated, corrected, read
+  aloud. For readers a text field like that is the same as none, so it has no value of its own.
+
+"No" counts at once, also for templates published before: the tool page offers no prompt
+and no templates, the template does not name the tool, the filter of the templates and the
+Prompt Studio do not offer it. The published assignment itself is not changed. In the
+Studio the tool can no longer be chosen for a template; an existing assignment stays until
+somebody removes it, and the editor names it. Guides and practical examples can use every
+tool: they are the place for tools without prompts. There is no filter and no category for it.
 
 **No longer edited:** the numeric *rating* had no criteria, no author and no date,
 and could be taken for a user review. *Tags* of tools were read by nothing. The
@@ -125,7 +148,7 @@ introduction says for whom a guide is, and with 14 guides nobody filters by it.
 
 ### Prompt templates
 
-AI tools **only if the template was written or tested for them**. A template that
+AI tools **only if the template was written or tested for them**, and never one that takes no prompts. A template that
 works anywhere has none, and is found under "all tools". Tags see above.
 
 ### Practical examples (`usecases`)
@@ -218,6 +241,8 @@ not add states to them.
 | `trim_tool_categories` | dry run of the reviewed clean-up in `catalog/category_trim.csv` |
 | `trim_tool_categories --apply` | takes the tools out of the listed categories; adds, renames and deletes nothing |
 | `trim_tool_categories --undo --apply` | puts them back |
+| `classify_tool_prompts` | dry run of the first classification in `catalog/prompt_input.csv`: which tools take prompts, and what that rests on |
+| `classify_tool_prompts --apply` | writes it for tools nobody has classified yet. Never overwrites a decision from the Studio; can be repeated |
 
 Before `--apply`: back up the database, run the dry run, read the last lines (they
 name each category whose page would leave the search engines; in December 2026 only
@@ -238,6 +263,7 @@ Each changed tool gets versions in its history. The dates of the tools do not ch
 | Weigh categories by how rare they are | before, one tool was "similar" on 92 of 94 pages | the most recently changed tool with any shared category |
 | Hide the rating | no method, no source, no date | inventing a rating system |
 | Keep the columns of rating and tool tags | removing data cannot be undone and needs the owner's decision | dropping them in a migration |
+| A field for "takes prompts", with an empty state | templates were suggested for tools that only have buttons; nothing stored tells them apart | deriving it from assignments or categories; a taxonomy of input types |
 | No new fields for level, language of input and output | more work for authors, no reader task that needs them | |
 
 ### Migration `usecases.0009`

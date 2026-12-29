@@ -2,7 +2,7 @@
 
 <html lang="{{ LANGUAGE_CODE|default:'en' }}">
 <head>
-    {% load static i18n %}
+    {% load static i18n offline %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <script{% if csp_nonce %} nonce="{{ csp_nonce }}"{% endif %}>
@@ -23,6 +23,15 @@
                 : 'mentoroai-light';
 
             document.documentElement.dataset.theme = VALID_THEMES.indexOf(stored) !== -1 ? stored : systemTheme;
+
+            // The reading view in the same way; static/js/site.js changes it.
+            var reading = null;
+            try {
+                reading = window.localStorage.getItem('mentoroai-reading');
+            } catch (e) {
+                reading = null;
+            }
+            document.documentElement.dataset.reading = ['compact', 'spacious'].indexOf(reading) !== -1 ? reading : 'standard';
         })();
     </script>
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon-180.png' %}">
@@ -35,11 +44,16 @@
     <link href="{% static 'css/output.css' %}" rel="stylesheet" type="text/css">
     <script src="{% static 'js/site.js' %}" defer
         data-copy="{% trans "Copy" %}" data-copied="{% trans "Copied" %}" data-copy-error="{% trans "Error" %}"
-        data-scroll-label="{% trans "Scrollable content" %}"></script>
+        {% service_worker as worker %}{% if worker %}data-service-worker="{{ worker }}" {% endif %}data-scroll-label="{% trans "Scrollable content" %}"></script>
 
     {% block title %}<title>{% if seo and seo.title %}{{ seo.title }}{% else %}{{ SITE_NAME|default:"MentoroAI" }}{% endif %}</title>{% endblock %}
+    {% if not is_preview %}
+        <link rel="alternate" type="application/rss+xml" title="{% trans "MentoroAI – new and updated content" %} (RSS)" href="{% url 'feed-rss' %}">
+        <link rel="alternate" type="application/atom+xml" title="{% trans "MentoroAI – new and updated content" %} (Atom)" href="{% url 'feed-atom' %}">
+    {% endif %}
     {% block seo_meta %}{% include "partials/_seo_meta.html" %}{% endblock %}
-    {% block javascript_catalog %}<script src="{% url 'javascript-catalog' %}" async></script>{% endblock %}
+    {# Only pages whose scripts have texts of their own load a catalogue. #}
+    {% block javascript_catalog %}{% endblock %}
     <script src="{% static 'js/htmx.min.js' %}" defer></script>
     {% block extra_head %}{% endblock %}
     {% if not debug and not is_preview %}
@@ -236,6 +250,8 @@
         <div class="flex flex-col items-center gap-4 text-sm text-base-content/80 border-t border-base-300 pt-6">
             <div class="flex items-center gap-4">
                 <a href="{% url 'newsletter:subscribe' %}" class="site-footer-link">{% trans "Newsletter" %}</a>
+                <a href="{% url 'feed-rss' %}" class="site-footer-link">{% trans "RSS feed" %}</a>
+                <a href="{% url 'feed-atom' %}" class="site-footer-link">{% trans "Atom feed" %}</a>
                 <a href="https://github.com/maikksmt/mentoro-ai" target="_blank" rel="noopener"
                    class="grid size-10 place-items-center">
                     <img id="github-logo" alt="{% trans "MentoroAI on GitHub" %}" width="24" height="24"
@@ -486,23 +502,6 @@
                 btn.classList.remove('btn-success', 'btn-error');
                 btn.classList.add('btn-neutral');
             }, 1400);
-        });
-    })();
-
-    // --- Roadmap dialog: focus restore (Beta 9.9). The trigger button
-    // (templates/content/home.html) already opens it via a plain
-    // `onclick="featuresmodal.showModal()"` and is only ever present on the
-    // homepage, so restoring focus on close is all that is left to do here;
-    // the native `close` event already fires for Escape, backdrop click and
-    // the in-dialog Close button alike. No-ops on any page without the
-    // dialog. ---
-    (function () {
-        const dialog = document.getElementById('featuresmodal');
-        if (!dialog) return;
-
-        dialog.addEventListener('close', () => {
-            const trigger = document.querySelector('[aria-controls="featuresmodal"]');
-            if (trigger) trigger.focus();
         });
     })();
 </script>

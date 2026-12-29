@@ -2,8 +2,9 @@
 The public search page.
 
 A thin shell around search_site(): it reads the search term, calls the service
-once and renders whatever comes back. The optional content type only narrows
-what is shown of that one answer. Sorting, matching, counting and visibility all belong to the service and its adapters, and none of them are
+once and renders whatever comes back. The optional type and topic only narrow
+what is shown of that one answer (search.facets). Sorting, matching and
+visibility all belong to the service and its adapters, and none of them are
 repeated here.
 
 Class-based with SeoMixin because every public page in this project is - that
@@ -21,7 +22,7 @@ from django.views.generic import TemplateView
 from core.seo.utils import absolute_url, get_og_image, localized_alternates
 from core.views import SeoMixin
 from search.exceptions import SearchExecutionError
-from search.result_types import SearchResult, SearchResultKind
+from search.facets import narrow
 from search.services import search_site
 
 logger = logging.getLogger(__name__)
@@ -71,38 +72,19 @@ class SearchResultsView(SeoMixin, TemplateView):
         else:
             query_value = raw_query or ""
 
-        selected_kind = self._selected_kind(search_response)
+        narrowed = None
+        if search_response is not None:
+            narrowed = narrow(search_response, kind=request.GET.get("type"), topic=request.GET.get("topic"))
         context = self.get_context_data(
             search_response=search_response,
-            selected_kind=selected_kind,
-            shown_results=self._shown_results(search_response, selected_kind),
+            narrowed=narrowed,
+            shown_results=narrowed.results if narrowed else (),
             search_failed=search_failed,
             has_query_parameter=has_query_parameter,
             query_value=query_value,
             **kwargs,
         )
         return self.render_to_response(context, status=status)
-
-    def _selected_kind(self, search_response) -> SearchResultKind | None:
-        """
-        The content type from the address, if it has results for this search.
-
-        Anything else - unknown, or empty after the search was changed - shows
-        all results rather than an empty page.
-        """
-        value = self.request.GET.get("type")
-        if search_response is None or value not in SearchResultKind:
-            return None
-        kind = SearchResultKind(value)
-        return kind if search_response.count_for(kind) else None
-
-    @staticmethod
-    def _shown_results(search_response, kind) -> tuple[SearchResult, ...]:
-        if search_response is None:
-            return ()
-        if kind is None:
-            return search_response.results
-        return tuple(result for result in search_response.results if result.kind is kind)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

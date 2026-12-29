@@ -28,7 +28,7 @@ Design rules are in [`../DESIGN.md`](../DESIGN.md), users and purpose in
 
 Shared parts: `_page_head`, `_kind_icon`, `_editorial_card`, `_tool_card`,
 `_detail_meta`, `_outline`, `pagination`, `breadcrumbs`, `copy_block`,
-`author_info_card`, `features_open`.
+`author_info_card`.
 
 ## 2. Journeys
 
@@ -95,6 +95,10 @@ relevance. Terms of the glossary stand in a block of their own. Everything is re
 from the published snapshots (`search/adapters/published.py`); corrections come
 from public titles, tool names and terms only (`search/spelling.py`).
 
+Type and topic narrow the finished answer (`search/facets.py`), so no filter works on a list that
+was cut before. Every number says how many results a choice will show. A topic without
+results, from an old link for example, is ignored and the page says so.
+
 ## 4. Functions that have to survive every redesign
 
 | Function | Guarded by |
@@ -107,6 +111,9 @@ from public titles, tool names and terms only (`search/spelling.py`).
 | Rich text is sanitized once and nowhere bypassed | `core/tests/test_richtext_contract.py`, `core/tests/test_outline.py` |
 | The search finds published text only, in one language | `search/tests/` |
 | Glossary: search, letters and topics keep each other; older explanations stay unchanged | `glossary/tests/`, `studio/tests/test_reference.py`, `e2e/glossary.js` |
+| Reading view: air changes, type size, width and content do not; no effect outside `[data-reading-view]` | `content/tests/test_reading_view.py`, `e2e/reading.js` |
+| Glossary links in texts show the definition in the page's language, without JavaScript they stay links | `glossary/tests/test_explained_terms.py`, `e2e/reading.js` |
+| Without a connection public pages show help; private areas are not touched, nothing personal is kept | `content/tests/test_offline.py`, `e2e/offline.js` |
 | Consent before statistics; previews load neither | `content/tests/test_klaro_config.py`, `e2e/readers.js` |
 | Roles, ownership, address guessing | `studio/tests/test_access.py`, `core/tests/test_idor_probes.py` |
 | Review, approval, publication, withdrawal | `studio/tests/test_workflow.py`, `e2e/flows.js` |

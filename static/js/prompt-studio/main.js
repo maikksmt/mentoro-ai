@@ -1,7 +1,8 @@
 // Starts the editor and connects its parts.
 
+import { createAccountStorage } from './account.js';
 import { compose } from './compose.js';
-import { fill, gettext, ngettext } from './i18n.js';
+import { fill, gettext } from './i18n.js';
 import { createHistory } from './history.js';
 import { changeTool, createProject, isEmpty, setField, startImproving } from './model.js';
 import { check } from './rules.js';
@@ -10,15 +11,18 @@ import { addVersion, canKeep, isFull, isSaved, keepCurrent } from './versions.js
 import { byId } from './ui/dom.js';
 import { createCheck } from './ui/check.js';
 import { createEditor } from './ui/editor.js';
-import { createFilesPanel, STORAGE_PROBLEMS } from './ui/files-panel.js';
+import { createFilesPanel } from './ui/files-panel.js';
 import { createImprovePanel } from './ui/improve-panel.js';
 import { ask, askPassword, copy, say } from './ui/messages.js';
+import { PASSWORD_TEXTS, PLACES, problemOf } from './ui/places.js';
 import { createPreview } from './ui/preview.js';
 import { createVersionsPanel, isStarted } from './ui/versions-panel.js';
 
 const AREAS = ['create', 'improve'];
 const TYPING_PAUSE = 120;
-const STORING_PAUSE = 600;
+// Storing on the device costs nothing, storing in the account a request.
+const STORING_PAUSE = { device: 600, account: 2_000 };
+const RETRY_PAUSE = 15_000;
 
 const data = JSON.parse(byId('prompt-studio-data').textContent);
 const root = byId('prompt-studio');
@@ -28,7 +32,8 @@ const fresh = (mode) => createProject({ mode, promptLanguage: data.language });
 /**
  * What lies open in an area. `safe` is the state that exists elsewhere, too:
  * in the storage, in a file, or because nothing was written yet. `drafts` are
- * texts that wait next to the project until the visitor adds them.
+ * texts that wait next to the project until the visitor adds them. `stored` is
+ * the place that receives every change: false, 'device' or 'account'.
  */
 const newSlot = (project, { stored = false } = {}) => ({
     history: createHistory(project), safe: project, stored,
@@ -41,7 +46,11 @@ let area = 'create';
 let leaving = false;
 let typing;
 let storing;
+let retrying;
 const storage = createStorage();
+// The account only for users who switched it on. Everybody else has the device.
+const account = data.account?.url ? createAccountStorage(data.account) : null;
+const places = { device: storage, ...(account ? { account } : {}) };
 
 const slot = () => slots[area];
 const isChanged = ({ history, safe, stored }) => history.current !== safe && (stored || !isEmpty(history.current));
@@ -51,6 +60,9 @@ const isUnsaved = (entry) => isChanged(entry) || hasDrafts(entry);
 
 const app = {
     storage,
+    account,
+    accountHint: data.account,
+    places,
     say,
     copy,
     ask,
@@ -66,7 +78,7 @@ const app = {
         slot().history.push(next, tag);
         if (slot().stored) {
             clearTimeout(storing);
-            storing = setTimeout(storeAll, STORING_PAUSE);
+            storing = setTimeout(storeAll, STORING_PAUSE[slot().stored]);
         }
         editor.render();
         clearTimeout(typing);
@@ -155,37 +167,116 @@ const app = {
 
     // -- projects -------------------------------------------------------
 
-    isStored: () => slot().stored,
-    isOpen: (id) => AREAS.some((mode) => slots[mode].history.current.id === id),
+    storedIn: () => slot().stored,
+    isOpen: (id, place) => AREAS.some((mode) => slots[mode].stored === place && slots[mode].history.current.id === id),
     markSafe() { slot().safe = app.project; },
 
-    /** Ask for the password if the storage is not open yet. */
-    async unlock() {
-        const { state } = await storage.refresh();
-        if (state === 'damaged' || state === 'unavailable') say(STORAGE_PROBLEMS[state](), { problem: true });
-        const open = state === 'open' || ((state === 'empty' || state === 'locked') && await askPassword(state === 'empty', async (password) => {
-            const result = await storage.unlock(password);
-            return result.ok ? null : STORAGE_PROBLEMS[result.reason]();
-        }));
+    /** Make a place ready: ask for its password if there is one and it is not known yet. */
+    async unlock(place = 'device') {
+        const { state } = await places[place].refresh();
+        // Nothing is on this device yet: the first project chooses the password.
+        const create = state === 'empty';
+        let open = state === 'open';
+        if (create || state === 'locked') {
+            open = await askPassword(create, PASSWORD_TEXTS[place][create ? 'create' : 'unlock'](), async (password) => {
+                const result = await places[place].unlock(password);
+                return result.ok ? null : problemOf(result.reason, place);
+            });
+        } else if (!open) say(problemOf(state, place), { problem: true });
         renderResults();
         return open;
     },
 
-    async setStored(on) {
+    /** Store the project in a place from now on, or nowhere (false). It leaves the place where it was. */
+    async setStored(place) {
         const entry = slot();
-        if (on) {
+        const before = entry.stored;
+        const { id } = entry.history.current;
+        if (place === before) return;
+        if (!place) {
+            if (await erase(id, before)) say(PLACES[before].removed());
+        } else if (await app.unlock(place) && await store(entry, { again: true, place })) {
             // Storing again after a deletion is a decision, not a late save.
-            if (await app.unlock() && await store(entry, { again: true })) {
-                say(gettext('Stored on this device, encrypted. Changes are stored as well.'));
-            }
-        } else if (await erase(entry.history.current.id)) say(gettext('Removed from this device. The project stays open here.'));
+            const { ok: left, reason } = before ? await places[before].remove(id) : { ok: true };
+            say(left ? PLACES[place].stored() : `${PLACES[place].stored()} ${reason === 'conflict' ? PLACES[before].newer() : PLACES[before].stuck()}`, { problem: !left });
+        }
         renderResults();
     },
 
-    async forgetStored(id) {
-        const done = await erase(id);
-        if (!storage.view.count) byId('ps-resume').hidden = true;
-        if (done) say(gettext('Deleted from this device.'));
+    /** `revision`: the state the list showed when the visitor decided. */
+    async forgetStored(id, place, revision) {
+        const done = await erase(id, place, revision);
+        if (!Object.values(places).some(({ view }) => view.count)) byId('ps-resume').hidden = true;
+        if (done) say(PLACES[place].deleted());
+        renderResults();
+    },
+
+    /** Everything on this device goes to the account, one after the other. */
+    async moveToAccount() {
+        await storeAll();
+        if (!await app.unlock('device') || !await app.unlock('account')) return;
+        let moved = 0;
+        let problem = '';
+        for (const { id, damaged } of storage.view.projects) {
+            if (damaged) continue;
+            const loaded = await storage.load(id);
+            if (!loaded.ok) {
+                problem = problemOf(loaded.reason, 'device');
+                continue;
+            }
+            const result = await account.save(loaded.project, { again: true });
+            if (!result.ok) {
+                problem = problemOf(result.reason, 'account');
+                // One project may be too large or exist twice. Anything else concerns all of them.
+                if (['conflict', 'toolarge'].includes(result.reason)) continue;
+                break;
+            }
+            AREAS.map((mode) => slots[mode]).filter((entry) => entry.stored === 'device' && entry.history.current.id === id)
+                .forEach((entry) => { entry.stored = 'account'; });
+            const { ok, reason } = await storage.remove(id);
+            if (ok) moved += 1;
+            else problem = reason === 'conflict' ? PLACES.device.newer() : PLACES.device.stuck();
+        }
+        renderResults();
+        const text = fill(gettext('Moved to your account: {count}.'), { count: moved });
+        say(problem ? `${text} ${gettext('The rest is still on this device.')} ${problem}` : text, { problem: Boolean(problem) });
+    },
+
+    /** The extra password for the account. */
+    async protectAccount() {
+        await storeAll();
+        const { state, locked } = await account.refresh();
+        if (state !== 'open' || locked) {
+            if (state !== 'open') say(problemOf(state, 'account'), { problem: true });
+            renderResults();
+            return;
+        }
+        const done = await askPassword(true, PASSWORD_TEXTS.account.create(), async (password) => {
+            const result = await account.protect(password);
+            // The password counts as soon as the account knows it. The rest can be finished later.
+            return result.ok || (account.view.locked && account.view.state === 'open') ? null : problemOf(result.reason, 'account');
+        });
+        if (done) sayProtected();
+        renderResults();
+    },
+
+    async protectRest() {
+        await storeAll();
+        if (!await app.unlock('account')) return;
+        await account.protectRest();
+        sayProtected();
+        renderResults();
+    },
+
+    async unprotectAccount() {
+        await storeAll();
+        if (!await app.unlock('account')) return;
+        if (!await ask(gettext('Remove the extra password?'),
+            gettext('Signing in is then enough to open the projects in your account. They are still stored encrypted, but MentoroAI holds the key.'),
+            [{ key: 'remove', label: gettext('Remove password') }])) return;
+        const { ok, reason } = await account.unprotect();
+        say(ok ? gettext('The extra password is removed.')
+            : `${gettext('The extra password could not be removed completely. Try again.')} ${problemOf(reason, 'account')}`, { problem: !ok });
         renderResults();
     },
 
@@ -198,18 +289,24 @@ const app = {
         return true;
     },
 
-    async openStored(id) {
-        const { ok, project, reason } = await storage.load(id);
+    async openStored(id, place) {
+        const { ok, project, reason } = await places[place].load(id);
         if (!ok) {
-            say(reason === 'damaged' ? gettext('The stored project is damaged and cannot be opened.') : STORAGE_PROBLEMS[reason](), { problem: true });
-            await storage.refresh();
+            say(reason === 'damaged' ? gettext('The stored project is damaged and cannot be opened.') : problemOf(reason, place), { problem: true });
+            await places[place].refresh();
             renderResults();
-        } else if (await app.openProject(project, { stored: true })) {
+        } else if (await app.openProject(project, { stored: place })) {
             byId('ps-resume').hidden = true;
             say(gettext('Project opened.'));
         }
     },
 };
+
+function sayProtected() {
+    const rest = account.view.unprotected;
+    say(rest ? gettext('The extra password is set, but some projects are not protected with it yet. Try again under "Stored in your account".')
+        : gettext('The projects in your account are protected with your extra password.'), { problem: Boolean(rest) });
+}
 
 /** What a question about losing work has to name. */
 const lossOf = (entries, text) => [
@@ -230,27 +327,47 @@ async function mayReplace(mode) {
 }
 
 /** Store the current state of an area. Says what went wrong; the interface then shows it as not stored. */
-async function store(entry, { again = false } = {}) {
+async function store(entry, { again = false, place = entry.stored } = {}) {
     const { current } = entry.history;
-    if (!again && (!entry.stored || current === entry.safe)) return entry.stored;
-    const { ok, reason } = await storage.save(current, { again });
+    if (!again && (!entry.stored || current === entry.safe)) return Boolean(entry.stored);
+    const { ok, reason } = await places[place].save(current, { again });
+    // Moved or deleted on purpose while this was on its way: nothing to report.
+    if (!again && entry.stored !== place) return false;
     if (ok) {
         entry.safe = current;
-        entry.stored = true;
+        entry.stored = place;
+        if (retrying && place === 'account') {
+            clearTimeout(retrying);
+            retrying = null;
+            say(gettext('Your account can be reached again. Everything is stored.'));
+        }
         return true;
     }
-    // Deleted on purpose while this was on its way: nothing to report.
-    if (!again && !entry.stored) return false;
-    entry.stored = false;
-    entry.safe = null;
-    say(STORAGE_PROBLEMS[reason](), { problem: true });
-    // The same work under a new id can be stored beside the other state.
-    if (reason === 'conflict') {
-        const id = crypto.randomUUID();
-        entry.history.rewrite((project) => ({ ...project, id }));
+    // The connection comes back. Until then the page counts as not stored, so leaving asks.
+    if (reason === 'offline' && entry.stored === place) {
+        if (!retrying) say(gettext('Your account cannot be reached. The latest changes are not stored yet; the page keeps trying.'), { problem: true });
+        clearTimeout(retrying);
+        retrying = setTimeout(storeAll, RETRY_PAUSE);
+        return false;
+    }
+    say(problemOf(reason, place), { problem: true });
+    // Moving failed, so the project stays where it is.
+    if (entry.stored && entry.stored !== place && reason !== 'conflict') return false;
+    if (reason === 'conflict') separate(entry);
+    else {
+        entry.stored = false;
+        entry.safe = null;
     }
     renderResults();
     return false;
+}
+
+/** A newer state is stored. The same work under a new id can be stored beside it. */
+function separate(entry) {
+    const id = crypto.randomUUID();
+    entry.history.rewrite((project) => ({ ...project, id }));
+    entry.stored = false;
+    entry.safe = null;
 }
 
 function storeAll() {
@@ -258,34 +375,54 @@ function storeAll() {
     return Promise.all(AREAS.map((mode) => store(slots[mode])));
 }
 
-/** Delete one stored project, or all. An open one is only "not stored" once it is really gone. */
-async function erase(id) {
-    const affected = AREAS.map((mode) => slots[mode]).filter((entry) => entry.stored && (!id || entry.history.current.id === id));
+/** Delete one project from a place, or all. An open one is only "not stored" once it is really gone. */
+async function erase(id, place, revision) {
+    const affected = AREAS.map((mode) => slots[mode]).filter((entry) => entry.stored === place && (!id || entry.history.current.id === id));
     // First, so that no save that is still waiting brings it back.
     affected.forEach((entry) => { entry.stored = false; });
-    const { ok, reason } = id ? await storage.remove(id) : await storage.clear();
+    // An open project counts as this page knows it, any other one as the list showed it.
+    const { ok, reason } = id ? await places[place].remove(id, affected.length ? undefined : revision) : await places[place].clear();
+    if (reason === 'conflict') {
+        affected.forEach(separate);
+        say(PLACES[place].newer(), { problem: true });
+        return false;
+    }
     affected.forEach((entry) => {
-        entry.stored = !ok;
+        entry.stored = ok ? false : place;
         // From now on only this page has it, so leaving asks again.
         if (ok) entry.safe = null;
     });
-    if (!ok) {
-        say(reason === 'damaged' ? STORAGE_PROBLEMS.damaged()
-            : gettext('It could not be deleted and is still on this device. Try again, or delete the website data in the settings of your browser.'), { problem: true });
-    }
+    if (!ok) say(place === 'device' && reason === 'damaged' ? problemOf(reason, place) : PLACES[place].stuck(), { problem: true });
     return ok;
 }
 
-/** Another tab changed the storage. */
-async function followStorage() {
-    await storage.refresh();
-    const gone = AREAS.map((mode) => slots[mode]).filter((entry) => entry.stored && !storage.has(entry.history.current.id));
+/** Another tab or device changed what is stored. */
+async function follow(place) {
+    const { state } = await places[place].refresh();
+    // Without an answer from the account nothing is known about it.
+    const gone = place === 'account' && !['open', 'locked'].includes(state) ? []
+        : AREAS.map((mode) => slots[mode]).filter((entry) => entry.stored === place && !places[place].has(entry.history.current.id));
     gone.forEach((entry) => {
         entry.stored = false;
         entry.safe = null;
     });
-    if (gone.length) say(STORAGE_PROBLEMS.deleted(), { problem: true });
+    if (gone.length) say(problemOf('deleted', place), { problem: true });
     renderResults();
+    if (place === 'account' && state === 'open') await Promise.all(AREAS.map((mode) => catchUp(mode)));
+}
+
+/** Show the newer state from another device, unless something was written here since. Then the next save says so. */
+async function catchUp(mode) {
+    const entry = slots[mode];
+    const before = entry.history.current;
+    if (entry.stored !== 'account' || isUnsaved(entry) || !account.isOutdated(before.id)) return;
+    const { ok, project, accept } = await account.peek(before.id);
+    if (!ok || project.mode !== mode || slots[mode] !== entry || entry.stored !== 'account' || entry.history.current !== before || isUnsaved(entry)) return;
+    accept();
+    entry.history.push(project);
+    entry.safe = project;
+    say(gettext('This project was changed on another device. You now see the latest state; "Undo" brings the previous one back.'));
+    renderAll();
 }
 
 const editor = createEditor(app, byId('ps-editor-body'));
@@ -385,12 +522,13 @@ async function mayLeave() {
     if (!entries.length) return true;
     const changed = entries.filter(isChanged);
     const answer = await ask(gettext('Leave the Prompt Studio?'), lossOf(entries, gettext('Your work is not stored and is lost when you leave this page.')), [
-        ...(changed.length && storage.available() ? [{ key: 'store', label: gettext('Store on this device and leave'), style: 'btn-primary' }] : []),
+        ...(changed.length ? Object.keys(places).reverse().filter((place) => place === 'account' || storage.available())
+            .map((place, index) => ({ key: place, label: PLACES[place].leave(), style: index ? 'btn-outline' : 'btn-primary' })) : []),
         { key: 'leave', label: gettext('Leave without storing') },
     ], gettext('Stay here'));
-    if (answer === 'store') {
-        if (!await app.unlock()) return false;
-        const results = await Promise.all(changed.map((entry) => store(entry, { again: true })));
+    if (answer in places) {
+        if (!await app.unlock(answer)) return false;
+        const results = await Promise.all(changed.map((entry) => store(entry, { again: true, place: answer })));
         renderResults();
         return results.every(Boolean);
     }
@@ -429,9 +567,13 @@ window.addEventListener('beforeunload', (event) => {
 // Encrypting takes a moment, which a closing page may not have. Hiding comes first.
 document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') storeAll();
+    else if (account) follow('account');
+});
+window.addEventListener('online', () => {
+    if (retrying) storeAll();
 });
 window.addEventListener('storage', (event) => {
-    if (event.key === STORAGE_KEY || event.key === null) followStorage();
+    if (event.key === STORAGE_KEY || event.key === null) follow('device');
 });
 
 // -- start --------------------------------------------------------------
@@ -454,21 +596,29 @@ async function start() {
         history.replaceState(null, '', location.pathname + (next === 'improve' ? '#improve' : location.hash));
         document.querySelectorAll('header input[name="next"]').forEach((next) => { next.value = next.value.split('?')[0]; });
     }
-    const { count } = await storage.refresh();
+    await storage.refresh();
     byId('ps-loading').remove();
     root.hidden = false;
     showView('edit');
     show(next);
 
     if (data.templateMissing) say(gettext('This template is not available. You can start with an empty prompt.'), { problem: true });
+    else if (data.toolWithoutPrompts) say(gettext('This tool takes no prompts. You can write a prompt for another tool.'), { problem: true });
     else if (data.toolMissing) say(gettext('This tool is not in the catalogue. The prompt stays independent of a tool.'), { problem: true });
     else if (data.template) say(fill(gettext('Copy of "{title}". The published template stays unchanged.'), { title: data.template.title }));
 
-    if (count) {
-        byId('ps-resume-text').textContent = fill(ngettext('{count} project is stored on this device.', '{count} projects are stored on this device.', count), { count });
+    // The editor does not wait for the network.
+    if (account) {
+        await account.refresh();
+        renderResults();
+    }
+    const filled = Object.keys(places).filter((place) => places[place].view.count);
+    if (filled.length) {
+        byId('ps-resume-text').textContent = filled.map((place) => PLACES[place].count(places[place].view.count)).join(' ');
         byId('ps-resume').hidden = false;
         byId('ps-resume-open').addEventListener('click', async () => {
-            if (!await app.unlock()) return;
+            // With projects in both places, the list shows which one to unlock.
+            if (filled.length === 1 && !await app.unlock(filled[0])) return;
             byId('ps-files').open = true;
             byId('ps-files').scrollIntoView();
             byId('ps-files').querySelector('summary').focus();

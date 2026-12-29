@@ -102,7 +102,8 @@ class Audit:
     def _page(self, path: str) -> _Page:
         if path not in self._pages:
             response = self._client.get(path, follow=True, **self._options)
-            content = b"" if getattr(response, "streaming", False) else response.content
+            is_page = response.headers.get("Content-Type", "").startswith("text/html")
+            content = response.content if is_page and not getattr(response, "streaming", False) else b""
             self._pages[path] = _Page(
                 response.status_code,
                 lxml_html.fromstring(content.decode("utf-8", "ignore")) if content.strip() else None,

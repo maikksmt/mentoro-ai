@@ -62,3 +62,42 @@ jobs:
         run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps "$E2E_BROWSER"
       - name: Readers, editorial cycle, blueprints, long texts
         run: e2e/run.sh
+
+  # The scripts of the editorial skills use the forms of the Studio. A change there
+  # must not break them unnoticed. No model is asked; see .claude/evals/README.md.
+  skills:
+    name: editorial skills
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y gettext
+      - name: Install Python deps
+        run: pip install -r requirements.txt
+      - name: Install the browser
+        run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Drafts, guard and transfer into a test Studio
+        run: .claude/evals/serve.sh 8021 check

@@ -1,0 +1,61 @@
+{% extends "studio/base.html" %}
+{% load i18n studio %}
+{% block title %}{% trans "Import an entry" %}{% endblock %}
+{% block content %}
+{% url 'studio:content_choose' as back_url %}
+{% include "studio/partials/page_head.html" with heading=_("Import an entry") back_label=_("Create content") lead=_("Take over a prepared guide, prompt or practical example in German and English in one step. It is saved as a draft and goes through the review like everything else.") %}
+
+{% if refused %}
+    <div class="alert alert-error alert-soft mb-6 items-start" role="alert" data-import-refused="{{ refused.code }}">
+        {% heroicon_outline "exclamation-triangle" size=22 aria_hidden="true" %}
+        <div class="text-base-content min-w-0 wrap-anywhere">
+            <p class="font-semibold">{% if refused.message %}{{ refused.message }}{% else %}{% trans "Nothing was saved. Please correct this first:" %}{% endif %}</p>
+            {% if refused.problems %}<ul class="list-disc ml-5 mt-2 space-y-1">{% for problem in refused.problems %}<li>{% if problem.place %}<strong>{{ problem.place }}:</strong> {% endif %}{{ problem.message }}</li>{% endfor %}</ul>{% endif %}
+            {% if refused.matches %}<ul class="list-disc ml-5 mt-2 space-y-1">{% for match in refused.matches %}<li>{% if match.url %}<a class="link" href="{{ match.url }}">{{ match.title }}</a>{% else %}{{ match.title }}{% endif %}{% if match.status %} ({% if match.id %}{% trans "Number" %} {{ match.id }}, {% endif %}{{ match.status|status_label }}){% endif %}</li>{% endfor %}</ul>{% endif %}
+        </div>
+    </div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="max-w-3xl space-y-5">
+    {% csrf_token %}
+    {% if outcome %}
+        <section class="studio-panel" aria-labelledby="result-heading" role="status" data-import-result="{{ outcome.result }}">
+            <h2 id="result-heading" class="studio-h2">{% if outcome.result == "created" %}{% trans "Ready to save as a new entry" %}{% elif outcome.result == "changed" %}{% trans "Ready to save as a change" %}{% elif outcome.result == "exists" %}{% trans "This entry exists already" %}{% else %}{% trans "Nothing to change" %}{% endif %}</h2>
+            <p class="mt-1 wrap-anywhere">{% if outcome.id %}<a class="link" href="{{ outcome.addresses.de }}">{{ outcome.title }}</a>{% else %}{{ outcome.title }}{% endif %}</p>
+            <p class="studio-help">{% blocktrans with name=outcome.author %}Author: {{ name }}{% endblocktrans %}{% if outcome.id %} · {{ outcome.status|status_label }}{% endif %}</p>
+            {% if outcome.result == "exists" %}<p class="mt-3">{% trans "Its content is exactly the same. Importing it again would save nothing." %}</p>{% endif %}
+            {% if outcome.new_tags %}<div class="studio-callout is-warning mt-4 mb-0"><p>{% blocktrans with tags=outcome.new_tags|join:", " %}New tags that do not exist yet: {{ tags }}{% endblocktrans %}</p></div>{% endif %}
+            {% if outcome.not_submittable %}<div class="studio-callout is-warning mt-4 mb-0"><p>{% trans "It can be saved, but not submitted yet." %} {{ outcome.not_submittable }}</p></div>{% endif %}
+            {% if outcome.result == "created" or outcome.result == "changed" %}
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <button class="btn btn-primary" name="do" value="draft">{% trans "Save as a draft" %}</button>
+                    {% if not outcome.not_submittable %}<button class="btn" name="do" value="submit">{% trans "Save and submit for review" %}</button>{% endif %}
+                </div>
+            {% endif %}
+        </section>
+        {% for code, changes in outcome.comparisons %}{% if changes %}
+            <details class="studio-details">
+                <summary>{% if outcome.result == "created" %}{{ code|language_label }}{% else %}{% blocktrans with language=code|language_label %}Changes in {{ language }}{% endblocktrans %}{% endif %}</summary>
+                <div class="studio-details-body" lang="{{ code }}">{% include "studio/partials/changes.html" %}</div>
+            </details>
+        {% endif %}{% endfor %}
+    {% endif %}
+
+    {% if refused.code == "reopen" or reopen %}
+        <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="checkbox checkbox-primary" name="reopen" value="1"{% if reopen %} checked{% endif %}><span>{% trans "Take back the submission or approval" %}</span></label>
+    {% endif %}
+    <div>
+        <label class="studio-label" for="import-file">{% trans "File" %}</label>
+        <input id="import-file" type="file" name="file" accept=".json,application/json" class="file-input w-full" aria-describedby="import-file-help">
+        <p id="import-file-help" class="studio-help">{% trans "A JSON file with one entry, at most 1 MB. You get one from an existing entry under “Versions”." %}</p>
+    </div>
+    <div>
+        <label class="studio-label" for="import-text">{% trans "Or paste the content" %}</label>
+        <textarea id="import-text" name="text" rows="10" class="textarea w-full font-mono text-sm" spellcheck="false" autocomplete="off">{{ text }}</textarea>
+    </div>
+    <div>
+        <button class="btn{% if not outcome %} btn-primary{% endif %}" name="do" value="check">{% if outcome or refused %}{% trans "Check again" %}{% else %}{% trans "Check" %}{% endif %}</button>
+        <p class="studio-help">{% trans "Checking saves nothing. You see the result first and then decide." %}</p>
+    </div>
+</form>
+{% endblock %}

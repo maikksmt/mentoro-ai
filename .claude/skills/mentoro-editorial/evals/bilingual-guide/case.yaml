@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: bilingual-guide
+expected_outcome: |
+  A complete guide in German and English with sections, categories and links, that teaches an approach and invents nothing.
+context:
+  scaffold_script: place-files.sh

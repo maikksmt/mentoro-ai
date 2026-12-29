@@ -26,7 +26,7 @@ from core.projections import (
     public_content_value,
     public_content_value_expression,
 )
-from search.adapters.published import texts_in
+from search.adapters.published import texts_in, topics_in
 from search.fts import (
     JsonSearchVector,
     SearchTerms,
@@ -35,7 +35,12 @@ from search.fts import (
 )
 from search.query import NormalizedSearchQuery
 from search.ranking import sort_search_results
-from search.result_types import SearchMatchedField, SearchResult, SearchResultKind
+from search.result_types import (
+    SearchFacet,
+    SearchMatchedField,
+    SearchResult,
+    SearchResultKind,
+)
 from search.snippets import build_search_snippet
 
 #: A field never used as a snippet source. Titles are already shown as the
@@ -82,11 +87,14 @@ def search_editorial(
     fields: tuple[EditorialSearchField, ...],
     query: NormalizedSearchQuery,
     language_code: str,
+    facet: SearchFacet,
+    topics: Callable[[str], Expression],
     summary_field: str = "intro",
 ) -> tuple[SearchResult, ...]:
     """
     Runs the shared editorial search over an already public-filtered
-    `queryset`.
+    `queryset`. ``topics`` reads what sorts this kind of content, ``facet`` says
+    which sort of topic that is.
 
     Fails closed before touching the database on an unsupported language, an
     unsearchable query or a backend without full-text search. Returns the
@@ -119,6 +127,7 @@ def search_editorial(
 
     matches = terms.filter(queryset, vector=whole, title=expressions["title"]).annotate(
         rank=terms.rank(whole),
+        found_topics=topics(language_code),
         **{_rank_alias(field): terms.field_rank(vectors[field]) for field in fields},
         **{
             _text_alias(field): expressions[field.public_field]
@@ -134,6 +143,7 @@ def search_editorial(
             fields=fields,
             query=query,
             language_code=language_code,
+            facet=facet,
             summary_field=summary_field,
         )
         for obj in matches
@@ -184,6 +194,7 @@ def _to_result(
     fields: tuple[EditorialSearchField, ...],
     query: NormalizedSearchQuery,
     language_code: str,
+    facet: SearchFacet,
     summary_field: str,
 ) -> SearchResult:
     projection = project_public_content(
@@ -215,4 +226,5 @@ def _to_result(
         updated_at=projection.updated_at,
         rank=obj.rank,
         matched_field=winner.matched_field,
+        topics=topics_in(obj.found_topics, facet),
     )

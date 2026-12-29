@@ -1,6 +1,6 @@
 {# templates/catalog/tool_detail.html #}
 {% extends "base.html" %}
-{% load i18n richtext %}
+{% load i18n richtext glossary_terms %}
 
 {% block content %}
     <div class="max-w-5xl mx-auto">
@@ -25,9 +25,9 @@
                     <a class="btn btn-primary" href="{{ object.website }}" target="_blank" rel="nofollow noopener">
                         {% trans "Vendor website" %}{% heroicon_micro "arrow-up-right" %}
                     </a>
-                    <a class="btn btn-outline" href="{% url 'prompt_studio:workspace' %}?tool={{ object.slug|urlencode }}">{% trans "Write a prompt for this tool" %}</a>
+                    {% if not object.takes_no_prompts %}<a class="btn btn-outline" href="{% url 'prompt_studio:workspace' %}?tool={{ object.slug|urlencode }}">{% trans "Write a prompt for this tool" %}</a>{% endif %}
                 </p>
-            {% else %}
+            {% elif not object.takes_no_prompts %}
                 <p class="mt-5"><a class="btn btn-outline" href="{% url 'prompt_studio:workspace' %}?tool={{ object.slug|urlencode }}">{% trans "Write a prompt for this tool" %}</a></p>
             {% endif %}
             <dl class="tool-facts">
@@ -38,6 +38,12 @@
                             {% if object.pricing_model %}<span>{{ object.get_pricing_model_display }}</span>{% endif %}
                             {% if object.free_tier and object.pricing_model != "free" and object.pricing_model != "freemium" %}<span class="fact-free">{% heroicon_mini "check" size=16 %}{% trans "Free Tier" %}</span>{% endif %}
                         </dd>
+                    </div>
+                {% endif %}
+                {% if object.prompt_input %}
+                    <div>
+                        <dt>{% trans "Takes prompts" %}</dt>
+                        <dd><span>{{ object.get_prompt_input_display }}</span></dd>
                     </div>
                 {% endif %}
                 {% if object.language_support %}
@@ -58,7 +64,7 @@
             {% if object.long_description %}
                 <section class="prose reading-column is-start">
                     <h2>{% trans "What this tool can do" %}</h2>
-                    {{ object.long_description|richtext|safe }}
+                    {% explain_terms %}{{ object.long_description|richtext|safe }}{% endexplain_terms %}
                 </section>
             {% endif %}
 

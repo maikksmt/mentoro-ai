@@ -19,9 +19,19 @@ from search.adapters.editorial import (
     EditorialSearchField,
     search_editorial,
 )
-from search.adapters.published import guide_categories, guide_sections, linked_tools
+from search.adapters.published import (
+    category_topics,
+    guide_categories,
+    guide_sections,
+    linked_tools,
+)
 from search.query import NormalizedSearchQuery
-from search.result_types import SearchMatchedField, SearchResult, SearchResultKind
+from search.result_types import (
+    SearchFacet,
+    SearchMatchedField,
+    SearchResult,
+    SearchResultKind,
+)
 
 GUIDE_SEARCH_FIELDS: tuple[EditorialSearchField, ...] = (
     EditorialSearchField("title", "A", SearchMatchedField.TITLE, snippet_priority=999),
@@ -57,4 +67,6 @@ class GuideSearchAdapter:
             fields=GUIDE_SEARCH_FIELDS,
             query=query,
             language_code=language_code,
+            facet=SearchFacet.CATEGORY,
+            topics=category_topics(Guide),
         )

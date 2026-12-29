@@ -288,6 +288,10 @@ SITE_CONTACT_EMAIL = "contact@mentoro-ai.com"
 SITE_REPOSITORY_URL = "https://github.com/maikksmt/mentoro-ai"
 # Key for IndexNow (docs/SEO_GEO.md). Without it nothing is ever submitted.
 INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "")
+
+# The help page while offline (docs/OFFLINE.md). "0" makes browsers that have the
+# service worker remove it on their next visit.
+OFFLINE_HELP = os.getenv("DJANGO_OFFLINE_HELP", "1") != "0"
 SITE_ID = int(os.getenv("SITE_ID", "1"))
 
 AUTHENTICATION_BACKENDS = [
@@ -323,6 +327,11 @@ ACCOUNT_RATE_LIMITS = {
     "reset_password": "10/h/ip,3/h/key",
     "manage_email": "20/h/user",
 }
+
+# Projects of the Prompt Studio in accounts: docs/PROMPT_STUDIO.md. Without a key
+# the function is off. The first key encrypts, all of them decrypt.
+PROMPT_STORAGE_KEYS = _split_env(os.getenv("DJANGO_PROMPT_STORAGE_KEYS", ""))
+
 # Users recognise the sender by its name (core/emails.py). Without this line
 # allauth puts the name of the Site entry in the database before every subject.
 ACCOUNT_EMAIL_SUBJECT_PREFIX = ""

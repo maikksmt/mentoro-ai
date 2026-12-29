@@ -82,11 +82,11 @@ export function ask(title, text, choices, cancel = gettext('Cancel')) {
 }
 
 /**
- * Ask for the password of the storage. `create` chooses a new one. `submit`
+ * Ask for a password. `create` chooses a new one, `texts` says for what. `submit`
  * gets it and answers with a problem to show, or with null. Resolves with
  * whether that worked. There is no form: a form could be sent.
  */
-export function askPassword(create, submit) {
+export function askPassword(create, { title, text, ok: action }, submit) {
     const dialog = byId('ps-dialog');
     return new Promise((resolve) => {
         let done = false;
@@ -102,7 +102,7 @@ export function askPassword(create, submit) {
         const password = input('ps-password', gettext('Password'));
         const again = create ? input('ps-password-again', gettext('Repeat the password')) : null;
         const problem = h('p', { id: 'ps-password-problem', class: 'ps-password-problem', role: 'alert' });
-        const ok = button(create ? gettext('Set password and store') : gettext('Unlock'), () => confirm(), { style: 'btn-primary', id: 'ps-password-ok' });
+        const ok = button(action, () => confirm(), { style: 'btn-primary', id: 'ps-password-ok' });
         const refuse = (text, { element } = password) => {
             problem.textContent = text;
             element.setAttribute('aria-invalid', 'true');
@@ -135,10 +135,8 @@ export function askPassword(create, submit) {
         gettext('Show password'));
         dialog.replaceChildren(h(
             'div', { class: 'modal-box' },
-            h('h2', { id: 'ps-dialog-title', class: 'section-title' }, create ? gettext('Choose a password for your projects') : gettext('Unlock your stored projects')),
-            h('p', { class: 'mt-2' }, create
-                ? gettext('Your projects are encrypted with it before they are stored in this browser. It is not saved anywhere: without it nobody can open them again, and we cannot reset it.')
-                : gettext('Enter the password you chose for this browser. If you have forgotten it, you can only delete the stored projects.')),
+            h('h2', { id: 'ps-dialog-title', class: 'section-title' }, title),
+            h('p', { class: 'mt-2' }, text),
             password.field, again?.field, show, problem,
             h('div', { class: 'ps-dialog-actions' }, ok, button(gettext('Cancel'), () => dialog.close(), { id: 'ps-password-cancel' })),
         ));

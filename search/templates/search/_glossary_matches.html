@@ -7,6 +7,7 @@
                 <div class="py-3">
                     <dt><a href="{{ match.url }}" class="link font-medium">{{ match.term|mark_words:search_response.answered_query }}</a></dt>
                     <dd class="mt-1 text-base-content/80 break-words">{{ match.definition }}</dd>
+                    {% if match.topic_url %}<dd class="mt-1 text-sm text-base-content/80">{% trans "Topic" %}: <a href="{{ match.topic_url }}" class="link">{{ match.topic }}</a></dd>{% endif %}
                 </div>
             {% endfor %}
         </dl>

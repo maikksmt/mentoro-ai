@@ -31,6 +31,7 @@ description, canonical, robots, hreflang, Open Graph and JSON-LD, which
 | `?q=`, `?letter=`, `?free=`, Prompt Studio with parameters | not crawled | | `robots.txt` |
 | Tool without a translation in the language of the page | no | itself | `noindex,follow` |
 | Accounts, newsletter, Studio, `/ops/`, admin | no | | `NOT_FOR_SEARCH` in `core/seo/context.py` |
+| `/de/offline/`, `/en/offline/` | no | | `noindex`; linked nowhere (`docs/OFFLINE.md`) |
 | Drafts, scheduled content | 404 or login | | editorial workflow |
 
 `robots.txt` protects nothing. A page listed there cannot be read, so a `noindex` on it
@@ -53,6 +54,17 @@ English page when there is one. A canonical never points to the other language.
 what is online in that language, under the published address, also while a new version is being
 edited (`live_i18n`). `lastmod` is the date of the published version, or missing when there
 is none; it is never "now".
+
+### Feeds
+
+`/de/feed/` and `/en/feed/` each hold `rss.xml` and `atom.xml` with the same 30 latest
+publications and changes (`core/feeds.py`): guides, practical examples and prompt templates that are
+online in that language, from the published snapshot. The date is the one of the publication, so
+drafts and technical changes move nothing. Publishing again moves an entry to the top, in every
+language it is online in. The identifier never changes, not even with the address, so a
+reader updates the entry instead of showing it twice; RSS carries the date of the change as
+`atom:updated`. Tools and glossary terms are left out: they have no publication step. Answers are checked by their
+content each time (`no-cache` with an `ETag`), so withdrawn content is gone at once.
 
 ### Structured data
 
@@ -167,6 +179,55 @@ few visitors missing field data means nothing. Images need width and height, bel
 `loading="lazy"`. New scripts and fonts need a reason.
 Google Tag Manager loads only after consent to statistics (`js/klaro/config.js`), so it costs
 no one else anything.
+
+### Images
+
+| Images | Delivered | Decision |
+|---|---|---|
+| Tool logos | 128 pixels, 1 to 5 KB, shown at 40 and 64 | nothing smaller would help |
+| History of AI | AVIF and WebP in several widths | unchanged, see `docs/AI_HISTORY.md` |
+| Uploads in texts | WebP with 640 and 1280 pixels beside the original | `core/image_variants.py`, `core/richtext/images.py` |
+
+The copies are made once, at the upload, at most two for each image and only when they save a tenth and 8 KB. No
+request of a visitor ever makes one. A 12 megapixel photo takes 0.2 seconds and 100 KB. They go when
+the image is deleted. The page adds `srcset`, `sizes` and the missing width and height; all images but
+the first of a text load when they come near. Stored texts stay as they are. For uploads
+from before: `manage.py build_image_variants` counts, `--apply` makes the copies.
+
+### Caches
+
+| What | Kept | Why |
+|---|---|---|
+| `/static/` | one year, `immutable` | the name contains the content |
+| `/media/` | no instruction, so each browser guesses | names are never used twice; nginx may say `expires 7d;` in its `location` |
+| Feeds | checked each time by `ETag` | withdrawn content is gone at once |
+| Pages | not at all | they hold the visitor's token and menus; the server needs 25 to 95 ms (test machine) and 3 to 23 queries, none of them once per entry |
+| Counters and footer | 5 minutes on the server, dropped with every publication | `core/services.py` |
+
+A cache for whole pages would have to keep signed-in people, languages and planned
+publications apart for a gain of a few hundredths of a second, so there is none
+(`core/tests/test_shared_caches.py`).
+
+### Before and after, 29 December 2026
+
+Chromium against a local server with gzip and production files, the same database for both versions.
+"Phone": 390 pixels at triple density, 1.6 Mbit/s, 150 ms, processor four times slower. Median of three
+runs; the first row on the phone is a single run.
+
+| Page | | Loaded | Requests | Images | LCP | CLS |
+|---|---|---|---|---|---|---|
+| Guide with three 12 megapixel photos, phone | before | 3521 KB | 18 | 3251 KB | 17.3 s | 0.003 |
+| | after | 436 KB | 16 | 183 KB | 1.4 s | 0.000 |
+| The same, desktop | before | 3522 KB | 19 | 3251 KB | 0.32 s | 0.000 |
+| | after | 576 KB | 18 | 322 KB | 0.19 s | 0.000 |
+| Home page, phone | before | 319 KB | 17 | 45 KB | 1.94 s | 0.000 |
+| | after | 302 KB | 16 | 45 KB | 1.83 s | 0.000 |
+| Tools, phone | before | 274 KB | 16 | 2 KB | 1.92 s | 0.000 |
+| | after | 257 KB | 15 | 2 KB | 1.81 s | 0.000 |
+
+The photos are a constructed case: on this day no published text contained an uploaded image. Pages without
+one gain one request and 17 KB with each view, a catalogue of script texts that no script of
+theirs used. Their LCP differs too little to call it an improvement.
 
 ## 5. Checks and monitoring
 

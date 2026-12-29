@@ -129,7 +129,7 @@ const flows = [
     }],
     ['every kind of page fits every screen', async ({admin}) => {
         const wide = [];
-        const pages = ['', 'content/?scope=all', 'content/new/', 'reviews/', 'media/', 'tools/', 'glossary/', 'categories/', 'help/'];
+        const pages = ['', 'content/?scope=all', 'content/new/', 'content/import/', 'reviews/', 'media/', 'tools/', 'glossary/', 'categories/', 'help/'];
         for (const url of [...pages.map(page => `${BASE}/de/studio/${page}`), guideUrl, `${guideUrl}history/`, toolUrl]) {
             await admin.goto(url);
             for (const width of WIDTHS) {

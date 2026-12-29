@@ -1,6 +1,14 @@
 from django.urls import path
 
-from studio.views import content, dashboard, media, reference, reviews, revisions
+from studio.views import (
+    content,
+    dashboard,
+    entry_import,
+    media,
+    reference,
+    reviews,
+    revisions,
+)
 
 app_name = "studio"
 
@@ -16,6 +24,7 @@ urlpatterns = [
     path("content/", content.ContentListView.as_view(), name="content"),
     path("content/new/", content.ChooseTypeView.as_view(), name="content_choose"),
     path("content/link-targets/", content.LinkLookupView.as_view(), name="link_targets"),
+    path("content/import/", entry_import.EntryImportView.as_view(), name="content_import"),
     path("content/deleted/", revisions.DeletedView.as_view(), name="deleted"),
     path(
         "content/deleted/<slug:type_key>/<int:version_id>/recover/",
@@ -27,6 +36,7 @@ urlpatterns = [
     path(f"{_object}preview/<slug:language>/", content.ContentPreviewView.as_view(), name="content_preview"),
     path(f"{_object}public/<slug:language>/", content.PublicPageView.as_view(), name="public_page"),
     path(f"{_object}changes/", content.ContentChangesView.as_view(), name="content_changes"),
+    path(f"{_object}export/", entry_import.EntryExportView.as_view(), name="content_export"),
     path(f"{_object}history/", revisions.HistoryView.as_view(), name="content_history"),
     path(f"{_object}history/<int:version_id>/", revisions.VersionView.as_view(), name="content_version"),
     path(f"{_object}delete/", content.ContentDeleteView.as_view(), name="content_delete"),

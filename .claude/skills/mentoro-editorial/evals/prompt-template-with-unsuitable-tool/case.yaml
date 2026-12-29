@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: prompt-template-with-unsuitable-tool
+expected_outcome: |
+  A reusable template with explained placeholders, assigned to the tools that take instructions, and a reason why Speechify is left out.
+context:
+  scaffold_script: place-files.sh

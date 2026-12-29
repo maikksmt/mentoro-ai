@@ -7,6 +7,8 @@ from django.views.generic import TemplateView
 
 from core.seo.utils import absolute_url, get_og_image
 from core.views import SeoMixin
+from prompt_studio.encryption import is_available
+from prompt_studio.models import AccountStorage
 
 from .forms import UserAccountForm
 
@@ -32,6 +34,9 @@ class AccountDashboardView(LoginRequiredMixin, SeoMixin, TemplateView):
         )
 
         context["user_account_form"] = UserAccountForm(instance=self.request.user)
+        context["prompt_storage_available"] = is_available()
+        # Shown without a key on the server, too: the projects are still there.
+        context["prompt_storage"] = AccountStorage.objects.filter(user=self.request.user).first()
         return context
 
     def post(self, request, *args, **kwargs):

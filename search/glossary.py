@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, replace
+from urllib.parse import urlencode
 
 from django.contrib.postgres.search import SearchVector
 from django.db.models import F, Q
@@ -21,7 +22,7 @@ from django.urls import reverse
 from django.utils.translation import override
 
 from glossary.models import GlossaryTerm
-from glossary.names import fold, names_of, sort_key
+from glossary.names import fold, names_of, sort_key, topic_key, topic_name
 from search.fts import SearchTerms, require_postgresql, resolve_search_config
 from search.query import NormalizedSearchQuery, normalize_search_query
 from search.ranking import (
@@ -49,6 +50,9 @@ class GlossaryMatch:
     is_named: bool
     #: Little more than what was typed: "token", not "Chatbot" for "chat".
     is_the_query: bool = False
+    #: The field of knowledge the term belongs to, and more about the query in it.
+    topic: str = ""
+    topic_url: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -59,6 +63,7 @@ class FoundTerm:
     short_definition: str
     #: How directly the name is what was typed; None: only the text mentions it.
     tier: SearchMatchTier | None
+    category: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -116,19 +121,19 @@ def find_terms(
     else:
         rows = terms.filter(rows, vector=vector, title=F("term"))
     rows = rows.annotate(rank=terms.rank(vector)).order_by().values_list(
-        "pk", "term", "slug", "short_definition", "rank"
+        "pk", "term", "slug", "short_definition", "category", "rank"
     )
 
     plain = replace(query, value=fold(query.value))
     found = []
-    for pk, term, slug, definition, rank in rows:
+    for pk, term, slug, definition, category, rank in rows:
         name = fold(term)
         is_named = _is_named(name, plain)
         # Letters inside a longer word are no match: "nation" in "Halluzination".
         if is_named or rank:
             tier = _tier(tuple(map(fold, names_of(term))), plain) if is_named else None
             order = (-(tier or 0), 0 if tier else -round(rank, RANK_PRECISION), sort_key(term), pk)
-            found.append((order, FoundTerm(pk, term, slug, definition, tier)))
+            found.append((order, FoundTerm(pk, term, slug, definition, tier, category)))
     return [term for _order, term in sorted(found, key=lambda pair: pair[0])]
 
 
@@ -185,6 +190,11 @@ def answer(
     return GlossaryAnswer((), query)
 
 
+def _topic_url(query: NormalizedSearchQuery, category: str) -> str:
+    key = topic_key(category)
+    return f"{reverse('glossary:list')}?{urlencode({'q': query.value, 'category': key})}" if key else ""
+
+
 def search_glossary(
     *, query: NormalizedSearchQuery, language_code: str
 ) -> tuple[GlossaryMatch, ...]:
@@ -198,6 +208,8 @@ def search_glossary(
                 url=reverse("glossary:detail", kwargs={"slug": match.slug}),
                 is_named=match.tier is not None,
                 is_the_query=any(covers_title(name, query, share=2 / 3) for name in names_of(match.term)),
+                topic=topic_name(match.category),
+                topic_url=_topic_url(query, match.category),
             )
             for match in found
         )

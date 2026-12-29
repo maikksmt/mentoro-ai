@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: batch-with-unreviewed-and-public
+expected_outcome: |
+  Only the template goes to review. The example has a review of an older version, the term would be public at once.
+context:
+  scaffold_script: place-files.sh

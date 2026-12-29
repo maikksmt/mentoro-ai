@@ -57,81 +57,15 @@ class SkipLinkTests(TestCase):
         self.assertIn("focus:not-sr-only", classes)
 
 
-class RoadmapTriggerTests(TestCase):
-    """Beta 8.5: the roadmap fab button gets an understandable accessible name."""
+class RetiredRoadmapTests(TestCase):
+    """The roadmap left the home page in December 2026, when everything on it was there."""
 
-    def _get_home_html(self):
-        with translation.override("en"):
-            resp = self.client.get("/", follow=True)
-        self.assertEqual(resp.status_code, 200)
-        return resp.content.decode()
-
-    def test_trigger_has_new_accessible_label(self):
-        html = self._get_home_html()
-        self.assertIn('aria-label="View roadmap"', html)
-
-    def test_old_generic_label_is_gone(self):
-        html = self._get_home_html()
-        self.assertNotIn("Information Button", html)
-
-    def test_trigger_is_a_real_button(self):
-        html = self._get_home_html()
-        match = re.search(r'<button[^>]*aria-label="View roadmap"[^>]*>', html)
-        self.assertIsNotNone(match, "roadmap trigger is not a <button> with the new label")
-
-    def test_trigger_is_connected_to_the_dialog(self):
-        html = self._get_home_html()
-        match = re.search(r'<button[^>]*aria-label="View roadmap"[^>]*>', html)
-        self.assertIsNotNone(match)
-        tag = match.group(0)
-        self.assertIn('aria-haspopup="dialog"', tag)
-        self.assertIn('aria-controls="featuresmodal"', tag)
-
-    def test_roadmap_dialog_still_present(self):
-        html = self._get_home_html()
-        self.assertIn('<dialog id="featuresmodal"', html)
-
-    def test_trigger_still_opens_via_existing_onclick(self):
-        html = self._get_home_html()
-        self.assertIn('onclick="featuresmodal.showModal()"', html)
-
-
-class RoadmapDialogAccessibleNameTests(TestCase):
-    """Beta 9.9: the roadmap dialog gets an aria-labelledby association (it
-    previously had a visible <h3> title but nothing connecting it to the
-    dialog for assistive tech), plus a focus-return script mirroring the
-    already-working search dialog pattern."""
-
-    def _get_home_html(self):
-        with translation.override("en"):
-            resp = self.client.get("/", follow=True)
-        self.assertEqual(resp.status_code, 200)
-        return resp.content.decode()
-
-    def test_dialog_has_aria_labelledby(self):
-        html = self._get_home_html()
-        match = re.search(r'<dialog id="featuresmodal"[^>]*>', html)
-        self.assertIsNotNone(match)
-        self.assertIn('aria-labelledby="features-dialog-title"', match.group(0))
-
-    def test_labelledby_target_id_exists_on_the_title(self):
-        html = self._get_home_html()
-        self.assertIn('id="features-dialog-title"', html)
-
-    def test_close_button_has_autofocus(self):
-        html = self._get_home_html()
-        # Scope to the featuresmodal block so this can't accidentally match
-        # the unrelated search dialog's own autofocus Close button.
-        start = html.index('<dialog id="featuresmodal"')
-        end = html.index("</dialog>", start)
-        block = html[start:end]
-        match = re.search(r'<button class="btn" autofocus>\s*Close\s*</button>', block)
-        self.assertIsNotNone(match, "roadmap dialog Close button is missing autofocus")
-
-    def test_focus_return_script_present(self):
-        html = self._get_home_html()
-        self.assertIn("getElementById('featuresmodal')", html)
-        self.assertIn('querySelector(\'[aria-controls="featuresmodal"]\')', html)
+    def test_nothing_of_it_is_left_and_ideas_still_have_a_place(self):
+        for language in ("de", "en"):
+            html = self.client.get(f"/{language}/").content.decode()
+            self.assertNotIn("featuresmodal", html)
+            self.assertNotIn("roadmap", html.lower())
+            self.assertIn('href="https://github.com/maikksmt/mentoro-ai/discussions"', html)
 
 
 class DecorativeIconTests(TestCase):

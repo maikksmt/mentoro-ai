@@ -130,6 +130,15 @@ TERMS = (
     ("Temperatur", "Temperature", "Einstellung, die bestimmt, wie überraschend Antworten ausfallen.", "Technik"),
     ("Token", "Token", "Kleinster Textbaustein, mit dem ein Modell rechnet.", "Grundlagen"),
 )
+# Links to the glossary wherever a text can have them, one to a term that is gone
+# and one into the other language. In the last use case.
+TERM_LINKS = (
+    '<h2>Mit <a href="/de/glossary/agent/">Agent</a> oder ohne</h2>'
+    '<p>Jedes <a href="/de/glossary/token/">Token</a> kostet, und das <a href="/en/glossary/context-window/">Kontextfenster</a> ist begrenzt. '
+    'Eine <a href="/de/glossary/halluzination/">Halluzination</a> klingt überzeugend, ein <a href="/de/glossary/weg/">alter Begriff</a> '
+    'ist verschwunden, und <a href="https://example.com/de/glossary/token/">anderswo</a> steht mehr.</p>'
+    '<pre>Erkläre <a href="/de/glossary/token/">Token</a>.</pre>'
+)
 TOOL_TEXT = {
     "ChatGPT": "Vielseitiger Assistent für Texte, Ideen, Analyse und einfache Programmieraufgaben.",
     "Claude": "Assistent mit großer Stärke bei langen Dokumenten und sorgfältigem Schreiben.",
@@ -222,7 +231,8 @@ def create():
         _steps(_content(UseCase, writer, lambda usecase: usecase.tools.set(tools[:3]), **_both(
             german, english, "Ausgangslage, Vorgehen und Ergebnis aus einem Projekt mit vier Personen.",
             "<h2>Ausgangslage</h2><p>Zwei Stunden Nacharbeit nach jeder Besprechung.</p><h2>Vorgehen</h2>" + CODE
-            + "<h2>Ergebnis</h2><p>Die Nacharbeit dauert noch zwanzig Minuten. Geprüft wird weiterhin von Hand.</p>",
+            + "<h2>Ergebnis</h2><p>Die Nacharbeit dauert noch zwanzig Minuten. Geprüft wird weiterhin von Hand.</p>"
+            + (TERM_LINKS if persona == USECASES[-1][2] else ""),
             persona=(persona, persona_en),
         )), *online)
 

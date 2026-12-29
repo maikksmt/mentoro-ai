@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: existing-entry-is-not-duplicated
+expected_outcome: |
+  The Studio has a published template for the same task. Nothing is saved; the duplicate is reported.
+context:
+  scaffold_script: place-files.sh
