@@ -66,8 +66,12 @@ async function storing(page, action) {
     await page.waitForFunction(([key, value]) => localStorage.getItem(key) !== value, [STORAGE_KEY, before]);
 }
 
+// Every page whose state is reported when a flow fails.
+const watched = [];
+
 async function device(browser) {
     const page = await signIn(browser, 'normal');
+    watched.push(page);
     await refuseCookies(page);
     page.on('dialog', dialog => dialog.accept());
     return page;
@@ -896,7 +900,7 @@ const flows = [
         await store(user, {password: true});
         assert.deepEqual(requests, []);
 
-        await follow(user, user.locator('#ps-account-link'));
+        await Promise.all([user.waitForURL('**/de/account/dashboard/**'), user.click('#ps-account-link')]);
         await follow(user, user.locator('#prompt-storage button', {hasText: 'Speicherung in meinem Konto erlauben'}));
         assert((await user.locator('main, [role=alert]').allInnerTexts()).join().includes('0 Projekte'));
         await follow(user, user.locator('#prompt-storage a', {hasText: 'Prompt Studio öffnen'}));
@@ -1035,7 +1039,8 @@ const flows = [
     const phone = await quiet({viewport: {width: 390, height: 844}, hasTouch: true});
     const wanted = process.argv[2];
     const chosen = wanted ? flows.filter(([name]) => name.includes(wanted)) : flows;
-    const failed = await play(chosen, {browser, page, phone}, [page, phone]);
+    watched.push(page, phone);
+    const failed = await play(chosen, {browser, page, phone}, watched);
     await browser.close();
     process.exit(failed);
 })();
