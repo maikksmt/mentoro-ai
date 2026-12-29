@@ -227,6 +227,8 @@ needs App Review. Phase 4 starts with that test.
   token needs its own, separate endpoint.
 - The reverse proxy accepts uploads up to 10 MB. Only the one new address needs
   a higher limit.
+- `static/img/example.svg`, a placeholder in the editor, comes from SVG Repo
+  without a documented licence. Phase 1B replaces it.
 - The privacy policy does not mention social media profiles or YouTube API
   Services. Both are needed before the first connection.
 - The "About" page makes public statements about the use of AI. They have to be
@@ -241,8 +243,8 @@ owner, Meta or Google is not included.
 |---|---|---|---|
 | 0 | analysis and architecture | done | the owner accepts this plan |
 | 1A | brand development: at least four different visual directions | 3 to 5 | the owner chooses a direction |
-| 1B | design system and graphics in the chosen direction | 4 to 8, provisional | all assets with source file, licence and formats; contrast checked in light and dark |
-| 1C | content strategy and social media templates | 2 to 3 | twelve topics with a public source and their own angle; templates in both languages |
+| 1B | design system and graphics in the chosen direction | 5 to 8 | all assets with source file, licence and formats; contrast checked in light and dark |
+| 1C | content strategy, Reel and Shorts templates, animations | 3 to 5 | twelve topics with a public source and their own angle; templates in both languages |
 | 2 | video lab with comparable prototypes, measured on the Intel Mac | 3 to 5 | same script gives the same video; understandable without sound; at most five minutes of rendering on that Mac |
 | **Gate A** | **the owner accepts the prototypes** | | no code in MentoroAI before this point |
 | 3 | Social Media Studio without external connections | 7 to 10 | an agent with superuser rights cannot approve; drafts are not reachable without signing in |
@@ -252,8 +254,11 @@ owner, Meta or Google is not included.
 | 6 | metrics and website visits | 2 to 3 | values match the platforms; missing is not zero |
 | 7 | four-week pilot in German | about 2 | no duplicate and no unapproved publication |
 
-Phases 0 to 7 take about 29 to 45 hours. The estimate for 1B becomes firm once
-the inventory of assets from phase 1A is complete.
+Phases 1A to 7 take about 31 to 47 hours. The estimates for 1B and 1C rest on the
+inventory from phase 1A: 37 kinds of assets, of which 23 are new, 8 are adapted,
+2 are replaced and 4 stay. Reel templates and animations are counted in 1C only.
+The largest open factor is whether topic images can be assembled from shared
+elements or have to be drawn one by one; that depends on the chosen direction.
 
 **Not included: moving the website and the newsletter to the new identity.** 1B
 delivers the design system and the graphics, but changes nothing in production.
