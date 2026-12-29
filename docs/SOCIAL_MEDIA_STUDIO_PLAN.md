@@ -56,7 +56,7 @@ descends from a voice that excludes commercial use. On Intel Macs
 `onnxruntime` has to stay at 1.23.2, the last release with packages for them.
 
 **Claude proposes, people decide.** Claude and the rendering computer use a
-revocable, narrowly scoped token stored only as a hash. It can read public
+revocable, narrowly scoped token stored only as a hash. It can read metrics, public
 sources and jobs and deliver scripts and videos. It cannot approve, schedule,
 publish, connect a channel or lift a pause.
 
@@ -110,7 +110,7 @@ retried automatically.
 
 | Action | Author | Editor | Admin | Claude and computer |
 |---|---|---|---|---|
-| View | no | yes | yes | jobs and sources |
+| View | no | yes | yes | jobs, sources and metrics |
 | Edit script and metadata | no | yes | yes | suggestions |
 | Deliver a video | no | no | yes | yes |
 | Approve and schedule | no | no | yes | **no** |
