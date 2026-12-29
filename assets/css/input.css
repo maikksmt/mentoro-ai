@@ -466,6 +466,123 @@ table,
     text-decoration: none;
 }
 
+/* The reading view: more or less air between and within the paragraphs, chosen by
+   the reader (static/js/site.js). Type sizes and widths stay. "Standard" is
+   the page without any of this. Only plain elements take part: what brings its own
+   classes, such as a box, a card or a prompt, keeps its spacing. */
+:root[data-reading="compact"] [data-reading-view] {
+    --reading-line: 1.55;
+    --reading-air: 0.65;
+}
+
+:root[data-reading="spacious"] [data-reading-view] {
+    --reading-line: 2;
+    --reading-air: 1.4;
+}
+
+:root:is([data-reading="compact"], [data-reading="spacious"]) :where(.prose[data-reading-view], [data-reading-view] .prose):not(.copy-block *) {
+    :where(p, li, dd, blockquote):not(:where([class], .page-lead *, .not-prose *, .copy-block *, .history-graphic *, .history-people *, figure *)) {
+        line-height: var(--reading-line);
+    }
+
+    :where(p, ul, ol, dl, h2, h3, h4, blockquote, figure, hr, .table-scroll):not(:where([class]:not(.table-scroll, figure), li *, .not-prose *, .copy-block *, .history-graphic *, .history-people *, figure *)) {
+        --reading-above: 1.25em;
+        --reading-below: 1.25em;
+
+        margin-bottom: calc(var(--reading-below) * var(--reading-air));
+
+        &:not(:where(:first-child, h2 + *, h3 + *, h4 + *, hr + *)) {
+            margin-top: calc(var(--reading-above) * var(--reading-air));
+        }
+    }
+
+    :where(h2):not(:where([class])) {
+        --reading-above: 2em;
+        --reading-below: 1em;
+    }
+
+    :where(h3, h4):not(:where([class])) {
+        --reading-above: 1.6em;
+        --reading-below: 0.6em;
+    }
+
+    :where(figure, hr):not(:where(.not-prose *)) {
+        --reading-above: 2em;
+        --reading-below: 2em;
+    }
+
+    :where(li):not(:where([class], .not-prose *, .copy-block *, .history-graphic *, .history-people *)) {
+        margin-block: calc(0.5em * var(--reading-air));
+    }
+
+    :where(td, th):not(:where([class], .not-prose *, .history-graphic *)) {
+        padding-block: calc(0.6em * var(--reading-air));
+    }
+}
+
+/* Without JavaScript there is nothing to choose. */
+.reading-switch {
+    display: none;
+}
+
+:root[data-reading] .reading-switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.3;
+}
+
+.reading-switch > span {
+    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+}
+
+.reading-switch > div {
+    display: flex;
+    flex-wrap: wrap;
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-selector);
+}
+
+.reading-switch label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: calc(var(--radius-selector) - 1px);
+    cursor: pointer;
+}
+
+.reading-switch label:hover {
+    background-color: var(--color-base-200);
+}
+
+.reading-switch label:has(:checked) {
+    background-color: color-mix(in oklab, var(--color-primary) 11%, var(--color-base-100));
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.reading-switch label:has(:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+    .reading-switch label:has(:checked) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+}
+
+@media print {
+    :root[data-reading] .reading-switch {
+        display: none;
+    }
+}
+
 /* Beside its symbol while the text has room for a word, below it otherwise. */
 .prose .alert {
     display: flex;
@@ -1524,6 +1641,20 @@ dl mark {
     gap: 0.5rem;
 }
 
+.search-topic-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block: 1rem;
+}
+
+.search-topic-filter .select {
+    flex: 0 1 20rem;
+    width: auto;
+    min-width: min(100%, 12rem);
+}
+
 .filter-chips {
     display: flex;
     flex-wrap: wrap;
@@ -1845,6 +1976,61 @@ dl mark {
     padding-left: 1rem;
     border-left: 3px solid var(--color-primary);
     font-weight: 500;
+}
+
+/* A linked term, explained beside its link (static/js/site.js). */
+.term-link {
+    text-decoration-style: dotted;
+    text-underline-offset: 0.2em;
+}
+
+.term-note {
+    position: absolute;
+    inset: auto;
+    width: 24rem;
+    max-width: calc(100vw - 2rem);
+    max-height: min(22rem, calc(100dvh - 2rem));
+    margin: 0;
+    padding: 0.75rem 1rem 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-box);
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.15);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    overflow-wrap: break-word;
+}
+
+.term-note:focus {
+    outline: none;
+}
+
+.term-note-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+#term-note-title {
+    min-width: 0;
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+#term-note-text {
+    margin-block: 0.25rem 0.5rem;
+}
+
+.term-note > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
 }
 
 .term-section {

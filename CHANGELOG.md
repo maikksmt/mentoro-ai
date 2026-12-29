@@ -14,6 +14,24 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Signing in is enough; an extra password is possible, and then the server cannot read
   them. Off until the server has a key (`DJANGO_PROMPT_STORAGE_KEYS`,
   `docs/PROMPT_STUDIO.md`). Privacy and cookie policy describe it
+- search results can be narrowed to a category of tools, guides and practical examples or
+  to a tag of prompt templates, together with the type; explained terms lead to their topic
+  in the glossary (#255)
+- a help page in German and English instead of the browser's error when a public page is
+  opened without a connection. A small service worker keeps these two pages and nothing else
+  (`docs/OFFLINE.md`, #260)
+- images uploaded for texts are delivered in a suitable size: two smaller WebP copies made at the
+  upload, `srcset`, reserved space and lazy loading below the first image. Older
+  uploads get theirs with `manage.py build_image_variants --apply` (#259)
+- public pages no longer load a catalogue of script texts that nothing on them used (#259)
+- glossary terms explained in the text: pressing a link to the glossary shows the current short
+  definition beside it, with a way to the full entry. Nothing is requested for it, and
+  without JavaScript the links work as before (#256)
+- reading view: guides, practical examples, prompt templates, glossary terms and the history
+  of AI can be read compact or spacious. The choice stays in the browser (`localStorage`,
+  key `mentoroai-reading`); "Standard" looks as before and removes it (#258)
+- RSS and Atom feeds in German and English for new and updated guides, practical examples
+  and prompt templates: `/de/feed/rss.xml`, `/de/feed/atom.xml`, the same below `/en/` (#257)
 - "My account" shows whether author access has been granted and how to ask for it; the
   account menu, the home page and the closed Studio tell registered people without it, too. The button
   for registering no longer sounds as if it made people authors

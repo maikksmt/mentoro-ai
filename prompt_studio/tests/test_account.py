@@ -15,6 +15,7 @@ from django.db import connection
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
+from content.views.offline import is_public
 from prompt_studio import account
 from prompt_studio.checks import usable_storage_keys
 from prompt_studio.encryption import Undecipherable, storage_keys
@@ -157,6 +158,13 @@ class PrivacyTests(AccountTestCase):
         project_id, _revision = self.stored()
         for address in (PROJECTS, f"{PROJECTS}{project_id}/"):
             self.assertEqual(self.client.get(address)["Cache-Control"], "no-store")
+
+    def test_the_offline_help_leaves_accounts_and_projects_alone(self):
+        for address in (STUDIO, PROJECTS, f"{PROJECTS}lock/", f"{PROJECTS}{uuid.uuid4()}/", SETTINGS, reverse("account_dashboard")):
+            with self.subTest(address=address):
+                self.assertFalse(is_public(address))
+        for address in (STUDIO, reverse("account_dashboard")):
+            self.assertNotContains(self.client.get(address), "data-service-worker")
 
     def test_other_websites_cannot_write(self):
         client = Client(enforce_csrf_checks=True)

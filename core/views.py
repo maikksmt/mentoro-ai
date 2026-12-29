@@ -26,6 +26,7 @@ class SeoMixin:
         "sort",
         "template",
         "tool",
+        "topic",
         "type",
     })
 

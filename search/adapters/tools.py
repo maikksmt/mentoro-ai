@@ -18,17 +18,23 @@ from dataclasses import dataclass
 from functools import reduce
 from operator import add
 
-from django.contrib.postgres.aggregates import StringAgg
+from django.contrib.postgres.aggregates import JSONBAgg, StringAgg
 from django.contrib.postgres.search import SearchVector
 from django.db.models import F, OuterRef, Subquery, TextField, Value
-from django.db.models.functions import Coalesce
+from django.db.models.functions import Coalesce, JSONObject
 
 from catalog.models import CategoryTranslation, Tool, ToolTranslation
 from catalog.projections import project_public_tool
+from search.adapters.published import topics_in
 from search.fts import SearchTerms, require_postgresql, resolve_search_config
 from search.query import NormalizedSearchQuery
 from search.ranking import sort_search_results
-from search.result_types import SearchMatchedField, SearchResult, SearchResultKind
+from search.result_types import (
+    SearchFacet,
+    SearchMatchedField,
+    SearchResult,
+    SearchResultKind,
+)
 from search.snippets import build_search_snippet
 
 #: Annotation holding a tool's category names in the requested language.
@@ -71,14 +77,18 @@ def _category_names_subquery(language_code: str) -> Subquery:
     the cross product. The language sits inside the subquery, so a category
     translated only in the other language contributes nothing.
     """
+    return _categories_subquery(language_code, StringAgg("name", delimiter=" "))
+
+
+def _categories_subquery(language_code: str, aggregate) -> Subquery:
     return Subquery(
         CategoryTranslation.objects.filter(
             language_code=language_code,
             master__tools=OuterRef("master_id"),
         )
         .values("language_code")
-        .annotate(names=StringAgg("name", delimiter=" "))
-        .values("names")[:1]
+        .annotate(found=aggregate)
+        .values("found")[:1]
     )
 
 
@@ -158,6 +168,10 @@ class ToolSearchAdapter:
 
         rows = terms.filter(rows, vector=whole, title=F("name")).annotate(
             rank=terms.rank(whole),
+            found_topics=_categories_subquery(
+                language_code,
+                JSONBAgg(JSONObject(key="slug", name="name"), ordering="name"),
+            ),
             **{
                 f"rank_{field.key}": terms.field_rank(vectors[field])
                 for field in TOOL_SEARCH_FIELDS
@@ -192,6 +206,7 @@ class ToolSearchAdapter:
             updated_at=projection.updated_at,
             rank=row.rank,
             matched_field=winner.matched_field,
+            topics=topics_in(row.found_topics, SearchFacet.CATEGORY),
         )
 
     @staticmethod

@@ -8,7 +8,7 @@ HTML-safe strings.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from enum import StrEnum
 
@@ -46,6 +46,38 @@ class SearchMatchedField(StrEnum):
     RELATED = "related"
 
 
+class SearchFacet(StrEnum):
+    """
+    What sorts the content of one kind by subject.
+
+    Tools, guides and practical examples share the categories, prompt templates
+    have tags; both stay what they are (docs/INFORMATION_ARCHITECTURE.md).
+    """
+
+    CATEGORY = "category"
+    TAG = "tag"
+
+
+@dataclass(frozen=True, slots=True)
+class SearchTopic:
+    """
+    One published category or tag of a result.
+
+    ``key`` identifies it within its facet: the public address of a category in
+    the language of the search, or the folded name of a tag. The name is only
+    for display, so two spellings of one tag are the same topic.
+    """
+
+    facet: SearchFacet
+    key: str
+    name: str = field(compare=False)
+
+    @property
+    def value(self) -> str:
+        """How the topic is written in an address."""
+        return f"{self.facet}-{self.key}"
+
+
 @dataclass(frozen=True, slots=True)
 class SearchResult:
     """
@@ -68,6 +100,8 @@ class SearchResult:
     updated_at: datetime | None
     rank: float
     matched_field: SearchMatchedField
+    #: What the published version is assigned to, in the language of the search.
+    topics: tuple[SearchTopic, ...] = ()
 
     def __post_init__(self) -> None:
         if self.object_id <= 0:
