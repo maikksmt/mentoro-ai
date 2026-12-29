@@ -4522,6 +4522,52 @@ fieldset.ps-entry > legend {
     counter-reset: hg;
 }
 
+.history-text .history-graphic .hg-sequence {
+    margin-top: 0.375rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    letter-spacing: 0.12em;
+    overflow-wrap: anywhere;
+}
+
+.hg-sequence mark {
+    background: none;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.hg-protein svg {
+    max-width: 34rem;
+    margin-inline: auto;
+}
+
+.hg-protein path {
+    fill: none;
+    stroke: color-mix(in oklab, var(--color-base-content) var(--ink, 80%), var(--color-base-100));
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+
+.hg-protein .is-far {
+    --ink: 28%;
+}
+
+.hg-protein .is-middle {
+    --ink: 52%;
+}
+
+.hg-protein .is-on {
+    stroke: var(--color-primary);
+}
+
+/* A gap where one section passes in front of another */
+.hg-protein .is-edge {
+    stroke: var(--color-base-100);
+    stroke-width: 15;
+    stroke-linecap: butt;
+}
+
 .hg-tokens {
     display: flex;
     flex-wrap: wrap;

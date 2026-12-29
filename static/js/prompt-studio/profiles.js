@@ -8,6 +8,7 @@
 //   needs      what the check looks for: missing · recommended · optional
 //   blocks     text blocks offered first
 //   mode       target mode that fits (see targets.js)
+//   agents     an order for an agent fits as well as a chat message
 //
 // A profile only decides what is offered. Text in a field that a profile does
 // not show stays in the project and in the prompt.
@@ -116,6 +117,7 @@ export const PROFILES = [
     {
         key: 'code',
         label: () => gettext('Programming and debugging'),
+        agents: true,
         basic: ['task', 'stack', 'material', 'symptom', 'expected', 'constraints', 'tests', 'result'],
         advanced: ['context', 'paths', 'repository', 'artifacts', 'acceptance', 'nonGoals', 'allowed', 'forbidden', 'subtasks',
             'approach', 'quality', 'uncertainty', 'role', 'answerFormat', 'length', 'answerLanguage', 'sources'],

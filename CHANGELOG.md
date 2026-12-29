@@ -10,6 +10,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- "My account" shows whether author access has been granted and how to ask for it; the
+  account menu, the home page and the closed Studio tell registered people without it, too. The button
+  for registering no longer sounds as if it made people authors
 - planned publication: guides, prompts and practical examples get a date in the Studio and go
   online by themselves once approved; needs `publish_scheduled` to run every minute on
   the server (`docs/STUDIO.md`)
@@ -44,7 +47,7 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   (`docs/EMAIL_SYSTEM.md`)
 - "The History of Artificial Intelligence" at `/de/ai-history/` and
   `/en/ai-history/` (#128): eight chapters from the 1930s to the end of 2026,
-  a timeline that can be filtered, profiles, historical pictures, nine
+  a timeline that can be filtered, profiles, historical pictures, ten
   diagrams with a version in words, and a list of sources. The page works
   without JavaScript and is kept in the code, not in the Studio
   (`docs/AI_HISTORY.md`)
@@ -101,6 +104,11 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Prompt Studio: one field for the AI tool instead of tool, agent and model. The tool
+  sets what follows from it; the model is asked only where a tool offers a choice
+- Prompt Studio: a template shows an input for each of its placeholders at once
+- Prompt Studio: an order for an agent no longer stays when the area of use changes to
+  one it does not fit, and the check counts nothing before something was written
 - use cases are now called **Practical Examples** ("Praxisbeispiele") everywhere:
   website, search, Studio and structured data. Addresses stay as they are
 - the audience of a practical example is optional; it no longer has to name a person

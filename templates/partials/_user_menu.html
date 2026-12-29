@@ -14,6 +14,7 @@
         <div class="header-menu-person">
             <p class="font-semibold">{{ request.user|person }}</p>
             {% if request.user.email %}<p class="text-sm">{{ request.user.email }}</p>{% endif %}
+            {% if not studio_nav.has_role %}<p class="text-sm mt-1">{% trans "Author access: not granted yet" %}</p>{% endif %}
         </div>
         <nav aria-label="{% trans "Your account" %}">
             <ul>

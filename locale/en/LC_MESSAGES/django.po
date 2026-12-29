@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:47+0100\n"
+"POT-Creation-Date: 2026-12-29 02:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: accounts/views.py:20 templates/partials/_user_menu.html:22
+#: accounts/views.py:20 templates/partials/_user_menu.html:23
 msgid "My account"
 msgstr ""
 
@@ -2231,16 +2231,26 @@ msgstr ""
 msgid "You don't have permission to access this page."
 msgstr ""
 
+#: templates/403.html:20 templates/partials/author_info_card.html:10
+msgid ""
+"You are registered. Author access has not been granted yet; an administrator "
+"does this by hand."
+msgstr ""
+
 #: templates/403.html:20
 msgid ""
 "You may not have the required permissions or you might not be logged in."
 msgstr ""
 
-#: templates/403.html:28
+#: templates/403.html:28 templates/partials/author_info_card.html:27
+msgid "View my status"
+msgstr ""
+
+#: templates/403.html:31
 msgid "Log in"
 msgstr ""
 
-#: templates/403.html:33
+#: templates/403.html:37
 msgid "If you believe this is a mistake, please contact us."
 msgstr ""
 
@@ -2369,80 +2379,111 @@ msgid "Your MentoroAI account"
 msgstr ""
 
 #: templates/account/dashboard.html:13
+msgid "Author access"
+msgstr ""
+
+#: templates/account/dashboard.html:15
+msgid "Granted. You can write and publish your own content in the Studio."
+msgstr ""
+
+#: templates/account/dashboard.html:16
+#: templates/partials/author_info_card.html:25
+msgid "Open MentoroAI Studio"
+msgstr ""
+
+#: templates/account/dashboard.html:22
+msgid "Not granted yet"
+msgstr ""
+
+#: templates/account/dashboard.html:23
+msgid ""
+"Your account is ready. Before you can write your own content, an "
+"administrator has to grant author access by hand."
+msgstr ""
+
+#: templates/account/dashboard.html:24
+#, python-format
+msgid ""
+"You want to write? Tell us briefly what about: <a href=\"mailto:%(email)s\" "
+"class=\"link\">%(email)s</a>. If you only want to read, there is nothing to "
+"do."
+msgstr ""
+
+#: templates/account/dashboard.html:31
 msgid "Author name"
 msgstr ""
 
-#: templates/account/dashboard.html:14
+#: templates/account/dashboard.html:32
 msgid "This name can be shown as the author name on your published content."
 msgstr ""
 
-#: templates/account/dashboard.html:20
+#: templates/account/dashboard.html:38
 msgid "First name"
 msgstr ""
 
-#: templates/account/dashboard.html:20
+#: templates/account/dashboard.html:38
 msgid "Last name"
 msgstr ""
 
-#: templates/account/dashboard.html:25
+#: templates/account/dashboard.html:43
 msgid "Save author name"
 msgstr ""
 
-#: templates/account/dashboard.html:30
+#: templates/account/dashboard.html:48
 msgid "Account overview"
 msgstr ""
 
-#: templates/account/dashboard.html:33
+#: templates/account/dashboard.html:51
 msgid "E-mail"
 msgstr ""
 
-#: templates/account/dashboard.html:37
+#: templates/account/dashboard.html:55
 msgid "Username"
 msgstr ""
 
-#: templates/account/dashboard.html:41
+#: templates/account/dashboard.html:59
 msgid "Member since"
 msgstr ""
 
-#: templates/account/dashboard.html:48
+#: templates/account/dashboard.html:66
 msgid "Security"
 msgstr ""
 
-#: templates/account/dashboard.html:52
+#: templates/account/dashboard.html:70
 msgid "Change your current password."
 msgstr ""
 
-#: templates/account/dashboard.html:53 templates/account/password_change.html:9
+#: templates/account/dashboard.html:71 templates/account/password_change.html:9
 msgid "Change password"
 msgstr ""
 
-#: templates/account/dashboard.html:55
+#: templates/account/dashboard.html:73
 msgid "Set a password in addition to social login."
 msgstr ""
 
-#: templates/account/dashboard.html:56 templates/account/password_set.html:5
+#: templates/account/dashboard.html:74 templates/account/password_set.html:5
 #: templates/account/password_set.html:39
 msgid "Set password"
 msgstr ""
 
-#: templates/account/dashboard.html:60
+#: templates/account/dashboard.html:78
 #: templates/socialaccount/connections.html:15
 msgid ""
 "Manage which external services (e.g. Google, GitHub) are linked to your "
 "MentoroAI account."
 msgstr ""
 
-#: templates/account/dashboard.html:61
+#: templates/account/dashboard.html:79
 msgid "Manage connections"
 msgstr ""
 
-#: templates/account/dashboard.html:64
+#: templates/account/dashboard.html:82
 msgid ""
 "If you no longer want to use MentoroAI, you can log out or contact us to "
 "remove your account data."
 msgstr ""
 
-#: templates/account/dashboard.html:65
+#: templates/account/dashboard.html:83
 msgid "Log out"
 msgstr ""
 
@@ -2783,8 +2824,8 @@ msgstr ""
 
 #: templates/account/login.html:4 templates/account/login.html:87
 #: templates/account/password_reset_from_key_done.html:15
-#: templates/partials/_user_menu.html:47
-#: templates/partials/author_info_card.html:43
+#: templates/partials/_user_menu.html:48
+#: templates/partials/author_info_card.html:36
 msgid "Login"
 msgstr ""
 
@@ -2824,7 +2865,7 @@ msgstr ""
 msgid "New to MentoroAI?"
 msgstr ""
 
-#: templates/account/login.html:97
+#: templates/account/login.html:97 templates/partials/author_info_card.html:31
 msgid "Create a free account"
 msgstr ""
 
@@ -2833,7 +2874,7 @@ msgid "New registrations are currently closed"
 msgstr ""
 
 #: templates/account/logout.html:4 templates/account/logout.html:9
-#: templates/account/logout.html:21 templates/partials/_user_menu.html:42
+#: templates/account/logout.html:21 templates/partials/_user_menu.html:43
 msgid "Logout"
 msgstr ""
 
@@ -2946,7 +2987,7 @@ msgstr ""
 
 #: templates/account/signup.html:11
 msgid ""
-"Create an account to create content for guides, prompts and practical "
+"With an account you can apply to write guides, prompts and practical "
 "examples."
 msgstr ""
 
@@ -3835,6 +3876,54 @@ msgid ""
 "result with its threshold of 1.5. Because 2 is greater, it passes on a 1. If "
 "the rain signal were missing, the sum would be −1 and the neuron would stay "
 "silent."
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:3
+msgid "From the chain to the shape"
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:6
+msgid "Given: the chain"
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:6
+msgid "Every letter stands for one of 20 kinds of amino acid."
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:8
+msgid "Wanted: the shape"
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:8
+msgid "The same chain, folded. The coloured section winds into a helix."
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:9
+msgid ""
+"A band that runs through space in many bends and loops and forms a compact "
+"shape. A short coloured section is wound like a corkscrew."
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:12
+msgid ""
+"The tip of a protein with which the bacterium Proteus mirabilis attaches "
+"itself, drawn from the structure measured with X-rays."
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:12
+msgid ""
+"It was one of the tasks in the CASP14 prediction contest of 2020. "
+"AlphaFold's answer matched the measurement closely."
+msgstr ""
+
+#: templates/content/ai_history/graphics/protein.html:13
+msgid ""
+"Above stands a sequence of 134 letters, the building plan of this part of "
+"the protein. Below, the same 134 building blocks are drawn as a band at the "
+"places where they were measured; lighter sections lie further back. Building "
+"blocks 71 to 83 are coloured in both. Many sections that lie far apart in "
+"the chain run side by side in the folded shape. That is what makes the "
+"prediction so hard."
 msgstr ""
 
 #: templates/content/ai_history/graphics/rules-vs-learning.html:3
@@ -6216,33 +6305,37 @@ msgstr ""
 msgid "Topics"
 msgstr ""
 
-#: templates/partials/_user_menu.html:7 templates/partials/_user_menu.html:18
+#: templates/partials/_user_menu.html:7 templates/partials/_user_menu.html:19
 #: templates/studio/base.html:83
 msgid "Your account"
 msgstr ""
 
-#: templates/partials/_user_menu.html:10 templates/partials/_user_menu.html:26
+#: templates/partials/_user_menu.html:10 templates/partials/_user_menu.html:27
 #: templates/studio/base.html:47
 msgid "new review results"
 msgstr ""
 
-#: templates/partials/_user_menu.html:10 templates/partials/_user_menu.html:31
+#: templates/partials/_user_menu.html:10 templates/partials/_user_menu.html:32
 #: templates/studio/base.html:49
 msgid "open reviews"
 msgstr ""
 
-#: templates/partials/_user_menu.html:25 templates/studio/base.html:54
+#: templates/partials/_user_menu.html:17
+msgid "Author access: not granted yet"
+msgstr ""
+
+#: templates/partials/_user_menu.html:26 templates/studio/base.html:54
 #: templates/studio/content/list.html:3 templates/studio/content/list.html:9
 msgid "My content"
 msgstr ""
 
-#: templates/partials/_user_menu.html:30 templates/studio/base.html:49
+#: templates/partials/_user_menu.html:31 templates/studio/base.html:49
 #: templates/studio/reviews/detail.html:6 templates/studio/reviews/queue.html:3
 #: templates/studio/reviews/queue.html:5
 msgid "Reviews"
 msgstr ""
 
-#: templates/partials/_user_menu.html:35 templates/studio/base.html:77
+#: templates/partials/_user_menu.html:36 templates/studio/base.html:77
 msgid "Technical administration"
 msgstr ""
 
@@ -6258,32 +6351,13 @@ msgstr ""
 msgid "Access your Content and creating new articles."
 msgstr ""
 
-#: templates/partials/author_info_card.html:10
+#: templates/partials/author_info_card.html:12
 msgid ""
-"\n"
-"                        You're registered! an administrator will activate "
-"your author account shortly.\n"
-"                        Thanks for your patience!\n"
-"                    "
+"Want to write guides, prompts or practical examples? Create a free account "
+"first. After that, an administrator decides about author access."
 msgstr ""
 
-#: templates/partials/author_info_card.html:15
-msgid ""
-"\n"
-"                    Want to publish guides, prompts or practical examples?\n"
-"                    Create a free account and start contributing your own "
-"content.\n"
-"                    Your ideas can help thousands of users learn AI faster.\n"
-"                "
-msgstr ""
-
-#: templates/partials/author_info_card.html:20
-msgid ""
-"After creating your account, an administrator will review and activate your\n"
-"                            author access."
-msgstr ""
-
-#: templates/partials/author_info_card.html:23
+#: templates/partials/author_info_card.html:14
 msgid ""
 "\n"
 "                    Author accounts are currently limited.\n"
@@ -6293,22 +6367,14 @@ msgid ""
 "                "
 msgstr ""
 
-#: templates/partials/author_info_card.html:34
-msgid "Open MentoroAI Studio"
-msgstr ""
-
-#: templates/partials/author_info_card.html:38
-msgid "Join as an author for free"
-msgstr ""
-
-#: templates/partials/author_info_card.html:40
+#: templates/partials/author_info_card.html:33
 msgid ""
 "Go to\n"
 "                        Github"
 msgstr ""
 
-#: templates/partials/author_info_card.html:47
-#: templates/partials/author_info_card.html:48
+#: templates/partials/author_info_card.html:40
+#: templates/partials/author_info_card.html:41
 msgid "View roadmap"
 msgstr ""
 

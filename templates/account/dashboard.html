@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n emails %}
 
 {% block title %}
     <title>{% trans "Account dashboard" %} – MentoroAI</title>
@@ -8,6 +8,24 @@
 {% block content %}
     <div class="account-page">
         <h1 class="page-title">{% trans "Your MentoroAI account" %}</h1>
+
+        <section aria-labelledby="account-access-heading">
+            <h2 id="account-access-heading" class="account-heading">{% trans "Author access" %}</h2>
+            {% if studio_nav.has_role %}
+                <p class="form-page-text">{% trans "Granted. You can write and publish your own content in the Studio." %}</p>
+                <a href="{% url 'studio:dashboard' %}" class="btn btn-primary mt-4">{% trans "Open MentoroAI Studio" %}</a>
+            {% else %}
+                {% contact_email as email %}
+                <div class="alert alert-soft alert-info text-base-content mt-4 items-start">
+                    {% heroicon_outline "clock" size=24 aria_hidden="true" %}
+                    <div>
+                        <p class="font-semibold">{% trans "Not granted yet" %}</p>
+                        <p class="mt-1">{% trans "Your account is ready. Before you can write your own content, an administrator has to grant author access by hand." %}</p>
+                        <p class="mt-2">{% blocktrans trimmed %}You want to write? Tell us briefly what about: <a href="mailto:{{ email }}" class="link">{{ email }}</a>. If you only want to read, there is nothing to do.{% endblocktrans %}</p>
+                    </div>
+                </div>
+            {% endif %}
+        </section>
 
         <section aria-labelledby="account-name-heading">
             <h2 id="account-name-heading" class="account-heading">{% trans "Author name" %}</h2>

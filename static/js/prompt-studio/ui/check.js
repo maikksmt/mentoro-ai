@@ -72,7 +72,8 @@ export function createCheck(app, container) {
 
     return {
         render(findings) {
-            const count = findings.filter(({ level }) => level !== 'optional').length;
+            // Before the first word there is nothing to complain about.
+            const count = isEmpty(app.project) ? 0 : findings.filter(({ level }) => level !== 'optional').length;
             document.querySelectorAll('[data-ps-count]').forEach((element) => { element.textContent = count ? String(count) : ''; });
             const waiting = isEmpty(app.project) && app.project.mode === 'improve';
             if (isEmpty(app.project)) {
