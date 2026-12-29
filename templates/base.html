@@ -2,7 +2,7 @@
 
 <html lang="{{ LANGUAGE_CODE|default:'en' }}">
 <head>
-    {% load static i18n %}
+    {% load static i18n offline %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <script{% if csp_nonce %} nonce="{{ csp_nonce }}"{% endif %}>
@@ -44,7 +44,7 @@
     <link href="{% static 'css/output.css' %}" rel="stylesheet" type="text/css">
     <script src="{% static 'js/site.js' %}" defer
         data-copy="{% trans "Copy" %}" data-copied="{% trans "Copied" %}" data-copy-error="{% trans "Error" %}"
-        data-service-worker="{% url 'service-worker' %}" data-scroll-label="{% trans "Scrollable content" %}"></script>
+        {% service_worker as worker %}{% if worker %}data-service-worker="{{ worker }}" {% endif %}data-scroll-label="{% trans "Scrollable content" %}"></script>
 
     {% block title %}<title>{% if seo and seo.title %}{{ seo.title }}{% else %}{{ SITE_NAME|default:"MentoroAI" }}{% endif %}</title>{% endblock %}
     {% if not is_preview %}

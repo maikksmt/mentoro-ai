@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from functools import cache
 
 from django.conf import settings
@@ -22,6 +23,12 @@ from django.views.decorators.http import require_GET
 #: ``/de/`` and ``/en/``. Whatever is not named here it never touches: accounts, newsletter,
 #: Studio, Prompt Studio, admin, forms and scripts.
 AREAS = ("guides", "usecases", "prompts", "catalog", "glossary", "ai-history", "what-to-find", "about", "legal", "search")
+
+
+def is_public(path: str) -> bool:
+    """The same rule as in the worker. Other pages do not even register it."""
+    languages = "|".join(code for code, _name in settings.LANGUAGES)
+    return re.fullmatch(rf"/(?:(?:{languages})/(?:(?:{'|'.join(AREAS)})(?:/.*)?)?)?", path) is not None
 
 
 @cache

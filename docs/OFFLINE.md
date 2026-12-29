@@ -10,7 +10,7 @@ only available online.
 |---|---|
 | Help page, everything in one file | `templates/offline.html` at `/de/offline/` and `/en/offline/` |
 | Service worker at `/service-worker.js` | `templates/service-worker.js`, `content/views/offline.py` |
-| Registration, after the page has loaded | `static/js/site.js` |
+| Registration, after the page has loaded, only on pages of these areas | `static/js/site.js`, `content/templatetags/offline.py` |
 
 The worker keeps the two help pages in the browser's Cache Storage. It never writes anything
 else there. They are rendered without the request and fetched without cookies, so they are the same for

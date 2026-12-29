@@ -82,4 +82,11 @@ class OfflineTests(TestCase):
         self.assertNotIn("caches.open", script)
 
     def test_pages_register_it(self):
-        self.assertContains(self.client.get("/en/"), 'data-service-worker="/service-worker.js"')
+        for address in ("/en/", "/de/guides/", "/de/search/"):
+            self.assertContains(self.client.get(address), 'data-service-worker="/service-worker.js"')
+
+    def test_private_pages_do_not(self):
+        for address in ("/accounts/login/", "/de/prompt-studio/", "/de/newsletter/"):
+            response = self.client.get(address)
+            self.assertContains(response, "js/site.js", msg_prefix=address)
+            self.assertNotContains(response, "data-service-worker", msg_prefix=address)

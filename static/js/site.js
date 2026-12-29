@@ -6,7 +6,8 @@
 
     // A help page for the moments without a connection, and nothing else (docs/OFFLINE.md).
     // After everything the page itself needs. Where it is not possible the site works as ever.
-    if ('serviceWorker' in navigator) {
+    // Only public pages name the script: accounts and the Prompt Studio leave it alone.
+    if (texts.serviceWorker && 'serviceWorker' in navigator) {
         window.addEventListener('load', () => {
             navigator.serviceWorker.register(texts.serviceWorker, {scope: '/', updateViaCache: 'none'}).catch(() => {});
         });

@@ -131,7 +131,9 @@ const flows = [
         for (const page of [reader, phone]) {
             await page.goto(BASE + TERMS);
             const requests = [];
-            page.on('request', request => requests.push(request.url()));
+            // Firefox fetches the icon for its tab when it likes. That is not the page asking.
+            const icons = await page.$$eval('link[rel*="icon"]', links => links.map(link => link.href));
+            page.on('request', request => { if (!icons.includes(request.url())) requests.push(request.url()); });
             const link = page.locator('.term-link', {hasText: 'Token'});
             await link.scrollIntoViewIfNeeded();
             const before = await page.evaluate(() => scrollY);
