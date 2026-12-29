@@ -15,8 +15,6 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from functools import reduce
-from operator import add
 
 from django.contrib.postgres.search import SearchVector
 from django.db.models import Expression, Model, QuerySet
@@ -29,6 +27,7 @@ from core.projections import (
 from search.adapters.published import texts_in, topics_in
 from search.fts import (
     JsonSearchVector,
+    Score,
     SearchTerms,
     require_postgresql,
     resolve_search_config,
@@ -75,10 +74,6 @@ def _text_alias(field: EditorialSearchField) -> str:
     return f"text_{field.public_field}"
 
 
-def _rank_alias(field: EditorialSearchField) -> str:
-    return f"rank_{field.public_field}"
-
-
 def search_editorial(
     *,
     queryset: QuerySet,
@@ -122,13 +117,17 @@ def search_editorial(
             return JsonSearchVector(expression, config=config, weight=field.weight)
         return SearchVector(expression, config=config, weight=field.weight)
 
-    vectors = {field: vector_for(field) for field in fields}
-    whole = reduce(add, vectors.values())
-
-    matches = terms.filter(queryset, vector=whole, title=expressions["title"]).annotate(
-        rank=terms.rank(whole),
+    scores = terms.score(
+        queryset, title=expressions["title"], vectors=[vector_for(field) for field in fields]
+    )
+    if not scores:
+        return ()
+    # Visibility is part of this query as well, so nothing withdrawn in
+    # between is shown.
+    matches = queryset.model.objects.filter(
+        pk__in=queryset.filter(pk__in=scores).order_by().values("pk")
+    ).annotate(
         found_topics=topics(language_code),
-        **{_rank_alias(field): terms.field_rank(vectors[field]) for field in fields},
         **{
             _text_alias(field): expressions[field.public_field]
             for field in fields
@@ -139,6 +138,7 @@ def search_editorial(
     results = [
         _to_result(
             obj,
+            score=scores[obj.pk],
             kind=kind,
             fields=fields,
             query=query,
@@ -152,7 +152,7 @@ def search_editorial(
 
 
 def _strongest_field(
-    obj: Model, fields: tuple[EditorialSearchField, ...]
+    score: Score, fields: tuple[EditorialSearchField, ...]
 ) -> EditorialSearchField:
     """
     The field that contributed most to the match.
@@ -163,7 +163,7 @@ def _strongest_field(
     none of them alone. Ties fall to declaration order, because max() keeps
     the first maximum - so a title outranks a summary outranks a body.
     """
-    return max(fields, key=lambda field: getattr(obj, _rank_alias(field)))
+    return max(zip(fields, score.fields, strict=True), key=lambda pair: pair[1])[0]
 
 
 def _snippet_source(
@@ -190,6 +190,7 @@ def _snippet_source(
 def _to_result(
     obj: Model,
     *,
+    score: Score,
     kind: SearchResultKind,
     fields: tuple[EditorialSearchField, ...],
     query: NormalizedSearchQuery,
@@ -212,7 +213,7 @@ def _to_result(
         for field in fields
         if field.is_quotable
     }
-    winner = _strongest_field(obj, fields)
+    winner = _strongest_field(score, fields)
     return SearchResult(
         kind=kind,
         object_id=projection.object_id,
@@ -224,7 +225,7 @@ def _to_result(
         language_code=language_code,
         published_at=projection.published_at,
         updated_at=projection.updated_at,
-        rank=obj.rank,
+        rank=score.rank,
         matched_field=winner.matched_field,
         topics=topics_in(obj.found_topics, facet),
     )

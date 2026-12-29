@@ -6,16 +6,31 @@ through this module, so ranks stay comparable across content types.
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
+from dataclasses import dataclass
+
 from django.contrib.postgres.search import (
     SearchConfig,
     SearchQuery,
     SearchRank,
     SearchVectorCombinable,
+    SearchVectorExact,
     SearchVectorField,
 )
 from django.db import connection
-from django.db.models import FloatField, Func, Q, QuerySet, TextField, Value
-from django.db.models.functions import Cast, Lower
+from django.db.models import (
+    Expression,
+    FloatField,
+    Func,
+    JSONField,
+    Q,
+    QuerySet,
+    TextField,
+    Value,
+)
+from django.db.models.expressions import RawSQL
+from django.db.models.functions import Lower
+from django.db.models.lookups import Contains, IRegex, Regex
 
 from search.query import NormalizedSearchQuery
 
@@ -152,32 +167,62 @@ class SearchTerms:
         self.lenient = build_lenient_query(query, config=config)
         self.either = self.exact if self.lenient is None else self.exact | self.lenient
 
-    def filter(self, queryset: QuerySet, *, vector, title) -> QuerySet:
+    def score(
+        self, queryset: QuerySet, *, title, vectors: Sequence[Expression], short_beginnings: bool = False
+    ) -> dict[int, Score]:
         """
-        Keeps the rows that match in ``vector`` or inside a word of ``title``.
+        The rows of ``queryset`` that match in one of the ``vectors`` or inside a
+        word of ``title``, by primary key. ``vectors`` are the searchable fields.
 
+        Breaking a long text into words is what a search spends its time on, so
+        it happens once per row and field, and everything else uses the result.
+        """
+        whole = RawSQL("document.whole", [], output_field=SearchVectorField())
+        parts = [
+            RawSQL(f"part.field_{n}", [], output_field=SearchVectorField())  # nosec B611  # a number, no input
+            for n in range(len(vectors))
+        ]
+        scores = _Scores(
+            condition=self._found_in(
+                whole, RawSQL("part.title", [], output_field=TextField()), short_beginnings=short_beginnings
+            ),
+            ranks=[self._rank(whole), *(self._field_rank(part) for part in parts)],
+            title=title,
+            vectors=vectors,
+        )
+        # Through the primary key: a queryset with joins can hold a row twice.
+        rows = (
+            queryset.model._base_manager.filter(pk__in=queryset.order_by().values("pk"))
+            .order_by()
+            .values_list("pk", scores)
+        )
+        return {pk: Score(found[0], tuple(found[1:])) for pk, found in rows if found is not None}
+
+    def _found_in(self, whole, title, *, short_beginnings: bool) -> Q:
+        """
         Filtering runs on the @@ match operator, never on rank > 0: ts_rank
         awards partial credit for a query the document does not satisfy, so
         "machine bicycle" would find a document containing only "machine".
         """
-        found = Q(search_vector=self.either)
-        annotations = {"search_vector": vector}
+        found = Q(SearchVectorExact(whole, self.either))
         joined = self.query.joined
-        if self.lenient is not None and len(joined) >= MIN_INFIX_LENGTH:
+        if self.lenient is None:
+            return found
+        if len(joined) >= MIN_INFIX_LENGTH:
             # Full-text search sees one word where people see two:
             # "assistent" in "Schreibassistent", "email" in "E-Mail".
-            annotations["search_title"] = joined_text(title)
-            found |= Q(search_title__contains=joined)
-        elif self.lenient is not None and len(joined) >= MIN_PREFIX_LENGTH:
+            found |= Q(Contains(joined_text(title), joined))
+        elif len(joined) >= MIN_PREFIX_LENGTH:
             # A short word is inside many others by accident ("rag" in
             # "Fragen"), so its beginning has to be visible: "GPT" in "ChatGPT".
-            annotations["search_title"] = Cast(title, TextField())
-            found |= Q(
-                search_title__regex=f"[[:lower:]]({joined.upper()}|{joined.capitalize()})"
-            )
-        return queryset.annotate(**annotations).filter(found)
+            found |= Q(Regex(title, f"[[:lower:]]({joined.upper()}|{joined.capitalize()})"))
+        elif short_beginnings and len(joined) == 2:
+            # Too short for the full-text search, which would find nothing
+            # between the first letter and the third.
+            found |= Q(IRegex(title, rf"\m{joined}"))
+        return found
 
-    def rank(self, vector):
+    def _rank(self, vector):
         """
         Between 0 and 1. Whole words count twice: they are part of both ranks,
         the beginning of a word only of the second.
@@ -188,9 +233,57 @@ class SearchTerms:
         lenient = SearchRank(vector, self.lenient, normalization=SEARCH_RANK_NORMALIZATION)
         return (exact + lenient) / Value(2.0, output_field=FloatField())
 
-    def field_rank(self, vector) -> SearchRank:
+    def _field_rank(self, vector) -> SearchRank:
         """How much one field contributes - only to compare fields of one row."""
         return SearchRank(vector, self.either, normalization=SEARCH_RANK_NORMALIZATION)
+
+
+@dataclass(frozen=True, slots=True)
+class Score:
+    """How well one row answers the query."""
+
+    rank: float
+    #: One rank per vector, in the order given: which field matched best.
+    fields: tuple[float, ...]
+
+
+class _Scores(Expression):
+    """
+    The ranks of a row as a JSON array, or NULL if it does not match.
+
+    ``condition`` and ``ranks`` refer to ``part`` and ``document``, the two
+    inner tables. OFFSET 0 is what makes PostgreSQL compute them first; without
+    it, the vectors would be put back into every place that names them.
+    """
+
+    output_field = JSONField()
+
+    def __init__(self, *, condition, ranks, title, vectors) -> None:
+        super().__init__()
+        self.ranks = len(ranks)
+        self.expressions = [condition, *ranks, title, *vectors]
+
+    def get_source_expressions(self):
+        return self.expressions
+
+    def set_source_expressions(self, exprs):
+        self.expressions = exprs
+
+    def as_sql(self, compiler, connection):
+        # In the order of the statement, so the parameters follow it as well.
+        compiled = [compiler.compile(expression) for expression in self.expressions]
+        condition, *others = [sql for sql, _params in compiled]
+        ranks, (title, *vectors) = others[:self.ranks], others[self.ranks:]
+        fields = [f"field_{n}" for n in range(len(vectors))]
+        columns = ", ".join(f"{vector} AS {field}" for vector, field in zip(vectors, fields, strict=True))
+        whole = " || ".join(f"part.{field}" for field in fields)
+        # Compiled expressions and fixed names; every value is a parameter.
+        sql = f"""(
+            SELECT CASE WHEN {condition} THEN jsonb_build_array({", ".join(ranks)}) END
+            FROM (SELECT {title} AS title, {columns} OFFSET 0) AS part
+            CROSS JOIN LATERAL (SELECT {whole} AS whole OFFSET 0) AS document
+        )"""  # nosec B608
+        return sql, tuple(param for _sql, params in compiled for param in params)
 
 
 def joined_text(expression) -> Func:
