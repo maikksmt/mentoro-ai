@@ -110,7 +110,8 @@ The four cases nobody had looked at while the skills were improved (`free-plan-c
 `checks.js`: 54 of 54. Tested in the local Studio, among others: saving and submitting in both
 languages, duplicates, connection lost between the languages, error 500, address in
 use, conflict with somebody else, missing role, ended session, entries in review, terms
-only with an order, and that the server refuses approval and publication for the role Author.
+only with an order, and that the server refuses the role Author to approve its own entry
+in review or to publish it unapproved. Once approved, an Author may publish it.
 
 ### Starting the right skill
 

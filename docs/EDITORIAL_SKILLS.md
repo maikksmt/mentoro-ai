@@ -115,9 +115,14 @@ results and what was only checked by reading are in
 
 Not part of this change, each needs a decision:
 
-1. **Give the account "Mentoro AI" the role Author.** Then approving and publishing is
-   impossible for it, not only forbidden. The price: it can no longer save terms and
-   tools, and it no longer sees drafts of others when it looks for duplicates.
+1. **Give the account "Mentoro AI" the role Author.** Then it cannot approve anything,
+   not even its own content. It can still plan and publish its own content once somebody
+   else approved it; that stays a matter of instructions. The price: it can no longer
+   save terms and tools, no longer sees drafts of others when it looks for duplicates,
+   and can no longer edit, plan or publish content that belongs to another account.
+   Dates it already set stay valid for its own content. For content of others the
+   publication is refused at the date and the date removed, so set those again with
+   the owner's or an Admin account before the change.
 2. **Show whether a tool takes prompts.** Tool pages offer "write a prompt for this
    tool" for every tool, also for LanguageTool.
 3. **An import for drafts in the Studio**, one entry with both languages per request.
