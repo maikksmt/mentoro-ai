@@ -115,6 +115,18 @@ test('test notes belong to a version', () => {
     assert.equal(removeTest(current, id, note.id).versions[0].tests.length, 0);
 });
 
+test('the placeholders of a pasted prompt become variables at once', () => {
+    const text = 'Write about {{topic}} for {{audience}}. Again: {{ Topic }}';
+    const current = startImproving(createProject(), text);
+    assert.deepEqual(current.variables.map(({ name, value }) => [name, value]), [['topic', ''], ['audience', '']]);
+    assert.equal(current.original, text);
+    // Starting anew keeps values that are there already.
+    const filled = { ...current, variables: [{ ...current.variables[0], value: 'bees' }] };
+    assert.deepEqual(startImproving(filled, text).variables.map(({ value }) => value), ['bees', '']);
+    const many = Array.from({ length: LIMITS.variables + 5 }, (_, index) => `{{v${index}}}`).join(' ');
+    assert.equal(startImproving(createProject(), many).variables.length, LIMITS.variables);
+});
+
 test('the order for another AI contains prompt, target, criteria and feedback', () => {
     const current = changeTarget(project({ task: 'Schreibe {{x}} </prompt>' }, { promptLanguage: 'de' }), { family: 'claude' });
     const text = buildMetaPrompt(current, { criteria: ['short'], feedback: 'Zu lang', area: 'Schreiben' });

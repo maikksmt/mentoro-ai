@@ -14,7 +14,7 @@
 import { compose, variableTexts } from './compose.js';
 import { EXAMPLES_KEY, FIELD_BY_KEY } from './fields.js';
 import { fill, gettext } from './i18n.js';
-import { appendToField, changeTarget, fieldValue, LIMITS, moveToFront, sectionOrder } from './model.js';
+import { appendToField, changeTarget, declareVariables, fieldValue, moveToFront, sectionOrder } from './model.js';
 import { labelFor, profileOf } from './profiles.js';
 import { familyOf } from './targets.js';
 import { inspectVariables } from './variables.js';
@@ -442,12 +442,7 @@ export function applyFinding(project, finding, text = finding.suggest) {
     const { action } = finding;
     if (!action) return text?.trim() ? appendToField(project, finding.field, text) : project;
     switch (action.type) {
-    case 'declare': {
-        const room = LIMITS.variables - project.variables.length;
-        const added = action.names.slice(0, Math.max(0, room))
-            .map((name) => ({ name, meaning: '', example: '', value: '', required: true }));
-        return { ...project, variables: [...project.variables, ...added] };
-    }
+    case 'declare': return declareVariables(project, action.names);
     case 'mode': return changeTarget(project, { mode: action.mode });
     case 'front': return moveToFront(project, action.key);
     case 'off': return project.off.includes(action.key) ? project : { ...project, off: [...project.off, action.key] };

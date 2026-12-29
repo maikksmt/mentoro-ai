@@ -171,8 +171,10 @@ const flows = [
         await advanced(page);
         await fill(page, {task: 'Ergänze einen CSV-Export.', ...entries});
         await openFold(page, 'ps-target');
-        await page.selectOption('#ps-target-mode', 'agent');
-        await page.selectOption('#ps-target-environment', 'claude-code');
+        await page.locator('#ps-target-product').pressSequentially('Claude Code');
+        // The tool says it all: nothing left to ask.
+        assert.match(await page.locator('#ps-target').innerText(), /Passend zum Tool eingestellt: .*Anthropic/);
+        assert.equal(await page.locator('#ps-target select').count(), 0);
         await settled(page);
         const text = await copyPrompt(page);
         for (const value of Object.values(entries).flatMap(entry => entry.split('\n'))) assert(text.includes(value), value);
@@ -218,14 +220,23 @@ const flows = [
         const neutral = await output(page);
         await openFold(page, 'ps-target');
         assert.equal(await page.inputValue('#ps-target-product'), 'Claude');
-        await page.selectOption('#ps-target-family', 'claude');
         assert(await page.locator('#ps-check-body a[href*="platform.claude.com"]').count());
+        assert.equal(await page.locator('#ps-target-family').count(), 0);
+        await page.fill('#ps-target-product', 'Cursor');
+        await page.selectOption('#ps-target-family', 'gpt');
+        assert(await page.locator('#ps-check-body a[href*="chatgpt.com"]').count());
         await page.selectOption('#ps-target-family', 'other');
         await page.fill('#ps-target-model', 'Hausmodell 3');
         await page.selectOption('#ps-target-family', '');
         await page.fill('#ps-target-product', '');
         await settled(page);
         assert.equal(await output(page), neutral);
+        assert.equal(await page.inputValue('#ps-target-mode'), 'chat');
+        // An agent chosen for programming does not follow into writing.
+        await page.selectOption('#ps-profile', 'code');
+        await page.selectOption('#ps-target-mode', 'agent');
+        await page.selectOption('#ps-profile', 'writing');
+        assert.equal(await page.inputValue('#ps-target-mode'), 'chat');
         await studio(page, '/de/prompt-studio/?tool=gibt-es-nicht');
         await says(page, 'nicht im Katalog');
         assert.equal(await page.inputValue('#ps-target-product'), '');
@@ -272,6 +283,23 @@ const flows = [
         assert(!(await page.content()).includes(SECRET));
         await studio(page, '/de/prompt-studio/?template=gibt-es-nicht');
         await says(page, 'nicht verfügbar');
+    }],
+    ['the placeholders of a template are inputs from the start', async ({page}) => {
+        await studio(page, '/de/prompt-studio/#improve');
+        await page.fill('#ps-paste', 'Erkläre {{thema}} für {{zielgruppe}}.');
+        await page.click('#ps-paste-start');
+        await page.getByLabel('thema', {exact: true}).fill('Zinsen');
+        await settled(page);
+        assert.equal(await copyPrompt(page), 'Erkläre Zinsen für {{zielgruppe}}.');
+        assert.match(await statusText(page), /noch ohne Wert: \{\{zielgruppe\}\}/);
+        await finding(page, 'Noch ohne Wert').locator('button', {hasText: 'Zum Feld'}).click();
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'ps-variable-1-value');
+        await page.keyboard.type('Kinder');
+        await settled(page);
+        assert.equal(await copyPrompt(page), 'Erkläre Zinsen für Kinder.');
+        await advanced(page);
+        assert.equal(await page.inputValue('#ps-variable-0-value'), 'Zinsen');
+        assert.equal(await page.locator('#ps-variable-0-meaning').count(), 1);
     }],
     ['a test note leads to a new version and an order for another AI', async ({page}) => {
         await studio(page);
@@ -749,6 +777,7 @@ const flows = [
     }],
     ['on a phone one part is visible at a time and nothing gets lost', async ({phone}) => {
         await studio(phone);
+        assert.equal(await phone.locator('[data-ps-count]').textContent(), '', 'findings before anything was written');
         await fill(phone, {task: 'Unterwegs geschrieben.'});
         assert.equal(await phone.locator('.ps-preview').isVisible(), false);
         await phone.tap('[data-ps-view=check]');

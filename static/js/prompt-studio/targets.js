@@ -1,12 +1,13 @@
 // Where the prompt will be used.
 //
-// Product, model, agent and mode are different things and are chosen
-// separately. Hints come only from the provider's own documentation; `source`
+// Visitors name one thing, the AI tool. What follows from it is in `PRODUCTS`:
+// the mode, the agent and the provider of the models. Only what a tool leaves
+// open is asked. Hints come only from the provider's own documentation; `source`
 // says where, `checked` when and `version` which version it described. Profiles
 // exist for model families, not for single models: a family's advice changes
 // more slowly than its list of models.
 //
-// Adding a target: one entry here, nothing else. The unit tests refuse entries
+// Adding a target: one entry here, and one in `PRODUCTS` with its names. The unit tests refuse entries
 // without a source. When to check them again: docs/PROMPT_STUDIO.md.
 
 import { gettext } from './i18n.js';
@@ -178,6 +179,35 @@ export const FAMILIES = [
     },
 ];
 
+/**
+ * What is known about a tool, found by its name in the catalogue.
+ *
+ *   names        how it is called, in lower case
+ *   mode         the only mode it has; without one, the visitor chooses
+ *   environment  its agent, see ENVIRONMENTS
+ *   families     the model families it works with, see FAMILIES
+ *   choice       it offers models of several providers, so the model is asked
+ *
+ * A tool that is missing here is no problem: nothing is set and nothing claimed.
+ */
+export const PRODUCTS = [
+    { key: 'claude-code', names: ['claude code'], mode: 'agent', environment: 'claude-code', families: ['claude'] },
+    { key: 'codex', names: ['openai codex', 'codex', 'codex cli'], mode: 'agent', environment: 'codex', families: ['gpt'] },
+    { key: 'gemini-cli', names: ['gemini cli'], mode: 'agent', environment: 'gemini-cli', families: ['gemini'] },
+    { key: 'copilot', names: ['github copilot', 'github copilot cloud agent'], environment: 'copilot-agent', choice: true },
+    { key: 'cursor', names: ['cursor'], mode: 'agent', choice: true },
+    { key: 'antigravity', names: ['google antigravity', 'antigravity'], mode: 'agent', choice: true },
+    { key: 'aider', names: ['aider'], mode: 'agent', choice: true },
+    { key: 'opencode', names: ['opencode'], mode: 'agent', choice: true },
+    { key: 'claude', names: ['claude'], families: ['claude'] },
+    { key: 'chatgpt', names: ['chatgpt'], families: ['gpt', 'gpt-image'] },
+    { key: 'gemini', names: ['google gemini', 'gemini'], families: ['gemini', 'gemini-image'] },
+    { key: 'midjourney', names: ['midjourney'], mode: 'image' },
+    { key: 'stable-diffusion', names: ['stable diffusion'], mode: 'image' },
+    { key: 'flux', names: ['flux'], mode: 'image' },
+    { key: 'ideogram', names: ['ideogram'], mode: 'image' },
+];
+
 /** Value of a choice whose name the visitor writes. */
 export const OTHER = 'other';
 
@@ -187,20 +217,46 @@ export const FAMILY_BY_KEY = Object.fromEntries(FAMILIES.map((entry) => [entry.k
 
 export const familiesFor = (mode) => FAMILIES.filter((family) => family.modes.includes(mode));
 
-export const familyOf = (target) => {
-    const family = FAMILY_BY_KEY[target.family];
-    return family?.modes.includes(target.mode) ? family : undefined;
-};
+const PRODUCT_BY_NAME = new Map(PRODUCTS.flatMap((entry) => entry.names.map((name) => [name, entry])));
+
+export const productOf = (target) => PRODUCT_BY_NAME.get(target.product.trim().replace(/\s+/g, ' ').toLowerCase());
+
+/** The family of the tool, or the chosen one where the tool leaves it open. */
+export const familyOf = (target) => (productOf(target)?.families || [target.family])
+    .map((key) => FAMILY_BY_KEY[key]).find((family) => family?.modes.includes(target.mode));
 
 export const environmentOf = (target) => (
-    target.mode === 'agent' ? ENVIRONMENT_BY_KEY[target.environment] : undefined
+    target.mode === 'agent' ? ENVIRONMENT_BY_KEY[productOf(target)?.environment] : undefined
 );
+
+/** Whether the visitor has to say which model it is: only where that is really open. */
+export function asksForModel(target) {
+    const product = productOf(target);
+    if (product?.families) return false;
+    return Boolean(product?.choice || target.family) || target.mode === 'api';
+}
+
+/**
+ * Projects of the first release chose the agent beside the tool. The agent is
+ * the more exact name of the two and becomes the tool; a name the visitor wrote
+ * is kept in any case.
+ */
+export function joinAgent({ environment, environmentName, ...target }) {
+    let { product } = target;
+    if (target.mode === 'agent') {
+        const agent = environment === OTHER ? environmentName.trim() : ENVIRONMENT_BY_KEY[environment]?.name || '';
+        const same = !product.trim() || environment !== OTHER;
+        if (agent) product = same ? agent : `${agent} (${product.trim()})`;
+    }
+    return { ...target, product, environment: '', environmentName: '' };
+}
 
 /** Readable name of the chosen target for texts, empty if nothing was chosen. */
 export function targetName(target) {
-    const environment = environmentOf(target)?.name || (target.mode === 'agent' ? target.environmentName : '');
-    const model = target.model || familyOf(target)?.name || '';
-    return [environment, target.product, model].filter(Boolean).join(' · ');
+    const product = target.product.trim();
+    // A tool with models of one provider says enough on its own.
+    const model = asksForModel(target) ? target.model || familyOf(target)?.name : '';
+    return [product, model].filter(Boolean).join(' · ');
 }
 
 /** Provider hints for the chosen target, each with its source. */
