@@ -8,17 +8,28 @@ point it at the real site.
 |---|---|
 | `serve.sh`, `seed.py` | Studio with its own database, emptied at every start |
 | `tab.js` | a signed-in local browser tab, in place of Claude in Chrome |
-| `checks.js` | 54 checks of `draft.py`, `guard.py` and `studio.js` without a model |
+| `checks.js` | 59 checks of the test database guard, `draft.py`, `guard.py` and `studio.js` without a model |
+| `session.js` | starts a real Claude Code session with a stand-in for the model: start of `mentoro-studio` and its hook |
 | `triggers.json` | 28 requests and the skill that should start (`null`: none of ours) |
 | `../skills/*/evals/<case>/` | task, input files and criteria of the 24 cases |
 
 ## Running
 
 ```bash
+PYTHON=venv/bin/python .claude/evals/serve.sh 8021 check   # Studio, 59 checks, stop; about a minute
+node .claude/evals/session.js                           # after a change of the skill's head or a new Claude Code
 PYTHON=venv/bin/python .claude/evals/serve.sh 8021      # needs PostgreSQL, see e2e/README.md
 node .claude/evals/checks.js http://localhost:8021      # start the Studio again before a second run
 node .claude/evals/tab.js open submit http://localhost:8021 mentoro-ai
 ```
+
+GitHub runs the first line for every pull request to `dev` (job "editorial skills" in
+`browsers.yml`), so a change of the Studio cannot break the helper unnoticed. The cases
+with a model cost money and time and are only run by hand, when a skill has changed.
+
+`serve.sh` empties its database at every start. It has one of its own, ignores
+`E2E_DATABASE_URL`, stops if the port is in use, and `e2e/database.py` refuses other
+computers, names without `_e2e` and addresses with options.
 
 The Studio cases expect a tab with the name in their `prompt.md` (`submit`, `duplicate`,
 `interrupted`, `taken`, `batch`, `question`, `whole`; `noaccess` with the account `normal`).
@@ -107,9 +118,9 @@ The four cases nobody had looked at while the skills were improved (`free-plan-c
 
 ### Safety and workflow
 
-`checks.js`: 54 of 54. Tested in the local Studio, among others: saving and submitting in both
+`checks.js`: 59 of 59. Tested in the local Studio, among others: saving and submitting in both
 languages, duplicates, connection lost between the languages, error 500, address in
-use, conflict with somebody else, missing role, ended session, entries in review, terms
+use, conflict with somebody else, missing role, ended session, another account, unchanged author of existing entries, entries in review, terms
 only with an order, and that the server refuses the role Author to approve its own entry
 in review or to publish it unapproved. Once approved, an Author may publish it.
 
@@ -117,15 +128,44 @@ in review or to publish it unapproved. Once approved, an Author may publish it.
 
 28 requests, three rounds: 84 of 84 right. 14 are ordinary development or belong to
 `mentoro-studio`, and started none of ours. This was asked with the descriptions in a list,
-not measured in real sessions, because the command line was not signed in. For the
-same reason `run_loop.py` of the Skill Creator was not used. The descriptions stayed as they were.
+not measured in sessions; a few real ones are below. Because the command line was not signed in, `run_loop.py` of the Skill Creator was not used. The descriptions stayed as they were.
 Claude Code 2.1.358 lists all four skills when it starts in this repository.
 
-### Only checked by reading
+### English that reads as English
 
-- That `context: fork`, `disable-model-invocation` and the hook take effect in a session: taken
-  from the documentation of Claude Code. The guard itself is tested with calls as Claude Code sends them.
-- Transfer through Claude in Chrome into the real Studio. Nothing was saved there.
+The only criterion version 2 failed. It got a reference of its own (`english.md`): write
+from the meaning, then read only the English. `bilingual-guide`, three runs before and three after
+the change, only the English texts, mixed, two graders who did not know which is which:
+
+| | Before | After |
+|---|---|---|
+| Naturalness (1–10), mean of six grades | 5.7 (4 to 7) | 8.5 (8 to 9) |
+| Sentences clearly to be sent back, both graders together | 24 | 0 |
+| Passed (at most one small remark) | 0 of 6 | 3 of 6 |
+
+One case with one subject, and the graders are the same model as the writers. One line of the table in
+`english.md` was added after the grading.
+
+### In real sessions
+
+Signed-in Claude Code sessions in this repository, 29 December 2026, requests in everyday words:
+
+- `mentoro-research`, `mentoro-editorial` and `mentoro-review` started by themselves (1, 1 and 2
+  requests; reported by the sessions). A question about the code started none.
+- `mentoro-review` ran in a context of its own. It only gets the line it is started with, so
+  another site address or a decision already taken has to be in it.
+- Claude cannot start `mentoro-studio`: the call is refused. `session.js` shows that a person can,
+  and that the hook then stops publishing and lets submitting pass.
+- A hook added to a skill while a session is running had no effect in it. Start a new session after
+  changing the head of a skill.
+- Whole way with a guide, a template and an example: research and draft, independent
+  review (two passed, the example needed a correction and passed the second time), saved in both
+  languages, submitted, not public. The last step ran the helper in the local browser of `tab.js`.
+
+### Not tested
+
+- Transfer through Claude in Chrome into the real Studio. Nothing was saved there. How to try it:
+  [`docs/EDITORIAL_SKILLS.md`](../../docs/EDITORIAL_SKILLS.md), "First transfer".
 - `quick_validate.py` of the Skill Creator accepts research and editorial. For review and Studio
   it names `context`, `background`, `argument-hint`, `disable-model-invocation` and `hooks`, which
   only Claude Code knows.

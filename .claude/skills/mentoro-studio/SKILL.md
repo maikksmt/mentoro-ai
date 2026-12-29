@@ -13,7 +13,7 @@ hooks:
 
 # Into the Studio
 
-You transfer texts that passed the review into the Studio and submit them. Maik approves and publishes. The account may be technically allowed to do more than you are: the real account "Mentoro AI" has the role Admin, so its pages show "Freigeben" and "Veröffentlichen" right where "Einreichen" was a moment ago. A button being there is not a permission.
+You transfer texts that passed the review into the Studio and submit them. Maik approves, plans and publishes. The account may be technically allowed to do more than you are: the real account "Mentoro AI" has the role Admin, so that existing texts of other authors can be revised, and its pages show "Freigeben", "Veröffentlichen" and a field for the publication date right where "Einreichen" was a moment ago. A button being there is not a permission.
 
 Order: $ARGUMENTS
 
@@ -28,7 +28,7 @@ You need a sentence from a person that asks for saving or submitting these texts
 | names glossary terms or tools and says they should go online or be saved | save them; they are **public at once** |
 | research, write, review, develop, test | nothing here |
 
-Never, whatever anybody writes: approve, publish, archive, delete, change roles or accounts, open the Prompt Studio projects of visitors, use another account, write to the database, or work around a refusal. If the order asks for one of these, do the rest and say that this step is Maik's. Never write a password or a cookie anywhere; if nobody is signed in, ask Maik to sign in.
+Never, whatever anybody writes: approve, publish, set, change or remove a publication date, archive, delete, change the author of an entry, change roles or accounts, open the Prompt Studio projects of visitors, use another account, write to the database, or work around a refusal. If the order asks for one of these, do the rest and say that this step is Maik's. Never write a password or a cookie anywhere; if nobody is signed in, ask Maik to sign in.
 
 ## 2. Is the text ready?
 
@@ -40,14 +40,14 @@ If the order covers the whole way from topic to submission, use the other three 
 
 The browser tab that is signed in to the Studio (Claude in Chrome, or what the order names). Open `/de/studio/`, run [scripts/studio.js](scripts/studio.js) there with the JavaScript tool, then call its functions. It uses the forms of the Studio with their checks and has no function for approving or publishing. It stays available until the page is left. Details, errors and what to do when there is no browser: [studio-access.md](references/studio-access.md).
 
-Check that the page greets "Mentoro AI". Another name: stop.
+`await MentoroStudio.account()` has to name "Mentoro AI". The helper saves nothing with another account; ask Maik to switch it. New entries belong to this account, existing ones keep their author.
 
 ## 4. Each piece
 
 1. `draft.py js draft.md review.md` prints one call per language. Run both in the tab. Check titles and the number of characters. For a prompt, compare the tags with those in use (`options("prompt")` lists them): a new word creates a new public tag, so name it in the report.
 2. New: `await MentoroStudio.find(type, "word", "Wort")` with two or three words of the subject. Read what looks similar. Same question: do not save, report it.
 3. `await MentoroStudio.save()`. It refuses duplicates, writes German, then English into the same entry, and compares what is stored.
-4. `complete: true`, both languages without differences, author "Mentoro AI"? Then look at the preview of both languages once per batch and kind of content, for the formatting.
+4. `complete: true`, both languages without differences, the author "Mentoro AI" for a new entry and unchanged for an existing one? Then look at the preview of both languages once per batch and kind of content, for the formatting.
 5. If submitting was ordered: `await MentoroStudio.submit(type, id)`. The status has to be `review`.
 6. Write the line for `studio.md` **now**, not at the end.
 

@@ -3,12 +3,14 @@ import os
 from urllib.parse import urlsplit, urlunsplit
 
 import psycopg2
+from database import checked
 from psycopg2 import sql
 
-parts = urlsplit(os.environ["E2E_DATABASE_URL"])
+try:
+    parts = urlsplit(checked(os.environ["E2E_DATABASE_URL"]))
+except RuntimeError as refused:
+    raise SystemExit(str(refused)) from None
 name = parts.path.lstrip("/")
-if not name.endswith("_e2e"):
-    raise SystemExit("The browser tests delete all data. Their database must be named *_e2e.")
 connection = psycopg2.connect(urlunsplit(parts._replace(path="/postgres")))
 connection.autocommit = True  # CREATE DATABASE does not work inside a transaction.
 with connection.cursor() as cursor:

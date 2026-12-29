@@ -9,7 +9,7 @@ import re
 import sys
 
 FORBIDDEN = re.compile(
-    r"/action/(approve|request_rework|publish|archive|restore_to_draft|plan)\b"
+    r"/action/(approve|request_rework|publish|archive|restore_to_draft|plan|unplan)\b"
     r"|/studio/reviews/[a-z]+/\d+"
     r"|/studio/[\w/]+/delete/"
     r"|/deleted/[\w-]+/\d+/recover"

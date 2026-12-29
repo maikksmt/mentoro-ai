@@ -17,6 +17,7 @@ var MentoroStudio = (() => {
         Published: 'published', Archiviert: 'archived', Archived: 'archived',
     };
     const LANGUAGES = ['de', 'en'];
+    const ACCOUNT = 'Mentoro AI';
     let parts = {};
 
     class Stop extends Error {
@@ -79,6 +80,25 @@ var MentoroStudio = (() => {
         const sent = await page(path, {method: 'POST', body: data});
         if (!sent.response.ok) throw new Stop('Nothing was saved.', {status_code: sent.response.status, problems: problems(sent.document)});
         return sent;
+    }
+
+    /** Name of the account that is signed in, as the Studio shows it in its menu. */
+    async function account() {
+        const home = await page('/de/studio/');
+        const link = home.document.querySelector('a.studio-menu-link[href$="/account/dashboard/"]');
+        return {name: link ? clean(link.textContent) : '', expected: ACCOUNT};
+    }
+
+    async function rightAccount() {
+        const {name} = await account();
+        if (name !== ACCOUNT) throw new Stop(`Signed in as "${name || 'unknown'}", not as "${ACCOUNT}". Nothing was saved. A person has to change the account.`, {account: name});
+    }
+
+    /** Who is shown as the author of an entry. */
+    async function authorOf(type, id) {
+        const preview = await page(`/de/studio/content/${TYPES[type]}/${id}/preview/de/`);
+        const author = preview.document.querySelector('.detail-meta > span');
+        return author ? clean(author.textContent).replace(/^(Autor(:in)?|Author):?\s*/, '') : '';
     }
 
     // --- reading ----------------------------------------------------------------
@@ -263,8 +283,10 @@ var MentoroStudio = (() => {
      */
     async function save({id = null, reopen = false} = {}) {
         const {type, de, en} = ready(Object.keys(PUBLIC));
+        await rightAccount();
         const target = id || (de.record !== 'new' ? Number(de.record) : null);
         let before = 'new';
+        let author = ACCOUNT;
         if (target) {
             const opened = await editor(type, target, 'de');
             before = state(opened.document);
@@ -272,6 +294,7 @@ var MentoroStudio = (() => {
                 throw new Stop(`Entry ${target} is "${before}". Changing it takes that back. Only with an order for it: save({id: ${target}, reopen: true}).`, {status: before, planned: planned(opened.document)});
             }
             if (before === 'archived') throw new Stop(`Entry ${target} is archived.`, {status: before});
+            author = await authorOf(type, target);
         } else {
             const matches = (await find(type, de.title, en.title)).filter(row => same(row.title, de.title) || same(row.title, en.title));
             const online = [];
@@ -294,7 +317,9 @@ var MentoroStudio = (() => {
                 throw error;
             }
         }
-        return {...await verify(type, saved), status_before: before};
+        const result = await verify(type, saved);
+        if (result.author !== author) throw new Stop(`Saved, but the author is "${result.author}" and should be "${author}". Do not submit; report it.`, result);
+        return {...result, status_before: before};
     }
 
     /** Compare what is stored with what was loaded, and who is shown as the author. */
@@ -307,17 +332,14 @@ var MentoroStudio = (() => {
             result.languages[code] = parts[code] ? differences(parts[code], now.text, type) : ['nothing loaded to compare with'];
             if (!now.text.title) result.languages[code] = ['missing'];
         }
-        if (PUBLIC[type]) {
-            const preview = await page(`/de/studio/content/${TYPES[type]}/${id}/preview/de/`);
-            const author = preview.document.querySelector('.detail-meta > span');
-            result.author = author ? clean(author.textContent).replace(/^(Autor(:in)?|Author):?\s*/, '') : '';
-        }
+        if (PUBLIC[type]) result.author = await authorOf(type, id);
         result.complete = Object.values(result.languages).every(list => !list.length);
         return result;
     }
 
     /** Submit for review. Only a draft that is stored exactly as loaded. */
     async function submit(type, id) {
+        await rightAccount();
         const checked = await verify(type, id);
         if (!checked.complete) throw new Stop('Not submitted: the stored text is not the reviewed one.', checked);
         if (!['draft', 'rework'].includes(checked.status)) throw new Stop(`Not submitted: the status is "${checked.status}".`, checked);
@@ -335,6 +357,7 @@ var MentoroStudio = (() => {
     async function savePublic({order = '', id = null} = {}) {
         const {type, de, en} = ready(['term', 'tool']);
         if (clean(order).length < 15) throw new Stop('This would be public at once. It needs the order of a person for exactly this change.');
+        await rightAccount();
         const given = id || (de.record === 'new' ? null : de.record);
         const ids = given ? String(given).split('/').map(Number) : [null, null];
         if (type === 'tool') ids[1] = ids[0];
@@ -389,7 +412,7 @@ var MentoroStudio = (() => {
     }
 
     return {
-        load, find: answer(async (...values) => ({entries: await find(...values)})), options: answer(options), read: answer(read),
+        load, account: answer(account), find: answer(async (...values) => ({entries: await find(...values)})), options: answer(options), read: answer(read),
         save: answer(save), verify: answer(verify), submit: answer(submit), savePublic: answer(savePublic),
     };
 })();

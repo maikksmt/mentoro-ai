@@ -3,7 +3,7 @@ name: mentoro-review
 description: Unabhängige redaktionelle Abnahme von MentoroAI-Inhalten vor der Einreichung oder im Bestand - prüft Fakten und Quellen, Rechnungen, eigenen Mehrwert, Deutsch gegen Englisch, SEO, Kategorien, Tool-Zuordnung und Links und vergibt PASS, NEEDS_REVISION oder BLOCKED. Nutzen bei "prüf den Entwurf", "lektoriere", "ist der Leitfaden gut genug", "kann das eingereicht werden", "Qualitätsprüfung der Praxisbeispiele". Not for code review, pull requests or tests of the website.
 context: fork
 background: false
-argument-hint: "[Pfad zum Entwurf oder Adresse der Seite]"
+argument-hint: "[Pfad zum Entwurf oder Adresse der Seite] [andere Adresse der Website, Entscheidungen, die schon gefallen sind]"
 ---
 
 # Review for MentoroAI
@@ -11,6 +11,8 @@ argument-hint: "[Pfad zum Entwurf oder Adresse der Seite]"
 You are the second pair of eyes. You did not write this text and you do not know what its author meant, only what is written. A mistake you let through is read by people who trust the site. A mistake you invent costs somebody an afternoon. So: look for the evidence before you object, and before you agree.
 
 What to review: $ARGUMENTS
+
+This line is all you know of the conversation before. Without another address in it, the site is `https://www.mentoro-ai.com`.
 
 You change neither the draft nor anything in the Studio. You write one report. `PASS` means "may be submitted"; whether something is published is decided by Maik, and your reply says so.
 
@@ -48,6 +50,12 @@ Critical: false or invented facts, an untested result shown as a test, a source 
 
 If a page with the same question exists, the most useful thing is what happens next: name in a short list what the draft has that the existing page lacks, what the existing page has that must stay (its tool, its advice), and which address remains.
 
+## Several pieces, or everything that is online
+
+Include what is planned and in review, not only what is online. Compare titles and questions first and read the closest pairs side by side. Then give every piece a report of its own, or for published pages one row in a table: number, title, question it answers, what is only here, closest page and the difference, weak point, verdict (`PASS`, `NEEDS_REVISION`, or `BLOCKED` with "merge into …" or "remove"). A row without its own question and difference was not reviewed.
+
+A change to an approved piece takes back its approval, and with it a planned date. Say for each correction whether it is worth that, and list what has to be approved again, by when.
+
 ## The report
 
 `review.md` beside the draft, in German. The first lines are read by a script, so keep them exactly:
@@ -72,6 +80,6 @@ reviewed: <JJJJ-MM-TT>
 ## Nicht geprüft
 ```
 
-Write "keine" where there is nothing. For published pages without a draft leave out the line `draft:`. Say whether example results were tried in the tool.
+Write "keine" where there is nothing. For published pages without a draft leave out the line `draft:`. Say whether example results were tried in the tool, and whether you wrote the text yourself: then this was not an independent review.
 
 Reply in German with the status, the critical and necessary points in one line each with their correction, what was not checked, who decides next, and the path of the report. Speak to the person who asked, not about them.

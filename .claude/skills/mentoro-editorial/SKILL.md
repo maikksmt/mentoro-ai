@@ -25,7 +25,7 @@ The result is a complete draft in German and English in one file, ready for an i
 
 ## How MentoroAI sounds
 
-- German says "du", friendly and precise. English is written for English readers, not translated word by word: idiom, examples, quotation marks, units. The meaning, the figures and the structure stay the same. Read the English aloud without looking at the German: a list whose parts do not share their verb, or a sentence nobody would say, gets rewritten. One variety of English per text.
+- German says "du", friendly and precise. English is written from the meaning, not from the German sentences, while facts, figures, examples and recommendations stay the same. Read [english.md](references/english.md) before you write the English of any piece.
 - Readers are new to AI. Explain a technical word when it first appears, or link to the glossary term. One word per thing, the one the glossary uses.
 - The first sentence answers the question or says what comes out. No warm-up about how fast AI is changing.
 - Short sentences, active verbs, concrete nouns. Say each thing once. A sentence that carries more than two facts becomes two sentences or a list.
@@ -49,7 +49,7 @@ Search results take their title from the title and their description from the be
 
 ## Finish
 
-1. Read the draft once as the reader, and once German beside English.
+1. Read the draft once as the reader, once German beside English for the meaning, and once **only the English**, as described in english.md. The last pass is where translated sentences show; it is not done until you changed or deliberately kept each sentence that sounded odd.
 2. Run `python3 .claude/skills/mentoro-editorial/scripts/draft.py check <draft.md>`. Correct errors. Look at each hint and decide; hints can be wrong.
 3. Reply in German, short, in the words of an editor instead of file formats and script names: what was written and where it is, titles, assignments, what is illustrative, what is open, and each decision as a question with your suggestion. Say that the independent review comes next. Do not call your own draft reviewed.
 

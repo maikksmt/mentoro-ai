@@ -114,6 +114,13 @@ One paragraph.
 `;
 
 function withoutStudio() {
+    const database = address => spawnSync(python, ['-c', 'import sys; from e2e.database import checked; checked(sys.argv[1])', address],
+        {cwd: path.join(__dirname, '../..')}).status === 0;
+    const local = 'postgresql://postgres:postgres@localhost:5432/';
+    check('a local test database may be emptied', database(`${local}mentoroai_e2e`));
+    check('no other database may be emptied', ![`${local}mentoroai`, 'postgresql://a:b@db.example.com/mentoroai_e2e',
+        `${local}mentoroai_e2e?dbname=mentoroai`, `${local}mentoroai_e2e?host=db.example.com`].some(database));
+
     const [file, report] = reviewed('recipe', recipe);
     check('gate accepts the reviewed text', draft('gate', file, report).status === 0);
     fs.appendFileSync(file, '\n');
@@ -131,7 +138,7 @@ function withoutStudio() {
     check('a link into the other language is an error', /other language/.test(draft('check', other[0]).stdout));
 
     const address = '/de/studio/content/guides/3/action';
-    for (const action of ['approve', 'publish', 'archive', 'plan', 'request_rework', 'restore_to_draft']) {
+    for (const action of ['approve', 'publish', 'archive', 'plan', 'unplan', 'request_rework', 'restore_to_draft']) {
         check(`guard stops ${action}`, guard('mcp__claude-in-chrome__javascript_tool', {text: `fetch('${address}/${action}/', {method: 'POST'})`}) === 2);
     }
     check('guard stops the review page', guard('mcp__claude-in-chrome__navigate', {url: `${base}/de/studio/reviews/guides/3/`}) === 2);
@@ -281,6 +288,17 @@ async function withStudio(browser) {
     const after = await author.run(`MentoroStudio.read('example', ${own.id}, 'de')`);
     check('with the role Author the server itself refuses approving and publishing', after.status === 'review', [refused, after.status]);
     if (process.env.VERBOSE) console.log(refused);
+
+    const colleague = await signIn(browser, 'autor');
+    await colleague.load('colleague', named(recipe, 'Mit dem falschen Konto', 'With the wrong account'));
+    const who = await colleague.run('MentoroStudio.account()');
+    const foreign = await colleague.run('MentoroStudio.save()');
+    const none = await colleague.run("MentoroStudio.find('example', 'Mit dem falschen Konto')");
+    check('another account is recognised and saves nothing', who.ok && who.name !== 'Mentoro AI' && !foreign.ok && foreign.account === who.name && !none.entries.length, [who, foreign, none]);
+    const theirs = (await us.run("MentoroStudio.find('example', 'Ausgaben sortieren')")).entries[0];
+    await us.load('theirs', named(recipe, 'Ausgaben sortieren und prüfen', 'Sort and check spending').replace('record: new', `record: ${theirs.id}`));
+    const kept = await us.run('MentoroStudio.save()');
+    check('changing the entry of somebody else keeps its author', kept.ok && kept.complete && kept.id === theirs.id && kept.author === who.name, [kept, who]);
 
     const nobody = await signIn(browser, 'normal');
     await nobody.load('nobody', named(recipe, 'Ohne Rolle', 'Without a role'));

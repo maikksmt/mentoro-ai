@@ -27,7 +27,7 @@ e2e/run.sh serve                        # the site with demo data, to click thro
 `run.sh` uses a database and a media folder of its own and never touches the
 development data. The database (`mentoroai_e2e`, or what `E2E_DATABASE_URL`
 names) is created when missing and **emptied at every start**; names that do
-not end in `_e2e` are refused. The port is 8010 (`E2E_PORT`).
+not end in `_e2e`, other computers and addresses with options (`?dbname=…`) are refused. The port is 8010 (`E2E_PORT`).
 
 People and content are invented and described in `demo_data.py`; `showcase.py`
 adds long and varied content, among it a guide with all 17 blueprints.

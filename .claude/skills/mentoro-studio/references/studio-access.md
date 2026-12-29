@@ -4,7 +4,7 @@ How it is built: [STUDIO.md](../../../../docs/STUDIO.md). Who may do what: secti
 
 ## Status
 
-`draft` → submit → `review` → a person decides → `approved` or `rework` → a person publishes → `published`. Saving an entry in `review` or `approved` makes it a `draft` again. Changing a published entry leaves the public page as it is until the next publication. Guides, templates and examples only; terms and tools have no status and are public when saved.
+`draft` → submit → `review` → a person decides → `approved` or `rework` → a person publishes or plans → `published`. Saving an entry in `review` or `approved` makes it a `draft` again. Changing a published entry leaves the public page as it is until the next publication. Guides, templates and examples only; terms and tools have no status and are public when saved.
 
 ## The helper
 
@@ -13,6 +13,7 @@ How it is built: [STUDIO.md](../../../../docs/STUDIO.md). Who may do what: secti
 | Call | Does |
 |---|---|
 | `MentoroStudio.load({…})` | takes one language, printed by `draft.py js` |
+| `await MentoroStudio.account()` | who is signed in |
 | `await MentoroStudio.find(type, …words)` | entries of all authors the account may see, any status |
 | `await MentoroStudio.options(type)` | exact names of categories, tools, topics |
 | `await MentoroStudio.read(type, id, "de")` | what is stored |
