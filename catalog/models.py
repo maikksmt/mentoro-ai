@@ -5,6 +5,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import get_language, override
 from django.utils.translation import gettext_lazy as _
+from parler.fields import TranslatedField
 from parler.managers import TranslatableManager, TranslatableQuerySet
 from parler.models import TranslatableModel, TranslatedFields
 from taggit.managers import TaggableManager
@@ -28,6 +29,10 @@ class Category(TranslatableModel):
     #: With fewer tools the page of a category says no more than the tools do.
     MIN_TOOLS_FOR_SEARCH = 3
 
+    #: As with the tools below: a tool names its categories in every language.
+    name = TranslatedField(any_language=True)
+    slug = TranslatedField(any_language=True)
+    description = TranslatedField(any_language=True)
     translations = TranslatedFields(
         name=models.CharField(max_length=120),
         slug=models.SlugField(_("Slug"), max_length=220, unique=True),
@@ -92,7 +97,8 @@ class ToolQuerySet(TranslatableQuerySet):
     This deliberately covers ONLY temporal visibility. Tool's cross-language
     fallback (slug is a shared, non-translated field; PARLER_LANGUAGES has
     hide_untranslated=False, so an EN-only tool intentionally stays visible
-    on the German catalog) is a separate, unchanged layer - see
+    on the German catalog, and a DE-only tool on the English one) is a
+    separate, unchanged layer - see
     catalog/tests/test_language_fallback.py.
 
     Chainable, imposes no ordering, and does all filtering in SQL.
@@ -146,6 +152,11 @@ class Tool(TranslatableModel):
     )
     objects = ToolManager()
     ordering = ("id",)
+    #: Parler falls back to English only, and reading a text of a tool that has
+    #: none in English raises. Tools are shown in every language, so any text will do.
+    name = TranslatedField(any_language=True)
+    short_description = TranslatedField(any_language=True)
+    long_description = TranslatedField(any_language=True)
 
     class Meta:
         verbose_name = "Tool"

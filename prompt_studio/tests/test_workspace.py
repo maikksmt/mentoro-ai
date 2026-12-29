@@ -63,6 +63,21 @@ class PageTests(WorkspaceTestCase):
             with self.subTest(method=method):
                 self.assertEqual(getattr(self.client, method)(URL).status_code, 405)
 
+    def test_a_tool_with_a_german_name_only(self):
+        tool = Tool.objects.create(slug="nur-deutsch")
+        tool.create_translation("de", name="Nur Deutsch")
+        for language in ("en", "de"):
+            with self.subTest(language=language):
+                response = self.client.get(f"/{language}/prompt-studio/?tool=nur-deutsch")
+                self.assertContains(response, '<option value="Nur Deutsch">')
+                self.assertEqual(studio_data(response)["tool"], "Nur Deutsch")
+
+    def test_a_template_for_a_tool_with_a_german_name_only(self):
+        tool = Tool.objects.create(slug="nur-deutsch")
+        tool.create_translation("de", name="Nur Deutsch")
+        prompt = make_published("prompts", self.author, self.editor, languages=("en",), tools=[tool])
+        self.assertEqual(self.data(f"?template={prompt.slug}")["template"]["tool"], "Nur Deutsch")
+
     def test_no_field_of_the_page_belongs_to_a_form_that_would_send_it(self):
         page = html.fromstring(self.client.get(URL).content.decode())
         (studio,) = page.xpath("//*[@id='prompt-studio']")
