@@ -30,8 +30,6 @@ MIN_ENTRIES = 3
 RESERVED_IDS = frozenset(
     {
         "explained-terms",
-        "features-dialog-title",
-        "featuresmodal",
         "footer-categories-heading",
         "footer-explore-heading",
         "footer-legal-heading",

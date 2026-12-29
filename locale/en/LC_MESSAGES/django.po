@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 10:49+0100\n"
+"POT-Creation-Date: 2026-12-29 11:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1193,7 +1193,6 @@ msgstr ""
 #: templates/content/what-to-find.html:20
 #: templates/legal/privacy_policy.html:280
 #: templates/partials/_entry_cards.html:24 templates/partials/_nav_links.html:4
-#: templates/partials/features_open.html:47
 msgid "Prompt Studio"
 msgstr ""
 
@@ -3329,8 +3328,6 @@ msgid "Made with %(heart)s for coding"
 msgstr ""
 
 #: templates/base.html:293 templates/glossary/_explained_terms.html:8
-#: templates/partials/features_open.html:89
-#: templates/partials/features_open.html:94
 #: templates/studio/partials/dialogs.html:11
 #: templates/studio/partials/dialogs.html:18
 msgid "Close"
@@ -6631,150 +6628,12 @@ msgid ""
 "                        Github"
 msgstr ""
 
-#: templates/partials/author_info_card.html:40
-#: templates/partials/author_info_card.html:41
-msgid "View roadmap"
+#: templates/partials/author_info_card.html:39
+msgid "Suggest an idea"
 msgstr ""
 
 #: templates/partials/breadcrumbs.html:2
 msgid "Breadcrumbs"
-msgstr ""
-
-#: templates/partials/features_open.html:11
-msgid "Roadmap: what’s new and what’s next"
-msgstr ""
-
-#: templates/partials/features_open.html:13
-msgid ""
-"MentoroAI keeps growing. Here you can see what has arrived and what is "
-"planned."
-msgstr ""
-
-#: templates/partials/features_open.html:15
-msgid "As of December 2026"
-msgstr ""
-
-#: templates/partials/features_open.html:19
-msgid "New on MentoroAI"
-msgstr ""
-
-#: templates/partials/features_open.html:23
-msgid "Search results by topic"
-msgstr ""
-
-#: templates/partials/features_open.html:24
-msgid "Narrow results by category or tag as well, not only by type."
-msgstr ""
-
-#: templates/partials/features_open.html:27
-msgid "Terms explained in the text"
-msgstr ""
-
-#: templates/partials/features_open.html:28
-msgid "Look up a glossary term without leaving the page you are reading."
-msgstr ""
-
-#: templates/partials/features_open.html:31
-msgid "Subscribe to new content"
-msgstr ""
-
-#: templates/partials/features_open.html:32
-msgid ""
-"RSS and Atom feeds for new and updated guides, practical examples and "
-"prompts."
-msgstr ""
-
-#: templates/partials/features_open.html:35
-msgid "Your reading view"
-msgstr ""
-
-#: templates/partials/features_open.html:36
-msgid ""
-"Read long texts compact or with more space between lines and paragraphs."
-msgstr ""
-
-#: templates/partials/features_open.html:39
-msgid "Shorter loading times"
-msgstr ""
-
-#: templates/partials/features_open.html:40
-msgid "Images in texts come in the right size for your screen."
-msgstr ""
-
-#: templates/partials/features_open.html:43
-msgid "Help when you are offline"
-msgstr ""
-
-#: templates/partials/features_open.html:44
-msgid "A helpful page instead of an error message when the connection is gone."
-msgstr ""
-
-#: templates/partials/features_open.html:48
-msgid "Write, check and improve your own prompts, free and without an account."
-msgstr ""
-
-#: templates/partials/features_open.html:51
-msgid "The history of AI"
-msgstr ""
-
-#: templates/partials/features_open.html:52
-msgid ""
-"Eight chapters with a timeline, pictures and sources, from the 1930s to "
-"today."
-msgstr ""
-
-#: templates/partials/features_open.html:55
-msgid "A better AI glossary"
-msgstr ""
-
-#: templates/partials/features_open.html:56
-msgid ""
-"Search terms, browse by letter or topic and find related terms and further "
-"reading."
-msgstr ""
-
-#: templates/partials/features_open.html:59
-msgid "A search that understands more"
-msgstr ""
-
-#: templates/partials/features_open.html:60
-msgid ""
-"It copes with typing errors and parts of words, explains terms and narrows "
-"results by type."
-msgstr ""
-
-#: templates/partials/features_open.html:63
-msgid "A clearer design"
-msgstr ""
-
-#: templates/partials/features_open.html:64
-msgid ""
-"Easier to read on phone and computer, in light and dark, and easier to use "
-"with the keyboard."
-msgstr ""
-
-#: templates/partials/features_open.html:67
-msgid "MentoroAI Studio for authors"
-msgstr ""
-
-#: templates/partials/features_open.html:68
-msgid "Write, translate and submit content for review, all in one place."
-msgstr ""
-
-#: templates/partials/features_open.html:75
-msgid "Planned"
-msgstr ""
-
-#: templates/partials/features_open.html:78
-msgid "We are deciding what comes next. Your feedback helps us with it."
-msgstr ""
-
-#: templates/partials/features_open.html:85
-msgid "Suggest an idea"
-msgstr ""
-
-#: templates/partials/features_open.html:94
-msgid "Close modal"
 msgstr ""
 
 #: templates/partials/pagination.html:3
