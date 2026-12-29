@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 11:47+0100\n"
+"POT-Creation-Date: 2026-12-29 12:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1357,7 +1357,7 @@ msgstr ""
 msgid "Order of sections"
 msgstr ""
 
-#: studio/documents.py:126
+#: studio/documents.py:126 studio/entry_format.py:58
 #, python-format
 msgid "Section %(number)s"
 msgstr ""
@@ -1367,7 +1367,8 @@ msgstr ""
 msgid "%(section)s, link %(number)s"
 msgstr ""
 
-#: studio/documents.py:132
+#: studio/documents.py:132 studio/entry_import.py:259
+#: studio/entry_import.py:645
 msgid "Target"
 msgstr ""
 
@@ -1420,6 +1421,208 @@ msgstr ""
 
 #: studio/documents.py:191
 msgid "no longer available"
+msgstr ""
+
+#: studio/entry_format.py:60
+#, python-format
+msgid "Link %(number)s"
+msgstr ""
+
+#: studio/entry_format.py:91
+#, python-format
+msgid "“%(name)s” appears twice in the same place."
+msgstr ""
+
+#: studio/entry_format.py:92
+#, python-format
+msgid "This is not a valid JSON file: %(detail)s"
+msgstr ""
+
+#: studio/entry_format.py:120
+#, python-format
+msgid "line %(line)s, column %(column)s"
+msgstr ""
+
+#: studio/entry_format.py:121
+msgid "it cannot be read"
+msgstr ""
+
+#: studio/entry_format.py:130
+#, python-format
+msgid "Possible here: %(values)s."
+msgstr ""
+
+#: studio/entry_format.py:134
+#, python-format
+msgid "Expected here: %(types)s."
+msgstr ""
+
+#: studio/entry_format.py:139 studio/entry_import.py:305
+msgid "This is missing."
+msgstr ""
+
+#: studio/entry_format.py:144
+msgid "There is no such field here."
+msgstr ""
+
+#: studio/entry_format.py:147
+#, python-format
+msgid "At most %(number)s are possible."
+msgstr ""
+
+#: studio/entry_format.py:153
+#, python-format
+msgid "At most %(number)s characters are possible."
+msgstr ""
+
+#: studio/entry_format.py:155
+msgid "The text contains a character that cannot be stored."
+msgstr ""
+
+#: studio/entry_format.py:157
+msgid "This number is not possible."
+msgstr ""
+
+#: studio/entry_import.py:144
+#, python-format
+msgid ""
+"The file is meant for the account “%(expected)s”, but “%(actual)s” is signed "
+"in."
+msgstr ""
+
+#: studio/entry_import.py:196
+#, python-format
+msgid "There is no entry with the number %(number)s that you may change."
+msgstr ""
+
+#: studio/entry_import.py:200
+msgid "This entry is archived. Bring it back as a draft first."
+msgstr ""
+
+#: studio/entry_import.py:212
+msgid ""
+"Somebody has changed this entry since the file was made. Nothing was "
+"overwritten. Please export the current version and apply your changes to it."
+msgstr ""
+
+#: studio/entry_import.py:222
+msgid ""
+"This version is waiting for review. Changing it takes that back, so this "
+"needs your explicit consent."
+msgstr ""
+
+#: studio/entry_import.py:224
+msgid ""
+"This version is approved. Changing it takes that back, so this needs your "
+"explicit consent."
+msgstr ""
+
+#: studio/entry_import.py:227
+#, python-format
+msgid ""
+"It is planned for %(date)s and would not go online then without a new "
+"approval."
+msgstr ""
+
+#: studio/entry_import.py:246
+msgid "An example from a blueprint is still in the text."
+msgstr ""
+
+#: studio/entry_import.py:247
+msgid "An image has no description."
+msgstr ""
+
+#: studio/entry_import.py:259 templates/studio/content/editor.html:84
+msgid "Sections"
+msgstr ""
+
+#: studio/entry_import.py:268 studio/entry_import.py:274
+msgid "This kind of content has no such field."
+msgstr ""
+
+#: studio/entry_import.py:272
+msgid "Only guides have sections."
+msgstr ""
+
+#: studio/entry_import.py:276
+msgid ""
+"A change needs the state it is based on. Export the entry and use its token."
+msgstr ""
+
+#: studio/entry_import.py:279
+msgid "The number of the entry is missing."
+msgstr ""
+
+#: studio/entry_import.py:281
+msgid "A new entry has no stored parts yet."
+msgstr ""
+
+#: studio/entry_import.py:302
+msgid "This language is missing. A new entry needs both."
+msgstr ""
+
+#: studio/entry_import.py:318
+msgid "This language is missing."
+msgstr ""
+
+#: studio/entry_import.py:376
+msgid "An entry of somebody else that is not online"
+msgstr ""
+
+#: studio/entry_import.py:379
+msgid ""
+"There is already an entry with this title or web address. Nothing was saved."
+msgstr ""
+
+#: studio/entry_import.py:541
+#, python-format
+msgid "“%(tool)s” takes no prompts and cannot be assigned to a template."
+msgstr ""
+
+#: studio/entry_import.py:550
+msgid "A tag cannot be empty or contain quotation marks."
+msgstr ""
+
+#: studio/entry_import.py:568
+#, python-format
+msgid "“%(name)s” exists more than once. Use the number instead: %(numbers)s."
+msgstr ""
+
+#: studio/entry_import.py:571
+#, python-format
+msgid "“%(name)s” is not in the Studio."
+msgstr ""
+
+#: studio/entry_import.py:574
+#, python-format
+msgid "Similar: %(names)s."
+msgstr ""
+
+#: studio/entry_import.py:594
+msgid "section"
+msgstr ""
+
+#: studio/entry_import.py:598
+msgid "link"
+msgstr ""
+
+#: studio/entry_import.py:609
+#, python-format
+msgid "There is no %(noun)s with the number %(number)s in this entry."
+msgstr ""
+
+#: studio/entry_import.py:622
+#, python-format
+msgid ""
+"There is no %(noun)s with the number %(number)s in this entry, or it is "
+"named twice."
+msgstr ""
+
+#: studio/entry_import.py:625
+#, python-format
+msgid ""
+"The stored %(noun)s %(number)s (“%(title)s”) is not in the file. List it, or "
+"name it as one to remove."
 msgstr ""
 
 #: studio/forms/content.py:56
@@ -1831,7 +2034,7 @@ msgid "You cannot do this with this content."
 msgstr ""
 
 #: studio/messages.py:33 studio/views/content.py:435
-#: studio/views/reference.py:334 studio/views/revisions.py:123
+#: studio/views/reference.py:334 studio/views/revisions.py:124
 msgid ""
 "Something changed since you opened this page. Please check the current state "
 "and try again."
@@ -2013,7 +2216,7 @@ msgstr ""
 msgid "Saved."
 msgstr ""
 
-#: studio/views/content.py:239
+#: studio/views/content.py:239 studio/views/entry_import.py:77
 msgid "Nothing changed, everything is already saved."
 msgstr ""
 
@@ -2064,6 +2267,28 @@ msgstr ""
 
 #: studio/views/dashboard.py:74
 msgid "Feedback marked as read."
+msgstr ""
+
+#: studio/views/entry_import.py:50
+msgid "The file is too large. At most 1 MB is possible."
+msgstr ""
+
+#: studio/views/entry_import.py:62
+msgid "Please choose a file or paste its content."
+msgstr ""
+
+#: studio/views/entry_import.py:68
+msgid "This is not a text file in UTF-8."
+msgstr ""
+
+#: studio/views/entry_import.py:73
+msgid ""
+"This entry exists already, with exactly this content. Nothing was saved "
+"again."
+msgstr ""
+
+#: studio/views/entry_import.py:78
+msgid "Both languages are saved as a draft."
 msgstr ""
 
 #: studio/views/media.py:87
@@ -2274,32 +2499,36 @@ msgstr ""
 msgid "Created"
 msgstr ""
 
-#: studio/views/revisions.py:59
+#: studio/views/revisions.py:52
+msgid "Imported"
+msgstr ""
+
+#: studio/views/revisions.py:60
 msgid "Edited"
 msgstr ""
 
-#: studio/views/revisions.py:74
+#: studio/views/revisions.py:75
 msgid ""
 "Every saved version. Open one to read it, compare it with the current draft "
 "or restore it."
 msgstr ""
 
-#: studio/views/revisions.py:126
+#: studio/views/revisions.py:127
 msgid "The earlier version is your current draft now."
 msgstr ""
 
-#: studio/views/revisions.py:128
+#: studio/views/revisions.py:129
 msgid "This version is identical to the current draft."
 msgstr ""
 
-#: studio/views/revisions.py:149 templates/studio/content/editor.html:3
+#: studio/views/revisions.py:150 templates/studio/content/editor.html:3
 #: templates/studio/content/editor.html:17
 #: templates/studio/partials/content_row.html:4
 #: templates/studio/partials/review_row.html:4
 msgid "Untitled"
 msgstr ""
 
-#: studio/views/revisions.py:162
+#: studio/views/revisions.py:163
 msgid "Recovered as a draft."
 msgstr ""
 
@@ -6419,7 +6648,7 @@ msgid ""
 "code> takes the whole sitemap."
 msgstr ""
 
-#: templates/ops/seo_check.html:22
+#: templates/ops/seo_check.html:22 templates/studio/content/import.html:57
 msgid "Check"
 msgstr ""
 
@@ -7075,7 +7304,7 @@ msgstr ""
 
 #: templates/studio/base.html:26 templates/studio/base.html:41
 #: templates/studio/content/choose_type.html:3
-#: templates/studio/content/list.html:73
+#: templates/studio/content/import.html:6 templates/studio/content/list.html:73
 msgid "Create content"
 msgstr ""
 
@@ -7129,6 +7358,10 @@ msgstr ""
 
 #: templates/studio/content/choose_type.html:5
 msgid "What do you want to write?"
+msgstr ""
+
+#: templates/studio/content/choose_type.html:7
+msgid "Import a prepared entry"
 msgstr ""
 
 #: templates/studio/content/delete.html:3
@@ -7307,10 +7540,6 @@ msgid "There is no %(language)s version yet. It is created when you save."
 msgstr ""
 
 #: templates/studio/content/editor.html:84
-msgid "Sections"
-msgstr ""
-
-#: templates/studio/content/editor.html:84
 msgid "Open all"
 msgstr ""
 
@@ -7373,6 +7602,10 @@ msgstr ""
 msgid "Version history"
 msgstr ""
 
+#: templates/studio/content/editor.html:117
+msgid "Export as a file"
+msgstr ""
+
 #: templates/studio/content/history.html:9
 msgid "latest"
 msgstr ""
@@ -7381,6 +7614,99 @@ msgstr ""
 msgid ""
 "No versions have been recorded yet. The next time you save, the first one "
 "appears here."
+msgstr ""
+
+#: templates/studio/content/import.html:3
+#: templates/studio/content/import.html:6
+msgid "Import an entry"
+msgstr ""
+
+#: templates/studio/content/import.html:6
+msgid ""
+"Take over a prepared guide, prompt or practical example in German and "
+"English in one step. It is saved as a draft and goes through the review like "
+"everything else."
+msgstr ""
+
+#: templates/studio/content/import.html:12
+msgid "Nothing was saved. Please correct this first:"
+msgstr ""
+
+#: templates/studio/content/import.html:14
+msgid "Number"
+msgstr ""
+
+#: templates/studio/content/import.html:23
+msgid "Ready to save as a new entry"
+msgstr ""
+
+#: templates/studio/content/import.html:23
+msgid "Ready to save as a change"
+msgstr ""
+
+#: templates/studio/content/import.html:23
+msgid "This entry exists already"
+msgstr ""
+
+#: templates/studio/content/import.html:23
+msgid "Nothing to change"
+msgstr ""
+
+#: templates/studio/content/import.html:25
+#, python-format
+msgid "Author: %(name)s"
+msgstr ""
+
+#: templates/studio/content/import.html:26
+msgid "Its content is exactly the same. Importing it again would save nothing."
+msgstr ""
+
+#: templates/studio/content/import.html:27
+#, python-format
+msgid "New tags that do not exist yet: %(tags)s"
+msgstr ""
+
+#: templates/studio/content/import.html:28
+msgid "It can be saved, but not submitted yet."
+msgstr ""
+
+#: templates/studio/content/import.html:31
+msgid "Save as a draft"
+msgstr ""
+
+#: templates/studio/content/import.html:32
+msgid "Save and submit for review"
+msgstr ""
+
+#: templates/studio/content/import.html:38
+#, python-format
+msgid "Changes in %(language)s"
+msgstr ""
+
+#: templates/studio/content/import.html:45
+msgid "Take back the submission or approval"
+msgstr ""
+
+#: templates/studio/content/import.html:48
+msgid "File"
+msgstr ""
+
+#: templates/studio/content/import.html:50
+msgid ""
+"A JSON file with one entry, at most 1 MB. You get one from an existing entry "
+"under “Versions”."
+msgstr ""
+
+#: templates/studio/content/import.html:53
+msgid "Or paste the content"
+msgstr ""
+
+#: templates/studio/content/import.html:57
+msgid "Check again"
+msgstr ""
+
+#: templates/studio/content/import.html:58
+msgid "Checking saves nothing. You see the result first and then decide."
 msgstr ""
 
 #: templates/studio/content/item.html:11

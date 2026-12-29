@@ -49,6 +49,7 @@ _EVENTS = (
     ("deleted translation", gettext_lazy("Language version removed")),
     ("deleted", gettext_lazy("Deleted")),
     ("created", gettext_lazy("Created")),
+    ("imported", gettext_lazy("Imported")),
 )
 
 

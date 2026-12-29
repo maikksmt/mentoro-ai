@@ -4,4 +4,5 @@
 {% block content %}
 {% include "studio/partials/page_head.html" with heading=_("What do you want to write?") %}
 {% include "studio/partials/type_choice.html" %}
+<p class="mt-6"><a class="studio-side-link inline-flex" href="{% url 'studio:content_import' %}">{% heroicon_outline "arrow-up-tray" size=18 aria_hidden="true" %}{% trans "Import a prepared entry" %}</a></p>
 {% endblock %}

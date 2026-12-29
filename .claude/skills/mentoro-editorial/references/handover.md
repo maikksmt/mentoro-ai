@@ -46,7 +46,7 @@ slug: …
 | term | title, slug, topic, short | body (explanation) |
 | tool | title (name) | intro (short description), body (full description) |
 
-Further settings: guide `starter: yes` only by order. Tool `slug`, `vendor`, `website`, `pricing_model` (`free`, `subscription`, `payg`, `license`, `opensource`, `custom`, `other`), `free_tier: yes|no`, `prompt_input: yes|some|no` (takes prompts), `languages: de, en`. Leave out a setting that should stay as it is.
+Further settings: guide `starter: yes` or `no` only by order. Tool `slug`, `vendor`, `website`, `pricing_model` (`free`, `subscription`, `payg`, `license`, `opensource`, `custom`, `other`), `free_tier: yes|no`, `prompt_input: yes|some|no` (takes prompts), `languages: de, en`. Leave out a setting that should stay as it is.
 
 Slugs: lowercase ASCII, words with hyphens, ä as ae, different in German and English, four to seven words. An address that is online never changes.
 

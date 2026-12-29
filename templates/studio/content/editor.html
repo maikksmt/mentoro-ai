@@ -114,6 +114,7 @@
                             {% if row.has_unpublished_changes %}<li><a class="studio-side-link" href="{% url 'studio:content_changes' spec.key obj.pk %}">{% heroicon_outline "arrows-right-left" size=18 aria_hidden="true" %}{% trans "Compare draft and published version" %}</a></li>{% endif %}
                         {% endif %}
                         <li><a class="studio-side-link" href="{% url 'studio:content_history' spec.key obj.pk %}">{% heroicon_outline "clock" size=18 aria_hidden="true" %}{% trans "Version history" %}</a></li>
+                        <li><a class="studio-side-link" href="{% url 'studio:content_export' spec.key obj.pk %}">{% heroicon_outline "arrow-down-tray" size=18 aria_hidden="true" %}{% trans "Export as a file" %}</a></li>
                     </ul>
                 </section>
             {% endif %}

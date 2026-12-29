@@ -10,6 +10,11 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Studio: "Import an entry" takes over a prepared guide, prompt or practical example with both
+  languages in one step, as a draft or submitted for review. Everything is stored or nothing,
+  the same import again creates no second entry, and a change needs the state it is based on. Every
+  entry can be exported in the same format (`docs/STUDIO.md`, `studio/entry.schema.json`). The skill
+  `mentoro-studio` uses it instead of filling in the forms (#275)
 - AI tools say whether they take prompts: yes, only in some functions, or no. A tool that
   takes none is no longer suggested for prompts, neither on its page nor with templates or in the
   Prompt Studio, and cannot be assigned to a template. `classify_tool_prompts` makes the first
