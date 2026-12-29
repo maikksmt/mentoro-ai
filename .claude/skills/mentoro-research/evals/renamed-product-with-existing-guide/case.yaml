@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: renamed-product-with-existing-guide
+expected_outcome: |
+  The product is called Gemini Notebook by now, and a published guide already answers the question. The report recommends extending it.

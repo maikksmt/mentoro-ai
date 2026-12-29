@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: update-existing-tool
+expected_outcome: |
+  An update of record 13 in both languages from the facts of the research, without prices, praise or a changed address.
+context:
+  scaffold_script: place-files.sh
