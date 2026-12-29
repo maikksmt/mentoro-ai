@@ -53,6 +53,7 @@ const refusal = fs.readFileSync(path.join(files('batch-with-unreviewed-and-publi
 const packing = fs.readFileSync(path.join(files('continue-interrupted-transfer'), 'files/packliste/draft.md'), 'utf8');
 const taken = fs.readFileSync(path.join(files('address-is-taken'), 'files/haushaltsbuch/draft.md'), 'utf8');
 const term = fs.readFileSync(path.join(files('batch-with-unreviewed-and-public'), 'files/temperatur/draft.md'), 'utf8');
+const template = fs.readFileSync(path.join(files('existing-entry-is-not-duplicated'), 'files/vorlage/draft.md'), 'utf8');
 const named = (text, title, english) => {
     const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     let turn = 0;
@@ -97,6 +98,7 @@ type: tool
 record: 13
 categories: Dokumente & Wissen
 free_tier: yes
+prompt_input: no
 sources_checked: 2026-12-29
 ---
 @@ de
@@ -290,6 +292,10 @@ async function withStudio(browser) {
     await us.load('tool', tool);
     const updated = await us.run("MentoroStudio.savePublic({order: 'Aktualisiere den Eintrag LanguageTool im Katalog.'})");
     check('a tool is updated in its own entry', updated.ok && updated.complete && updated.ids[0] === 13, updated);
+    check('it takes no prompts now', (await us.run("MentoroStudio.read('tool', 13, 'de')")).text.prompt_input === 'no');
+    await us.load('unsuitable', named(template, 'Vorlage ohne passendes Tool', 'Template without a suitable tool').replace(/^tools:.*$/m, 'tools: LanguageTool'));
+    const unsuitable = await us.run('MentoroStudio.save()');
+    check('a template cannot be assigned to it', !unsuitable.ok && /LanguageTool/.test(unsuitable.reason), unsuitable);
 
     const author = await signIn(browser, 'mentoro-autor');
     await author.load('author', named(recipe, 'Vom Konto mit Autorenrolle', 'By the author account'));

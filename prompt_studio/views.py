@@ -13,12 +13,11 @@ from django.utils.translation import gettext as _
 from django.views.generic import TemplateView
 
 from catalog.models import Tool
-from core.live_structure import public_tools
 from core.seo import schema
 from core.seo.utils import absolute_url, get_og_image, localized_alternates
 from core.views import SeoMixin
 from prompts.models import Prompt
-from prompts.public import resolve_by_slug
+from prompts.public import recommended_tools, resolve_by_slug
 
 from .account import storage_of
 from .encryption import is_available
@@ -78,7 +77,7 @@ class PromptStudioView(SeoMixin, TemplateView):
         prompt = resolve_by_slug(Prompt.objects.visible_in_language(language), slug, language)
         if prompt is None:
             return None
-        tools = public_tools(prompt)
+        tools = recommended_tools(prompt)
         return {
             "title": prompt.display_title,
             "text": prompt_text(prompt.display_body),
@@ -104,9 +103,13 @@ class PromptStudioView(SeoMixin, TemplateView):
         tool_slug = self.request.GET.get("tool", "")
         tools = [
             {"slug": tool.slug, "name": tool.name}
-            for tool in Tool.objects.public().language(language).prefetch_related("translations")
+            for tool in Tool.objects.public().for_prompts().language(language).prefetch_related("translations")
         ]
         tools.sort(key=lambda tool: tool["name"].casefold())
+        without_prompts = (
+            bool(slug_re.match(tool_slug))
+            and Tool.objects.public().filter(slug=tool_slug, prompt_input="no").exists()
+        )
         template = self._template(template_slug, language) if template_slug else None
 
         title = _("Prompt Studio: create and improve prompts · MentoroAI")
@@ -146,6 +149,7 @@ class PromptStudioView(SeoMixin, TemplateView):
             "templateMissing": bool(template_slug) and template is None,
             "tool": next((tool["name"] for tool in tools if tool["slug"] == tool_slug), ""),
             "toolMissing": bool(tool_slug) and all(tool["slug"] != tool_slug for tool in tools),
+            "toolWithoutPrompts": without_prompts,
             "library": reverse("prompts:list"),
             "account": self._account(kwargs["stores_in_account"]),
         }

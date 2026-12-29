@@ -107,12 +107,17 @@ class ReferenceListView(ReferenceView):
                 "title": self.title,
                 "new_label": self.new_label,
                 "new_url": reverse(f"studio:{self.nav}_new"),
+                **self.filter_context(),
                 "entries": [self.entry(obj) for obj in page.object_list],
                 "page": page,
                 "q": query,
                 "rights": self.rights(),
             },
         )
+
+    def filter_context(self) -> dict:
+        """For a list that can be narrowed by more than the search."""
+        return {}
 
     def edit_url(self, obj) -> str:
         return reverse(f"studio:{self.nav}_edit", args=(obj.pk,))
@@ -293,6 +298,8 @@ class ReferenceVersionView(ReferenceObjectView):
         version = self.version(obj, version_id)
         version.event = event_label(version.revision.comment)
         payload, current = stored_payload(version), current_payload(obj)
+        # Not recorded means "unknown", and restoring leaves it alone.
+        current = {name: value for name, value in current.items() if name in payload}
         codes = [row["language_code"] for row in payload.get("translations", ())]
         language = preferred_language(codes, request.GET.get("content")) or CONTENT_LANGUAGES[0]
         document = build_reference_document(self.model, payload, language)
@@ -394,10 +401,26 @@ class ToolMixin:
 
 class ToolListView(ToolMixin, ReferenceListView):
     def queryset(self):
-        return super().queryset().order_by("-updated_at", "-pk")
+        tools = super().queryset().order_by("-updated_at", "-pk")
+        return tools.filter(prompt_input="") if self.only_unclassified else tools
+
+    @property
+    def only_unclassified(self) -> bool:
+        return self.request.GET.get("prompts") == "open"
+
+    def filter_context(self):
+        return {
+            "toggle": {
+                "name": "prompts", "value": "open", "active": self.only_unclassified,
+                "label": _("Only tools without a decision on prompts"),
+            },
+            "extra_query": "prompts=open&" if self.only_unclassified else "",
+        }
 
     def details(self, obj):
         details = [obj.vendor, obj.get_pricing_model_display()]
+        if obj.takes_no_prompts:
+            details.append(_("takes no prompts"))
         if obj.is_featured:
             details.append(_("on the homepage"))
         return [text for text in details if text]

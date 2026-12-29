@@ -262,6 +262,13 @@ ordinary content afterwards: no marker, no special element, no reference back.
 To add one: write the template with translated texts, add it to `BLUEPRINTS`,
 `make makemessages`, translate, `npm run build`. The tests check the rest.
 
+### AI tools and prompts
+
+"Takes prompts" at a tool decides whether it is suggested for prompts, see
+[`INFORMATION_ARCHITECTURE.md`](INFORMATION_ARCHITECTURE.md). The list of tools can be
+narrowed to those without a decision. Versions from before the field say nothing about it;
+restoring one keeps the current value.
+
 ## 5. Addresses
 
 All routes are in `studio/urls.py`. The former `/editorial/me/content/`,

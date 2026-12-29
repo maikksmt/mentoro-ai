@@ -7,7 +7,6 @@ from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django.views.generic import DetailView, ListView
 
-from core.live_structure import public_tools
 from core.seo import schema
 from core.seo.utils import (
     absolute_url,
@@ -20,7 +19,12 @@ from core.views import SeoMixin
 
 from .live_author import resolve_prompt_live_author_display_name
 from .models import Prompt
-from .public import prompts_for_tool, resolve_by_slug, tools_with_prompts
+from .public import (
+    prompts_for_tool,
+    recommended_tools,
+    resolve_by_slug,
+    tools_with_prompts,
+)
 
 
 class PromptListView(SeoMixin, ListView):
@@ -174,7 +178,7 @@ class PromptDetailView(SeoMixin, DetailView):
         # `Tool.objects.public()` query every other public surface uses is
         # applied here instead, in one JOIN, keeping the M2M's own ordering.
         # Membership is the published one, see core.live_structure.
-        ctx["tools"] = public_tools(obj)
+        ctx["tools"] = recommended_tools(obj)
 
         ctx.update(page_suggestions(obj, lang))
 

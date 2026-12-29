@@ -3,13 +3,13 @@
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
 {% if rights.add %}{% include "studio/partials/page_head.html" with heading=title action_url=new_url action_label=new_label %}{% else %}{% include "studio/partials/page_head.html" with heading=title %}{% endif %}
-<form method="get" role="search" class="studio-filters"><div class="grow min-w-[min(12rem,100%)]"><label class="studio-filter-label" for="q">{% trans "Search" %}</label><input id="q" type="search" name="q" value="{{ q }}" class="input w-full"></div><button class="btn">{% trans "Search" %}</button></form>
-<p class="text-sm text-base-content/70 mb-2" role="status">{% blocktrans count total=page.paginator.count %}{{ total }} entry{% plural %}{{ total }} entries{% endblocktrans %}{% if q %} · <a class="link" href="?">{% trans "Clear search" %}</a>{% endif %}</p>
+<form method="get" role="search" class="studio-filters"><div class="grow min-w-[min(12rem,100%)]"><label class="studio-filter-label" for="q">{% trans "Search" %}</label><input id="q" type="search" name="q" value="{{ q }}" class="input w-full"></div>{% if toggle %}<label class="flex items-center gap-2 min-h-10"><input type="checkbox" class="checkbox checkbox-sm checkbox-primary" name="{{ toggle.name }}" value="{{ toggle.value }}"{% if toggle.active %} checked{% endif %}>{{ toggle.label }}</label>{% endif %}<button class="btn">{% trans "Search" %}</button></form>
+<p class="text-sm text-base-content/70 mb-2" role="status">{% blocktrans count total=page.paginator.count %}{{ total }} entry{% plural %}{{ total }} entries{% endblocktrans %}{% if q or toggle.active %} · <a class="link" href="?">{% trans "Clear search" %}</a>{% endif %}</p>
 {% if entries %}
 <ul class="studio-list">{% for entry in entries %}
     <li class="studio-row"><div class="min-w-0 grow"><a class="studio-row-title" href="{{ entry.url }}">{{ entry.title }}</a>{% if entry.details %}<p class="studio-row-meta">{% for text in entry.details %}<span>{{ text }}</span>{% endfor %}</p>{% endif %}</div>
         <div class="studio-row-side">{% if entry.languages %}<span class="inline-flex gap-1">{% for code, exists in entry.languages %}<span class="studio-lang{% if not exists %} is-missing{% endif %}" title="{{ code|language_label }}: {% if exists %}{% trans "available" %}{% else %}{% trans "missing" %}{% endif %}"><span aria-hidden="true">{% if exists %}{{ code|upper }}{% else %}{% blocktrans with code=code|upper %}{{ code }} missing{% endblocktrans %}{% endif %}</span><span class="sr-only">{{ code|language_label }}: {% if exists %}{% trans "available" %}{% else %}{% trans "missing" %}{% endif %}</span></span>{% endfor %}</span>{% endif %}{% if entry.badge %}<span class="badge badge-soft badge-warning">{{ entry.badge }}</span>{% endif %}</div></li>
 {% endfor %}</ul>
 {% include "studio/partials/pagination.html" %}
-{% else %}<p class="studio-empty">{% if q %}{% trans "Nothing matches your search." %}{% else %}{% trans "Nothing here yet" %}{% endif %}</p>{% endif %}
+{% else %}<p class="studio-empty">{% if q or toggle.active %}{% trans "Nothing matches your search." %}{% else %}{% trans "Nothing here yet" %}{% endif %}</p>{% endif %}
 {% endblock %}

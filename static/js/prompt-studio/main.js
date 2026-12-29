@@ -603,6 +603,7 @@ async function start() {
     show(next);
 
     if (data.templateMissing) say(gettext('This template is not available. You can start with an empty prompt.'), { problem: true });
+    else if (data.toolWithoutPrompts) say(gettext('This tool takes no prompts. You can write a prompt for another tool.'), { problem: true });
     else if (data.toolMissing) say(gettext('This tool is not in the catalogue. The prompt stays independent of a tool.'), { problem: true });
     else if (data.template) say(fill(gettext('Copy of "{title}". The published template stays unchanged.'), { title: data.template.title }));
 
