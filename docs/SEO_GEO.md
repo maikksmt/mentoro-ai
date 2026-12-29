@@ -54,6 +54,17 @@ what is online in that language, under the published address, also while a new v
 edited (`live_i18n`). `lastmod` is the date of the published version, or missing when there
 is none; it is never "now".
 
+### Feeds
+
+`/de/feed/` and `/en/feed/` each hold `rss.xml` and `atom.xml` with the same 30 latest
+publications and changes (`core/feeds.py`): guides, practical examples and prompt templates that are
+online in that language, from the published snapshot. The date is the one of the publication, so
+drafts and technical changes move nothing. Publishing again moves an entry to the top, in every
+language it is online in. The identifier never changes, not even with the address, so a
+reader updates the entry instead of showing it twice; RSS carries the date of the change as
+`atom:updated`. Tools and glossary terms are left out: they have no publication step. Answers are checked by their
+content each time (`no-cache` with an `ETag`), so withdrawn content is gone at once.
+
 ### Structured data
 
 `core/seo/schema.py` holds the shared parts. `Organization` and `WebSite` have fixed

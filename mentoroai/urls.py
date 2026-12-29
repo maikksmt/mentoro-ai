@@ -13,6 +13,7 @@ from accounts.views import AccountDashboardView
 from content.views.about import AboutView
 from content.views.seo_check import seo_check_view
 from content.views.what_to_find import WhatToFindView
+from core.feeds import LatestContentAtom, LatestContentRss
 from core.sitemaps import (
     AiHistorySitemap,
     GlossaryIndexSitemap,
@@ -91,6 +92,8 @@ urlpatterns += i18n_patterns(
     # path("api/", include("api.urls")),
     path("legal/", include("content.urls_legal")),
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="sitemap", ),
+    path("feed/rss.xml", LatestContentRss(), name="feed-rss"),
+    path("feed/atom.xml", LatestContentAtom(), name="feed-atom"),
 )
 
 if "rosetta" in settings.INSTALLED_APPS:

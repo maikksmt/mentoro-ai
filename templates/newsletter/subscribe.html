@@ -24,6 +24,10 @@
         </form>
 
         <p class="mt-6">
+            {% url 'feed-rss' as rss_url %}{% url 'feed-atom' as atom_url %}
+            {% blocktrans %}Prefer a feed reader? Add <a href="{{ rss_url }}" class="link">RSS</a> or <a href="{{ atom_url }}" class="link">Atom</a> there to see new and updated content, without an e-mail address.{% endblocktrans %}
+        </p>
+        <p class="mt-4">
             <a href="{% url 'newsletter:unsubscribe' %}" class="link">{% trans "Unsubscribe from newsletter" %}</a>
         </p>
     </div>

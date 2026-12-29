@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 02:51+0100\n"
+"POT-Creation-Date: 2026-12-29 03:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -205,7 +205,7 @@ msgid ""
 msgstr ""
 
 #: catalog/views.py:108 catalog/views.py:227 search/presentation.py:30
-#: search/templates/search/results.html:61 templates/base.html:188
+#: search/templates/search/results.html:61 templates/base.html:192
 #: templates/content/what-to-find.html:22
 #: templates/partials/_editorial_card.html:45
 #: templates/partials/_entry_cards.html:35 templates/partials/_nav_links.html:5
@@ -392,7 +392,7 @@ msgid ""
 "and AI agents, with a timeline, historical pictures, diagrams and sources."
 msgstr ""
 
-#: content/views/ai_history.py:70 templates/base.html:191
+#: content/views/ai_history.py:70 templates/base.html:195
 #: templates/glossary/glossary_detail.html:43
 msgid "History of AI"
 msgstr ""
@@ -485,7 +485,7 @@ msgid ""
 "trademarks for MentoroAI."
 msgstr ""
 
-#: content/views/what_to_find.py:18 templates/base.html:218
+#: content/views/what_to_find.py:18 templates/base.html:222
 #: templates/partials/_entry_cards.html:8
 msgid "What can I find on MentoroAI?"
 msgstr ""
@@ -494,6 +494,29 @@ msgstr ""
 msgid ""
 "Glossary, guides, Prompt Studio, practical examples and tools: what each "
 "area of MentoroAI is for and which one answers your question."
+msgstr ""
+
+#: core/feeds.py:57 guides/models.py:99 search/presentation.py:31
+#: studio/content_types.py:39 studio/views/content.py:467
+#: templates/glossary/glossary_detail.html:41
+#: templates/partials/_editorial_card.html:7
+msgid "Guide"
+msgstr ""
+
+#: core/feeds.py:57
+msgid "Practical example"
+msgstr ""
+
+#: core/feeds.py:58
+msgid "Prompt template"
+msgstr ""
+
+#: core/feeds.py:103 templates/base.html:42 templates/base.html:43
+msgid "MentoroAI – new and updated content"
+msgstr ""
+
+#: core/feeds.py:106
+msgid "Guides, practical examples and prompt templates on MentoroAI."
 msgstr ""
 
 #: core/models/notifications.py:23
@@ -706,94 +729,94 @@ msgstr ""
 msgid "Key takeaway"
 msgstr ""
 
-#: core/seo/audit.py:132
+#: core/seo/audit.py:133
 #, python-format
 msgid "HTTP %(status)s instead of 200"
 msgstr ""
 
-#: core/seo/audit.py:147 core/seo/audit.py:157 core/seo/audit.py:170
-#: core/seo/audit.py:177 core/seo/audit.py:236
+#: core/seo/audit.py:148 core/seo/audit.py:158 core/seo/audit.py:171
+#: core/seo/audit.py:178 core/seo/audit.py:237
 msgid "is missing"
 msgstr ""
 
-#: core/seo/audit.py:151
+#: core/seo/audit.py:152
 #, python-format
 msgid "says little (%(count)d characters)"
 msgstr ""
 
-#: core/seo/audit.py:153 core/seo/audit.py:161
+#: core/seo/audit.py:154 core/seo/audit.py:162
 #, python-format
 msgid "may be cut off (%(count)d characters)"
 msgstr ""
 
-#: core/seo/audit.py:165
+#: core/seo/audit.py:166
 #, python-format
 msgid "%(count)d main headings instead of one"
 msgstr ""
 
-#: core/seo/audit.py:172 core/seo/audit.py:181
+#: core/seo/audit.py:173 core/seo/audit.py:182
 msgid "is no complete address"
 msgstr ""
 
-#: core/seo/audit.py:185 core/seo/audit.py:212
+#: core/seo/audit.py:186 core/seo/audit.py:213
 msgid "points to another website"
 msgstr ""
 
-#: core/seo/audit.py:188
+#: core/seo/audit.py:189
 #, python-format
 msgid "names another page: %(path)s"
 msgstr ""
 
-#: core/seo/audit.py:195
+#: core/seo/audit.py:196
 #, python-format
 msgid "The page says “%(found)s”, the address “%(expected)s”."
 msgstr ""
 
-#: core/seo/audit.py:203
+#: core/seo/audit.py:204
 msgid "names neither German nor English"
 msgstr ""
 
-#: core/seo/audit.py:206
+#: core/seo/audit.py:207
 msgid "x-default is missing"
 msgstr ""
 
-#: core/seo/audit.py:208
+#: core/seo/audit.py:209
 msgid "does not name the page itself"
 msgstr ""
 
-#: core/seo/audit.py:216 core/seo/audit.py:282
+#: core/seo/audit.py:217 core/seo/audit.py:283
 #, python-format
 msgid "%(path)s answers %(status)s"
 msgstr ""
 
-#: core/seo/audit.py:218
+#: core/seo/audit.py:219
 #, python-format
 msgid "%(path)s does not point back"
 msgstr ""
 
-#: core/seo/audit.py:227
+#: core/seo/audit.py:228
 msgid "is no valid JSON"
 msgstr ""
 
-#: core/seo/audit.py:233
+#: core/seo/audit.py:234
 #, python-format
 msgid "describes another address: %(url)s"
 msgstr ""
 
-#: core/seo/audit.py:241
+#: core/seo/audit.py:242
 msgid "lists the page although it is not to be indexed"
 msgstr ""
 
-#: core/seo/audit.py:243
+#: core/seo/audit.py:244
 msgid "does not list the page"
 msgstr ""
 
-#: core/seo/audit.py:245
+#: core/seo/audit.py:246
 #, python-format
 msgid "The page is not to be indexed (%(value)s)."
 msgstr ""
 
-#: core/seo/audit.py:262
+#: core/seo/audit.py:263
 #, python-format
 msgid "is the same as on %(path)s"
 msgstr ""
@@ -879,16 +902,10 @@ msgstr ""
 msgid "Shown first in the guide list and used as the homepage starter CTA."
 msgstr ""
 
-#: guides/models.py:99 search/presentation.py:31 studio/content_types.py:39
-#: studio/views/content.py:467 templates/glossary/glossary_detail.html:41
-#: templates/partials/_editorial_card.html:7
-msgid "Guide"
-msgstr ""
-
 #: guides/models.py:100 guides/presentation.py:268 guides/views.py:109
 #: guides/views.py:197 search/presentation.py:31
 #: search/templates/search/results.html:59 studio/content_types.py:40
-#: templates/base.html:186 templates/content/ai_history/page.html:69
+#: templates/base.html:190 templates/content/ai_history/page.html:69
 #: templates/content/what-to-find.html:19 templates/guides/guide_list.html:6
 #: templates/partials/_entry_cards.html:13 templates/partials/_nav_links.html:3
 #: templates/studio/base.html:55
@@ -945,7 +962,7 @@ msgstr ""
 msgid "Reason (optional)"
 msgstr ""
 
-#: newsletter/views.py:25 templates/base.html:239
+#: newsletter/views.py:25 templates/base.html:243
 msgid "Newsletter"
 msgstr ""
 
@@ -1054,7 +1071,7 @@ msgid "Practical Example"
 msgstr ""
 
 #: search/presentation.py:34 search/templates/search/results.html:62
-#: studio/content_types.py:62 templates/base.html:189
+#: studio/content_types.py:62 templates/base.html:193
 #: templates/content/what-to-find.html:21
 #: templates/partials/_entry_cards.html:46 templates/partials/_nav_links.html:6
 #: templates/studio/base.html:57 templates/usecases/list.html:7
@@ -1079,7 +1096,6 @@ msgid "Search the glossary"
 msgstr ""
 
 #: search/templates/search/_topic_filter.html:9
-#: search/templates/search/_topic_filter.html:18
 #: templates/glossary/glossary_list.html:25 templates/partials/_topics.html:5
 msgid "All topics"
 msgstr ""
@@ -1093,7 +1109,7 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
-#: search/templates/search/_topic_filter.html:19
+#: search/templates/search/_topic_filter.html:18
 #: templates/catalog/tool_list.html:49
 msgid "Reset filters"
 msgstr ""
@@ -1114,7 +1130,7 @@ msgid "What are you looking for?"
 msgstr ""
 
 #: search/templates/search/results.html:23 templates/404.html:27
-#: templates/base.html:138 templates/catalog/tool_list.html:11
+#: templates/base.html:142 templates/catalog/tool_list.html:11
 #: templates/catalog/tool_list.html:44 templates/content/home.html:22
 #: templates/glossary/glossary_list.html:29
 #: templates/studio/content/list.html:14 templates/studio/media/library.html:9
@@ -1159,7 +1175,7 @@ msgstr ""
 msgid "Or browse a section"
 msgstr ""
 
-#: search/templates/search/results.html:60 templates/base.html:187
+#: search/templates/search/results.html:60 templates/base.html:191
 #: templates/content/ai_history/page.html:69
 #: templates/content/what-to-find.html:20
 #: templates/legal/privacy_policy.html:279
@@ -1169,7 +1185,7 @@ msgid "Prompt Studio"
 msgstr ""
 
 #: search/templates/search/results.html:63 studio/views/reference.py:516
-#: templates/base.html:190 templates/content/ai_history/page.html:69
+#: templates/base.html:194 templates/content/ai_history/page.html:69
 #: templates/content/what-to-find.html:18
 #: templates/partials/_entry_cards.html:57 templates/partials/_nav_links.html:7
 #: templates/studio/base.html:67
@@ -3149,80 +3165,88 @@ msgstr ""
 msgid "Scrollable content"
 msgstr ""
 
-#: templates/base.html:95 templates/studio/base.html:18
+#: templates/base.html:99 templates/studio/base.html:18
 msgid "Skip to main content"
 msgstr ""
 
-#: templates/base.html:104
+#: templates/base.html:108
 msgid "Mobile menu"
 msgstr ""
 
-#: templates/base.html:113
+#: templates/base.html:117
 msgid "Light colours"
 msgstr ""
 
-#: templates/base.html:122
+#: templates/base.html:126
 msgid "Main navigation"
 msgstr ""
 
-#: templates/base.html:147
+#: templates/base.html:151
 msgid "Toggle theme"
 msgstr ""
 
-#: templates/base.html:167
+#: templates/base.html:171
 msgid "Preview of the saved draft. Visitors cannot see this page."
 msgstr ""
 
-#: templates/base.html:168
+#: templates/base.html:172
 msgid "Back to the editor"
 msgstr ""
 
-#: templates/base.html:184
+#: templates/base.html:188
 msgid "Explore"
 msgstr ""
 
-#: templates/base.html:198
+#: templates/base.html:202
 msgid "Browse categories"
 msgstr ""
 
-#: templates/base.html:209 templates/partials/_editorial_card.html:18
+#: templates/base.html:213 templates/partials/_editorial_card.html:18
 msgid "Start here"
 msgstr ""
 
-#: templates/base.html:219 templates/content/about.html:7
+#: templates/base.html:223 templates/content/about.html:7
 msgid "About MentoroAI"
 msgstr ""
 
-#: templates/base.html:225
+#: templates/base.html:229
 msgid "Legal"
 msgstr ""
 
-#: templates/base.html:227
+#: templates/base.html:231
 msgid "Legal notice"
 msgstr ""
 
-#: templates/base.html:228 templates/base.html:252
+#: templates/base.html:232 templates/base.html:258
 #: templates/prompt_studio/workspace.html:111
 msgid "Privacy policy"
 msgstr ""
 
-#: templates/base.html:230
+#: templates/base.html:234
 msgid "Cookie-Settings"
 msgstr ""
 
-#: templates/base.html:231 templates/legal/terms_of_use.html:6
+#: templates/base.html:235 templates/legal/terms_of_use.html:6
 msgid "Terms of Use"
 msgstr ""
 
-#: templates/base.html:232 templates/partials/_seo_meta.html:25
+#: templates/base.html:236 templates/partials/_seo_meta.html:25
 msgid "Copyright"
 msgstr ""
 
-#: templates/base.html:242
-msgid "MentoroAI on GitHub"
+#: templates/base.html:244
+msgid "RSS feed"
+msgstr ""
+
+#: templates/base.html:245
+msgid "Atom feed"
 msgstr ""
 
 #: templates/base.html:248
+msgid "MentoroAI on GitHub"
+msgstr ""
+
+#: templates/base.html:254
 msgid ""
 "\n"
 "                    We only use your data to run MentoroAI and improve our "
@@ -3230,12 +3254,12 @@ msgid ""
 "                "
 msgstr ""
 
-#: templates/base.html:258
+#: templates/base.html:264
 #, python-format
 msgid "Made with %(heart)s for coding"
 msgstr ""
 
-#: templates/base.html:277 templates/partials/features_open.html:91
+#: templates/base.html:283 templates/partials/features_open.html:91
 #: templates/partials/features_open.html:96
 #: templates/studio/partials/dialogs.html:11
 #: templates/studio/partials/dialogs.html:18
@@ -6089,7 +6113,15 @@ msgstr ""
 msgid "Subscribe"
 msgstr ""
 
-#: templates/newsletter/subscribe.html:27
+#: templates/newsletter/subscribe.html:28
+#, python-format
+msgid ""
+"Prefer a feed reader? Add <a href=\"%(rss_url)s\" class=\"link\">RSS</a> or "
+"<a href=\"%(atom_url)s\" class=\"link\">Atom</a> there to see new and "
+"updated content, without an e-mail address."
+msgstr ""
+
+#: templates/newsletter/subscribe.html:31
 #: templates/newsletter/unsubscribe_confirm.html:9
 msgid "Unsubscribe from newsletter"
 msgstr ""
