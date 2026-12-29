@@ -15,8 +15,6 @@ untouched.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from functools import reduce
-from operator import add
 
 from django.contrib.postgres.aggregates import JSONBAgg, StringAgg
 from django.contrib.postgres.search import SearchVector
@@ -26,7 +24,7 @@ from django.db.models.functions import Coalesce, JSONObject
 from catalog.models import CategoryTranslation, Tool, ToolTranslation
 from catalog.projections import project_public_tool
 from search.adapters.published import topics_in
-from search.fts import SearchTerms, require_postgresql, resolve_search_config
+from search.fts import Score, SearchTerms, require_postgresql, resolve_search_config
 from search.query import NormalizedSearchQuery
 from search.ranking import sort_search_results
 from search.result_types import (
@@ -48,7 +46,7 @@ _BODY_SOURCE = "long_description"
 class ToolSearchField:
     """One searchable source of a tool."""
 
-    #: Identifier used for the per-field rank alias and the value lookup.
+    #: Identifier used for the value lookup.
     key: str
     #: ORM path usable inside SearchVector, relative to ToolTranslation.
     sql_source: str
@@ -139,47 +137,46 @@ class ToolSearchAdapter:
         config = resolve_search_config(language_code)
         require_postgresql()
         terms = SearchTerms(query, config=config)
-        vectors = {
-            field: SearchVector(field.sql_source, config=config, weight=field.weight)
-            for field in TOOL_SEARCH_FIELDS
-        }
-        whole = reduce(add, vectors.values())
+        category_names = Coalesce(
+            _category_names_subquery(language_code), Value(""), output_field=TextField()
+        )
 
         # Querying the translation rows binds the language in the base table
         # and yields exactly one row per tool, so no distinct() is needed and
         # no parler fallback can reach the vector. Visibility stays with
         # Tool.objects.public().
+        public = ToolTranslation.objects.filter(
+            language_code=language_code,
+            master_id__in=Tool.objects.public().values("pk"),
+        )
+        scores = terms.score(
+            public,
+            title=F("name"),
+            vectors=[
+                SearchVector(
+                    category_names if field.key == CATEGORY_NAMES else field.sql_source,
+                    config=config,
+                    weight=field.weight,
+                )
+                for field in TOOL_SEARCH_FIELDS
+            ],
+        )
+        if not scores:
+            return ()
         rows = (
-            ToolTranslation.objects.filter(
-                language_code=language_code,
-                master_id__in=Tool.objects.public().values("pk"),
-            )
+            public.filter(pk__in=scores)
             .select_related("master")
             .annotate(
-                **{
-                    CATEGORY_NAMES: Coalesce(
-                        _category_names_subquery(language_code),
-                        Value(""),
-                        output_field=TextField(),
-                    )
-                }
+                found_topics=_categories_subquery(
+                    language_code,
+                    JSONBAgg(JSONObject(key="slug", name="name"), ordering="name"),
+                ),
+                **{CATEGORY_NAMES: category_names},
             )
-        )
-
-        rows = terms.filter(rows, vector=whole, title=F("name")).annotate(
-            rank=terms.rank(whole),
-            found_topics=_categories_subquery(
-                language_code,
-                JSONBAgg(JSONObject(key="slug", name="name"), ordering="name"),
-            ),
-            **{
-                f"rank_{field.key}": terms.field_rank(vectors[field])
-                for field in TOOL_SEARCH_FIELDS
-            },
         )
 
         results = [
-            self._to_result(row, query=query, language_code=language_code)
+            self._to_result(row, score=scores[row.pk], query=query, language_code=language_code)
             for row in rows
         ]
         return sort_search_results(results, query=query)
@@ -188,11 +185,12 @@ class ToolSearchAdapter:
         self,
         row: ToolTranslation,
         *,
+        score: Score,
         query: NormalizedSearchQuery,
         language_code: str,
     ) -> SearchResult:
         projection = project_public_tool(row, language_code=language_code)
-        winner = self._strongest_field(row)
+        winner = self._strongest_field(score)
         return SearchResult(
             kind=self.kind,
             object_id=projection.object_id,
@@ -204,13 +202,13 @@ class ToolSearchAdapter:
             language_code=language_code,
             published_at=projection.published_at,
             updated_at=projection.updated_at,
-            rank=row.rank,
+            rank=score.rank,
             matched_field=winner.matched_field,
             topics=topics_in(row.found_topics, SearchFacet.CATEGORY),
         )
 
     @staticmethod
-    def _strongest_field(row: ToolTranslation) -> ToolSearchField:
+    def _strongest_field(score: Score) -> ToolSearchField:
         """
         The field that contributed most to the match.
 
@@ -219,9 +217,7 @@ class ToolSearchAdapter:
         declaration order - name, short description, long description, vendor,
         categories - because max() keeps the first maximum.
         """
-        return max(
-            TOOL_SEARCH_FIELDS, key=lambda field: getattr(row, f"rank_{field.key}")
-        )
+        return max(zip(TOOL_SEARCH_FIELDS, score.fields, strict=True), key=lambda pair: pair[1])[0]
 
     @staticmethod
     def _snippet_source(row: ToolTranslation, winner: ToolSearchField) -> str:

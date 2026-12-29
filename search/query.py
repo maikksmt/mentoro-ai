@@ -22,6 +22,10 @@ class SearchQueryIssue(StrEnum):
     TOO_LONG = "too_long"
 
 
+#: Category Cc without the characters that separate words.
+_CONTROLS = re.compile(r"[\x00-\x08\x0e-\x1b\x7f-\x84\x86-\x9f]")
+
+
 def normalize_text(text: str) -> str:
     """
     Applies the shared text normalization used for queries, title comparison
@@ -33,12 +37,7 @@ def normalize_text(text: str) -> str:
     dropped outright.
     """
     normalized = unicodedata.normalize("NFKC", text)
-    without_controls = "".join(
-        char
-        for char in normalized
-        if char.isspace() or unicodedata.category(char) != "Cc"
-    )
-    return " ".join(without_controls.split())
+    return " ".join(_CONTROLS.sub("", normalized).split())
 
 
 #: "-word": without this word.

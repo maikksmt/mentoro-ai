@@ -191,13 +191,13 @@ class CostTests(GlossaryTestCase):
             own = [query for query in captured if "glossary_glossaryterm" in query["sql"]]
             self.assertEqual(len(own), self.expected)
 
-        for self.expected, params in ((2, {}), (2, {"letter": "T"}), (2, {"category": "technik"}), (4, {"q": "token"})):
+        for self.expected, params in ((2, {}), (2, {"letter": "T"}), (2, {"category": "technik"}), (5, {"q": "token"})):
             with self.subTest(params=params, terms="few"):
                 queries(**params)
         GlossaryTerm.objects.bulk_create(
             GlossaryTerm(term=f"Token {n}", slug=f"token-{n}", short_definition="d", language="de") for n in range(300)
         )
-        for self.expected, params in ((2, {}), (3, {"q": "token"})):
+        for self.expected, params in ((2, {}), (4, {"q": "token"})):
             with self.subTest(params=params, terms="many"):
                 queries(**params)
 

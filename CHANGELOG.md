@@ -140,6 +140,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- the search answers several times faster, with the same results in the same order: published
+  snapshots are unpacked once per entry instead of once per tool and category, and each text is
+  broken into words once per search instead of up to five times. No migration
 - history of AI: six passages that stayed too close to the wording of their source are written anew
   or marked as a quotation, in German and English
 - Prompt Studio: one field for the AI tool instead of tool, agent and model. The tool

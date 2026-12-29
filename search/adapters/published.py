@@ -13,7 +13,7 @@ expression here follows the rule of the public page it belongs to:
 
 Written as SQL because the snapshots have to be taken apart and compared with
 the tools inside the database: this way everything stays part of the adapter's
-one query, and nothing is loaded per result. The statements are constants;
+two queries, and nothing is loaded per result. The statements are constants;
 every value is passed as a parameter. Each yields a JSON array of texts.
 """
 from __future__ import annotations
@@ -60,12 +60,17 @@ _PROMPT_TAGS = """
     ) END
 """
 
+# ``published`` takes the list out of the snapshot once. A snapshot is large and
+# stored compressed: read inside the condition, it would be unpacked again for
+# every category or tool there is, which took most of the time of a search.
+# OFFSET 0 keeps PostgreSQL from moving it back there. ``ids`` is NULL exactly
+# when the snapshot has no such list.
 _CATEGORIES = """(
     SELECT jsonb_agg({value} ORDER BY name.name)
-    FROM catalog_category_translation AS name
+    FROM (SELECT {table}.live_structure -> 'categories' AS ids OFFSET 0) AS published
+    CROSS JOIN catalog_category_translation AS name
     WHERE name.language_code = %s AND CASE
-        WHEN {table}.live_structure ? 'categories'
-        THEN {table}.live_structure -> 'categories' @> to_jsonb(name.master_id)
+        WHEN published.ids IS NOT NULL THEN published.ids @> to_jsonb(name.master_id)
         ELSE EXISTS (
             SELECT 1 FROM {table}_categories AS link
             WHERE link.{own}_id = {table}.id AND link.category_id = name.master_id
@@ -83,11 +88,11 @@ _CATEGORY_TOPICS_BY_MODEL: dict[type[Model], str] = {
 # The same statement for the three types that link tools directly.
 _LINKED_TOOLS = """(
     SELECT jsonb_agg(name.name ORDER BY name.name)
-    FROM catalog_tool_translation AS name
+    FROM (SELECT {table}.live_structure -> 'tools' AS ids OFFSET 0) AS published
+    CROSS JOIN catalog_tool_translation AS name
     JOIN catalog_tool AS tool ON tool.id = name.master_id
     WHERE name.language_code = %s AND tool.published_at <= %s AND CASE
-        WHEN {table}.live_structure ? 'tools'
-        THEN {table}.live_structure -> 'tools' @> to_jsonb(tool.id)
+        WHEN published.ids IS NOT NULL THEN published.ids @> to_jsonb(tool.id)
         ELSE EXISTS (
             SELECT 1 FROM {table}_tools AS link
             WHERE link.{own}_id = {table}.id AND link.tool_id = tool.id

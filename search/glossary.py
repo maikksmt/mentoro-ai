@@ -17,7 +17,7 @@ from dataclasses import dataclass, replace
 from urllib.parse import urlencode
 
 from django.contrib.postgres.search import SearchVector
-from django.db.models import F, Q
+from django.db.models import F
 from django.urls import reverse
 from django.utils.translation import override
 
@@ -103,30 +103,26 @@ def find_terms(
     config = resolve_search_config(language_code)
     require_postgresql()
     terms = SearchTerms(query, config=config)
-    vector = (
-        SearchVector("term", config=config, weight="A")
-        + SearchVector("short_definition", config=config, weight="B")
-        # PostgreSQL recognizes HTML tags and leaves them out, attributes included.
-        + SearchVector("long_definition", config=config, weight="C")
-    )
+    # PostgreSQL recognizes HTML tags and leaves them out, attributes included.
+    weights = {"term": "A", "short_definition": "B", "long_definition": "C"}
     if browsing:
-        vector += SearchVector("category", config=config, weight="D")
-    rows = GlossaryTerm.objects.filter(language=language_code)
-    if browsing and len(query.joined) == 2 and terms.lenient is not None:
-        # Too short for the full-text search, which would find nothing between
-        # the first letter and the third.
-        rows = rows.annotate(search_vector=vector).filter(
-            Q(search_vector=terms.either) | Q(term__iregex=rf"\m{query.joined}")
-        )
-    else:
-        rows = terms.filter(rows, vector=vector, title=F("term"))
-    rows = rows.annotate(rank=terms.rank(vector)).order_by().values_list(
-        "pk", "term", "slug", "short_definition", "category", "rank"
+        weights["category"] = "D"
+    scores = terms.score(
+        GlossaryTerm.objects.filter(language=language_code),
+        title=F("term"),
+        vectors=[SearchVector(field, config=config, weight=weight) for field, weight in weights.items()],
+        short_beginnings=browsing,
+    )
+    if not scores:
+        return []
+    rows = GlossaryTerm.objects.filter(pk__in=scores).order_by().values_list(
+        "pk", "term", "slug", "short_definition", "category"
     )
 
     plain = replace(query, value=fold(query.value))
     found = []
-    for pk, term, slug, definition, category, rank in rows:
+    for pk, term, slug, definition, category in rows:
+        rank = scores[pk].rank
         name = fold(term)
         is_named = _is_named(name, plain)
         # Letters inside a longer word are no match: "nation" in "Halluzination".
