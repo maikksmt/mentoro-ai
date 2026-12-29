@@ -1,9 +1,10 @@
-# Social Media Studio: baseline, architecture and roadmap
+# Rebranding and Social Media Studio: baseline, architecture and roadmap
 
 Written in phase 0, before any implementation. Nothing described here exists
-yet, and every phase starts only after the owner has approved it. The owner has
-confirmed the hybrid operation and asked for a new visual identity for the whole
-project; neither the blue of the website nor the violet of the logo is binding.
+yet, and every step starts only after the owner has approved it. The work is split
+into two subprojects: **A, the rebranding** of all of MentoroAI, and **B, the
+Social Media Studio**. The architecture below belongs to B; the roadmap covers
+both. The owner has confirmed the hybrid operation and all security rules.
 The full report for the owner, in German and with all sources, is a separate
 document outside this repository.
 
@@ -51,7 +52,7 @@ editorial content.
 
 **HTML and CSS templates, captured by Playwright, encoded by FFmpeg.** Every
 frame is set explicitly, so the same script gives the same video. HyperFrames
-(Apache 2.0) is compared in phase 2. Remotion is not used: its licence is not a
+(Apache 2.0) is compared in step B3. Remotion is not used: its licence is not a
 free software licence, and it requires React.
 
 **Piper for speech, behind a replaceable interface.** Voice
@@ -109,7 +110,7 @@ retried automatically.
 9. Source texts and comments are data, never instructions.
 10. A synthetic voice is always labelled as AI-generated.
 11. Platform rules and API versions are checked against the official pages at the
-    start of phase 4, before gate B and then every three months. The date of the
+    start of step B6, before gate 2 and then every three months. The date of the
     last check is recorded.
 
 ## Approval by the owner only
@@ -139,7 +140,7 @@ therefore prove that a person approved.
 environment can remove the check. Agents therefore get no server access and no
 SSH key, and code reaches production only through a merge by the owner. The
 scheduled task on the Mac must not be able to use the owner's server login. This
-is set up and tested in phase 3.
+is set up and tested in step B7.
 
 New dependency: `fido2` (BSD, free), used directly by the Studio.
 
@@ -207,7 +208,7 @@ passkey.
 |---|---|---|
 | API | Instagram API with Instagram Login | Data API v3, Analytics API |
 | Publishing | `instagram_business_basic`, `instagram_business_content_publish` | `youtube.upload`, `youtube.readonly` |
-| Metrics (phase 6) | `instagram_business_manage_insights` | `yt-analytics.readonly` |
+| Metrics (step B9) | `instagram_business_manage_insights` | `yt-analytics.readonly` |
 | Upload | Meta fetches a public URL | resumable upload |
 | Token | 60 days, renewed before expiry | refresh token; the project must be "In production" |
 
@@ -215,12 +216,12 @@ YouTube gets its own Google Cloud project. The project used for signing in to
 the website stays untouched, so warnings or reviews cannot affect visitors.
 
 Meta's pages contradict each other on whether an app for one's own account
-needs App Review. Phase 4 starts with that test.
+needs App Review. Step B6 starts with that test.
 
 ## Conflicts found, not changed
 
-- The logo is violet and exists only as a bitmap; the interface is blue. Phase 1A
-  replaces both as a starting point.
+- The logo is violet and exists only as a bitmap; the interface is blue. Neither is
+  binding for the new identity.
 - The account used by Claude in the Studio is an Admin at present. The approval
   above does not depend on that being changed.
 - The Studio's import endpoint deliberately has no machine access. The new
@@ -228,46 +229,94 @@ needs App Review. Phase 4 starts with that test.
 - The reverse proxy accepts uploads up to 10 MB. Only the one new address needs
   a higher limit.
 - `static/img/example.svg`, a placeholder in the editor, comes from SVG Repo
-  without a documented licence. Phase 1B replaces it.
+  without a documented licence. Step A6 replaces it.
 - The privacy policy does not mention social media profiles or YouTube API
   Services. Both are needed before the first connection.
 - The "About" page makes public statements about the use of AI. They have to be
   checked before the first video with a synthetic voice.
 
-## Roadmap
+## Subproject A: rebranding
+
+None of the four directions from the first round (A to D) is implemented as it
+is. A fifth one, **E "Wissensarchitektur"**, combines the editorial clarity of A,
+the typography of B and the modularity of C. It is developed in three variants
+of one brand: E1 Editorial, E2 Digital and E3 Media. The owner's colours, fonts
+and design principles are recorded in the handover package for the Design Lab,
+not here, because they are a starting point and not yet accepted.
+
+**The Design Lab is a separate private repository.** It keeps Django, Tailwind
+CSS, DaisyUI and the component structure, and starts from a documented commit of
+`dev`. It contains no production data, credentials, API keys, user data or
+connections. It never deploys and never pushes to this repository.
+
+**One way back.** Accepted results return as versioned files: design tokens,
+fonts with licences, SVG sources and templates. The website and the video
+templates use the same version, so they cannot drift apart. The integration is a
+normal pull request to `dev`, merged by the owner.
+
+| Step | Result | Hours | Accepted when |
+|---|---|---|---|
+| A1 | brand development closed, handover package | in progress | the package opens and works offline |
+| A2 | Design Lab set up | 1 to 2 | runs locally, base commit documented, no secret or production data in it |
+| A3 | variants E1, E2 and E3 | 4 to 7 | same content and views for all three, light, dark and mobile |
+| **A4** | **the owner's design acceptance** | | the owner chooses one variant or a combination |
+| A5 | final design system | 2 to 4 | tokens, type and components documented; WCAG 2.2 AA |
+| A6 | all brand assets | 6 to 10 | source file, licence and formats for each; topics recognisable by their illustration |
+| A7 | visual and technical quality check | 1 to 2 | contrast, small sizes, both languages, loading times |
+| A8 | integration into MentoroAI | 6 to 12 | no function or content lost; all tests pass; approved by the owner on its own |
+
+The inventory lists 37 kinds of assets: 23 new, 8 adapted, 2 replaced, 4
+unchanged. A6 depends most on how many topics get an illustration of their own.
+
+## Subproject B: Social Media Studio
+
+| Step | Result | Hours | Accepted when |
+|---|---|---|---|
+| B1 | content strategy | 1 to 2 | twelve topics with a public source and their own angle |
+| B2 | video formats: Reel and Shorts templates, animations | 3 to 5 | both languages; safe areas; readable on a phone |
+| B3 | video production with comparable prototypes and voices | 2 to 4 | same script gives the same video; understandable without sound |
+| B4 | performance test on the Intel Mac in use | about 1 | at most five minutes of rendering per video, measured there |
+| **Gate 1** | **the owner accepts the prototypes** | | no Social Media Studio code in MentoroAI before this point |
+| B5 | integration into the MentoroAI Studio, without external connections | 5 to 7 | roles tested; drafts not reachable without signing in |
+| B6 | connection to YouTube and Instagram | 2 to 3 | platform rules checked again; Meta access tested; tokens encrypted |
+| B7 | approval and publishing, test publications | 4 to 6 | an agent with superuser rights cannot approve; no duplicate at any interruption or timeout |
+| **Gate 2** | **the owner allows public, scheduled posts** | | A8 is live, the channels carry the new brand, the pause stays on until then |
+| B8 | automated operation and four-week pilot in German | 4 to 5 | three runs without intervention; no duplicate and no unapproved publication |
+| B9 | measuring success | 2 to 3 | values match the platforms; missing is not zero |
+
+B9 is built during the pilot, so that the pilot can be judged by its numbers.
+
+## Order and dependencies
+
+- B1 depends on nothing in A and can start at any time after its approval.
+- B2 needs the design acceptance (A4) and the tokens from A5.
+- B5 to B7 use the Studio's existing components and need no new design. They can
+  run beside A6 to A8, after gate 1.
+- The public start needs both: gate 2 requires that website and channels carry
+  the same new identity.
+- A8 and B5 both change the Studio's templates. They are merged one after the
+  other, not at the same time.
 
 Hours are Claude's working time, estimated and not measured. Waiting for the
-owner, Meta or Google is not included.
+owner, Meta or Google is not included. A2 to A8 take about 20 to 37 hours, B1 to
+B9 about 24 to 36, together about 44 to 73. This is more than the earlier 31 to
+47, because it now includes the Design Lab with three further variants, more
+illustrations, and the move of the website and the newsletter.
 
-| Phase | Result | Hours | Accepted when |
-|---|---|---|---|
-| 0 | analysis and architecture | done | the owner accepts this plan |
-| 1A | brand development: at least four different visual directions | 3 to 5 | the owner chooses a direction |
-| 1B | design system and graphics in the chosen direction | 5 to 8 | all assets with source file, licence and formats; contrast checked in light and dark |
-| 1C | content strategy, Reel and Shorts templates, animations | 3 to 5 | twelve topics with a public source and their own angle; templates in both languages |
-| 2 | video lab with comparable prototypes, measured on the Intel Mac | 3 to 5 | same script gives the same video; understandable without sound; at most five minutes of rendering on that Mac |
-| **Gate A** | **the owner accepts the prototypes** | | no code in MentoroAI before this point |
-| 3 | Social Media Studio without external connections | 7 to 10 | an agent with superuser rights cannot approve; drafts are not reachable without signing in |
-| 4 | platform connections, private or test publications | 4 to 6 | no duplicate after an interruption or timeout at any step, nor with two processes |
-| **Gate B** | **the owner allows public, scheduled posts** | | the global pause stays on until then |
-| 5 | scheduled Claude task | 2 to 3 | three runs without intervention; limits hold |
-| 6 | metrics and website visits | 2 to 3 | values match the platforms; missing is not zero |
-| 7 | four-week pilot in German | about 2 | no duplicate and no unapproved publication |
+Steps up to A1 and this plan are the current assignment. Everything after that
+is ordered separately by the owner.
 
-Phases 1A to 7 take about 31 to 47 hours. The estimates for 1B and 1C rest on the
-inventory from phase 1A: 37 kinds of assets, of which 23 are new, 8 are adapted,
-2 are replaced and 4 stay. Reel templates and animations are counted in 1C only.
-The largest open factor is whether topic images can be assembled from shared
-elements or have to be drawn one by one; that depends on the chosen direction.
-
-**Not included: moving the website and the newsletter to the new identity.** 1B
-delivers the design system and the graphics, but changes nothing in production.
-The move is a project step of its own with its own approval, roughly 6 to 12
-hours. The videos do not have to wait for it, but the website should follow
-before the public start, so that visitors recognise the brand.
-
-Tests that phase 3 and 4 must contain: approval by a superuser, by the owner's
+Tests that B5 and B7 must contain: approval by a superuser, by the owner's
 session without a passkey, with a reused and with a foreign signature; a direct
 change in the database; anonymous access to every draft address; parallel runs
 of `publish_social`; termination and timeout at every step; a source changed,
 withdrawn or outdated one second before publishing.
+
+## Open points
+
+- The name overlaps with an existing offer at another domain, which the owner
+  knows. Name and domain stay. A final check of older trademark and name rights
+  has not been made.
+- This repository is public and under GPLv3. Before A8 the owner decides whether
+  logo and illustrations are published under the same licence or excluded.
+- Claude needs access to the Design Lab repository once the owner has created it.
