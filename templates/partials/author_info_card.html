@@ -7,10 +7,7 @@
             {% if request.user.is_authenticated and studio_nav.has_role %}
                 {% blocktrans %}Access your Content and creating new articles.{% endblocktrans %}
             {% elif request.user.is_authenticated %}
-                {% blocktrans %}
-                        You're registered! an administrator will activate your author account shortly.
-                        Thanks for your patience!
-                    {% endblocktrans %}
+                {% trans "You are registered. Author access has not been granted yet; an administrator does this by hand." %}
             {% elif ACCOUNT_SIGNUP_ENABLED %}
                 {% blocktrans %}
                     Want to publish guides, prompts or practical examples?
@@ -32,6 +29,8 @@
         {% if request.user.is_authenticated %}
             {% if studio_nav.has_role %}
                 <a href="{% url 'studio:dashboard' %}" class="btn btn-primary">{% trans "Open MentoroAI Studio" %}</a>
+            {% else %}
+                <a href="{% url 'account_dashboard' %}" class="btn btn-primary">{% trans "View my status" %}</a>
             {% endif %}
         {% else %}
             {% if ACCOUNT_SIGNUP_ENABLED %}

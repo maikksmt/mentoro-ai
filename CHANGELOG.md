@@ -10,6 +10,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- "My account" shows whether author access has been granted and how to ask for it; the
+  account menu, the home page and the closed Studio tell registered people without it, too
 - planned publication: guides, prompts and practical examples get a date in the Studio and go
   online by themselves once approved; needs `publish_scheduled` to run every minute on
   the server (`docs/STUDIO.md`)
