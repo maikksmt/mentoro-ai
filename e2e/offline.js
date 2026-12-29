@@ -180,7 +180,9 @@ const flows = [
         const [on, off] = template.split('{% else %}');
         line.worker = () => /const PREFIX = .*/.exec(on)[0] + off.split('{% endif %}')[0];
         await page.goto(`${SITE}/de/`);
-        await page.evaluate(() => navigator.serviceWorker.getRegistration().then(registration => registration?.update()));
+        // The visit alone may have been enough: then there is nothing left to update, which Firefox reports as an error.
+        // Whether everything is gone is checked below.
+        await page.evaluate(() => navigator.serviceWorker.getRegistration().then(registration => registration?.update()).catch(() => {}));
         await until(async () => !Object.keys(await kept(page)).length, 'something is still kept');
         await until(() => page.evaluate(async () => !(await navigator.serviceWorker.getRegistrations()).length), 'the worker is still there');
         line.worker = null;
