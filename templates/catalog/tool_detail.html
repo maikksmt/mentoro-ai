@@ -1,6 +1,6 @@
 {# templates/catalog/tool_detail.html #}
 {% extends "base.html" %}
-{% load i18n richtext %}
+{% load i18n richtext glossary_terms %}
 
 {% block content %}
     <div class="max-w-5xl mx-auto">
@@ -58,7 +58,7 @@
             {% if object.long_description %}
                 <section class="prose reading-column is-start">
                     <h2>{% trans "What this tool can do" %}</h2>
-                    {{ object.long_description|richtext|safe }}
+                    {% explain_terms %}{{ object.long_description|richtext|safe }}{% endexplain_terms %}
                 </section>
             {% endif %}
 

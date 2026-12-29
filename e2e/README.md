@@ -2,7 +2,7 @@
 
 They play what people do in a real browser: readers find and copy, an author
 writes, an editor reviews, an administrator looks after tools and categories.
-`readers.js`, `glossary.js`, `ai-history.js`, `prompt-studio.js`, `flows.js`, `blueprints.js` and `editing.js` check it,
+`readers.js`, `reading.js`, `glossary.js`, `ai-history.js`, `prompt-studio.js`, `flows.js`, `blueprints.js`, `editing.js` and `offline.js` check it,
 `screenshots.js` takes pictures for a design review.
 
 ## Running
@@ -17,7 +17,7 @@ npm install --no-save playwright && npx playwright install chromium
 global installation works too: `export NODE_PATH=$(npm root -g)`.)
 
 ```bash
-e2e/run.sh                              # all flows, about four minutes
+e2e/run.sh                              # all flows, about five minutes
 e2e/run.sh flows "readers editing"      # only some parts
 E2E_BROWSER=firefox e2e/run.sh          # another engine: firefox or webkit
 e2e/run.sh screenshots /tmp/pictures    # the pictures; add names to take only some
@@ -41,8 +41,8 @@ its steps fail.
 
 ## The flows
 
-108 for each browser: 24 readers, 12 glossary, 9 history of AI, 28 Prompt Studio, 16 editorial cycle, 10
-blueprints, 9 long texts. The lists below sum them up.
+132 for each browser: 25 readers, 13 reading, 12 glossary, 9 history of AI, 28 Prompt Studio, 17 editorial cycle, 10
+blueprints, 9 long texts, 9 without a connection. The lists below sum them up.
 
 Readers (`readers.js`):
 
@@ -55,6 +55,13 @@ Readers (`readers.js`):
    and offer each role its own entries
 6. The menu on a phone with the keyboard; a message blocks nothing
 7. 18 pages at 320 to 1920 pixels; reading without JavaScript
+
+Reading (`reading.js`):
+
+1. The three reading views: what changes and what does not, on the next page, by keyboard, at
+   320 pixels with text twice as large, in both colours, with blocked storage, without JavaScript
+2. A linked term explained beside its link: mouse, touch, keyboard and focus, in the language of
+   the page, not in headings and prompts, new tab, without JavaScript, 320 pixels with large text
 
 Glossary (`glossary.js`):
 
@@ -132,5 +139,14 @@ Blueprints (`blueprints.js`):
 
 Requests to Google are answered by the tests themselves, so that they never show
 up in the statistics of the site.
+
+Without a connection (`offline.js`; the browser talks to a proxy on port 8019 that the test cuts):
+
+1. A public page shows help in its language; trying again and the return of the connection load it
+2. 404, 410 and 500 stay what they are; accounts, newsletter, Studio, Prompt Studio and requests of scripts
+   get no help page
+3. Only the two help pages are ever kept, for visitors and signed-in people; a new version
+   replaces the old one
+4. Switched off, the worker removes itself; 320 pixels with large text, both colours; without service workers
 
 Every flow also fails when the author's browser console reports an error.

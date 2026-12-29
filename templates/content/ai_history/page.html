@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n ai_history %}
+{% load i18n ai_history glossary_terms %}
 {% comment %}
     One layout for both languages. The chapter texts lie in text/<language>/,
     everything short in content/ai_history/. Nothing here needs JavaScript:
@@ -7,6 +7,7 @@
 {% endcomment %}
 
 {% block content %}
+    {% explain_terms %}
     <article class="history">
         <header class="history-hero">
             <div>
@@ -15,11 +16,12 @@
                 <p class="page-lead">{% trans "Ninety years of ideas, breakthroughs and setbacks: how a question of mathematics became a technology that talks to you." %}</p>
                 <p class="history-stand">{% trans "Research completed on" %} <time datetime="{{ research_date|date:"Y-m-d" }}">{{ research_date|date:"DATE_FORMAT" }}</time></p>
                 <p><a href="#timeline" class="home-path-link">{% trans "Go to the timeline" %}{% heroicon_mini "arrow-down" size=18 %}</a></p>
+                {% include "partials/_reading_switch.html" %}
             </div>
             {% figure "computer-room" eager=True %}
         </header>
 
-        <div class="detail-with-toc history-layout">
+        <div class="detail-with-toc history-layout" data-reading-view>
             {% include "partials/_outline.html" with entries=outline %}
             <div class="detail-body">
                 <section class="history-text prose" aria-labelledby="introduction">
@@ -74,4 +76,5 @@
             </div>
         </div>
     </article>
+    {% endexplain_terms %}
 {% endblock %}
