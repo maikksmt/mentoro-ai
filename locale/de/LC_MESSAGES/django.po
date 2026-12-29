@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 02:26+0100\n"
+"POT-Creation-Date: 2026-12-29 09:48+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Translated-Using: django-rosetta 0.10.2\n"
 
-#: accounts/views.py:22 templates/partials/_user_menu.html:22
+#: accounts/views.py:22 templates/partials/_user_menu.html:23
 msgid "My account"
 msgstr "Mein Konto"
 
@@ -2407,6 +2407,14 @@ msgstr "Fehler 403"
 msgid "You don't have permission to access this page."
 msgstr "Du hast keine Berechtigung, auf diese Seite zuzugreifen."
 
+#: templates/403.html:20 templates/partials/author_info_card.html:10
+msgid ""
+"You are registered. Author access has not been granted yet; an administrator "
+"does this by hand."
+msgstr ""
+"Du bist registriert. Deine Autorenfreigabe steht noch aus. Ein Administrator "
+"erteilt sie von Hand."
+
 #: templates/403.html:20
 msgid ""
 "You may not have the required permissions or you might not be logged in."
@@ -2414,11 +2422,15 @@ msgstr ""
 "Möglicherweise verfügst du nicht über die erforderlichen Berechtigungen oder "
 "bist nicht angemeldet."
 
-#: templates/403.html:28
+#: templates/403.html:28 templates/partials/author_info_card.html:27
+msgid "View my status"
+msgstr "Meinen Status ansehen"
+
+#: templates/403.html:31
 msgid "Log in"
 msgstr "Anmelden"
 
-#: templates/403.html:33
+#: templates/403.html:37
 msgid "If you believe this is a mistake, please contact us."
 msgstr "Wenn du glaubst, dass dies ein Fehler ist, kontaktiere uns bitte."
 
@@ -2562,48 +2574,85 @@ msgid "Your MentoroAI account"
 msgstr "Dein MentoroAI-Konto"
 
 #: templates/account/dashboard.html:13
+msgid "Author access"
+msgstr "Autorenfreigabe"
+
+#: templates/account/dashboard.html:15
+msgid "Granted. You can write and publish your own content in the Studio."
+msgstr ""
+"Erteilt. Du kannst im Studio eigene Inhalte schreiben und veröffentlichen."
+
+#: templates/account/dashboard.html:16
+#: templates/partials/author_info_card.html:25
+msgid "Open MentoroAI Studio"
+msgstr "MentoroAI Studio öffnen"
+
+#: templates/account/dashboard.html:22
+msgid "Not granted yet"
+msgstr "Noch ausstehend"
+
+#: templates/account/dashboard.html:23
+msgid ""
+"Your account is ready. Before you can write your own content, an "
+"administrator has to grant author access by hand."
+msgstr ""
+"Dein Konto ist eingerichtet. Bevor du eigene Inhalte schreiben kannst, muss "
+"ein Administrator dich von Hand als Autor freigeben."
+
+#: templates/account/dashboard.html:24
+#, python-format
+msgid ""
+"You want to write? Tell us briefly what about: <a href=\"mailto:%(email)s\" "
+"class=\"link\">%(email)s</a>. If you only want to read, there is nothing to "
+"do."
+msgstr ""
+"Du möchtest schreiben? Teile uns kurz mit, worüber: <a href=\"mailto:"
+"%(email)s\" class=\"link\">%(email)s</a>. Wenn du nur lesen möchtest, musst "
+"du nichts tun."
+
+#: templates/account/dashboard.html:31
 msgid "Author name"
 msgstr "Autorenname"
 
-#: templates/account/dashboard.html:14
+#: templates/account/dashboard.html:32
 msgid "This name can be shown as the author name on your published content."
 msgstr ""
 "Dieser Name kann als Autorenname auf deinen veröffentlichten Inhalten "
 "angezeigt werden."
 
-#: templates/account/dashboard.html:20
+#: templates/account/dashboard.html:38
 msgid "First name"
 msgstr "Vorname"
 
-#: templates/account/dashboard.html:20
+#: templates/account/dashboard.html:38
 msgid "Last name"
 msgstr "Nachname"
 
-#: templates/account/dashboard.html:25
+#: templates/account/dashboard.html:43
 msgid "Save author name"
 msgstr "Autorennamen speichern"
 
-#: templates/account/dashboard.html:30
+#: templates/account/dashboard.html:48
 msgid "Account overview"
 msgstr "Kontoübersicht"
 
-#: templates/account/dashboard.html:33
+#: templates/account/dashboard.html:51
 msgid "E-mail"
 msgstr "E-Mail"
 
-#: templates/account/dashboard.html:37
+#: templates/account/dashboard.html:55
 msgid "Username"
 msgstr "Benutzername"
 
-#: templates/account/dashboard.html:41
+#: templates/account/dashboard.html:59
 msgid "Member since"
 msgstr "Mitglied seit"
 
-#: templates/account/dashboard.html:49
+#: templates/account/dashboard.html:67
 msgid "Prompts in your account"
 msgstr "Prompts in deinem Konto"
 
-#: templates/account/dashboard.html:52
+#: templates/account/dashboard.html:70
 #, python-format
 msgid ""
 "Storage in your account is switched on. %(count)s project of the Prompt "
@@ -2618,22 +2667,22 @@ msgstr[1] ""
 "Die Speicherung in deinem Konto ist eingeschaltet. %(count)s Projekte aus "
 "dem Prompt Studio sind gespeichert."
 
-#: templates/account/dashboard.html:54 templates/compare/gone.html:16
+#: templates/account/dashboard.html:72 templates/compare/gone.html:16
 #: templates/content/what-to-find.html:133
 msgid "Open the Prompt Studio"
 msgstr "Prompt Studio öffnen"
 
-#: templates/account/dashboard.html:58
+#: templates/account/dashboard.html:76
 msgid "Delete all projects in my account. This cannot be undone."
 msgstr ""
 "Alle Projekte in meinem Konto löschen. Das lässt sich nicht rückgängig "
 "machen."
 
-#: templates/account/dashboard.html:59
+#: templates/account/dashboard.html:77
 msgid "Switch off and delete"
 msgstr "Ausschalten und löschen"
 
-#: templates/account/dashboard.html:62
+#: templates/account/dashboard.html:80
 msgid ""
 "If you like, you can store your projects from the Prompt Studio in your "
 "account instead of only in one browser. You then find them on every device "
@@ -2643,7 +2692,7 @@ msgstr ""
 "Konto speichern statt nur in einem Browser. Du findest sie dann nach der "
 "Anmeldung auf jedem Gerät und brauchst kein zusätzliches Passwort."
 
-#: templates/account/dashboard.html:63
+#: templates/account/dashboard.html:81
 msgid ""
 "This is voluntary, and you choose for each project where it is stored. The "
 "projects are sent to MentoroAI and stored encrypted. MentoroAI holds the key "
@@ -2658,38 +2707,38 @@ msgstr ""
 "Speicherung jederzeit ausschalten; dann werden alle Projekte im Konto "
 "gelöscht."
 
-#: templates/account/dashboard.html:63 templates/base.html:228
+#: templates/account/dashboard.html:81 templates/base.html:228
 #: templates/base.html:252 templates/prompt_studio/workspace.html:116
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 
-#: templates/account/dashboard.html:67
+#: templates/account/dashboard.html:85
 msgid "Allow storage in my account"
 msgstr "Speicherung in meinem Konto erlauben"
 
-#: templates/account/dashboard.html:74
+#: templates/account/dashboard.html:92
 msgid "Security"
 msgstr "Sicherheit"
 
-#: templates/account/dashboard.html:78
+#: templates/account/dashboard.html:96
 msgid "Change your current password."
 msgstr "Ändere dein aktuelles Passwort."
 
-#: templates/account/dashboard.html:79 templates/account/password_change.html:9
+#: templates/account/dashboard.html:97 templates/account/password_change.html:9
 msgid "Change password"
 msgstr "Passwort ändern"
 
-#: templates/account/dashboard.html:81
+#: templates/account/dashboard.html:99
 msgid "Set a password in addition to social login."
 msgstr ""
 "Lege zusätzlich zur Anmeldung über einen Drittanbieter ein Passwort fest."
 
-#: templates/account/dashboard.html:82 templates/account/password_set.html:5
+#: templates/account/dashboard.html:100 templates/account/password_set.html:5
 #: templates/account/password_set.html:39
 msgid "Set password"
 msgstr "Passwort festlegen"
 
-#: templates/account/dashboard.html:86
+#: templates/account/dashboard.html:104
 #: templates/socialaccount/connections.html:15
 msgid ""
 "Manage which external services (e.g. Google, GitHub) are linked to your "
@@ -2698,11 +2747,11 @@ msgstr ""
 "Verwalte, welche externen Dienste (z. B. Google, GitHub) mit deinem "
 "MentoroAI-Konto verknüpft sind."
 
-#: templates/account/dashboard.html:87
+#: templates/account/dashboard.html:105
 msgid "Manage connections"
 msgstr "Verbindungen verwalten"
 
-#: templates/account/dashboard.html:90
+#: templates/account/dashboard.html:108
 msgid ""
 "If you no longer want to use MentoroAI, you can log out or contact us to "
 "remove your account data."
@@ -2710,7 +2759,7 @@ msgstr ""
 "Wenn du MentoroAI nicht mehr nutzen möchtest, kannst du dich abmelden oder "
 "uns kontaktieren, um deine Kontodaten zu entfernen."
 
-#: templates/account/dashboard.html:91
+#: templates/account/dashboard.html:109
 msgid "Log out"
 msgstr "Abmelden"
 
@@ -3084,8 +3133,8 @@ msgstr "E-Mail-Adressen verwalten"
 
 #: templates/account/login.html:4 templates/account/login.html:87
 #: templates/account/password_reset_from_key_done.html:15
-#: templates/partials/_user_menu.html:47
-#: templates/partials/author_info_card.html:43
+#: templates/partials/_user_menu.html:48
+#: templates/partials/author_info_card.html:36
 msgid "Login"
 msgstr "Anmelden"
 
@@ -3127,16 +3176,16 @@ msgstr "Passwort vergessen?"
 msgid "New to MentoroAI?"
 msgstr "Neu bei MentoroAI?"
 
-#: templates/account/login.html:97
+#: templates/account/login.html:97 templates/partials/author_info_card.html:31
 msgid "Create a free account"
-msgstr "Erstelle ein kostenloses Konto"
+msgstr "Kostenloses Konto erstellen"
 
 #: templates/account/login.html:100 templates/account/signup_closed.html:13
 msgid "New registrations are currently closed"
 msgstr "Neue Registrierungen sind derzeit geschlossen"
 
 #: templates/account/logout.html:4 templates/account/logout.html:9
-#: templates/account/logout.html:21 templates/partials/_user_menu.html:42
+#: templates/account/logout.html:21 templates/partials/_user_menu.html:43
 msgid "Logout"
 msgstr "Abmelden"
 
@@ -3257,10 +3306,11 @@ msgstr "Erstelle dein MentoroAI-Konto"
 
 #: templates/account/signup.html:11
 msgid ""
-"Create an account to create content for guides, prompts and practical "
+"With an account you can apply to write guides, prompts and practical "
 "examples."
 msgstr ""
-"Erstelle ein Konto, um Leitfäden, Prompts und Praxisbeispiele zu schreiben."
+"Mit einem Konto kannst du dich als Autor für Leitfäden, Prompts und "
+"Praxisbeispiele bewerben."
 
 #: templates/account/signup.html:41
 msgid "Sign up with Google"
@@ -7265,33 +7315,37 @@ msgstr "Vorlagen"
 msgid "Topics"
 msgstr "Themen"
 
-#: templates/partials/_user_menu.html:7 templates/partials/_user_menu.html:18
+#: templates/partials/_user_menu.html:7 templates/partials/_user_menu.html:19
 #: templates/studio/base.html:83
 msgid "Your account"
 msgstr "Dein Konto"
 
-#: templates/partials/_user_menu.html:10 templates/partials/_user_menu.html:26
+#: templates/partials/_user_menu.html:10 templates/partials/_user_menu.html:27
 #: templates/studio/base.html:47
 msgid "new review results"
 msgstr "neue Prüfergebnisse"
 
-#: templates/partials/_user_menu.html:10 templates/partials/_user_menu.html:31
+#: templates/partials/_user_menu.html:10 templates/partials/_user_menu.html:32
 #: templates/studio/base.html:49
 msgid "open reviews"
 msgstr "offene Prüfungen"
 
-#: templates/partials/_user_menu.html:25 templates/studio/base.html:54
+#: templates/partials/_user_menu.html:17
+msgid "Author access: not granted yet"
+msgstr "Autorenfreigabe: noch ausstehend"
+
+#: templates/partials/_user_menu.html:26 templates/studio/base.html:54
 #: templates/studio/content/list.html:3 templates/studio/content/list.html:9
 msgid "My content"
 msgstr "Meine Inhalte"
 
-#: templates/partials/_user_menu.html:30 templates/studio/base.html:49
+#: templates/partials/_user_menu.html:31 templates/studio/base.html:49
 #: templates/studio/reviews/detail.html:6 templates/studio/reviews/queue.html:3
 #: templates/studio/reviews/queue.html:5
 msgid "Reviews"
 msgstr "Redaktionelle Prüfungen"
 
-#: templates/partials/_user_menu.html:35 templates/studio/base.html:77
+#: templates/partials/_user_menu.html:36 templates/studio/base.html:77
 msgid "Technical administration"
 msgstr "Technische Verwaltung"
 
@@ -7307,43 +7361,16 @@ msgstr "Teile dein Wissen und hilf anderen, KI zu verstehen"
 msgid "Access your Content and creating new articles."
 msgstr "Greife auf deine Inhalte zu und erstelle neue Artikel."
 
-#: templates/partials/author_info_card.html:10
+#: templates/partials/author_info_card.html:12
 msgid ""
-"\n"
-"                        You're registered! an administrator will activate "
-"your author account shortly.\n"
-"                        Thanks for your patience!\n"
-"                    "
+"Want to write guides, prompts or practical examples? Create a free account "
+"first. After that, an administrator decides about author access."
 msgstr ""
-"\n"
-"Du bist registriert! Ein Administrator wird dein Autorenkonto in Kürze "
-"aktivieren.\n"
-"Vielen Dank für deine Geduld!"
+"Möchtest du Leitfäden, Prompts oder Praxisbeispiele schreiben? Erstelle "
+"zuerst ein kostenloses Konto. Danach entscheidet ein Administrator über "
+"deine Autorenfreigabe."
 
-#: templates/partials/author_info_card.html:15
-msgid ""
-"\n"
-"                    Want to publish guides, prompts or practical examples?\n"
-"                    Create a free account and start contributing your own "
-"content.\n"
-"                    Your ideas can help thousands of users learn AI faster.\n"
-"                "
-msgstr ""
-"\n"
-"Möchtest du Leitfäden, Prompts oder Praxisbeispiele veröffentlichen?\n"
-"Erstelle ein kostenloses Konto und beginne, deine eigenen Inhalte "
-"beizusteuern.\n"
-"Deine Ideen können Tausenden von Nutzern helfen, KI schneller zu erlernen."
-
-#: templates/partials/author_info_card.html:20
-msgid ""
-"After creating your account, an administrator will review and activate your\n"
-"                            author access."
-msgstr ""
-"Nach der Erstellung deines Kontos wird ein Administrator deinen\n"
-"Autorenzugang überprüfen und aktivieren."
-
-#: templates/partials/author_info_card.html:23
+#: templates/partials/author_info_card.html:14
 msgid ""
 "\n"
 "                    Author accounts are currently limited.\n"
@@ -7358,22 +7385,14 @@ msgstr ""
 "Wenn du daran interessiert bist, frühzeitig beizutreten, kontaktiere uns "
 "bitte über GitHub."
 
-#: templates/partials/author_info_card.html:34
-msgid "Open MentoroAI Studio"
-msgstr "MentoroAI Studio öffnen"
-
-#: templates/partials/author_info_card.html:38
-msgid "Join as an author for free"
-msgstr "Kostenlos als Autor beitreten"
-
-#: templates/partials/author_info_card.html:40
+#: templates/partials/author_info_card.html:33
 msgid ""
 "Go to\n"
 "                        Github"
 msgstr "Zu GitHub"
 
-#: templates/partials/author_info_card.html:47
-#: templates/partials/author_info_card.html:48
+#: templates/partials/author_info_card.html:40
+#: templates/partials/author_info_card.html:41
 msgid "View roadmap"
 msgstr "Roadmap anzeigen"
 

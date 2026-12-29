@@ -941,6 +941,8 @@ const flows = [
         await fill(other, {task: 'veraltet'});
         await says(other, 'auf einem anderen Gerät');
         assert.equal(await other.isChecked('#ps-place-none'), true);
+        // Browsers report the refusal themselves.
+        other.problems = other.problems.filter(text => !/409/.test(text));
 
         // Back to this device, and out of the account.
         // (This page still knows the password of the device.)

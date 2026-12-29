@@ -14,6 +14,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Signing in is enough; an extra password is possible, and then the server cannot read
   them. Off until the server has a key (`DJANGO_PROMPT_STORAGE_KEYS`,
   `docs/PROMPT_STUDIO.md`). Privacy and cookie policy describe it
+- "My account" shows whether author access has been granted and how to ask for it; the
+  account menu, the home page and the closed Studio tell registered people without it, too. The button
+  for registering no longer sounds as if it made people authors
 - planned publication: guides, prompts and practical examples get a date in the Studio and go
   online by themselves once approved; needs `publish_scheduled` to run every minute on
   the server (`docs/STUDIO.md`)

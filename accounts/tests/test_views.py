@@ -1,8 +1,9 @@
 from urllib.parse import parse_qs, urlparse
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
 from django.contrib.messages import get_messages
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from accounts.forms import UserAccountForm
@@ -132,3 +133,45 @@ class AccountDashboardLabelTests(TestCase):
             with self.subTest(name=name):
                 self.assertIn(f'for="id_{name}"', html)
                 self.assertIn(f'id="id_{name}"', html)
+
+
+class AuthorAccessStatusTests(TestCase):
+    """People see whether the step an administrator does by hand is still open."""
+
+    PENDING = "Author access: not granted yet"
+
+    def setUp(self):
+        self.user = User.objects.create_user("new", "new@example.test", "pw")
+        self.client.force_login(self.user)
+
+    def test_without_a_role_every_place_says_so(self):
+        account = self.client.get(reverse("account_dashboard"))
+        self.assertContains(account, "grant author access by hand")
+        self.assertContains(account, "mailto:contact@mentoro-ai.com")
+        self.assertContains(account, self.PENDING)
+        self.assertNotContains(account, reverse("studio:dashboard"))
+        home = self.client.get(reverse("content:home"))
+        self.assertContains(home, "Author access has not been granted yet")
+        self.assertContains(home, self.PENDING)
+        studio = self.client.get(reverse("studio:dashboard"))
+        self.assertContains(studio, "Author access has not been granted yet", status_code=403)
+
+    def test_each_role_ends_the_notice(self):
+        for role in ("Author", "Editor", "Admin"):
+            with self.subTest(role):
+                self.user.groups.set([Group.objects.get(name=role)])
+                account = self.client.get(reverse("account_dashboard"))
+                self.assertContains(account, "Granted. You can write")
+                self.assertNotContains(account, "grant author access by hand")
+                self.assertNotContains(account, self.PENDING)
+
+    def test_visitors_see_no_status(self):
+        self.client.logout()
+        self.assertNotContains(self.client.get(reverse("content:home")), "Author access")
+
+    @override_settings(ACCOUNT_SIGNUP_ENABLED=True)
+    def test_registration_does_not_promise_author_access(self):
+        self.client.logout()
+        home = self.client.get(reverse("content:home"))
+        self.assertContains(home, f'<a href="{reverse("account_signup")}" class="btn btn-primary">Create a free account</a>')
+        self.assertContains(home, "an administrator decides about author access")

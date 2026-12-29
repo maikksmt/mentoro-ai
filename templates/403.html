@@ -17,16 +17,20 @@
             </h1>
 
             <p class="page-lead mt-3">
-                {% blocktrans %}You may not have the required permissions or you might not be logged in.{% endblocktrans %}
+                {% if request.user.is_authenticated and not studio_nav.has_role %}{% trans "You are registered. Author access has not been granted yet; an administrator does this by hand." %}{% else %}{% blocktrans %}You may not have the required permissions or you might not be logged in.{% endblocktrans %}{% endif %}
             </p>
 
             <div class="mt-6 flex flex-wrap gap-3">
                 <a href="{% url 'content:home' %}" class="btn btn-primary">
                     {% trans "Go to homepage" %}
                 </a>
-                <a href="{% url 'account_login' %}" class="btn btn-outline">
-                    {% trans "Log in" %}
-                </a>
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'account_dashboard' %}" class="btn btn-outline">{% trans "View my status" %}</a>
+                {% else %}
+                    <a href="{% url 'account_login' %}" class="btn btn-outline">
+                        {% trans "Log in" %}
+                    </a>
+                {% endif %}
             </div>
 
             <p class="mt-6 text-base-content/80">

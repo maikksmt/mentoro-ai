@@ -13,14 +13,17 @@ Before opening, make sure that nginx sends the address of the visitor:
 proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 ```
 
-If the log says "Client address unknown", it does not, and all visitors share
-one limit.
+Without it all visitors share one limit. With Gunicorn on a TCP port, as on our
+server, nothing in the log tells: everybody simply has the address 127.0.0.1.
+Only with a Unix socket the log says "Client address unknown".
 
 ## What a new account may do
 
 Sign in, change its own name, addresses, password and connected services. It has
 no group, no staff status and no permission; the Studio answers 403. An admin
 assigns the group `Author`, and later `Editor`, by hand in the Django Admin.
+Until then the account page, the account menu, the home page and the 403 page
+say that author access has not been granted yet.
 Nothing in the code assigns a group. `accounts/tests/test_registration.py` checks this for
 every way to register.
 
