@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 02:04+0100\n"
+"POT-Creation-Date: 2026-12-29 02:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -126,7 +126,8 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: catalog/models.py:40 studio/documents.py:151 studio/forms/content.py:165
+#: catalog/models.py:40 search/templates/search/_topic_filter.html:10
+#: studio/documents.py:151 studio/forms/content.py:165
 #: studio/forms/reference.py:74 studio/views/reference.py:439
 #: templates/catalog/tool_detail.html:51 templates/studio/base.html:65
 msgid "Categories"
@@ -822,7 +823,7 @@ msgid_plural "%(count)d hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: core/views.py:52
+#: core/views.py:53
 #, python-format
 msgid "%(title)s – page %(number)d"
 msgstr ""
@@ -1066,15 +1067,42 @@ msgstr ""
 msgid "Explained in the glossary"
 msgstr ""
 
-#: search/templates/search/_glossary_matches.html:14
+#: search/templates/search/_glossary_matches.html:10
+#: search/templates/search/_topic_filter.html:7 studio/forms/reference.py:363
+#: templates/glossary/glossary_detail.html:14
+#: templates/glossary/glossary_list.html:23
+msgid "Topic"
+msgstr ""
+
+#: search/templates/search/_glossary_matches.html:15
 msgid "Search the glossary"
 msgstr ""
 
-#: search/templates/search/results.html:7 search/views.py:109
+#: search/templates/search/_topic_filter.html:9
+#: search/templates/search/_topic_filter.html:18
+#: templates/glossary/glossary_list.html:25 templates/partials/_topics.html:5
+msgid "All topics"
+msgstr ""
+
+#: search/templates/search/_topic_filter.html:13
+msgid "Tags of the prompts"
+msgstr ""
+
+#: search/templates/search/_topic_filter.html:17
+#: templates/studio/content/list.html:53
+msgid "Apply"
+msgstr ""
+
+#: search/templates/search/_topic_filter.html:19
+#: templates/catalog/tool_list.html:49
+msgid "Reset filters"
+msgstr ""
+
+#: search/templates/search/results.html:7 search/views.py:91
 msgid "Search Mentoro AI"
 msgstr ""
 
-#: search/templates/search/results.html:9 search/views.py:111
+#: search/templates/search/results.html:9 search/views.py:93
 msgid ""
 "Find AI tools, guides, prompts, practical examples, and explained terms."
 msgstr ""
@@ -1170,28 +1198,41 @@ msgstr ""
 
 #: search/templates/search/results.html:80
 #, python-format
+msgid "%(counter)s of %(total)s results for “%(query)s”"
+msgid_plural "%(counter)s of %(total)s results for “%(query)s”"
+msgstr[0] ""
+msgstr[1] ""
+
+#: search/templates/search/results.html:80
+#, python-format
 msgid "%(counter)s result for “%(query)s”"
 msgid_plural "%(counter)s results for “%(query)s”"
 msgstr[0] ""
 msgstr[1] ""
 
-#: search/templates/search/results.html:82
+#: search/templates/search/results.html:81
+msgid ""
+"None of these results belongs to the topic in the address, so all of them "
+"are shown."
+msgstr ""
+
+#: search/templates/search/results.html:83
 #, python-format
 msgid "No results for “%(query)s”, but these terms may help."
 msgstr ""
 
-#: search/templates/search/results.html:84
+#: search/templates/search/results.html:85
 #, python-format
 msgid ""
 "“%(query)s” is explained in the glossary. Other content does not mention it "
 "yet."
 msgstr ""
 
-#: search/templates/search/results.html:93
+#: search/templates/search/results.html:95
 msgid "Results by type"
 msgstr ""
 
-#: search/templates/search/results.html:98 templates/glossary/_results.html:5
+#: search/templates/search/results.html:100 templates/glossary/_results.html:5
 #: templates/studio/blueprints/picker.html:3
 #: templates/studio/content/list.html:20 templates/studio/content/list.html:28
 #: templates/studio/content/list.html:31 templates/studio/content/list.html:38
@@ -1672,11 +1713,6 @@ msgstr ""
 
 #: studio/forms/reference.py:354
 msgid "not linked"
-msgstr ""
-
-#: studio/forms/reference.py:363 templates/glossary/glossary_detail.html:14
-#: templates/glossary/glossary_list.html:23
-msgid "Topic"
 msgstr ""
 
 #: studio/forms/reference.py:365
@@ -3276,10 +3312,6 @@ msgstr ""
 msgid "All categories"
 msgstr ""
 
-#: templates/catalog/tool_list.html:49
-msgid "Reset filters"
-msgstr ""
-
 #: templates/catalog/tool_list.html:50 templates/ops/seo_check.html:23
 #: templates/prompts/prompt_list.html:24
 msgid "Reset"
@@ -4861,10 +4893,6 @@ msgstr ""
 #: templates/glossary/glossary_list.html:19
 #: templates/glossary/glossary_list.html:21
 msgid "Search term..."
-msgstr ""
-
-#: templates/glossary/glossary_list.html:25 templates/partials/_topics.html:5
-msgid "All topics"
 msgstr ""
 
 #: templates/guides/guide_detail.html:48
@@ -7142,10 +7170,6 @@ msgstr ""
 
 #: templates/studio/content/list.html:47
 msgid "Author"
-msgstr ""
-
-#: templates/studio/content/list.html:53
-msgid "Apply"
 msgstr ""
 
 #: templates/studio/content/list.html:57

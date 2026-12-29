@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 02:04+0100\n"
+"POT-Creation-Date: 2026-12-29 02:51+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -129,7 +129,8 @@ msgstr "Slug"
 msgid "Category"
 msgstr "Kategorie"
 
-#: catalog/models.py:40 studio/documents.py:151 studio/forms/content.py:165
+#: catalog/models.py:40 search/templates/search/_topic_filter.html:10
+#: studio/documents.py:151 studio/forms/content.py:165
 #: studio/forms/reference.py:74 studio/views/reference.py:439
 #: templates/catalog/tool_detail.html:51 templates/studio/base.html:65
 msgid "Categories"
@@ -859,7 +860,7 @@ msgid_plural "%(count)d hours"
 msgstr[0] "%(count)d Stunde"
 msgstr[1] "%(count)d Stunden"
 
-#: core/views.py:52
+#: core/views.py:53
 #, python-format
 msgid "%(title)s – page %(number)d"
 msgstr "%(title)s – Seite %(number)d"
@@ -1121,15 +1122,42 @@ msgstr "Praxisbeispiele"
 msgid "Explained in the glossary"
 msgstr "Im Glossar erklärt"
 
-#: search/templates/search/_glossary_matches.html:14
+#: search/templates/search/_glossary_matches.html:10
+#: search/templates/search/_topic_filter.html:7 studio/forms/reference.py:363
+#: templates/glossary/glossary_detail.html:14
+#: templates/glossary/glossary_list.html:23
+msgid "Topic"
+msgstr "Thema"
+
+#: search/templates/search/_glossary_matches.html:15
 msgid "Search the glossary"
 msgstr "Im Glossar suchen"
 
-#: search/templates/search/results.html:7 search/views.py:109
+#: search/templates/search/_topic_filter.html:9
+#: search/templates/search/_topic_filter.html:18
+#: templates/glossary/glossary_list.html:25 templates/partials/_topics.html:5
+msgid "All topics"
+msgstr "Alle Themen"
+
+#: search/templates/search/_topic_filter.html:13
+msgid "Tags of the prompts"
+msgstr "Schlagwörter der Prompts"
+
+#: search/templates/search/_topic_filter.html:17
+#: templates/studio/content/list.html:53
+msgid "Apply"
+msgstr "Anwenden"
+
+#: search/templates/search/_topic_filter.html:19
+#: templates/catalog/tool_list.html:49
+msgid "Reset filters"
+msgstr "Filter zurücksetzen"
+
+#: search/templates/search/results.html:7 search/views.py:91
 msgid "Search Mentoro AI"
 msgstr "MentoroAI durchsuchen"
 
-#: search/templates/search/results.html:9 search/views.py:111
+#: search/templates/search/results.html:9 search/views.py:93
 msgid ""
 "Find AI tools, guides, prompts, practical examples, and explained terms."
 msgstr ""
@@ -1228,17 +1256,32 @@ msgstr ""
 
 #: search/templates/search/results.html:80
 #, python-format
+msgid "%(counter)s of %(total)s results for “%(query)s”"
+msgid_plural "%(counter)s of %(total)s results for “%(query)s”"
+msgstr[0] "%(counter)s von %(total)s Ergebnissen für „%(query)s“"
+msgstr[1] "%(counter)s von %(total)s Ergebnissen für „%(query)s“"
+
+#: search/templates/search/results.html:80
+#, python-format
 msgid "%(counter)s result for “%(query)s”"
 msgid_plural "%(counter)s results for “%(query)s”"
 msgstr[0] "%(counter)s Ergebnis für „%(query)s“"
 msgstr[1] "%(counter)s Ergebnisse für „%(query)s“"
 
-#: search/templates/search/results.html:82
+#: search/templates/search/results.html:81
+msgid ""
+"None of these results belongs to the topic in the address, so all of them "
+"are shown."
+msgstr ""
+"Zu dem Thema aus der Adresse gibt es hier keine Treffer. Deshalb siehst du "
+"alle."
+
+#: search/templates/search/results.html:83
 #, python-format
 msgid "No results for “%(query)s”, but these terms may help."
 msgstr "Keine Ergebnisse für „%(query)s“, aber diese Begriffe könnten helfen."
 
-#: search/templates/search/results.html:84
+#: search/templates/search/results.html:85
 #, python-format
 msgid ""
 "“%(query)s” is explained in the glossary. Other content does not mention it "
@@ -1247,11 +1290,11 @@ msgstr ""
 "„%(query)s“ wird im Glossar erklärt. Andere Inhalte erwähnen den Begriff "
 "noch nicht."
 
-#: search/templates/search/results.html:93
+#: search/templates/search/results.html:95
 msgid "Results by type"
 msgstr "Ergebnisse nach Typ"
 
-#: search/templates/search/results.html:98 templates/glossary/_results.html:5
+#: search/templates/search/results.html:100 templates/glossary/_results.html:5
 #: templates/studio/blueprints/picker.html:3
 #: templates/studio/content/list.html:20 templates/studio/content/list.html:28
 #: templates/studio/content/list.html:31 templates/studio/content/list.html:38
@@ -1781,11 +1824,6 @@ msgstr "Leser können zwischen verknüpften Begriffen wechseln."
 #: studio/forms/reference.py:354
 msgid "not linked"
 msgstr "nicht verknüpft"
-
-#: studio/forms/reference.py:363 templates/glossary/glossary_detail.html:14
-#: templates/glossary/glossary_list.html:23
-msgid "Topic"
-msgstr "Thema"
 
 #: studio/forms/reference.py:365
 msgid "Detailed explanation"
@@ -3222,7 +3260,9 @@ msgstr "Erstelle dein MentoroAI-Konto"
 msgid ""
 "With an account you can apply to write guides, prompts and practical "
 "examples."
-msgstr "Mit einem Konto kannst du dich als Autor für Leitfäden, Prompts und Praxisbeispiele bewerben."
+msgstr ""
+"Mit einem Konto kannst du dich als Autor für Leitfäden, Prompts und "
+"Praxisbeispiele bewerben."
 
 #: templates/account/signup.html:41
 msgid "Sign up with Google"
@@ -3527,10 +3567,6 @@ msgstr "Tools durchsuchen …"
 #: templates/catalog/tool_list.html:26
 msgid "All categories"
 msgstr "Alle Kategorien"
-
-#: templates/catalog/tool_list.html:49
-msgid "Reset filters"
-msgstr "Filter zurücksetzen"
 
 #: templates/catalog/tool_list.html:50 templates/ops/seo_check.html:23
 #: templates/prompts/prompt_list.html:24
@@ -5299,10 +5335,6 @@ msgstr "Erklärungen von Begriffen aus dem Bereich der KI"
 #: templates/glossary/glossary_list.html:21
 msgid "Search term..."
 msgstr "Suchbegriff …"
-
-#: templates/glossary/glossary_list.html:25 templates/partials/_topics.html:5
-msgid "All topics"
-msgstr "Alle Themen"
 
 #: templates/guides/guide_detail.html:48
 msgid "Suitable AI tools"
@@ -7208,7 +7240,10 @@ msgstr "Greife auf deine Inhalte zu und erstelle neue Artikel."
 msgid ""
 "Want to write guides, prompts or practical examples? Create a free account "
 "first. After that, an administrator decides about author access."
-msgstr "Möchtest du Leitfäden, Prompts oder Praxisbeispiele schreiben? Erstelle zuerst ein kostenloses Konto. Danach entscheidet ein Administrator über deine Autorenfreigabe."
+msgstr ""
+"Möchtest du Leitfäden, Prompts oder Praxisbeispiele schreiben? Erstelle "
+"zuerst ein kostenloses Konto. Danach entscheidet ein Administrator über "
+"deine Autorenfreigabe."
 
 #: templates/partials/author_info_card.html:14
 msgid ""
@@ -8061,10 +8096,6 @@ msgstr "Zuletzt veröffentlicht zuerst"
 #: templates/studio/content/list.html:47
 msgid "Author"
 msgstr "Autor"
-
-#: templates/studio/content/list.html:53
-msgid "Apply"
-msgstr "Anwenden"
 
 #: templates/studio/content/list.html:57
 msgid "Whose content"
@@ -11257,9 +11288,8 @@ msgstr ""
 #~ msgid "CI coverage gates for editorial and schema changes."
 #~ msgstr "CI-Abdeckungsgates für redaktionelle und Schemaänderungen."
 
-#, fuzzy
 #~ msgid "Rate this tool"
-#~ msgstr "Zu den Tools"
+#~ msgstr ""
 
 #~ msgid "Functions"
 #~ msgstr "Funktionen"
@@ -11517,13 +11547,12 @@ msgstr ""
 #~ msgid "Use Case:"
 #~ msgstr "Anwendungsfall:"
 
-#, fuzzy, python-format
+#, python-format
 #~ msgid "Seite %(page_obj.number)s von %(page_obj.paginator.num_pages)s"
-#~ msgstr "Seite %(page_obj.number)s von {{ page_obj.paginator.num_pages }}"
+#~ msgstr ""
 
-#, fuzzy
 #~ msgid "Use Cases Overview"
-#~ msgstr "Guide-Übersicht"
+#~ msgstr ""
 
 #~ msgid "Mindestens ein Tool wird für den Score-Vergleich benötigt."
 #~ msgstr "Mindestens ein Tool wird für den Score-Vergleich benötigt."

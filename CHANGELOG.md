@@ -10,6 +10,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- search results can be narrowed to a category of tools, guides and practical examples or
+  to a tag of prompt templates, together with the type; explained terms lead to their topic
+  in the glossary (#255)
 - "My account" shows whether author access has been granted and how to ask for it; the
   account menu, the home page and the closed Studio tell registered people without it, too. The button
   for registering no longer sounds as if it made people authors

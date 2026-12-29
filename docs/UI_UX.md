@@ -95,6 +95,10 @@ relevance. Terms of the glossary stand in a block of their own. Everything is re
 from the published snapshots (`search/adapters/published.py`); corrections come
 from public titles, tool names and terms only (`search/spelling.py`).
 
+Type and topic narrow the finished answer (`search/facets.py`), so no filter works on a list that
+was cut before. Every number says how many results a choice will show. A topic without
+results, from an old link for example, is ignored and the page says so.
+
 ## 4. Functions that have to survive every redesign
 
 | Function | Guarded by |

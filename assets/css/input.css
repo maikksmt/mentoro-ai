@@ -1524,6 +1524,20 @@ dl mark {
     gap: 0.5rem;
 }
 
+.search-topic-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block: 1rem;
+}
+
+.search-topic-filter .select {
+    flex: 0 1 20rem;
+    width: auto;
+    min-width: min(100%, 12rem);
+}
+
 .filter-chips {
     display: flex;
     flex-wrap: wrap;

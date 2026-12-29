@@ -77,7 +77,8 @@
                         <p>{% trans "Nothing contains all of your words. These results contain at least one of them." %}</p>
                     {% endif %}
                     {% if search_response.total_count %}
-                        <p>{% blocktrans count counter=search_response.total_count with query=answered.value %}{{ counter }} result for “{{ query }}”{% plural %}{{ counter }} results for “{{ query }}”{% endblocktrans %}</p>
+                        <p>{% if narrowed.is_narrowed %}{% blocktrans count counter=shown_results|length with query=answered.value total=search_response.total_count %}{{ counter }} of {{ total }} results for “{{ query }}”{% plural %}{{ counter }} of {{ total }} results for “{{ query }}”{% endblocktrans %}{% else %}{% blocktrans count counter=search_response.total_count with query=answered.value %}{{ counter }} result for “{{ query }}”{% plural %}{{ counter }} results for “{{ query }}”{% endblocktrans %}{% endif %}</p>
+                        {% if narrowed.topic_is_unknown %}<p>{% trans "None of these results belongs to the topic in the address, so all of them are shown." %}</p>{% endif %}
                     {% elif not search_response.has_named_term %}
                         <p>{% blocktrans with query=answered.value %}No results for “{{ query }}”, but these terms may help.{% endblocktrans %}</p>
                     {% else %}
@@ -85,28 +86,28 @@
                     {% endif %}
                 </div>
 
-                {% if search_response.names_glossary_term or not search_response.results %}
+                {# Terms have topics of their own, so they do not belong to a chosen category or tag. #}
+                {% if not narrowed.topic %}{% if search_response.names_glossary_term or not search_response.results %}
                     {% include "search/_glossary_matches.html" %}
-                {% endif %}
+                {% endif %}{% endif %}
 
                 {% if search_response.results %}
                 <h3 class="sr-only">{% trans "Results by type" %}</h3>
                 <ul class="flex flex-wrap gap-2 my-4">
                     <li>
-                        <a href="?q={{ search_response.query.value|urlencode:'' }}"
-                           class="btn btn-sm touch-target {% if selected_kind %}btn-outline{% else %}btn-neutral{% endif %}"
-                           {% if not selected_kind %}aria-current="true"{% endif %}>{% trans "All" %}: {{ search_response.total_count }}</a>
+                        <a href="{{ narrowed.url_without_kind }}"
+                           class="btn btn-sm touch-target {% if narrowed.kind %}btn-outline{% else %}btn-neutral{% endif %}"
+                           {% if not narrowed.kind %}aria-current="true"{% endif %}>{% trans "All" %}: {{ narrowed.total_count }}</a>
                     </li>
-                    {% for entry in search_response.counts %}
-                        {% if entry.count %}
-                            <li>
-                                <a href="?q={{ search_response.query.value|urlencode:'' }}&amp;type={{ entry.kind }}"
-                                   class="btn btn-sm touch-target {% if selected_kind == entry.kind %}btn-neutral{% else %}btn-outline{% endif %}"
-                                   {% if selected_kind == entry.kind %}aria-current="true"{% endif %}>{% search_kind_plural_label entry.kind %}: {{ entry.count }}</a>
-                            </li>
-                        {% endif %}
+                    {% for kind, count, url in narrowed.kind_links %}
+                        <li>
+                            <a href="{{ url }}"
+                               class="btn btn-sm touch-target {% if narrowed.kind == kind %}btn-neutral{% else %}btn-outline{% endif %}"
+                               {% if narrowed.kind == kind %}aria-current="true"{% endif %}>{% search_kind_plural_label kind %}: {{ count }}</a>
+                        </li>
                     {% endfor %}
                 </ul>
+                {% include "search/_topic_filter.html" %}
 
                 <ol class="flex flex-col gap-3">
                     {% for result in shown_results %}
@@ -131,7 +132,7 @@
                         </li>
                     {% endfor %}
                 </ol>
-                {% if not search_response.names_glossary_term %}
+                {% if not search_response.names_glossary_term and not narrowed.topic %}
                     {% include "search/_glossary_matches.html" %}
                 {% endif %}
                 {% endif %}
