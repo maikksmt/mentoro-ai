@@ -16,5 +16,6 @@ The rules of [CONTRIBUTING.md](CONTRIBUTING.md) hold for everybody. Read before 
   an accepted page need the owner's approval (section 10 of DESIGN.md).
 - Never change `assets/css/tokens.css` or `static/css/output.css` by hand, nor logo and font files at all.
 - New pictures, icons and fonts need a clear licence and a line in
-  [docs/BRAND_ASSETS_LICENSE.md](docs/BRAND_ASSETS_LICENSE.md).
+  [docs/BRAND_ASSETS_LICENSE.md](docs/BRAND_ASSETS_LICENSE.md), copied software and icons by others one in
+  [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
 - Merging into `main` deploys. Push, merge and release only when the owner asks for it.

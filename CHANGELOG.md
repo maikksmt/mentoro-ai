@@ -14,7 +14,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   stylesheet (`docs/DESIGN_TOKENS.md`); tests calculate the contrast of every pair of colours
 - preview pictures for shared links in German and English, and a logo for structured data
 - a licence for each kind of file: the logo, the area icons and the preview pictures are not under the
-  GPL, own illustrations are CC BY 4.0 (`docs/BRAND_ASSETS_LICENSE.md`)
+  GPL, own illustrations are CC BY 4.0 (`docs/BRAND_ASSETS_LICENSE.md`). The rights in the software stay as
+  they were. Notices of bundled software and icons are in `docs/THIRD_PARTY_NOTICES.md`
 - Studio: "Import an entry" takes over a prepared guide, prompt or practical example with both
   languages in one step, as a draft or submitted for review. Everything is stored or nothing,
   the same import again creates no second entry, and a change needs the state it is based on. Every

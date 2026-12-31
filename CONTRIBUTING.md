@@ -136,10 +136,12 @@ MentoroAI is licensed under the **GNU General Public License v3 (or later)**.
 By submitting a pull request, you agree that your contribution will be released under GPLv3+.  
 Ensure you hold the necessary rights to your work.
 
-The name, the logo and the other brand assets are **not** under the GPL, and own illustrations are under
-CC BY 4.0. Every new picture, icon or font needs a known creator and a clear licence, and a line in
-[`docs/BRAND_ASSETS_LICENSE.md`](docs/BRAND_ASSETS_LICENSE.md) or
-[`docs/AI_HISTORY_ASSETS.md`](docs/AI_HISTORY_ASSETS.md).
+The logo and the other brand assets are **not** under the GPL, and own illustrations are under CC BY 4.0. An
+illustration you contribute is released under CC BY 4.0 as well. Say if an AI made it or helped, and which
+one. Every new picture, icon, font or copied piece of software needs a known creator and a clear licence, and
+a line in [`docs/BRAND_ASSETS_LICENSE.md`](docs/BRAND_ASSETS_LICENSE.md),
+[`docs/AI_HISTORY_ASSETS.md`](docs/AI_HISTORY_ASSETS.md) or
+[`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md).
 
 More details: see `LICENSE.txt`.
 

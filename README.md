@@ -102,11 +102,13 @@ MentoroAI is licensed under the **GNU GPLv3 (or later)**.
 - Commercial use of the code allowed
 - Redistribution must follow GPL rules
 
-**Not under the GPL:** the name, the logo, the area icons and the preview pictures of MentoroAI. Own
-illustrations are available under CC BY 4.0; fonts, icons and photos by others keep their licences.
-Whoever publishes a website of their own from this code replaces the brand assets.
+**Not under the GPL:** the logo, the area icons and the preview pictures of MentoroAI. They are separate
+works and restrict nothing in the software. Own illustrations are available under CC BY 4.0; fonts, icons
+and photos by others keep their licences. A project of your own must not look as if it were MentoroAI:
+give it its own name and signs. Saying that it is based on MentoroAI is always fine.
 
-See: `LICENSE.txt` and [`docs/BRAND_ASSETS_LICENSE.md`](docs/BRAND_ASSETS_LICENSE.md)
+See: `LICENSE.txt`, [`docs/BRAND_ASSETS_LICENSE.md`](docs/BRAND_ASSETS_LICENSE.md) with the terms under
+section 7 of the GPL, and [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md)
 
 ---
 
@@ -226,11 +228,13 @@ MentoroAI steht unter der **GNU GPLv3 (oder später)**.
 - Kommerzielle Nutzung des Codes erlaubt
 - Weitergabe muss GPL-konform erfolgen
 
-**Nicht unter der GPL:** Name, Logo, Bereichs-Icons und Vorschaubilder von MentoroAI. Eigene
-Illustrationen stehen unter CC BY 4.0; Schriften, Icons und Fotos anderer behalten ihre Lizenzen.
-Wer aus diesem Code eine eigene Website veröffentlicht, ersetzt die Markenbestandteile.
+**Nicht unter der GPL:** Logo, Bereichs-Icons und Vorschaubilder von MentoroAI. Sie sind eigenständige
+Werke und schränken an der Software nichts ein. Eigene Illustrationen stehen unter CC BY 4.0; Schriften,
+Icons und Fotos anderer behalten ihre Lizenzen. Ein eigenes Projekt darf nicht so aussehen, als wäre es
+MentoroAI: Gib ihm einen eigenen Namen und eigene Zeichen. Dass es auf MentoroAI beruht, darfst du immer sagen.
 
-Siehe: `LICENSE.txt` und [`docs/BRAND_ASSETS_LICENSE.md`](docs/BRAND_ASSETS_LICENSE.md)
+Siehe: `LICENSE.txt`, [`docs/BRAND_ASSETS_LICENSE.md`](docs/BRAND_ASSETS_LICENSE.md) mit den Bedingungen nach
+Abschnitt 7 der GPL und [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md)
 
 ---
 

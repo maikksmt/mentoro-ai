@@ -99,8 +99,9 @@ ASSETS_FOOT = """
 ## Own work
 
 Made for this page. The diagrams and the noise pictures are available under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit "MentoroAI". The preview pictures
-carry the logo and are brand assets. Details: [BRAND_ASSETS_LICENSE.md](BRAND_ASSETS_LICENSE.md).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit "MentoroAI", as far as there are rights
+that can be given. The files of the diagrams are also under the GPL like all templates. The preview
+pictures carry the logo and are brand assets. Details: [BRAND_ASSETS_LICENSE.md](BRAND_ASSETS_LICENSE.md).
 
 | Asset | Content |
 |---|---|
@@ -113,7 +114,7 @@ carry the logo and are brand assets. Details: [BRAND_ASSETS_LICENSE.md](BRAND_AS
 | `graphics/transformer.html` | how a transformer works |
 | `graphics/protein.html` | chain and folded shape of a protein, own drawing from the measured coordinates of PDB entry [6Y4F](https://www.rcsb.org/structure/6Y4F) (data under CC0), retrieved 2026-12-29 |
 | `graphics/multimodal.html` | media in a shared space, image from noise |
-| `graphics/jagged.html` | success rates from the AI Index 2026, own drawing |
+| `graphics/jagged.html` | success rates reported by the AI Index 2026 of Stanford University, own drawing; the report has a licence of its own |
 | `noise-1.webp` to `noise-4.webp` | own drawing of a lighthouse with noise added by calculation, not the output of an AI model |
 | `og-de.jpg`, `og-en.jpg` | preview for shared links: `computer-room` with logo and title of the page, built in the design lab |
 
