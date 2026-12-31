@@ -150,6 +150,26 @@ const flows = [
         await author.locator('.tox-pop button[data-mce-name=blockremove]').click();
         assert.equal((await body(author, id).innerText()).replace(/\s+/g, ' ').trim(), 'Davor Danach');
     }],
+    ['a click counts although the toolbar is drawn anew while the button is held', async ({author}) => {
+        await create(author, 'guides');
+        const id = await richText(author, 1);
+        await body(author, id).click();
+        await insertBlueprint(author, id, 'checklist');
+        await body(author, id).locator('li').first().click();
+        const button = author.locator('.tox-pop button[data-mce-name=blockremove]');
+        await button.hover();
+        const old = await button.elementHandle();
+        await author.mouse.down();
+        await author.evaluate(name => tinymce.get(name).nodeChanged(), id);
+        await author.waitForFunction(element => !element.isConnected, old);
+        await button.waitFor();
+        await author.mouse.up();
+        await body(author, id).locator('li').first().waitFor({state: 'detached'});
+        assert.equal(await body(author, id).locator('.not-prose').count(), 0);
+        // One click, one step: a single undo brings the block back.
+        await undoWith(author, 'z');
+        assert.equal(await body(author, id).locator('.not-prose').count(), 1);
+    }],
     ['every type, every editor, also new rows, in the language of the content', async ({author}) => {
         const example = {de: 'Der eine Satz, den Leser sich merken sollen.', en: 'The one sentence readers should remember.'};
         for (const [type, language, rows] of [['guides', 'de', 'section'], ['guides', 'en', 'section'], ['prompts', 'en'], ['usecases', 'de']]) {
