@@ -230,6 +230,10 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- a message that concerns a whole form, such as a wrong password, is announced by screen readers on
+  all account pages
+- text no longer jumps when the fonts arrive: a font of the device with the same measures keeps the
+  place, and nothing has to be loaded in advance
 - the cookie dialog has a name, takes the focus, keeps it and gives it back
 - signing in leads back to the page one came from, only within this website
 - two people who save the same title at the same moment both get their entry
