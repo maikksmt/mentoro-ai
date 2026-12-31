@@ -63,15 +63,15 @@ const flows = [
     ['a part of a name, another spelling and a typing error find the tool', async ({reader}) => {
         for (const text of ['chat', 'gpt', 'chat gpt', 'chatgtp']) {
             await reader.goto(`${BASE}/de/search/?q=${encodeURIComponent(text)}`);
-            assert.equal((await reader.locator('.editorial-card .card-link').first().textContent()).trim(), 'ChatGPT', text);
+            assert.equal((await reader.locator('.search-hit .card-link').first().textContent()).trim(), 'ChatGPT', text);
         }
         assert.match(await reader.textContent('main [role=status]'), /chatgtp.*ChatGPT/s);
     }],
     ['results are narrowed to one type, and a term is explained', async ({reader}) => {
         await reader.goto(`${BASE}/de/search/?q=chat`);
-        const all = await reader.locator('ol .editorial-card').count();
+        const all = await reader.locator('ol .search-hit').count();
         await follow(reader, reader.locator('main a[href*="type=tool"]'));
-        const tools = await reader.locator('ol .editorial-card').count();
+        const tools = await reader.locator('ol .search-hit').count();
         assert(tools > 0 && tools < all);
         assert.equal(await reader.inputValue('#search-input'), 'chat');
         await reader.goto(`${BASE}/de/search/?q=Token`);
@@ -79,7 +79,7 @@ const flows = [
         assert.equal(await heading(reader), 'Token');
     }],
     ['results are narrowed to a topic, which stays with type, language and "back"', async ({reader, phone}) => {
-        const shown = page => page.locator('ol .editorial-card').count();
+        const shown = page => page.locator('ol .search-hit').count();
         for (const page of [reader, phone]) {
             await page.goto(`${BASE}/de/search/?q=chat`);
             const all = await shown(page);
