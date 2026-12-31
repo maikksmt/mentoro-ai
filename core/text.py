@@ -9,7 +9,7 @@ testable function instead of in every calling template.
 import html as html_entities
 import re
 
-import bleach
+import nh3
 
 #: The uniform intro length for editorial cards.
 #:
@@ -25,16 +25,23 @@ EDITORIAL_INTRO_MAX_CHARS = 200
 #: identical everywhere and greppable in tests.
 ELLIPSIS = "..."
 
-# ``<br>`` is a void element: the sanitiser removes it without leaving any
-# whitespace, so "Line one<br>Line two" would collapse into "Line oneLine two".
-# Block elements do not have that problem - the sanitiser already emits a
-# newline between them. This normalises one known void element; it is not an
-# attempt to parse HTML with a regular expression.
-#
-# The attribute part is not decoration: the stored content really does carry
-# tags like `<br data-start="749" data-end="752">` from the editor it was
-# pasted out of, and matching only the bare tag glued "assistant." to "Learn".
-_LINE_BREAK = re.compile(r"<br\b[^>]*>", re.IGNORECASE)
+#: Elements a browser puts on a line of their own. Removing one must not glue the
+#: words before and after it together.
+BLOCK_TAGS = frozenset({
+    "address", "article", "aside", "blockquote", "dd", "details", "dialog", "div", "dl", "dt", "fieldset",
+    "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr",
+    "li", "main", "nav", "ol", "p", "pre", "section", "table", "ul",
+})
+
+# Leaves nothing but line breaks and block elements, all without attributes ("*" has
+# to be there and empty: without it nh3 allows "title" and "lang" everywhere).
+# ``clean_content_tags`` is empty: the text of a removed element stays, as text.
+_STRUCTURE = nh3.Cleaner(tags={"br", *BLOCK_TAGS}, attributes={"*": set()}, clean_content_tags=set(), link_rel=None)
+
+# A tag in the result of ``_STRUCTURE``. That is no attempt to parse HTML with a
+# regular expression: the sanitizer has parsed it, writes every tag in exactly
+# this form and escapes each "<" that is text.
+_PLAIN_TAG = re.compile(r"<(/?)[a-z0-9]+>")
 
 # Trailing punctuation left dangling by the cut would read as ".." or ",..."
 _DANGLING = " \t\n\r,;:.!?-–—…"
@@ -44,21 +51,21 @@ def visible_text(value) -> str:
     """
     Returns only the human-visible text of a stored rich-text value.
 
-    Tags are removed with bleach - the sanitiser the ``richtext`` filter
-    already relies on - rather than with a regular expression. Entities are
-    then decoded, so that Django's autoescaping escapes them exactly once on
-    output instead of rendering ``&amp;`` as ``&amp;amp;``.
+    Tags are removed by nh3 - the sanitizer the ``richtext`` filter relies on -
+    rather than with a regular expression. Entities are then decoded, so that
+    Django's autoescaping escapes them exactly once on output instead of
+    rendering ``&amp;`` as ``&amp;amp;``.
 
     The result is always a plain ``str``: never a ``SafeString``, so a caller
     cannot accidentally inject markup by piping this through ``|safe``.
     """
     if not value:
         return ""
-    with_breaks = _LINE_BREAK.sub(" ", str(value))
-    stripped = bleach.clean(with_breaks, tags=[], attributes={}, strip=True)
-    # split()/join() collapses the newlines the sanitiser leaves at block
-    # boundaries, along with any authored indentation, into single spaces.
-    return " ".join(html_entities.unescape(stripped).split())
+    structure = _STRUCTURE.clean(str(value))
+    # A space where a line or block begins; split()/join() then collapses it and
+    # any authored indentation into single spaces.
+    text = _PLAIN_TAG.sub(lambda tag: "" if tag[1] else " ", structure)
+    return " ".join(html_entities.unescape(text).split())
 
 
 def truncate_at_word_boundary(
