@@ -1,6 +1,7 @@
 from urllib.parse import parse_qs, urlparse
 
 from allauth.account.models import EmailAddress
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.contrib.messages import get_messages
@@ -160,6 +161,20 @@ class AccountDashboardLabelTests(TestCase):
             with self.subTest(name=name):
                 self.assertIn(f'for="id_{name}"', html)
                 self.assertIn(f'id="id_{name}"', html)
+
+
+class FormErrorTests(TestCase):
+    def test_an_error_of_the_whole_form_is_announced(self):
+        response = self.client.post(reverse("account_login"), {"login": "nobody@example.test", "password": "wrong"})
+        self.assertContains(response, '<div role="alert"><ul class="errorlist nonfield">')
+        self.assertNotContains(self.client.get(reverse("account_login")), 'role="alert"')
+
+    def test_every_account_page_announces_it(self):
+        pages = [page for page in (settings.BASE_DIR / "templates").rglob("*.html") if "non_field_errors" in page.read_text()]
+        self.assertGreater(len(pages), 7)
+        for page in pages:
+            with self.subTest(page=page.name):
+                self.assertIn('<div role="alert">{{ form.non_field_errors }}</div>', page.read_text())
 
 
 class AuthorAccessStatusTests(TestCase):

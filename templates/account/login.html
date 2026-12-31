@@ -66,7 +66,7 @@
                 <form method="post" action="{% url 'account_login' %}" class="space-y-4">
                     {% csrf_token %}
                     {{ redirect_field }}
-                    {{ form.non_field_errors }}
+                    {% if form.non_field_errors %}<div role="alert">{{ form.non_field_errors }}</div>{% endif %}
 
                     <div>
                         <label class="field-label" for="{{ form.login.id_for_label }}">{% trans "eMail" %}</label>
