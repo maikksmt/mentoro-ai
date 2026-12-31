@@ -195,7 +195,7 @@ and name in one file or in one colour, are in the design lab and come here only 
 
 ### Area icons
 
-Only source: `partials/_kind_icon.html`, a field of 24 × 24. Open book: guides. Speech bubble with
+Shown by `partials/_kind_icon.html`, drawn in `templates/marke/` on a field of 24 × 24. Open book: guides. Speech bubble with
 pen: Prompt Studio. Tool case: tools. Shop with awning: practical examples. Triangle above lines of
 text: glossary.
 

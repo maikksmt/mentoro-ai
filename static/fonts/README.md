@@ -21,11 +21,24 @@ Western European languages and one for the rest of the Latin alphabet, which bro
 load only when a page needs it. **Never reduce or change these files.** Their
 licences reserve a font name, and a version changed by us could not keep it.
 
-Whether what Google Fonts has agreed with Adobe about the name "Source" also covers
-others who host the same files is not settled. The files Adobe publishes itself
-([release 3.052R](https://github.com/adobe-fonts/source-sans/releases/tag/3.052R),
-`WOFF2/VF`) have the same shapes without that question, but are about six times as
-large: 170 instead of 30 KB for upright text.
+### The name "Source"
+
+Adobe has reserved it. The files here come from Google, which changed Adobe's: fewer
+characters (277 instead of the complete set), another line height, another internal name.
+
+- For the publisher of the licence, a font cut into parts is a modified version, and such
+  a version may carry a reserved name only with written permission
+  ([web fonts and reserved names](https://openfontlicense.org/webfonts-and-reserved-font-names/)).
+- Google describes permissions for itself and its affiliates
+  ([requirements](https://googlefonts.github.io/gf-guide/requirements.html)). Nothing published says
+  that Adobe has given one, or that it covers others who pass the same files on.
+
+So **it is open whether this website may use these files under this name.** Free of the question are
+the files Adobe publishes itself
+([release 3.052R](https://github.com/adobe-fonts/source-sans/releases/tag/3.052R), `WOFF2/VF`), unchanged.
+Tried on 31 December 2026, with `ascent-override: 102.4%` and `descent-override: 40%`: in Chromium
+every pixel is the same, in Firefox and Safari some lines of text move by one pixel. Upright text costs
+170 instead of 30 KB, italic 138 instead of 29 KB. The owner decides.
 
 ## Reduced files of JetBrains Mono
 
