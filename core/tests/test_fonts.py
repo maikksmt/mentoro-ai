@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 from django.conf import settings
+from django.template.loader import render_to_string
 from django.test import SimpleTestCase
 
 FONTS = Path(settings.BASE_DIR) / "static/fonts"
@@ -30,3 +31,16 @@ class FontTests(SimpleTestCase):
         self.assertTrue(ranges)
         for expected in ranges:
             self.assertEqual(expected.split(", "), characters)
+
+    def test_the_fonts_every_page_needs_come_with_the_stylesheet(self):
+        """Otherwise the text moves once they arrive. An address the stylesheet does not use would be loaded twice."""
+        html, css = render_to_string("partials/_font_preload.html"), (Path(settings.BASE_DIR) / "assets/css/input.css").read_text()
+        addresses = re.findall(r'<link rel="preload" href="([^"]+)" as="font" type="font/woff2" crossorigin>', html)
+        self.assertEqual(len(addresses), 2)
+        for address in addresses:
+            # Production adds a checksum before the ending.
+            name = re.sub(r"\.[0-9a-f]{12}(?=\.woff2$)", "", address).rsplit("/", 1)[1]
+            self.assertIn(f'/{name}")', css)
+        for base in ("templates/base.html", "templates/studio/base.html"):
+            text = (Path(settings.BASE_DIR) / base).read_text()
+            self.assertLess(text.index("_font_preload.html"), text.index("css/output.css"), base)

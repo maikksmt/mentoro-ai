@@ -1,0 +1,3 @@
+{# The two fonts every page needs, fetched together with the stylesheet: without this, the text changes its size once they arrive. #}
+{% load static %}<link rel="preload" href="{% static 'fonts/lexend/lexend-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'fonts/source-sans-3/source-sans-3-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>

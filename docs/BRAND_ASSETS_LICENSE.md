@@ -15,6 +15,7 @@ what the software licence gives away. Illustrations that help people learn may b
 | **Logo, seal and wordmark** | `static/marke/`, `static/img/favicon.ico`, `static/img/apple-touch-icon-*.png`, `static/img/logo-512.png` | brand asset, see below |
 | **Area icons** | the five drawings in `templates/partials/_kind_icon.html` | brand asset, see below |
 | **Preview pictures for shared links** | `static/img/og-de.png`, `static/img/og-en.png`; layout and lettering of `static/img/ai-history/og-*.jpg` | brand asset, see below; the photo in the last two is in the public domain (NASA) |
+| **Templates and pictures for social media and video** | not in this repository | separate brand assets, not released for free use |
 | **Own editorial illustrations** | `static/img/example.svg`, `static/img/ai-history/noise-*.webp`, the drawings in `templates/content/ai_history/graphics/` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see below |
 | **Heroicons 2** | through the package `heroicons` | MIT, Tailwind Labs |
 | **Fonts** | `static/fonts/` | SIL Open Font License 1.1, `OFL.txt` in each folder, origin in [`static/fonts/README.md`](../static/fonts/README.md) |
