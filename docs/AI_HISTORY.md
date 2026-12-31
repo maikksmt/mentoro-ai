@@ -22,7 +22,7 @@ through the code, in a pull request like everything else.
 | Diagrams, one file for both languages | `templates/content/ai_history/graphics/` |
 | Layout of the page | `templates/content/ai_history/page.html` and the `_*.html` beside it |
 | Tags for the texts | `content/templatetags/ai_history.py` |
-| Styles | `assets/css/input.css`, section "History of AI" |
+| Styles | `assets/css/base.css`, section "History of AI"; look of the page in `assets/css/input.css` |
 | Sitemap | `AiHistorySitemap` in `core/sitemaps.py` |
 | Tests | `content/tests/test_ai_history.py`, `e2e/ai-history.js` |
 

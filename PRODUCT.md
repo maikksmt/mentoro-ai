@@ -59,7 +59,10 @@ improve their own prompts without an account and without sending them anywhere.
 - Name: **MentoroAI**, in one word. The workspace is **MentoroAI Studio**.
 - Voice: plain, friendly, precise. German uses the informal "du" in the whole
   interface; articles may address readers as their authors choose.
+- Logo, colours, fonts and the five area icons are accepted and fixed: [DESIGN.md](DESIGN.md).
 - Each kind of content keeps its colour and icon everywhere.
+- The brand assets are not under the software licence:
+  [docs/BRAND_ASSETS_LICENSE.md](docs/BRAND_ASSETS_LICENSE.md).
 
 ## Evidence on Hand
 

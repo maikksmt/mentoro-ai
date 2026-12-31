@@ -27,7 +27,7 @@ Design rules are in [`../DESIGN.md`](../DESIGN.md), users and purpose in
 | Studio help | help and style guide, all blueprints | `studio/help.html`, `studio/layout_examples.html` |
 
 Shared parts: `_page_head`, `_kind_icon`, `_editorial_card`, `_tool_card`,
-`_detail_meta`, `_outline`, `pagination`, `breadcrumbs`, `copy_block`,
+`_side_list` (pages beside a text), `_side_tools` (tools beside a text), `_detail_meta`, `_outline`, `pagination`, `breadcrumbs`, `copy_block`,
 `author_info_card`.
 
 ## 2. Journeys
@@ -80,6 +80,16 @@ Relevance: **A** blocks or misleads, **B** costs time or trust, **C** polish.
 | 26 | Copied code lost blank lines and spaces | readers | A | copied unchanged |
 | 27 | The glossary showed two lists while searching, with different rules | readers | A | one search and one list ([`GLOSSARY.md`](GLOSSARY.md)) |
 
+Findings of the quality check of December 2026, before the present design went into the website:
+
+| # | Finding | For whom | | Result |
+|---|---|---|---|---|
+| 28 | The cookie dialog had no name, did not take the focus and let it leave | keyboard, screen readers | A | fixed, tested; consent itself works as before |
+| 29 | Signing in from a page led to the account instead of back | readers | B | leads back; only to addresses of this website |
+| 30 | Two people who saved the same title at the same moment got an error page | authors | A | the second one gets the next free address |
+| 31 | A click on the bar of a block in the editor could miss while the editor drew it anew | authors | A | the press counts, also by touch and keyboard |
+| 32 | First and last name in the account did not offer the browser's own data | everybody | B | `autocomplete` |
+
 Suggestions that change what the product does, and were therefore left alone:
 search and filters on the lists of guides, prompts and practical examples; a level (beginner, advanced) for guides; an explanation of the tool
 ratings; public pricing plans; drawn icons instead of emoji in the blueprints; a
@@ -120,6 +130,7 @@ results, from an old link for example, is ignored and the page says so.
 | Conflicts are reported, nothing is overwritten | `studio/tests/test_editing.py`, `e2e/flows.js` |
 | Version history and restore | `studio/tests/test_revisions.py`, `e2e/flows.js` |
 | Links to other websites open in a new tab | `core/tests/test_external_links.py` |
+| Design values have one source, and every pair of colours keeps its contrast | `core/tests/test_design_tokens.py` |
 | 17 blueprints with their rules | `studio/tests/test_blueprints.py`, `e2e/blueprints.js` |
 | Folding, reference view, stable layout | `studio/tests/test_long_texts.py`, `e2e/editing.js` |
 | Reference data in the Studio only | `studio/tests/test_reference.py`, `studio/tests/test_audit_admin_access.py` |

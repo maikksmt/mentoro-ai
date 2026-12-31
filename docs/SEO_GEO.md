@@ -180,6 +180,19 @@ few visitors missing field data means nothing. Images need width and height, bel
 Google Tag Manager loads only after consent to statistics (`js/klaro/config.js`), so it costs
 no one else anything.
 
+### Pictures for shared links
+
+`core/seo/utils.py` decides, in this order:
+
+1. the picture of the entry itself (`hero_image_url`). The views ask for it, but no model has one yet
+2. a picture of the page: the history of AI has `static/img/ai-history/og-de.jpg` and `og-en.jpg`
+3. `static/img/og-de.png` or `og-en.png`, after the language of the page
+
+Pictures 2 and 3 have 1200 × 630 pixels. The address is always absolute. X takes the picture from
+`og:image`, so there is no `twitter:image`. The logo of the organisation in structured data is `static/img/logo-512.png`.
+Networks keep a preview for days or weeks. After a change, their own tools fetch it again
+(for example the Sharing Debugger of Facebook and the Post Inspector of LinkedIn).
+
 ### Images
 
 | Images | Delivered | Decision |

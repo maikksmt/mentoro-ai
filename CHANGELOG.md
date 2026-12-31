@@ -10,6 +10,11 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- one source for all values of the design, `assets/css/tokens.json`, and a generator for the
+  stylesheet (`docs/DESIGN_TOKENS.md`); tests calculate the contrast of every pair of colours
+- preview pictures for shared links in German and English, and a logo for structured data
+- a licence for each kind of file: the logo, the area icons and the preview pictures are not under the
+  GPL, own illustrations are CC BY 4.0 (`docs/BRAND_ASSETS_LICENSE.md`)
 - Studio: "Import an entry" takes over a prepared guide, prompt or practical example with both
   languages in one step, as a draft or submitted for review. Everything is stored or nothing,
   the same import again creates no second entry, and a change needs the state it is based on. Every
@@ -140,6 +145,10 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- new design for the website, the account, the Studio and the e-mails, with a new logo: every
+  area has its colour and its tab, lists are open instead of cards, headings in Lexend and texts in
+  Source Sans 3. Addresses, texts, functions and stored content stay as they were (`DESIGN.md`;
+  release and way back: `docs/RELEASE_DESIGN_E.md`)
 - the search answers several times faster, with the same results in the same order: published
   snapshots are unpacked once per entry instead of once per tool and category, and each text is
   broken into words once per search instead of up to five times. No migration
@@ -221,6 +230,11 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- the cookie dialog has a name, takes the focus, keeps it and gives it back
+- signing in leads back to the page one came from, only within this website
+- two people who save the same title at the same moment both get their entry
+- a press on the bar of a block in the editor no longer misses while the bar is drawn anew
+- the fields for first and last name in the account offer the data of the browser
 - a tool or category with a German name only made the English catalogue, the Prompt Studio, the
   prompt list, practical examples with the tool and its own page fail with an error, and left
   cards of similar tools without a name to click on. The English pages now show the German text, as the German ones always did
@@ -253,6 +267,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Removed
 
+- the fonts DM Sans and Inter, the former preview picture, and a forgotten copy of the Tailwind program
+  that put 538 unused classes into the stylesheet
 - rating and "Featured" badge of tools on the website; rating, tags and "Freemium" in
   the tool form. The stored values are kept
 - `/glossary/autocomplete/` and an unused glossary API view; the list answers both
