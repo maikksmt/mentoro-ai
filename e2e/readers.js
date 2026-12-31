@@ -1,7 +1,7 @@
 // What readers do on the website: find, read, copy, switch, on a computer and
 // on a phone, with and without JavaScript.
 const assert = require('assert');
-const {BASE, TAB, contrast, launch, openPage, play, refuseCookies, signIn, switchLanguage} = require('./browser');
+const {BASE, TAB, contrast, launch, openPage, play, ratios, refuseCookies, signIn, switchLanguage} = require('./browser');
 
 const GUIDE = 'KI verstehen und nutzen: der Einstieg';
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
@@ -216,6 +216,102 @@ const flows = [
         await dialog.waitFor({state: 'detached'});
         assert(await page.evaluate(() => document.activeElement.matches('[data-cookie-settings]')));
         await page.context().close();
+    }],
+    ['texts, switches and focus of the cookie dialog stand out in both themes', async ({browser}) => {
+        const looks = [['light', 1280], ['dark', 1280], ['light', 320], ['dark', 320]];
+        // Playwright cannot imitate the high-contrast mode in WebKit.
+        if (process.env.E2E_BROWSER !== 'webkit') looks.push(['light', 1280, 'active'], ['dark', 1280, 'active']);
+        for (const [colorScheme, width, forcedColors = 'none'] of looks) {
+            const page = await openPage(browser, {colorScheme, forcedColors, viewport: {width, height: 800}});
+            const measure = async (find, least) => {
+                await page.waitForTimeout(500); // the switches move
+                const pairs = await page.evaluate(find);
+                const values = await ratios(page, pairs.map(pair => pair.slice(1)));
+                const faint = pairs.map(([name], index) => `${name} ${values[index].toFixed(2)}`).filter((_, index) => values[index] < least);
+                assert(!faint.length, `${colorScheme}, ${width} pixels, high contrast ${forcedColors}, below ${least} to 1: ${faint.join('; ')}`);
+                return Object.fromEntries(pairs.map(([name], index) => [name, values[index]]));
+            };
+            const texts = () => {
+                const box = document.querySelector('#klaro .cm-modal'), ground = getComputedStyle(box).backgroundColor;
+                return [...box.querySelectorAll('*')]
+                    .filter(element => element.checkVisibility() && [...element.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.data.trim()))
+                    .map(element => [element.textContent.trim(), getComputedStyle(element).color, element.matches('.cm-btn') ? getComputedStyle(element).backgroundColor : ground]);
+            };
+            // The border of a switch that is off, the surface of one that is on, and the knob in both.
+            const switches = () => {
+                const ground = getComputedStyle(document.querySelector('#klaro .cm-modal')).backgroundColor;
+                return [...document.querySelectorAll('#klaro .cm-list-input:not(.required)')].flatMap(field => {
+                    const track = field.parentElement.querySelector('.slider'), style = getComputedStyle(track), state = `${field.id} ${field.checked ? 'on' : 'off'}`;
+                    return [
+                        [`${state}, edge`, field.checked ? style.backgroundColor : style.outlineColor, ground],
+                        [`${state}, knob`, getComputedStyle(track, '::before').backgroundColor, style.backgroundColor],
+                    ];
+                });
+            };
+            const focus = () => {
+                const element = document.activeElement, drawn = element.matches('.cm-list-input') ? element.parentElement.querySelector('.slider') : element;
+                const style = getComputedStyle(drawn), seen = style.outlineStyle === 'solid' && parseFloat(style.outlineWidth) >= 2;
+                const ground = getComputedStyle(document.querySelector('#klaro .cm-modal')).backgroundColor;
+                return [[element.id || element.textContent.trim(), seen ? style.outlineColor : ground, ground]];
+            };
+            await page.goto(`${BASE}/de/`);
+            await page.waitForSelector('#klaro .cookie-modal');
+            for (const services of await page.locator('#klaro .cm-caret a').all()) await services.click();
+            const shown = await measure(texts, 4.5);
+            for (const text of ['Datenschutzerklärung', '(immer erforderlich)', 'Realisiert mit Klaro!', 'Google Analytics']) assert(text in shown, `${text}: not measured`);
+            // No choice is made to look more important than the others.
+            const buttons = ['Nur notwendige', 'Auswahl speichern', 'Alle akzeptieren'].map(name => shown[name]);
+            assert(Math.max(...buttons) - Math.min(...buttons) < 0.3, buttons.join(' '));
+            assert.equal(Object.keys(await measure(switches, 3)).length, 4);
+            await page.click('#klaro label[for=purpose-item-statistics]');
+            assert('purpose-item-statistics on, edge' in await measure(switches, 3));
+            await page.focus('#klaro-title');
+            const stops = new Set();
+            for (let i = 0; i < 10; i += 1) {
+                await page.keyboard.press(TAB);
+                if (await page.evaluate(() => Boolean(document.activeElement.closest('#klaro')))) Object.keys(await measure(focus, 3)).forEach(name => stops.add(name));
+            }
+            for (const name of ['Datenschutzerklärung', 'purpose-item-statistics', 'Nur notwendige', 'Alle akzeptieren']) assert(stops.has(name), `${name}: not reached`);
+            await page.context().close();
+        }
+    }],
+    ['the cookie dialog leads to the privacy policy, which can be read before the choice', async ({browser}) => {
+        for (const [language, name, title, viewport] of [
+            ['de', 'Datenschutzerklärung', 'Datenschutzerklärung', {width: 320, height: 568}],
+            ['en', 'privacy policy', 'Privacy Policy', {width: 1280, height: 800}],
+        ]) {
+            const page = await openPage(browser, {viewport});
+            await page.goto(`${BASE}/${language}/`);
+            const link = page.locator('#klaro .cm-header').getByRole('link', {name, exact: true});
+            const [policy] = await Promise.all([page.context().waitForEvent('page'), link.press('Enter')]);
+            await policy.waitForSelector('#klaro .cookie-modal');
+            assert.equal(new URL(policy.url()).pathname, `/${language}/legal/privacy/`);
+            assert.equal((await policy.locator('main h1').innerText()).trim(), title);
+            assert.equal(await policy.getAttribute('html', 'lang'), language);
+            // The same dialog, but beside the text: nothing is locked, nothing with the focus is behind it.
+            assert.equal(await policy.evaluate(() => document.querySelectorAll('body > [inert]').length), 0);
+            const box = await policy.locator('#klaro .cm-modal').boundingBox();
+            assert(box.y >= viewport.height * 0.38, `the dialog starts at ${box.y}`);
+            const refuse = await policy.locator('#klaro .cm-btn-decline').boundingBox();
+            assert(refuse.y + refuse.height <= viewport.height, 'the buttons are out of sight');
+            await policy.focus('main a');
+            for (let i = 0; i < 12; i += 1) {
+                const bottom = await policy.evaluate(() => document.activeElement.closest('#klaro') ? 0 : document.activeElement.getBoundingClientRect().bottom);
+                assert(bottom <= box.y + 1, `step ${i} has the focus behind the dialog: ${bottom}`);
+                await policy.keyboard.press(TAB);
+            }
+            // Reading is no choice.
+            const chosen = async () => (await page.context().cookies()).some(cookie => cookie.name === 'klaro');
+            assert.equal(await chosen(), false);
+            assert.equal(await page.locator('#klaro .cookie-modal').count(), 1);
+            await policy.click('#klaro .cm-btn-decline');
+            await policy.waitForSelector('#klaro .cookie-modal', {state: 'detached'});
+            assert.equal(await chosen(), true);
+            await page.reload();
+            await page.waitForFunction(() => window.klaro);
+            assert.equal(await page.locator('#klaro .cookie-modal').count(), 0);
+            await page.context().close();
+        }
     }],
     ['statistics start with the consent and not before', async ({browser}) => {
         const page = await openPage(browser);

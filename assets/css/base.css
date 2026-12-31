@@ -2887,26 +2887,124 @@ dl mark {
 }
 
 /* The consent dialog takes the site's font and, in the dark, its surfaces.
-   Texts, choices and the colours of the three buttons stay as they are. */
+   Texts and choices stay as they are. The three buttons keep their hues and are
+   as dark as white text needs, all with the same contrast, so that none of them
+   stands out more than before. e2e/readers.js measures every state. */
 .klaro {
     --font-family: var(--font-sans);
     --title-font-family: var(--font-heading);
     --border-radius: var(--radius-field);
+    --dark2: color-mix(in oklab, var(--quiet) 40%, var(--field));
+    --dark3: var(--quiet);
+    --blue1: color-mix(in oklab, var(--guide) 40%, var(--guide-accent));
+    --green1: color-mix(in oklab, var(--usecase) 40%, var(--usecase-accent));
 }
 
 [data-theme="mentoroai-dark"] .klaro {
     --dark1: var(--color-base-200);
+    --dark2: color-mix(in oklab, var(--field) 65%, var(--line));
     --light1: var(--color-base-content);
     --light2: color-mix(in oklab, var(--color-base-content) 80%, transparent);
     --light3: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+    --blue1: color-mix(in oklab, var(--guide-accent) 30%, var(--guide-fill));
+    --green1: color-mix(in oklab, var(--usecase-accent) 25%, var(--usecase-fill));
 }
 
-[data-theme="mentoroai-dark"] .klaro .cookie-modal :is(.cm-required, .cm-powered-by a) {
-    color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+/* Klaro's own rules are long; its id is stronger than all of them. */
+#klaro :is(.cm-required, .cm-powered-by a) {
+    color: var(--quiet);
 }
 
-[data-theme="mentoroai-dark"] .klaro .cookie-modal .cm-body a {
+#klaro :is(.cm-header, .cm-body) a {
     color: var(--color-success);
+}
+
+#klaro .cm-header a {
+    text-decoration: underline;
+    text-underline-offset: var(--underline-gap);
+}
+
+/* A switch that is off: Klaro draws it in two nearly equal greys. */
+#klaro .cm-list-input:not(:checked) + .cm-list-label .slider {
+    outline: 1px solid var(--field);
+    outline-offset: -1px;
+}
+
+#klaro .cm-list-input:not(:checked) + .cm-list-label .slider::before {
+    background-color: var(--field);
+}
+
+/* The field itself is invisible, so the ring goes around what is drawn. */
+#klaro .cm-list-input:focus-visible + .cm-list-label .slider {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* The high-contrast mode drops surfaces, and the switches with them. They take
+   the colours of text and page; the system's highlight may be too pale. On and
+   off differ by the filled switch and the side of the knob. */
+@media (forced-colors: active) {
+    #klaro .cm-btn {
+        border: 1px solid ButtonText;
+    }
+
+    #klaro .cm-list-label .slider {
+        forced-color-adjust: none;
+    }
+
+    #klaro .cm-list-input:not(:checked) + .cm-list-label .slider,
+    #klaro .cm-list-input:checked + .cm-list-label .slider::before {
+        background-color: Canvas;
+        outline-color: CanvasText;
+    }
+
+    #klaro .cm-list-input:not(:checked) + .cm-list-label .slider::before,
+    #klaro .cm-list-input:checked + .cm-list-label .slider {
+        background-color: CanvasText;
+    }
+
+    #klaro .cm-list-input:focus-visible + .cm-list-label .slider {
+        outline-color: CanvasText;
+    }
+}
+
+/* On the privacy policy itself the dialog leaves room to read: whoever comes
+   from its link has not chosen yet. js/klaro/config.js marks it. The buttons
+   stay in view, and the page can be scrolled until its end is above the dialog. */
+#klaro[data-beside-policy] .cookie-modal {
+    top: auto;
+    bottom: 0;
+    height: auto;
+    pointer-events: none;
+}
+
+#klaro[data-beside-policy] .cm-bg {
+    display: none;
+}
+
+#klaro[data-beside-policy] .cm-modal {
+    position: static;
+    max-height: 60vh;
+    transform: none;
+    scroll-padding-bottom: 9rem;
+    border-top: 1px solid var(--line);
+    pointer-events: auto;
+}
+
+#klaro[data-beside-policy] .cm-footer {
+    position: sticky;
+    bottom: 0;
+    background-color: var(--dark1);
+}
+
+:root:has(#klaro[data-beside-policy] .cm-modal) {
+    scroll-padding-bottom: 62vh;
+}
+
+@media screen {
+    :root:has(#klaro[data-beside-policy] .cm-modal) body {
+        padding-bottom: 60vh;
+    }
 }
 
 /* ===========================================================

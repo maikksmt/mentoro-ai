@@ -82,7 +82,7 @@ At once, about 20 minutes. Stop and go back if one of the points in bold fails.
 | # | Look at | Right is |
 |---|---|---|
 | 1 | **`/de/` and `/en/`** in a private window | new header, right language, no error |
-| 2 | Cookie dialog there, before any choice | network view of the browser: no request to Google; "Only necessary" keeps it so |
+| 2 | Cookie dialog there, before any choice | the link opens the privacy policy in the language of the page; network view of the browser: no request to Google; "Only necessary" keeps it so |
 | 3 | `/de/catalog/` and a tool, then the same in English | cards, filters, logos of the tools |
 | 4 | **A guide, a practical example, a prompt template and the glossary**: one each with a table, with code, with a picture beside text and with several boxes | looks as before, nothing missing |
 | 5 | **Prompt Studio**: write a task, copy, reload | the draft is still there |

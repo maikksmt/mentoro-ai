@@ -89,6 +89,8 @@ Findings of the quality check of December 2026, before the present design went i
 | 30 | Two people who saved the same title at the same moment got an error page | authors | A | the second one gets the next free address |
 | 31 | A click on the bar of a block in the editor could miss while the editor drew it anew | authors | A | the press counts, also by touch and keyboard |
 | 32 | First and last name in the account did not offer the browser's own data | everybody | B | `autocomplete` |
+| 33 | Buttons and small texts of the cookie dialog had 3.5 to 4.48 instead of 4.5 to 1; a switch that is off was hardly visible, its focus and the high contrast mode not at all | low vision, keyboard | A | fixed with the tokens of the design, every state is measured in `e2e/readers.js` |
+| 34 | The cookie dialog named the privacy policy without a link; on the policy itself it covered the text | everybody | A | link in both languages; there the dialog stands below the text, which stays readable and reachable before the choice |
 
 Suggestions that change what the product does, and were therefore left alone:
 search and filters on the lists of guides, prompts and practical examples; a level (beginner, advanced) for guides; an explanation of the tool
@@ -124,7 +126,7 @@ results, from an old link for example, is ignored and the page says so.
 | Reading view: air changes, type size, width and content do not; no effect outside `[data-reading-view]` | `content/tests/test_reading_view.py`, `e2e/reading.js` |
 | Glossary links in texts show the definition in the page's language, without JavaScript they stay links | `glossary/tests/test_explained_terms.py`, `e2e/reading.js` |
 | Without a connection public pages show help; private areas are not touched, nothing personal is kept | `content/tests/test_offline.py`, `e2e/offline.js` |
-| Consent before statistics; previews load neither | `content/tests/test_klaro_config.py`, `e2e/readers.js` |
+| Consent before statistics; previews load neither; the cookie dialog is legible and leads to the policy | `content/tests/test_klaro_config.py`, `e2e/readers.js` |
 | Roles, ownership, address guessing | `studio/tests/test_access.py`, `core/tests/test_idor_probes.py` |
 | Review, approval, publication, withdrawal | `studio/tests/test_workflow.py`, `e2e/flows.js` |
 | Conflicts are reported, nothing is overwritten | `studio/tests/test_editing.py`, `e2e/flows.js` |

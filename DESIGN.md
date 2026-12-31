@@ -250,6 +250,9 @@ The goal is WCAG 2.2 AA. Besides contrast, states and reflow:
 - Targets: buttons at least 40 pixels high, rows and fields for a finger `size-target`; smaller only
   in bars and lists and in the Studio, never below 24.
 - In high contrast mode (`forced-colors`) a line carries what a surface carries otherwise.
+- The cookie dialog comes from Klaro and is part of this: its colours are mixed from the tokens in
+  `assets/css/base.css`. No button may look stronger than the others. After an update of Klaro run
+  `e2e/run.sh flows readers`, which measures every text, switch and focus in both themes.
 - Print is always light and only the content.
 - A closed dialog is `display: none`, otherwise it does not take the focus when it opens. What is
   fixed to the lower edge needs `scroll-padding`.

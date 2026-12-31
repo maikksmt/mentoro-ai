@@ -86,23 +86,36 @@ async function openPage(browser, options) {
     return page;
 }
 
-// Contrast of an element's text against what is behind it.
-function contrast(page, selector) {
-    return page.locator(selector).first().evaluate(async element => {
-        await new Promise(done => setTimeout(done, 400));
+// Contrasts as WCAG counts them, for pairs of colours in any notation. A colour
+// that lets something through is mixed with the second one, the ground.
+function ratios(page, pairs) {
+    return page.evaluate(list => {
         const canvas = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
-        const luminance = colour => {
-            canvas.fillStyle = colour;
-            canvas.fillRect(0, 0, 1, 1);
+        const luminance = colours => {
+            for (const colour of colours) {
+                canvas.fillStyle = colour;
+                canvas.fillRect(0, 0, 1, 1);
+            }
             return Array.from(canvas.getImageData(0, 0, 1, 1).data).slice(0, 3).map(value => value / 255)
                 .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
                 .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
         };
+        return list.map(([colour, ground]) => {
+            const [low, high] = [luminance([ground, colour]), luminance([ground])].sort((a, b) => a - b);
+            return (high + 0.05) / (low + 0.05);
+        });
+    }, pairs);
+}
+
+// Contrast of an element's text against what is behind it.
+async function contrast(page, selector) {
+    const pair = await page.locator(selector).first().evaluate(async element => {
+        await new Promise(done => setTimeout(done, 400));
         let behind = element;
         while (behind.parentElement && /^(transparent|rgba\(0, 0, 0, 0\))$/.test(getComputedStyle(behind).backgroundColor)) behind = behind.parentElement;
-        const [low, high] = [luminance(getComputedStyle(element).color), luminance(getComputedStyle(behind).backgroundColor)].sort((a, b) => a - b);
-        return (high + 0.05) / (low + 0.05);
+        return [getComputedStyle(element).color, getComputedStyle(behind).backgroundColor];
     });
+    return (await ratios(page, [pair]))[0];
 }
 
 // The consent dialog comes first for every visitor and covers the page.
@@ -177,4 +190,4 @@ async function play(flows, people, pages) {
     return failed;
 }
 
-module.exports = {BASE, IMAGE, LINE_END, LINE_START, TAB, confirm, contrast, insertBlueprint, launch, openPage, play, refuseCookies, richText, save, signIn, submitWith, switchLanguage, typeRichText};
+module.exports = {BASE, IMAGE, LINE_END, LINE_START, TAB, confirm, contrast, insertBlueprint, launch, openPage, play, ratios, refuseCookies, richText, save, signIn, submitWith, switchLanguage, typeRichText};

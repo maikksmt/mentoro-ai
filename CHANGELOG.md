@@ -238,6 +238,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - text no longer jumps when the fonts arrive: a font of the device with the same measures keeps the
   place, and nothing has to be loaded in advance
 - the cookie dialog has a name, takes the focus, keeps it and gives it back
+- every text in the cookie dialog has at least 4.5 to 1; its switches show their state and the focus,
+  also in high contrast mode. Choices, texts and consent are the same, all three buttons are equally strong
+- the cookie dialog links to the privacy policy, which can be read before the choice
 - signing in leads back to the page one came from, only within this website
 - two people who save the same title at the same moment both get their entry
 - a press on the bar of a block in the editor no longer misses while the bar is drawn anew

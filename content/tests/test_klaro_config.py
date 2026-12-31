@@ -2,6 +2,8 @@ from pathlib import Path
 
 from django.contrib.staticfiles import finders
 from django.test import SimpleTestCase
+from django.urls import reverse
+from django.utils import translation
 
 
 class KlaroConfigTests(SimpleTestCase):
@@ -46,6 +48,14 @@ class KlaroConfigTests(SimpleTestCase):
         self.assertIn("function (consent)", block)
         self.assertIn("analytics_storage: consent ? 'granted' : 'denied'", block)
         self.assertIn("ad_storage: 'denied'", block)
+
+    def test_the_dialog_links_to_the_privacy_policy_in_both_languages(self):
+        for language in ("de", "en"):
+            start = self.config_js.index(f"        {language}: {{\n            privacyPolicyUrl")
+            block = self.config_js[start:self.config_js.index("consentModal", start)]
+            with self.subTest(language), translation.override(language):
+                self.assertIn(f"privacyPolicyUrl: '{reverse('legal:privacy')}'", block)
+                self.assertRegex(block, r"text: '[^']*\{privacyPolicy\}\.'")  # Klaro puts the link there
 
     def test_only_two_services_remain(self):
         services_block = self.config_js[self.config_js.index("services: ["):]
