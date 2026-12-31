@@ -7,7 +7,9 @@
    Two rules carry the design:
    - An area is a colour. --area-fill is the surface of its head, soft in light and deep
      in dark mode, --area-tint a quiet surface, --intent the tone for text.
-   - An action is ink. Buttons, links and focus never take the colour of an area. */
+   - An action is ink. Buttons, links and focus never take the colour of an area.
+
+   GPL-3.0-or-later, with additional terms under its section 7 (c) and (e): docs/BRAND_ASSETS_LICENSE.md */
 @import "./base.css";
 @import "./tokens.css";
 

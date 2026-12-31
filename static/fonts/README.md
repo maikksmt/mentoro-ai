@@ -45,8 +45,10 @@ This is a careful reading of the licence, not legal advice.
 
 ### How Lexend is packed
 
-The authors publish no WOFF2. Packing is allowed as long as the font stays as it is (question 2.2.1).
-`scripts/pack_lexend.py` does nothing else: 19 tables are the same byte for byte. WOFF2 itself
+The authors publish no WOFF2. For the licence a new format makes a changed version. Its publisher excepts WOFF
+and WOFF2 if the font data stays unchanged except for the compression, and if the metadata of the new format is
+left out or repeats that of the font completely and unaltered (questions 2.2 and 2.2.1). Here it is left out.
+`scripts/pack_lexend.py` does nothing but pack: 19 tables are the same byte for byte. WOFF2 itself
 prescribes a flag and a checksum in `head` and leaves out `DSIG`, the signature of the uncompressed file.
 
     pip install fonttools==4.69.1 brotli==1.2.1

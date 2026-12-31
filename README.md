@@ -100,7 +100,7 @@ MentoroAI is licensed under the **GNU GPLv3 (or later)**.
 - Contributions are welcome
 - Contributed code is GPLv3+
 - Commercial use of the code allowed
-- Redistribution must follow GPL rules
+- Redistribution must follow GPL rules; changes you keep private need not be published
 
 **Not under the GPL:** the logo, the area icons and the preview pictures of MentoroAI. They are separate
 works and restrict nothing in the software. Own illustrations are available under CC BY 4.0; fonts, icons
@@ -226,7 +226,7 @@ MentoroAI steht unter der **GNU GPLv3 (oder später)**.
 - Beiträge sind willkommen
 - Beigetragener Code wird GPLv3+
 - Kommerzielle Nutzung des Codes erlaubt
-- Weitergabe muss GPL-konform erfolgen
+- Weitergabe muss GPL-konform erfolgen; rein private Änderungen musst du nicht veröffentlichen
 
 **Nicht unter der GPL:** Logo, Bereichs-Icons und Vorschaubilder von MentoroAI. Sie sind eigenständige
 Werke und schränken an der Software nichts ein. Eigene Illustrationen stehen unter CC BY 4.0; Schriften,

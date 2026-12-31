@@ -5,6 +5,8 @@ The publisher and the website are described once per page and have a fixed
 ``@id``; everything else refers to them by it. Only what a visitor can see on the
 page belongs here: no ratings, qualifications or dates that the page does not
 show. See docs/SEO_GEO.md.
+
+GPL-3.0-or-later, with additional terms under its section 7 (c) and (e): docs/BRAND_ASSETS_LICENSE.md
 """
 from __future__ import annotations
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 16:15+0100\n"
+"POT-Creation-Date: 2027-01-01 00:16+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -406,12 +406,12 @@ msgstr ""
 "Wie Texte auf MentoroAI entstehen und geprüft werden, wobei KI hilft, wie "
 "wir Tools auswählen und warum kein Anbieter für einen Eintrag bezahlt."
 
-#: content/views/ai_history.py:63
+#: content/views/ai_history.py:64
 msgid "The History of Artificial Intelligence – From Its Foundations to 2026"
 msgstr ""
 "Die Geschichte der künstlichen Intelligenz – Von den Fundamenten bis 2026"
 
-#: content/views/ai_history.py:65
+#: content/views/ai_history.py:66
 msgid ""
 "How AI came about: eight chapters from Turing and the perceptron to ChatGPT "
 "and AI agents, with a timeline, historical pictures, diagrams and sources."
@@ -420,34 +420,34 @@ msgstr ""
 "und KI-Agenten, mit Zeitleiste, historischen Bildern, Schaubildern und "
 "Quellen."
 
-#: content/views/ai_history.py:70 templates/base.html:205
+#: content/views/ai_history.py:71 templates/base.html:205
 #: templates/glossary/glossary_detail.html:47
 msgid "History of AI"
 msgstr "Geschichte der KI"
 
-#: content/views/ai_history.py:91
+#: content/views/ai_history.py:92
 msgid "History of artificial intelligence"
 msgstr "Geschichte der künstlichen Intelligenz"
 
-#: content/views/ai_history.py:120 templates/content/ai_history/page.html:28
+#: content/views/ai_history.py:121 templates/content/ai_history/page.html:28
 msgid "What this is about"
 msgstr "Worum es geht"
 
-#: content/views/ai_history.py:121
+#: content/views/ai_history.py:122
 #: templates/content/ai_history/_timeline.html:3
 msgid "Timeline"
 msgstr "Zeitleiste"
 
-#: content/views/ai_history.py:123 templates/content/ai_history/page.html:56
+#: content/views/ai_history.py:124 templates/content/ai_history/page.html:56
 #: templates/content/ai_history/page.html:66
 msgid "What remains, what is open"
 msgstr "Was bleibt, was offen ist"
 
-#: content/views/ai_history.py:124 templates/content/ai_history/_sources.html:3
+#: content/views/ai_history.py:125 templates/content/ai_history/_sources.html:3
 msgid "Sources"
 msgstr "Quellen"
 
-#: content/views/ai_history.py:125
+#: content/views/ai_history.py:126
 #: templates/content/ai_history/_sources.html:16
 msgid "Image credits"
 msgstr "Bildnachweise"
@@ -878,7 +878,7 @@ msgstr ""
 "Prompt-Vorlagen, Tool-Übersichten und ein verständliches Glossar, damit du "
 "produktiv mit modernen KI-Technologien arbeitest."
 
-#: core/seo/schema.py:64 templates/partials/breadcrumbs.html:4
+#: core/seo/schema.py:66 templates/partials/breadcrumbs.html:4
 msgid "Start"
 msgstr "Start"
 
@@ -1955,7 +1955,7 @@ msgstr ""
 msgid "Provider"
 msgstr "Anbieter"
 
-#: studio/forms/reference.py:73 templates/emails/base.html:71
+#: studio/forms/reference.py:73 templates/emails/base.html:72
 #: templates/emails/base.txt:14 templates/partials/_tool_card.html:33
 msgid "Website"
 msgstr "Website"
@@ -2752,7 +2752,7 @@ msgstr ""
 
 #: templates/400.html:26 templates/403.html:25 templates/404.html:32
 #: templates/429.html:25 templates/500.html:25 templates/compare/gone.html:17
-#: templates/offline.html:79
+#: templates/offline.html:80
 msgid "Go to homepage"
 msgstr "Zurück zur Startseite"
 
@@ -5640,29 +5640,29 @@ msgstr ""
 "ChatGPT – ein Sprachmodell von OpenAI für die Textgenerierung, ideal für die "
 "Erstellung von Ideen, Entwürfen und Analysen."
 
-#: templates/emails/base.html:62 templates/emails/base.txt:5
+#: templates/emails/base.html:63 templates/emails/base.txt:5
 msgid "Hello,"
 msgstr "Hallo,"
 
-#: templates/emails/base.html:64 templates/emails/base.txt:9
+#: templates/emails/base.html:65 templates/emails/base.txt:9
 msgid "Kind regards"
 msgstr "Viele Grüße"
 
-#: templates/emails/base.html:69 templates/emails/base.txt:13
+#: templates/emails/base.html:70 templates/emails/base.txt:13
 msgid "This email was sent automatically by MentoroAI."
 msgstr "Diese E-Mail wurde automatisch von MentoroAI gesendet."
 
-#: templates/emails/base.html:72 templates/emails/base.txt:15
+#: templates/emails/base.html:73 templates/emails/base.txt:15
 #: templates/legal/legal_notice.html:6
 msgid "Legal Notice"
 msgstr "Impressum"
 
-#: templates/emails/base.html:73 templates/emails/base.txt:16
+#: templates/emails/base.html:74 templates/emails/base.txt:16
 #: templates/legal/privacy_policy.html:6
 msgid "Privacy Policy"
 msgstr "Datenschutzerklärung"
 
-#: templates/emails/base.html:74 templates/emails/base.txt:17
+#: templates/emails/base.html:75 templates/emails/base.txt:17
 #: templates/legal/legal_notice.html:17 templates/legal/privacy_policy.html:124
 msgid "Contact"
 msgstr "Kontakt"
@@ -7536,15 +7536,15 @@ msgstr ""
 "Du erhältst unseren Newsletter nicht mehr. Du kannst dich jederzeit auf "
 "unserer Website erneut anmelden."
 
-#: templates/offline.html:11
+#: templates/offline.html:12
 msgid "No connection – MentoroAI"
 msgstr "Keine Verbindung – MentoroAI"
 
-#: templates/offline.html:74
+#: templates/offline.html:75
 msgid "You seem to be offline"
 msgstr "Du bist anscheinend offline"
 
-#: templates/offline.html:75
+#: templates/offline.html:76
 msgid ""
 "This page could not be loaded because there was no connection to MentoroAI. "
 "Our content is only available online."
@@ -7552,23 +7552,23 @@ msgstr ""
 "Diese Seite konnte nicht geladen werden, weil keine Verbindung zu MentoroAI "
 "zustande kam. Unsere Inhalte sind nur online verfügbar."
 
-#: templates/offline.html:78
+#: templates/offline.html:79
 msgid "Try again"
 msgstr "Erneut versuchen"
 
-#: templates/offline.html:81
+#: templates/offline.html:82
 msgid "What can help:"
 msgstr "Das kann helfen:"
 
-#: templates/offline.html:83
+#: templates/offline.html:84
 msgid "Check your Wi-Fi or mobile data."
 msgstr "Prüfe dein WLAN oder deine mobilen Daten."
 
-#: templates/offline.html:84
+#: templates/offline.html:85
 msgid "Switch off flight mode."
 msgstr "Schalte den Flugmodus aus."
 
-#: templates/offline.html:85
+#: templates/offline.html:86
 msgid "Go back: pages that are still open can often be read on."
 msgstr "Geh zurück: Seiten, die noch offen sind, kannst du oft weiterlesen."
 

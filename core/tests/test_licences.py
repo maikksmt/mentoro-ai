@@ -9,6 +9,8 @@ from django.template.loader import render_to_string
 from django.test import SimpleTestCase
 
 BASE = Path(settings.BASE_DIR)
+NOTICE = "GPL-3.0-or-later, with additional terms under its section 7 (c) and (e): docs/BRAND_ASSETS_LICENSE.md"
+BRAND_FILE = re.compile(r"marke/|img/(?:favicon|apple-touch|logo-512|og-)|ai-history/og-")
 KINDS = {".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif", ".svg", ".ico", ".woff2", ".mp4"}
 
 
@@ -40,6 +42,24 @@ class LicenceTests(SimpleTestCase):
         self.assertIn("Version 3, 29 June 2007", (BASE / "LICENSE.txt").read_text())
         self.assertEqual(json.loads((BASE / "package.json").read_text())["license"], "GPL-3.0-or-later")
         self.assertEqual(json.loads((BASE / "package-lock.json").read_text())["packages"][""]["license"], "GPL-3.0-or-later")
+
+    def test_section_7_is_named_in_the_files_it_applies_to(self):
+        """The GPL asks for it. A file that brings in a brand asset needs the notice and a line in the list."""
+        brand = (BASE / "docs/BRAND_ASSETS_LICENSE.md").read_text()
+        part = brand[brand.index("**Two terms of section 7") : brand.index("A file of the software without this notice")]
+        listed = set(re.findall(r"`([^`]+)`", part))
+        apps = [path.parent for path in BASE.glob("*/__init__.py") if path.parent.name != "e2e"]
+        sources = [*apps, BASE / "assets", BASE / "templates"]
+        noticed = set()
+        for path in (path for top in sources for path in top.rglob("*")):
+            if path.suffix not in {".py", ".html", ".txt", ".css", ".js"} or "tests" in path.parts:
+                continue
+            name, text = path.relative_to(BASE).as_posix(), path.read_text()
+            if NOTICE in text:
+                noticed.add(name)
+            elif BRAND_FILE.search(text):
+                self.fail(f"{name} brings in a brand asset without the notice")
+        self.assertEqual(noticed, listed)
 
     def test_brand_drawings_lie_apart_from_the_software(self):
         template = (BASE / "templates/partials/_kind_icon.html").read_text()

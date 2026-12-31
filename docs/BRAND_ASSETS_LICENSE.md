@@ -1,11 +1,11 @@
 # Licences of the brand and the graphics
 
-**Status: revised final draft of 31 December 2026, waiting for the owner's approval.** The owner has decided
-which licence applies to what. No lawyer has reviewed the wording. It says nothing about whether a trademark
-or copyright exists, and no professional trademark check of name and logo has taken place.
+**Status: approved by the owner, Maik Kusmat, on 1 January 2027.** No lawyer has reviewed the wording. It says
+nothing about whether a trademark or copyright exists, and no professional trademark check of name and logo
+has taken place.
 
-- **The software is free.** You may run, study, change, pass on and sell it under the GPL. Nothing in this
-  document takes away from that.
+- **The software is free.** You may run, study, change, pass on and sell it under the GPL. Changes that
+  you keep private need not be published. Nothing in this document takes away from that.
 - **The logo and the other brand assets are not under the GPL.** Projects of your own use signs of their own.
 - **Own illustrations** may be used elsewhere with credit, under CC BY 4.0.
 - **What others have made** keeps the licence its creators gave it.
@@ -36,18 +36,29 @@ GPL version 3 would not allow one. Should a sentence here seem to restrict them,
 software, and that sentence does not.
 
 **The brand assets are separate works beside the software.** Each is a file of its own that holds a picture
-and no program. The software shows whatever picture lies at that place, and it runs with other pictures. The
-repository brings both together as an aggregate in the sense of section 5: the terms of the brand assets do
-not reach the software, and the GPL does not reach the brand assets.
+and no program. The code contains none of these drawings, it only names the place where the file lies. It
+shows whatever picture lies there, and it runs with other pictures. The repository brings both together
+as an aggregate in the sense of section 5: the terms of the brand assets do not reach the software, and the
+GPL does not reach the brand assets.
 
 **What shows a brand asset is software.** The template that includes an icon and the rule for its size are under
 the GPL. So are the colours, the measures and the layout of the site.
 
-**Two terms of section 7 apply** to the material that Maik Kusmat has added to this repository, and no others:
+**Two terms of section 7 apply, and no others:**
 
-- 7 (c): its origin must not be misrepresented. Changed versions are marked as changed.
+- 7 (c): the origin of the material must not be misrepresented. Changed versions are marked as changed.
 - 7 (e): no rights under trademark law are granted for the name "MentoroAI" and the logo, as far as such
   rights exist.
+
+They apply to what Maik Kusmat has added to the source files that bring name, logo, icons and preview pictures
+into pages, e-mails and metadata. Section 7 asks for a notice in the files themselves. Each of these has one:
+
+- `templates/base.html`, `templates/studio/base.html`, `templates/offline.html`
+- `templates/emails/base.html`, `templates/emails/base.txt`
+- `templates/partials/_kind_icon.html`, `assets/css/input.css`
+- `core/seo/schema.py`, `core/seo/utils.py`, `content/views/ai_history.py`, `mentoroai/urls.py`
+
+A file of the software without this notice is under the GPL without additional terms.
 
 ## Brand assets
 
@@ -104,8 +115,8 @@ supported you.
 - **facts and figures.** `protein.html` draws measured data that are free of rights (PDB 6Y4F, CC0).
   `jagged.html` draws figures reported by the AI Index 2026 of Stanford University; the report itself has a
   licence of its own
-- **parts without copyright, because an AI wrote them.** Nobody needs a licence for those, and none is
-  claimed. A credit is welcome there, not a duty
+- **parts without copyright,** for example because a person's creative contribution is missing. Nobody needs a
+  licence for those, and none is claimed. A credit is welcome there, not a duty
 - the name and the logo
 
 A new illustration carries this licence only if the table above names it.
@@ -124,18 +135,29 @@ This document grants nothing for it and takes nothing away.
 - **Fonts.** Complete files as published by Adobe, Google Fonts and JetBrains, and reduced files of JetBrains
   Mono, which its licence allows. Origin and checksums: [`static/fonts/README.md`](../static/fonts/README.md).
   What you write or draw with a font is not bound by its licence.
+- **WOFF and WOFF2.** For the OFL a new format makes a changed version, which may not use a reserved name. Its
+  publisher excepts WOFF and WOFF2 on two conditions: the font data stays unchanged except for the
+  compression, and the metadata of the new format is left out or repeats that of the font completely and
+  unaltered ([OFL FAQ, 2.2 and 2.2.1](https://openfontlicense.org/ofl-faq/)). `Lexend-VF.woff2` was packed in
+  this way, without such metadata. Not every converter works like that (2.2.2).
 
 ## If you change something
 
-| You change | Then |
+**What you keep private, you need not publish.** You may change the software and use it privately, also within
+an organisation, and never release it
+([GPL FAQ](https://www.gnu.org/licenses/gpl-faq.html#GPLRequireSourcePostedPublic)). The duties for the software
+begin when you convey it, which means that others can make or receive copies (sections 0 and 2 of the GPL).
+Those of CC BY and CC BY-SA begin when you share something with the public.
+
+| You change | When you pass it on |
 |---|---|
-| the software | say that and when you changed it, keep the notices, pass it on under the GPL (section 5) |
+| the software | say that and when you changed it, keep the notices, license it under the GPL and offer the source (sections 5 and 6) |
 | an own illustration or a photo under CC BY | give credit, link to the licence, say what you changed |
 | a photo under CC BY-SA | the same, and pass your version on under the same or a compatible licence |
 | a work in the public domain | nothing is asked for; a source helps others |
-| a font | keep the OFL and do not use its reserved name. Cutting and converting count as a change |
+| a font | keep the OFL and do not use its reserved name. Cutting counts as a change, and so does converting, except as described above for WOFF and WOFF2 |
 | Heroicons, sun and moon | keep the notice in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
-| a brand asset | ask first, except for size and file format |
+| a brand asset | ask before you change it, except for size and file format |
 
 ## Origin
 
@@ -144,13 +166,17 @@ HTML and CSS in December 2026. Maik Kusmat commissioned, chose, corrected and ac
 generator, stock material or templates of others were involved. The diagrams of the history of AI were made
 in the same way. The noise pictures are calculated, not the output of an AI model.
 
-Whether, and how far, copyright exists in works made with the help of AI depends on the human part and is open
-in the individual case. This document therefore claims no exclusive rights that do not exist.
+**Copyright in works made with the help of AI depends on the creative contribution of a person.** German law
+protects personal intellectual creations only
+([section 2 (2) UrhG](https://www.gesetze-im-internet.de/urhg/__2.html)). The help of an AI does not rule that
+out, and it does not replace it. How far it holds must be judged for each work and each of its parts; for the
+works named here nobody has examined it. This document therefore claims no exclusive rights that do not exist.
 
 The lettering in the logo and the pictures is set in Lexend and Source Sans 3.
 
 ## What was published before
 
-**Rights already given stay.** What was given under the GPL in this repository before can still be used under it
-in those versions, without the two terms of section 7 above. That includes the former logo, the former preview
-pictures, the diagrams and the noise pictures. For the last two, CC BY 4.0 is an additional choice.
+**Rights already given stay.** They cannot be revoked as long as the conditions are met (section 2 of the GPL).
+What was given under the GPL in this repository before can still be used under it in those versions, without
+the two terms of section 7 above. That includes the former logo, the former preview pictures, the diagrams and
+the noise pictures. For the last two, CC BY 4.0 is an additional choice. The notices of others stay as they are.

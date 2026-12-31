@@ -1,4 +1,4 @@
-{% load i18n emails %}{% autoescape off %}MentoroAI
+{% load i18n emails %}{# GPL-3.0-or-later, with additional terms under its section 7 (c) and (e): docs/BRAND_ASSETS_LICENSE.md #}{% autoescape off %}MentoroAI
 
 {% block heading %}{% endblock %}
 
