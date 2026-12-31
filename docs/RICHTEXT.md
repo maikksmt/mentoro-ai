@@ -39,8 +39,36 @@ what is inside. The wheel lists it: `nh3-0.3.8.dist-info/sboms/nh3.cyclonedx.jso
 | ammonia 4.2.5 | [RUSTSEC-2026-0716](https://rustsec.org/advisories/RUSTSEC-2026-0716.html), scripts through `set` in a formula | 4.2.7 | needs `math`, `set` and its `href` on the list. None of the three sanitizers here allows any of them |
 | url 2.5.8 | [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592.html), crash through nested `blob:` addresses | 2.5.9 | it is in `Url::origin()`, which neither ammonia nor nh3 calls |
 
-`test_known_holes_of_the_library_are_out_of_reach` holds both. There is no exception for them in
-`scripts/audit_exceptions.toml`, because the audit does not report them.
+There is no exception for them in `scripts/audit_exceptions.toml`, because the audit does not report them.
+
+### Proof that neither can be reached
+
+**RUSTSEC-2026-0716 (GHSA-ghm4-992v-x4fj).** The advisory names the condition itself: whoever does not allow
+the elements `math` and `set`, or not `href` on `set`, is not affected.
+
+1. nh3 is called in two files only, `core/richtext/render.py` and `core/text.py`, with three fixed
+   lists: `_KEEPING_BLOCKS`, `_STRICT` and `_STRUCTURE`. No list comes from a setting, a request or the database.
+2. None of them contains `math`, `set`, `svg` or another element with rules of its own.
+3. The hole is real in this version, and closed by the lists alone:
+
+   ```python
+   attack = '<math><set href="javascript:alert(1)"><mi>x</mi></set></math>'
+   nh3.clean(attack, tags={"math", "mi", "set"}, attributes={"set": {"href"}})  # unchanged, with the script
+   _STRICT.clean(attack)                                                        # ''
+   ```
+
+**RUSTSEC-2026-0592 (GHSA-hrj5-67jp-wqp9).** Only `Url::origin()` and `url::quirks::origin()` overflow.
+
+1. In nh3 only ammonia uses `url`, as the list of parts in the wheel says.
+2. Neither function is called: the word `origin` does not occur in the source of nh3 0.3.8 or ammonia 4.2.5
+   (`src/lib.rs`, `src/rcdom.rs`, `src/style.rs`). ammonia only calls `Url::parse`, which is not affected.
+3. An address with 200,000 times `blob:`, twenty times what the advisory needs, is removed within milliseconds.
+
+`test_known_holes_of_the_library_are_out_of_reach`, `test_only_two_files_call_the_library` and
+`test_elements_with_rules_of_their_own_stay_forbidden` hold this. They fail if a list grows or another
+file starts to call nh3.
+
+### What has to be done
 
 - **Update** nh3 as soon as a release contains ammonia 4.2.7 and url 2.5.9 or later. Its source has had the
   new ammonia since 28 December 2026. Then run the tests above and correct this table.
