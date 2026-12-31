@@ -30,6 +30,7 @@ overnight is reported but does not hold back an urgent release.
 | TinyMCE | 8.12.0 | `static/tinymce`, copied from npm by `npm run vendor` | `make npm-audit` |
 | German texts of TinyMCE | tinymce-i18n 26.12.21 | `static/tinymce/langs/de.js`, copied by hand | nobody, it is text only |
 | htmx | 2.0.8 | `static/js/htmx.min.js`, copied from npm by hand; a test compares the checksum | `make npm-audit` (listed in `package.json` for that) |
+| Rust libraries inside nh3 (ammonia, url and others) | as built into nh3 0.3.8 | the wheel from PyPI, unchanged | **by hand**, once a month: `make pip-audit` only knows nh3 itself. What to look at: [RICHTEXT.md](RICHTEXT.md#the-libraries-inside-nh3) |
 | Klaro | 0.7.22 | `static/js/klaro/klaro.js`, copied from cdn.kiprotect.com by hand; a test compares the checksum | **by hand**: its npm package brings about 100 build tools |
 | Google Tag Manager | always the newest | googletagmanager.com, no checksum possible | cannot be checked |
 | jQuery, Select2, XRegExp | with Django | Django Admin | Django's own security releases |
