@@ -50,11 +50,13 @@ class OfflineTests(TestCase):
                 self.assertNotContains(visitor, "csrf")
 
     def test_the_colours_are_those_of_the_site(self):
-        style = (Path(settings.BASE_DIR) / "assets/css/input.css").read_text()
+        style = (Path(settings.BASE_DIR) / "assets/css/tokens.css").read_text()
         page = (Path(settings.BASE_DIR) / "templates/offline.html").read_text()
         for theme, block in (("light", page.split(":root {")[1]), ("dark", page.split('dark"] {')[1])):
-            source = style.split(f'name: "mentoroai-{theme}"')[1].split("}")[0]
-            for name, value in re.findall(r"--([\w-]+): (oklch\([^)]*\))", block.split("}")[0]):
+            source = style.split(f'[data-theme="mentoroai-{theme}"]')[1].split("}")[0]
+            colours = re.findall(r"--([\w-]+): (#\w+);", block.split("}")[0])
+            self.assertEqual(len(colours), 5)
+            for name, value in colours:
                 self.assertIn(f"--color-{name}: {value};", source, f"{theme} {name}")
 
     def test_the_worker_is_checked_for_updates_and_may_answer_for_the_whole_site(self):

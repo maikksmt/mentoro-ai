@@ -24,8 +24,9 @@ class FontTests(SimpleTestCase):
     def test_reduced_files_hold_the_characters_the_stylesheet_expects(self):
         script = (Path(settings.BASE_DIR) / "scripts/subset_fonts.sh").read_text()
         characters = re.search(r'CHARACTERS="([^"]+)"', script)[1].split(",")
-        css = (Path(settings.BASE_DIR) / "assets/css/input.css").read_text()
+        css = (Path(settings.BASE_DIR) / "assets/css/base.css").read_text()
         ranges = re.findall(r"-latin\.woff2'\)[^}]*unicode-range: ([^;]+);", css)
-        self.assertEqual(len(ranges), 6)
+        self.assertEqual(len(ranges), len(list(FONTS.rglob("*-latin.woff2"))))
+        self.assertTrue(ranges)
         for expected in ranges:
             self.assertEqual(expected.split(", "), characters)

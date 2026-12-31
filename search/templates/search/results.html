@@ -1,8 +1,9 @@
+{# The search results: an open list, each hit with the word and icon of its area. #}
 {% extends "base.html" %}
 {% load i18n search_extras %}
 
 {% block content %}
-    <div class="max-w-4xl mx-auto">
+    <div class="search-page">
         <header class="mb-5 mt-2">
             <h1 class="page-title">{% trans "Search Mentoro AI" %}</h1>
             <p class="page-lead text-base-content/80 mt-2">
@@ -109,25 +110,15 @@
                 </ul>
                 {% include "search/_topic_filter.html" %}
 
-                <ol class="flex flex-col gap-3">
+                <ol class="search-hits">
                     {% for result in shown_results %}
                         <li>
-                            <article aria-labelledby="search-result-{{ result.kind }}-{{ result.object_id }}"
-                                     class="editorial-card">
-                                <div class="editorial-card-body">
-                                    <div class="editorial-card-meta">
-                                        <span class="badge {% search_kind_badge_class result.kind %}">
-                                            {% search_kind_label result.kind %}
-                                        </span>
-                                    </div>
-                                    <h3 id="search-result-{{ result.kind }}-{{ result.object_id }}"
-                                        class="editorial-card-title break-words">
-                                        <a href="{{ result.url }}" class="card-link">{{ result.title|mark_words:answered }}</a>
-                                    </h3>
-                                    {% if result.summary %}
-                                        <p class="editorial-card-intro break-words">{{ result.summary|mark_words:answered }}</p>
-                                    {% endif %}
-                                </div>
+                            <article aria-labelledby="search-result-{{ result.kind }}-{{ result.object_id }}" class="search-hit">
+                                <p class="kind-label kind-{{ result.kind }}">{% include "partials/_kind_icon.html" with kind=result.kind %}{% search_kind_label result.kind %}</p>
+                                <h3 id="search-result-{{ result.kind }}-{{ result.object_id }}" class="editorial-card-title break-words">
+                                    <a href="{{ result.url }}" class="card-link">{{ result.title|mark_words:answered }}</a>
+                                </h3>
+                                {% if result.summary %}<p class="search-hit-text break-words">{{ result.summary|mark_words:answered }}</p>{% endif %}
                             </article>
                         </li>
                     {% endfor %}

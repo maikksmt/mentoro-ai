@@ -1,8 +1,8 @@
 {% load i18n %}<!DOCTYPE html>
 {% comment %}
     Shown by the service worker while there is no connection, so everything is in this one file: no
-    stylesheet, font or picture can be loaded. The colours are those of assets/css/input.css
-    (content/tests/test_offline.py compares them).
+    stylesheet, font or picture can be loaded. The colours are those of the design tokens
+    in assets/css/tokens.css (content/tests/test_offline.py compares them).
 {% endcomment %}<html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="utf-8">
@@ -13,26 +13,26 @@
     <style>
         :root {
             color-scheme: light;
-            --base-100: oklch(100% 0 0);
-            --base-300: oklch(89% 0.009 260);
-            --base-content: oklch(22.389% 0.031 278.072);
-            --primary: oklch(48% 0.17 241.966);
-            --primary-content: oklch(100% 0 0);
+            --base-100: #f8f7f5;
+            --base-300: #d5d4cf;
+            --base-content: #1b1e25;
+            --primary: #21416b;
+            --primary-content: #ffffff;
         }
         :root[data-theme="mentoroai-dark"] {
             color-scheme: dark;
-            --base-100: oklch(21.5% 0.012 265);
-            --base-300: oklch(37% 0.016 265);
-            --base-content: oklch(90% 0.006 265);
-            --primary: oklch(74% 0.125 241.966);
-            --primary-content: oklch(16% 0.05 241.966);
+            --base-100: #16181d;
+            --base-300: #3d414b;
+            --base-content: #ecedef;
+            --primary: #a9c4ea;
+            --primary-content: #16181d;
         }
         *, ::before, ::after { box-sizing: border-box; margin: 0; }
         body {
             min-height: 100vh;
             background: var(--base-100);
             color: var(--base-content);
-            font: 1rem/1.6 Inter, system-ui, sans-serif;
+            font: 1rem/1.6 'Source Sans 3', system-ui, sans-serif;
             overflow-wrap: break-word;
         }
         header { padding: 1rem; border-bottom: 1px solid var(--base-300); font-size: 1.25rem; font-weight: 700; }

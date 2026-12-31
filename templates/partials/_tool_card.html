@@ -1,9 +1,10 @@
-{# One tool, the same everywhere: t (Tool); heading (h2 or h3, default h3); full = with categories #}
+{# One tool: t (Tool); heading (h2 or h3, default h3). full = card of the catalogue with all facts, otherwise logo, name and one sentence without a card. #}
 {% load i18n richtext %}
+{% if full %}
 <article class="tool-card">
     <div class="tool-card-head">
         <span class="tool-logo" aria-hidden="true">
-            {% if t.logo %}<img src="{{ t.logo.url }}" alt="" width="40" height="40" loading="lazy" decoding="async">{% else %}{{ t.name|first|upper }}{% endif %}
+            {% if t.logo %}<img src="{{ t.logo.url }}" alt="" width="48" height="48" loading="lazy" decoding="async">{% else %}{{ t.name|first|upper }}{% endif %}
         </span>
         <div class="min-w-0">
             <{{ heading|default:"h3" }} class="tool-card-title"><a href="{% url 'catalog:detail' slug=t.slug %}" class="card-link">{{ t.name }}</a></{{ heading|default:"h3" }}>
@@ -13,23 +14,34 @@
     {% if t.short_description %}
         <div class="tool-card-text line-clamp-3">{{ t.short_description|richtext|striptags }}</div>
     {% endif %}
-    {% if t.free_tier or t.pricing_model %}
-        <div class="tool-card-facts">
-            {% if t.pricing_model == "free" %}<span class="fact-free">{% heroicon_mini "check" size=16 %}{{ t.get_pricing_model_display }}</span>{% elif t.free_tier and t.pricing_model != "freemium" %}<span class="fact-free">{% heroicon_mini "check" size=16 %}{% trans "Free Tier" %}</span>{% endif %}
-            {% if t.pricing_model and t.pricing_model != "free" %}<span>{{ t.get_pricing_model_display }}</span>{% endif %}
-        </div>
-    {% endif %}
-    {% if full and t.language_support %}{% with names=t.language_names %}
-        <p class="tool-card-languages"><span class="sr-only">{% trans "Languages" %}: </span>{{ names|slice:":3"|join:", " }}{% if names|length > 3 %} +{{ names|length|add:"-3" }}{% endif %}</p>
-    {% endwith %}{% endif %}
-    {% if full %}
-        <div class="flex flex-wrap items-center gap-1.5 pt-3">
-            {% for c in t.categories.all %}
-                <a href="?category={{ c.slug }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if free %}&free=1{% endif %}" class="tag-link card-above">{{ c.name }}</a>
-            {% endfor %}
-            {% if t.website %}
-                <a href="{{ t.website }}" target="_blank" rel="nofollow noopener" class="link link-hover card-above ml-auto inline-flex min-h-7 items-center gap-1 text-sm">{% trans "Website" %}{% heroicon_micro "arrow-up-right" aria_hidden="true" %}<span class="sr-only">{{ t.name }}</span></a>
-            {% endif %}
-        </div>
-    {% endif %}
+    <div class="tool-card-details">
+        {% if t.free_tier or t.pricing_model %}
+            <p class="tool-card-facts">
+                {% if t.pricing_model == "free" %}<span class="fact-free">{% heroicon_mini "check" size=16 %}{{ t.get_pricing_model_display }}</span>{% elif t.free_tier and t.pricing_model != "freemium" %}<span class="fact-free">{% heroicon_mini "check" size=16 %}{% trans "Free Tier" %}</span>{% endif %}
+                {% if t.pricing_model and t.pricing_model != "free" %}<span>{{ t.get_pricing_model_display }}</span>{% endif %}
+            </p>
+        {% endif %}
+        {% if t.language_support %}{% with names=t.language_names %}
+            <p class="tool-card-languages"><span class="sr-only">{% trans "Languages" %}: </span>{{ names|slice:":3"|join:", " }}{% if names|length > 3 %} +{{ names|length|add:"-3" }}{% endif %}</p>
+        {% endwith %}{% endif %}
+    </div>
+    <div class="tool-card-foot">
+        {% for c in t.categories.all %}
+            <a href="?category={{ c.slug }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if free %}&free=1{% endif %}" class="tag-link card-above">{{ c.name }}</a>
+        {% endfor %}
+        {% if t.website %}
+            <a href="{{ t.website }}" target="_blank" rel="nofollow noopener" class="tool-card-website card-above">{% trans "Website" %}{% heroicon_micro "arrow-up-right" aria_hidden="true" %}<span class="sr-only">{{ t.name }}</span></a>
+        {% endif %}
+    </div>
 </article>
+{% else %}
+<article class="tool-entry">
+    <span class="tool-logo" aria-hidden="true">
+        {% if t.logo %}<img src="{{ t.logo.url }}" alt="" width="48" height="48" loading="lazy" decoding="async">{% else %}{{ t.name|first|upper }}{% endif %}
+    </span>
+    <div class="min-w-0">
+        <{{ heading|default:"h3" }} class="tool-card-title"><a href="{% url 'catalog:detail' slug=t.slug %}" class="card-link">{{ t.name }}</a></{{ heading|default:"h3" }}>
+        {% if t.short_description %}<div class="tool-entry-text line-clamp-3">{{ t.short_description|richtext|striptags }}</div>{% endif %}
+    </div>
+</article>
+{% endif %}

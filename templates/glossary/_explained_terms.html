@@ -11,3 +11,15 @@
         <a class="link">{% trans "Open in the glossary" %}</a>
     </div>
 </template>
+{# The same definitions as a column beside the text. Only a page with room for it shows it (assets/css/input.css). Its links are headings, so static/js/site.js leaves them alone: the explanation is already there. #}
+<aside class="term-column" aria-labelledby="term-column-title">
+    <h2 id="term-column-title">{% trans "Glossary terms" %}</h2>
+    <ul>
+        {% for term in terms.values %}
+            <li lang="{{ term.lang }}">
+                <h3><a href="{{ term.url }}">{{ term.term }}</a></h3>
+                <p>{{ term.text|truncatewords:22 }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+</aside>

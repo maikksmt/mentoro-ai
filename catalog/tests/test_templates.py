@@ -73,8 +73,8 @@ class ToolLogoImageAttributeTests(TestCase):
         resp = self.client.get(reverse("catalog:list"))
         html = resp.content.decode()
         tag = self._logo_img_tag(html, "test-logo.png")
-        self.assertIn('width="40"', tag)
-        self.assertIn('height="40"', tag)
+        self.assertIn('width="48"', tag)
+        self.assertIn('height="48"', tag)
         self.assertIn('decoding="async"', tag)
         # The name stands right beside the logo as text.
         self.assertIn('alt=""', tag)
@@ -97,8 +97,8 @@ class ToolLogoImageAttributeTests(TestCase):
         resp = self.client.get(reverse("catalog:detail", kwargs={"slug": "logo-tool"}))
         html = resp.content.decode()
         tag = self._logo_img_tag(html, "test-logo.png")
-        self.assertIn('width="64"', tag)
-        self.assertIn('height="64"', tag)
+        self.assertIn('width="96"', tag)
+        self.assertIn('height="96"', tag)
         self.assertIn('decoding="async"', tag)
 
     def test_detail_primary_logo_is_not_lazy(self):

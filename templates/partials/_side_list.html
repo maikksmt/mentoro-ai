@@ -1,0 +1,17 @@
+{# Editorial pages beside a text: items (teasers), heading, heading_id, more_url and more_label optional. kind: set it when all items are of one kind; without it every entry says its own, once for eye and ear. #}
+{% load i18n text_extras %}
+<section aria-labelledby="{{ heading_id }}">
+    <h2 id="{{ heading_id }}" class="side-title">{{ heading }}</h2>
+    <ul class="side-list">
+        {% for item in items %}
+            <li>
+                {% if kind %}{% include "partials/_kind_icon.html" %}{% else %}{% include "partials/_kind_icon.html" with kind=item.kind %}{% endif %}
+                <div class="min-w-0">
+                    <h3>{% if not kind %}<span class="side-list-kind">{% if item.kind == "guide" %}{% trans "Guide" %}{% elif item.kind == "prompt" %}{% trans "Prompt" %}{% elif item.kind == "usecase" %}{% trans "Practical Example" %}{% endif %}</span> {% endif %}<a href="{{ item.url }}" class="card-link">{{ item.title }}</a></h3>
+                    {% with summary=item.teaser|summarize %}{% if summary %}<p>{{ summary }}</p>{% endif %}{% endwith %}
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+    {% if more_url %}<p class="mt-4"><a href="{{ more_url }}" class="btn btn-outline">{{ more_label }}</a></p>{% endif %}
+</section>

@@ -1,3 +1,4 @@
+{# One glossary term. The way back stands in the coloured band, where other detail pages have their path. #}
 {% extends "base.html" %}
 {% load i18n outline text_extras glossary_terms %}
 
@@ -6,10 +7,10 @@
     {% explain_terms %}
     <article class="max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}" data-reading-view>
         <div class="detail-head">
+            <nav class="breadcrumbs" aria-label="{% trans 'Breadcrumbs' %}">
+                <a href="{{ back_url }}" class="inline-flex items-center gap-1">{% heroicon_mini "arrow-left" size=18 aria_hidden="true" %}{% blocktrans %}Back to Glossary{% endblocktrans %}</a>
+            </nav>
             <div class="prose reading-column">
-                <a href="{{ back_url }}" class="not-prose link link-hover inline-flex min-h-10 items-center gap-1 text-sm">
-                    {% heroicon_mini "arrow-left" size=18 aria_hidden="true" %}{% blocktrans %}Back to Glossary{% endblocktrans %}
-                </a>
                 <header>
                     <h1 class="page-title term-title">{{ term.term }}</h1>
                     {% if topic %}<p class="detail-meta"><span>{% trans "Topic" %}: {% if topic_key %}<a href="{% url 'glossary:list' %}?category={{ topic_key }}" class="link">{{ topic }}</a>{% else %}{{ topic }}{% endif %}</span></p>{% endif %}

@@ -1,10 +1,11 @@
+{# One practical example. The tools stand beside the text, as in a guide. #}
 {% extends "base.html" %}
 {% load i18n richtext outline glossary_terms %}
 
 {% block content %}
     {% outline display_body before=display_intro after=display_outro as text %}
-    {% explain_terms %}
     <article class="max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}"{% if not is_preview %} data-reading-view{% endif %}>
+    {% explain_terms %}
         <div class="detail-head">
             <div class="detail-reading-header">
                 {% include "partials/breadcrumbs.html" %}
@@ -25,29 +26,16 @@
                 {% if display_outro %}<div>{{ display_outro|richtext|safe }}</div>{% endif %}
             </div>
         </div>
-    </article>
     {% endexplain_terms %}
+    {% if tools %}
+        {% trans "Tools used" as tools_heading %}
+        {% include "partials/_side_tools.html" with heading=tools_heading with_text=True %}
+    {% elif categories %}
+        <p class="flex flex-wrap gap-2 pt-4">{% for category in categories %}<a href="{% url 'catalog:list' %}?category={{ category.slug|urlencode }}" class="tag-link">{% blocktrans with name=category.name %}All tools: {{ name }}{% endblocktrans %}</a>{% endfor %}</p>
+    {% endif %}
+    </article>
 
     <div class="max-w-5xl mx-auto">
-        {% comment %}
-            `tools` is the public list built by the view or the preview - never
-            the raw `object.tools.all`, which could link to a 404 tool page.
-        {% endcomment %}
-        {% if tools %}
-            <section class="detail-section">
-                <h2 class="section-title">{% trans "Tools used" %}</h2>
-                <div class="card-grid">
-                    {% for t in tools %}
-                        {% include "partials/_tool_card.html" %}
-                    {% endfor %}
-                </div>
-            </section>
-        {% endif %}
-
-        {% if categories %}
-            <p class="flex flex-wrap gap-2 pt-4">{% for category in categories %}<a href="{% url 'catalog:list' %}?category={{ category.slug|urlencode }}" class="tag-link">{% blocktrans with name=category.name %}All tools: {{ name }}{% endblocktrans %}</a>{% endfor %}</p>
-        {% endif %}
-
         {% trans "Goes well with this" as connected_heading %}
         {% include "partials/_page_cards.html" with items=connected heading=connected_heading %}
         {% trans "Similar practical examples" as similar_heading %}

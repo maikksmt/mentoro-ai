@@ -43,9 +43,9 @@ def site_graph(crumbs: Iterable[tuple[str, str]] | None = None) -> dict[str, Any
             "url": absolute_url("/"),
             "logo": {
                 "@type": "ImageObject",
-                "url": absolute_url(static("img/apple-touch-icon-180.png")),
-                "width": 180,
-                "height": 180,
+                "url": absolute_url(static("img/logo-512.png")),
+                "width": 512,
+                "height": 512,
             },
             "email": settings.SITE_CONTACT_EMAIL,
             "publishingPrinciples": absolute_url(reverse("about")),

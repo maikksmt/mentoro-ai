@@ -3,7 +3,7 @@ from django.conf import settings
 from django.core.exceptions import ObjectDoesNotExist
 from django.templatetags.static import static
 from django.urls import NoReverseMatch, reverse
-from django.utils.translation import override
+from django.utils.translation import get_language, override
 
 from core.text import truncate_at_word_boundary, visible_text
 
@@ -91,9 +91,10 @@ def get_og_image(og_img: str | None = None) -> str:
     """
     Liefert eine absolute URL für og:image.
     - Wenn og_img übergeben wird: diese verwenden.
-    - Sonst: globales Default-OG-Bild.
+    - Sonst: das Standardbild in der Sprache der Seite.
     """
     if og_img:
         return absolute_url(og_img)
 
-    return absolute_url(static("img/og-default.jpg"))
+    language = "de" if (get_language() or "").startswith("de") else "en"
+    return absolute_url(static(f"img/og-{language}.png"))
