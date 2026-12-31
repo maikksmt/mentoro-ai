@@ -27,6 +27,14 @@ async function launch() {
         const context = await newContext(options);
         if (options.javaScriptEnabled === false) await context.route(GOOGLE, route => route.fulfill({status: 200, body: ''}));
         else {
+            // What a page copies ends up in `window.copied`. The clipboard belongs to the person at
+            // this computer, and Firefox and WebKit would write to it even without a window.
+            await context.addInitScript(() => {
+                const keep = async text => { window.copied = text; };
+                Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: keep, write: keep, readText: async () => window.copied || ''}});
+                const run = document.execCommand;
+                document.execCommand = function (name, ...rest) { return /^(copy|cut|paste)$/i.test(name) || run.call(this, name, ...rest); };
+            });
             await context.addInitScript(({source}) => {
                 const google = new RegExp(source);
                 const {get, set} = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, 'src');
@@ -68,13 +76,9 @@ async function switchLanguage(page, language) {
     await page.click(`#language-menu [value=${language}]`);
 }
 
-// A visitor. What the page copies ends up in `window.copied`.
+// A visitor.
 async function openPage(browser, options) {
     const context = await browser.newContext({viewport: {width: 1280, height: 900}, locale: 'de-DE', ...options});
-    // Reading the real clipboard needs a permission not every engine has.
-    await context.addInitScript(() => {
-        Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async text => { window.copied = text; }}});
-    });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
     page.problems = [];
