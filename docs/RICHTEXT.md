@@ -22,11 +22,32 @@ shows them. Stored text is never trusted and never rewritten.
   `core/richtext/links.py`, `images.py` and `outline.py`, which rely on how nh3 writes
   a tag: values in double quotes, quotes inside them escaped.
 
-**Before allowing another element**, read the
-[advisories of ammonia](https://rustsec.org/packages/ammonia.html), the library inside nh3. Almost all of
-them need `svg`, `math`, `style` or an element with raw text, and none of these is allowed here. nh3 0.3.8
-contains ammonia 4.2.5, for which RUSTSEC-2026-0716 is open: it needs `math` and `set`. `pip-audit` does
-not see the library inside the package, so look at the list with every update of nh3.
+- No words get lost on the way to the sanitizer: `clean_keeping_text` in `core/text.py` renames
+  elements HTML does not know, because nh3 removes those named like a part of a drawing or a formula
+  (`text`, `list`, `product`, 250 in all) with their text. It also takes a `<` behind the last `>` for
+  the character it is. This is no protection. That comes only from the sanitizer, which always runs
+  after it and whose last pass knows the strict list alone.
+
+## The libraries inside nh3
+
+nh3 is a thin layer around ammonia, written in Rust. `pip-audit` sees the version of nh3 and nothing of
+what is inside. The wheel lists it: `nh3-0.3.8.dist-info/sboms/nh3.cyclonedx.json`. State of
+31 December 2026, for nh3 0.3.8, the latest release:
+
+| Inside | Advisory | Fixed in | Why it does not reach this site |
+|---|---|---|---|
+| ammonia 4.2.5 | [RUSTSEC-2026-0716](https://rustsec.org/advisories/RUSTSEC-2026-0716.html), scripts through `set` in a formula | 4.2.7 | needs `math`, `set` and its `href` on the list. None of the three sanitizers here allows any of them |
+| url 2.5.8 | [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592.html), crash through nested `blob:` addresses | 2.5.9 | it is in `Url::origin()`, which neither ammonia nor nh3 calls |
+
+`test_known_holes_of_the_library_are_out_of_reach` holds both. There is no exception for them in
+`scripts/audit_exceptions.toml`, because the audit does not report them.
+
+- **Update** nh3 as soon as a release contains ammonia 4.2.7 and url 2.5.9 or later. Its source has had the
+  new ammonia since 28 December 2026. Then run the tests above and correct this table.
+- **Look** at the [advisories of ammonia](https://rustsec.org/packages/ammonia.html) and at the
+  [releases of nh3](https://github.com/messense/nh3/releases) every month until then, and with every update.
+- **Before allowing another element**, read those advisories. Almost all of them need `svg`, `math`, `style`
+  or an element with raw text, and none of these is allowed here.
 
 ## nh3 instead of bleach (December 2026)
 
@@ -47,7 +68,7 @@ unchanged. Differences exist only here:
 | `fill`, `stroke` and other SVG properties in `style` | stayed, although not in the contract | removed; they had no effect |
 | drawing (`svg`) or formula (`math`) in a text | removed, its text stayed | removed with its text |
 | contents of `noscript`, `textarea` and similar | interpreted as HTML | shown as text |
-| a tag cut off at the end (`text <b`) | shown as text | dropped, as browsers do |
+| a tag cut off at the end, with attributes (`text <a href="`) | dropped | shown as text, like `text <b` before and now |
 | control characters in a text | became `?` | stay, invisible |
 
 Whether published texts contain one of the last cases can be seen without changing anything:

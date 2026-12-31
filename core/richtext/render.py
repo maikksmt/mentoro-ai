@@ -35,7 +35,7 @@ from core.richtext.contract import (
     ALLOWED_PROTOCOLS,
     ALLOWED_TAGS,
 )
-from core.text import BLOCK_TAGS
+from core.text import BLOCK_TAGS, clean_keeping_text
 
 _CSS_PROPERTIES = frozenset(ALLOWED_CSS_PROPERTIES)
 #: Browsers ignore spaces in front of an address, and line breaks and tabs within it.
@@ -114,13 +114,13 @@ def render_content(value) -> SafeString:
 
     Falsy input (``None``, ``""``, and other falsy values) yields an empty
     ``SafeString``. The first pass finds the block elements that have to go and
-    leaves a line break in their place, so that no words are glued together. What
-    is returned comes from the strict one, repeated in the rare case that broken
-    HTML has not settled yet.
+    leaves a line break in their place, so that no words are glued together. Its
+    result goes nowhere else. What is returned comes from the strict one, repeated
+    in the rare case that broken HTML has not settled yet.
     """
     if not value:
         return mark_safe("")  # nosec B308
-    html = _REMOVED_BLOCK_TAG.sub(_line_break, _KEEPING_BLOCKS.clean(value))
+    html = _REMOVED_BLOCK_TAG.sub(_line_break, clean_keeping_text(value, _KEEPING_BLOCKS))
     for _attempt in range(4):
         before, html = html, _STRICT.clean(html)
         if html == before:

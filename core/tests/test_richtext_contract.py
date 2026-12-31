@@ -25,13 +25,17 @@ from django.test import SimpleTestCase
 from django.utils.safestring import SafeString, mark_safe
 from lxml import html as lxml_html
 
-from core.richtext import RICHTEXT_CONTRACT, render_content
+from core.richtext import RICHTEXT_CONTRACT, render_content, render_page_content
 from core.richtext.contract import (
     ALLOWED_ATTRIBUTES,
     ALLOWED_CSS_PROPERTIES,
     ALLOWED_PROTOCOLS,
     ALLOWED_TAGS,
 )
+from core.richtext.outline import build_outline
+from core.richtext.render import _KEEPING_BLOCKS, _STRICT
+from core.text import _STRUCTURE, visible_text
+from glossary.explanation import explanation_html
 
 
 class AllowedTagContractTests(SimpleTestCase):
@@ -353,17 +357,40 @@ class AttackTests(SimpleTestCase):
         "<<script>script>alert(1)<</script>/script>",
     )
 
-    def test_only_the_contract_comes_out(self):
+    def assert_contract(self, out, more=None):
         everywhere = set(ALLOWED_ATTRIBUTES["*"])
+        for element in lxml_html.fragment_fromstring(str(out), create_parent="body").iterdescendants():
+            self.assertIn(element.tag, ALLOWED_TAGS)
+            allowed = everywhere | set(ALLOWED_ATTRIBUTES.get(element.tag, ())) | (more or {}).get(element.tag, set())
+            self.assertLessEqual(set(element.attrib), allowed)
+            for name in ("href", "src"):
+                self.assertNotIn("javascript", element.get(name, ""))
+
+    def test_only_the_contract_comes_out(self):
         for attack in self.ATTACKS:
             with self.subTest(attack=attack):
                 out = render_content(attack)
                 self.assertEqual(render_content(out), out)
-                for element in lxml_html.fragment_fromstring(str(out), create_parent="body").iterdescendants():
-                    self.assertIn(element.tag, ALLOWED_TAGS)
-                    self.assertLessEqual(set(element.attrib), everywhere | set(ALLOWED_ATTRIBUTES.get(element.tag, ())))
-                    for name in ("href", "src"):
-                        self.assertNotIn("javascript", element.get(name, ""))
+                self.assert_contract(out)
+
+    def test_known_holes_of_the_library_are_out_of_reach(self):
+        """docs/RICHTEXT.md says why. RUSTSEC-2026-0716 needs "math" and "set", in any of the cleaners."""
+        attack = "<math><set href='javascript:alert(1)'><mi>x</mi></set></math>"
+        for cleaner in (_KEEPING_BLOCKS, _STRICT, _STRUCTURE):
+            self.assertNotIn("javascript", cleaner.clean(attack))
+            self.assertNotIn("<set", cleaner.clean(attack.replace("math", "p")))
+        # RUSTSEC-2026-0592: only a function neither nh3 nor ammonia calls overflows.
+        self.assertEqual(render_content(f"<a href='{'blob:' * 20_000}https://e.com/'>x</a>"), "<a>x</a>")
+
+    def test_every_step_after_the_sanitizer_keeps_the_contract(self):
+        """Links, sizes of pictures, anchors and paragraphs are added to sanitized HTML."""
+        heading = "<h2 title='\"><img src=x onerror=alert(1)>' id='\" onclick=alert(1) x=\"'>One <p></p><script>x</script></h2>"
+        for attack in (*self.ATTACKS, heading, "<<p></p>script>alert(1)<<p></p>/script>", "a\n\n<b title='\n\n<img src=x onerror=alert(1)>'>b"):
+            for hostile in (attack, attack + heading * 3):
+                results = (render_page_content(hostile), build_outline(hostile)["body"], explanation_html(hostile))
+                for step, out in zip(("links", "outline", "explanation"), results, strict=True):
+                    with self.subTest(step=step, attack=hostile):
+                        self.assert_contract(out, more={"img": {"srcset", "sizes", "decoding", "fetchpriority"}})
 
     def test_elements_with_rules_of_their_own_stay_forbidden(self):
         """Allowing one of these needs a new look at the advisories of ammonia."""
@@ -401,6 +428,23 @@ class SanitizerChangeTests(SimpleTestCase):
 
     def test_drawings_and_formulas_are_removed_with_their_text(self):
         self.assertEqual(render_content("<p>a<svg><text>b</text></svg>c</p>"), "<p>ac</p>")
+
+    def test_text_in_elements_named_like_a_drawing_stays(self):
+        """nh3 alone would remove it. Prompts mark their parts like this."""
+        for name in ("text", "list", "product", "condition", "set", "filter", "mi", "annotation-xml", "template", "context", "Text"):
+            with self.subTest(name=name):
+                self.assertEqual(render_content(f"<p>a</p><{name} x='1'>b <strong>c</strong></{name}><p>d</p>"),
+                                 "<p>a</p>b <strong>c</strong><p>d</p>")
+                self.assertEqual(visible_text(f"a <{name}>b</{name}> c"), "a b c")
+        self.assertEqual(render_content("<p>&lt;text&gt;</p><a title='<list>'>x</a><textarea><set></textarea>"),
+                         '<p>&lt;text&gt;</p><a title="&lt;list&gt;">x</a>&lt;set&gt;')
+
+    def test_a_less_than_sign_swallows_nothing(self):
+        for text in ("for all n<m it holds", "a <b", "x</y", "<p>one</p>a<b and c<d"):
+            with self.subTest(text=text):
+                kept = text.replace("<p>one</p>", "")
+                self.assertTrue(render_content(text).endswith(kept.replace("<", "&lt;")), render_content(text))
+                self.assertTrue(visible_text(text).endswith(kept))
 
     def test_source_text_of_raw_elements_stays_text(self):
         self.assertEqual(render_content("<noscript><b>x</b></noscript>"), "&lt;b&gt;x&lt;/b&gt;")

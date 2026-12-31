@@ -33,6 +33,43 @@ BLOCK_TAGS = frozenset({
     "li", "main", "nav", "ol", "p", "pre", "section", "table", "ul",
 })
 
+#: Every element of HTML, former ones included. "template" is left out on purpose: its
+#: content is no part of the page, and here the text has to stay.
+_HTML_TAGS = BLOCK_TAGS | {
+    "a", "abbr", "acronym", "applet", "area", "audio", "b", "base", "basefont", "bdi", "bdo", "bgsound", "big",
+    "blink", "body", "br", "button", "canvas", "caption", "center", "cite", "code", "col", "colgroup", "data",
+    "datalist", "del", "dfn", "dir", "em", "embed", "font", "frame", "frameset", "head", "html", "i", "iframe",
+    "image", "img", "input", "ins", "isindex", "kbd", "keygen", "label", "legend", "link", "listing", "map", "mark",
+    "marquee", "math", "menu", "menuitem", "meta", "meter", "nobr", "noembed", "noframes", "noscript", "object",
+    "optgroup", "option", "output", "param", "picture", "plaintext", "progress", "q", "rb", "rp", "rt", "rtc",
+    "ruby", "s", "samp", "script", "search", "select", "slot", "small", "source", "span", "strike", "strong",
+    "style", "sub", "summary", "sup", "svg", "tbody", "td", "textarea", "tfoot", "th", "thead", "time", "title",
+    "tr", "track", "tt", "u", "var", "video", "wbr", "xmp",
+}
+_UNKNOWN = "x-mentoro-unknown-"
+_UNKNOWN_TAG = re.compile(rf"<(/?)(?=[a-z])(?!(?:{'|'.join(sorted(_HTML_TAGS))})[\t\n\f\r />])", re.IGNORECASE)
+_UNFINISHED_TAG = re.compile(r"<(?=/?[a-z])", re.IGNORECASE)
+
+
+def clean_keeping_text(html: str, cleaner: nh3.Cleaner) -> str:
+    """``cleaner`` applied to ``html`` in a way that no words get lost.
+
+    nh3 takes an element that is named like one of a drawing or a formula for a
+    trick and removes it with its text, also far from any drawing. Among those 250
+    names are ``text``, ``list``, ``product`` and ``condition``, and prompts like to
+    mark their parts in this way. Under a name nobody knows only the tag goes.
+    Where such a name was not a tag, for example in a title, it is put back.
+
+    Behind the last ">" no tag can be complete, so a "<" there is a character, as
+    in "for all n<m". A parser would take everything that follows for the tag.
+
+    What this changes is the input. Safe is only what the cleaner returns.
+    """
+    complete, end, rest = html.rpartition(">")
+    html = complete + end + _UNFINISHED_TAG.sub("&lt;", rest)
+    return cleaner.clean(_UNKNOWN_TAG.sub(rf"<\1{_UNKNOWN}", html)).replace(_UNKNOWN, "")
+
+
 # Leaves nothing but line breaks and block elements, all without attributes ("*" has
 # to be there and empty: without it nh3 allows "title" and "lang" everywhere).
 # ``clean_content_tags`` is empty: the text of a removed element stays, as text.
@@ -61,7 +98,7 @@ def visible_text(value) -> str:
     """
     if not value:
         return ""
-    structure = _STRUCTURE.clean(str(value))
+    structure = clean_keeping_text(str(value), _STRUCTURE)
     # A space where a line or block begins; split()/join() then collapses it and
     # any authored indentation into single spaces.
     text = _PLAIN_TAG.sub(lambda tag: "" if tag[1] else " ", structure)
