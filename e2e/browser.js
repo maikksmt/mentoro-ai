@@ -56,6 +56,7 @@ async function signIn(browser, name, options = {}) {
     });
     page.on('pageerror', error => page.problems.push(error.message));
     await page.goto(`${BASE}/accounts/login/`);
+    await answerCookies(page);
     await page.fill('[name=login]', `${name}@example.test`);
     await page.fill('[name=password]', PASSWORD);
     await Promise.all([page.waitForURL(url => !url.pathname.includes('/login/')), page.press('[name=password]', 'Enter')]);
@@ -101,10 +102,16 @@ function contrast(page, selector) {
 }
 
 // The consent dialog comes first for every visitor and covers the page.
-async function refuseCookies(page) {
-    await page.goto(`${BASE}/de/`);
+// Until the choice is made, nothing behind the dialog can be used.
+async function answerCookies(page) {
+    if (!await page.locator('#klaro .cookie-modal').count()) return;
     await page.click('#klaro .cm-btn-decline');
     await page.waitForSelector('#klaro .cookie-modal', {state: 'detached'});
+}
+
+async function refuseCookies(page) {
+    await page.goto(`${BASE}/de/`);
+    await answerCookies(page);
 }
 
 async function richText(page, index) {

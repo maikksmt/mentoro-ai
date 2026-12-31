@@ -166,3 +166,33 @@ var klaroConfig = {
     ]
 
 };
+
+// Klaro draws its settings as a plain box. For keyboard and screen readers it
+// has to be a dialog: with a name, with the focus in it, and with nothing
+// behind it to reach until the choice is made.
+(function () {
+    var root = document.createElement('div');
+    root.id = klaroConfig.elementID;
+    document.body.append(root);
+    var opener = null, behind = [];
+    new MutationObserver(function () {
+        var box = root.querySelector('.cm-modal');
+        if (!box && behind.length) {
+            behind.forEach(function (element) { element.inert = false; });
+            behind = [];
+            if (opener && opener.isConnected) opener.focus();
+        }
+        if (!box || box.hasAttribute('role')) return;
+        var title = box.querySelector('.title');
+        title.id = 'klaro-title';
+        title.tabIndex = -1;
+        title.style.outline = 'none'; // no control: only the start, the next tab stop shows its ring
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.setAttribute('aria-labelledby', title.id);
+        opener = document.activeElement;
+        behind = Array.from(document.body.children).filter(function (element) { return element !== root && !element.inert; });
+        behind.forEach(function (element) { element.inert = true; });
+        title.focus();
+    }).observe(root, {childList: true, subtree: true});
+})();

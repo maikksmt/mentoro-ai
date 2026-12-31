@@ -194,6 +194,29 @@ const flows = [
         await reader.click('#klaro .cm-btn-accept');
         await reader.waitForSelector('#klaro .cookie-modal', {state: 'detached'});
     }],
+    ['the choice about cookies is a dialog for keyboard and screen readers', async ({browser}) => {
+        const page = await openPage(browser);
+        await page.goto(`${BASE}/de/`);
+        const dialog = page.getByRole('dialog', {name: 'Datenschutzeinstellungen'});
+        const inside = () => dialog.evaluate(box => box.contains(document.activeElement) || document.activeElement === document.body);
+        await dialog.waitFor();
+        assert.equal(await dialog.getAttribute('aria-modal'), 'true');
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'klaro-title');
+        for (let i = 0; i < 12; i += 1) {
+            await page.keyboard.press('Tab');
+            assert(await inside(), `step ${i} leaves the dialog`);
+        }
+        await dialog.locator('.cm-btn-decline').press('Enter');
+        await dialog.waitFor({state: 'detached'});
+        assert.equal(await page.evaluate(() => document.querySelectorAll('body > [inert]').length), 0);
+        // Opened from the footer, it leads back there.
+        await page.locator('[data-cookie-settings]').press('Enter');
+        await dialog.waitFor();
+        await dialog.locator('.cm-btn-accept').press('Enter');
+        await dialog.waitFor({state: 'detached'});
+        assert(await page.evaluate(() => document.activeElement.matches('[data-cookie-settings]')));
+        await page.context().close();
+    }],
     ['statistics start with the consent and not before', async ({browser}) => {
         const page = await openPage(browser);
         const started = () => page.evaluate(() => dataLayer.filter(entry => entry.event === 'gtm.js').length);
@@ -304,6 +327,7 @@ const flows = [
     }],
     ['a message does not block the page below it', async ({browser}) => {
         const page = await browser.newPage({viewport: {width: 390, height: 800}, locale: 'de-DE'});
+        await refuseCookies(page);
         await page.goto(`${BASE}/accounts/login/`);
         await page.fill('[name=login]', 'normal@example.test');
         await page.fill('[name=password]', 'studio-test-1');
