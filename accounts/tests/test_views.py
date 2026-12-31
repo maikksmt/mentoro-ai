@@ -56,6 +56,12 @@ class AccountDashboardGetTests(TestCase):
         self.assertEqual(form.instance, self.user)
         self.assertEqual(form.instance.first_name, "Jane")
 
+    def test_browsers_can_fill_in_the_name(self):
+        """WCAG 1.3.5: fields about the person say what belongs in them."""
+        fields = UserAccountForm(instance=self.user).fields
+        self.assertEqual({name: field.widget.attrs.get("autocomplete") for name, field in fields.items()},
+                         {"first_name": "given-name", "last_name": "family-name"})
+
     def test_context_seo_reflects_request(self):
         resp = self.client.get(reverse("account_dashboard"))
 

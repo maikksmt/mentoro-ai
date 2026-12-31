@@ -9,6 +9,7 @@ class UserAccountForm(forms.ModelForm):
         max_length=20,
         widget=forms.TextInput(attrs={
             "class": "input w-full",
+            "autocomplete": "given-name",
         })
     )
 
@@ -16,6 +17,7 @@ class UserAccountForm(forms.ModelForm):
         max_length=30,
         widget=forms.TextInput(attrs={
             "class": "input w-full",
+            "autocomplete": "family-name",
         })
     )
 
