@@ -182,6 +182,11 @@ measures (`Lexend Fallback` and `Source Sans 3 Fallback` in `assets/css/input.cs
 page on the history of AI moved by 0.24 when they arrived, with it by 0.002 or less. **Do not preload
 the fonts instead:** over a slow connection (1.6 Mbit/s, gzip) their 70 KB held back the stylesheet of
 41 KB, so the first text came 0.3 s later, and in the Prompt Studio the editor did too.
+The fonts are the complete files of their authors, 240 KB for a first visit instead of 70 KB in parts,
+because of their licences (`static/fonts/README.md`). Measured over the same connection on 31 December 2026,
+median of five to seven runs: the first and largest text come as early as before (0.9 s), nothing moves, but
+the editor of the Prompt Studio is ready after 2.7 instead of 2.2 s. Naming its modules with
+`modulepreload` was tried and left out: 0.2 s sooner there, 0.1 s later for the first text.
 Google Tag Manager loads only after consent to statistics (`js/klaro/config.js`), so it costs
 no one else anything.
 

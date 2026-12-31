@@ -72,7 +72,7 @@ Relevance: **A** blocks or misleads, **B** costs time or trust, **C** polish.
 | 18 | HTML paths, struck-through language codes | authors | B | word count only, "EN missing" |
 | 19 | Administrators saw "nothing here" although content existed | administrators | B | button to everybody's content |
 | 20 | Tags needed a web address, categories did not | administrators | C | derived from the name |
-| 21 | Fonts of 370 to 590 KB for a first visit | mobile connections | B | about 100 KB for Latin text |
+| 21 | Fonts of 370 to 590 KB for a first visit | mobile connections | B | 240 KB, complete files because of their licences; text shows before they arrive |
 | 22 | Account, newsletter and sign-in pages had the browser title "MentoroAI" | tabs, screen readers | C | each has its own |
 | 23 | The search knew whole words only ("chat" missed ChatGPT) and not the sections of guides | readers | A | parts of names, typing errors, questions, all published text, glossary |
 | 24 | Pages wider than the screen at 320 px with text twice as large | low vision | A | fixed, tested on website and Studio |

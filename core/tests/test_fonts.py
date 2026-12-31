@@ -1,6 +1,7 @@
 """Fonts keep their licence, and reduced files match what the pages ask for."""
 from __future__ import annotations
 
+import hashlib
 import re
 from pathlib import Path
 
@@ -20,6 +21,25 @@ class FontTests(SimpleTestCase):
                 self.assertTrue(text.startswith("Copyright"))
                 self.assertIn("SIL OPEN FONT LICENSE Version 1.1", text)
                 self.assertIn(f"`{folder.name}`", (FONTS / "README.md").read_text())
+
+    def test_fonts_with_a_reserved_name_are_the_original_files(self):
+        """A changed or reduced version may not carry the name. The README says where they come from."""
+        readme = (FONTS / "README.md").read_text()
+        for folder, files in (("lexend", 1), ("source-sans-3", 2)):
+            fonts = sorted((FONTS / folder).glob("*.woff2"))
+            self.assertEqual(len(fonts), files)
+            for font in fonts:
+                with self.subTest(font=font.name):
+                    self.assertIn(f"| `{font.name}` | `{hashlib.sha256(font.read_bytes()).hexdigest()}` |", readme)
+
+    def test_no_page_asks_a_font_service(self):
+        base = Path(settings.BASE_DIR)
+        sources = [*base.glob("assets/css/*.css"), *base.glob("static/css/*.css"), *base.glob("static/js/*.js")]
+        sources += [path for path in base.rglob("templates/**/*") if path.suffix in {".html", ".txt", ".js"} and "node_modules" not in path.parts]
+        self.assertGreater(len(sources), 50)
+        for path in sources:
+            for service in ("fonts.googleapis", "fonts.gstatic", "use.typekit", "fonts.bunny", "cdn.jsdelivr.net/fontsource"):
+                self.assertNotIn(service, path.read_text(), path)
 
     def test_reduced_files_hold_the_characters_the_stylesheet_expects(self):
         script = (Path(settings.BASE_DIR) / "scripts/subset_fonts.sh").read_text()

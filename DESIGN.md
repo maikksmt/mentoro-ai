@@ -97,7 +97,8 @@ Every colour has a role. Look for the role, not for the shade.
 - `Lexend Fallback` and `Source Sans 3 Fallback` are no fonts of their own. They scale a font of the device,
   so that nothing moves when ours arrive.
 - All fonts come from this site. Their origin and licences are in `static/fonts/README.md`.
-  **Never change or reduce the files of Lexend and Source Sans 3**; their names are reserved.
+  **Never change or reduce the files of Lexend and Source Sans 3**; their names are reserved, and a test
+  compares checksums.
 
 ## 5. Layout
 
