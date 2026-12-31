@@ -1,7 +1,7 @@
 // Blueprints from the library to the published page: inserted at the cursor of
 // the right editor, edited like text, held back while examples are left.
 const assert = require('assert');
-const {BASE, IMAGE, confirm, insertBlueprint, launch, play, richText, save, signIn} = require('./browser');
+const {BASE, IMAGE, LINE_END, LINE_START, confirm, insertBlueprint, launch, play, richText, save, signIn} = require('./browser');
 
 const KEYS = [
     'image_left_text_right', 'image_right_text_left', 'image_top_text_bottom', 'cards_2col', 'cards_3col', 'cols_2',
@@ -93,7 +93,7 @@ const flows = [
 
         await setContent(author, id, '<p>Vorher nachher.</p><p>Ende.</p>');
         await first.click();
-        await author.keyboard.press('Home');
+        await author.keyboard.press(LINE_START);
         for (let i = 0; i < 6; i += 1) await author.keyboard.press('ArrowRight');
         await insertBlueprint(author, id, 'infobox_tip');
         assert.match(await text(), /^Vorher Tipp Ein praktischer .* weitergehen wollen\. nachher\. Ende\.$/);
@@ -110,9 +110,9 @@ const flows = [
         assert.match(await text(), /Mein Tipp nachher/);
 
         // Selected text is kept; at the edges no empty paragraphs appear.
-        for (const [key, expected] of [['Home', ['DIV', 'P', 'H2', 'P']], ['End', ['P', 'DIV', 'H2', 'P']], ['Shift+End', ['P', 'DIV', 'H2', 'P']]]) {
+        for (const [key, expected] of [[LINE_START, ['DIV', 'P', 'H2', 'P']], [LINE_END, ['P', 'DIV', 'H2', 'P']], [`Shift+${LINE_END}`, ['P', 'DIV', 'H2', 'P']]]) {
             await setContent(author, id, '<p>Eins</p><h2>Zwei</h2><p>Drei</p>');
-            await cursorTo(author, id, first, ['Home', key], key === 'Home' ? 0 : 4);
+            await cursorTo(author, id, first, [LINE_START, key], key === LINE_START ? 0 : 4);
             await insertBlueprint(author, id, 'callout_note');
             assert.deepEqual(await body(author, id).evaluate(e => Array.from(e.children).map(c => c.nodeName)), expected, key);
             assert.match(await text(), /Eins.*Zwei Drei/);

@@ -114,6 +114,13 @@ async function refuseCookies(page) {
     await answerCookies(page);
 }
 
+// On a Mac "Home" and "End" scroll the page; the cursor obeys the command key.
+const MAC = process.platform === 'darwin';
+const LINE_START = MAC ? 'Meta+ArrowLeft' : 'Home', LINE_END = MAC ? 'Meta+ArrowRight' : 'End';
+// Safari's Tab stops at fields only, unless its setting for every element is
+// on. With the option key it stops at links and buttons too.
+const TAB = MAC && process.env.E2E_BROWSER === 'webkit' ? 'Alt+Tab' : 'Tab';
+
 async function richText(page, index) {
     const id = await page.locator('textarea[data-richtext]').nth(index).getAttribute('id');
     await page.evaluate(name => document.getElementById(name).closest('div').scrollIntoView(), id);
@@ -166,4 +173,4 @@ async function play(flows, people, pages) {
     return failed;
 }
 
-module.exports = {BASE, IMAGE, confirm, contrast, insertBlueprint, launch, openPage, play, refuseCookies, richText, save, signIn, submitWith, switchLanguage, typeRichText};
+module.exports = {BASE, IMAGE, LINE_END, LINE_START, TAB, confirm, contrast, insertBlueprint, launch, openPage, play, refuseCookies, richText, save, signIn, submitWith, switchLanguage, typeRichText};

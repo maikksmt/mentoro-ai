@@ -1,7 +1,7 @@
 // What readers do on the website: find, read, copy, switch, on a computer and
 // on a phone, with and without JavaScript.
 const assert = require('assert');
-const {BASE, contrast, launch, openPage, play, refuseCookies, signIn, switchLanguage} = require('./browser');
+const {BASE, TAB, contrast, launch, openPage, play, refuseCookies, signIn, switchLanguage} = require('./browser');
 
 const GUIDE = 'KI verstehen und nutzen: der Einstieg';
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
@@ -105,7 +105,7 @@ const flows = [
         await reader.focus('#search-topic');
         await reader.keyboard.press('Shift');
         await reader.selectOption('#search-topic', '');
-        await reader.keyboard.press('Tab');
+        await reader.keyboard.press(TAB);
         await Promise.all([reader.waitForNavigation(), reader.keyboard.press('Enter')]);
         assert.equal(new URL(reader.url()).searchParams.get('topic'), '');
         await Promise.all([reader.waitForNavigation(), switchLanguage(reader, 'de')]);
@@ -203,7 +203,7 @@ const flows = [
         assert.equal(await dialog.getAttribute('aria-modal'), 'true');
         assert.equal(await page.evaluate(() => document.activeElement.id), 'klaro-title');
         for (let i = 0; i < 12; i += 1) {
-            await page.keyboard.press('Tab');
+            await page.keyboard.press(TAB);
             assert(await inside(), `step ${i} leaves the dialog`);
         }
         await dialog.locator('.cm-btn-decline').press('Enter');
