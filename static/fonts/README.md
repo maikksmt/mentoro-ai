@@ -56,10 +56,16 @@ The TTF has the SHA-256 `3add53e641fbc81da64da4bb254285e2831b52b029527bc0714e2b9
 
 ### How the accepted look is kept
 
-Adobe's file gives lines another height than Google's. `assets/css/input.css` sets it with
-`ascent-override: 102.4%` and `descent-override: 40%`. The font file stays untouched. In Chromium and
-Safari the result is the same; Firefox does not round these values, so text can stand up to half a
-pixel higher or lower.
+Letter shapes, widths and weights are the same as in the parts of Google that the design was accepted with.
+Compared on 31 December 2026:
+
+- **Lexend:** every measure is the same. On screens with double resolution (phones, MacBooks) the compared page
+  is identical to the pixel in Chrome and WebKit. With simple resolution about 0.3 % of the pixels are smoothed
+  slightly differently.
+- **Source Sans 3:** Adobe's file gives lines another height than Google's. `assets/css/input.css` sets it with
+  `ascent-override: 102.4%` and `descent-override: 40%`; the file stays untouched. Chrome shows the same. Firefox
+  and Safari round differently: single lines stand a fraction of a pixel higher or lower, which adds up to three
+  pixels at the end of the longest page.
 
 ## Reduced files of JetBrains Mono
 

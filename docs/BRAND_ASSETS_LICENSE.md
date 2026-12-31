@@ -76,19 +76,11 @@ this without conditions for the picture.
 
 The fonts themselves are the complete files of their authors: Source Sans 3 as published by Adobe,
 Lexend as published by Google Fonts, JetBrains Mono as published by JetBrains, the last one also in
-reduced versions, which its licence allows. Sources, checksums and the reasons are in [`static/fonts/README.md`](../static/fonts/README.md).
+reduced versions, which its licence allows. Sources, checksums and the reasons are in
+[`static/fonts/README.md`](../static/fonts/README.md).
 
 ## What was published before
 
 Licences already given stay valid. Files that were in this repository under the GPL before, among
 them the former logo, the former preview pictures and the diagrams of the history of AI, can still
 be used under it in those versions. For the diagrams CC BY 4.0 is an additional choice.
-
-## Open legal questions
-
-To be answered by a specialist before or soon after the first publication:
-
-1. Is the exception for the brand assets worded clearly enough beside the GPL? The files are separate, but
-   the pages show both together.
-2. Which protection exists for works made with the help of AI?
-3. Trademark check of the name "MentoroAI" and the logo.
