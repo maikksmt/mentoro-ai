@@ -5,7 +5,6 @@ import re
 from pathlib import Path
 
 from django.conf import settings
-from django.template.loader import render_to_string
 from django.test import SimpleTestCase
 
 FONTS = Path(settings.BASE_DIR) / "static/fonts"
@@ -32,15 +31,19 @@ class FontTests(SimpleTestCase):
         for expected in ranges:
             self.assertEqual(expected.split(", "), characters)
 
-    def test_the_fonts_every_page_needs_come_with_the_stylesheet(self):
-        """Otherwise the text moves once they arrive. An address the stylesheet does not use would be loaded twice."""
-        html, css = render_to_string("partials/_font_preload.html"), (Path(settings.BASE_DIR) / "assets/css/input.css").read_text()
-        addresses = re.findall(r'<link rel="preload" href="([^"]+)" as="font" type="font/woff2" crossorigin>', html)
-        self.assertEqual(len(addresses), 2)
-        for address in addresses:
-            # Production adds a checksum before the ending.
-            name = re.sub(r"\.[0-9a-f]{12}(?=\.woff2$)", "", address).rsplit("/", 1)[1]
-            self.assertIn(f'/{name}")', css)
-        for base in ("templates/base.html", "templates/studio/base.html"):
-            text = (Path(settings.BASE_DIR) / base).read_text()
-            self.assertLess(text.index("_font_preload.html"), text.index("css/output.css"), base)
+    def test_a_font_of_the_device_keeps_the_place_until_ours_arrives(self):
+        """Without these measures the text moves once the fonts are there. Preloading them holds back the page."""
+        base = Path(settings.BASE_DIR)
+        css, tokens = (base / "assets/css/input.css").read_text(), (base / "assets/css/tokens.css").read_text()
+        for name, weights in (("Lexend", (400, 500, 600, 700)), ("Source Sans 3", (400, 500, 600, 700))):
+            self.assertIn(f'"{name}", "{name} Fallback", system-ui', tokens)
+            faces = [face for face in re.findall(r"@font-face \{[^}]+\}", css) if f'font-family: "{name} Fallback"' in face]
+            for face in faces:
+                self.assertNotIn("url(", face)
+                for measure in ("size-adjust", "ascent-override", "descent-override", "line-gap-override"):
+                    self.assertRegex(face, rf"{measure}: [\d.]+%;")
+            upright = [re.search(r"font-weight: (\d+) (\d+);", face) for face in faces if "italic;" not in face]
+            for weight in weights:
+                self.assertEqual(sum(int(low) <= weight <= int(high) for low, high in (m.groups() for m in upright)), 1)
+        for template in ("templates/base.html", "templates/studio/base.html"):
+            self.assertNotIn('as="font"', (base / template).read_text(), template)

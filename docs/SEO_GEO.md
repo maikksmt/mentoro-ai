@@ -177,8 +177,11 @@ Targets at the 75th percentile of real visits
 200 ms, CLS 0.1. Laboratory values find causes; they do not replace field data, and with
 few visitors missing field data means nothing. Images need width and height, below the first screen
 `loading="lazy"`. New scripts and fonts need a reason.
-The two fonts of every page are preloaded (`partials/_font_preload.html`): without it, the page on the
-history of AI moved by 0.24 when they arrived, with it by 0.
+Until the two fonts of every page have arrived, a font of the device stands there, scaled to the same
+measures (`Lexend Fallback` and `Source Sans 3 Fallback` in `assets/css/input.css`). Without that, the
+page on the history of AI moved by 0.24 when they arrived, with it by 0.002 or less. **Do not preload
+the fonts instead:** over a slow connection (1.6 Mbit/s, gzip) their 70 KB held back the stylesheet of
+41 KB, so the first text came 0.3 s later, and in the Prompt Studio the editor did too.
 Google Tag Manager loads only after consent to statistics (`js/klaro/config.js`), so it costs
 no one else anything.
 

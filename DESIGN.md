@@ -94,6 +94,8 @@ Every colour has a role. Look for the role, not for the shade.
 - No capitals throughout, no small capitals, no label above a heading. Arrows and ticks are
   icons, not characters: the fonts do not contain them.
 - Source Sans 3 runs smaller than Lexend; `size-adjust: 104%` in `@font-face` evens that out.
+- `Lexend Fallback` and `Source Sans 3 Fallback` are no fonts of their own. They scale a font of the device,
+  so that nothing moves when ours arrive.
 - All fonts come from this site. Their origin and licences are in `static/fonts/README.md`.
   **Never change or reduce the files of Lexend and Source Sans 3**; their names are reserved.
 

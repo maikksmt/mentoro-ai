@@ -64,6 +64,57 @@
     unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* What stands there until the two fonts have arrived: a font of the device, scaled to the
+   width and height of ours. So the text shows at once and does not move when they come.
+   Measured on the text of the start page. Preloading the fonts instead held back the
+   stylesheet on slow connections (docs/SEO_GEO.md). */
+@font-face {
+    font-family: "Lexend Fallback";
+    src: local("Arial"), local("Liberation Sans"), local("Roboto");
+    font-weight: 100 599;
+    size-adjust: 108.4%;
+    ascent-override: 92.3%;
+    descent-override: 23.1%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Lexend Fallback";
+    src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
+    font-weight: 600 900;
+    size-adjust: 105.2%;
+    ascent-override: 95.1%;
+    descent-override: 23.8%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Source Sans 3 Fallback";
+    src: local("Arial"), local("Liberation Sans"), local("Roboto");
+    font-weight: 200 599;
+    size-adjust: 96.2%;
+    ascent-override: 110.7%;
+    descent-override: 43.2%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Source Sans 3 Fallback";
+    src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
+    font-weight: 600 900;
+    size-adjust: 92.5%;
+    ascent-override: 115.1%;
+    descent-override: 45.0%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Source Sans 3 Fallback";
+    src: local("Arial Italic"), local("Arial-ItalicMT"), local("Liberation Sans Italic"), local("Roboto Italic");
+    font-weight: 200 900;
+    font-style: italic;
+    size-adjust: 93.5%;
+    ascent-override: 113.8%;
+    descent-override: 44.5%;
+    line-gap-override: 0%;
+}
+
 /* ===========================================================
    2) AREAS
    The values are in tokens.json. Here is only where they apply.

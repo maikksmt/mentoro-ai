@@ -13,8 +13,8 @@
     --error-field: #c9302d;
 
     /* Typography */
-    --font-heading: "Lexend", system-ui, sans-serif;
-    --font-sans: "Source Sans 3", system-ui, sans-serif;
+    --font-heading: "Lexend", "Lexend Fallback", system-ui, sans-serif;
+    --font-sans: "Source Sans 3", "Source Sans 3 Fallback", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, monospace;
     --text-home-title: clamp(2rem, 1.2rem + 3.6vw, 3.5rem);
     --text-page-title: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem);
