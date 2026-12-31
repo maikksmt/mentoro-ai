@@ -65,6 +65,7 @@
 
                 <form method="post" action="{% url 'account_login' %}" class="space-y-4">
                     {% csrf_token %}
+                    {{ redirect_field }}
                     {{ form.non_field_errors }}
 
                     <div>

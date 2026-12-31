@@ -1,10 +1,12 @@
 from urllib.parse import parse_qs, urlparse
 
+from allauth.account.models import EmailAddress
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.contrib.messages import get_messages
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from lxml import html
 
 from accounts.forms import UserAccountForm
 
@@ -22,6 +24,25 @@ class AccountDashboardAuthTests(TestCase):
         parsed = urlparse(resp.url)
         self.assertIn("login", parsed.path)
         self.assertEqual(parse_qs(parsed.query).get("next"), [dashboard_path])
+
+    def somebody(self):
+        user = User.objects.create_user(username="kim", email="kim@example.com", password="a-long-Passphrase-42")
+        EmailAddress.objects.create(user=user, email=user.email, verified=True, primary=True)
+
+    def test_the_login_leads_back_to_the_page_that_asked_for_it(self):
+        self.somebody()
+        target = reverse("account_dashboard")
+        page = html.fromstring(self.client.get(reverse("account_login"), {"next": target}).content.decode())
+        (form,) = [form for form in page.forms if "login" in form.fields]
+        answer = {**dict(form.form_values()), "login": "kim@example.com", "password": "a-long-Passphrase-42"}
+        self.assertRedirects(self.client.post(form.action, answer), target)
+
+    def test_the_login_does_not_lead_to_other_websites(self):
+        self.somebody()
+        response = self.client.post(reverse("account_login"), {
+            "next": "https://example.org/", "login": "kim@example.com", "password": "a-long-Passphrase-42",
+        })
+        self.assertRedirects(response, "/", fetch_redirect_response=False)
 
     def test_anonymous_post_is_also_redirected_before_touching_form(self):
         resp = self.client.post(reverse("account_dashboard"), {"first_name": "X"})
