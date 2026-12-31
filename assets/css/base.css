@@ -511,22 +511,6 @@ html {
    carry text; the icon makes sure it never carries meaning alone.
    =========================================================== */
 
-[data-theme="mentoroai-light"] {
-    --glossary: oklch(47% 0.09 95);
-    --tool: oklch(47% 0.085 205);
-    --guide: oklch(47% 0.19 295);
-    --usecase: oklch(46% 0.11 152);
-    --prompt: oklch(50% 0.15 42);
-}
-
-[data-theme="mentoroai-dark"] {
-    --glossary: oklch(82% 0.1 95);
-    --tool: oklch(80% 0.09 205);
-    --guide: oklch(77% 0.12 295);
-    --usecase: oklch(80% 0.12 152);
-    --prompt: oklch(78% 0.12 48);
-}
-
 .btn-glossary, .badge-glossary, .kind-glossary, [data-kind="glossary"] { --intent: var(--glossary); }
 .btn-tool, .badge-tool, .kind-tool, [data-kind="tools"] { --intent: var(--tool); }
 .btn-guide, .badge-guide, .kind-guide, [data-kind="guides"] { --intent: var(--guide); }
@@ -1028,7 +1012,7 @@ dl mark {
 }
 
 .tool-logo img {
-    background-color: #fff;
+    background-color: var(--white);
 }
 
 .tool-logo.is-large {
@@ -2264,25 +2248,16 @@ dl mark {
     background: color-mix(in oklab, var(--color-warning) 40%, transparent);
 }
 
-/* Warning text needs its own colour: the theme's warning tone is made for
-   surfaces and too light for text on white. */
+/* The theme's tone for warnings is a surface; as text it needs a darker one. */
 .studio-warn {
-    color: oklch(48% 0.12 70);
+    color: var(--warning-text);
 }
 
 .studio-error {
     margin-top: 0.375rem;
     font-size: 0.875rem;
     font-weight: 500;
-    color: oklch(50% 0.19 27);
-}
-
-[data-theme="mentoroai-dark"] .studio-warn {
-    color: oklch(82% 0.12 82);
-}
-
-[data-theme="mentoroai-dark"] .studio-error {
-    color: oklch(76% 0.14 25);
+    color: var(--error-text);
 }
 
 .studio-filters {

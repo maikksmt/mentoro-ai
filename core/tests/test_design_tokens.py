@@ -114,6 +114,8 @@ class StylesheetTests(SimpleTestCase):
     def test_there_is_no_second_palette(self):
         self.assertNotIn("daisyui/theme", BASE)
         self.assertEqual(re.findall(r"--(?:color|radius)-[\w-]+:\s*[^;]*(?:#|oklch|rgb|\d)[^;]*;", BASE), [])
+        rules = re.sub(r"/\*.*?\*/|url\([^)]*\)", "", BASE, flags=re.DOTALL)
+        self.assertEqual(re.findall(r"[^\n]*(?:#[0-9a-fA-F]{3,8}\b(?=[^{}]*;)|\b(?:rgba?|hsla?|oklch|oklab)\()[^\n]*", rules), [])
 
     def test_every_variable_exists(self):
         known = set(declared("css")) | set(re.findall(r"--([a-z0-9-]+)\s*:", INPUT + BASE))
@@ -142,11 +144,9 @@ class FileTests(SimpleTestCase):
         light, dark = ({name: value[theme] for name, value in values.items()} for theme in tokens.THEMES)
         mark = ("brand-berry", "brand-blue", "brand-overlap")
         expected = {
-            **{f"zeichen-{size}hell": {light[name] for name in mark} for size in ("", "klein-")},
-            **{f"zeichen-{size}dunkel": {dark[name] for name in mark} for size in ("", "klein-")},
+            "zeichen-hell": {light[name] for name in mark},
+            "zeichen-dunkel": {dark[name] for name in mark},
             **{f"siegel{size}": {light["brand-seal"], *(dark[name] for name in mark)} for size in ("", "-klein")},
-            "einfarbig-hell": {light["brand-mono"]},
-            "einfarbig-dunkel": {dark["brand-mono"]},
         }
         files = {path.stem: path.read_text() for path in (ROOT / "static/marke").glob("*.svg")}
         self.assertEqual(set(files), set(expected))

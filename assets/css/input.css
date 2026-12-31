@@ -2206,9 +2206,6 @@ article:not(.detail-with-toc) > .detail-body {
     background: none;
 }
 
-/* The theme's tone for warnings is a surface; as text it needs a darker one. */
-.studio .studio-warn { color: var(--warning-text); }
-.studio .studio-error { color: var(--error-text); }
 .studio .studio-invalid { border-color: var(--error-field); }
 
 /* On the surfaces of the dark theme that red stays just below 3:1. */
