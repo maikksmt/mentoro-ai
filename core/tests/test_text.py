@@ -69,6 +69,17 @@ class VisibleTextTests(SimpleTestCase):
             with self.subTest(value=value[:20]):
                 self.assertNotIsInstance(visible_text(value), SafeString)
 
+    def test_removed_blocks_do_not_glue_words_together_either(self):
+        self.assertEqual(visible_text("<h1>One</h1><dl><dt>Two</dt><dd>Three</dd></dl>"), "One Two Three")
+
+    def test_attributes_leave_no_trace(self):
+        self.assertEqual(visible_text('<p title="a > b" lang="de" class="<h1>">x</p><h2 title="t">y</h2>'), "x y")
+
+    def test_active_markup_leaves_nothing_active(self):
+        for markup in ("<img src=x onerror=alert(1)>", "<svg onload=alert(1)>", "<p onclick=alert(1)></p>", "<a href='javascript:alert(1)'></a>"):
+            with self.subTest(markup=markup):
+                self.assertEqual(visible_text(markup), "")
+
     def test_markup_in_the_source_becomes_literal_text(self):
         self.assertEqual(visible_text("<p>a &lt;b&gt; c</p>"), "a <b> c")
 

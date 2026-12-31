@@ -263,10 +263,13 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- nh3 sanitizes rich text instead of bleach, which is no longer maintained and has a known
+  vulnerability without a fix. Same contract, same pages, about nine times as fast. Links to `data:`
+  addresses are no longer accepted. The few differences: `docs/RICHTEXT.md`
 - structured data escapes `<`, `>` and `&`, so a stored text cannot end the script
 - all known vulnerabilities with a fixed version closed: Django 5.2.20,
   django-allauth 65.23.4, Django REST framework 3.18.3, Pillow 13.0.0,
-  cryptography 50.0.2, PyJWT 2.15.1, django-filer 3.6.0, bleach 6.4.0, gunicorn
+  cryptography 50.0.2, PyJWT 2.15.1, django-filer 3.6.0, gunicorn
   26.2.0 and the packages they bring along
 - TinyMCE 8.12.0 instead of 7.8.0, copied from its npm package to
   `static/tinymce`: version 7 gets no public updates any more

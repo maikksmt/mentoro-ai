@@ -1,25 +1,29 @@
 """
-Beta 11.2: the canonical rich-text contract and renderer.
+The canonical rich-text contract and its renderer.
 
-These tests pin the *exact* public sanitization contract that Beta 11.2
-extracted, unchanged, from ``content.templatetags.richtext`` into
-:mod:`core.richtext`. Every expected value here was captured from the
-pre-refactor filter's real output, so the suite doubles as a golden-master
-guard: the renderer must keep producing byte-identical HTML.
+The expected values were captured from the filter before Beta 11.2, when bleach
+did the work. They stayed the same when nh3 replaced it in December 2026, so the
+suite is still a golden master: what readers see must not change by accident. The
+few differences between the two are described in ``docs/RICHTEXT.md`` and tested in
+``SanitizerChangeTests``.
 
-Two current behaviours are load-bearing and deliberately asserted as-is
-(both flagged for a later, separate hardening slice - never changed here):
+Two behaviours are load-bearing and deliberately asserted:
 
-* ``data-*`` / ``aria-*`` attributes are *stripped* (bleach treats the
-  ``"data-*"`` / ``"aria-*"`` entries as literal attribute names, not
-  globs).
-* ``data:`` is an allowed URL protocol, so ``<img src="data:...">`` is kept.
+* ``data-*`` / ``aria-*`` attributes are *removed*: the entries in the contract
+  are literal names, not wildcards.
+* ``data:`` is an allowed protocol for the source of an image, and for nothing
+  else.
 """
 import dataclasses
+import threading
+from pathlib import Path
 from typing import ClassVar
 
+from django.conf import settings
+from django.template.loader import render_to_string
 from django.test import SimpleTestCase
 from django.utils.safestring import SafeString, mark_safe
+from lxml import html as lxml_html
 
 from core.richtext import RICHTEXT_CONTRACT, render_content
 from core.richtext.contract import (
@@ -167,9 +171,8 @@ class ForbiddenAttributeContractTests(SimpleTestCase):
         self.assertEqual(render_content('<p foo="bar">x</p>'), "<p>x</p>")
 
     def test_data_and_aria_attributes_are_stripped_baseline(self):
-        # Documented current behaviour: "data-*"/"aria-*" are literal names
-        # to bleach, not globs, so concrete data-*/aria-* attributes are
-        # stripped. Preserved unchanged in this slice; flagged for later.
+        # "data-*"/"aria-*" are literal names, not wildcards, so concrete
+        # data-*/aria-* attributes are stripped.
         self.assertEqual(
             render_content('<div data-x="1" aria-label="y" class="z">t</div>'),
             '<div class="z">t</div>',
@@ -185,10 +188,26 @@ class ProtocolContractTests(SimpleTestCase):
         self.assertIn('href="mailto:a@b.co"', render_content('<a href="mailto:a@b.co">x</a>'))
 
     def test_data_protocol_on_image_is_kept_baseline(self):
-        # Documented baseline: "data" is an allowed protocol today. Kept
-        # unchanged in this slice; flagged for later hardening.
         out = render_content('<img src="data:image/png;base64,AAAA" alt="a">')
         self.assertIn('src="data:image/png;base64,AAAA"', out)
+
+    def test_data_protocol_on_a_link_is_removed(self):
+        for address in ("data:text/html,x", " DATA:text/html,x", "da&#10;ta:text/html,x"):
+            with self.subTest(address=address):
+                self.assertEqual(render_content(f'<a href="{address}">x</a>'), "<a>x</a>")
+
+    def test_dangerous_protocols_are_found_in_every_spelling(self):
+        for address in ("JaVaScRiPt:alert(1)", " javascript:alert(1)", "java&#10;script:alert(1)", "java&Tab;script:alert(1)",
+                        "javascript&colon;alert(1)", "&#x6A;avascript:alert(1)", "\x01javascript:alert(1)",
+                        "vbscript:x", "file:///etc/passwd", "blob:https://e.com/1", "tel:123"):
+            with self.subTest(address=address):
+                self.assertEqual(render_content(f'<a href="{address}">x</a>'), "<a>x</a>")
+                self.assertEqual(render_content(f'<img src="{address}" alt="a">'), '<img alt="a">')
+
+    def test_addresses_within_the_site_stay_as_they_are(self):
+        for address in ("/de/guides/", "#part", "?page=2", "../a", "//e.com/a", "/media/a%20b.png", ""):
+            with self.subTest(address=address):
+                self.assertEqual(render_content(f'<a href="{address}">x</a>'), f'<a href="{address}">x</a>')
 
     def test_javascript_protocol_is_stripped(self):
         self.assertEqual(render_content('<a href="javascript:alert(1)">x</a>'), "<a>x</a>")
@@ -210,6 +229,20 @@ class CssPropertyContractTests(SimpleTestCase):
         out = render_content('<p style="position:absolute;color:blue">x</p>')
         self.assertIn("color:blue", out)
         self.assertNotIn("position", out)
+
+
+    def test_dangerous_css_is_removed_and_the_rest_stays(self):
+        for bad in ("background-image:url(https://e.com/t.gif)", "background:url(javascript:alert(1))", "behavior:url(x.htc)",
+                    "-moz-binding:url(x)", "position:fixed", "z-index:9", "content:'x'", "fill:red", "@import 'x'", "--x:1"):
+            with self.subTest(css=bad):
+                self.assertEqual(render_content(f'<p style="{bad};color:red">x</p>'), '<p style="color:red;">x</p>')
+
+    def test_css_cannot_leave_its_attribute(self):
+        out = render_content("<p style='color:red\"}</style><img src=x onerror=1>'>x</p>")
+        self.assertEqual(out, '<p style="">x</p>')
+
+    def test_spelling_of_a_property_does_not_matter(self):
+        self.assertEqual(render_content('<p style="COLOR:red;POSITION:fixed;p\\6fsition:fixed">x</p>'), '<p style="COLOR:red;">x</p>')
 
 
 class RendererValueContractTests(SimpleTestCase):
@@ -292,6 +325,103 @@ class IdempotencyContractTests(SimpleTestCase):
                 once = render_content(html)
                 twice = render_content(once)
                 self.assertEqual(once, twice)
+
+
+class AttackTests(SimpleTestCase):
+    """Whatever comes in, only elements and attributes of the contract come out."""
+
+    ATTACKS = (
+        "<svg><script>alert(1)</script></svg>",
+        "<svg onload=alert(1)>",
+        "<svg><a xlink:href='javascript:alert(1)'><text>x</text></a></svg>",
+        "<svg><animate attributeName=href values=javascript:alert(1) /></svg>",
+        # RUSTSEC-2026-0716: the library in nh3 0.3.8 is affected if "math" and "set" are allowed.
+        "<math><mi><set href='javascript:alert(1)'>x</set></mi></math>",
+        "<math><mtext><table><mglyph><style><!--</style><img title='--&gt;&lt;img src=1 onerror=alert(1)&gt;'>",
+        "<math><annotation-xml encoding='text/html'><img src=x onerror=alert(1)></annotation-xml></math>",
+        "<svg></p><style><a id='</style><img src=1 onerror=alert(1)>'>",
+        "<noscript><p title='</noscript><img src=x onerror=alert(1)>'>",
+        "<p title='</p><img src=x onerror=alert(1)>'>x</p>",
+        "<div lang='x' title='y' tabindex=1 onclick='alert(1)'>x</div>",
+        "<form action='javascript:alert(1)'><button formaction='javascript:alert(1)'>x</button></form>",
+        "<template><img src=x onerror=alert(1)></template>",
+        "<!--><img src=x onerror=alert(1)>-->",
+        "<b><p><i></b><table><a href=x><tr><td></a><img src=x onerror=alert(1)></table>",
+        "<img src='x' srcset='javascript:alert(1)' onload=alert(1)//>",
+        "<h1 onclick=alert(1) style='position:fixed'>x</h1>",
+        "<a href='https://e.com' onmouseover=alert(1) ping='https://e.com'>x</a>",
+        "<<script>script>alert(1)<</script>/script>",
+    )
+
+    def test_only_the_contract_comes_out(self):
+        everywhere = set(ALLOWED_ATTRIBUTES["*"])
+        for attack in self.ATTACKS:
+            with self.subTest(attack=attack):
+                out = render_content(attack)
+                self.assertEqual(render_content(out), out)
+                for element in lxml_html.fragment_fromstring(str(out), create_parent="body").iterdescendants():
+                    self.assertIn(element.tag, ALLOWED_TAGS)
+                    self.assertLessEqual(set(element.attrib), everywhere | set(ALLOWED_ATTRIBUTES.get(element.tag, ())))
+                    for name in ("href", "src"):
+                        self.assertNotIn("javascript", element.get(name, ""))
+
+    def test_elements_with_rules_of_their_own_stay_forbidden(self):
+        """Allowing one of these needs a new look at the advisories of ammonia."""
+        self.assertFalse(set(ALLOWED_TAGS) & {
+            "svg", "math", "set", "animate", "foreignobject", "style", "script", "title", "textarea", "noscript",
+            "xmp", "iframe", "noembed", "noframes", "plaintext", "template", "select",
+        })
+
+    def test_bleach_is_gone(self):
+        base = Path(settings.BASE_DIR)
+        for name in ("requirements.in", "requirements.txt"):
+            self.assertNotRegex((base / name).read_text(), r"(?m)^bleach\b")
+
+
+class SanitizerChangeTests(SimpleTestCase):
+    """What nh3 writes differently than bleach did (docs/RICHTEXT.md), and what must not differ."""
+
+    def test_words_around_a_removed_block_stay_apart(self):
+        self.assertEqual(render_content("<h1>One</h1><h6>Two</h6><p>x</p>"), "One\nTwo<p>x</p>")
+        self.assertEqual(render_content("<dl><dt>Term</dt><dd>Text</dd></dl>"), "\nTerm\nText")
+
+    def test_text_of_a_caption_stands_before_the_table(self):
+        self.assertEqual(render_content("<table><caption>c</caption><tbody><tr><td>d</td></tr></tbody></table>"),
+                         "c<table><tbody><tr><td>d</td></tr></tbody></table>")
+
+    def test_entities_become_the_characters_they_stand_for(self):
+        self.assertEqual(render_content("<p>&uuml; &ndash; &quot;x&quot;&nbsp;&amp; &lt;</p>"), '<p>ü – "x"&nbsp;&amp; &lt;</p>')
+
+    def test_an_attribute_keeps_its_value(self):
+        out = render_content("""<a title='"a" > b & c' href="/?a=1&amp;b=2">x</a>""")
+        self.assertEqual(out, '<a title="&quot;a&quot; &gt; b &amp; c" href="/?a=1&amp;b=2">x</a>')
+
+    def test_no_attribute_is_added(self):
+        self.assertEqual(render_content('<a href="https://e.com" target="_blank">x</a>'), '<a href="https://e.com" target="_blank">x</a>')
+
+    def test_drawings_and_formulas_are_removed_with_their_text(self):
+        self.assertEqual(render_content("<p>a<svg><text>b</text></svg>c</p>"), "<p>ac</p>")
+
+    def test_source_text_of_raw_elements_stays_text(self):
+        self.assertEqual(render_content("<noscript><b>x</b></noscript>"), "&lt;b&gt;x&lt;/b&gt;")
+
+    def test_several_threads_may_use_it(self):
+        results = []
+        threads = [threading.Thread(target=lambda: results.append(render_content("<h1>a</h1><b onclick=x>b</b>"))) for _ in range(4)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        self.assertEqual(results, ["a<b>b</b>"] * 4)
+
+    def test_every_blueprint_is_rendered_completely(self):
+        """The blocks of the Studio lose neither an element nor a class."""
+        for path in sorted((Path(settings.BASE_DIR) / "templates/content/richtext_snippets").glob("*.html")):
+            with self.subTest(blueprint=path.stem):
+                source = render_to_string(f"content/richtext_snippets/{path.name}").strip()
+                before, after = (lxml_html.fragment_fromstring(str(text), create_parent="body") for text in (source, render_content(source)))
+                self.assertEqual([(e.tag, e.get("class")) for e in after.iter()], [(e.tag, e.get("class")) for e in before.iter()])
+                self.assertEqual(after.text_content(), before.text_content())
 
 
 class GoldenMasterTests(SimpleTestCase):
