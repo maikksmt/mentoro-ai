@@ -1,7 +1,7 @@
 # Licences of the brand and the graphics
 
-**Status: draft.** The owner has decided which licence applies to what (31 December 2026). The
-wording below has not been reviewed by a lawyer yet. It says nothing about whether a trademark or
+**Status: final draft of 31 December 2026, waiting for the owner's approval.** The owner has decided which
+licence applies to what. No lawyer has reviewed the wording. It says nothing about whether a trademark or
 copyright exists, and no professional trademark check of name and logo has taken place.
 
 MentoroAI is free software. Its name, its logo and the graphics that identify it are not part of
@@ -74,6 +74,10 @@ exclusive rights are therefore claimed that do not exist.
 The lettering in the logo and the pictures is set in Lexend and Source Sans 3 (OFL 1.1), which allows
 this without conditions for the picture.
 
+The fonts themselves are the complete files of their authors: Source Sans 3 as published by Adobe,
+Lexend as published by Google Fonts, JetBrains Mono as published by JetBrains, the last one also in
+reduced versions, which its licence allows. Sources, checksums and the reasons are in [`static/fonts/README.md`](../static/fonts/README.md).
+
 ## What was published before
 
 Licences already given stay valid. Files that were in this repository under the GPL before, among
@@ -87,6 +91,4 @@ To be answered by a specialist before or soon after the first publication:
 1. Is the exception for the brand assets worded clearly enough beside the GPL? The files are separate, but
    the pages show both together.
 2. Which protection exists for works made with the help of AI?
-3. May this website use Google's parts of Source Sans 3 under the reserved name "Source"
-   ([`static/fonts/README.md`](../static/fonts/README.md))? Adobe's own files would settle it.
-4. Trademark check of the name "MentoroAI" and the logo.
+3. Trademark check of the name "MentoroAI" and the logo.
