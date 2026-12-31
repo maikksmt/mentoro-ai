@@ -15,10 +15,13 @@ Two behaviours are load-bearing and deliberately asserted:
   else.
 """
 import dataclasses
+import re
 import threading
+from importlib.metadata import version
 from pathlib import Path
 from typing import ClassVar
 
+import nh3
 from django.conf import settings
 from django.template.loader import render_to_string
 from django.test import SimpleTestCase
@@ -381,6 +384,20 @@ class AttackTests(SimpleTestCase):
             self.assertNotIn("<set", cleaner.clean(attack.replace("math", "p")))
         # RUSTSEC-2026-0592: only a function neither nh3 nor ammonia calls overflows.
         self.assertEqual(render_content(f"<a href='{'blob:' * 20_000}https://e.com/'>x</a>"), "<a>x</a>")
+
+    def test_the_hole_is_closed_by_our_lists(self):
+        """If this fails, nh3 has been updated: correct "The libraries inside nh3" in docs/RICHTEXT.md."""
+        attack = '<math><set href="javascript:alert(1)"><mi>x</mi></set></math>'
+        self.assertEqual(version("nh3"), "0.3.8")
+        self.assertIn("javascript", nh3.clean(attack, tags={"math", "mi", "set"}, attributes={"set": {"href"}}))
+
+    def test_only_two_files_call_the_library(self):
+        """A third one would have a list of its own that no other test here knows."""
+        base = Path(settings.BASE_DIR)
+        folders = {path.parent for path in base.glob("*/__init__.py")}
+        files = {path for folder in folders for path in folder.rglob("*.py") if "tests" not in path.parts}
+        callers = {str(path.relative_to(base)) for path in files if re.search(r"(?m)^\s*(import|from) nh3\b", path.read_text())}
+        self.assertEqual(callers, {"core/text.py", "core/richtext/render.py"})
 
     def test_every_step_after_the_sanitizer_keeps_the_contract(self):
         """Links, sizes of pictures, anchors and paragraphs are added to sanitized HTML."""
