@@ -98,11 +98,15 @@ fail. This is not a migration; `manage.py migrate` does **not** create it.
 MentoroAI is licensed under the **GNU GPLv3 (or later)**.
 
 - Contributions are welcome
-- All contributions are GPLv3+
-- Commercial use allowed
+- Contributed code is GPLv3+
+- Commercial use of the code allowed
 - Redistribution must follow GPL rules
 
-See: `LICENSE.txt`
+**Not under the GPL:** the name, the logo, the area icons and the preview pictures of MentoroAI. Own
+illustrations are available under CC BY 4.0; fonts, icons and photos by others keep their licences.
+Whoever publishes a website of their own from this code replaces the brand assets.
+
+See: `LICENSE.txt` and [`docs/BRAND_ASSETS_LICENSE.md`](docs/BRAND_ASSETS_LICENSE.md)
 
 ---
 
@@ -218,11 +222,15 @@ schlagen alle Seiten fehl, die das gecachte Public Inventory nutzen
 MentoroAI steht unter der **GNU GPLv3 (oder später)**.
 
 - Beiträge sind willkommen
-- Alle Beiträge werden GPLv3+
-- Kommerzielle Nutzung erlaubt
+- Beigetragener Code wird GPLv3+
+- Kommerzielle Nutzung des Codes erlaubt
 - Weitergabe muss GPL-konform erfolgen
 
-Siehe: `LICENSE.txt`
+**Nicht unter der GPL:** Name, Logo, Bereichs-Icons und Vorschaubilder von MentoroAI. Eigene
+Illustrationen stehen unter CC BY 4.0; Schriften, Icons und Fotos anderer behalten ihre Lizenzen.
+Wer aus diesem Code eine eigene Website veröffentlicht, ersetzt die Markenbestandteile.
+
+Siehe: `LICENSE.txt` und [`docs/BRAND_ASSETS_LICENSE.md`](docs/BRAND_ASSETS_LICENSE.md)
 
 ---
 

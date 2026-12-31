@@ -59,6 +59,19 @@ npm run dev
 - Security: Never commit secrets or `.env` files
 - Accessibility and performance should always be considered for templates and CSS changes
 
+### Design
+
+[`DESIGN.md`](DESIGN.md) is binding for everything people see, for people and for AI agents
+alike. In short:
+
+- values come from `assets/css/tokens.json`, never as a number or colour of your own
+  ([`docs/DESIGN_TOKENS.md`](docs/DESIGN_TOKENS.md))
+- use what exists before you build something new; what needs the owner's approval is listed in
+  section 10 of `DESIGN.md`
+- never change the logo, the area icons or the font files
+- after a change to styles or templates: `npm run build` and commit `static/css/output.css`
+- check in both languages and themes, at 320 pixels, with text twice as large and with the keyboard
+
 Commit message examples:
 
 ```
@@ -122,6 +135,11 @@ connected is in [`docs/INFORMATION_ARCHITECTURE.md`](docs/INFORMATION_ARCHITECTU
 MentoroAI is licensed under the **GNU General Public License v3 (or later)**.  
 By submitting a pull request, you agree that your contribution will be released under GPLv3+.  
 Ensure you hold the necessary rights to your work.
+
+The name, the logo and the other brand assets are **not** under the GPL, and own illustrations are under
+CC BY 4.0. Every new picture, icon or font needs a known creator and a clear licence, and a line in
+[`docs/BRAND_ASSETS_LICENSE.md`](docs/BRAND_ASSETS_LICENSE.md) or
+[`docs/AI_HISTORY_ASSETS.md`](docs/AI_HISTORY_ASSETS.md).
 
 More details: see `LICENSE.txt`.
 
