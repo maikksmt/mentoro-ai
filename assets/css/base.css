@@ -615,6 +615,19 @@ html {
     }
 }
 
+/* Browsers from before popovers (Chrome 113, Safari 16, Firefox 124) would show both
+   menus all the time. There they open while the button or the menu is in use. */
+@supports not selector(:popover-open) {
+    .header-menu {
+        display: none;
+    }
+
+    [popovertarget]:is(:focus, :hover) + .header-menu,
+    .header-menu:is(:focus-within, :hover) {
+        display: block;
+    }
+}
+
 .header-menu-item {
     display: flex;
     align-items: center;

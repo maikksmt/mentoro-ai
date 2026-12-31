@@ -129,6 +129,11 @@ class StylesheetTests(SimpleTestCase):
             if not name.startswith(("color-", "font-", "radius-", "text-", "leading-", "tracking-", "container-")):
                 self.assertTrue(re.search(rf"--{name}[),]", INPUT + BASE) or f"{{{name}" in source, name)
 
+    def test_header_menus_stay_closed_in_browsers_without_popovers(self):
+        # Those ignore the attribute `popover` and would show language and account all the time.
+        built = (ROOT / "static/css/output.css").read_text()
+        self.assertRegex(built, r"@supports not selector\(:popover-open\)\s*\{\s*\.header-menu\s*\{\s*display:\s*none")
+
     def test_breakpoints(self):
         """min-width stands in the list; max-width is one step below."""
         used = set()

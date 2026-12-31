@@ -127,7 +127,8 @@ Every colour has a role. Look for the role, not for the shade.
   alternative, neutral for tools, ghost for resetting. Deleting is a red link first; only the
   question that follows has a red surface.
 - **Header menus** `.header-menu`: language and account, as popovers below their buttons.
-  Languages are written in their own language, without flags.
+  Languages are written in their own language, without flags. Browsers without
+  popovers open them while the button or the menu is in use.
 - **Entry of a list** `partials/_editorial_card.html`: kind, title, summary, facts. The whole
   entry is the target through `.card-link`; links inside it carry `.card-above`.
 - **Tool** `partials/_tool_card.html`: with `full` the entry of the catalogue with all facts,
