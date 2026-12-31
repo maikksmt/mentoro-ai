@@ -38,8 +38,12 @@ class FontTests(SimpleTestCase):
         for name, weights in (("Lexend", (400, 500, 600, 700)), ("Source Sans 3", (400, 500, 600, 700))):
             self.assertIn(f'"{name}", "{name} Fallback", system-ui', tokens)
             faces = [face for face in re.findall(r"@font-face \{[^}]+\}", css) if f'font-family: "{name} Fallback"' in face]
+            ours = [face for face in re.findall(r"@font-face \{[^}]+\}", css) if f'font-family: "{name}"' in face and "italic;" not in face]
+            ranges = [re.search(r"unicode-range: ([^;]+);", face)[1] for face in ours]
             for face in faces:
                 self.assertNotIn("url(", face)
+                # An arrow or a tick is in none of our fonts and comes from the system, not from Arial.
+                self.assertIn(f"unicode-range: {', '.join(ranges)};", face)
                 for measure in ("size-adjust", "ascent-override", "descent-override", "line-gap-override"):
                     self.assertRegex(face, rf"{measure}: [\d.]+%;")
             upright = [re.search(r"font-weight: (\d+) (\d+);", face) for face in faces if "italic;" not in face]
