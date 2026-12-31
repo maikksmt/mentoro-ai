@@ -15,6 +15,10 @@
    1) FONTS
    =========================================================== */
 
+/* Source Sans 3 is the complete file of Adobe, never cut into parts: the name "Source" is
+   reserved (static/fonts/README.md). It is drawn a little larger, and
+   its height is the one Google gives it, so that lines are as high as in the accepted design.
+   Arrows and ticks are left to the system on purpose. */
 @font-face {
     font-family: "Lexend";
     src: url("/static/fonts/lexend/lexend-latin-wght-normal.woff2") format("woff2");
@@ -31,37 +35,26 @@
 }
 @font-face {
     font-family: "Source Sans 3";
-    src: url("/static/fonts/source-sans-3/source-sans-3-latin-wght-normal.woff2") format("woff2");
+    src: url("/static/fonts/source-sans-3/SourceSans3VF-Upright.ttf.woff2") format("woff2");
     font-weight: 200 900;
     size-adjust: 104%;
+    ascent-override: 102.4%;
+    descent-override: 40%;
+    line-gap-override: 0%;
     font-display: swap;
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
     font-family: "Source Sans 3";
-    src: url("/static/fonts/source-sans-3/source-sans-3-latin-ext-wght-normal.woff2") format("woff2");
+    src: url("/static/fonts/source-sans-3/SourceSans3VF-Italic.ttf.woff2") format("woff2");
     font-weight: 200 900;
     size-adjust: 104%;
-    font-display: swap;
-    unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-    font-family: "Source Sans 3";
-    src: url("/static/fonts/source-sans-3/source-sans-3-latin-wght-italic.woff2") format("woff2");
-    font-weight: 200 900;
-    size-adjust: 104%;
+    ascent-override: 102.4%;
+    descent-override: 40%;
+    line-gap-override: 0%;
     font-style: italic;
     font-display: swap;
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-    font-family: "Source Sans 3";
-    src: url("/static/fonts/source-sans-3/source-sans-3-latin-ext-wght-italic.woff2") format("woff2");
-    font-weight: 200 900;
-    size-adjust: 104%;
-    font-style: italic;
-    font-display: swap;
-    unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 /* What stands there until the two fonts have arrived: a font of the device, scaled to the
