@@ -8,21 +8,21 @@ migration** and changes no stored text, so it can be taken back by going back to
 
 | Step | Who or what | Goes on only if |
 |---|---|---|
-| 1. Merge the replacement of bleach (`fix/replace-bleach`) into `dev` | owner | CI, Security and Browser tests have passed |
-| 2. Merge the new `dev` into `feature/rebranding` and test that commit again | locally | the pull request shows no change to the sanitizer any more |
-| 2a. Merge the design (`feature/rebranding`) into `dev` | owner | the same three on the latest commit; wording of the licences approved, because the push already makes the logo public |
-| 3. Questions to the live database (below) | on the server | no result, or every result looked at |
+| 1. Merge the replacement of bleach into `dev` | **done** on 31 December 2026: #287, `1da1114` | |
+| 2. Merge the new `dev` into `feature/rebranding` and test that commit again | **done** on 31 December 2026 | the pull request shows no change to the sanitizer any more |
+| 2a. Push `feature/rebranding`, open the pull request, merge it into `dev` | owner | CI, Security and Browser tests have passed on the latest commit; wording of the licences approved, because the push already makes the logo public |
+| 3. Questions to the live database (below) | **done** on 31 December 2026: no text looks different, no class is missing | asked again if weeks pass until the release |
 | 4. Backup of the database, note of the present commit | on the server | both exist |
 | 5. Merge `dev` into `main` | owner. **This deploys by itself** as soon as the CI has passed (`.github/workflows/deploy.yml`) | the deployment has ended without an error |
 | 6. Look at the site | owner | the list below is fine |
 
-Merging into `dev` does not deploy. The branch of the design contains the first one by a merge, so
-the second pull request gets smaller by itself once the first is in `dev`. **Merge both with a merge
-commit.** After a squash git no longer recognises the commits: step 2 can then bring conflicts, and
-the ways back below need the number of the squashed commit without `-m 1`.
+Merging into `dev` does not deploy, and no workflow runs there: the checks belong to the pull request.
+**Merge with a merge commit.** After a squash the ways back below need the number of the squashed commit
+without `-m 1`.
 
-The replacement of bleach can also be released alone, before the design. It changes no picture and no
-colour, and a problem with either is then easier to tell apart.
+`dev` as it is now can also be released alone, before the design: it holds the replacement of bleach and
+the handling of tools without an English name (#285). It changes no picture and no colour, and a problem
+with either is then easier to tell apart.
 
 ## What the server has to do
 
@@ -35,11 +35,15 @@ colour, and a problem with either is then easier to tell apart.
 
 `static/css/output.css` is in the repository; the server does not need Node. The settings need no new
 value. `manage.py migrate` finds nothing to do because of this release; to check beforehand:
-`git diff --stat main...dev -- '*/migrations/*'` lists only what was in `dev` before.
+`git diff --stat main...dev -- '*/migrations/*'` lists nothing.
+
+To see whether the script does this, without running it: `grep -nE "pip|migrate|compilemessages|collectstatic|restart|reload" ~/deploy_mentoroai.sh` **(server)**.
 
 ## Questions to the live database
 
-They only read. Stop if you are not sure which database you are connected to.
+**Both were answered on 31 December 2026**, read-only and with the owner's approval: of 6,356 texts none looks
+different, and of the 57 classes in them the stylesheet lacks only three that never had a rule. What follows
+is for asking again. It only reads. Stop if you are not sure which database you are connected to.
 
 **1. Texts whose output changes with the new sanitizer.** The owner has a script for this from the
 design lab. It compares every stored text and prints numbers and places, never the texts. The queries
@@ -133,7 +137,8 @@ python manage.py test core.tests.test_richtext_contract core.tests.test_text
 ```
 
 This way was tried in a throwaway copy on 31 December 2026: no conflict, and afterwards the files were
-exactly those of `dev` after step 1, with nh3 and without bleach.
+exactly those of `dev` after step 1, with nh3 and without bleach. It was tried again the same day with the
+merge of #287 in place, and so was case 4: the files are then those of `main` before the release.
 
 Before the design is released again, the revert has to be reverted, otherwise git thinks the changes
 are already there.
