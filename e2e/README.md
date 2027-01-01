@@ -41,7 +41,7 @@ its steps fail.
 
 ## The flows
 
-132 for each browser: 25 readers, 13 reading, 12 glossary, 9 history of AI, 28 Prompt Studio, 17 editorial cycle, 10
+133 for each browser: 25 readers, 14 reading, 12 glossary, 9 history of AI, 28 Prompt Studio, 17 editorial cycle, 10
 blueprints, 9 long texts, 9 without a connection. The lists below sum them up.
 
 Readers (`readers.js`):
@@ -62,6 +62,8 @@ Reading (`reading.js`):
    320 pixels with text twice as large, in both colours, with blocked storage, without JavaScript
 2. A linked term explained beside its link: mouse, touch, keyboard and focus, in the language of
    the page, not in headings and prompts, new tab, without JavaScript, 320 pixels with large text
+3. Links in every kind of notice in both colours: contrast of text, underline and focus ring, also
+   under the mouse
 
 Glossary (`glossary.js`):
 

@@ -231,6 +231,9 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- links in the coloured notices of a text: a term of the glossary was nearly white on yellow in dark
+  mode (1.2:1) and dark on blue, green and red in light mode. Links there now have the colour of the
+  text around them, and links in every notice are underlined
 - the menus of language and account no longer stand open all the time in browsers from before 2024
   that do not know popovers
 - a message that concerns a whole form, such as a wrong password, is announced by screen readers on

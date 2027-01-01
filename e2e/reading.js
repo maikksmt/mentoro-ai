@@ -1,6 +1,6 @@
 // Reading a long text: how much air it has, and what its terms mean.
 const assert = require('assert');
-const {BASE, contrast, launch, openPage, play, refuseCookies} = require('./browser');
+const {BASE, contrast, launch, openPage, play, ratios, refuseCookies} = require('./browser');
 
 const GUIDE = '/de/guides/ki-verstehen-und-nutzen-der-einstieg-de/';
 const LONG = [
@@ -219,6 +219,64 @@ const flows = [
         await Promise.all([page.waitForNavigation(), page.click('.detail-body a:has-text("Token")')]);
         assert.equal(path(page), '/de/glossary/token/');
         await context.close();
+    }],
+    ['links in a notice can be read and recognised on every ground, in both colours', async ({browser}) => {
+        const page = await openPage(browser);
+        await refuseCookies(page);
+        for (const theme of ['light', 'dark']) {
+            await page.evaluate(name => localStorage.setItem('mentoroai-theme', `mentoroai-${name}`), theme);
+            await page.goto(BASE + TERMS);
+            // Every box an article can contain, also those of earlier blueprints, with a term and another link.
+            const boxes = await page.evaluate(() => {
+                const kinds = ['info', 'success', 'warning', 'error'];
+                const classes = [...kinds.map(kind => `alert alert-${kind}`), ...kinds.map(kind => `alert alert-soft alert-${kind} text-base-content`),
+                    'alert bg-base-200 border border-base-300', 'border border-base-300 bg-base-200 rounded-lg p-4', 'border border-primary bg-base-100 rounded-lg p-4'];
+                const term = document.querySelector('.term-link');
+                const text = term.closest('.prose');
+                for (const name of classes) {
+                    const box = document.createElement('div');
+                    box.className = `not-prose ${name} my-6 a-notice`;
+                    box.innerHTML = '<div><p class="text-base">Siehe <a href="/de/guides/">Leitfäden</a> und </p></div>';
+                    box.querySelector('p').append(term.cloneNode(true));
+                    text.append(box);
+                }
+                return classes;
+            });
+            const links = page.locator('.a-notice a');
+            assert.equal(await links.count(), boxes.length * 2);
+            for (let index = 0; index < boxes.length * 2; index += 1) {
+                const link = links.nth(index);
+                const name = `${boxes[index >> 1]}, ${await link.textContent()}, ${theme}`;
+                const full = index < 8;
+                const look = () => link.evaluate((element, coloured) => {
+                    const box = getComputedStyle(element.closest('.a-notice'));
+                    const style = getComputedStyle(element);
+                    const ground = style.backgroundColor === 'rgba(0, 0, 0, 0)' ? box.backgroundColor : style.backgroundColor;
+                    return {
+                        underlined: style.textDecorationLine === 'underline', ring: style.outlineStyle,
+                        text: [style.color, ground], line: [coloured ? style.textDecorationColor : style.color, ground], outline: [style.outlineColor, box.backgroundColor],
+                    };
+                }, full);
+                await page.mouse.move(0, 0);
+                const states = [await look()];
+                await link.hover();
+                states.push(await look());
+                await page.keyboard.press('Shift');
+                await link.focus();
+                const focused = await look();
+                states.push(focused);
+                for (const state of states) {
+                    assert(state.underlined, `${name}: no underline`);
+                    const [text, line] = await ratios(page, [state.text, state.line]);
+                    assert(text >= 4.5, `${name}: text ${text.toFixed(2)}`);
+                    assert(line >= 3, `${name}: underline ${line.toFixed(2)}`);
+                }
+                assert.equal(focused.ring, 'solid', `${name}: no ring`);
+                const [ring] = await ratios(page, [focused.outline]);
+                assert(ring >= 3, `${name}: ring ${ring.toFixed(2)}`);
+            }
+        }
+        await page.context().close();
     }],
     ['a note fits the narrowest screen with large text, in every view and both colours', async ({browser}) => {
         const page = await openPage(browser, {viewport: {width: 320, height: 560}, hasTouch: true});
