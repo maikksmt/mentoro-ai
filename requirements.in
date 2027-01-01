@@ -14,7 +14,8 @@ django-taggit==6.1.0
 django-widget-tweaks==1.5.0
 djangorestframework==3.18.3
 heroicons==2.13.0
-bleach[css]==6.4.0
+nh3==0.3.8
+tinycss2==1.4.0
 whitenoise==6.11.0
 gunicorn==26.2.0
 uvicorn==0.38.0

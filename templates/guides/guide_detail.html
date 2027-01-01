@@ -1,10 +1,11 @@
+{# One guide. The article also encloses the explained terms and the tools, which stand beside the text. #}
 {% extends "base.html" %}
 {% load i18n richtext outline glossary_terms %}
 
 {% block content %}
     {% outline display_body display_sections before=display_intro as text %}
-    {% explain_terms %}
     <article class="max-w-5xl mx-auto{% if text.entries %} detail-with-toc{% endif %}"{% if not is_preview %} data-reading-view{% endif %}>
+    {% explain_terms %}
         <div class="detail-head">
             <div class="detail-reading-header">
                 {% include "partials/breadcrumbs.html" %}
@@ -42,19 +43,14 @@
                 {% endfor %}
             </div>
         </div>
-    </article>
     {% endexplain_terms %}
+    {% if tools or categories %}
+        {% trans "Suitable AI tools" as tools_heading %}
+        {% include "partials/_side_tools.html" with heading=tools_heading %}
+    {% endif %}
+    </article>
 
     <div class="max-w-5xl mx-auto">
-        {% if tools or categories %}
-            <section class="detail-section">
-                <h2 class="section-title">{% trans "Suitable AI tools" %}</h2>
-                <p class="flex flex-wrap gap-2">
-                    {% for tool in tools %}<a href="{% url 'catalog:detail' slug=tool.slug %}" class="tag-link">{{ tool.name }}</a>{% endfor %}
-                    {% for category in categories %}<a href="{% url 'catalog:list' %}?category={{ category.slug|urlencode }}" class="tag-link">{% blocktrans with name=category.name %}All tools: {{ name }}{% endblocktrans %}</a>{% endfor %}
-                </p>
-            </section>
-        {% endif %}
         {% trans "Goes well with this" as connected_heading %}
         {% include "partials/_page_cards.html" with items=connected heading=connected_heading %}
         {% trans "Related Guides" as similar_heading %}

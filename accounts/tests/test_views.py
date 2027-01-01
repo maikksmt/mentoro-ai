@@ -1,10 +1,13 @@
 from urllib.parse import parse_qs, urlparse
 
+from allauth.account.models import EmailAddress
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.contrib.messages import get_messages
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from lxml import html
 
 from accounts.forms import UserAccountForm
 
@@ -22,6 +25,25 @@ class AccountDashboardAuthTests(TestCase):
         parsed = urlparse(resp.url)
         self.assertIn("login", parsed.path)
         self.assertEqual(parse_qs(parsed.query).get("next"), [dashboard_path])
+
+    def somebody(self):
+        user = User.objects.create_user(username="kim", email="kim@example.com", password="a-long-Passphrase-42")
+        EmailAddress.objects.create(user=user, email=user.email, verified=True, primary=True)
+
+    def test_the_login_leads_back_to_the_page_that_asked_for_it(self):
+        self.somebody()
+        target = reverse("account_dashboard")
+        page = html.fromstring(self.client.get(reverse("account_login"), {"next": target}).content.decode())
+        (form,) = [form for form in page.forms if "login" in form.fields]
+        answer = {**dict(form.form_values()), "login": "kim@example.com", "password": "a-long-Passphrase-42"}
+        self.assertRedirects(self.client.post(form.action, answer), target)
+
+    def test_the_login_does_not_lead_to_other_websites(self):
+        self.somebody()
+        response = self.client.post(reverse("account_login"), {
+            "next": "https://example.org/", "login": "kim@example.com", "password": "a-long-Passphrase-42",
+        })
+        self.assertRedirects(response, "/", fetch_redirect_response=False)
 
     def test_anonymous_post_is_also_redirected_before_touching_form(self):
         resp = self.client.post(reverse("account_dashboard"), {"first_name": "X"})
@@ -55,6 +77,12 @@ class AccountDashboardGetTests(TestCase):
         self.assertIsInstance(form, UserAccountForm)
         self.assertEqual(form.instance, self.user)
         self.assertEqual(form.instance.first_name, "Jane")
+
+    def test_browsers_can_fill_in_the_name(self):
+        """WCAG 1.3.5: fields about the person say what belongs in them."""
+        fields = UserAccountForm(instance=self.user).fields
+        self.assertEqual({name: field.widget.attrs.get("autocomplete") for name, field in fields.items()},
+                         {"first_name": "given-name", "last_name": "family-name"})
 
     def test_context_seo_reflects_request(self):
         resp = self.client.get(reverse("account_dashboard"))
@@ -133,6 +161,20 @@ class AccountDashboardLabelTests(TestCase):
             with self.subTest(name=name):
                 self.assertIn(f'for="id_{name}"', html)
                 self.assertIn(f'id="id_{name}"', html)
+
+
+class FormErrorTests(TestCase):
+    def test_an_error_of_the_whole_form_is_announced(self):
+        response = self.client.post(reverse("account_login"), {"login": "nobody@example.test", "password": "wrong"})
+        self.assertContains(response, '<div role="alert"><ul class="errorlist nonfield">')
+        self.assertNotContains(self.client.get(reverse("account_login")), 'role="alert"')
+
+    def test_every_account_page_announces_it(self):
+        pages = [page for page in (settings.BASE_DIR / "templates").rglob("*.html") if "non_field_errors" in page.read_text()]
+        self.assertGreater(len(pages), 7)
+        for page in pages:
+            with self.subTest(page=page.name):
+                self.assertIn('<div role="alert">{{ form.non_field_errors }}</div>', page.read_text())
 
 
 class AuthorAccessStatusTests(TestCase):

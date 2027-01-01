@@ -47,7 +47,7 @@ Do not add an `admin.py` for editorial content, catalogue, glossary or media.
 | Notifications | `core/editorial_notifications.py`, `core/models` | review results for the author, shown while they leave something to do |
 | Lists and numbers | `studio/queries.py` | one queryset each for lists, dashboard, queue and badges |
 | Forms and views | `studio/forms`, `studio/views` | input, messages, redirects |
-| Display | `templates/studio`, `static/js/studio*.js`, `.studio-*` in `assets/css/input.css` | interface |
+| Display | `templates/studio`, `static/js/studio*.js`, `.studio-*` in `assets/css/base.css` and `input.css` | interface |
 
 Decisions worth knowing before you change something:
 
@@ -69,7 +69,7 @@ Decisions worth knowing before you change something:
   website, the line length is not; both previews (of the page and in the text editor)
   show the text as wide as the website does.
 - **Editors get their space before they start** (`.studio-control`), so that the
-  page does not jump. Their height is set in `studio-editor.js` and `input.css`;
+  page does not jump. Their height is set in `studio-editor.js` and `base.css`;
   change both.
 - **Pages know what they were based on.** Every form carries a token. If the
   content changed in the meantime, nothing is overwritten; the person sees the
@@ -257,7 +257,7 @@ ordinary content afterwards: no marker, no special element, no reference back.
 - **Width.** Cards and columns decide by the space they get whether they stand
   side by side, not by the size of the screen.
 - **Older content** with blocks copied from the former examples is unchanged; its
-  classes stay in the stylesheet (`@source inline` in `assets/css/input.css`).
+  classes stay in the stylesheet (`@source inline` in `assets/css/base.css`).
 
 To add one: write the template with translated texts, add it to `BLUEPRINTS`,
 `make makemessages`, translate, `npm run build`. The tests check the rest.

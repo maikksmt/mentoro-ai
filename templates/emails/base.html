@@ -1,8 +1,9 @@
 {% load i18n emails %}{% get_current_language as LANGUAGE_CODE %}{% comment %}
-Frame of every HTML e-mail to users. Colours are those of assets/css/input.css
-as hex values, because mail clients know neither variables nor oklch().
+Frame of every HTML e-mail to users. Colours are those of assets/css/tokens.json as hex
+values, because mail clients know no variables (core/tests/test_design_tokens.py compares them).
 Everything essential is inline; <style> only adds dark mode and small screens.
-Blocks: preheader, heading, content, closing, footer_note. See docs/EMAIL_SYSTEM.md.
+Blocks: preheader, brand_image, heading, content, closing, footer_note. See docs/EMAIL_SYSTEM.md.
+GPL-3.0-or-later, with additional terms under its section 7 (c) and (e): docs/BRAND_ASSETS_LICENSE.md
 {% endcomment %}<!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}" dir="ltr" xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -16,53 +17,56 @@ Blocks: preheader, heading, content, closing, footer_note. See docs/EMAIL_SYSTEM
     <style>
         :root { color-scheme: light dark; supported-color-schemes: light dark; }
         @media (max-width: 480px) {
-            .m-page { padding: 16px 8px !important; }
-            .m-card { padding: 24px 20px !important; }
-            .m-side { padding-left: 20px !important; padding-right: 20px !important; }
-            .m-heading { font-size: 22px !important; }
+            .m-page { padding: 16px 16px 32px !important; }
+            .m-heading { font-size: 24px !important; }
             .m-row td { display: block !important; width: auto !important; }
             .m-row td + td { padding-top: 0 !important; }
         }
         @media (prefers-color-scheme: dark) {
-            .m-bg { background-color: #17191f !important; }
-            .m-card { background-color: #21242b !important; border-color: #3c4048 !important; }
-            .m-text { color: #dcdee2 !important; }
-            .m-muted { color: #b4b8c0 !important; }
-            .m-link { color: #5bb4f3 !important; }
-            .m-box { background-color: #17191f !important; border-color: #3c4048 !important; }
-            .m-button { background-color: #5bb4f3 !important; }
-            .m-button a { color: #000f20 !important; }
+            .m-bg { background-color: #16181d !important; }
+            .m-text { color: #ecedef !important; }
+            .m-muted { color: #b4b8c1 !important; }
+            .m-link { color: #a9c4ea !important; }
+            .m-line { border-color: #4d525e !important; }
+            .m-box { background-color: #20232a !important; }
+            .m-button { background-color: #a9c4ea !important; }
+            .m-button a { color: #16181d !important; }
+            .m-guide { background-color: #1f5680 !important; }
+            .m-prompt { background-color: #75345c !important; }
+            .m-tool { background-color: #86620f !important; }
+            .m-usecase { background-color: #1f6450 !important; }
+            .m-glossary { background-color: #7d4236 !important; }
         }
         /* Outlook apps mark their dark mode with this attribute. */
-        [data-ogsc] .m-text { color: #dcdee2 !important; }
-        [data-ogsc] .m-muted { color: #b4b8c0 !important; }
-        [data-ogsc] .m-link { color: #5bb4f3 !important; }
-        [data-ogsb] .m-button { background-color: #5bb4f3 !important; }
-        [data-ogsc] .m-button a { color: #000f20 !important; }
+        [data-ogsc] .m-text { color: #ecedef !important; }
+        [data-ogsc] .m-muted { color: #b4b8c1 !important; }
+        [data-ogsc] .m-link { color: #a9c4ea !important; }
+        [data-ogsb] .m-button { background-color: #a9c4ea !important; }
+        [data-ogsc] .m-button a { color: #16181d !important; }
     </style>
 </head>
-<body class="m-bg" style="margin:0;padding:0;background-color:#f3f4f7;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+<body class="m-bg" style="margin:0;padding:0;background-color:#f8f7f5;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">{% block preheader %}{% endblock %}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f4f7" class="m-bg" style="background-color:#f3f4f7;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f8f7f5" class="m-bg" style="background-color:#f8f7f5;">
     <tr>
         <td align="center" class="m-page" style="padding:32px 16px;">
             <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
                 <tr>
-                    <td class="m-side" align="left" style="padding:0 32px 16px;">
-                        <a href="{% site_link "content:home" %}" class="m-text" style="color:#181a2a;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:22px;line-height:32px;font-weight:700;letter-spacing:-0.02em;text-decoration:none;">MentoroAI</a>
+                    <td class="m-line" align="left" style="padding:0 0 16px;border-bottom:1px solid #bdbdb7;">
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>{% block brand_image %}{% endblock %}<td valign="middle"><a href="{% site_link "content:home" %}" class="m-text" style="color:#1b1e25;font-family:Lexend,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:22px;line-height:32px;font-weight:600;letter-spacing:-0.03em;text-decoration:none;">MentoroAI</a></td></tr></table>
                     </td>
                 </tr>
                 <tr>
-                    <td class="m-card" align="left" bgcolor="#ffffff" style="padding:32px;background-color:#ffffff;border:1px solid #d7dbe1;border-radius:12px;">
-                        <h1 class="m-text m-heading" style="margin:0 0 20px;color:#181a2a;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:24px;line-height:1.3;font-weight:700;">{% block heading %}{% endblock %}</h1>
-                        {% trans "Hello," as text %}{% include "emails/components/text.html" %}
+                    <td align="left" style="padding:28px 0 32px;">
+                        <h1 class="m-text m-heading" style="margin:0 0 20px;color:#1b1e25;font-family:Lexend,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-0.025em;">{% block heading %}{% endblock %}</h1>
+                        {% block greeting %}{% trans "Hello," as text %}{% include "emails/components/text.html" %}{% endblock %}
                         {% block content %}{% endblock %}
-                        {% block closing %}<p class="m-text" style="margin:24px 0 0;color:#181a2a;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;">{% trans "Kind regards" %}<br>MentoroAI</p>{% endblock %}
+                        {% block closing %}<p class="m-text" style="margin:28px 0 0;color:#1b1e25;font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px;line-height:1.6;">{% trans "Kind regards" %}<br>MentoroAI</p>{% endblock %}
                     </td>
                 </tr>
                 <tr>
-                    <td class="m-side m-muted" align="left" style="padding:20px 32px 0;color:#4b5160;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.6;">
+                    <td class="m-line m-muted" align="left" style="padding:16px 0 0;border-top:1px solid #bdbdb7;color:#565a64;font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;line-height:1.6;">
                         {% block footer_note %}{% trans "This email was sent automatically by MentoroAI." %}{% endblock %}
                         <br>
                         {% trans "Website" as label %}{% site_link "content:home" as url %}{% include "emails/components/footer_link.html" %}

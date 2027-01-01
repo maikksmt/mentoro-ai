@@ -10,6 +10,12 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- one source for all values of the design, `assets/css/tokens.json`, and a generator for the
+  stylesheet (`docs/DESIGN_TOKENS.md`); tests calculate the contrast of every pair of colours
+- preview pictures for shared links in German and English, and a logo for structured data
+- a licence for each kind of file: the logo, the area icons and the preview pictures are not under the
+  GPL, own illustrations are CC BY 4.0 (`docs/BRAND_ASSETS_LICENSE.md`). The rights in the software stay as
+  they were. Notices of bundled software and icons are in `docs/THIRD_PARTY_NOTICES.md`
 - Studio: "Import an entry" takes over a prepared guide, prompt or practical example with both
   languages in one step, as a draft or submitted for review. Everything is stored or nothing,
   the same import again creates no second entry, and a change needs the state it is based on. Every
@@ -140,6 +146,10 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- new design for the website, the account, the Studio and the e-mails, with a new logo: every
+  area has its colour and its tab, lists are open instead of cards, headings in Lexend and texts in
+  Source Sans 3. Addresses, texts, functions and stored content stay as they were (`DESIGN.md`;
+  release and way back: `docs/RELEASE_DESIGN_E.md`)
 - the search answers several times faster, with the same results in the same order: published
   snapshots are unpacked once per entry instead of once per tool and category, and each text is
   broken into words once per search instead of up to five times. No migration
@@ -221,6 +231,24 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- the menus of language and account no longer stand open all the time in browsers from before 2024
+  that do not know popovers
+- a message that concerns a whole form, such as a wrong password, is announced by screen readers on
+  all account pages
+- text no longer jumps when the fonts arrive: a font of the device with the same measures keeps the
+  place, and nothing has to be loaded in advance
+- the cookie dialog has a name, takes the focus, keeps it and gives it back
+- every text in the cookie dialog has at least 4.5 to 1; its switches show their state and the focus,
+  also in high contrast mode. Choices, texts and consent are the same, all three buttons are equally strong
+- the cookie dialog links to the privacy policy, which can be read before the choice
+- signing in leads back to the page one came from, only within this website
+- two people who save the same title at the same moment both get their entry
+- a press on the bar of a block in the editor no longer misses while the bar is drawn anew
+- the fields for first and last name in the account offer the data of the browser
+- a tool or category with a German name only made the English catalogue, the Prompt Studio, the
+  prompt list, practical examples with the tool and its own page fail with an error, and left
+  cards of similar tools without a name to click on. The English pages now show the German text, as the German ones always did
+  with English texts
 - `content_structure_report` no longer stops with "cannot execute DELETE in a read-only
   transaction" when the cache table on the server is full
 - further pages of lists were kept out of search engines, and with them most ways
@@ -249,6 +277,8 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Removed
 
+- the fonts DM Sans and Inter, the former preview picture, and a forgotten copy of the Tailwind program
+  that put 538 unused classes into the stylesheet
 - rating and "Featured" badge of tools on the website; rating, tags and "Freemium" in
   the tool form. The stored values are kept
 - `/glossary/autocomplete/` and an unused glossary API view; the list answers both
@@ -259,10 +289,13 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- nh3 sanitizes rich text instead of bleach, which is no longer maintained and has a known
+  vulnerability without a fix. Same contract, same pages, about nine times as fast. Links to `data:`
+  addresses are no longer accepted. The few differences: `docs/RICHTEXT.md`
 - structured data escapes `<`, `>` and `&`, so a stored text cannot end the script
 - all known vulnerabilities with a fixed version closed: Django 5.2.20,
   django-allauth 65.23.4, Django REST framework 3.18.3, Pillow 13.0.0,
-  cryptography 50.0.2, PyJWT 2.15.1, django-filer 3.6.0, bleach 6.4.0, gunicorn
+  cryptography 50.0.2, PyJWT 2.15.1, django-filer 3.6.0, gunicorn
   26.2.0 and the packages they bring along
 - TinyMCE 8.12.0 instead of 7.8.0, copied from its npm package to
   `static/tinymce`: version 7 gets no public updates any more

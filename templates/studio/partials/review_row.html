@@ -1,8 +1,9 @@
+{# One row of the review queue. The kind carries its icon and colour only where kinds are mixed. #}
 {% load i18n studio %}
 <li class="studio-row">
     <div class="min-w-0 grow">
         <a class="studio-row-title" href="{% url 'studio:review' row.spec.key row.obj.pk %}">{{ row.title|default:_("Untitled") }}</a>
-        <p class="studio-row-meta"><span>{{ row.spec.label }}</span><span>{% blocktrans with name=row.obj.author|person %}by {{ name }}{% endblocktrans %}</span>{% if row.obj.submitted_for_review_at %}<span>{% blocktrans with time=row.obj.submitted_for_review_at|timesince %}waiting for {{ time }}{% endblocktrans %}</span>{% endif %}</p>
+        <p class="studio-row-meta">{% if spec %}<span>{{ row.spec.label }}</span>{% else %}<span class="kind-label" data-kind="{{ row.spec.key }}">{% include "partials/_kind_icon.html" with kind=row.spec.key %}{{ row.spec.label }}</span>{% endif %}<span>{% blocktrans with name=row.obj.author|person %}by {{ name }}{% endblocktrans %}</span>{% if row.obj.submitted_for_review_at %}<span>{% blocktrans with time=row.obj.submitted_for_review_at|timesince %}waiting for {{ time }}{% endblocktrans %}</span>{% endif %}</p>
     </div>
     <div class="studio-row-side">
         {% include "studio/partials/languages.html" with languages=row.languages %}

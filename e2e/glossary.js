@@ -1,7 +1,7 @@
 // The glossary: looking something up, and writing an explanation in the Studio.
 const assert = require('assert');
 const fs = require('fs');
-const {BASE, contrast, insertBlueprint, launch, openPage, play, refuseCookies, richText, save, signIn} = require('./browser');
+const {BASE, TAB, contrast, insertBlueprint, launch, openPage, play, refuseCookies, richText, save, signIn} = require('./browser');
 
 const LIST = `${BASE}/de/glossary/`;
 const WIDTHS = [320, 375, 768, 1024, 1440];
@@ -105,7 +105,7 @@ const flows = [
         await reader.focus('#glossary-search');
         const seen = [];
         for (let i = 0; i < 6; i += 1) {
-            await reader.keyboard.press('Tab');
+            await reader.keyboard.press(TAB);
             seen.push(await reader.evaluate(() => {
                 const style = getComputedStyle(document.activeElement);
                 return [document.activeElement.id || document.activeElement.textContent.trim(), style.outlineStyle !== 'none' || style.boxShadow !== 'none'];

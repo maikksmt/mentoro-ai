@@ -17,7 +17,7 @@
     // tabbing past the last entry would leave one open over the page.
     document.querySelectorAll('.header-menu').forEach((menu) => {
         menu.addEventListener('focusout', ({relatedTarget}) => {
-            if (relatedTarget && !menu.contains(relatedTarget) && relatedTarget.getAttribute('popovertarget') !== menu.id) menu.hidePopover();
+            if (relatedTarget && !menu.contains(relatedTarget) && relatedTarget.getAttribute('popovertarget') !== menu.id) menu.hidePopover?.();
         });
     });
     document.querySelector('[data-cookie-settings]')?.addEventListener('click', (event) => {

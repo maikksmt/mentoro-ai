@@ -20,7 +20,7 @@
             <div class="form-panel-body">
                 <form method="post" action="" class="space-y-4">
                     {% csrf_token %}
-                    {{ form.non_field_errors }}
+                    {% if form.non_field_errors %}<div role="alert">{{ form.non_field_errors }}</div>{% endif %}
 
                     <div>
                         <label class="field-label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>

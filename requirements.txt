@@ -14,8 +14,6 @@ bandit==1.8.6
     # via -r requirements.in
 billiard==4.2.2
     # via celery
-bleach[css]==6.4.0
-    # via -r requirements.in
 boolean-py==5.0
     # via license-expression
 cachecontrol[filecache]==0.14.3
@@ -126,6 +124,8 @@ mdurl==0.1.2
     # via markdown-it-py
 msgpack==1.2.4
     # via cachecontrol
+nh3==0.3.8
+    # via -r requirements.in
 packageurl-python==0.17.5
     # via cyclonedx-python-lib
 packaging==25.0
@@ -203,7 +203,7 @@ sqlparse==0.6.1
 stevedore==5.5.0
     # via bandit
 tinycss2==1.4.0
-    # via bleach
+    # via -r requirements.in
 toml==0.10.2
     # via pip-audit
 typing-extensions==4.15.0
@@ -224,9 +224,7 @@ vine==5.1.0
 wcwidth==0.2.14
     # via prompt-toolkit
 webencodings==0.5.1
-    # via
-    #   bleach
-    #   tinycss2
+    # via tinycss2
 whitenoise==6.11.0
     # via -r requirements.in
 

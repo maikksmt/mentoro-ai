@@ -73,11 +73,15 @@ const flows = [
     }],
     ['every picture arrives, and none moves the text', async ({reader}) => {
         await reader.goto(URLS.de);
-        const height = () => reader.evaluate(() => document.querySelector('.history').scrollHeight);
-        const before = await height();
+        // The real place of every text: the height of the page is rounded to
+        // whole pixels and may jump by one although nothing has moved visibly.
+        const places = () => reader.evaluate(() => [...document.querySelectorAll('.history :is(h1, h2, h3, h4, p, li, figcaption)')]
+            .map(text => text.getBoundingClientRect().top + window.scrollY));
+        const before = await places();
         await reader.evaluate(() => document.querySelectorAll('.history img').forEach(image => { image.loading = 'eager'; }));
         await reader.waitForFunction(() => [...document.querySelectorAll('.history img')].every(image => image.complete && image.naturalWidth));
-        assert.equal(await height(), before);
+        const moved = (await places()).map((place, index) => Math.abs(place - before[index]));
+        assert(Math.max(...moved) < 1, `a text moved by ${Math.max(...moved)} px`);
     }],
     ['the page is never wider than the screen, in both languages', async ({reader}) => {
         const wide = [];

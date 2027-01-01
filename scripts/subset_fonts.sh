@@ -1,5 +1,8 @@
 #!/bin/bash
-# Builds the small Latin font files from the complete ones next to them.
+# Builds the small Latin files of JetBrains Mono from the complete ones next to them.
+#
+# Never add Lexend or Source Sans 3 here: their licences reserve the font name, so a
+# version changed by us could not keep it (static/fonts/README.md).
 #
 #   pip install fonttools==4.69.1 brotli==1.2.1
 #   scripts/subset_fonts.sh           write static/fonts/*/*-latin.woff2
@@ -7,7 +10,7 @@
 #
 # With these versions the result is the same byte for byte. Neither package is
 # needed to run the site. The characters are those of the first unicode-range
-# in assets/css/input.css: change both together.
+# in assets/css/base.css: change both together.
 set -euo pipefail
 cd "$(dirname "$0")/../static/fonts"
 
@@ -26,9 +29,6 @@ subset() { # <complete file without ending> <OpenType features to keep>
 }
 
 check="${1:-}"
-for weight in Regular Medium SemiBold Bold; do
-    subset "inter/Inter-$weight" kern,calt,case,locl,tnum
-done
 # No ligatures: code has to look the way it is typed.
 for weight in Regular SemiBold; do
     subset "jetbrains/JetBrainsMono-$weight" ccmp,locl

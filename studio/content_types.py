@@ -27,7 +27,6 @@ class ContentType:
     new_label: str | Promise
     #: one line for the "what do you want to write?" choice
     description: str | Promise
-    icon: str
     preview_template: str
     preview_context: Callable[[object, str], dict]
 
@@ -40,7 +39,6 @@ CONTENT_TYPES: tuple[ContentType, ...] = (
         label_plural=_("Guides"),
         new_label=_("New guide"),
         description=_("Explain a topic step by step, with sections and links to related content."),
-        icon="book-open",
         preview_template="guides/guide_detail.html",
         preview_context=build_draft_guide_context,
     ),
@@ -51,7 +49,6 @@ CONTENT_TYPES: tuple[ContentType, ...] = (
         label_plural=_("Prompts"),
         new_label=_("New prompt"),
         description=_("Share a prompt readers can copy, with a short introduction and tips."),
-        icon="chat-bubble-left-right",
         preview_template="prompts/prompt_detail.html",
         preview_context=build_draft_prompt_context,
     ),
@@ -62,7 +59,6 @@ CONTENT_TYPES: tuple[ContentType, ...] = (
         label_plural=_("Practical Examples"),
         new_label=_("New practical example"),
         description=_("Show AI at work on one specific task, with input, result and limits."),
-        icon="light-bulb",
         preview_template="usecases/detail.html",
         preview_context=build_draft_usecase_context,
     ),

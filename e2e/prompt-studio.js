@@ -573,9 +573,11 @@ const flows = [
         await enterPassword(other, false);
         await other.locator('.ps-stored button', {hasText: 'Öffnen'}).click();
         await other.locator('[data-ps-output]', {hasText: 'Stand zwei'}).waitFor();
-        // Typed here and deleted there at the same moment.
-        await page.fill('#ps-field-task', 'Stand drei');
+        // Typed here and deleted there at the same moment. The dialog is open before, because
+        // a state that is stored in the meantime would be newer and rightly stay.
         await other.click('.ps-stored .ps-icon-button');
+        await other.waitForSelector('#ps-dialog[open]');
+        await page.fill('#ps-field-task', 'Stand drei');
         await answer(other, 'Löschen');
         await says(other, 'Von diesem Gerät gelöscht');
         await says(page, 'in einem anderen Tab gelöscht');

@@ -22,6 +22,7 @@ from django import forms
 from django.contrib.contenttypes.models import ContentType as DjangoContentType
 from django.core.exceptions import BadRequest
 from django.core.validators import URLValidator
+from django.db import IntegrityError, transaction
 from django.db.models import Count, Q
 from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
@@ -94,6 +95,9 @@ class TextForm(forms.ModelForm):
 class RootTextForm(TextForm):
     """Adds the web address, which only whole pages have."""
 
+    #: The address was made from the title, nobody has chosen it.
+    automatic_slug = False
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["slug"].required = False
@@ -104,14 +108,29 @@ class RootTextForm(TextForm):
         if not slug:
             # An existing address never changes just because the field was
             # emptied: published links depend on it.
-            return self.instance.slug or free_slug(
-                model, self.cleaned_data.get("title", ""),
-                exclude_pk=self.instance.pk, fields=("slug", "public_slug"), fallback="content",
-            )
+            self.automatic_slug = not self.instance.slug
+            return self.instance.slug or self.next_slug()
         taken = model.objects.exclude(pk=self.instance.pk)
         if taken.filter(slug=slug).exists() or taken.filter(public_slug=slug).exists():
             raise forms.ValidationError(_("This address is already in use. Please choose another one."))
         return slug
+
+    def next_slug(self) -> str:
+        return free_slug(
+            self._meta.model, self.cleaned_data.get("title", ""),
+            exclude_pk=self.instance.pk, fields=("slug", "public_slug"), fallback="content",
+        )
+
+    def save(self, commit=True):
+        """Somebody else may save the same title at the same moment: then the
+        address is taken although it was free when it was checked."""
+        for _attempt in range(3 if self.automatic_slug else 0):
+            try:
+                with transaction.atomic():
+                    return super().save(commit)
+            except IntegrityError:
+                self.instance.slug = self.next_slug()
+        return super().save(commit)
 
 
 def text_form(model, names, *, base=TextForm, labels=None, help_texts=None):

@@ -27,7 +27,7 @@ Design rules are in [`../DESIGN.md`](../DESIGN.md), users and purpose in
 | Studio help | help and style guide, all blueprints | `studio/help.html`, `studio/layout_examples.html` |
 
 Shared parts: `_page_head`, `_kind_icon`, `_editorial_card`, `_tool_card`,
-`_detail_meta`, `_outline`, `pagination`, `breadcrumbs`, `copy_block`,
+`_side_list` (pages beside a text), `_side_tools` (tools beside a text), `_detail_meta`, `_outline`, `pagination`, `breadcrumbs`, `copy_block`,
 `author_info_card`.
 
 ## 2. Journeys
@@ -72,13 +72,25 @@ Relevance: **A** blocks or misleads, **B** costs time or trust, **C** polish.
 | 18 | HTML paths, struck-through language codes | authors | B | word count only, "EN missing" |
 | 19 | Administrators saw "nothing here" although content existed | administrators | B | button to everybody's content |
 | 20 | Tags needed a web address, categories did not | administrators | C | derived from the name |
-| 21 | Fonts of 370 to 590 KB for a first visit | mobile connections | B | about 100 KB for Latin text |
+| 21 | Fonts of 370 to 590 KB for a first visit | mobile connections | B | 240 KB, complete files because of their licences; text shows before they arrive |
 | 22 | Account, newsletter and sign-in pages had the browser title "MentoroAI" | tabs, screen readers | C | each has its own |
 | 23 | The search knew whole words only ("chat" missed ChatGPT) and not the sections of guides | readers | A | parts of names, typing errors, questions, all published text, glossary |
 | 24 | Pages wider than the screen at 320 px with text twice as large | low vision | A | fixed, tested on website and Studio |
 | 25 | An outline could lead to another element with the same id | readers | B | anchors avoid every id of the page |
 | 26 | Copied code lost blank lines and spaces | readers | A | copied unchanged |
 | 27 | The glossary showed two lists while searching, with different rules | readers | A | one search and one list ([`GLOSSARY.md`](GLOSSARY.md)) |
+
+Findings of the quality check of December 2026, before the present design went into the website:
+
+| # | Finding | For whom | | Result |
+|---|---|---|---|---|
+| 28 | The cookie dialog had no name, did not take the focus and let it leave | keyboard, screen readers | A | fixed, tested; consent itself works as before |
+| 29 | Signing in from a page led to the account instead of back | readers | B | leads back; only to addresses of this website |
+| 30 | Two people who saved the same title at the same moment got an error page | authors | A | the second one gets the next free address |
+| 31 | A click on the bar of a block in the editor could miss while the editor drew it anew | authors | A | the press counts, also by touch and keyboard |
+| 32 | First and last name in the account did not offer the browser's own data | everybody | B | `autocomplete` |
+| 33 | Buttons and small texts of the cookie dialog had 3.5 to 4.48 instead of 4.5 to 1; a switch that is off was hardly visible, its focus and the high contrast mode not at all | low vision, keyboard | A | fixed with the tokens of the design, every state is measured in `e2e/readers.js` |
+| 34 | The cookie dialog named the privacy policy without a link; on the policy itself it covered the text | everybody | A | link in both languages; there the dialog stands below the text, which stays readable and reachable before the choice |
 
 Suggestions that change what the product does, and were therefore left alone:
 search and filters on the lists of guides, prompts and practical examples; a level (beginner, advanced) for guides; an explanation of the tool
@@ -114,12 +126,13 @@ results, from an old link for example, is ignored and the page says so.
 | Reading view: air changes, type size, width and content do not; no effect outside `[data-reading-view]` | `content/tests/test_reading_view.py`, `e2e/reading.js` |
 | Glossary links in texts show the definition in the page's language, without JavaScript they stay links | `glossary/tests/test_explained_terms.py`, `e2e/reading.js` |
 | Without a connection public pages show help; private areas are not touched, nothing personal is kept | `content/tests/test_offline.py`, `e2e/offline.js` |
-| Consent before statistics; previews load neither | `content/tests/test_klaro_config.py`, `e2e/readers.js` |
+| Consent before statistics; previews load neither; the cookie dialog is legible and leads to the policy | `content/tests/test_klaro_config.py`, `e2e/readers.js` |
 | Roles, ownership, address guessing | `studio/tests/test_access.py`, `core/tests/test_idor_probes.py` |
 | Review, approval, publication, withdrawal | `studio/tests/test_workflow.py`, `e2e/flows.js` |
 | Conflicts are reported, nothing is overwritten | `studio/tests/test_editing.py`, `e2e/flows.js` |
 | Version history and restore | `studio/tests/test_revisions.py`, `e2e/flows.js` |
 | Links to other websites open in a new tab | `core/tests/test_external_links.py` |
+| Design values have one source, and every pair of colours keeps its contrast | `core/tests/test_design_tokens.py` |
 | 17 blueprints with their rules | `studio/tests/test_blueprints.py`, `e2e/blueprints.js` |
 | Folding, reference view, stable layout | `studio/tests/test_long_texts.py`, `e2e/editing.js` |
 | Reference data in the Studio only | `studio/tests/test_reference.py`, `studio/tests/test_audit_admin_access.py` |

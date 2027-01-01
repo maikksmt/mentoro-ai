@@ -54,12 +54,12 @@ class AssignmentTestCase(TestCase):
         )
 
     def titles(self, url) -> list[str]:
-        """The cards of the library or of the section on a tool's page."""
+        """The cards of the library or the list beside a tool."""
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
         page = html.fromstring(response.content.decode())
         return [" ".join(link.text_content().split()) for link in
-                page.xpath("//main//article[contains(@class, 'editorial-card')]//h3/a[contains(@href, '/prompts/')]")]
+                page.xpath("//main//*[contains(@class, 'editorial-card') or contains(@class, 'side-list')]//h3/a[contains(@href, '/prompts/')]")]
 
     def change_draft(self, prompt, tools):
         with editing(prompt, actor=self.author, comment="tools") as session:

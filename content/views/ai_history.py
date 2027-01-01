@@ -1,4 +1,5 @@
 # content/views/ai_history.py
+# GPL-3.0-or-later, with additional terms under its section 7 (c) and (e): docs/BRAND_ASSETS_LICENSE.md
 import datetime
 
 from django.templatetags.static import static
