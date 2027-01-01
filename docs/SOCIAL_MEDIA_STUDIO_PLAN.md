@@ -1,8 +1,13 @@
 # Rebranding and Social Media Studio: baseline, architecture and roadmap
 
-Written in phase 0, before any implementation. Nothing described here exists
-yet, and every step starts only after the owner has approved it. The work is split
-into two subprojects: **A, the rebranding** of all of MentoroAI, and **B, the
+**Status on 1 January 2027:** subproject A is finished and live. Of subproject B
+the owner has approved step B1, the content strategy. No code of the Social Media
+Studio exists yet, and every further step starts only after the owner has approved
+it.
+
+Written in phase 0, before any implementation, and updated at the start of B.
+What has been overtaken stays readable: see "Changes since phase 0". The work is
+split into two subprojects: **A, the rebranding** of all of MentoroAI, and **B, the
 Social Media Studio**. The architecture below belongs to B; the roadmap covers
 both. The owner has confirmed the hybrid operation and all security rules.
 The full report for the owner, in German and with all sources, is a separate
@@ -16,17 +21,32 @@ ones bring qualified visits to the website. German first, English supported
 from the start. No paid service or subscription without the owner's explicit
 approval, given for that service.
 
+## Changes since phase 0
+
+| Phase 0 said | Now | Since |
+|---|---|---|
+| Base is `dev` at `a79e41e` | `dev` at `72ab7b5`, `main` at `fe56083` | 1 January 2027 |
+| `AGENTS.md` and `CLAUDE.md` do not exist | both exist and apply | subproject A |
+| Logo and interface do not match, neither is binding | Design E is live and binding, see `DESIGN.md` | 1 January 2027 |
+| `example.svg` has no documented licence | replaced by an illustration of our own | A8 |
+| The licence of logo and illustrations is open | decided: `docs/BRAND_ASSETS_LICENSE.md` | 1 January 2027 |
+| Open whether the Studio makes pictures or receives them | it receives finished production packages; templates stay in the design lab | order for B |
+| Playwright and FFmpeg are the chosen way | the design lab has a renderer that needs no FFmpeg; B3 compares it with Playwright and FFmpeg and with HyperFrames | A6 |
+| A synthetic voice is labelled because we want to | platforms ask for it as well, see "Platform rules" | 2026 |
+| B2 waits for A4 and A5; A8 and B5 must not change the Studio's templates at the same time | nothing from A is outstanding, B5 starts after gate 1 | 1 January 2027 |
+| Nothing about links and hashtags | links in Shorts cannot be clicked; Instagram allows five hashtags | read on 1 January 2027 |
+
 ## Baseline
 
 | | |
 |---|---|
-| Base | `dev` at `a79e41e` (merge of #282) |
+| Base | `dev` at `72ab7b5` (phase 0: `a79e41e`, merge of #282) |
 | Python / Django | 3.12 / 5.2.20 |
 | Background work | cron runs `publish_scheduled` every minute; Celery is configured but no task uses it |
 | Media | `FileSystemStorage`, public by address |
 | Roles | `core/authz.py`: Author, Editor, Admin group, superuser |
 | Analytics | GA4 through GTM, only after consent; none in the Studio |
-| `AGENTS.md`, `CLAUDE.md` | do not exist; `CONTRIBUTING.md`, `DESIGN.md`, `PRODUCT.md` and `docs/` apply |
+| Rules | `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `DESIGN.md`, `PRODUCT.md` and `docs/` |
 
 Reused patterns: public projection (`core/projections.py`), fingerprints
 (`core/review_binding.py`), row-locked scheduling
@@ -50,10 +70,18 @@ run from cron: `publish_social` every minute and `sync_social` once a day. They
 are separate from `publish_scheduled`, so a hanging upload cannot delay
 editorial content.
 
-**HTML and CSS templates, captured by Playwright, encoded by FFmpeg.** Every
-frame is set explicitly, so the same script gives the same video. HyperFrames
-(Apache 2.0) is compared in step B3. Remotion is not used: its licence is not a
-free software licence, and it requires React.
+**Media are made outside this repository.** Templates, brand sources, scripts in
+draft and the editorial strategy stay in the private design lab. The owner's
+computer renders with versioned templates from there and hands over one package
+per video: media, metadata, sources, licences, checksums and a technical report.
+The format is defined in step B3. The Studio runs without owning any template.
+
+**HTML and CSS templates, captured by Chromium.** Every frame is set explicitly,
+so the same script gives the same video. The design lab already has such a
+renderer; it encodes with what macOS brings along. Step B3 compares it with
+Playwright and FFmpeg, the way planned in phase 0, and with HyperFrames (Apache
+2.0). It is only replaced for a proven advantage. Remotion is not used: its
+licence is not a free software licence, and it requires React.
 
 **Piper for speech, behind a replaceable interface.** Voice
 `de_DE-thorsten-medium` (CC0 data). `de_DE-thorsten-high` must not be used: it
@@ -218,24 +246,58 @@ the website stays untouched, so warnings or reviews cannot affect visitors.
 Meta's pages contradict each other on whether an app for one's own account
 needs App Review. Step B6 starts with that test.
 
-## Conflicts found, not changed
+## Platform rules
 
-- The logo is violet and exists only as a bitmap; the interface is blue. Neither is
-  binding for the new identity.
+Read on the official pages on 1 January 2027. To be checked again before B6,
+before gate 2 and then every three months.
+
+| Topic | YouTube Shorts | Instagram Reels |
+|---|---|---|
+| Length | up to 3 minutes ([15424877](https://support.google.com/youtube/answer/15424877)) | recommended to non-followers up to 3 minutes ([FAQ](https://creators.instagram.com/faq?locale=en_US)) |
+| Links | not clickable in descriptions and comments ([13748639](https://support.google.com/youtube/answer/13748639)); up to 14 on the channel ([2657964](https://support.google.com/youtube/answer/2657964)) | up to 5 in the profile ([362497417173378](https://help.instagram.com/362497417173378)) |
+| Hashtags | above 60 all are ignored ([6390658](https://support.google.com/youtube/answer/6390658)) | at most 5 ([351460621611097](https://help.instagram.com/351460621611097)); the API reference still says 30, so the stricter value applies |
+| AI label | required for realistic content ([14328491](https://support.google.com/youtube/answer/14328491)) | required for realistic sound and photorealistic pictures ([761121959519495](https://help.instagram.com/761121959519495)); `is_ai_generated` in the API |
+| Cover | own picture possible ([72431](https://support.google.com/youtube/answer/72431)) | JPEG up to 8 MB through the API ([reference](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media)) |
+| Posts per day | quota of the API, to be read in B6 | the same page names 100 and 50 in 24 hours ([publishing](https://developers.facebook.com/docs/instagram-platform/content-publishing/)) |
+
+Consequences for the Studio:
+
+- It validates at most five hashtags for Instagram and sends the AI label always.
+- A visit can be assigned to a channel, but not to a single video, as long as the
+  profile link is the only way. Links inside the website never carry UTM
+  parameters, because they would overwrite where the visit came from.
+- Article 50 of the EU AI Act applies since 2 August 2026. This is not legal
+  advice; what it means for a narrating voice is not spelled out, so every video
+  is labelled.
+
+## Conflicts found
+
+Solved by subproject A, kept for the record:
+
+- The logo was violet and existed only as a bitmap while the interface was blue.
+  Design E replaced both.
+- `static/img/example.svg`, a placeholder in the editor, came from SVG Repo
+  without a documented licence. It is now an illustration of our own.
+
+Still open:
+
 - The account used by Claude in the Studio is an Admin at present. The approval
   above does not depend on that being changed.
 - The Studio's import endpoint deliberately has no machine access. The new
   token needs its own, separate endpoint.
 - The reverse proxy accepts uploads up to 10 MB. Only the one new address needs
   a higher limit.
-- `static/img/example.svg`, a placeholder in the editor, comes from SVG Repo
-  without a documented licence. Step A6 replaces it.
 - The privacy policy does not mention social media profiles or YouTube API
   Services. Both are needed before the first connection.
 - The "About" page makes public statements about the use of AI. They have to be
   checked before the first video with a synthetic voice.
+- The channels exist but still show the former logo. Gate 2 requires the new one.
 
 ## Subproject A: rebranding
+
+**Finished.** Design E is live since 1 January 2027 (`fe56083`). The text below is
+the plan as it was made; what came out of it is described in `DESIGN.md`. The
+three variants were merged into one design during A3.
 
 None of the four directions from the first round (A to D) is implemented as it
 is. A fifth one, **E "Wissensarchitektur"**, combines the editorial clarity of A,
@@ -272,7 +334,7 @@ unchanged. A6 depends most on how many topics get an illustration of their own.
 
 | Step | Result | Hours | Accepted when |
 |---|---|---|---|
-| B1 | content strategy | 1 to 2 | twelve topics with a public source and their own angle |
+| B1, **approved** | content strategy | 1 to 2 | at least twelve ideas with a public source, a plan for four weeks, a realistic frequency |
 | B2 | video formats: Reel and Shorts templates, animations | 3 to 5 | both languages; safe areas; readable on a phone |
 | B3 | video production with comparable prototypes and voices | 2 to 4 | same script gives the same video; understandable without sound |
 | B4 | performance test on the Intel Mac in use | about 1 | at most five minutes of rendering per video, measured there |
@@ -288,14 +350,10 @@ B9 is built during the pilot, so that the pilot can be judged by its numbers.
 
 ## Order and dependencies
 
-- B1 depends on nothing in A and can start at any time after its approval.
-- B2 needs the design acceptance (A4) and the tokens from A5.
-- B5 to B7 use the Studio's existing components and need no new design. They can
-  run beside A6 to A8, after gate 1.
-- The public start needs both: gate 2 requires that website and channels carry
-  the same new identity.
-- A8 and B5 both change the Studio's templates. They are merged one after the
-  other, not at the same time.
+- What B needed from A is there: the accepted design, the tokens and the live
+  website. What remains for gate 2 is that the channels carry the same identity.
+- B5 to B7 start after gate 1. They use the Studio's existing components and need
+  no new design.
 
 Hours are Claude's working time, estimated and not measured. Waiting for the
 owner, Meta or Google is not included. A2 to A8 take about 20 to 37 hours, B1 to
@@ -303,8 +361,7 @@ B9 about 24 to 36, together about 44 to 73. This is more than the earlier 31 to
 47, because it now includes the Design Lab with three further variants, more
 illustrations, and the move of the website and the newsletter.
 
-Steps up to A1 and this plan are the current assignment. Everything after that
-is ordered separately by the owner.
+Every step from B2 on is ordered separately by the owner.
 
 Tests that B5 and B7 must contain: approval by a superuser, by the owner's
 session without a passkey, with a reused and with a foreign signature; a direct
@@ -317,6 +374,8 @@ withdrawn or outdated one second before publishing.
 - The name overlaps with an existing offer at another domain, which the owner
   knows. Name and domain stay. A final check of older trademark and name rights
   has not been made.
-- This repository is public and under GPLv3. Before A8 the owner decides whether
-  logo and illustrations are published under the same licence or excluded.
-- Claude needs access to the Design Lab repository once the owner has created it.
+- Whether a link to the legal notice in the profile is enough for a social media
+  channel is not confirmed by an official source. To be clarified before gate 2.
+- Whether the website gets a simple page that lists the published videos with their
+  sources. It would shorten the way from the profile link to the text. Decided
+  before B5.
