@@ -13,6 +13,7 @@ from catalog.models import Category
 from core.editorial_content import ContentConflict, content_token, editing
 from core.editorial_revisions import history
 from guides.models import Guide
+from studio.forms.content import ContentEditor
 from studio.tests.helpers import (
     APPROVE,
     MODELS,
@@ -83,6 +84,20 @@ class CreateTests(EditingTestCase):
         self.new("prompts")
         slugs = {text_of(obj).slug for obj in MODELS["prompts"].objects.all()}
         self.assertEqual(len(slugs), 2)
+
+    def test_the_same_title_at_the_same_moment(self):
+        """The address was free when it was checked and is taken on saving."""
+        save = ContentEditor.save
+        for key, model in MODELS.items():
+            def somebody_is_faster(editor, model=model):
+                model._parler_meta.root_model.objects.filter(slug="elsewhere").update(slug="a-new-text")
+                return save(editor)
+
+            with self.subTest(type=key):
+                self.new(key, **{"text-slug": "elsewhere"})
+                with mock.patch.object(ContentEditor, "save", somebody_is_faster):
+                    self.assertEqual(self.new(key).status_code, 302)
+                self.assertEqual({text_of(obj).slug for obj in model.objects.all()}, {"a-new-text", "a-new-text-2"})
 
     def test_unknown_type_is_not_found(self):
         self.assertEqual(self.client.get("/en/studio/content/tools/new/").status_code, 404)

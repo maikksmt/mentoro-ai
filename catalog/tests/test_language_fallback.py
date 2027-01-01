@@ -109,12 +109,12 @@ class EveryCombinationOfLanguagesTests(TestCase):
 
         return [entry for script in page.xpath("//script[@type='application/ld+json']") for entry in walk(json.loads(script.text))]
 
-    def assertCards(self, url, language):
-        """Each tool has one card, with a name to click on and its text."""
+    def assertCards(self, url, language, css="tool-card"):
+        """Each tool has one entry, with a name to click on and its text."""
         page = self.page(url)
         for slug, (name, text) in self.expected(language).items():
             with self.subTest(url=url, tool=slug):
-                (card,) = page.xpath(f"//article[@class='tool-card'][.//a[@href='/{language}/catalog/{slug}/']]")
+                (card,) = page.xpath(f"//article[@class='{css}'][.//a[@href='/{language}/catalog/{slug}/']]")
                 self.assertEqual(card.xpath(".//a[@class='card-link']")[0].text_content(), name)
                 self.assertIn(text, card.text_content())
         return page
@@ -138,8 +138,8 @@ class EveryCombinationOfLanguagesTests(TestCase):
 
     def test_similar_tools_and_homepage(self):
         for language in ("en", "de"):
-            self.assertCards(self.neighbour.get_absolute_url(language), language)
-            self.assertCards(f"/{language}/", language)
+            self.assertCards(self.neighbour.get_absolute_url(language), language, css="tool-entry")
+            self.assertCards(f"/{language}/", language, css="tool-entry")
 
     def test_own_page(self):
         for language, slug, name, text in self.each():
@@ -177,7 +177,8 @@ class EveryCombinationOfLanguagesTests(TestCase):
                 for slug, name in names.items():
                     with self.subTest(language=language, kind=kind, tool=slug):
                         links = page.xpath(f"//a[@href='/{language}/catalog/{slug}/']")
-                        self.assertIn(name, [link.text_content().strip() for link in links])
+                        # Without the letter that stands for a missing logo.
+                        self.assertIn(name, ["".join(link.xpath(".//text()[not(ancestor::*[@aria-hidden='true'])]")).strip() for link in links])
             example = self.structured_data(self.page(public_url(pages["usecases"], language)))
             mentioned = {entry["name"] for entry in example if entry.get("@type") == "SoftwareApplication"}
             self.assertEqual(mentioned, set(names.values()))
@@ -234,7 +235,7 @@ class GermanOnlyCategoryOnEnglishPagesTests(TestCase):
                 response = self.client.get(url)
                 self.assertEqual(response.status_code, 200)
                 page = html.fromstring(response.content.decode())
-                (link,) = page.xpath("//a[contains(@class, 'tag-link')]")
+                (link,) = page.xpath("//main//a[contains(@href, '?category=')]")
                 self.assertEqual(link.text_content(), "Ton")
                 self.assertTrue(link.get("href").endswith("?category=ton"))
 

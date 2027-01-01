@@ -98,11 +98,17 @@ fail. This is not a migration; `manage.py migrate` does **not** create it.
 MentoroAI is licensed under the **GNU GPLv3 (or later)**.
 
 - Contributions are welcome
-- All contributions are GPLv3+
-- Commercial use allowed
-- Redistribution must follow GPL rules
+- Contributed code is GPLv3+
+- Commercial use of the code allowed
+- Redistribution must follow GPL rules; changes you keep private need not be published
 
-See: `LICENSE.txt`
+**Not under the GPL:** the logo, the area icons and the preview pictures of MentoroAI. They are separate
+works and restrict nothing in the software. Own illustrations are available under CC BY 4.0; fonts, icons
+and photos by others keep their licences. A project of your own must not look as if it were MentoroAI:
+give it its own name and signs. Saying that it is based on MentoroAI is always fine.
+
+See: `LICENSE.txt`, [`docs/BRAND_ASSETS_LICENSE.md`](docs/BRAND_ASSETS_LICENSE.md) with the terms under
+section 7 of the GPL, and [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md)
 
 ---
 
@@ -218,11 +224,17 @@ schlagen alle Seiten fehl, die das gecachte Public Inventory nutzen
 MentoroAI steht unter der **GNU GPLv3 (oder später)**.
 
 - Beiträge sind willkommen
-- Alle Beiträge werden GPLv3+
-- Kommerzielle Nutzung erlaubt
-- Weitergabe muss GPL-konform erfolgen
+- Beigetragener Code wird GPLv3+
+- Kommerzielle Nutzung des Codes erlaubt
+- Weitergabe muss GPL-konform erfolgen; rein private Änderungen musst du nicht veröffentlichen
 
-Siehe: `LICENSE.txt`
+**Nicht unter der GPL:** Logo, Bereichs-Icons und Vorschaubilder von MentoroAI. Sie sind eigenständige
+Werke und schränken an der Software nichts ein. Eigene Illustrationen stehen unter CC BY 4.0; Schriften,
+Icons und Fotos anderer behalten ihre Lizenzen. Ein eigenes Projekt darf nicht so aussehen, als wäre es
+MentoroAI: Gib ihm einen eigenen Namen und eigene Zeichen. Dass es auf MentoroAI beruht, darfst du immer sagen.
+
+Siehe: `LICENSE.txt`, [`docs/BRAND_ASSETS_LICENSE.md`](docs/BRAND_ASSETS_LICENSE.md) mit den Bedingungen nach
+Abschnitt 7 der GPL und [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md)
 
 ---
 

@@ -27,6 +27,14 @@ async function launch() {
         const context = await newContext(options);
         if (options.javaScriptEnabled === false) await context.route(GOOGLE, route => route.fulfill({status: 200, body: ''}));
         else {
+            // What a page copies ends up in `window.copied`. The clipboard belongs to the person at
+            // this computer, and Firefox and WebKit would write to it even without a window.
+            await context.addInitScript(() => {
+                const keep = async text => { window.copied = text; };
+                Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: keep, write: keep, readText: async () => window.copied || ''}});
+                const run = document.execCommand;
+                document.execCommand = function (name, ...rest) { return /^(copy|cut|paste)$/i.test(name) || run.call(this, name, ...rest); };
+            });
             await context.addInitScript(({source}) => {
                 const google = new RegExp(source);
                 const {get, set} = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, 'src');
@@ -56,9 +64,14 @@ async function signIn(browser, name, options = {}) {
     });
     page.on('pageerror', error => page.problems.push(error.message));
     await page.goto(`${BASE}/accounts/login/`);
+    await answerCookies(page);
     await page.fill('[name=login]', `${name}@example.test`);
     await page.fill('[name=password]', PASSWORD);
     await Promise.all([page.waitForURL(url => !url.pathname.includes('/login/')), page.press('[name=password]', 'Enter')]);
+    // This leads to a public page, which fetches its service worker. Leaving before that is done would
+    // interrupt the request, and WebKit on Linux writes that into the console as an error.
+    await page.evaluate(() => { navigator.serviceWorker.ready.then(() => { window.workerIsReady = true; }); });
+    await page.waitForFunction(() => window.workerIsReady || !document.querySelector('script[data-service-worker]'));
     return page;
 }
 
@@ -67,13 +80,9 @@ async function switchLanguage(page, language) {
     await page.click(`#language-menu [value=${language}]`);
 }
 
-// A visitor. What the page copies ends up in `window.copied`.
+// A visitor.
 async function openPage(browser, options) {
     const context = await browser.newContext({viewport: {width: 1280, height: 900}, locale: 'de-DE', ...options});
-    // Reading the real clipboard needs a permission not every engine has.
-    await context.addInitScript(() => {
-        Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async text => { window.copied = text; }}});
-    });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
     page.problems = [];
@@ -81,31 +90,57 @@ async function openPage(browser, options) {
     return page;
 }
 
-// Contrast of an element's text against what is behind it.
-function contrast(page, selector) {
-    return page.locator(selector).first().evaluate(async element => {
-        await new Promise(done => setTimeout(done, 400));
+// Contrasts as WCAG counts them, for pairs of colours in any notation. A colour
+// that lets something through is mixed with the second one, the ground.
+function ratios(page, pairs) {
+    return page.evaluate(list => {
         const canvas = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
-        const luminance = colour => {
-            canvas.fillStyle = colour;
-            canvas.fillRect(0, 0, 1, 1);
+        const luminance = colours => {
+            for (const colour of colours) {
+                canvas.fillStyle = colour;
+                canvas.fillRect(0, 0, 1, 1);
+            }
             return Array.from(canvas.getImageData(0, 0, 1, 1).data).slice(0, 3).map(value => value / 255)
                 .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
                 .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
         };
+        return list.map(([colour, ground]) => {
+            const [low, high] = [luminance([ground, colour]), luminance([ground])].sort((a, b) => a - b);
+            return (high + 0.05) / (low + 0.05);
+        });
+    }, pairs);
+}
+
+// Contrast of an element's text against what is behind it.
+async function contrast(page, selector) {
+    const pair = await page.locator(selector).first().evaluate(async element => {
+        await new Promise(done => setTimeout(done, 400));
         let behind = element;
         while (behind.parentElement && /^(transparent|rgba\(0, 0, 0, 0\))$/.test(getComputedStyle(behind).backgroundColor)) behind = behind.parentElement;
-        const [low, high] = [luminance(getComputedStyle(element).color), luminance(getComputedStyle(behind).backgroundColor)].sort((a, b) => a - b);
-        return (high + 0.05) / (low + 0.05);
+        return [getComputedStyle(element).color, getComputedStyle(behind).backgroundColor];
     });
+    return (await ratios(page, [pair]))[0];
 }
 
 // The consent dialog comes first for every visitor and covers the page.
-async function refuseCookies(page) {
-    await page.goto(`${BASE}/de/`);
+// Until the choice is made, nothing behind the dialog can be used.
+async function answerCookies(page) {
+    if (!await page.locator('#klaro .cookie-modal').count()) return;
     await page.click('#klaro .cm-btn-decline');
     await page.waitForSelector('#klaro .cookie-modal', {state: 'detached'});
 }
+
+async function refuseCookies(page) {
+    await page.goto(`${BASE}/de/`);
+    await answerCookies(page);
+}
+
+// On a Mac "Home" and "End" scroll the page; the cursor obeys the command key.
+const MAC = process.platform === 'darwin';
+const LINE_START = MAC ? 'Meta+ArrowLeft' : 'Home', LINE_END = MAC ? 'Meta+ArrowRight' : 'End';
+// Safari's Tab stops at fields only, unless its setting for every element is
+// on. With the option key it stops at links and buttons too.
+const TAB = MAC && process.env.E2E_BROWSER === 'webkit' ? 'Alt+Tab' : 'Tab';
 
 async function richText(page, index) {
     const id = await page.locator('textarea[data-richtext]').nth(index).getAttribute('id');
@@ -159,4 +194,4 @@ async function play(flows, people, pages) {
     return failed;
 }
 
-module.exports = {BASE, IMAGE, confirm, contrast, insertBlueprint, launch, openPage, play, refuseCookies, richText, save, signIn, submitWith, switchLanguage, typeRichText};
+module.exports = {BASE, IMAGE, LINE_END, LINE_START, TAB, confirm, contrast, insertBlueprint, launch, openPage, play, ratios, refuseCookies, richText, save, signIn, submitWith, switchLanguage, typeRichText};

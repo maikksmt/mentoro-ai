@@ -1,10 +1,11 @@
+{# One row of a content list. The kind carries its icon and colour only where kinds are mixed. #}
 {% load i18n studio %}
 <li class="studio-row">
     <div class="min-w-0 grow">
         <div><a class="studio-row-title" href="{% url 'studio:content_edit' row.spec.key row.obj.pk %}?content={{ row.edit_language }}">{{ row.title|default:_("Untitled") }}</a>
         {% if row.title_is_foreign %}<span class="text-xs text-base-content/70">({{ row.title_language|language_label }})</span>{% endif %}</div>
         <p class="studio-row-meta">
-            {% if show_type %}<span>{{ row.spec.label }}</span>{% endif %}
+            {% if show_type %}{% if spec %}<span>{{ row.spec.label }}</span>{% else %}<span class="kind-label" data-kind="{{ row.spec.key }}">{% include "partials/_kind_icon.html" with kind=row.spec.key %}{{ row.spec.label }}</span>{% endif %}{% endif %}
             {% if show_author %}<span>{{ row.obj.author|person }}</span>{% endif %}
             <span>{% blocktrans with date=row.obj.updated_at|date:"SHORT_DATETIME_FORMAT" %}Changed {{ date }}{% endblocktrans %}</span>
             {% if row.obj.published_at and row.is_public %}<span>{% blocktrans with date=row.obj.published_at|date:"SHORT_DATE_FORMAT" %}Online since {{ date }}{% endblocktrans %}</span>{% endif %}

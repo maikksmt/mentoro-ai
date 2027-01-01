@@ -65,7 +65,7 @@
 
                 <form method="post" action="{% url 'account_signup' %}" class="space-y-3">
                     {% csrf_token %}
-                    {{ form.non_field_errors }}
+                    {% if form.non_field_errors %}<div role="alert">{{ form.non_field_errors }}</div>{% endif %}
 
                     {% for field in form %}
                         {# Without a label it is the trap for bots (ACCOUNT_SIGNUP_FORM_HONEYPOT_FIELD). #}
@@ -74,7 +74,7 @@
                             {{ field|add_class:"input" }} {{ field.errors }}
 
                             {% if field.help_text %}
-                                <div class="field-help">{{ field.help_text }}</div>
+                                <div class="field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>
                             {% endif %}
                         </div>
                     {% endfor %}

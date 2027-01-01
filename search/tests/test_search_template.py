@@ -125,18 +125,13 @@ class BadgeAndCountTests(SearchTemplateTestCase):
         html = self.html()
         for label in ("Tool", "Guide", "Prompt", "Practical Example"):
             with self.subTest(label=label):
-                self.assertRegex(html, rf'<span class="badge badge-\w+">\s*{label}\s*</span>')
+                self.assertRegex(html, rf'<p class="kind-label kind-\w+">\s*<svg[^>]*aria-hidden="true"[^>]*>(?:(?!</svg>).)*</svg>\s*{label}\s*</p>')
 
     def test_badges_reuse_the_existing_project_classes(self):
         html = self.html()
-        for badge_class in (
-            "badge-tool",
-            "badge-guide",
-            "badge-prompt",
-            "badge-usecase",
-        ):
-            with self.subTest(badge_class=badge_class):
-                self.assertIn(badge_class, html)
+        for kind in ("tool", "guide", "prompt", "usecase"):
+            with self.subTest(kind=kind):
+                self.assertIn(f'class="kind-label kind-{kind}"', html)
 
     def test_counts_narrow_the_results_to_one_type(self):
         html = self.html()
@@ -201,7 +196,7 @@ class EscapingTests(SearchTemplateTestCase):
             )
         )
         self.assertIn(summary, html)
-        self.assertNotIn("...", html.split("editorial-card-intro")[1][:200])
+        self.assertNotIn("...", html.split("search-hit-text")[1][:200])
 
 
 class RobotsTests(SearchTemplateTestCase):

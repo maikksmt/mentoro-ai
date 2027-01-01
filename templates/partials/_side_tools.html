@@ -1,0 +1,13 @@
+{# Tools by name and logo beside a text: heading, tools (the public list, never object.tools.all), categories optional, with_text (one sentence each) #}
+{% load i18n richtext %}
+<section class="guide-tools" aria-labelledby="guide-tools-title">
+    <h2 id="guide-tools-title" class="side-title">{{ heading }}</h2>
+    <ul>
+        {% for tool in tools %}
+            <li><a href="{% url 'catalog:detail' slug=tool.slug %}"><span class="tool-logo" aria-hidden="true">{% if tool.logo %}<img src="{{ tool.logo.url }}" alt="" width="40" height="40" loading="lazy" decoding="async">{% else %}{{ tool.name|first|upper }}{% endif %}</span>{{ tool.name }}</a>{% if with_text and tool.short_description %}<p class="guide-tools-text line-clamp-3">{{ tool.short_description|richtext|striptags }}</p>{% endif %}</li>
+        {% endfor %}
+        {% for category in categories %}
+            <li><a href="{% url 'catalog:list' %}?category={{ category.slug|urlencode }}" class="link">{% blocktrans with name=category.name %}All tools: {{ name }}{% endblocktrans %}</a></li>
+        {% endfor %}
+    </ul>
+</section>

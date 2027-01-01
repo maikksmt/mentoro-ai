@@ -11,10 +11,12 @@ from urllib.parse import urlsplit
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.contrib.staticfiles import finders
 from django.core.management import CommandError, call_command
 from django.test import Client, TestCase, override_settings
 from django.utils import timezone
 from lxml import html
+from PIL import Image
 
 from catalog.models import Category, Tool
 from core.models.editorial import EditorialWorkflowMixin
@@ -245,6 +247,27 @@ class PublishedVersionTests(SeoTestCase):
                 sitemap = self.client.get("/en/sitemap.xml").content.decode()
                 self.assertIn(f"/en/{area}/{area}-en/</loc>", sitemap)
                 self.assertNotIn(f"secret-{area}", sitemap)
+
+
+class SharingImageTests(SeoTestCase):
+    def picture(self, address):
+        """The file behind an address, whether its name carries a hash or not."""
+        name = re.sub(r"\.[0-9a-f]{12}(?=\.\w+$)", "", address.split("/static/")[1])
+        self.assertTrue(address.startswith(SITE), address)
+        self.assertIsNotNone(finders.find(name), name)
+        with Image.open(finders.find(name)) as image:
+            return name, image.size
+
+    def test_a_page_without_a_picture_is_shared_in_its_language(self):
+        for language in ("de", "en"):
+            for path in ("", "catalog/", f"guides/guides-{language}/"):
+                with self.subTest(language=language, path=path):
+                    address = self.page(f"/{language}/{path}").one("//meta[@property='og:image']/@content")
+                    self.assertEqual(self.picture(address), (f"img/og-{language}.png", (1200, 630)))
+
+    def test_the_logo_of_the_publisher_has_the_size_it_claims(self):
+        logo = self.page("/en/").nodes["Organization"]["logo"]
+        self.assertEqual(self.picture(logo["url"]), ("img/logo-512.png", (logo["width"], logo["height"])))
 
 
 class StructuredDataTests(SeoTestCase):

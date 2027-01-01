@@ -34,8 +34,7 @@ var klaroConfig = {
             privacyPolicyUrl: '/de/legal/privacy/',
             privacyPolicy: {
                 name: 'Datenschutzerklärung',
-                text: 'Mehr Informationen findest du in unserer Datenschutzerklärung',
-                // text: 'Mehr Informationen findest du in unserer {privacyPolicy}.',
+                text: 'Mehr Informationen findest du in unserer {privacyPolicy}.',
             },
             consentModal: {
                 title: 'Datenschutzeinstellungen',
@@ -72,8 +71,7 @@ var klaroConfig = {
             privacyPolicyUrl: '/en/legal/privacy/',
             privacyPolicy: {
                 name: 'privacy policy',
-                text: 'For more information, please see our privacy policy',
-                // text: 'For more information, please see our {privacyPolicy}.',
+                text: 'For more information, please see our {privacyPolicy}.',
             },
             consentModal: {
                 title: 'Privacy settings',
@@ -166,3 +164,42 @@ var klaroConfig = {
     ]
 
 };
+
+// Klaro draws its settings as a plain box. For keyboard and screen readers it
+// has to be a dialog: with a name, with the focus in it, and with nothing
+// behind it to reach until the choice is made. Only the privacy policy, which
+// it links to, stays readable next to it: also with keyboard and screen reader.
+(function () {
+    var root = document.createElement('div');
+    root.id = klaroConfig.elementID;
+    var texts = klaroConfig.translations[document.documentElement.lang] || klaroConfig.translations.zz;
+    var policy = location.pathname === texts.privacyPolicyUrl;
+    document.body.append(root);
+    var opener = null, behind = [];
+    new MutationObserver(function () {
+        var box = root.querySelector('.cm-modal');
+        if (!box && opener) {
+            behind.forEach(function (element) { element.inert = false; });
+            behind = [];
+            if (opener.isConnected) opener.focus();
+            opener = null;
+        }
+        if (!box || box.hasAttribute('role')) return;
+        var title = box.querySelector('.title');
+        title.id = 'klaro-title';
+        title.tabIndex = -1;
+        title.style.outline = 'none'; // no control: only the start, the next tab stop shows its ring
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-labelledby', title.id);
+        opener = document.activeElement;
+        if (policy) {
+            root.dataset.besidePolicy = '';
+            title.focus();
+            return;
+        }
+        box.setAttribute('aria-modal', 'true');
+        behind = Array.from(document.body.children).filter(function (element) { return element !== root && !element.inert; });
+        behind.forEach(function (element) { element.inert = true; });
+        title.focus();
+    }).observe(root, {childList: true, subtree: true});
+})();

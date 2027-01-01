@@ -864,6 +864,20 @@
         });
     }
 
+    // TinyMCE draws the toolbar beside a block anew after every change of the
+    // selection. When that falls between press and release, both hit different
+    // buttons, and the browser reports no click: nothing would happen.
+    var pressed = null;
+    function toolbarButton(event) {
+        return event.target.closest ? event.target.closest('.tox-pop button[data-mce-name]') : null;
+    }
+    document.addEventListener('mousedown', function (event) { pressed = toolbarButton(event); }, true);
+    document.addEventListener('mouseup', function (event) {
+        var button = toolbarButton(event), before = pressed;
+        pressed = null;
+        if (button && before && !before.isConnected && button.dataset.mceName === before.dataset.mceName) button.click();
+    }, true);
+
     function setupBlocks(editor) {
         var ui = editor.ui.registry;
         function withBlock(change) {

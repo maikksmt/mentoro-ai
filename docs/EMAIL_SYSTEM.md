@@ -54,7 +54,7 @@ allauth finds our templates before its own; sending, tokens and limits stay in
 allauth and `newsletter/services.py`. The adapter only adds the sender's name.
 
 Blocks of the frame: `preheader` (HTML only, the line shown in the inbox),
-`heading`, `content`, `closing`, `footer_note`.
+`brand_image` (HTML only, empty; a place beside the name for a future newsletter), `heading`, `content`, `closing`, `footer_note`.
 
 | Component | Gets | For |
 |---|---|---|
@@ -66,12 +66,13 @@ Blocks of the frame: `preheader` (HTML only, the line shown in the inbox),
 
 ### Rules
 
-- Colours are those of `assets/css/input.css`, light and dark, as hex values. If
-  they change there, change them here.
+- Colours are those of `assets/css/tokens.json`, light and dark, as hex values. If
+  they change there, change them here; `core/tests/test_design_tokens.py` compares them.
 - Whatever matters is inline CSS in tables. `<style>` only adds dark mode and small
   screens; a client that ignores it still shows a complete e-mail.
-- No images, scripts, web fonts, trackers or shortened links.
-- At most one button. Text 16px, nothing below 14px.
+- No images, scripts, web fonts, trackers or shortened links. Lexend and Source Sans 3 are named
+  first, for devices that have them; all others show their system font.
+- At most one button. Text 17px, hints and small print 15px.
 - German says "du". No advertising in account e-mails.
 - The greeting has no name: anybody could put a text of their own into their name
   and have us send it to a stranger's address.

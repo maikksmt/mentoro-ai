@@ -35,17 +35,16 @@ overnight is reported but does not hold back an urgent release.
 | Google Tag Manager | always the newest | googletagmanager.com, no checksum possible | cannot be checked |
 | jQuery, Select2, XRegExp | with Django | Django Admin | Django's own security releases |
 | Dropzone 5.9.3, core-js 3.9.0, Mediator | with django-filer | Django Admin, media library | **by hand**, with updates of django-filer |
-| Tailwind program for macOS | `assets/css/tailwindcss` | not used by the build, but the build reads class names from it | see below |
 | Bootstrap 3.4.1 | with Django REST framework | not used by any page; the API is not mounted | see below |
 
 Bootstrap 3 gets no updates any more (CVE-2024-6485, CVE-2025-1647). Before
 `api/` is mounted in `mentoroai/urls.py`, set `DEFAULT_RENDERER_CLASSES` to JSON
 only: then nothing ever loads it.
 
-The Tailwind program for macOS is an old copy. `npm run build` does not start it,
-but reads it like a source file and adds about 540 class names found in it to
-`static/css/output.css`. No template uses them; stored texts might. Before
-deleting it, look for such classes in the texts of the live database.
+Until December 2026 an old copy of the Tailwind program was in the repository. The
+build read it like a source file and added 538 class names found in it to
+`static/css/output.css`. No template uses them. A stored text might: how to look,
+before the first release without them, is in `docs/RELEASE_DESIGN_E.md`.
 
 Changing the version of htmx or Klaro needs a new checksum:
 `curl -s <address> | openssl dgst -sha384 -binary | base64`.

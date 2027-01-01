@@ -1,4 +1,4 @@
-{# One main navigation link: section, url_name, label, kind; mobile = with icon #}
-<li><a href="{% url url_name %}"
+{# One main navigation link: section, url_name, label, kind; mobile = with icon. data-area lets the stylesheet colour the whole page. #}
+<li><a href="{% url url_name %}" data-area="{{ kind }}"
        {% if nav_active_section == section %}aria-current="page"{% endif %}
-       class="btn {% if mobile %}btn-block{% else %}btn-sm xl:btn-md{% endif %} btn-ghost global-nav-item text-base-content{% if nav_active_section == section %} btn-active{% endif %}">{% if mobile %}<span class="kind-mark kind-{{ kind }}">{% include "partials/_kind_icon.html" %}</span>{% endif %}{{ label }}</a></li>
+       class="btn {% if mobile %}btn-block{% else %}btn-sm xl:btn-md{% endif %} btn-ghost global-nav-item kind-{{ kind }} text-base-content{% if nav_active_section == section %} btn-active{% endif %}">{% if mobile %}<span class="kind-mark kind-{{ kind }}">{% include "partials/_kind_icon.html" %}</span>{% endif %}{{ label }}</a></li>

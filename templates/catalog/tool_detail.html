@@ -1,108 +1,105 @@
-{# templates/catalog/tool_detail.html #}
+{# One tool: name and facts on the sheet, then the text with what goes with it beside it. #}
 {% extends "base.html" %}
 {% load i18n richtext glossary_terms %}
 
 {% block content %}
-    <div class="max-w-5xl mx-auto">
-        {% include "partials/breadcrumbs.html" %}
-        <article class="mt-4">
-            <header class="mb-6 flex items-start gap-4 md:gap-5">
-                <span class="tool-logo is-large" aria-hidden="true">
-                    {% if object.logo %}<img src="{{ object.logo.url }}" alt="" width="64" height="64" decoding="async">{% else %}{{ object.name|first|upper }}{% endif %}
+    {% include "partials/breadcrumbs.html" %}
+    <article>
+        <div class="tool-sheet">
+        <header class="tool-head">
+            <div class="tool-stage" aria-hidden="true">
+                <span class="tool-logo is-large">
+                    {% if object.logo %}<img src="{{ object.logo.url }}" alt="" width="96" height="96" decoding="async">{% else %}{{ object.name|first|upper }}{% endif %}
                 </span>
-                <div class="min-w-0">
-                    <h1 class="page-title">{{ object.name }}</h1>
-                    <p class="mt-1 text-base-content/80">
-                        {% if object.vendor %}{% trans "Vendor" %}: <span class="font-medium">{{ object.vendor }}</span>{% endif %}
+            </div>
+            <div class="min-w-0">
+                <h1 class="page-title">{{ object.name }}</h1>
+                {% if object.vendor %}<p class="tool-vendor">{% trans "Vendor" %}: {{ object.vendor }}</p>{% endif %}
+                {% if object.short_description %}<div class="page-lead">{{ object.short_description|richtext|safe }}</div>{% endif %}
+                {% if object.website or not object.takes_no_prompts %}
+                    <p class="tool-actions">
+                        {% if object.website %}
+                            <a class="btn btn-primary" href="{{ object.website }}" target="_blank" rel="nofollow noopener">
+                                {% trans "Vendor website" %}{% heroicon_micro "arrow-up-right" %}
+                            </a>
+                        {% endif %}
+                        {% if not object.takes_no_prompts %}<a class="btn btn-outline" href="{% url 'prompt_studio:workspace' %}?tool={{ object.slug|urlencode }}">{% trans "Write a prompt for this tool" %}</a>{% endif %}
                     </p>
+                {% endif %}
+            </div>
+        </header>
+
+        <dl class="tool-facts">
+            {% if object.free_tier or object.pricing_model %}
+                <div>
+                    <dt>{% trans "Pricing" %}</dt>
+                    <dd>
+                        {% if object.pricing_model %}<span>{{ object.get_pricing_model_display }}</span>{% endif %}
+                        {% if object.free_tier and object.pricing_model != "free" and object.pricing_model != "freemium" %}<span class="fact-free">{% heroicon_mini "check" size=16 %}{% trans "Free Tier" %}</span>{% endif %}
+                    </dd>
                 </div>
-            </header>
-            {% if object.short_description %}
-                <div class="page-lead max-w-[60ch]">{{ object.short_description|richtext|safe }}</div>
             {% endif %}
-            {% if object.website %}
-                <p class="mt-5 flex flex-wrap gap-3">
-                    <a class="btn btn-primary" href="{{ object.website }}" target="_blank" rel="nofollow noopener">
-                        {% trans "Vendor website" %}{% heroicon_micro "arrow-up-right" %}
-                    </a>
-                    {% if not object.takes_no_prompts %}<a class="btn btn-outline" href="{% url 'prompt_studio:workspace' %}?tool={{ object.slug|urlencode }}">{% trans "Write a prompt for this tool" %}</a>{% endif %}
-                </p>
-            {% elif not object.takes_no_prompts %}
-                <p class="mt-5"><a class="btn btn-outline" href="{% url 'prompt_studio:workspace' %}?tool={{ object.slug|urlencode }}">{% trans "Write a prompt for this tool" %}</a></p>
+            {% if object.prompt_input %}
+                <div>
+                    <dt>{% trans "Takes prompts" %}</dt>
+                    <dd><span>{{ object.get_prompt_input_display }}</span></dd>
+                </div>
             {% endif %}
-            <dl class="tool-facts">
-                {% if object.free_tier or object.pricing_model %}
-                    <div>
-                        <dt>{% trans "Pricing" %}</dt>
-                        <dd>
-                            {% if object.pricing_model %}<span>{{ object.get_pricing_model_display }}</span>{% endif %}
-                            {% if object.free_tier and object.pricing_model != "free" and object.pricing_model != "freemium" %}<span class="fact-free">{% heroicon_mini "check" size=16 %}{% trans "Free Tier" %}</span>{% endif %}
-                        </dd>
-                    </div>
-                {% endif %}
-                {% if object.prompt_input %}
-                    <div>
-                        <dt>{% trans "Takes prompts" %}</dt>
-                        <dd><span>{{ object.get_prompt_input_display }}</span></dd>
-                    </div>
-                {% endif %}
-                {% if object.language_support %}
-                    <div>
-                        <dt>{% trans "Languages" %}</dt>
-                        <dd><span>{{ object.language_names|join:", " }}</span></dd>
-                    </div>
-                {% endif %}
-                {% if object.categories.all %}
-                    <div>
-                        <dt>{% trans "Categories" %}</dt>
-                        <dd>
-                            {% for c in object.categories.all %}<a href="{% url 'catalog:list' %}?category={{ c.slug }}" class="tag-link">{{ c.name }}</a>{% endfor %}
-                        </dd>
-                    </div>
-                {% endif %}
-            </dl>
+            {% if object.language_support %}
+                <div>
+                    <dt>{% trans "Languages" %}</dt>
+                    <dd><span>{{ object.language_names|join:", " }}</span></dd>
+                </div>
+            {% endif %}
+            {% if object.categories.all %}
+                <div>
+                    <dt>{% trans "Categories" %}</dt>
+                    <dd>
+                        {% for c in object.categories.all %}<a href="{% url 'catalog:list' %}?category={{ c.slug }}" class="link">{{ c.name }}</a>{% endfor %}
+                    </dd>
+                </div>
+            {% endif %}
+        </dl>
+        </div>
+
+        <div class="tool-columns">
             {% if object.long_description %}
                 <section class="prose reading-column is-start">
                     <h2>{% trans "What this tool can do" %}</h2>
                     {% explain_terms %}{{ object.long_description|richtext|safe }}{% endexplain_terms %}
                 </section>
             {% endif %}
-
-            {% if tool_prompts %}
-                <section class="detail-section" aria-labelledby="tool-prompts-title">
-                    <h2 id="tool-prompts-title" class="section-title">{% trans "Suitable prompts" %}</h2>
-                    <div class="card-grid">
-                        {% for item in tool_prompts %}
-                            {% include "partials/_editorial_card.html" with url=item.url title=item.title kind="prompt" date=item.date intro=item.teaser tools=None %}
-                        {% endfor %}
-                    </div>
-                    {% if has_more_prompts %}
-                        <p class="mt-4"><a href="{% url 'prompts:list' %}?tool={{ object.slug|urlencode }}" class="btn btn-outline">{% trans "Show all suitable prompts" %}</a></p>
+            {% if tool_prompts or tool_pages %}
+                <div class="tool-side">
+                    {% if tool_prompts %}
+                        {% trans "Suitable prompts" as prompts_heading %}
+                        {% if has_more_prompts %}
+                            {% url 'prompts:list' as prompts_url %}
+                            {% trans "Show all suitable prompts" as prompts_more %}
+                            {% with more_url=prompts_url|add:"?tool="|add:object.slug %}
+                                {% include "partials/_side_list.html" with items=tool_prompts kind="prompt" heading=prompts_heading heading_id="tool-prompts-title" more_label=prompts_more %}
+                            {% endwith %}
+                        {% else %}
+                            {% include "partials/_side_list.html" with items=tool_prompts kind="prompt" heading=prompts_heading heading_id="tool-prompts-title" %}
+                        {% endif %}
                     {% endif %}
-                </section>
+                    {% if tool_pages %}
+                        {% trans "Guides and practical examples with this tool" as pages_heading %}
+                        {% include "partials/_side_list.html" with items=tool_pages heading=pages_heading heading_id="tool-pages-title" %}
+                    {% endif %}
+                </div>
             {% endif %}
+        </div>
 
-            {% if tool_pages %}
-                <section class="detail-section" aria-labelledby="tool-pages-title">
-                    <h2 id="tool-pages-title" class="section-title">{% trans "Guides and practical examples with this tool" %}</h2>
-                    <div class="card-grid">
-                        {% for item in tool_pages %}
-                            {% include "partials/_editorial_card.html" with url=item.url title=item.title kind=item.kind date=item.date intro=item.teaser tools=None %}
-                        {% endfor %}
-                    </div>
-                </section>
-            {% endif %}
-
-            {% if related_tools %}
-                <section class="detail-section">
-                    <h2 class="section-title">{% trans "Similar tools" %}</h2>
-                    <div class="card-grid">
-                        {% for t in related_tools %}
-                            {% include "partials/_tool_card.html" %}
-                        {% endfor %}
-                    </div>
-                </section>
-            {% endif %}
-        </article>
-    </div>
+        {% if related_tools %}
+            <section class="detail-section">
+                <h2 class="section-title">{% trans "Similar tools" %}</h2>
+                <div class="card-grid">
+                    {% for t in related_tools %}
+                        {% include "partials/_tool_card.html" %}
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </article>
 {% endblock %}

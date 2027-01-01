@@ -177,8 +177,31 @@ Targets at the 75th percentile of real visits
 200 ms, CLS 0.1. Laboratory values find causes; they do not replace field data, and with
 few visitors missing field data means nothing. Images need width and height, below the first screen
 `loading="lazy"`. New scripts and fonts need a reason.
+Until the two fonts of every page have arrived, a font of the device stands there, scaled to the same
+measures (`Lexend Fallback` and `Source Sans 3 Fallback` in `assets/css/input.css`). Without that, the
+page on the history of AI moved by 0.24 when they arrived, with it by 0.002 or less. **Do not preload
+the fonts instead:** over a slow connection (1.6 Mbit/s, gzip) their 70 KB held back the stylesheet of
+41 KB, so the first text came 0.3 s later, and in the Prompt Studio the editor did too.
+The fonts are the complete files of their authors, 240 KB for a first visit instead of 70 KB in parts,
+because of their licences (`static/fonts/README.md`). Measured over the same connection on 31 December 2026,
+median of five to seven runs: the first and largest text come as early as before (0.9 s), nothing moves, but
+the editor of the Prompt Studio is ready after 2.7 instead of 2.2 s. Naming its modules with
+`modulepreload` was tried and left out: 0.2 s sooner there, 0.1 s later for the first text.
 Google Tag Manager loads only after consent to statistics (`js/klaro/config.js`), so it costs
 no one else anything.
+
+### Pictures for shared links
+
+`core/seo/utils.py` decides, in this order:
+
+1. the picture of the entry itself (`hero_image_url`). The views ask for it, but no model has one yet
+2. a picture of the page: the history of AI has `static/img/ai-history/og-de.jpg` and `og-en.jpg`
+3. `static/img/og-de.png` or `og-en.png`, after the language of the page
+
+Pictures 2 and 3 have 1200 × 630 pixels. The address is always absolute. X takes the picture from
+`og:image`, so there is no `twitter:image`. The logo of the organisation in structured data is `static/img/logo-512.png`.
+Networks keep a preview for days or weeks. After a change, their own tools fetch it again
+(for example the Sharing Debugger of Facebook and the Post Inspector of LinkedIn).
 
 ### Images
 

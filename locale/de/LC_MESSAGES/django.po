@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 19:15+0100\n"
+"POT-Creation-Date: 2027-01-01 00:16+0100\n"
 "PO-Revision-Date: 2026-10-15 18:59+0200\n"
 "Last-Translator: Maik Kusmat <maik.kusmat@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -130,9 +130,9 @@ msgid "Category"
 msgstr "Kategorie"
 
 #: catalog/models.py:45 search/templates/search/_topic_filter.html:10
-#: studio/documents.py:151 studio/forms/content.py:183
+#: studio/documents.py:151 studio/forms/content.py:202
 #: studio/forms/reference.py:75 studio/views/reference.py:462
-#: templates/catalog/tool_detail.html:57 templates/studio/base.html:65
+#: templates/catalog/tool_detail.html:56 templates/studio/base.html:65
 msgid "Categories"
 msgstr "Kategorien"
 
@@ -222,7 +222,7 @@ msgstr ""
 "und mehr, um die beste Lösung für deine Bedürfnisse zu finden."
 
 #: catalog/views.py:108 catalog/views.py:227 search/presentation.py:30
-#: search/templates/search/results.html:61 templates/base.html:202
+#: search/templates/search/results.html:62 templates/base.html:202
 #: templates/content/what-to-find.html:22
 #: templates/partials/_editorial_card.html:45
 #: templates/partials/_entry_cards.html:35 templates/partials/_nav_links.html:5
@@ -254,7 +254,7 @@ msgstr "%(tool)s – KI-Tool · MentoroAI"
 
 #: compare/models.py:141 guides/models.py:82 guides/models.py:235
 #: guides/models.py:325 prompts/models.py:65 studio/documents.py:78
-#: studio/forms/content.py:47 templates/ops/seo_check.html:36
+#: studio/forms/content.py:48 templates/ops/seo_check.html:36
 #: templates/studio/content/list.html:43 usecases/models.py:99
 msgid "Title"
 msgstr "Titel"
@@ -406,12 +406,12 @@ msgstr ""
 "Wie Texte auf MentoroAI entstehen und geprüft werden, wobei KI hilft, wie "
 "wir Tools auswählen und warum kein Anbieter für einen Eintrag bezahlt."
 
-#: content/views/ai_history.py:63
+#: content/views/ai_history.py:64
 msgid "The History of Artificial Intelligence – From Its Foundations to 2026"
 msgstr ""
 "Die Geschichte der künstlichen Intelligenz – Von den Fundamenten bis 2026"
 
-#: content/views/ai_history.py:65
+#: content/views/ai_history.py:66
 msgid ""
 "How AI came about: eight chapters from Turing and the perceptron to ChatGPT "
 "and AI agents, with a timeline, historical pictures, diagrams and sources."
@@ -420,34 +420,34 @@ msgstr ""
 "und KI-Agenten, mit Zeitleiste, historischen Bildern, Schaubildern und "
 "Quellen."
 
-#: content/views/ai_history.py:70 templates/base.html:205
-#: templates/glossary/glossary_detail.html:46
+#: content/views/ai_history.py:71 templates/base.html:205
+#: templates/glossary/glossary_detail.html:47
 msgid "History of AI"
 msgstr "Geschichte der KI"
 
-#: content/views/ai_history.py:91
+#: content/views/ai_history.py:92
 msgid "History of artificial intelligence"
 msgstr "Geschichte der künstlichen Intelligenz"
 
-#: content/views/ai_history.py:120 templates/content/ai_history/page.html:28
+#: content/views/ai_history.py:121 templates/content/ai_history/page.html:28
 msgid "What this is about"
 msgstr "Worum es geht"
 
-#: content/views/ai_history.py:121
+#: content/views/ai_history.py:122
 #: templates/content/ai_history/_timeline.html:3
 msgid "Timeline"
 msgstr "Zeitleiste"
 
-#: content/views/ai_history.py:123 templates/content/ai_history/page.html:56
+#: content/views/ai_history.py:124 templates/content/ai_history/page.html:56
 #: templates/content/ai_history/page.html:66
 msgid "What remains, what is open"
 msgstr "Was bleibt, was offen ist"
 
-#: content/views/ai_history.py:124 templates/content/ai_history/_sources.html:3
+#: content/views/ai_history.py:125 templates/content/ai_history/_sources.html:3
 msgid "Sources"
 msgstr "Quellen"
 
-#: content/views/ai_history.py:125
+#: content/views/ai_history.py:126
 #: templates/content/ai_history/_sources.html:16
 msgid "Image credits"
 msgstr "Bildnachweise"
@@ -540,9 +540,10 @@ msgstr ""
 "Bereiche von MentoroAI da sind und welcher deine Frage beantwortet."
 
 #: core/feeds.py:57 guides/models.py:99 search/presentation.py:31
-#: studio/content_types.py:39 studio/views/content.py:467
-#: templates/glossary/glossary_detail.html:44
+#: studio/content_types.py:38 studio/views/content.py:467
+#: templates/glossary/glossary_detail.html:45
 #: templates/partials/_editorial_card.html:7
+#: templates/partials/_side_list.html:10
 msgid "Guide"
 msgstr "Leitfaden"
 
@@ -877,7 +878,7 @@ msgstr ""
 "Prompt-Vorlagen, Tool-Übersichten und ein verständliches Glossar, damit du "
 "produktiv mit modernen KI-Technologien arbeitest."
 
-#: core/seo/schema.py:64 templates/partials/breadcrumbs.html:4
+#: core/seo/schema.py:66 templates/partials/breadcrumbs.html:4
 msgid "Start"
 msgstr "Start"
 
@@ -920,7 +921,7 @@ msgstr "Sprache"
 msgid "Glossary term"
 msgstr "Glossarbegriff"
 
-#: glossary/models.py:27
+#: glossary/models.py:27 templates/glossary/_explained_terms.html:16
 msgid "Glossary terms"
 msgstr "Glossarbegriffe"
 
@@ -945,7 +946,7 @@ msgstr "KI-Glossar"
 msgid "%(term)s – AI glossary · MentoroAI"
 msgstr "%(term)s – KI-Glossar · MentoroAI"
 
-#: guides/models.py:91 studio/documents.py:155 studio/forms/content.py:185
+#: guides/models.py:91 studio/documents.py:155 studio/forms/content.py:204
 msgid "Starter guide"
 msgstr "Einstiegsleitfaden"
 
@@ -957,7 +958,7 @@ msgstr ""
 
 #: guides/models.py:100 guides/presentation.py:268 guides/views.py:109
 #: guides/views.py:197 search/presentation.py:31
-#: search/templates/search/results.html:59 studio/content_types.py:40
+#: search/templates/search/results.html:60 studio/content_types.py:39
 #: templates/base.html:200 templates/content/ai_history/page.html:71
 #: templates/content/what-to-find.html:19 templates/guides/guide_list.html:6
 #: templates/partials/_entry_cards.html:13 templates/partials/_nav_links.html:3
@@ -1111,16 +1112,17 @@ msgid "Select the AI tool for which this prompt has been optimized."
 msgstr "Wähle das KI-Tool aus, für das dieser Prompt optimiert wurde."
 
 #: prompts/models.py:81 prompts/views.py:149 search/presentation.py:32
-#: studio/content_types.py:50 studio/views/content.py:467
-#: templates/glossary/glossary_detail.html:44
+#: studio/content_types.py:48 studio/views/content.py:467
+#: templates/glossary/glossary_detail.html:45
 #: templates/partials/_editorial_card.html:9
+#: templates/partials/_side_list.html:10
 #: templates/prompt_studio/workspace.html:96
-#: templates/prompts/prompt_detail.html:27
+#: templates/prompts/prompt_detail.html:30
 msgid "Prompt"
 msgstr "Prompt"
 
 #: prompts/models.py:82 prompts/presentation.py:99 search/presentation.py:32
-#: studio/content_types.py:51 templates/studio/base.html:56
+#: studio/content_types.py:49 templates/studio/base.html:56
 msgid "Prompts"
 msgstr "Prompts"
 
@@ -1148,15 +1150,16 @@ msgstr "Prompt-Vorlagen"
 msgid "Tool"
 msgstr "Tool"
 
-#: search/presentation.py:34 studio/content_types.py:61
-#: studio/views/content.py:467 templates/glossary/glossary_detail.html:44
-#: templates/partials/_editorial_card.html:11 usecases/models.py:115
+#: search/presentation.py:34 studio/content_types.py:58
+#: studio/views/content.py:467 templates/glossary/glossary_detail.html:45
+#: templates/partials/_editorial_card.html:11
+#: templates/partials/_side_list.html:10 usecases/models.py:115
 #: usecases/views.py:200
 msgid "Practical Example"
 msgstr "Praxisbeispiel"
 
-#: search/presentation.py:34 search/templates/search/results.html:62
-#: studio/content_types.py:62 templates/base.html:203
+#: search/presentation.py:34 search/templates/search/results.html:63
+#: studio/content_types.py:59 templates/base.html:203
 #: templates/content/what-to-find.html:21
 #: templates/partials/_entry_cards.html:46 templates/partials/_nav_links.html:6
 #: templates/studio/base.html:57 templates/usecases/list.html:7
@@ -1171,7 +1174,7 @@ msgstr "Im Glossar erklärt"
 
 #: search/templates/search/_glossary_matches.html:10
 #: search/templates/search/_topic_filter.html:7 studio/forms/reference.py:367
-#: templates/glossary/glossary_detail.html:15
+#: templates/glossary/glossary_detail.html:16
 #: templates/glossary/glossary_list.html:23
 msgid "Topic"
 msgstr "Thema"
@@ -1199,23 +1202,23 @@ msgstr "Anwenden"
 msgid "Reset filters"
 msgstr "Filter zurücksetzen"
 
-#: search/templates/search/results.html:7 search/views.py:91
+#: search/templates/search/results.html:8 search/views.py:91
 msgid "Search Mentoro AI"
 msgstr "MentoroAI durchsuchen"
 
-#: search/templates/search/results.html:9 search/views.py:93
+#: search/templates/search/results.html:10 search/views.py:93
 msgid ""
 "Find AI tools, guides, prompts, practical examples, and explained terms."
 msgstr ""
 "Finde KI-Tools, Leitfäden, Prompts, Praxisbeispiele und erklärte Begriffe."
 
-#: search/templates/search/results.html:14 templates/404.html:24
+#: search/templates/search/results.html:15 templates/404.html:24
 #: templates/404.html:26 templates/content/home.html:19
 #: templates/content/home.html:21
 msgid "What are you looking for?"
 msgstr "Was suchst du?"
 
-#: search/templates/search/results.html:23 templates/404.html:27
+#: search/templates/search/results.html:24 templates/404.html:27
 #: templates/base.html:152 templates/catalog/tool_list.html:11
 #: templates/catalog/tool_list.html:44 templates/content/home.html:22
 #: templates/glossary/glossary_list.html:29
@@ -1224,44 +1227,44 @@ msgstr "Was suchst du?"
 msgid "Search"
 msgstr "Suche"
 
-#: search/templates/search/results.html:30
+#: search/templates/search/results.html:31
 msgid "Search is temporarily unavailable."
 msgstr "Die Suche ist vorübergehend nicht verfügbar."
 
-#: search/templates/search/results.html:31
+#: search/templates/search/results.html:32
 msgid "Please try again in a moment."
 msgstr "Bitte versuche es gleich noch einmal."
 
-#: search/templates/search/results.html:37
+#: search/templates/search/results.html:38
 msgid "Enter at least 2 characters to search across Mentoro AI."
 msgstr "Gib mindestens 2 Zeichen ein, um MentoroAI zu durchsuchen."
 
-#: search/templates/search/results.html:41
+#: search/templates/search/results.html:42
 msgid "Enter a search term."
 msgstr "Gib einen Suchbegriff ein."
 
-#: search/templates/search/results.html:44 templates/glossary/_status.html:3
+#: search/templates/search/results.html:45 templates/glossary/_status.html:3
 msgid "Enter at least 2 characters."
 msgstr "Gib mindestens 2 Zeichen ein."
 
-#: search/templates/search/results.html:47 templates/glossary/_status.html:4
+#: search/templates/search/results.html:48 templates/glossary/_status.html:4
 msgid "Use no more than 100 characters."
 msgstr "Verwende höchstens 100 Zeichen."
 
-#: search/templates/search/results.html:52
+#: search/templates/search/results.html:53
 #, python-format
 msgid "No results for “%(query)s”"
 msgstr "Keine Ergebnisse für „%(query)s“"
 
-#: search/templates/search/results.html:55 templates/glossary/_results.html:33
+#: search/templates/search/results.html:56 templates/glossary/_results.html:33
 msgid "Try another search term or use fewer words."
 msgstr "Versuche einen anderen Suchbegriff oder weniger Wörter."
 
-#: search/templates/search/results.html:57
+#: search/templates/search/results.html:58
 msgid "Or browse a section"
 msgstr "Oder stöbere in einem Bereich"
 
-#: search/templates/search/results.html:60 templates/base.html:201
+#: search/templates/search/results.html:61 templates/base.html:201
 #: templates/content/ai_history/page.html:71
 #: templates/content/what-to-find.html:20
 #: templates/legal/privacy_policy.html:280
@@ -1269,7 +1272,7 @@ msgstr "Oder stöbere in einem Bereich"
 msgid "Prompt Studio"
 msgstr "Prompt Studio"
 
-#: search/templates/search/results.html:63 studio/views/reference.py:539
+#: search/templates/search/results.html:64 studio/views/reference.py:539
 #: templates/base.html:204 templates/content/ai_history/page.html:71
 #: templates/content/what-to-find.html:18
 #: templates/partials/_entry_cards.html:57 templates/partials/_nav_links.html:7
@@ -1277,21 +1280,21 @@ msgstr "Prompt Studio"
 msgid "Glossary"
 msgstr "Glossar"
 
-#: search/templates/search/results.html:69 templates/glossary/_results.html:24
+#: search/templates/search/results.html:70 templates/glossary/_results.html:24
 msgid "Search results"
 msgstr "Suchergebnisse"
 
-#: search/templates/search/results.html:74 templates/glossary/_status.html:5
+#: search/templates/search/results.html:75 templates/glossary/_status.html:5
 #, python-format
 msgid "No results for “%(query)s”."
 msgstr "Keine Ergebnisse für „%(query)s“."
 
-#: search/templates/search/results.html:75
+#: search/templates/search/results.html:76
 #, python-format
 msgid "Showing results for “%(query)s” instead."
 msgstr "Stattdessen siehst du Ergebnisse für „%(query)s“."
 
-#: search/templates/search/results.html:77
+#: search/templates/search/results.html:78
 msgid ""
 "Nothing contains all of your words. These results contain at least one of "
 "them."
@@ -1299,21 +1302,21 @@ msgstr ""
 "Kein Inhalt enthält alle deine Wörter. Diese Ergebnisse enthalten mindestens "
 "eines davon."
 
-#: search/templates/search/results.html:80
+#: search/templates/search/results.html:81
 #, python-format
 msgid "%(counter)s of %(total)s results for “%(query)s”"
 msgid_plural "%(counter)s of %(total)s results for “%(query)s”"
 msgstr[0] "%(counter)s von %(total)s Ergebnissen für „%(query)s“"
 msgstr[1] "%(counter)s von %(total)s Ergebnissen für „%(query)s“"
 
-#: search/templates/search/results.html:80
+#: search/templates/search/results.html:81
 #, python-format
 msgid "%(counter)s result for “%(query)s”"
 msgid_plural "%(counter)s results for “%(query)s”"
 msgstr[0] "%(counter)s Ergebnis für „%(query)s“"
 msgstr[1] "%(counter)s Ergebnisse für „%(query)s“"
 
-#: search/templates/search/results.html:81
+#: search/templates/search/results.html:82
 msgid ""
 "None of these results belongs to the topic in the address, so all of them "
 "are shown."
@@ -1321,12 +1324,12 @@ msgstr ""
 "Zu dem Thema aus der Adresse gibt es hier keine Treffer. Deshalb siehst du "
 "alle."
 
-#: search/templates/search/results.html:83
+#: search/templates/search/results.html:84
 #, python-format
 msgid "No results for “%(query)s”, but these terms may help."
 msgstr "Keine Ergebnisse für „%(query)s“, aber diese Begriffe könnten helfen."
 
-#: search/templates/search/results.html:85
+#: search/templates/search/results.html:86
 #, python-format
 msgid ""
 "“%(query)s” is explained in the glossary. Other content does not mention it "
@@ -1335,11 +1338,11 @@ msgstr ""
 "„%(query)s“ wird im Glossar erklärt. Andere Inhalte erwähnen den Begriff "
 "noch nicht."
 
-#: search/templates/search/results.html:95
+#: search/templates/search/results.html:96
 msgid "Results by type"
 msgstr "Ergebnisse nach Typ"
 
-#: search/templates/search/results.html:100 templates/glossary/_results.html:5
+#: search/templates/search/results.html:101 templates/glossary/_results.html:5
 #: templates/studio/blueprints/picker.html:3
 #: templates/studio/content/list.html:20 templates/studio/content/list.html:28
 #: templates/studio/content/list.html:31 templates/studio/content/list.html:38
@@ -1351,58 +1354,58 @@ msgstr "Alle"
 msgid "MentoroAI Studio"
 msgstr "MentoroAI Studio"
 
-#: studio/content_types.py:41
+#: studio/content_types.py:40
 msgid "New guide"
 msgstr "Neuer Leitfaden"
 
-#: studio/content_types.py:42
+#: studio/content_types.py:41
 msgid ""
 "Explain a topic step by step, with sections and links to related content."
 msgstr ""
 "Ein Thema Schritt für Schritt erklären, mit Abschnitten und Links zu "
 "passenden Inhalten."
 
-#: studio/content_types.py:52
+#: studio/content_types.py:50
 msgid "New prompt"
 msgstr "Neuer Prompt"
 
-#: studio/content_types.py:53
+#: studio/content_types.py:51
 msgid "Share a prompt readers can copy, with a short introduction and tips."
 msgstr "Einen Prompt zum Kopieren teilen, mit kurzer Einleitung und Tipps."
 
-#: studio/content_types.py:63
+#: studio/content_types.py:60
 msgid "New practical example"
 msgstr "Neues Praxisbeispiel"
 
-#: studio/content_types.py:64
+#: studio/content_types.py:61
 msgid "Show AI at work on one specific task, with input, result and limits."
 msgstr ""
 "Zeige KI an einer konkreten Aufgabe, mit Eingabe, Ergebnis und Grenzen."
 
-#: studio/documents.py:79 studio/forms/content.py:48
+#: studio/documents.py:79 studio/forms/content.py:49
 #: studio/forms/reference.py:71 studio/forms/reference.py:312
 #: studio/forms/reference.py:366 studio/forms/reference.py:476
 #: templates/studio/content/editor.html:105
 msgid "Web address"
 msgstr "Webadresse"
 
-#: studio/documents.py:80 studio/forms/content.py:49 usecases/models.py:105
+#: studio/documents.py:80 studio/forms/content.py:50 usecases/models.py:105
 msgid "Audience"
 msgstr "Zielgruppe"
 
-#: studio/documents.py:81 studio/forms/content.py:50
+#: studio/documents.py:81 studio/forms/content.py:51
 msgid "Introduction"
 msgstr "Einleitung"
 
-#: studio/documents.py:82 studio/forms/content.py:51
+#: studio/documents.py:82 studio/forms/content.py:52
 msgid "Main text"
 msgstr "Haupttext"
 
-#: studio/documents.py:83 studio/forms/content.py:52
+#: studio/documents.py:83 studio/forms/content.py:53
 msgid "Closing"
 msgstr "Abschluss"
 
-#: studio/documents.py:84 studio/forms/content.py:53
+#: studio/documents.py:84 studio/forms/content.py:54
 msgid "Short text"
 msgstr "Kurztext"
 
@@ -1457,12 +1460,12 @@ msgstr "Reihenfolge der Tools"
 msgid "deleted tool"
 msgstr "gelöschtes Tool"
 
-#: studio/documents.py:149 studio/forms/content.py:182
+#: studio/documents.py:149 studio/forms/content.py:201
 #: studio/views/reference.py:394 templates/studio/base.html:64
 msgid "AI tools"
 msgstr "KI-Tools"
 
-#: studio/documents.py:153 studio/forms/content.py:184
+#: studio/documents.py:153 studio/forms/content.py:203
 #: studio/forms/reference.py:76 studio/views/reference.py:507
 #: templates/studio/base.html:66
 msgid "Tags"
@@ -1717,20 +1720,20 @@ msgstr ""
 "Der gespeicherte %(noun)s %(number)s („%(title)s“) fehlt in der Datei. Führe "
 "ihn auf oder nenne ihn ausdrücklich zum Entfernen."
 
-#: studio/forms/content.py:56
+#: studio/forms/content.py:57
 msgid ""
 "Say what readers will get. This is the headline and the search result title."
 msgstr ""
 "Sag, was Leser bekommen. Das ist die Überschrift und der Titel in "
 "Suchergebnissen."
 
-#: studio/forms/content.py:57
+#: studio/forms/content.py:58
 msgid ""
 "Last part of the page's address. Leave empty to derive it from the title."
 msgstr ""
 "Letzter Teil der Seitenadresse. Leer lassen, um ihn aus dem Titel zu bilden."
 
-#: studio/forms/content.py:58
+#: studio/forms/content.py:59
 msgid ""
 "Optional: only if the example suits one group in particular, such as "
 "teachers or developers. No names and no ages."
@@ -1738,36 +1741,36 @@ msgstr ""
 "Freiwillig: nur wenn sich das Beispiel an eine bestimmte Gruppe richtet, "
 "etwa Lehrkräfte oder Entwickler. Keine Namen und keine Altersangaben."
 
-#: studio/forms/content.py:59
+#: studio/forms/content.py:60
 msgid "Two or three sentences shown in lists and above the text."
 msgstr "Zwei oder drei Sätze, die in Listen und über dem Text stehen."
 
-#: studio/forms/content.py:61
+#: studio/forms/content.py:62
 msgid "Prompt text"
 msgstr "Prompt-Text"
 
-#: studio/forms/content.py:61
+#: studio/forms/content.py:62
 msgid "Tips and variations"
 msgstr "Tipps und Varianten"
 
-#: studio/forms/content.py:63
+#: studio/forms/content.py:64
 msgid "The prompt itself, exactly as readers should copy it."
 msgstr "Der Prompt selbst, genau so, wie Leser ihn kopieren sollen."
 
-#: studio/forms/content.py:64
+#: studio/forms/content.py:65
 msgid "Optional: how to adapt the prompt, or what to watch out for."
 msgstr "Freiwillig: wie man den Prompt anpasst oder worauf man achten sollte."
 
-#: studio/forms/content.py:113 studio/forms/reference.py:445
+#: studio/forms/content.py:115 studio/forms/reference.py:445
 msgid "This address is already in use. Please choose another one."
 msgstr "Diese Adresse wird bereits verwendet. Bitte wähle eine andere."
 
-#: studio/forms/content.py:152
+#: studio/forms/content.py:171
 #, python-format
 msgid "Already in use: %(tags)s."
 msgstr "Bereits verwendet: %(tags)s."
 
-#: studio/forms/content.py:164
+#: studio/forms/content.py:183
 msgid ""
 "One of the chosen AI tools does not exist any more or takes no prompts. "
 "Please check the selection."
@@ -1775,12 +1778,12 @@ msgstr ""
 "Eines der gewählten KI-Tools gibt es nicht mehr oder es nimmt keine Prompts "
 "an. Bitte prüfe die Auswahl."
 
-#: studio/forms/content.py:169
+#: studio/forms/content.py:188
 #, python-format
 msgid "Takes no prompts, please remove: %(tools)s."
 msgstr "Nimmt keine Prompts an, bitte entfernen: %(tools)s."
 
-#: studio/forms/content.py:214
+#: studio/forms/content.py:233
 msgid ""
 "What the guide is about: one or two. It then also appears with the AI tools "
 "of the category."
@@ -1788,14 +1791,14 @@ msgstr ""
 "Worum es im Leitfaden geht: eine oder zwei. Er erscheint dann auch bei den "
 "KI-Tools der Kategorie."
 
-#: studio/forms/content.py:215
+#: studio/forms/content.py:234
 msgid ""
 "Only tools the guide really explains. It then also appears on their pages."
 msgstr ""
 "Nur Tools, die der Leitfaden wirklich erklärt. Er erscheint dann auch auf "
 "deren Seiten."
 
-#: studio/forms/content.py:216
+#: studio/forms/content.py:235
 msgid ""
 "Shown first in the guide list and linked on the homepage. Only one published "
 "guide can be the starter guide."
@@ -1804,7 +1807,7 @@ msgstr ""
 "verlinkt. Nur ein veröffentlichter Leitfaden kann der Einstiegsleitfaden "
 "sein."
 
-#: studio/forms/content.py:227
+#: studio/forms/content.py:246
 msgid ""
 "Only if the prompt was written or tested for them. Leave empty if it works "
 "anywhere."
@@ -1812,7 +1815,7 @@ msgstr ""
 "Nur wenn der Prompt für sie geschrieben oder mit ihnen getestet wurde. Leer "
 "lassen, wenn er überall funktioniert."
 
-#: studio/forms/content.py:228
+#: studio/forms/content.py:247
 msgid ""
 "Two or three keywords, separated by commas. They help the search and connect "
 "similar prompts."
@@ -1820,7 +1823,7 @@ msgstr ""
 "Zwei oder drei Schlagwörter, durch Kommas getrennt. Danach findet die Suche "
 "den Prompt, und ähnliche Prompts werden verbunden."
 
-#: studio/forms/content.py:239
+#: studio/forms/content.py:258
 msgid ""
 "What the task is about: one or two. Readers can choose the examples by it, "
 "and similar ones are found by it."
@@ -1828,65 +1831,65 @@ msgstr ""
 "Worum es bei der Aufgabe geht: eine oder zwei. Leser können die Beispiele "
 "danach auswählen, und ähnliche werden darüber gefunden."
 
-#: studio/forms/content.py:240
+#: studio/forms/content.py:259
 msgid "AI tools used in the example. It then also appears on their pages."
 msgstr ""
 "KI-Tools, die im Beispiel vorkommen. Es erscheint dann auch auf deren Seiten."
 
-#: studio/forms/content.py:249
+#: studio/forms/content.py:268
 msgid "Headline of this section."
 msgstr "Überschrift dieses Abschnitts."
 
-#: studio/forms/content.py:250
+#: studio/forms/content.py:269
 #: templates/content/ai_history/graphics/multimodal.html:6
 #: templates/content/ai_history/graphics/multimodal.html:8
 #: templates/studio/partials/editor_assets.html:33
 msgid "Text"
 msgstr "Text"
 
-#: studio/forms/content.py:254
+#: studio/forms/content.py:273
 msgid "Link text"
 msgstr "Linktext"
 
-#: studio/forms/content.py:255
+#: studio/forms/content.py:274
 msgid "Taken from the linked page if you leave it empty."
 msgstr "Wird von der verlinkten Seite übernommen, wenn das Feld leer bleibt."
 
-#: studio/forms/content.py:293
+#: studio/forms/content.py:312
 msgid "Address of another website"
 msgstr "Adresse einer anderen Website"
 
-#: studio/forms/content.py:296
+#: studio/forms/content.py:315
 msgid "Show on the page"
 msgstr "Auf der Seite anzeigen"
 
-#: studio/forms/content.py:323
+#: studio/forms/content.py:342
 msgid "Page that is not online"
 msgstr "Seite, die nicht online ist"
 
-#: studio/forms/content.py:325
+#: studio/forms/content.py:344
 #, python-format
 msgid "%(title)s (no longer offered, visitors do not see this link)"
 msgstr "%(title)s (nicht mehr angeboten, Besucher sehen diesen Link nicht)"
 
-#: studio/forms/content.py:341
+#: studio/forms/content.py:360
 msgid "Please choose the linked page again."
 msgstr "Bitte wähle die verlinkte Seite erneut aus."
 
-#: studio/forms/content.py:344
+#: studio/forms/content.py:363
 msgid "Only pages that are online can be linked."
 msgstr "Es können nur Seiten verlinkt werden, die online sind."
 
-#: studio/forms/content.py:356
+#: studio/forms/content.py:375
 msgid "Choose either a page on MentoroAI or an address, not both."
 msgstr ""
 "Wähle entweder eine Seite auf MentoroAI oder eine Adresse, nicht beides."
 
-#: studio/forms/content.py:358
+#: studio/forms/content.py:377
 msgid "Choose a page on MentoroAI or enter an address."
 msgstr "Wähle eine Seite auf MentoroAI oder gib eine Adresse ein."
 
-#: studio/forms/content.py:363
+#: studio/forms/content.py:382
 msgid "Please enter a link text."
 msgstr "Bitte gib einen Linktext ein."
 
@@ -1952,8 +1955,8 @@ msgstr ""
 msgid "Provider"
 msgstr "Anbieter"
 
-#: studio/forms/reference.py:73 templates/emails/base.html:68
-#: templates/emails/base.txt:14 templates/partials/_tool_card.html:31
+#: studio/forms/reference.py:73 templates/emails/base.html:72
+#: templates/emails/base.txt:14 templates/partials/_tool_card.html:33
 msgid "Website"
 msgstr "Website"
 
@@ -1969,7 +1972,7 @@ msgstr "Preismodell"
 msgid "Can be used for free"
 msgstr "Kostenlos nutzbar"
 
-#: studio/forms/reference.py:79 templates/catalog/tool_detail.html:45
+#: studio/forms/reference.py:79 templates/catalog/tool_detail.html:44
 msgid "Takes prompts"
 msgstr "Nimmt Prompts an"
 
@@ -2717,8 +2720,8 @@ msgstr "Diese Version entspricht dem aktuellen Entwurf."
 
 #: studio/views/revisions.py:150 templates/studio/content/editor.html:3
 #: templates/studio/content/editor.html:17
-#: templates/studio/partials/content_row.html:4
-#: templates/studio/partials/review_row.html:4
+#: templates/studio/partials/content_row.html:5
+#: templates/studio/partials/review_row.html:5
 msgid "Untitled"
 msgstr "Ohne Titel"
 
@@ -2749,7 +2752,7 @@ msgstr ""
 
 #: templates/400.html:26 templates/403.html:25 templates/404.html:32
 #: templates/429.html:25 templates/500.html:25 templates/compare/gone.html:17
-#: templates/offline.html:79
+#: templates/offline.html:80
 msgid "Go to homepage"
 msgstr "Zurück zur Startseite"
 
@@ -3502,7 +3505,7 @@ msgstr ""
 msgid "Manage email addresses"
 msgstr "E-Mail-Adressen verwalten"
 
-#: templates/account/login.html:4 templates/account/login.html:87
+#: templates/account/login.html:4 templates/account/login.html:88
 #: templates/account/password_reset_from_key_done.html:15
 #: templates/partials/_user_menu.html:48
 #: templates/partials/author_info_card.html:36
@@ -3531,27 +3534,27 @@ msgstr "Mit GitHub anmelden"
 msgid "or continue with e-mail"
 msgstr "oder mit E-Mail fortfahren"
 
-#: templates/account/login.html:71
+#: templates/account/login.html:72
 msgid "eMail"
 msgstr "E-Mail"
 
-#: templates/account/login.html:76
+#: templates/account/login.html:77
 msgid "Password"
 msgstr "Passwort"
 
-#: templates/account/login.html:79
+#: templates/account/login.html:80
 msgid "Forgot your password?"
 msgstr "Passwort vergessen?"
 
-#: templates/account/login.html:92
+#: templates/account/login.html:93
 msgid "New to MentoroAI?"
 msgstr "Neu bei MentoroAI?"
 
-#: templates/account/login.html:97 templates/partials/author_info_card.html:31
+#: templates/account/login.html:98 templates/partials/author_info_card.html:31
 msgid "Create a free account"
 msgstr "Kostenloses Konto erstellen"
 
-#: templates/account/login.html:100 templates/account/signup_closed.html:13
+#: templates/account/login.html:101 templates/account/signup_closed.html:13
 msgid "New registrations are currently closed"
 msgstr "Neue Registrierungen sind derzeit geschlossen"
 
@@ -3572,8 +3575,8 @@ msgstr "Zurück zur Startseite"
 msgid "Change Password"
 msgstr "Passwort ändern"
 
-#: templates/account/password_change.html:27
-#: templates/account/password_reset_from_key.html:34
+#: templates/account/password_change.html:28
+#: templates/account/password_reset_from_key.html:35
 msgid "Save new password"
 msgstr "Neues Passwort speichern"
 
@@ -3919,40 +3922,40 @@ msgstr "Mit %(heart)s fürs Coden gemacht"
 msgid "Close"
 msgstr "Schließen"
 
-#: templates/catalog/tool_detail.html:16
+#: templates/catalog/tool_detail.html:17
 msgid "Vendor"
 msgstr "Anbieter"
 
-#: templates/catalog/tool_detail.html:26
+#: templates/catalog/tool_detail.html:23
 msgid "Vendor website"
 msgstr "Website des Anbieters"
 
-#: templates/catalog/tool_detail.html:28 templates/catalog/tool_detail.html:31
+#: templates/catalog/tool_detail.html:26
 msgid "Write a prompt for this tool"
 msgstr "Prompt für dieses Tool schreiben"
 
-#: templates/catalog/tool_detail.html:36
+#: templates/catalog/tool_detail.html:35
 msgid "Pricing"
 msgstr "Preismodell"
 
-#: templates/catalog/tool_detail.html:39 templates/partials/_tool_card.html:18
+#: templates/catalog/tool_detail.html:38 templates/partials/_tool_card.html:20
 msgid "Free Tier"
 msgstr "Kostenloser Tarif"
 
-#: templates/catalog/tool_detail.html:51 templates/partials/_tool_card.html:23
+#: templates/catalog/tool_detail.html:50 templates/partials/_tool_card.html:25
 #: templates/studio/help.html:15
 msgid "Languages"
 msgstr "Sprachen"
 
-#: templates/catalog/tool_detail.html:66
+#: templates/catalog/tool_detail.html:68
 msgid "What this tool can do"
 msgstr "Was dieses Tool kann"
 
-#: templates/catalog/tool_detail.html:73
+#: templates/catalog/tool_detail.html:75
 msgid "Suitable prompts"
 msgstr "Passende Prompts"
 
-#: templates/catalog/tool_detail.html:80
+#: templates/catalog/tool_detail.html:78
 msgid "Show all suitable prompts"
 msgstr "Alle passenden Prompts anzeigen"
 
@@ -3960,7 +3963,7 @@ msgstr "Alle passenden Prompts anzeigen"
 msgid "Guides and practical examples with this tool"
 msgstr "Leitfäden und Praxisbeispiele mit diesem Tool"
 
-#: templates/catalog/tool_detail.html:98
+#: templates/catalog/tool_detail.html:96
 msgid "Similar tools"
 msgstr "Ähnliche Tools"
 
@@ -5118,41 +5121,41 @@ msgstr "Schon mit KI vertraut?"
 msgid "Write or improve a prompt"
 msgstr "Prompt schreiben oder verbessern"
 
-#: templates/content/home.html:42
-msgid "Current content"
-msgstr "Aktuelle Inhalte"
-
-#: templates/content/home.html:47
-msgid "No published content yet."
-msgstr "Noch keine veröffentlichten Inhalte."
-
-#: templates/content/home.html:54
-msgid "Recommended for you"
-msgstr "Empfohlen für dich"
-
-#: templates/content/home.html:66
-msgid "Featured Tools"
-msgstr "Ausgewählte Tools"
-
-#: templates/content/home.html:67
-msgid "Discover AI Tools"
-msgstr "KI-Tools entdecken"
-
-#: templates/content/home.html:80
+#: templates/content/home.html:37 templates/content/home.html:84
 msgid "How did AI actually come about?"
 msgstr "Wie ist KI eigentlich entstanden?"
 
-#: templates/content/home.html:81
+#: templates/content/home.html:38 templates/content/home.html:86
+msgid "Read the history of AI"
+msgstr "Die Geschichte der KI lesen"
+
+#: templates/content/home.html:46
+msgid "Current content"
+msgstr "Aktuelle Inhalte"
+
+#: templates/content/home.html:51
+msgid "No published content yet."
+msgstr "Noch keine veröffentlichten Inhalte."
+
+#: templates/content/home.html:58
+msgid "Recommended for you"
+msgstr "Empfohlen für dich"
+
+#: templates/content/home.html:70
+msgid "Featured Tools"
+msgstr "Ausgewählte Tools"
+
+#: templates/content/home.html:71
+msgid "Discover AI Tools"
+msgstr "KI-Tools entdecken"
+
+#: templates/content/home.html:85
 msgid ""
 "From the first model of a nerve cell in 1943 to the AI agents of 2026: eight "
 "chapters about great ideas, two winters and the people behind them."
 msgstr ""
 "Vom ersten Modell einer Nervenzelle 1943 bis zu den KI-Agenten von 2026: "
 "acht Kapitel über große Ideen, zwei Winter und die Menschen dahinter."
-
-#: templates/content/home.html:82
-msgid "Read the history of AI"
-msgstr "Die Geschichte der KI lesen"
 
 #: templates/content/richtext_snippets/callout_note.html:6
 msgid "The point readers should keep in mind, in one or two sentences."
@@ -5637,29 +5640,29 @@ msgstr ""
 "ChatGPT – ein Sprachmodell von OpenAI für die Textgenerierung, ideal für die "
 "Erstellung von Ideen, Entwürfen und Analysen."
 
-#: templates/emails/base.html:59 templates/emails/base.txt:5
+#: templates/emails/base.html:63 templates/emails/base.txt:5
 msgid "Hello,"
 msgstr "Hallo,"
 
-#: templates/emails/base.html:61 templates/emails/base.txt:9
+#: templates/emails/base.html:65 templates/emails/base.txt:9
 msgid "Kind regards"
 msgstr "Viele Grüße"
 
-#: templates/emails/base.html:66 templates/emails/base.txt:13
+#: templates/emails/base.html:70 templates/emails/base.txt:13
 msgid "This email was sent automatically by MentoroAI."
 msgstr "Diese E-Mail wurde automatisch von MentoroAI gesendet."
 
-#: templates/emails/base.html:69 templates/emails/base.txt:15
+#: templates/emails/base.html:73 templates/emails/base.txt:15
 #: templates/legal/legal_notice.html:6
 msgid "Legal Notice"
 msgstr "Impressum"
 
-#: templates/emails/base.html:70 templates/emails/base.txt:16
+#: templates/emails/base.html:74 templates/emails/base.txt:16
 #: templates/legal/privacy_policy.html:6
 msgid "Privacy Policy"
 msgstr "Datenschutzerklärung"
 
-#: templates/emails/base.html:71 templates/emails/base.txt:17
+#: templates/emails/base.html:75 templates/emails/base.txt:17
 #: templates/legal/legal_notice.html:17 templates/legal/privacy_policy.html:124
 msgid "Contact"
 msgstr "Kontakt"
@@ -5732,15 +5735,20 @@ msgstr "Buchstabe %(letter)s"
 msgid "Show all terms"
 msgstr "Alle Begriffe anzeigen"
 
+#: templates/glossary/glossary_detail.html:10
+#: templates/partials/breadcrumbs.html:2
+msgid "Breadcrumbs"
+msgstr "Navigationspfad"
+
 #: templates/glossary/glossary_detail.html:11
 msgid "Back to Glossary"
 msgstr "Zurück zum Glossar"
 
-#: templates/glossary/glossary_detail.html:32
+#: templates/glossary/glossary_detail.html:33
 msgid "Related terms"
 msgstr "Verwandte Begriffe"
 
-#: templates/glossary/glossary_detail.html:42
+#: templates/glossary/glossary_detail.html:43
 msgid "More about this on MentoroAI"
 msgstr "Mehr dazu auf MentoroAI"
 
@@ -5757,21 +5765,16 @@ msgstr "Erklärungen von Begriffen aus dem Bereich der KI"
 msgid "Search term..."
 msgstr "Suchbegriff …"
 
-#: templates/guides/guide_detail.html:51
+#: templates/guides/guide_detail.html:48
 msgid "Suitable AI tools"
 msgstr "Passende KI-Tools"
 
-#: templates/guides/guide_detail.html:54 templates/usecases/detail.html:49
-#, python-format
-msgid "All tools: %(name)s"
-msgstr "Alle Tools: %(name)s"
-
-#: templates/guides/guide_detail.html:58
-#: templates/prompts/prompt_detail.html:61 templates/usecases/detail.html:52
+#: templates/guides/guide_detail.html:54
+#: templates/prompts/prompt_detail.html:44 templates/usecases/detail.html:39
 msgid "Goes well with this"
 msgstr "Passend dazu"
 
-#: templates/guides/guide_detail.html:60
+#: templates/guides/guide_detail.html:56
 msgid "Related Guides"
 msgstr "Verwandte Leitfäden"
 
@@ -7533,15 +7536,15 @@ msgstr ""
 "Du erhältst unseren Newsletter nicht mehr. Du kannst dich jederzeit auf "
 "unserer Website erneut anmelden."
 
-#: templates/offline.html:11
+#: templates/offline.html:12
 msgid "No connection – MentoroAI"
 msgstr "Keine Verbindung – MentoroAI"
 
-#: templates/offline.html:74
+#: templates/offline.html:75
 msgid "You seem to be offline"
 msgstr "Du bist anscheinend offline"
 
-#: templates/offline.html:75
+#: templates/offline.html:76
 msgid ""
 "This page could not be loaded because there was no connection to MentoroAI. "
 "Our content is only available online."
@@ -7549,23 +7552,23 @@ msgstr ""
 "Diese Seite konnte nicht geladen werden, weil keine Verbindung zu MentoroAI "
 "zustande kam. Unsere Inhalte sind nur online verfügbar."
 
-#: templates/offline.html:78
+#: templates/offline.html:79
 msgid "Try again"
 msgstr "Erneut versuchen"
 
-#: templates/offline.html:81
+#: templates/offline.html:82
 msgid "What can help:"
 msgstr "Das kann helfen:"
 
-#: templates/offline.html:83
+#: templates/offline.html:84
 msgid "Check your Wi-Fi or mobile data."
 msgstr "Prüfe dein WLAN oder deine mobilen Daten."
 
-#: templates/offline.html:84
+#: templates/offline.html:85
 msgid "Switch off flight mode."
 msgstr "Schalte den Flugmodus aus."
 
-#: templates/offline.html:85
+#: templates/offline.html:86
 msgid "Go back: pages that are still open can often be read on."
 msgstr "Geh zurück: Seiten, die noch offen sind, kannst du oft weiterlesen."
 
@@ -7792,6 +7795,11 @@ msgctxt "reading view"
 msgid "Spacious"
 msgstr "Luftig"
 
+#: templates/partials/_side_tools.html:10 templates/usecases/detail.html:34
+#, python-format
+msgid "All tools: %(name)s"
+msgstr "Alle Tools: %(name)s"
+
 #: templates/partials/_topics.html:4
 msgid "Topics"
 msgstr "Themen"
@@ -7875,10 +7883,6 @@ msgstr "Zu GitHub"
 #: templates/partials/author_info_card.html:39
 msgid "Suggest an idea"
 msgstr "Idee vorschlagen"
-
-#: templates/partials/breadcrumbs.html:2
-msgid "Breadcrumbs"
-msgstr "Navigationspfad"
 
 #: templates/partials/pagination.html:3
 msgid "Pagination"
@@ -7967,7 +7971,7 @@ msgstr "Fertiger Prompt"
 
 #: templates/prompt_studio/workspace.html:79
 #: templates/prompt_studio/workspace.html:98
-#: templates/prompts/prompt_detail.html:28
+#: templates/prompts/prompt_detail.html:31
 msgid "Copy prompt"
 msgstr "Prompt kopieren"
 
@@ -8006,19 +8010,19 @@ msgstr ""
 "Gib keine Passwörter, Zugangsschlüssel oder vertraulichen Daten ein, wenn du "
 "den Prompt mit einem externen KI-Dienst verwenden willst."
 
-#: templates/prompts/prompt_detail.html:32
+#: templates/prompts/prompt_detail.html:35
 msgid "Adapt in the Prompt Studio"
 msgstr "Im Prompt Studio anpassen"
 
-#: templates/prompts/prompt_detail.html:33
+#: templates/prompts/prompt_detail.html:36
 msgid "Opens a private copy. This template stays unchanged."
 msgstr "Öffnet eine private Kopie. Diese Vorlage bleibt unverändert."
 
-#: templates/prompts/prompt_detail.html:52
+#: templates/prompts/prompt_detail.html:43
 msgid "Suitable tools"
 msgstr "Geeignete Tools"
 
-#: templates/prompts/prompt_detail.html:63
+#: templates/prompts/prompt_detail.html:45
 msgid "Similar prompts"
 msgstr "Ähnliche Prompts"
 
@@ -9598,12 +9602,12 @@ msgstr ""
 msgid "No differences."
 msgstr "Keine Unterschiede."
 
-#: templates/studio/partials/content_row.html:9
+#: templates/studio/partials/content_row.html:10
 #, python-format
 msgid "Changed %(date)s"
 msgstr "Geändert %(date)s"
 
-#: templates/studio/partials/content_row.html:10
+#: templates/studio/partials/content_row.html:11
 #, python-format
 msgid "Online since %(date)s"
 msgstr "Online seit %(date)s"
@@ -9717,22 +9721,22 @@ msgstr "Seiten"
 msgid "Page %(number)s of %(total)s"
 msgstr "Seite %(number)s von %(total)s"
 
-#: templates/studio/partials/review_row.html:5
+#: templates/studio/partials/review_row.html:6
 #: templates/studio/reviews/detail.html:7
 #, python-format
 msgid "by %(name)s"
 msgstr "von %(name)s"
 
-#: templates/studio/partials/review_row.html:5
+#: templates/studio/partials/review_row.html:6
 #, python-format
 msgid "waiting for %(time)s"
 msgstr "wartet seit %(time)s"
 
-#: templates/studio/partials/review_row.html:9
+#: templates/studio/partials/review_row.html:10
 msgid "Update"
 msgstr "Aktualisierung"
 
-#: templates/studio/partials/review_row.html:9
+#: templates/studio/partials/review_row.html:10
 #: templates/studio/reviews/detail.html:7
 msgid "First publication"
 msgstr "Erste Veröffentlichung"
@@ -9967,11 +9971,11 @@ msgstr "Liste filtern"
 msgid "There is nothing to choose from yet."
 msgstr "Es gibt noch nichts zur Auswahl."
 
-#: templates/usecases/detail.html:39
+#: templates/usecases/detail.html:31
 msgid "Tools used"
 msgstr "Verwendete Tools"
 
-#: templates/usecases/detail.html:54
+#: templates/usecases/detail.html:41
 msgid "Similar practical examples"
 msgstr "Ähnliche Praxisbeispiele"
 

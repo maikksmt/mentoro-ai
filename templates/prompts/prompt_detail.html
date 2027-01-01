@@ -1,29 +1,32 @@
-{% extends "base.html" %} {% load i18n richtext glossary_terms %}
+{# One prompt template: path and tabs in colour, name on the sheet, then the prompt with what goes with it beside it. #}
+{% extends "base.html" %}
+{% load i18n richtext glossary_terms %}
+
 {% block content %}
-    <div class="max-w-5xl mx-auto">
-        <div class="detail-reading-header">
-            {% include "partials/breadcrumbs.html" %}
-            {% include "partials/_prompt_studio_nav.html" with area="templates" heading="p" %}
+    {% explain_terms %}
+    <article{% if not is_preview %} data-reading-view{% endif %}>
+        <div class="detail-head">
+            <div class="detail-reading-header">
+                {% include "partials/breadcrumbs.html" %}
+                {% include "partials/_prompt_studio_nav.html" with area="templates" heading="p" %}
+            </div>
+            <div class="prose reading-column">
+                <header class="mb-6">
+                    <h1 class="page-title">{{ display_title }}</h1>
+                    {% if is_preview %}
+                        {% include "partials/_detail_meta.html" with author=object.author %}
+                    {% elif author_display_name %}
+                        {% include "partials/_detail_meta.html" with author_name=author_display_name %}
+                    {% else %}
+                        {% include "partials/_detail_meta.html" %}
+                    {% endif %}
+                    {% if display_outro and not is_preview %}{% include "partials/_reading_switch.html" %}{% endif %}
+                </header>
+                {% if display_intro %}<div class="page-lead">{{ display_intro|richtext|safe }}</div>{% endif %}
+            </div>
         </div>
-        {% explain_terms %}
-        <article class="prose reading-column"{% if not is_preview %} data-reading-view{% endif %}>
-            <header class="mb-6">
-                <h1 class="page-title">{{ display_title }}</h1>
-                {% if is_preview %}
-                    {% include "partials/_detail_meta.html" with author=object.author %}
-                {% elif author_display_name %}
-                    {% include "partials/_detail_meta.html" with author_name=author_display_name %}
-                {% else %}
-                    {% include "partials/_detail_meta.html" %}
-                {% endif %}
-                {% if display_outro and not is_preview %}{% include "partials/_reading_switch.html" %}{% endif %}
-            </header>
-            {% if display_intro %}
-                <section class="page-lead my-6">
-                    {{ display_intro|richtext|safe }}
-                </section>
-            {% endif %}
-            <section class="my-6">
+        <div class="tool-columns">
+            <div class="prose reading-column is-start">
                 {% trans "Prompt" as prompt_label %}
                 {% trans "Copy prompt" as copy_prompt_label %}
                 {% include "partials/copy_block.html" with content=display_body label=prompt_label copy_label=copy_prompt_label %}
@@ -33,33 +36,16 @@
                         <span class="text-sm">{% trans "Opens a private copy. This template stays unchanged." %}</span>
                     </p>
                 {% endif %}
-            </section>
-            {% if display_outro %}
-                <section>
-                    {{ display_outro|richtext|safe }}
-                </section>
-            {% endif %}
-        </article>
-        {% endexplain_terms %}
-
-        {% comment %}
-            `tools` is the public list built by the view or the preview - never
-            the raw `object.tools.all`, which could link to a 404 tool page.
-        {% endcomment %}
-        {% if tools %}
-            <section class="detail-section">
-                <h2 class="section-title">{% trans "Suitable tools" %}</h2>
-                <div class="card-grid">
-                    {% for t in tools %}
-                        {% include "partials/_tool_card.html" %}
-                    {% endfor %}
+                {% if display_outro %}<section class="mt-10">{{ display_outro|richtext|safe }}</section>{% endif %}
+            </div>
+            {% if tools or connected or similar %}
+                <div class="tool-side">
+                    {% if tools %}{% trans "Suitable tools" as tools_heading %}{% include "partials/_side_tools.html" with heading=tools_heading with_text=True %}{% endif %}
+                    {% if connected %}{% trans "Goes well with this" as connected_heading %}{% include "partials/_side_list.html" with items=connected heading=connected_heading heading_id="connected-title" %}{% endif %}
+                    {% if similar %}{% trans "Similar prompts" as similar_heading %}{% include "partials/_side_list.html" with items=similar kind="prompt" heading=similar_heading heading_id="similar-title" %}{% endif %}
                 </div>
-            </section>
-        {% endif %}
-
-        {% trans "Goes well with this" as connected_heading %}
-        {% include "partials/_page_cards.html" with items=connected heading=connected_heading %}
-        {% trans "Similar prompts" as similar_heading %}
-        {% include "partials/_page_cards.html" with items=similar heading=similar_heading %}
-    </div>
+            {% endif %}
+        </div>
+    </article>
+    {% endexplain_terms %}
 {% endblock %}

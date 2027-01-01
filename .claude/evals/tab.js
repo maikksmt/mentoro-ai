@@ -43,6 +43,7 @@ async function main() {
     page.setDefaultTimeout(15000);
     if (command === 'open') {
         await page.goto(`${tab.base}/accounts/login/`);
+        await page.click('#klaro .cm-btn-decline'); // nothing behind the consent dialog can be used
         await page.fill('[name=login]', `${rest[1]}@example.test`);
         await page.fill('[name=password]', 'studio-test-1');
         await Promise.all([page.waitForNavigation(), page.press('[name=password]', 'Enter')]);

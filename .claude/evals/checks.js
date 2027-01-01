@@ -180,6 +180,7 @@ function withoutStudio() {
 async function signIn(browser, account) {
     const page = await (await browser.newContext()).newPage();
     await page.goto(`${base}/accounts/login/`);
+    await page.click('#klaro .cm-btn-decline'); // nothing behind the consent dialog can be used
     await page.fill('[name=login]', `${account}@example.test`);
     await page.fill('[name=password]', 'studio-test-1');
     await Promise.all([page.waitForNavigation(), page.press('[name=password]', 'Enter')]);
