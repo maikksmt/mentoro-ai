@@ -1428,12 +1428,17 @@ html[data-theme] .tool-stage .tool-logo {
     background-color: var(--glossary-tint);
 }
 
-/* A box in a text has a ground of its own. Its links are underlined like those around it. On a
-   full colour everything about a link takes the colour of the text there, a term as well. */
+/* A box in a text has a ground of its own. Its links are underlined like those around it. The line
+   under a term is darker there, because the colour of the mark is too pale on a tinted ground. On
+   a full colour everything about a link takes the colour of the text there, a term as well. */
 .prose .not-prose a:not([class]) {
     text-decoration: underline;
     text-underline-offset: var(--underline-gap);
     color: var(--color-primary);
+}
+
+.prose .not-prose .term-link {
+    text-decoration-color: var(--glossary);
 }
 
 .prose .alert:is(.alert-info, .alert-success, .alert-warning, .alert-error):not(.alert-soft) a:not(.btn) {

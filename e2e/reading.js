@@ -230,7 +230,7 @@ const flows = [
             const boxes = await page.evaluate(() => {
                 const kinds = ['info', 'success', 'warning', 'error'];
                 const classes = [...kinds.map(kind => `alert alert-${kind}`), ...kinds.map(kind => `alert alert-soft alert-${kind} text-base-content`),
-                    'alert bg-base-200 border border-base-300', 'border border-base-300 bg-base-200 rounded-lg p-4', 'border border-primary bg-base-100 rounded-lg p-4'];
+                    'alert bg-base-200 border border-base-300', 'border border-base-300 bg-base-200 rounded-lg p-4', 'border border-primary bg-base-100 rounded-lg p-4', 'border border-accent bg-base-100 rounded-lg p-4'];
                 const term = document.querySelector('.term-link');
                 const text = term.closest('.prose');
                 for (const name of classes) {
@@ -247,16 +247,15 @@ const flows = [
             for (let index = 0; index < boxes.length * 2; index += 1) {
                 const link = links.nth(index);
                 const name = `${boxes[index >> 1]}, ${await link.textContent()}, ${theme}`;
-                const full = index < 8;
-                const look = () => link.evaluate((element, coloured) => {
+                const look = () => link.evaluate(element => {
                     const box = getComputedStyle(element.closest('.a-notice'));
                     const style = getComputedStyle(element);
                     const ground = style.backgroundColor === 'rgba(0, 0, 0, 0)' ? box.backgroundColor : style.backgroundColor;
                     return {
                         underlined: style.textDecorationLine === 'underline', ring: style.outlineStyle,
-                        text: [style.color, ground], line: [coloured ? style.textDecorationColor : style.color, ground], outline: [style.outlineColor, box.backgroundColor],
+                        text: [style.color, ground], line: [style.textDecorationColor, ground], outline: [style.outlineColor, box.backgroundColor],
                     };
-                }, full);
+                });
                 await page.mouse.move(0, 0);
                 const states = [await look()];
                 await link.hover();

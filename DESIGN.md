@@ -151,9 +151,10 @@ Every colour has a role. Look for the role, not for the shade.
 - **Empty state** `.empty-state`, `.studio-empty`: what is missing and the next step.
 - **Blueprints** `templates/content/richtext_snippets`: published articles contain their class
   names. They stay, and so do the `@source inline` lines in `base.css`.
-- **Notice in a text** `.not-prose`, `.alert`: its links are underlined like those around it. On a
-  full colour (`.alert-info`, `-success`, `-warning`, `-error` without `.alert-soft`) link, line and
-  focus ring have the colour of the text there, explained terms too.
+- **Notice in a text** `.not-prose`, `.alert`: its links are underlined like those around it, the
+  line under an explained term in `--glossary`. On a full colour (`.alert-info`, `-success`,
+  `-warning`, `-error` without `.alert-soft`) link, line and focus ring have the colour of the text
+  there, explained terms too.
 - **Editor**: `static/css/tinymce-editor.css` loads the stylesheet of the website. New rules for
   texts belong into `.prose`, never into a version for the editor.
 
