@@ -68,6 +68,10 @@ async function signIn(browser, name, options = {}) {
     await page.fill('[name=login]', `${name}@example.test`);
     await page.fill('[name=password]', PASSWORD);
     await Promise.all([page.waitForURL(url => !url.pathname.includes('/login/')), page.press('[name=password]', 'Enter')]);
+    // This leads to a public page, which fetches its service worker. Leaving before that is done would
+    // interrupt the request, and WebKit on Linux writes that into the console as an error.
+    await page.evaluate(() => { navigator.serviceWorker.ready.then(() => { window.workerIsReady = true; }); });
+    await page.waitForFunction(() => window.workerIsReady || !document.querySelector('script[data-service-worker]'));
     return page;
 }
 
