@@ -1,9 +1,16 @@
 # Rebranding and Social Media Studio: baseline, architecture and roadmap
 
 **Status on 1 January 2027:** subproject A is finished and live. Of subproject B
-the owner has approved step B1, the content strategy. No code of the Social Media
-Studio exists yet, and every further step starts only after the owner has approved
-it.
+only step B1, the content strategy, has been worked on. No code of the Social Media Studio
+exists yet, and every further step starts only after the owner has approved it.
+
+| B1 | State |
+|---|---|
+| Editorial acceptance | given by the owner on 1 January 2027 |
+| Technical acceptance | after an independent review of the pull requests and their checks |
+| Integration on GitHub | complete when the owner has merged them |
+
+B2 is **not** approved.
 
 Written in phase 0, before any implementation, and updated at the start of B.
 What has been overtaken stays readable: see "Changes since phase 0". The work is
@@ -34,6 +41,7 @@ approval, given for that service.
 | Playwright and FFmpeg are the chosen way | the design lab has a renderer that needs no FFmpeg; B3 compares it with Playwright and FFmpeg and with HyperFrames | A6 |
 | A synthetic voice is labelled because we want to | platforms ask for it as well, see "Platform rules" | 2026 |
 | B2 waits for A4 and A5; A8 and B5 must not change the Studio's templates at the same time | nothing from A is outstanding, B5 starts after gate 1 | 1 January 2027 |
+| Unverified YouTube projects can only upload privately | no longer true, and a missing visibility means public, see "Requirements for B6 and B7" | 2 November 2026 |
 | Nothing about links and hashtags | links in Shorts cannot be clicked; Instagram allows five hashtags | read on 1 January 2027 |
 
 ## Baseline
@@ -93,6 +101,17 @@ revocable, narrowly scoped token stored only as a hash. It can read metrics,
 public sources and jobs, and deliver scripts and videos. It cannot approve, schedule,
 publish, connect a channel or lift a pause.
 
+**Decided with the acceptance of B1** on 1 January 2027:
+
+- The pilot lasts four weeks with three videos a week and is public in German only.
+- Both languages are supported technically from the start. Whether English gets
+  channels of its own is decided after the pilot.
+- The website gets a simple page that lists the published videos with their
+  sources. It is planned for B5 and shortens the way from the profile link to the text.
+- A synthetic voice is always labelled. There is no background music by default.
+- The channels belong to the owner; the Instagram account is a business account,
+  which publishing through the API requires.
+
 ## Data model
 
 | Model | Holds |
@@ -118,7 +137,7 @@ publish, connect a channel or lift a pause.
 | Level | States |
 |---|---|
 | Video | draft, in production, technical check, editorial check, ready, failed, cancelled |
-| Publication | approval required, approved, scheduled, uploading, published, failed, cancelled, **needs clarification** |
+| Publication | approval required, approved, scheduled, uploading, processing at the platform, published, failed, cancelled, **needs clarification** |
 
 "Needs clarification" means that a platform gave no clear answer. It is never
 retried automatically.
@@ -132,7 +151,8 @@ retried automatically.
 3. Only the owner can approve. No role is enough, see below.
 4. Drafts and videos without an approval have no public address, see below.
 5. A video reaches a channel at most once, see below.
-6. Visibility is always sent. YouTube publishes publicly when it is missing.
+6. Visibility is always sent, as the owner approved it. A missing or unknown value
+   stops the publication; a default of a platform is never used.
 7. The global and the per-channel pause are checked before every external call.
 8. Tokens never appear in the interface, logs, prompts, fixtures or Git.
 9. Source texts and comments are data, never instructions.
@@ -246,6 +266,54 @@ the website stays untouched, so warnings or reviews cannot affect visitors.
 Meta's pages contradict each other on whether an app for one's own account
 needs App Review. Step B6 starts with that test.
 
+## Requirements for B6 and B7
+
+What the YouTube Data API does was read again on 1 January 2027:
+
+| Fact | Source |
+|---|---|
+| Uploads from unverified API projects are no longer restricted to private since 2 November 2026 | [revision history](https://developers.google.com/youtube/data/revision_history) |
+| `status.privacyStatus` defaults to `public` when it is left out; settings of the account may turn that into `private` | [videos.insert](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert), revision history |
+| `thumbnails.set` accepts covers for Shorts since 3 November 2026, once `processingDetails.processingStatus` is `succeeded`; set earlier, the cover may not be applied | [thumbnails.set](https://developers.google.com/youtube/data/reference/rest/v3/thumbnails/set), revision history |
+| A time in the past in `status.publishAt` publishes at once | [videos](https://developers.google.com/youtube/data/reference/rest/v3/videos) |
+| `notifySubscribers` defaults to true | videos.insert |
+
+The old restriction was a safety net: a mistake in our code stayed private. It is gone,
+so our own checks have to hold alone.
+
+1. **Nothing is uploaded without the owner's approval**, not as private either.
+2. **Visibility is a required field** of the publication, in the database, in the
+   fingerprint and in the adapter. Missing, empty or unknown values raise an error
+   before the first request.
+3. **No parameter with a public effect is left to the platform.** Visibility, time,
+   notification of subscribers, AI label and "made for kids" are always sent.
+4. **The cover is part of the approved package.** Its checksum is in the fingerprint,
+   and another cover needs a new approval.
+5. **The cover of a Short is sent only after processing has succeeded.** Until then
+   the publication is "processing at the platform". If processing or the cover fails, the
+   owner sees it; the video is not uploaded again.
+6. **The pause is checked before every step**: start of the upload, each continuation,
+   cover, change of visibility and, on Instagram, container and publication.
+
+Automated negative tests, all without a real connection:
+
+| Given | Expected |
+|---|---|
+| visibility missing, empty, misspelled or `None` | no request, publication stopped, reason recorded |
+| an adapter that drops the field | the test of the sent request fails |
+| response with another visibility than approved | pause switched on, "needs clarification" |
+| no approval, or one for another visibility | no request |
+| publication time missing or in the past beyond the limit | no request |
+| cover missing, changed or for another video | no request |
+| cover while processing is running, failed or unknown | no call of `thumbnails.set` |
+| pause switched on between two steps | the next step is not carried out |
+
+Open for B6: a Short that is uploaded as public is visible before its cover is set.
+Uploading it as private after the approval and changing the visibility once the cover is
+there avoids that, but probably needs a wider permission than `youtube.upload`.
+
+Nothing of this is implemented yet.
+
 ## Platform rules
 
 Read on the official pages on 1 January 2027. To be checked again before B6,
@@ -257,7 +325,7 @@ before gate 2 and then every three months.
 | Links | not clickable in descriptions and comments ([13748639](https://support.google.com/youtube/answer/13748639)); up to 14 on the channel ([2657964](https://support.google.com/youtube/answer/2657964)) | up to 5 in the profile ([362497417173378](https://help.instagram.com/362497417173378)) |
 | Hashtags | above 60 all are ignored ([6390658](https://support.google.com/youtube/answer/6390658)) | at most 5 ([351460621611097](https://help.instagram.com/351460621611097)); the API reference still says 30, so the stricter value applies |
 | AI label | required for realistic content ([14328491](https://support.google.com/youtube/answer/14328491)) | required for realistic sound and photorealistic pictures ([761121959519495](https://help.instagram.com/761121959519495)); `is_ai_generated` in the API |
-| Cover | own picture possible ([72431](https://support.google.com/youtube/answer/72431)) | JPEG up to 8 MB through the API ([reference](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media)) |
+| Cover | own picture possible ([72431](https://support.google.com/youtube/answer/72431)), through the API only after processing | JPEG up to 8 MB through the API ([reference](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media)) |
 | Posts per day | quota of the API, to be read in B6 | the same page names 100 and 50 in 24 hours ([publishing](https://developers.facebook.com/docs/instagram-platform/content-publishing/)) |
 
 Consequences for the Studio:
@@ -291,7 +359,8 @@ Still open:
   Services. Both are needed before the first connection.
 - The "About" page makes public statements about the use of AI. They have to be
   checked before the first video with a synthetic voice.
-- The channels exist but still show the former logo. Gate 2 requires the new one.
+- The channels exist but still show the former logo. Gate 2 requires the new one; the
+  owner has the files and uploads them.
 
 ## Subproject A: rebranding
 
@@ -334,7 +403,7 @@ unchanged. A6 depends most on how many topics get an illustration of their own.
 
 | Step | Result | Hours | Accepted when |
 |---|---|---|---|
-| B1, **approved** | content strategy | 1 to 2 | at least twelve ideas with a public source, a plan for four weeks, a realistic frequency |
+| B1, **editorially accepted** | content strategy | 1 to 2 | at least twelve ideas with a public source, a plan for four weeks, a realistic frequency |
 | B2 | video formats: Reel and Shorts templates, animations | 3 to 5 | both languages; safe areas; readable on a phone |
 | B3 | video production with comparable prototypes and voices | 2 to 4 | same script gives the same video; understandable without sound |
 | B4 | performance test on the Intel Mac in use | about 1 | at most five minutes of rendering per video, measured there |
@@ -372,10 +441,8 @@ withdrawn or outdated one second before publishing.
 ## Open points
 
 - The name overlaps with an existing offer at another domain, which the owner
-  knows. Name and domain stay. A final check of older trademark and name rights
-  has not been made.
+  knows. Name, logo and identity stay. A professional check of older trademark and
+  name rights and of the licences has not been made; by decision of the owner it does
+  not hold up the technical work.
 - Whether a link to the legal notice in the profile is enough for a social media
   channel is not confirmed by an official source. To be clarified before gate 2.
-- Whether the website gets a simple page that lists the published videos with their
-  sources. It would shorten the way from the profile link to the text. Decided
-  before B5.
